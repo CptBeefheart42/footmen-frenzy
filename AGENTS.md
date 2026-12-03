@@ -64,6 +64,11 @@ On Linux `./ff`, on Windows `ff`. `ff docker check` runs the same checks in a co
   ask which one to do first.
 - **Every new feature and every bug fix comes with a test**: a simulation scenario (`tests/simulation/scenarios/`), a
   unit test (`tests/`), or an e2e check. If something really cannot be tested, say so and why in the pull request.
+- **Short proof of test runs in pull requests.** When opening or updating a pull request, include short proof of every
+  test run you actually executed (the command and its short summary line, e.g. pass/fail/skip counts from `ff check`,
+  `ff test sim`, or `ff e2e` — not full logs). Not every contributor has every test setup running (for example the
+  real-client e2e harness or Warcraft III); if a suite could not be run locally, say so briefly instead of claiming it
+  passed.
 - **Both maps.** A fix in code both maps have goes into both (better: into `shared/`, see the `share-code` skill). Code
   in `shared/` and `league/` reaches every map; rebuild and test all of them.
 - **Settings over edits.** A gameplay choice that someone may want back (a mode, a timer, a limit) becomes a setting in

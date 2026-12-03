@@ -10,8 +10,12 @@ description: Open a pull request for the current branch on GitHub (from the pers
 2. **Not a duplicate.** `gh pr list --repo CptBeefheart42/footmen-frenzy --state open --search "<keywords>"`; if one exists, say so and ask whether to add
    to it instead.
 3. **Tested.** `ff check` passes. A new feature or fix has a new or changed test; otherwise the PR says why not.
+   Collect short proof of every test run you actually executed — the command and its short summary line (pass/fail/skip
+   counts from `ff check`, `ff test sim`, or `ff e2e`), never a full log dump. If a test setup is not available in this
+   environment (for example the real-client e2e harness or Warcraft III), note briefly what was not run and why.
 4. **Ask before sending.** Show the person the title and body (template: `.github/pull_request_template.md`: what
-   changes in the game, how it was tested, whether it was played, which AI tool helped) and the branch name. Push and
+   changes in the game, how it was tested including the short test-run proof or unavailable-setup note, whether it was
+   played, which AI tool helped) and the branch name. Push and
    open only after a clear yes: `git push -u origin <branch>` (`origin` is the person's fork) then
    `gh pr create --repo CptBeefheart42/footmen-frenzy --draft --fill-first` with that body.
    A practice or unfinished change stays a draft.

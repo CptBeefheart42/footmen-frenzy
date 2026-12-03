@@ -8,6 +8,12 @@
 - [ ] a test covers it (simulation scenario / unit test / e2e), or: why it can't be tested:
 - [ ] played in a test map (`ff install`): what was checked in the game:
 
+**Test run proof** (short command + summary line for each suite you ran; note any test setup not available locally, e.g. e2e / Warcraft III):
+<!-- e.g.
+- `ff check`: passed (136 tooling tests, 287 simulation checks)
+- `ff e2e`: not run (real-client e2e setup not available locally)
+-->
+
 ## Also
 
 - Maps: <!-- 799X / Solo / both -->
