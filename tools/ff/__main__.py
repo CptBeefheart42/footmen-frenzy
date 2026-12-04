@@ -379,8 +379,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--runs', nargs='+', metavar='MAP:SCENARIO', help='suite: only these runs (default: all)')
     p.add_argument('--no-probe', action='store_true', help='suite: without the probe map')
     p = commands.add_parser('pr', help="a contributor's pull request, safely (maintainers; the import-pr skill)")
-    p.add_argument('action', choices=['fetch', 'check'])
+    p.add_argument('action', choices=['fetch', 'check', 'land'])
     p.add_argument('number', type=int)
+    p.add_argument('--merge', action='store_true', help='land: rebase-merge the Gitea PR and trigger the push mirror')
     p = commands.add_parser('objects', help="a map's object data (objects/*.txt)")
     p.add_argument('action', choices=['fix-types'])
     p.add_argument('map', choices=list(projects()))
@@ -412,6 +413,17 @@ def main(argv: list[str] | None = None) -> int:
                 print(f'pull request {args.number} -> {pr.folder(args.number)} (nothing of it was run)')
                 for line in changed:
                     print(('RISKY  ' if pr.is_risky(line.split(chr(9))[-1]) else '       ') + line)
+                return 0
+            if args.action == 'land':
+                result = pr.land(args.number, merge=args.merge)
+                print(f'rebased HEAD: {result["sha"][:10]}')
+                print(f'Gitea PR: {result["gitea_pr"]}')
+                if result['updated_github_branch']:
+                    print('GitHub PR branch updated (GitHub will auto-mark Merged on mirror push)')
+                else:
+                    print('GitHub PR branch not updated (set GH_TOKEN or enable maintainer edits to auto-mark Merged)')
+                if result['merged']:
+                    print('Rebase-merged on Gitea and triggered push mirror sync')
                 return 0
             return pr.check(args.number)
         if args.command == 'objects':

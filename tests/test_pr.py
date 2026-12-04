@@ -57,5 +57,49 @@ class FetchTest(unittest.TestCase):
                 subprocess.run(['rm', '-rf', str(clone.parent)], check=True)
 
 
+class LandHelpersTest(unittest.TestCase):
+    """URL parsing, linear rebase onto main, and force-with-lease push to a contributor's fork."""
+
+    def test_url_helpers(self):
+        self.assertEqual(pr.github_slug('https://github.com/CptBeefheart42/footmen-frenzy.git'),
+                         'CptBeefheart42/footmen-frenzy')
+        self.assertEqual(pr.github_slug('git' + '@github.com:CptBeefheart42/footmen-frenzy'),
+                         'CptBeefheart42/footmen-frenzy')
+        self.assertEqual(pr.gitea_target('ssh://' + 'git' + '@forge.example:222/org/repo.git'),
+                         ('http://forge.example:3000/api/v1', 'org/repo'))
+
+    def test_rebase_and_update_contributor_branch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fork = Path(tmp) / 'fork.git'
+            work = Path(tmp) / 'work'
+            git('init', '--bare', '--quiet', str(fork), cwd=tmp)
+            git('clone', '--quiet', '--no-hardlinks', str(ROOT), str(work), cwd=tmp)
+            parent = git('rev-parse', 'HEAD~1', cwd=ROOT).strip()
+            head = git('rev-parse', 'HEAD', cwd=ROOT).strip()
+            git('checkout', '--quiet', '-B', 'feat/contrib', parent, cwd=work)
+            (work / 'docs' / 'contrib-test.md').write_text('hello\n', encoding='utf-8')
+            git('add', 'docs/contrib-test.md', cwd=work)
+            git('commit', '--quiet', '-m', 'contrib commit', cwd=work)
+            old_sha = git('rev-parse', 'HEAD', cwd=work).strip()
+            git('push', '--quiet', str(fork), 'HEAD:refs/heads/feat/contrib', cwd=work)
+            git('push', '--quiet', str(fork), 'HEAD:refs/pull/9998/head', cwd=work)
+
+            os.environ['FF_GITHUB_REPO'] = str(fork)
+            try:
+                pr.fetch(9998)
+            finally:
+                del os.environ['FF_GITHUB_REPO']
+            clone = pr.folder(9998)
+            try:
+                new_sha = pr.rebase_onto_main(9998, head)
+                self.assertNotEqual(new_sha, old_sha)
+                self.assertEqual(git('rev-parse', 'HEAD^', cwd=clone).strip(), head)
+                pr.update_contributor_branch(clone, str(fork), 'feat/contrib', old_sha)
+                fork_sha = git('rev-parse', 'refs/heads/feat/contrib', cwd=fork).strip()
+                self.assertEqual(fork_sha, new_sha)
+            finally:
+                subprocess.run(['rm', '-rf', str(clone.parent)], check=True)
+
+
 if __name__ == '__main__':
     unittest.main()

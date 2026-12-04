@@ -30,10 +30,13 @@ so.
    on a clear yes.
 5. **Sandbox check.** `ff pr check <N>`: `ff check` on the clone in a container built from this repository's
    Dockerfile, with no network and no secrets. Report the result as it is.
-6. **Into the project's CI** (ask first): push the branch to the maintainers' forge as `pr/<N>`
-   (`git -C build/pr/<N>/repo push <forge remote> HEAD:refs/heads/pr/<N>`) and open a pull request there from
-   `pr/<N>` to `main`. CI runs `ff check` with the project's settings; wait for it and report.
-7. **Finish and merge** (ask first): follow-up fixes are new commits on `pr/<N>`, never a rewrite of the contributor's
-   commits. Merge with a **merge commit**, not squash or rebase: the contributor's commits reach `main` unchanged, so
-   after the mirror push GitHub marks the pull request as merged by itself.
+6. **Into the project's CI** (ask first): run `ff pr land <N>` (needs `GITEA_TOKEN`, and `GH_TOKEN` if updating the
+   contributor's GitHub PR branch). It rebases the PR linearly onto Gitea `main`, pushes the rebased branch back to the
+   contributor's fork when maintainer edits are allowed (so GitHub sees the exact same SHA), pushes `pr/<N>` to Gitea,
+   and opens the Gitea pull request. Wait for CI and report.
+7. **Finish and merge** (ask first): once CI is green, run `ff pr land <N> --merge` (or rebase-merge on Gitea and sync
+   the push mirror). GitHub's `main` ruleset forbids merge commits, so always **rebase-merge** to keep linear history;
+   because step 6 updated the contributor's PR branch to the exact rebased SHA, GitHub marks the pull request as merged
+   by itself once the mirror pushes. (If maintainer edits were disabled, `ff pr land <N> --merge` comments with the
+   landed commit SHA and closes the GitHub PR.)
 8. Tell the maintainer what to write on GitHub (thanks, what was changed on top, or why it was not taken).
