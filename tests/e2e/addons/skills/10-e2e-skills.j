@@ -36,6 +36,7 @@ globals
     integer array FF_SK_lvl
     integer array FF_SK_eff
     integer array FF_SK_mana
+    real array FF_SK_manaBefore
     integer array FF_SK_cd
     string array FF_SK_how
     real array FF_SK_x
@@ -70,7 +71,7 @@ function FF_SK_Measure takes nothing returns nothing
     loop
         exitwhen k >= SK_SLOTS
         if GetExpiredTimer() == FF_SK_measTimer[k] and FF_SK_caster[k] != null then
-            set FF_SK_mana[k] = R2I(100000.0 - GetUnitState(FF_SK_caster[k], UNIT_STATE_MANA) + 0.5)
+            set FF_SK_mana[k] = R2I(FF_SK_manaBefore[k] - GetUnitState(FF_SK_caster[k], UNIT_STATE_MANA) + 0.5)
             set FF_SK_cd[k] = R2I(BlzGetUnitAbilityCooldownRemaining(FF_SK_caster[k], FF_SK_abil[k]) * 100.0 + 0.5)
         endif
         set k = k + 1
@@ -85,6 +86,7 @@ function FF_SK_OnEffect takes nothing returns nothing
         if u == FF_SK_caster[k] and GetSpellAbilityId() == FF_SK_abil[k] and FF_SK_eff[k] == 0 then
             // the engine takes the mana and starts the cooldown after this event (measured: both read 0 here)
             set FF_SK_eff[k] = 1
+            set FF_SK_manaBefore[k] = GetUnitState(u, UNIT_STATE_MANA)
             call TimerStart(FF_SK_measTimer[k], 0.0, false, function FF_SK_Measure)
         endif
         set k = k + 1
@@ -146,6 +148,7 @@ function FF_SK_Cast takes integer k, real dy returns nothing
     endif
     set c = CreateUnit(Player(0), FF_SK_aHero[i], x, y, 0.0)
     set FF_SK_caster[k] = c
+    call SuspendHeroXP(c, true)
     call SetUnitInvulnerable(c, true)
     call BlzSetUnitMaxMana(c, 100000)
     call SetUnitState(c, UNIT_STATE_MANA, 100000.0)
