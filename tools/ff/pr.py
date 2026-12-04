@@ -164,7 +164,7 @@ def open_gitea_pr(api_base: str, repo_slug: str, number: int, title: str, github
         if existing.get('head', {}).get('ref') == f'pr/{number}':
             return existing
     body = (f'Imported from {github_url}/pull/{number} (rebased linearly onto `main`).\n\n'
-            'Merge with **Rebase** once CI is green, then sync the push mirror.')
+            'Merge with **Fast-Forward Only** once CI is green, then sync the push mirror.')
     return api_json(
         f'{api_base}/repos/{repo_slug}/pulls',
         method='POST',
@@ -175,13 +175,13 @@ def open_gitea_pr(api_base: str, repo_slug: str, number: int, title: str, github
 
 
 def merge_gitea_pr(api_base: str, repo_slug: str, pr_number: int, token: str) -> None:
-    """Rebase-merges the Gitea PR (linear history) and triggers the push mirror to GitHub."""
+    """Fast-forward merges the Gitea PR (linear history, no commit rewrite) and triggers the push mirror to GitHub."""
     api_json(
         f'{api_base}/repos/{repo_slug}/pulls/{pr_number}/merge',
         method='POST',
         token=token,
         scheme='token',
-        data={'Do': 'rebase', 'delete_branch_after_merge': True},
+        data={'Do': 'fast-forward-only', 'delete_branch_after_merge': True},
     )
     api_json(f'{api_base}/repos/{repo_slug}/push_mirrors-sync', method='POST', token=token, scheme='token')
 

@@ -34,9 +34,9 @@ so.
    contributor's GitHub PR branch). It rebases the PR linearly onto Gitea `main`, pushes the rebased branch back to the
    contributor's fork when maintainer edits are allowed (so GitHub sees the exact same SHA), pushes `pr/<N>` to Gitea,
    and opens the Gitea pull request. Wait for CI and report.
-7. **Finish and merge** (ask first): once CI is green, run `ff pr land <N> --merge` (or rebase-merge on Gitea and sync
-   the push mirror). GitHub's `main` ruleset forbids merge commits, so always **rebase-merge** to keep linear history;
-   because step 6 updated the contributor's PR branch to the exact rebased SHA, GitHub marks the pull request as merged
-   by itself once the mirror pushes. (If maintainer edits were disabled, `ff pr land <N> --merge` comments with the
-   landed commit SHA and closes the GitHub PR.)
+7. **Finish and merge** (ask first): once CI is green, run `ff pr land <N> --merge` (or fast-forward merge on Gitea and
+   sync the push mirror). GitHub's `main` ruleset forbids merge commits and fast-forward never rewrites the locally
+   rebased commit SHA or committer identity; because step 6 updated the contributor's PR branch to the exact rebased
+   SHA, GitHub marks the pull request as merged by itself once the mirror pushes. (If maintainer edits were disabled,
+   `ff pr land <N> --merge` comments with the landed commit SHA and closes the GitHub PR.)
 8. Tell the maintainer what to write on GitHub (thanks, what was changed on top, or why it was not taken).
