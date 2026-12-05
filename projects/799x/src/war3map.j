@@ -2124,6 +2124,18 @@ integer FFModeStage=0
 boolean FFMode4K=false
 boolean FFModePrivateVote=false
 timer FFModeMenuTimer=null
+integer FFVoteKind=0
+timer FFVoteTimer=null
+trigger FFVoteTrigger=null
+dialog array FFVoteDlg
+button array FFVoteBtnA
+button array FFVoteBtnB
+button array FFVoteBtnC
+integer array FFVoteStep
+integer array FFVotePoolChoice
+integer array FFVoteHeroChoice
+integer array FFVoteColoChoice
+button udg_dlg_btn_colossal_off=null
 integer udg_voting_mode= 0
 timer udg_timer_tech_delay_Captains_4= null
 timer udg_timer_foots_increase= null
@@ -6145,9 +6157,9 @@ function FF_IsStandardPub takes nothing returns boolean
     return udg_mode_pub and not FFR4Pro and not FFMode4K
 endfunction
 
-// Pooling never opens in this game: standard Pub when its unlock time is set to -1 (project.json settings).
+// Pooling never opens in this game: standard Pub when no-pool is active (bot/AFK default or player vote).
 function FFPool_PubClosed takes nothing returns boolean
-    return FF_IsStandardPub() and FF_CFG_POOLING_PUB_OPEN_S < 0
+    return FF_IsStandardPub() and FFR4NoPool
 endfunction
 
 function PBI_Active takes nothing returns boolean
@@ -23972,12 +23984,277 @@ function FFStart_ShowSelection takes nothing returns nothing
     call DialogDisplay(udg_Host,FFStartDialog,true)
 endfunction
 
+function FFMode_IsActiveHuman takes player p returns boolean
+    return p != null and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(p) == MAP_CONTROL_USER
+endfunction
+
+function FFMode_PickHost takes nothing returns player
+    local integer i=0
+    local player p=Player(2)
+    if FFMode_IsActiveHuman(p) then
+        return p
+    endif
+    loop
+        exitwhen i >= 12
+        set p=Player(i)
+        if FFMode_IsActiveHuman(p) then
+            return p
+        endif
+        set i=i + 1
+    endloop
+    set p=null
+    return Player(0)
+endfunction
+
+function FFColo_TimerTitle takes nothing returns string
+    if udg_colossal_max_wave <= 0 then
+        return "Colossal #" + I2S(udg_colossal_wave)
+    endif
+    return "Colossal #" + I2S(udg_colossal_wave) + " / " + I2S(udg_colossal_max_wave)
+endfunction
+
+function FFVote_HideAll takes nothing returns nothing
+    local integer i=1
+    loop
+        exitwhen i > 12
+        if FFVoteDlg[i] != null then
+            call DialogDisplay(ConvertedPlayer(i), FFVoteDlg[i], false)
+        endif
+        set i=i + 1
+    endloop
+endfunction
+
+function FFVote_AllDone takes nothing returns boolean
+    local integer i=1
+    local integer doneStep=2
+    if FFVoteKind == 1 then
+        set doneStep=3
+    endif
+    loop
+        exitwhen i > 12
+        if FFVoteStep[i] > 0 and FFVoteStep[i] < doneStep and FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+            return false
+        endif
+        set i=i + 1
+    endloop
+    return true
+endfunction
+
+function FFVote_ShowPubPool takes integer pn returns nothing
+    call DialogClear(FFVoteDlg[pn])
+    call DialogSetMessage(FFVoteDlg[pn], "Allow Pooling? (10s, tie = No Pool)")
+    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "No Pool (Default)", 0)
+    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "Allow Pooling", 0)
+    set FFVoteBtnC[pn]=null
+    call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
+endfunction
+
+function FFVote_ShowPubHero takes integer pn returns nothing
+    call DialogClear(FFVoteDlg[pn])
+    call DialogSetMessage(FFVoteDlg[pn], "Choose Hero Mode (tie = SD)")
+    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "Single Draft (SD)", 0)
+    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "All Pick (AP)", 0)
+    set FFVoteBtnC[pn]=DialogAddButton(FFVoteDlg[pn], "All Random (AR)", 0)
+    call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
+endfunction
+
+function FFVote_ShowProColo takes integer pn returns nothing
+    call DialogClear(FFVoteDlg[pn])
+    call DialogSetMessage(FFVoteDlg[pn], "Colossal Waves? (10s, tie = 10)")
+    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "10 Waves (Default)", 0)
+    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "5 Waves", 0)
+    set FFVoteBtnC[pn]=null
+    call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
+endfunction
+
+function OD_ApplyBonusTavernGate takes nothing returns nothing
+    local integer i = 1
+    loop
+        exitwhen i > 12
+        call SetPlayerUnitAvailableBJ('hhou', false, ConvertedPlayer(i))
+        set i = i + 1
+    endloop
+endfunction
+
+function FFVote_Finish takes nothing returns nothing
+    local integer kind=FFVoteKind
+    local integer i=1
+    local integer noPoolVotes=0
+    local integer poolVotes=0
+    local integer sdVotes=0
+    local integer apVotes=0
+    local integer arVotes=0
+    local integer votes5=0
+    local integer votes10=0
+    if kind == 0 then
+        return
+    endif
+    set FFVoteKind=0
+    if FFVoteTimer != null then
+        call PauseTimer(FFVoteTimer)
+    endif
+    call FFVote_HideAll()
+    set udg_Host_Picked_A_Game_Mode=true
+    set FFMode4K=false
+    set FFModePrivateVote=false
+    set udg_FFCH_Mode=false
+    set udg_mode_overdrive=false
+    set udg_mode_promode=false
+    set udg_mode_inhouse=false
+    set udg_mode_pub=true
+    set udg_mode_koth=true
+    set udg_colossal_on=true
+    if kind == 1 then
+        loop
+            exitwhen i > 12
+            if FFVotePoolChoice[i] == 1 then
+                set noPoolVotes=noPoolVotes + 1
+            elseif FFVotePoolChoice[i] == 2 then
+                set poolVotes=poolVotes + 1
+            endif
+            if FFVoteHeroChoice[i] == 1 then
+                set sdVotes=sdVotes + 1
+            elseif FFVoteHeroChoice[i] == 2 then
+                set apVotes=apVotes + 1
+            elseif FFVoteHeroChoice[i] == 3 then
+                set arVotes=arVotes + 1
+            endif
+            set i=i + 1
+        endloop
+        set FFR4Pro=false
+        set FFR4NoPool=not (poolVotes > noPoolVotes)
+        set udg_colossal_max_wave=0
+        set udg_game_mode_display[1]=" Pub Mode"
+        if FFR4NoPool then
+            set udg_wmd[10]="|cff00ffffNo Pool:|r |cff00ff00On|r"
+            call DisplayTextToForce(udg_all_players, "|cff32cd32Public Mode: No Pool (" + I2S(noPoolVotes) + " vs " + I2S(poolVotes) + ").|r")
+        else
+            call DisplayTextToForce(udg_all_players, "|cff32cd32Public Mode: Pooling enabled (" + I2S(poolVotes) + " vs " + I2S(noPoolVotes) + ").|r")
+        endif
+        if apVotes > sdVotes and apVotes > arVotes then
+            call EnableTrigger(gg_trg_Start_AP)
+            call ConditionalTriggerExecute(gg_trg_Start_AP)
+        elseif arVotes > sdVotes and arVotes > apVotes then
+            call EnableTrigger(gg_trg_Start_AR)
+            call ConditionalTriggerExecute(gg_trg_Start_AR)
+        else
+            call EnableTrigger(gg_trg_Start_SD)
+            call ConditionalTriggerExecute(gg_trg_Start_SD)
+        endif
+        call ConditionalTriggerExecute(gg_trg_Start_game)
+        call OD_ApplyBonusTavernGate()
+    elseif kind == 2 then
+        loop
+            exitwhen i > 12
+            if FFVoteColoChoice[i] == 5 then
+                set votes5=votes5 + 1
+            elseif FFVoteColoChoice[i] == 10 then
+                set votes10=votes10 + 1
+            endif
+            set i=i + 1
+        endloop
+        set FFR4Pro=true
+        set FFR4NoPool=false
+        if votes5 > votes10 then
+            set udg_colossal_max_wave=5
+        else
+            set udg_colossal_max_wave=10
+        endif
+        set udg_game_mode_display[1]=" Pro Mode"
+        call DisplayTextToForce(udg_all_players, "|cff32cd32Pro Mode: " + I2S(udg_colossal_max_wave) + " colossal waves (" + I2S(votes5) + " for 5, " + I2S(votes10) + " for 10).|r")
+        call EnableTrigger(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_game)
+        call OD_ApplyBonusTavernGate()
+    endif
+endfunction
+
+function FFVote_OnClick takes nothing returns nothing
+    local player p=GetTriggerPlayer()
+    local integer pn=GetConvertedPlayerId(p)
+    local button b=GetClickedButton()
+    if FFVoteKind == 0 or pn < 1 or pn > 12 then
+        set p=null
+        set b=null
+        return
+    endif
+    if FFVoteKind == 1 then
+        if FFVoteStep[pn] == 1 then
+            if b == FFVoteBtnA[pn] then
+                set FFVotePoolChoice[pn]=1
+            elseif b == FFVoteBtnB[pn] then
+                set FFVotePoolChoice[pn]=2
+            else
+                set p=null
+                set b=null
+                return
+            endif
+            set FFVoteStep[pn]=2
+            call FFVote_ShowPubHero(pn)
+        elseif FFVoteStep[pn] == 2 then
+            if b == FFVoteBtnA[pn] then
+                set FFVoteHeroChoice[pn]=1
+            elseif b == FFVoteBtnB[pn] then
+                set FFVoteHeroChoice[pn]=2
+            elseif b == FFVoteBtnC[pn] then
+                set FFVoteHeroChoice[pn]=3
+            else
+                set p=null
+                set b=null
+                return
+            endif
+            set FFVoteStep[pn]=3
+            call DialogDisplay(p, FFVoteDlg[pn], false)
+            if FFVote_AllDone() then
+                call FFVote_Finish()
+            endif
+        endif
+    elseif FFVoteKind == 2 then
+        if FFVoteStep[pn] == 1 then
+            if b == FFVoteBtnA[pn] then
+                set FFVoteColoChoice[pn]=10
+            elseif b == FFVoteBtnB[pn] then
+                set FFVoteColoChoice[pn]=5
+            else
+                set p=null
+                set b=null
+                return
+            endif
+            set FFVoteStep[pn]=2
+            call DialogDisplay(p, FFVoteDlg[pn], false)
+            if FFVote_AllDone() then
+                call FFVote_Finish()
+            endif
+        endif
+    endif
+    set p=null
+    set b=null
+endfunction
+
+function FFVote_EnsureInit takes nothing returns nothing
+    local integer i=1
+    if FFVoteTimer == null then
+        set FFVoteTimer=CreateTimer()
+    endif
+    if FFVoteTrigger == null then
+        set FFVoteTrigger=CreateTrigger()
+        call TriggerAddAction(FFVoteTrigger, function FFVote_OnClick)
+        loop
+            exitwhen i > 12
+            set FFVoteDlg[i]=DialogCreate()
+            call TriggerRegisterDialogEvent(FFVoteTrigger, FFVoteDlg[i])
+            set i=i + 1
+        endloop
+    endif
+endfunction
+
 function FFMode_HideMenus takes nothing returns nothing
     local player p=udg_Host
     local integer pn=GetConvertedPlayerId(p)
     call DialogDisplay(p, udg_dlg_mode[pn], false)
     call DialogDisplay(p, udg_dlg_colossal, false)
     call DialogDisplay(p, udg_dlg_colossal_amount, false)
+    call FFVote_HideAll()
     set p=null
 endfunction
 
@@ -23993,10 +24270,42 @@ function FFMode_Resolve takes nothing returns nothing
     call PauseTimer(udg_Host_AFK_Timer)
 endfunction
 
+function FFVote_Start takes integer kind returns nothing
+    local integer i=1
+    call FFVote_EnsureInit()
+    call FFMode_Resolve()
+    set FFVoteKind=kind
+    loop
+        exitwhen i > 12
+        set FFVoteStep[i]=0
+        set FFVotePoolChoice[i]=0
+        set FFVoteHeroChoice[i]=0
+        set FFVoteColoChoice[i]=0
+        if FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+            set FFVoteStep[i]=1
+            if kind == 1 then
+                call FFVote_ShowPubPool(i)
+            else
+                call FFVote_ShowProColo(i)
+            endif
+        endif
+        set i=i + 1
+    endloop
+    if FFVote_AllDone() then
+        call FFVote_Finish()
+    else
+        call TimerStart(FFVoteTimer, 10.00, false, function FFVote_Finish)
+    endif
+endfunction
+
 function FFMode_ForcePub takes nothing returns nothing
     call FFMode_HideMenus()
     call PauseTimer(udg_Host_AFK_Timer)
     call PauseTimer(udg_timer_voting)
+    if FFVoteTimer != null then
+        call PauseTimer(FFVoteTimer)
+    endif
+    set FFVoteKind=0
     set FFModeStage=0
     set FFR4Pro=false
     set FFR4NoPool=FF_CFG_POOLING_PUB_OPEN_S < 0
@@ -24036,7 +24345,8 @@ endfunction
 function FFMode_ShowPrivateColoAmount takes nothing returns nothing
     local integer i=1
     call DialogClear(udg_dlg_colossal_amount)
-    call DialogSetMessage(udg_dlg_colossal_amount, "How Many Colossals? (1-10)")
+    call DialogSetMessage(udg_dlg_colossal_amount, "How Many Colossals? (10 seconds)")
+    set udg_dlg_btn_colossal_off=DialogAddButton(udg_dlg_colossal_amount, "Colossals Off", 0)
     loop
         exitwhen i > 10
         set udg_colossal_wave_steps[i]=i
@@ -24161,8 +24471,8 @@ function Trig_MODE_GUI_show_Func008C takes nothing returns boolean
 endfunction
 
 function Trig_MODE_GUI_show_Actions takes nothing returns nothing
-    local player p=Player(0)
-    local integer pn=1
+    local player p=FFMode_PickHost()
+    local integer pn=GetConvertedPlayerId(p)
     set udg_Host=p
     call FFStart_ClearSelectors()
     call FFR4_LockPooling()
@@ -24180,10 +24490,10 @@ function Trig_MODE_GUI_show_Actions takes nothing returns nothing
     // RC6BOT HOST END
     call DialogClear(udg_dlg_mode[pn])
     call DialogSetMessage(udg_dlg_mode[pn], "Choose Game Type (10 seconds)")
-    set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn], "Pub Mode", 0)
-    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Pro Mode", 0)
-    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Custom Mode", 0)
-    set udg_dlg_btn_mode_04[pn]=DialogAddButton(udg_dlg_mode[pn], "Debug Mode", 0)
+    set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn], "Public", 0)
+    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Pro", 0)
+    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Private / Tournament", 0)
+    set udg_dlg_btn_mode_04[pn]=null
     call DialogDisplay(p, udg_dlg_mode[pn], true)
     call FFMode_BeginCountdown(1)
     set p=null
@@ -24233,9 +24543,9 @@ endfunction
 
 function Trig_MODE_GUI_execute_Actions takes nothing returns nothing
     local player p=GetTriggerPlayer()
-    local integer pn=1
+    local integer pn=GetConvertedPlayerId(p)
     local button clicked=GetClickedButton()
-    if p != Player(0) then
+    if p != udg_Host then
         set clicked=null
         set p=null
         return
@@ -24244,21 +24554,13 @@ function Trig_MODE_GUI_execute_Actions takes nothing returns nothing
     set udg_mode_set_by_host=true
     set udg_game_mode_display[2]=" Host"
     if FFModeStage == 1 then
-        if clicked == udg_dlg_btn_mode_01[pn] or clicked == udg_dlg_btn_mode_02[pn] then
-            set FFR4Pro=clicked == udg_dlg_btn_mode_02[pn]
-            set FFR4NoPool=not FFR4Pro and FF_CFG_POOLING_PUB_OPEN_S < 0
-            call FFMode_Resolve()
-            call ConditionalTriggerExecute(gg_trg_MODE_set_pub_game_default)
-        elseif clicked == udg_dlg_btn_mode_04[pn] then
-            call FFMode_Resolve()
-            set FFR4Pro=false
-            set FFR4NoPool=true
-            call EnableTrigger(gg_trg_debugmode)
-            call ConditionalTriggerExecute(gg_trg_debugmode)
+        if clicked == udg_dlg_btn_mode_01[pn] then
+            call FFVote_Start(1)
+        elseif clicked == udg_dlg_btn_mode_02[pn] then
+            call FFVote_Start(2)
         elseif clicked == udg_dlg_btn_mode_03[pn] then
-            call PauseTimer(udg_Host_AFK_Timer)
-            set FFModeStage=0
-            call TimerStart(FFModeMenuTimer, 0.01, false, function FFMode_ShowCustomMenu)
+            call FFMode_Resolve()
+            call ConditionalTriggerExecute(gg_trg_MODE_set_inhouse)
         endif
     elseif FFModeStage == 2 then
         if clicked == udg_dlg_btn_mode_01[pn] then
@@ -24290,15 +24592,6 @@ function InitTrig_MODE_GUI_execute takes nothing returns nothing
     call TriggerAddAction(gg_trg_MODE_GUI_execute, function Trig_MODE_GUI_execute_Actions)
 endfunction
 
-function OD_ApplyBonusTavernGate takes nothing returns nothing
-    local integer i = 1
-    loop
-        exitwhen i > 12
-        call SetPlayerUnitAvailableBJ('hhou', false, ConvertedPlayer(i))
-        set i = i + 1
-    endloop
-endfunction
-
 function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
     set udg_Host_Picked_A_Game_Mode=true
     //                                                                                                                                     
@@ -24321,7 +24614,11 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
     //   
     // ENABLE DEFAULT PUB MODES & COLOSSAL
     set udg_colossal_on=true
-    set udg_colossal_max_wave=10
+    if FFR4Pro then
+        set udg_colossal_max_wave=10
+    else
+        set udg_colossal_max_wave=0
+    endif
     //   
     call EnableTrigger(gg_trg_Start_SD)
     call ConditionalTriggerExecute(gg_trg_Start_SD)
@@ -24470,17 +24767,30 @@ function Trig_MODE_colossal_amount_GUI_execute_Actions takes nothing returns not
         set clicked=null
         return
     endif
-    loop
-        exitwhen i > 10
-        if clicked == udg_dlg_btn_colossal_amount[i] then
-            set udg_colossal_max_wave=i
-            set chosen=true
-            call DisplayTextToForce(udg_all_players, I2S(udg_colossal_max_wave) + " colossals selected.")
-        endif
-        set i=i + 1
-    endloop
+    if clicked == udg_dlg_btn_colossal_off then
+        set udg_colossal_on=false
+        set udg_colossal_max_wave=0
+        set udg_wmd[2]="|cff00ffffColossals:|r |cffff0000Off|r"
+        set chosen=true
+        call DisplayTextToForce(udg_all_players, "Colossals turned off.")
+    else
+        loop
+            exitwhen i > 10
+            if clicked == udg_dlg_btn_colossal_amount[i] then
+                set udg_colossal_on=true
+                set udg_colossal_max_wave=i
+                set udg_wmd[2]="|cff00ffffColossals:|r |cff00ff00On|r"
+                set chosen=true
+                call DisplayTextToForce(udg_all_players, I2S(udg_colossal_max_wave) + " colossals selected.")
+            endif
+            set i=i + 1
+        endloop
+    endif
     if chosen then
-        call FFMode_StartPrivateVote()
+        call FFMode_Resolve()
+        call EnableTrigger(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_game)
     endif
     set clicked=null
 endfunction
@@ -28325,7 +28635,7 @@ function Trig_Start_game_Actions takes nothing returns nothing
         call ConditionalTriggerExecute(gg_trg_colossal_variables)
         set udg_wmd[2]=( "|cff00ffffColossals:|r |cff00ff00On|r" )
         call StartTimerBJ(udg_timer_colossal, false, udg_t_colossal_initial)
-        call CreateTimerDialogBJ(udg_timer_colossal, ( "Colossal #" + ( I2S(udg_colossal_wave) + ( " / " + I2S(udg_colossal_max_wave) ) ) ))
+        call CreateTimerDialogBJ(udg_timer_colossal, FFColo_TimerTitle())
         set udg_timer_window_colossal=GetLastCreatedTimerDialogBJ()
     else
         call DoNothing()
@@ -28406,8 +28716,10 @@ function Trig_Start_game_Actions takes nothing returns nothing
             set udg_t_trading=3.00
         elseif FFR4Pro then
             set udg_t_trading=I2R(FF_CFG_POOLING_PRO_OPEN_S)
-        else
+        elseif FF_CFG_POOLING_PUB_OPEN_S >= 0 then
             set udg_t_trading=I2R(FF_CFG_POOLING_PUB_OPEN_S)
+        else
+            set udg_t_trading=I2R(FF_CFG_POOLING_PUB_VOTED_OPEN_S)
         endif
         if not FFPool_PubClosed() and not FFR4NoPool then
             call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
@@ -33470,10 +33782,7 @@ function Trig_colossal_spawn_Func028Func005C takes nothing returns boolean
 endfunction
 
 function Trig_colossal_spawn_Func028C takes nothing returns boolean
-    if ( not ( udg_colossal_wave < udg_colossal_max_wave ) ) then
-        return false
-    endif
-    return true
+    return udg_colossal_max_wave <= 0 or udg_colossal_wave < udg_colossal_max_wave
 endfunction
 
 // Per-spawn XP levels; base-pack targets exclude the separate center boss.
@@ -33790,7 +34099,7 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
             call DoNothing()
         endif
         call StartTimerBJ(udg_timer_colossal, false, udg_t_colossal_reoccuring)
-        call CreateTimerDialogBJ(udg_timer_colossal, ( "Colossal #" + ( I2S(udg_colossal_wave) + ( " / " + I2S(udg_colossal_max_wave) ) ) ))
+        call CreateTimerDialogBJ(udg_timer_colossal, FFColo_TimerTitle())
         set udg_timer_window_colossal=GetLastCreatedTimerDialogBJ()
         call TimerDialogDisplayBJ(true, udg_timer_window_colossal)
     else

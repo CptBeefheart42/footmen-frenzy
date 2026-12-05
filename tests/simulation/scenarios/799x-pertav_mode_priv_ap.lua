@@ -1,10 +1,7 @@
--- In-house All Pick with per-player taverns: every player's own draft tavern offers the All Pick heroes.
+-- Public All Pick with per-player taverns: every player's own draft tavern offers the All Pick heroes.
 local M = require("modes")
 M.boot()
-M.pick("inhouse")
-M.declineColossals()
-M.vote(1, "AP")
-M.untilStarted(15)
+M.startPub(false, "AP")
 
 M.checkPlayerTaverns("AP", { 1, 2, 4 })
 T.check("All Pick: a hero bought at the own tavern stays on offer for the ally", function()
@@ -16,4 +13,4 @@ T.check("All Pick: a hero bought at the own tavern stays on offer for the ally",
 end)
 T.advance(20)
 T.flush()
-M.checkModes({ sel = 2, inhouse = 1 })
+M.checkModes({ sel = 2, pub = 1 })
