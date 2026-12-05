@@ -6150,21 +6150,62 @@ function FFPool_PubClosed takes nothing returns boolean
     return FF_IsStandardPub() and FF_CFG_POOLING_PUB_OPEN_S < 0
 endfunction
 
+function PBI_Active takes nothing returns boolean
+    return FFPool_PubClosed() or FFR4NoPool
+endfunction
+
+function PBI_ItemAllowed takes unit carrier, item whichItem returns boolean
+    local integer owner
+    if not PBI_Active() or carrier == null or whichItem == null then
+        return true
+    endif
+    set owner = GetItemUserData(whichItem)
+    return owner == 0 or owner == GetPlayerId(GetOwningPlayer(carrier)) + 1
+endfunction
+
 function PBI_Allowed takes nothing returns boolean
-    local integer owner = GetItemUserData(GetManipulatedItem())
-    return owner == 0 or owner == GetPlayerId(GetOwningPlayer(GetTriggerUnit())) + 1
+    return PBI_ItemAllowed(GetTriggerUnit(), GetManipulatedItem())
+endfunction
+
+function PBI_BindOwner takes player p, item whichItem returns nothing
+    local integer pid
+    if not PBI_Active() or p == null or whichItem == null or GetItemTypeId(whichItem) == 0 then
+        return
+    endif
+    set pid = GetPlayerId(p)
+    if pid >= 0 and pid < 12 and GetItemUserData(whichItem) == 0 then
+        call SetItemUserData(whichItem, pid + 1)
+    endif
 endfunction
 
 function PBI_Bind takes unit carrier, item whichItem returns nothing
-    if whichItem != null and GetItemTypeId(whichItem) != 0 and not IsItemPowerup(whichItem) and IsUnitType(carrier, UNIT_TYPE_HERO) and not IsUnitIllusion(carrier) and GetItemUserData(whichItem) == 0 then
-        call SetItemUserData(whichItem, GetPlayerId(GetOwningPlayer(carrier)) + 1)
+    if carrier != null and not IsUnitIllusion(carrier) then
+        call PBI_BindOwner(GetOwningPlayer(carrier), whichItem)
     endif
+endfunction
+
+function PBI_OnTargetOrder takes nothing returns nothing
+    local unit u = GetTriggerUnit()
+    local item target = GetOrderTargetItem()
+    if target != null and not PBI_ItemAllowed(u, target) then
+        call PauseUnit(u, true)
+        call IssueImmediateOrder(u, "stop")
+        call PauseUnit(u, false)
+        call DisplayTimedTextToPlayer(GetOwningPlayer(u), 0.0, 0.0, 3.0, "|cffffcc00This item is bound to " + GetPlayerName(Player(GetItemUserData(target) - 1)) + ".|r")
+    endif
+    set target = null
+    set u = null
 endfunction
 
 function PBI_OnPickup takes nothing returns nothing
     local unit carrier = GetTriggerUnit()
     local item picked = GetManipulatedItem()
-    if not PBI_Allowed() then
+    if not PBI_Active() then
+        set picked = null
+        set carrier = null
+        return
+    endif
+    if not PBI_ItemAllowed(carrier, picked) then
         call UnitRemoveItem(carrier, picked)
         call DisplayTimedTextToPlayer(GetOwningPlayer(carrier), 0.0, 0.0, 3.0, "|cffffcc00This item is bound to " + GetPlayerName(Player(GetItemUserData(picked) - 1)) + ".|r")
     else
@@ -6177,8 +6218,8 @@ endfunction
 function PBI_OnPurchase takes nothing returns nothing
     local item purchased = GetSoldItem()
     local unit buyer = GetBuyingUnit()
-    if FF_IsStandardPub() and buyer != null and purchased != null and not IsItemPowerup(purchased) then
-        call SetItemUserData(purchased, GetPlayerId(GetOwningPlayer(buyer)) + 1)
+    if PBI_Active() and buyer != null and purchased != null then
+        call PBI_BindOwner(GetOwningPlayer(buyer), purchased)
     endif
     set purchased = null
     set buyer = null
@@ -6203,6 +6244,7 @@ function PBI_Init takes nothing returns nothing
     local trigger pickup = CreateTrigger()
     local trigger pawn = CreateTrigger()
     local trigger purchase = CreateTrigger()
+    local trigger order = CreateTrigger()
     local integer index = 0
     local group existing = CreateGroup()
     local rect bounds = GetWorldBounds()
@@ -6211,12 +6253,15 @@ function PBI_Init takes nothing returns nothing
         call TriggerRegisterPlayerUnitEvent(pickup, Player(index), EVENT_PLAYER_UNIT_PICKUP_ITEM, null)
         call TriggerRegisterPlayerUnitEvent(purchase, Player(index), EVENT_PLAYER_UNIT_SELL_ITEM, null)
         call TriggerRegisterPlayerUnitEvent(pawn, Player(index), EVENT_PLAYER_UNIT_PAWN_ITEM, null)
+        call TriggerRegisterPlayerUnitEvent(order, Player(index), EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER, null)
         set index = index + 1
     endloop
     call TriggerAddAction(pickup, function PBI_OnPickup)
     call TriggerAddAction(purchase, function PBI_OnPurchase)
-    set purchase = null
     call TriggerAddAction(pawn, function PBI_OnPawn)
+    call TriggerAddAction(order, function PBI_OnTargetOrder)
+    set purchase = null
+    set order = null
     call GroupEnumUnitsInRect(existing, bounds, null)
     call ForGroup(existing, function PBI_BindInventory)
     call DestroyGroup(existing)
@@ -28741,7 +28786,7 @@ function FF_GiveRandomBoots takes unit hero returns nothing
         endif
         set slot = slot - 1
     endloop
-    call CreateItem('bspd', GetUnitX(hero), GetUnitY(hero))
+    call PBI_BindOwner(GetOwningPlayer(hero), CreateItem('bspd', GetUnitX(hero), GetUnitY(hero)))
 endfunction
 
 function FFRandom_Sold takes nothing returns nothing
@@ -51210,6 +51255,7 @@ function Trig_ITEM_packhorse_buy_Actions takes nothing returns nothing
         call ItemLimit_WarnOwner(GetOwningPlayer(udg_temp_unit), "TRIGSTR_11286")
         call RemoveItem(udg_temp_item)
         call CreateItemLoc('tkno', udg_temp_point_caster)
+        call PBI_BindOwner(GetOwningPlayer(udg_temp_unit), GetLastCreatedItem())
     else
         call DoNothing()
     endif
@@ -51218,6 +51264,7 @@ function Trig_ITEM_packhorse_buy_Actions takes nothing returns nothing
         call ItemLimit_WarnOwner(GetOwningPlayer(udg_temp_unit), "TRIGSTR_10346")
         call RemoveItem(udg_temp_item)
         call CreateItemLoc('stel', udg_temp_point_caster)
+        call PBI_BindOwner(GetOwningPlayer(udg_temp_unit), GetLastCreatedItem())
     else
         call DoNothing()
     endif
@@ -51226,6 +51273,7 @@ function Trig_ITEM_packhorse_buy_Actions takes nothing returns nothing
         call ItemLimit_WarnOwner(GetOwningPlayer(udg_temp_unit), "TRIGSTR_708")
         call RemoveItem(udg_temp_item)
         call CreateItemLoc('tgxp', udg_temp_point_caster)
+        call PBI_BindOwner(GetOwningPlayer(udg_temp_unit), GetLastCreatedItem())
     else
         call DoNothing()
     endif
