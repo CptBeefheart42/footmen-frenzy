@@ -101,5 +101,37 @@ class LandHelpersTest(unittest.TestCase):
                 subprocess.run(['rm', '-rf', str(clone.parent)], check=True)
 
 
+class PrePushMirrorGuardTest(unittest.TestCase):
+    """The pre-push hook blocks direct pushes to the public GitHub mirror."""
+
+    def _run_hook(self, remote, url):
+        hook = ROOT / '.githooks' / 'pre-push'
+        return subprocess.run([sys.executable, str(hook), remote, url],
+                              input='', capture_output=True, text=True, check=False)
+
+    def test_blocks_direct_mirror_urls(self):
+        urls = (
+            'https://github.com/CptBeefheart42/footmen-frenzy.git',
+            'https://github.com/CptBeefheart42/footmen-frenzy',
+            'https://github.com/cptbeefheart42/footmen-frenzy/',
+            'git' + '@github.com:CptBeefheart42/footmen-frenzy.git',
+            'ssh://' + 'git' + '@github.com/CptBeefheart42/footmen-frenzy.git',
+        )
+        for url in urls:
+            res = self._run_hook('github', url)
+            self.assertNotEqual(res.returncode, 0, url)
+            self.assertIn('push mirror', res.stdout)
+
+    def test_allows_fork_and_forge_urls(self):
+        urls = (
+            'https://github.com/NorthStarEnergy/footmen-frenzy-contributions.git',
+            'https://github.com/CptBeefheart42/footmen-frenzy-fork.git',
+            'ssh://' + 'git' + '@forge.example:222/org/repo.git',
+        )
+        for url in urls:
+            res = self._run_hook('origin', url)
+            self.assertEqual(res.returncode, 0, (url, res.stdout, res.stderr))
+
+
 if __name__ == '__main__':
     unittest.main()

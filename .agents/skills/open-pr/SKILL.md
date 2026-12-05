@@ -16,7 +16,9 @@ description: Open a pull request for the current branch on GitHub (from the pers
 4. **Ask before sending.** Show the person the title and body (template: `.github/pull_request_template.md`: what
    changes in the game, how it was tested including the short test-run proof or unavailable-setup note, whether it was
    played, which AI tool helped) and the branch name. Push and
-   open only after a clear yes: `git push -u origin <branch>` (`origin` is the person's fork) then
+   open only after a clear yes: `git push -u origin <branch>` — never push directly to
+   `CptBeefheart42/footmen-frenzy` (it is a push mirror that prunes unmirrored branches; contributors push to their fork
+   `origin` and maintainers push to the maintainers' forge `origin`, which mirrors the branch to GitHub). Then
    `gh pr create --repo CptBeefheart42/footmen-frenzy --draft --fill-first` with that body.
    A practice or unfinished change stays a draft.
 5. If `gh` is not logged in, ask the person to run `gh auth login` themselves; never ask for a token in the chat.

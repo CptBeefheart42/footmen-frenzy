@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Before every push (ff setup turns this hook on): no commit about to be pushed names a private word from
-ff.local.json as its author or committer, since commits are published with every name and address they carry."""
+"""Before every push (ff setup turns this hook on): refuses direct pushes to the public GitHub mirror, and refuses
+commits that name a private word from ff.local.json as author or committer."""
+import re
 import sys
 from pathlib import Path
 
@@ -9,7 +10,13 @@ sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
 import leaks  # noqa: E402
 
 ZERO = '0' * 40
+MIRROR_RE = re.compile(r'github\.com[:/]cptbeefheart42/footmen-frenzy(?:\.git)?/?$', re.IGNORECASE)
 remote = sys.argv[1] if len(sys.argv) > 1 else ''
+remote_url = sys.argv[2] if len(sys.argv) > 2 else remote
+if MIRROR_RE.search(remote_url):
+    print('pre-push: CptBeefheart42/footmen-frenzy is a public push mirror; branches pushed directly there are pruned '
+          'on the next mirror sync.\nPush to origin instead (your fork, or the maintainers\' forge).')
+    sys.exit(1)
 found = []
 for line in sys.stdin:
     local_ref, local_sha, remote_ref, remote_sha = line.split()
