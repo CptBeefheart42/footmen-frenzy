@@ -1037,7 +1037,61 @@ def check_towerfire(run, bot):
                orders.get("friendly_attack"), "0")
 
 
-SCENARIOS = {"afk": check_afk, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "solo": check_solo, "solo-observer": check_solo_observer,
+def check_nopool(run, bot):
+    """Pub no-pool (pub_open_s = -1): pooling locked and every item-sharing bypass blocked in real WC3 3.0."""
+    steps = {r.get("step"): r for r in run.rec("np")}
+    state = steps.get("state", {})
+    run.eq("no-pool Pub: PBI active, pooling disabled, Allies menu locked",
+           (state.get("pbi"), state.get("pool"), state.get("locked")), ("1", "0", "1"))
+    hd = steps.get("herodrop", {})
+    run.eq("hero drop: bound to slot 1, ally smart-order and forced pickup blocked, owner can pick up",
+           (hd.get("ud"), hd.get("h2"), hd.get("h2force"), hd.get("h1")), ("1", "0", "0", "1"))
+    pr = steps.get("packrecipe", {})
+    run.eq("packhorse recipe combine: combined I012 bound to slot 1, ally blocked, owner can pick up",
+           (pr.get("ud"), pr.get("h2"), pr.get("h2force"), pr.get("h1")), ("1", "0", "0", "1"))
+    ps = steps.get("pack_stel", {})
+    run.eq("packhorse buy stel: recreated ground item bound to slot 1, ally blocked",
+           (ps.get("ud"), ps.get("h2")), ("1", "0"))
+    pk = steps.get("pack_tkno", {})
+    run.eq("packhorse buy tkno: recreated ground tome bound to slot 1, ally hero level unchanged",
+           (pk.get("ud"), pk.get("lvl1") == pk.get("lvl0") and pk.get("lvl0") is not None), ("1", True))
+    pg = steps.get("pack_tgxp", {})
+    run.eq("packhorse buy tgxp: recreated ground powerup bound to slot 1, ally hero XP unchanged",
+           (pg.get("ud"), pg.get("xp1") == pg.get("xp0") and pg.get("xp0") is not None), ("1", True))
+    pw = steps.get("powerup", {})
+    run.eq("ground powerup (manh): bound to slot 1, ally max HP unchanged",
+           (pw.get("ud"), pw.get("hp1") == pw.get("hp0") and pw.get("hp0") is not None), ("1", True))
+    fi = steps.get("fullinv", {})
+    if fi.get("sold") == "0":
+        run.check("full-inventory shop purchase: WC3 refuses the sale (nothing dropped on ground)", True)
+    else:
+        run.eq("full-inventory shop purchase: ground item bound to slot 1, ally blocked",
+               (fi.get("ud"), fi.get("h2")), ("1", "0"))
+    st = steps.get("stack", {})
+    run.eq("charge-stacking consumable (hslv): bound to slot 1, ally charges unchanged and item rejected",
+           (st.get("ud"), st.get("ch1") == st.get("ch0") and st.get("ch0") is not None, st.get("h2")), ("1", True, "0"))
+    bt = steps.get("boots", {})
+    run.eq("random boots overflow: ground bspd bound to slot 1, ally blocked",
+           (bt.get("ud"), bt.get("h2")), ("1", "0"))
+
+
+def check_pool_items(run, bot):
+    """Pooling-allowed Pub (pub_open_s = 230): item sharing works freely, and runtime FFR4NoPool toggle locks it."""
+    steps = {r.get("step"): r for r in run.rec("pi")}
+    run.eq("pooling-allowed Pub: PBI is inactive", steps.get("state", {}).get("pbi"), "0")
+    hd = steps.get("herodrop", {})
+    run.eq("pooling-allowed Pub: ally picks up dropped hero item", (hd.get("ud"), hd.get("h2")), ("0", "1"))
+    pr = steps.get("packrecipe", {})
+    run.eq("pooling-allowed Pub: ally picks up packhorse combined item", (pr.get("ud"), pr.get("h2")), ("0", "1"))
+    pw = steps.get("powerup", {})
+    run.check("pooling-allowed Pub: ally consumes ground powerup (tgxp) and gains XP",
+              pw.get("xp0") is not None and as_int(pw.get("xp1")) > as_int(pw.get("xp0")), f"{pw}")
+    tg = steps.get("toggle", {})
+    run.eq("runtime toggle (FFR4NoPool = true): PBI activates, pooling locks, ally pickup blocked",
+           (tg.get("pbi"), tg.get("pool"), tg.get("ud"), tg.get("h2")), ("1", "0", "1", "0"))
+
+
+SCENARIOS = {"afk": check_afk, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
 
 
