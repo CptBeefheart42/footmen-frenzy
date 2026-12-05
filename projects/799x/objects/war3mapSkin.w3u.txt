@@ -7522,14 +7522,14 @@ uabs string = "Awh6"                    # Normal Skin
 
 [ows2 : osp2]
 unsf string = " (Level 3)"              # Name - Editor Suffix
-uabs string = "Aspo,ACmi" @base         # Normal Skin
+uabs string = "A0IF,ACmi" @base         # Normal Skin
 
 [ows3 : osp3]
 end = base
 unsf string = " (Level 4)"              # Name - Editor Suffix
-uabs string = "Aspo,ACmi"               # Normal Skin
+uabs string = "A0IX,ACmi"               # Normal Skin
 
 [ows4 : osp4]
 end = base
 unsf string = " (Level 5&6)"            # Name - Editor Suffix
-uabs string = "Aspo,ACmi"               # Normal Skin
+uabs string = "A0IY,ACmi"               # Normal Skin
