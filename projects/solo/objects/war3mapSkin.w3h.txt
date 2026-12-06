@@ -632,3 +632,7 @@ fnam string = "Blood Mark"                # Name (Editor Only)
 ftat string = "Abilities\\Spells\\Undead\\DeathandDecay\\DeathandDecayTarget.mdl"  # Target
 ftip string = "Blood Mark"                # Tooltip
 fube string = "This unit has been Blood Marked"  # Tooltip - Extended
+[B02B : Bbsk]
+ftip string = "Charge"           # Tooltip
+fart string = "ReplaceableTextures\\CommandButtons\\BTNArcaniteMelee.blp" # Icon
+fube string = "This unit is charging, it will move faster"           # Tooltip - Extended

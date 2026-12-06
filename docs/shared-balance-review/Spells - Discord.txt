@@ -1,0 +1,154 @@
+**Spells · shared balance test**
+• KEEP · Chain Lightning damage at ranks 4/5/6 stays 275/350/580.
+• 799W War Stomp [A003] deals 80/100/145/175/225/275 damage. The proposed 70/90 curve was dropped.
+• 799X / Solo Foots / FFA Foots · Breath of Frost [A046] · burn damage per second · ranks 5/6 · 21 / 21 → 0 / 0
+• 799X / Solo Foots / FFA Foots · Breath of Frost [A046] · damage per target · ranks 1/2/3/4/5/6 · 85 / 135 / 200 / 275 / 350 / 575 → 80 / 125 / 190 / 250 / 325 / 565
+• 799X / Solo Foots / FFA Foots · Chaotic Frost [A04A] · damage · ranks 1/2/3/4/5/6 · 80 / 145 / 220 / 280 / 375 / 550 → 75 / 140 / 210 / 260 / 320 / 510
+• 799X / Solo Foots / FFA Foots · A05Q [A05Q] · cooldown (s) · ranks 5/6 · 6 / 6 → 0 / 0
+• 799X / Solo Foots / FFA Foots · A05Q [A05Q] · mana cost · ranks 5/6 · 90 / 90 → 0 / 0
+• 799X / Solo Foots / FFA Foots · Water Blast [A05X] · damage per target · ranks 5/6 · 330 / 600 → 320 / 570
+• 799X / Solo Foots / FFA Foots · Water Blast [A05X] · travel distance · ranks 4/5 · 825 / 850 → 800 / 800
+• 799X / Solo Foots / FFA Foots · Tornado Stomp [A05Z] · damage · ranks 1/2/3 · 400 / 600 / 800 → 350 / 550 / 750
+• 799X · A07W [A07W] · cooldown (s) · ranks 5/6 · 6 / 6 → 0 / 0
+• 799X · A07W [A07W] · mana cost · ranks 5/6 · 90 / 90 → 0 / 0
+• 799X / Solo Foots / FFA Foots · Forked Lightning (alternate) [A07Z] · damage per target · ranks 1/2 · 100 / 170 → 90 / 150
+• 799X / Solo Foots / FFA Foots · A083 [A083] · cooldown (s) · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X / Solo Foots / FFA Foots · A083 [A083] · mana cost · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X / Solo Foots / FFA Foots · A08F [A08F] · cooldown (s) · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X / Solo Foots / FFA Foots · A08F [A08F] · mana cost · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X · A0DM [A0DM] · cooldown (s) · ranks 5/6 · 6 / 6 → 0 / 0
+
+**Spells · shared balance test** (continued)
+• 799X · A0DM [A0DM] · mana cost · ranks 5/6 · 90 / 90 → 0 / 0
+• 799X · A0G6 [A0G6] · cooldown (s) · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X · A0G6 [A0G6] · mana cost · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X / Solo Foots / FFA Foots · Breath of Fire (three ranks) [A0H4] · damage per target · ranks 1/2/3 · 125 / 150 / 200 → 100 / 125 / 175
+• 799X / Solo Foots / FFA Foots · A0LR [A0LR] · cooldown (s) · ranks 5/6 · 6 / 6 → 0 / 0
+• 799X / Solo Foots / FFA Foots · A0LR [A0LR] · mana cost · ranks 5/6 · 90 / 90 → 0 / 0
+• 799X · A0NC [A0NC] · damage · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X · A0NC [A0NC] · cooldown (s) · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X · A0NC [A0NC] · mana cost · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X · A0OG [A0OG] · cooldown (s) · ranks 5/6 · 6 / 6 → 0 / 0
+• 799X · A0OG [A0OG] · mana cost · ranks 5/6 · 90 / 90 → 0 / 0
+• 799X / Solo Foots / FFA Foots · A0RF [A0RF] · cooldown (s) · ranks 5/6 · 6 / 6 → 0 / 0
+• 799X / Solo Foots / FFA Foots · A0RF [A0RF] · mana cost · ranks 5/6 · 90 / 90 → 0 / 0
+• 799X · A0U5 [A0U5] · cooldown (s) · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X · A0U5 [A0U5] · mana cost · ranks 5/6 · inherited / inherited → 0 / 0
+• 799X / Solo Foots / FFA Foots · Monsoon [A0U6] · damage per wave · ranks 1/2/3 · 42 / 62 / 75 → 45 / 70 / 85
+• 799X / Solo Foots / FFA Foots · Breath of Fire [ANbf] · burn damage per second · ranks 1/2/3 · 10 / 20 / 22 → 7 / 14 / 21
+• 799X / Solo Foots / FFA Foots · Breath of Fire [ANbf] · damage per target · ranks 1/2/3/4/5/6 · 85 / 135 / 190 / 250 / 325 / 570 → 65 / 125 / 170 / 200 / 250 / 550
+• 799X / Solo Foots / FFA Foots · Breath of Fire [ANbf] · maximum total damage · ranks 1/2/3/4/5/6 · 1200 / 1800 / 2750 / 3800 / 5000 / 8000 → 1000 / 1600 / 2500 / 3400 / 4500 / 7500
+
+**Spells · shared balance test** (continued)
+• 799X / Solo Foots / FFA Foots · Forked Lightning [ANfl] · damage per target · ranks 1/2/3/4/5 · 110 / 175 / inherited / 300 / 360 → 90 / 160 / 225 / 290 / 350
+• 799X / Solo Foots / FFA Foots · Forked Lightning [ANfl] · maximum targets · ranks 1/2/3/4/5/6 · 7 / 8 / 9 / 10 / 12 / 15 → 6 / 6 / 7 / 8 / 8 / 12
+• 799X / Solo Foots / FFA Foots · Forked Lightning [ANfl] · mana cost · ranks 1/2/3 · 100 / 100 / inherited → 120 / 120 / 125
+• 799X / Solo Foots / FFA Foots · War Stomp (creep) [Awrg] · cooldown (s) · ranks 1 · 10 → 7
+• 799X / Solo Foots / FFA Foots · War Stomp (creep) [Awrg] · hero stun (s) · ranks 1 · 2.5 → 3
+• 799X / Solo Foots / FFA Foots · War Stomp (creep) [Awrg] · mana cost · ranks 1 · 350 → 125
+• Solo Foots / FFA Foots · A06S [A06S] · Damage Bonus · ranks 1 · inherited → 7
+• Solo Foots / FFA Foots · Ensnare [A075] · unit stun (s) · ranks 1 · 4 → 3
+• Solo Foots / FFA Foots · Ensnare [A075] · Missile Speed · ranks 0 · inherited → 1300
+• Solo Foots / FFA Foots · Ensnare [A075] · cast range · ranks 1 · 700 → 600
+• Solo Foots / FFA Foots · Charge [A0D9] · Check Dependencies · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · Charge [A0D9] · unit stun (s) · ranks 1 · 10 → 5
+• Solo Foots / FFA Foots · Charge [A0D9] · hero stun (s) · ranks 1 · 10 → 5
+• Solo Foots / FFA Foots · Charge [A0D9] · Movement Speed Increase · ranks 1 · inherited → 0.5
+• Solo Foots / FFA Foots · Charge [A0D9] · Attack Speed Increase · ranks 1 · inherited → 0.1
+• Solo Foots / FFA Foots · Charge [A0D9] · Damage Taken Increase · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · A0DM [A0DM] · damage · ranks 4/5/6 · 250 / 325 / 550 → 240 / 300 / 540
+• Solo Foots · A0DM [A0DM] · radius · ranks 4/5 · 300 / 325 → 325 / 335
+
+**Spells · shared balance test** (continued)
+• Solo Foots / FFA Foots · A0DM [A0DM] · unit stun (s) · ranks 1/2/3/4/5 · 0.75 / 1 / 1.25 / 1.5 / 1.75 → 0.5 / 0.75 / 1 / 1.25 / 1.5
+• Solo Foots / FFA Foots · A0DM [A0DM] · hero stun (s) · ranks 1/2/3/4/5 · 0.75 / 1 / 1.25 / 1.5 / 1.75 → 0.5 / 0.75 / 1 / 1.25 / 1.5
+• Solo Foots / FFA Foots · Burning Arrows [A0GM] · Damage Bonus · ranks 1 · 4 → 10
+• Solo Foots / FFA Foots · Burning Arrows [A0GM] · mana cost · ranks 1 · inherited → 7
+• Solo Foots / FFA Foots · Burning Arrows [A0GM] · Missile Speed · ranks 0 · 1600 → 1900
+• Solo Foots · Frenzy [AKfz] · Attack Speed Increase (%) · ranks 1 · inherited → 0.5
+• Solo Foots · Frenzy [AKfz] · Button Position - Normal (X) · ranks 0 · inherited → 0
+• Solo Foots · Frenzy [AKfz] · Button Position - Normal (Y) · ranks 0 · inherited → 0
+• Solo Foots · Frenzy [AKfz] · unit stun (s) · ranks 1 · inherited → 30
+• Solo Foots · Frenzy [AKfz] · hero stun (s) · ranks 1 · inherited → 30
+• Solo Foots · Frenzy [AKfz] · Hero Ability · ranks 0 · inherited → 0
+• Solo Foots · Frenzy [AKfz] · Levels · ranks 0 · inherited → 1
+• Solo Foots · Frenzy [AKfz] · mana cost · ranks 1 · inherited → 0
+• Solo Foots · Frenzy [AKfz] · Button Position - Turn Off (X) · ranks 0 · inherited → 0
+• Solo Foots · Frenzy [AKfz] · Button Position - Turn Off (Y) · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · Stone Skin [AXMh] · Chance to Reduce Damage (%) · ranks 1/2/3/4/5/6/7 · inherited / inherited / inherited / inherited / inherited / inherited / inherited → 100 / 100 / 100 / 100 / 100 / 100 / 100
+• Solo Foots / FFA Foots · Stone Skin [AXMh] · Minimum Damage · ranks 1/2/3/4/5/6/7 · inherited / inherited / inherited / inherited / inherited / inherited / inherited → 3 / 3 / 3 / 3 / 3 / 3 / 3
+
+**Spells · shared balance test** (continued)
+• Solo Foots / FFA Foots · Stone Skin [AXMh] · Ignored Damage · ranks 1/2/3/4/5/6/7 · inherited / inherited / inherited / inherited / inherited / inherited / inherited → 8 / 10 / 12 / 14 / 16 / 18 / 20
+• Solo Foots / FFA Foots · Stone Skin [AXMh] · Include Ranged Damage · ranks 1/2/3/4/5/6/7 · inherited / inherited / inherited / inherited / inherited / inherited / inherited → 1 / 1 / 1 / 1 / 1 / 1 / 1
+• Solo Foots / FFA Foots · Stone Skin [AXMh] · Include Melee Damage · ranks 1/2/3/4/5/6/7 · inherited / inherited / inherited / inherited / inherited / inherited / inherited → 1 / 1 / 1 / 1 / 1 / 1 / 1
+• Solo Foots / FFA Foots · Stone Skin [AXMh] · Hero Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · Stone Skin [AXMh] · Item Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · Stone Skin [AXMh] · Levels · ranks 0 · inherited → 7
+• Solo Foots / FFA Foots · AXMm [AXMm] · Hero Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · AXMm [AXMm] · Item Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · AXMm [AXMm] · Levels · ranks 0 · inherited → 7
+• Solo Foots / FFA Foots · AXMm [AXMm] · Damage Reduction · ranks 1/2/3/4/5/6/7 · inherited / inherited / inherited / inherited / inherited / inherited / inherited → 0 / 0.05 / 0.1 / 0.15 / 0.2 / 0.25 / 0.3
+• Solo Foots / FFA Foots · AXMr [AXMr] · Hero Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · AXMr [AXMr] · Item Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · AXMr [AXMr] · Levels · ranks 0 · inherited → 1
+• Solo Foots / FFA Foots · Stim attack speed [AXSp] · Attack Speed Increase · ranks 1 · inherited → 0.5
+• Solo Foots / FFA Foots · Stim (passive) [AXSt] · Chance to Evade · ranks 1 · inherited → 0.1
+• Solo Foots / FFA Foots · Ghoul / Burning Archer [AXT0] · Follow Through Time · ranks 1 · inherited → 0
+
+**Spells · shared balance test** (continued)
+• Solo Foots / FFA Foots · Ghoul / Burning Archer [AXT0] · Target Type · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Ghoul / Burning Archer [AXT0] · Options · ranks 1 · inherited → 2
+• Solo Foots / FFA Foots · Ghoul / Burning Archer [AXT0] · Art Duration · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Ghoul / Burning Archer [AXT0] · Disable Other Abilities · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Ghoul / Burning Archer [AXT0] · cooldown (s) · ranks 1 · inherited → 60
+• Solo Foots / FFA Foots · Ghoul / Burning Archer [AXT0] · Hero Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · Ghoul / Burning Archer [AXT0] · Levels · ranks 0 · inherited → 1
+• Solo Foots / FFA Foots · Ghoul / Burning Archer [AXT0] · mana cost · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Dryad / Mountain Giant [AXT1] · Follow Through Time · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Dryad / Mountain Giant [AXT1] · Target Type · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Dryad / Mountain Giant [AXT1] · Options · ranks 1 · inherited → 2
+• Solo Foots / FFA Foots · Dryad / Mountain Giant [AXT1] · Art Duration · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Dryad / Mountain Giant [AXT1] · Disable Other Abilities · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Dryad / Mountain Giant [AXT1] · cooldown (s) · ranks 1 · inherited → 60
+• Solo Foots / FFA Foots · Dryad / Mountain Giant [AXT1] · Hero Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · Dryad / Mountain Giant [AXT1] · Levels · ranks 0 · inherited → 1
+• Solo Foots / FFA Foots · Dryad / Mountain Giant [AXT1] · mana cost · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Knight / Marine [AXT2] · Follow Through Time · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Knight / Marine [AXT2] · Target Type · ranks 1 · inherited → 0
+
+**Spells · shared balance test** (continued)
+• Solo Foots / FFA Foots · Knight / Marine [AXT2] · Options · ranks 1 · inherited → 2
+• Solo Foots / FFA Foots · Knight / Marine [AXT2] · Art Duration · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Knight / Marine [AXT2] · Disable Other Abilities · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Knight / Marine [AXT2] · cooldown (s) · ranks 1 · inherited → 60
+• Solo Foots / FFA Foots · Knight / Marine [AXT2] · Hero Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · Knight / Marine [AXT2] · Levels · ranks 0 · inherited → 1
+• Solo Foots / FFA Foots · Knight / Marine [AXT2] · mana cost · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Berserker / Grunt [AXT3] · Follow Through Time · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Berserker / Grunt [AXT3] · Target Type · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Berserker / Grunt [AXT3] · Options · ranks 1 · inherited → 2
+• Solo Foots / FFA Foots · Berserker / Grunt [AXT3] · Art Duration · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Berserker / Grunt [AXT3] · Disable Other Abilities · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Berserker / Grunt [AXT3] · cooldown (s) · ranks 1 · inherited → 60
+• Solo Foots / FFA Foots · Berserker / Grunt [AXT3] · Hero Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · Berserker / Grunt [AXT3] · Levels · ranks 0 · inherited → 1
+• Solo Foots / FFA Foots · Berserker / Grunt [AXT3] · mana cost · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Warlock / Kodo Beast [AXT4] · Follow Through Time · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Warlock / Kodo Beast [AXT4] · Target Type · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Warlock / Kodo Beast [AXT4] · Options · ranks 1 · inherited → 2
+
+**Spells · shared balance test** (continued)
+• Solo Foots / FFA Foots · Warlock / Kodo Beast [AXT4] · Art Duration · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Warlock / Kodo Beast [AXT4] · Disable Other Abilities · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Warlock / Kodo Beast [AXT4] · cooldown (s) · ranks 1 · inherited → 60
+• Solo Foots / FFA Foots · Warlock / Kodo Beast [AXT4] · Hero Ability · ranks 0 · inherited → 0
+• Solo Foots / FFA Foots · Warlock / Kodo Beast [AXT4] · Levels · ranks 0 · inherited → 1
+• Solo Foots / FFA Foots · Warlock / Kodo Beast [AXT4] · mana cost · ranks 1 · inherited → 0
+• Solo Foots / FFA Foots · Abur [Abur] · Button Position - Normal (X) · ranks 0 · inherited → 1
+• Solo Foots / FFA Foots · Abur [Abur] · cooldown (s) · ranks 1 · 7 → 6
+• Solo Foots / FFA Foots · Abur [Abur] · unit stun (s) · ranks 1 · 0.6 → 0.5
+• Solo Foots / FFA Foots · Abur [Abur] · Button Position - Turn Off (X) · ranks 0 · inherited → 1
+• Solo Foots / FFA Foots · Ahsb [Ahsb] · Button Position - Normal (X) · ranks 0 · inherited → 1
+• Solo Foots / FFA Foots · Ahsb [Ahsb] · Button Position - Normal (Y) · ranks 0 · inherited → 1
+• FFA Foots · A0DM [A0DM] · radius · ranks 4/5/6 · 300 / 325 / inherited → 325 / 335 / 350

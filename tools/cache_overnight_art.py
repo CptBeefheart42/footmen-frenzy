@@ -7,8 +7,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = 'https://media.githubusercontent.com/media/NorthStarEnergy/Footmen-Frenzy/f37b7f659d540bd12da5601c82574f162b963e80/blobs/'
+SOURCE = 'https://media.githubusercontent.com/media/NorthStarEnergy/Footmen-Frenzy/d4572b3296dbfe3546568e7f48ad6a2157690815/blobs/'
 HASHES = set("""
+076214ccc5b39ad232189944e4ed13aff618e76e07deeb02ce4a2d914cfe400a
 a4deddab626e1d7f0d296720b73dc51141d134648dff227d67aa3802e0e8c1b1
 73c10b2788323779bb6d490b559e0bbfb483989501588d0af7de52d934dda95a
 513f61a3bc310b0d78bc11715f8eb0a4e09bcb2ecc4b7ae00e2022d43f601884

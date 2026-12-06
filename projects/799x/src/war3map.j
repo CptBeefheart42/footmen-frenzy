@@ -10451,9 +10451,7 @@ function FFGS_CountLivingOfType takes integer unitId,player whichPlayer returns 
     return n
 endfunction
 
-function FF_RacialTier takes integer idx returns boolean
-    return idx == 1 or idx == 2 or idx == 4 or idx == 5 or idx == 6 or idx == 7 or idx == 8 or idx == 10 or idx == 11 or idx == 12 or idx == 14 or idx == 15 or idx == 19 or idx == 24 or idx == 25 or idx == 29 or idx == 30 or idx == 32 or idx == 33 or idx == 34 or idx == 35 or idx == 37 or idx == 38 or idx == 40 or idx == 41 or idx == 42 or idx == 43 or idx == 45 or idx == 46 or idx == 49 or idx == 52 or idx == 53 or idx == 55
-endfunction
+//! shared balance-ff-racialtier/functions.j
 
 function FFGS_ComputeStats takes integer idx,integer pn returns nothing
     local player p= ConvertedPlayer(pn)
@@ -10690,238 +10688,29 @@ function F35_ReleaseMass takes nothing returns nothing
     set u=null
 endfunction
 
-function AXCount takes integer pn returns integer
-    local group g=AXArmy[pn]
-    local integer i=BlzGroupGetSize(g)-1
-    local unit u
-    loop
-        exitwhen i<0
-        set u=BlzGroupUnitAt(g,i)
-        if GetUnitTypeId(u)==0 or GetWidgetLife(u)<=0.405 or GetOwningPlayer(u)!=Player(pn-1) then
-            call GroupRemoveUnit(g,u)
-        endif
-        set i=i-1
-    endloop
-    set i=BlzGroupGetSize(g)
-    set u=null
-    set g=null
-    return i
-endfunction
+//! shared balance-axcount/functions.j
 
-function AXSlot takes integer idx, integer pn returns integer
-    local unit b=udg_base[pn]
-    local boolean alt=LoadBoolean(AXState,GetHandleId(b),GetUnitTypeId(b))
-    set b=null
-    if alt then
-        if idx==17 or idx==44 then
-            return 51
-        elseif idx==4 or idx==32 then
-            return 52
-        elseif idx==1 or idx==34 then
-            return 53
-        elseif idx==16 or idx==50 then
-            return 54
-        elseif idx==10 or idx==40 then
-            return 55
-        endif
-    endif
-    return idx
-endfunction
+//! shared balance-axslot/functions.j
 
-function AXUnlockProduction takes nothing returns nothing
-    local timer t=GetExpiredTimer()
-    local integer k=GetHandleId(t)
-    local unit b=LoadUnitHandle(AXState,k,0)
-    call RemoveSavedHandle(AXState,GetHandleId(b),-60)
-    call FlushChildHashtable(AXState,k)
-    call DestroyTimer(t)
-    set b=null
-    set t=null
-endfunction
+//! shared balance-axunlockproduction/functions.j
 
-function AXSwitch takes nothing returns nothing
-    local integer id=GetSpellAbilityId()
-    local unit b=GetTriggerUnit()
-    local integer key=GetHandleId(b)
-    local integer typ=GetUnitTypeId(b)
-    local string msg
-    local boolean alt=not LoadBoolean(AXState,key,typ)
-    local timer lock
-    if id!='AXT0' and id!='AXT1' and id!='AXT2' and id!='AXT3' and id!='AXT4' then
-        set b=null
-        return
-    endif
-    if HaveSavedHandle(AXState,key,-60) then
-        set b=null
-        return
-    endif
-    if id=='AXT0' then
-        set BACountdown[GetPlayerId(GetOwningPlayer(b))+1]=0
-        set msg="Ghoul"
-        if alt then
-            set msg="Burning Archer"
-        endif
-    elseif id=='AXT1' then
-        set msg="Dryad"
-        set MGCountdown[GetPlayerId(GetOwningPlayer(b))+1]=0
-        if alt then
-            set msg="Mountain Giant"
-        endif
-    elseif id=='AXT2' then
-        set msg="Knight"
-        if alt then
-            set msg="Marine"
-        endif
-    elseif id=='AXT3' then
-        set GruntCountdown[GetPlayerId(GetOwningPlayer(b))+1]=0
-        set msg="Berserker"
-        if alt then
-            set msg="Grunt"
-        endif
-    elseif id=='AXT4' then
-        set msg="Warlock"
-        if alt then
-            set msg="Kodo Beast"
-        endif
-    else
-        set b=null
-        return
-    endif
-    call SaveBoolean(AXState,key,typ,alt)
-    set lock=CreateTimer()
-    call SaveTimerHandle(AXState,key,-60,lock)
-    call SaveUnitHandle(AXState,GetHandleId(lock),0,b)
-    call TimerStart(lock,60.,false,function AXUnlockProduction)
-    set lock=null
-    call DisplayTimedTextToPlayer(GetOwningPlayer(b),0,0,5,"Now producing: "+msg)
-    set b=null
-endfunction
+//! shared balance-axswitch/functions.j
 
-function MGApply takes unit u returns nothing
-    local integer lv=IMinBJ(6,GetPlayerTechCount(GetOwningPlayer(u),'R004',true))+1
-    call SetUnitAbilityLevel(u,'AXMh',lv)
-    call SetUnitAbilityLevel(u,'AXMm',lv)
-endfunction
+//! shared balance-mgapply/functions.j
 
-function MGSync takes integer pn, player p returns nothing
-    local integer rank=IMinBJ(6,GetPlayerTechCount(p,'R004',true))
-    local integer i=0
-    local unit u
-    if rank!=GetPlayerTechCount(p,'RXMg',true) then
-        call SetPlayerTechResearched(p,'RXMg',rank)
-        loop
-            exitwhen i>=BlzGroupGetSize(AXArmy[pn])
-            set u=BlzGroupUnitAt(AXArmy[pn],i)
-            if GetUnitTypeId(u)=='eXMg' then
-                call MGApply(u)
-            endif
-            set i=i+1
-        endloop
-        set u=null
-    endif
-endfunction
+//! shared balance-mgsync/functions.j
 
-function AXFood takes nothing returns nothing
-    local integer i=1
-    local integer n
-    local player p
-    loop
-        exitwhen i>12
-        if udg_player_active[i] then
-            set p=Player(i-1)
-            set n=AXCount(i)
-            call MGSync(i,p)
-            call SetPlayerState(p,PLAYER_STATE_FOOD_CAP_CEILING,60)
-            call SetPlayerState(p,PLAYER_STATE_RESOURCE_FOOD_CAP,60)
-            call SetPlayerState(p,PLAYER_STATE_RESOURCE_FOOD_USED,n)
-        endif
-        set i=i+1
-    endloop
-    set p=null
-endfunction
+//! shared balance-axfood/functions.j
 
-function AXOwner takes nothing returns nothing
-    local unit u=GetTriggerUnit()
-    local integer from=GetPlayerId(GetChangingUnitPrevOwner())+1
-    local integer dest=GetPlayerId(GetOwningPlayer(u))+1
-    if from>=1 and from<=12 and IsUnitInGroup(u,AXArmy[from]) then
-        call GroupRemoveUnit(AXArmy[from],u)
-        if dest>=1 and dest<=12 then
-            call GroupAddUnit(AXArmy[dest],u)
-            if GetUnitTypeId(u)=='eXMg' then
-                call MGApply(u)
-            endif
-        endif
-    endif
-    set u=null
-endfunction
+//! shared balance-axowner/functions.j
 
-function AXStimReady takes nothing returns nothing
-    local timer t=GetExpiredTimer()
-    local integer key=GetHandleId(t)
-    local unit u=LoadUnitHandle(AXState,key,0)
-    call RemoveSavedBoolean(AXState,GetHandleId(u),-1)
-    call FlushChildHashtable(AXState,key)
-    call DestroyTimer(t)
-    set t=null
-    set u=null
-endfunction
+//! shared balance-axstimready/functions.j
 
-function AXStimEnd takes nothing returns nothing
-    local timer t=GetExpiredTimer()
-    local integer key=GetHandleId(t)
-    local unit u=LoadUnitHandle(AXState,key,0)
-    if GetUnitTypeId(u)!=0 then
-        call UnitRemoveAbility(u,'AXSp')
-        call SetUnitMoveSpeed(u,LoadReal(AXState,key,1))
-    endif
-    call TimerStart(t,20.,false,function AXStimReady)
-    set u=null
-    set t=null
-endfunction
+//! shared balance-axstimend/functions.j
 
-function AXStim takes nothing returns nothing
-    local unit u=GetAttacker()
-    local timer t
-    local integer key
-    if GetUnitTypeId(u)=='hXMr' and IsUnitEnemy(GetTriggerUnit(),GetOwningPlayer(u)) and GetWidgetLife(u)>100.405 and not LoadBoolean(AXState,GetHandleId(u),-1) then
-        set t=CreateTimer()
-        set key=GetHandleId(t)
-        call SaveBoolean(AXState,GetHandleId(u),-1,true)
-        call SaveUnitHandle(AXState,key,0,u)
-        call SaveReal(AXState,key,1,GetUnitMoveSpeed(u))
-        call SetWidgetLife(u,GetWidgetLife(u)-100.)
-        call SetUnitMoveSpeed(u,435.)
-        call UnitAddAbility(u,'AXSp')
-        call BlzStartUnitAbilityCooldown(u,'AXSt',30.)
-        call TimerStart(t,10.,false,function AXStimEnd)
-        set t=null
-    endif
-    set u=null
-endfunction
+//! shared balance-axstim/functions.j
 
-function AXInit takes nothing returns nothing
-    local integer i=1
-    local trigger t=CreateTrigger()
-    local trigger o=CreateTrigger()
-    local trigger s=CreateTrigger()
-    set AXState=InitHashtable()
-    loop
-        exitwhen i>12
-        set AXArmy[i]=CreateGroup()
-        set i=i+1
-    endloop
-    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddAction(t,function AXSwitch)
-    call TriggerRegisterAnyUnitEventBJ(o,EVENT_PLAYER_UNIT_CHANGE_OWNER)
-    call TriggerAddAction(o,function AXOwner)
-    call TriggerRegisterAnyUnitEventBJ(s,EVENT_PLAYER_UNIT_ATTACKED)
-    call TriggerAddAction(s,function AXStim)
-    call TimerStart(CreateTimer(),0.50,true,function AXFood)
-    set t=null
-    set o=null
-    set s=null
-endfunction
+//! shared balance-axinit/functions.j
 
 function FFGS_SpawnForPlayer takes integer idx, integer pn, integer count returns nothing
     local player p = ConvertedPlayer(pn)
@@ -11221,7 +11010,7 @@ function FFGS_SchedulerStart takes nothing returns nothing
 
     call FFGS_InitBehaviourTables()
     set udg_spawn_unit[51]='nskf'
-    set udg_unit_bounty_base[51]=23
+    set udg_unit_bounty_base[51]=37
     set udg_unit_HP[51]=540
     set udg_unit_armor_type[51]=1
     set udg_unit_armor[51]=0
@@ -11240,7 +11029,7 @@ function FFGS_SchedulerStart takes nothing returns nothing
     set ffgs_autosend_enabled[51]=ffgs_autosend_enabled[17]
     set ffgs_xmas_enabled[51]=ffgs_xmas_enabled[17]
     set udg_spawn_unit[52]='eXMg'
-    set udg_unit_bounty_base[52]=68
+    set udg_unit_bounty_base[52]=57
     set udg_unit_HP[52]=2000
     set udg_unit_armor_type[52]=1
     set udg_unit_armor[52]=0
@@ -11297,7 +11086,7 @@ function FFGS_SchedulerStart takes nothing returns nothing
     set ffgs_autosend_enabled[54]=ffgs_autosend_enabled[16]
     set ffgs_xmas_enabled[54]=ffgs_xmas_enabled[16]
     set udg_spawn_unit[55]='oXKd'
-    set udg_unit_bounty_base[55]=49
+    set udg_unit_bounty_base[55]=42
     set udg_unit_HP[55]=775
     set udg_unit_armor_type[55]=2
     set udg_unit_armor[55]=1
@@ -24857,36 +24646,7 @@ function InitTrig_MODE_set_standard_units takes nothing returns nothing
     call TriggerAddAction(gg_trg_MODE_set_standard_units, function Trig_MODE_set_standard_units_Actions)
 endfunction
 
-function Trig_MODE_set_bounties_Actions takes nothing returns nothing
-
-set udg_unit_bounty_base[0]=25
-set udg_unit_bounty_base[1]=55
-set udg_unit_bounty_base[2]=102
-set udg_unit_bounty_base[3]=34
-set udg_unit_bounty_base[4]=63
-set udg_unit_bounty_base[5]=125
-set udg_unit_bounty_base[6]=51
-set udg_unit_bounty_base[7]=54
-set udg_unit_bounty_base[8]=105
-set udg_unit_bounty_base[9]=38
-set udg_unit_bounty_base[10]=49
-set udg_unit_bounty_base[11]=63
-set udg_unit_bounty_base[12]=125
-set udg_unit_bounty_base[13]=42
-set udg_unit_bounty_base[14]=49
-set udg_unit_bounty_base[15]=53
-set udg_unit_bounty_base[16]=39
-set udg_unit_bounty_base[17]=32
-set udg_unit_bounty_base[18]=39
-set udg_unit_bounty_base[19]=51
-set udg_unit_bounty_base[20]=39
-set udg_unit_bounty_base[21]=41
-set udg_unit_bounty_base[22]=44
-set udg_unit_bounty_base[23]=38
-set udg_unit_bounty_base[24]=58
-set udg_unit_bounty_base[25]=105
-
-endfunction
+//! shared balance-trig-mode-set-bounties-actions/functions.j
 
 function InitTrig_MODE_set_bounties takes nothing returns nothing
     set gg_trg_MODE_set_bounties=CreateTrigger()
@@ -32850,27 +32610,27 @@ endfunction
 function Trig_Bounty_Timer_1_Actions takes nothing returns nothing
     call PlaySoundBJ(gg_snd_ArrangedTeamInvitation)
     call DisplayTextToForce(GetPlayersAll(), "TRIGSTR_3460")
-    set udg_unit_bounty_base[0]=25
+    set udg_unit_bounty_base[0]=19
     set udg_unit_bounty_base[1]=55
-    set udg_unit_bounty_base[3]=34
-    set udg_unit_bounty_base[4]=63
-    set udg_unit_bounty_base[6]=51
-    set udg_unit_bounty_base[7]=54
+    set udg_unit_bounty_base[3]=38
+    set udg_unit_bounty_base[4]=57
+    set udg_unit_bounty_base[6]=42
+    set udg_unit_bounty_base[7]=53
     set udg_unit_bounty_base[9]=38
-    set udg_unit_bounty_base[10]=49
-    set udg_unit_bounty_base[11]=63
-    set udg_unit_bounty_base[13]=42
-    set udg_unit_bounty_base[14]=49
-    set udg_unit_bounty_base[15]=53
+    set udg_unit_bounty_base[10]=42
+    set udg_unit_bounty_base[11]=55
+    set udg_unit_bounty_base[13]=40
+    set udg_unit_bounty_base[14]=42
+    set udg_unit_bounty_base[15]=42
     set udg_unit_bounty_base[16]=39
-    set udg_unit_bounty_base[17]=32
-    set udg_unit_bounty_base[18]=39
-    set udg_unit_bounty_base[19]=51
+    set udg_unit_bounty_base[17]=36
+    set udg_unit_bounty_base[18]=40
+    set udg_unit_bounty_base[19]=42
     set udg_unit_bounty_base[20]=39
-    set udg_unit_bounty_base[21]=41
-    set udg_unit_bounty_base[22]=44
+    set udg_unit_bounty_base[21]=39
+    set udg_unit_bounty_base[22]=40
     set udg_unit_bounty_base[23]=38
-    set udg_unit_bounty_base[24]=58
+    set udg_unit_bounty_base[24]=56
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
@@ -44498,18 +44258,7 @@ function Trig_HERO_Architect_Recruit_Func014Func001Func013Func001Func005C takes 
     return true
 endfunction
 
-function Trig_HERO_Architect_Recruit_Func014Func001Func013Func001C takes player casterPlayer returns boolean
-    if not FF_RacialTier(udg_X_base) then
-        return false
-    endif
-    if ( not ( GetPlayerTechCountSimple('Rhan', casterPlayer) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_HERO_Architect_Recruit_Func014Func001Func013Func001Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared balance-trig-hero-architect-recruit-func014func001func013func001c/functions.j
 
 function Trig_HERO_Architect_Recruit_Func014Func001Func013Func003C takes nothing returns boolean
     if ( ( udg_X_base == 6 ) ) then
@@ -44546,18 +44295,7 @@ function Trig_HERO_Architect_Recruit_Func014Func001Func013Func005C takes nothing
     return true
 endfunction
 
-function Trig_HERO_Architect_Recruit_Func014Func001Func013C takes player casterPlayer returns boolean
-    if not FF_RacialTier(udg_X_base) then
-        return false
-    endif
-    if ( not ( GetPlayerTechCountSimple('Robs', casterPlayer) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_HERO_Architect_Recruit_Func014Func001Func013Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared balance-trig-hero-architect-recruit-func014func001func013c/functions.j
 
 function Trig_HERO_Architect_Recruit_Func014Func001C takes nothing returns boolean
     if ( not ( GetUnitTypeId(udg_targeted_unit) == udg_spawn_unit[udg_X_base] ) ) then
@@ -52307,7 +52045,7 @@ set udg_unit_att_base[0]=12
 set udg_unit_att_num_dice[0]=1
 set udg_unit_att_dice_sides[0]=2
 set udg_unit_att_CD[0]=1.1
-set udg_unit_bounty_base[0]=25
+set udg_unit_bounty_base[0]=19
 set udg_unit_bounty_num_dice[0]=1
 set udg_unit_bounty_dice_sides[0]=2
 set udg_unit_range[0]=110
@@ -52337,7 +52075,7 @@ set udg_unit_att_base[2]=115
 set udg_unit_att_num_dice[2]=1
 set udg_unit_att_dice_sides[2]=3
 set udg_unit_att_CD[2]=1
-set udg_unit_bounty_base[2]=102
+set udg_unit_bounty_base[2]=95
 set udg_unit_bounty_num_dice[2]=2
 set udg_unit_bounty_dice_sides[2]=6
 set udg_unit_range[2]=150
@@ -52352,7 +52090,7 @@ set udg_unit_att_base[3]=35
 set udg_unit_att_num_dice[3]=1
 set udg_unit_att_dice_sides[3]=4
 set udg_unit_att_CD[3]=1.2
-set udg_unit_bounty_base[3]=34
+set udg_unit_bounty_base[3]=38
 set udg_unit_bounty_num_dice[3]=1
 set udg_unit_bounty_dice_sides[3]=3
 set udg_unit_range[3]=655
@@ -52367,7 +52105,7 @@ set udg_unit_att_base[4]=43
 set udg_unit_att_num_dice[4]=1
 set udg_unit_att_dice_sides[4]=3
 set udg_unit_att_CD[4]=1.2
-set udg_unit_bounty_base[4]=63
+set udg_unit_bounty_base[4]=57
 set udg_unit_bounty_num_dice[4]=1
 set udg_unit_bounty_dice_sides[4]=5
 set udg_unit_range[4]=525
@@ -52382,7 +52120,7 @@ set udg_unit_att_base[5]=101
 set udg_unit_att_num_dice[5]=1
 set udg_unit_att_dice_sides[5]=2
 set udg_unit_att_CD[5]=1
-set udg_unit_bounty_base[5]=125
+set udg_unit_bounty_base[5]=108
 set udg_unit_bounty_num_dice[5]=2
 set udg_unit_bounty_dice_sides[5]=6
 set udg_unit_range[5]=500
@@ -52397,7 +52135,7 @@ set udg_unit_att_base[6]=43
 set udg_unit_att_num_dice[6]=1
 set udg_unit_att_dice_sides[6]=2
 set udg_unit_att_CD[6]=1.2
-set udg_unit_bounty_base[6]=51
+set udg_unit_bounty_base[6]=42
 set udg_unit_bounty_num_dice[6]=1
 set udg_unit_bounty_dice_sides[6]=3
 set udg_unit_range[6]=150
@@ -52413,7 +52151,7 @@ set udg_unit_att_base[7]=56
 set udg_unit_att_num_dice[7]=1
 set udg_unit_att_dice_sides[7]=3
 set udg_unit_att_CD[7]=1.3
-set udg_unit_bounty_base[7]=54
+set udg_unit_bounty_base[7]=53
 set udg_unit_bounty_num_dice[7]=1
 set udg_unit_bounty_dice_sides[7]=5
 set udg_unit_range[7]=150
@@ -52428,7 +52166,7 @@ set udg_unit_att_base[8]=101
 set udg_unit_att_num_dice[8]=1
 set udg_unit_att_dice_sides[8]=3
 set udg_unit_att_CD[8]=1.1
-set udg_unit_bounty_base[8]=105
+set udg_unit_bounty_base[8]=95
 set udg_unit_bounty_num_dice[8]=2
 set udg_unit_bounty_dice_sides[8]=6
 set udg_unit_range[8]=150
@@ -52458,7 +52196,7 @@ set udg_unit_att_base[10]=34
 set udg_unit_att_num_dice[10]=1
 set udg_unit_att_dice_sides[10]=2
 set udg_unit_att_CD[10]=1.2
-set udg_unit_bounty_base[10]=49
+set udg_unit_bounty_base[10]=42
 set udg_unit_bounty_num_dice[10]=1
 set udg_unit_bounty_dice_sides[10]=3
 set udg_unit_range[10]=685
@@ -52473,7 +52211,7 @@ set udg_unit_att_base[11]=42
 set udg_unit_att_num_dice[11]=1
 set udg_unit_att_dice_sides[11]=2
 set udg_unit_att_CD[11]=1.25
-set udg_unit_bounty_base[11]=63
+set udg_unit_bounty_base[11]=55
 set udg_unit_bounty_num_dice[11]=1
 set udg_unit_bounty_dice_sides[11]=6
 set udg_unit_range[11]=750
@@ -52488,7 +52226,7 @@ set udg_unit_att_base[12]=101
 set udg_unit_att_num_dice[12]=1
 set udg_unit_att_dice_sides[12]=2
 set udg_unit_att_CD[12]=1
-set udg_unit_bounty_base[12]=125
+set udg_unit_bounty_base[12]=95
 set udg_unit_bounty_num_dice[12]=2
 set udg_unit_bounty_dice_sides[12]=6
 set udg_unit_range[12]=775
@@ -52503,7 +52241,7 @@ set udg_unit_att_base[13]=47
 set udg_unit_att_num_dice[13]=1
 set udg_unit_att_dice_sides[13]=2
 set udg_unit_att_CD[13]=1.1
-set udg_unit_bounty_base[13]=42
+set udg_unit_bounty_base[13]=40
 set udg_unit_bounty_num_dice[13]=1
 set udg_unit_bounty_dice_sides[13]=3
 set udg_unit_range[13]=700
@@ -52518,7 +52256,7 @@ set udg_unit_att_base[14]=39
 set udg_unit_att_num_dice[14]=1
 set udg_unit_att_dice_sides[14]=3
 set udg_unit_att_CD[14]=1.22
-set udg_unit_bounty_base[14]=49
+set udg_unit_bounty_base[14]=42
 set udg_unit_bounty_num_dice[14]=1
 set udg_unit_bounty_dice_sides[14]=3
 set udg_unit_range[14]=475
@@ -52533,7 +52271,7 @@ set udg_unit_att_base[15]=47
 set udg_unit_att_num_dice[15]=1
 set udg_unit_att_dice_sides[15]=2
 set udg_unit_att_CD[15]=1
-set udg_unit_bounty_base[15]=53
+set udg_unit_bounty_base[15]=42
 set udg_unit_bounty_num_dice[15]=1
 set udg_unit_bounty_dice_sides[15]=3
 set udg_unit_range[15]=570
@@ -52563,7 +52301,7 @@ set udg_unit_att_base[17]=18
 set udg_unit_att_num_dice[17]=2
 set udg_unit_att_dice_sides[17]=3
 set udg_unit_att_CD[17]=0.9
-set udg_unit_bounty_base[17]=32
+set udg_unit_bounty_base[17]=36
 set udg_unit_bounty_num_dice[17]=1
 set udg_unit_bounty_dice_sides[17]=3
 set udg_unit_range[17]=125
@@ -52578,7 +52316,7 @@ set udg_unit_att_base[18]=34
 set udg_unit_att_num_dice[18]=1
 set udg_unit_att_dice_sides[18]=3
 set udg_unit_att_CD[18]=1.1
-set udg_unit_bounty_base[18]=39
+set udg_unit_bounty_base[18]=40
 set udg_unit_bounty_num_dice[18]=1
 set udg_unit_bounty_dice_sides[18]=2
 set udg_unit_range[18]=130
@@ -52593,7 +52331,7 @@ set udg_unit_att_base[19]=46
 set udg_unit_att_num_dice[19]=1
 set udg_unit_att_dice_sides[19]=2
 set udg_unit_att_CD[19]=1.1
-set udg_unit_bounty_base[19]=51
+set udg_unit_bounty_base[19]=42
 set udg_unit_bounty_num_dice[19]=1
 set udg_unit_bounty_dice_sides[19]=3
 set udg_unit_range[19]=800
@@ -52623,7 +52361,7 @@ set udg_unit_att_base[21]=23
 set udg_unit_att_num_dice[21]=3
 set udg_unit_att_dice_sides[21]=3
 set udg_unit_att_CD[21]=1.2
-set udg_unit_bounty_base[21]=41
+set udg_unit_bounty_base[21]=39
 set udg_unit_bounty_num_dice[21]=1
 set udg_unit_bounty_dice_sides[21]=3
 set udg_unit_range[21]=590
@@ -52638,7 +52376,7 @@ set udg_unit_att_base[22]=31
 set udg_unit_att_num_dice[22]=1
 set udg_unit_att_dice_sides[22]=2
 set udg_unit_att_CD[22]=1.20
-set udg_unit_bounty_base[22]=44
+set udg_unit_bounty_base[22]=40
 set udg_unit_bounty_num_dice[22]=1
 set udg_unit_bounty_dice_sides[22]=3
 set udg_unit_range[22]=580
@@ -52668,7 +52406,7 @@ set udg_unit_att_base[24]=57
 set udg_unit_att_num_dice[24]=1
 set udg_unit_att_dice_sides[24]=3
 set udg_unit_att_CD[24]=1.2
-set udg_unit_bounty_base[24]=58
+set udg_unit_bounty_base[24]=56
 set udg_unit_bounty_num_dice[24]=1
 set udg_unit_bounty_dice_sides[24]=4
 set udg_unit_range[24]=150
@@ -52683,7 +52421,7 @@ set udg_unit_att_base[25]=105
 set udg_unit_att_num_dice[25]=1
 set udg_unit_att_dice_sides[25]=3
 set udg_unit_att_CD[25]=1
-set udg_unit_bounty_base[25]=105
+set udg_unit_bounty_base[25]=95
 set udg_unit_bounty_num_dice[25]=2
 set udg_unit_bounty_dice_sides[25]=6
 set udg_unit_range[25]=150
@@ -52699,7 +52437,7 @@ set udg_unit_att_base[26]=23
 set udg_unit_att_num_dice[26]=3
 set udg_unit_att_dice_sides[26]=3
 set udg_unit_att_CD[26]=1.2
-set udg_unit_bounty_base[26]=41
+set udg_unit_bounty_base[26]=39
 set udg_unit_bounty_num_dice[26]=1
 set udg_unit_bounty_dice_sides[26]=3
 set udg_unit_range[26]=590
@@ -52729,7 +52467,7 @@ set udg_unit_att_base[28]=31
 set udg_unit_att_num_dice[28]=1
 set udg_unit_att_dice_sides[28]=2
 set udg_unit_att_CD[28]=1.20
-set udg_unit_bounty_base[28]=44
+set udg_unit_bounty_base[28]=40
 set udg_unit_bounty_num_dice[28]=1
 set udg_unit_bounty_dice_sides[28]=3
 set udg_unit_range[28]=580
@@ -52744,7 +52482,7 @@ set udg_unit_att_base[29]=57
 set udg_unit_att_num_dice[29]=1
 set udg_unit_att_dice_sides[29]=3
 set udg_unit_att_CD[29]=1.2
-set udg_unit_bounty_base[29]=58
+set udg_unit_bounty_base[29]=56
 set udg_unit_bounty_num_dice[29]=1
 set udg_unit_bounty_dice_sides[29]=4
 set udg_unit_range[29]=150
@@ -52759,7 +52497,7 @@ set udg_unit_att_base[30]=105
 set udg_unit_att_num_dice[30]=1
 set udg_unit_att_dice_sides[30]=3
 set udg_unit_att_CD[30]=1
-set udg_unit_bounty_base[30]=105
+set udg_unit_bounty_base[30]=95
 set udg_unit_bounty_num_dice[30]=2
 set udg_unit_bounty_dice_sides[30]=6
 set udg_unit_range[30]=150
@@ -52774,7 +52512,7 @@ set udg_unit_att_base[31]=35
 set udg_unit_att_num_dice[31]=1
 set udg_unit_att_dice_sides[31]=4
 set udg_unit_att_CD[31]=1.2
-set udg_unit_bounty_base[31]=34
+set udg_unit_bounty_base[31]=38
 set udg_unit_bounty_num_dice[31]=1
 set udg_unit_bounty_dice_sides[31]=3
 set udg_unit_range[31]=655
@@ -52789,7 +52527,7 @@ set udg_unit_att_base[32]=43
 set udg_unit_att_num_dice[32]=1
 set udg_unit_att_dice_sides[32]=3
 set udg_unit_att_CD[32]=1.2
-set udg_unit_bounty_base[32]=63
+set udg_unit_bounty_base[32]=57
 set udg_unit_bounty_num_dice[32]=1
 set udg_unit_bounty_dice_sides[32]=5
 set udg_unit_range[32]=525
@@ -52804,7 +52542,7 @@ set udg_unit_att_base[33]=101
 set udg_unit_att_num_dice[33]=1
 set udg_unit_att_dice_sides[33]=2
 set udg_unit_att_CD[33]=1
-set udg_unit_bounty_base[33]=125
+set udg_unit_bounty_base[33]=108
 set udg_unit_bounty_num_dice[33]=2
 set udg_unit_bounty_dice_sides[33]=6
 set udg_unit_range[33]=500
@@ -52834,7 +52572,7 @@ set udg_unit_att_base[35]=115
 set udg_unit_att_num_dice[35]=1
 set udg_unit_att_dice_sides[35]=3
 set udg_unit_att_CD[35]=1
-set udg_unit_bounty_base[35]=102
+set udg_unit_bounty_base[35]=95
 set udg_unit_bounty_num_dice[35]=2
 set udg_unit_bounty_dice_sides[35]=6
 set udg_unit_range[35]=150
@@ -52849,7 +52587,7 @@ set udg_unit_att_base[36]=47
 set udg_unit_att_num_dice[36]=1
 set udg_unit_att_dice_sides[36]=2
 set udg_unit_att_CD[36]=1.1
-set udg_unit_bounty_base[36]=42
+set udg_unit_bounty_base[36]=40
 set udg_unit_bounty_num_dice[36]=1
 set udg_unit_bounty_dice_sides[36]=3
 set udg_unit_range[36]=700
@@ -52864,7 +52602,7 @@ set udg_unit_att_base[37]=56
 set udg_unit_att_num_dice[37]=1
 set udg_unit_att_dice_sides[37]=3
 set udg_unit_att_CD[37]=1.3
-set udg_unit_bounty_base[37]=54
+set udg_unit_bounty_base[37]=53
 set udg_unit_bounty_num_dice[37]=1
 set udg_unit_bounty_dice_sides[37]=5
 set udg_unit_range[37]=150
@@ -52879,7 +52617,7 @@ set udg_unit_att_base[38]=101
 set udg_unit_att_num_dice[38]=1
 set udg_unit_att_dice_sides[38]=3
 set udg_unit_att_CD[38]=1.1
-set udg_unit_bounty_base[38]=105
+set udg_unit_bounty_base[38]=95
 set udg_unit_bounty_num_dice[38]=2
 set udg_unit_bounty_dice_sides[38]=6
 set udg_unit_range[38]=150
@@ -52909,7 +52647,7 @@ set udg_unit_att_base[40]=34
 set udg_unit_att_num_dice[40]=1
 set udg_unit_att_dice_sides[40]=2
 set udg_unit_att_CD[40]=1.2
-set udg_unit_bounty_base[40]=49
+set udg_unit_bounty_base[40]=42
 set udg_unit_bounty_num_dice[40]=1
 set udg_unit_bounty_dice_sides[40]=3
 set udg_unit_range[40]=685
@@ -52924,7 +52662,7 @@ set udg_unit_att_base[41]=42
 set udg_unit_att_num_dice[41]=1
 set udg_unit_att_dice_sides[41]=2
 set udg_unit_att_CD[41]=1.25
-set udg_unit_bounty_base[41]=63
+set udg_unit_bounty_base[41]=55
 set udg_unit_bounty_num_dice[41]=1
 set udg_unit_bounty_dice_sides[41]=6
 set udg_unit_range[41]=750
@@ -52939,7 +52677,7 @@ set udg_unit_att_base[42]=101
 set udg_unit_att_num_dice[42]=1
 set udg_unit_att_dice_sides[42]=2
 set udg_unit_att_CD[42]=1
-set udg_unit_bounty_base[42]=125
+set udg_unit_bounty_base[42]=95
 set udg_unit_bounty_num_dice[42]=2
 set udg_unit_bounty_dice_sides[42]=6
 set udg_unit_range[42]=775
@@ -52954,7 +52692,7 @@ set udg_unit_att_base[43]=43
 set udg_unit_att_num_dice[43]=1
 set udg_unit_att_dice_sides[43]=2
 set udg_unit_att_CD[43]=1.2
-set udg_unit_bounty_base[43]=51
+set udg_unit_bounty_base[43]=42
 set udg_unit_bounty_num_dice[43]=1
 set udg_unit_bounty_dice_sides[43]=3
 set udg_unit_range[43]=150
@@ -52969,7 +52707,7 @@ set udg_unit_att_base[44]=18
 set udg_unit_att_num_dice[44]=2
 set udg_unit_att_dice_sides[44]=3
 set udg_unit_att_CD[44]=0.9
-set udg_unit_bounty_base[44]=32
+set udg_unit_bounty_base[44]=36
 set udg_unit_bounty_num_dice[44]=1
 set udg_unit_bounty_dice_sides[44]=3
 set udg_unit_range[44]=125
@@ -52984,7 +52722,7 @@ set udg_unit_att_base[45]=46
 set udg_unit_att_num_dice[45]=1
 set udg_unit_att_dice_sides[45]=2
 set udg_unit_att_CD[45]=1.1
-set udg_unit_bounty_base[45]=51
+set udg_unit_bounty_base[45]=42
 set udg_unit_bounty_num_dice[45]=1
 set udg_unit_bounty_dice_sides[45]=3
 set udg_unit_range[45]=800
@@ -52999,7 +52737,7 @@ set udg_unit_att_base[46]=47
 set udg_unit_att_num_dice[46]=1
 set udg_unit_att_dice_sides[46]=2
 set udg_unit_att_CD[46]=1
-set udg_unit_bounty_base[46]=53
+set udg_unit_bounty_base[46]=42
 set udg_unit_bounty_num_dice[46]=1
 set udg_unit_bounty_dice_sides[46]=3
 set udg_unit_range[46]=570
@@ -53029,7 +52767,7 @@ set udg_unit_att_base[48]=34
 set udg_unit_att_num_dice[48]=1
 set udg_unit_att_dice_sides[48]=3
 set udg_unit_att_CD[48]=1.1
-set udg_unit_bounty_base[48]=39
+set udg_unit_bounty_base[48]=40
 set udg_unit_bounty_num_dice[48]=1
 set udg_unit_bounty_dice_sides[48]=2
 set udg_unit_range[48]=130
@@ -53044,7 +52782,7 @@ set udg_unit_att_base[49]=39
 set udg_unit_att_num_dice[49]=1
 set udg_unit_att_dice_sides[49]=3
 set udg_unit_att_CD[49]=1.22
-set udg_unit_bounty_base[49]=49
+set udg_unit_bounty_base[49]=42
 set udg_unit_bounty_num_dice[49]=1
 set udg_unit_bounty_dice_sides[49]=3
 set udg_unit_range[49]=475

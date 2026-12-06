@@ -87,12 +87,13 @@ usca real = 0.8                         # Scaling Value
 [ucry]
 end = base
 utub string = "TRIGSTR_1518"            # Tooltip - Extended
-usca real = 0.8                         # Scaling Value
+usca real = 0.85                        # Scaling Value
 ussc real = 1.12                        # Selection Scale
 ushh real = 150                         # Shadow Image - Height
 ushw real = 150                         # Shadow Image - Width
 ushx real = 50                          # Shadow Image - Center X
 ushy real = 50                          # Shadow Image - Center Y
+uble real = 0.1                         # Animation - Blend Time (seconds)
 
 [otbk]
 end = base
@@ -100,6 +101,7 @@ utub string = "TRIGSTR_9265"            # Tooltip - Extended
 unsf string = "TRIGSTR_6859"            # Name - Editor Suffix
 uble real = 0.25                        # Animation - Blend Time (seconds)
 ua1m string = "gormissile.mdl"          # Attack 1 - Projectile Art
+usca real = 1.2                         # Scaling Value
 
 [ngz4]
 
@@ -133,7 +135,7 @@ ussc real = 2.05                        # Selection Scale
 
 [hkni]
 end = base
-utub string = "TRIGSTR_9270"            # Tooltip - Extended
+utub string = "Powerful mounted warrior with the Charge & Bash ability.|n|n|cffffcc00Attacks land units.|r"             # Tooltip - Extended
 usca real = 0.95                        # Scaling Value
 ucun string = "TRIGSTR_7805"            # Caster Upgrade Names
 ucua string = "ReplaceableTextures\\CommandButtons\\UPGAnimalWarTraining.blp" # Caster Upgrade Art
@@ -941,11 +943,11 @@ ubpy int = 2                            # Button Position (Y)
 [n00A : nzep]
 ubpx int = 2                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_539"             # Hotkey
+uhot string = "TRIGSTR_531"             # Hotkey
 utip string = "TRIGSTR_793"             # Tooltip - Basic
 unsf string = "TRIGSTR_5750"            # Name - Editor Suffix
 utub string = "TRIGSTR_10481"           # Tooltip - Extended
-uble real = 0.100000001                   # Animation - Blend Time (seconds)
+uble real = 0.1                         # Animation - Blend Time (seconds)
 
 [N00D : Nbst]
 ubpx int = 2                            # Button Position (X)
@@ -995,8 +997,8 @@ upru int = 1                              # Proper Names Used
 ussc real = 1.6                         # Selection Scale
 usca real = 1.2                         # Scaling Value
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPandarenBrewmaster.blp" # Icon - Score Screen
-ua1m string = "Abilities\\Weapons\\LordofFlameMissile\\LordofFlameMissile.mdl"  # Attack 1 - Projectile Art
-uma1 unreal = 0.150000006                 # Attack 1 - Projectile Arc
+ua1m string = "Abilities\\Weapons\\LordofFlameMissile\\LordofFlameMissile.mdl" # Attack 1 - Projectile Art
+uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
 
 [n00L : npn2]
 ussc real = 1.6                         # Selection Scale
@@ -1677,8 +1679,8 @@ unsf string = "TRIGSTR_1482"            # Name - Editor Suffix
 usca real = 1.4                         # Scaling Value
 ussc real = 2.1                         # Selection Scale
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPandarenBrewmaster.blp" # Icon - Score Screen
-ua1m string = "Abilities\\Weapons\\LordofFlameMissile\\LordofFlameMissile.mdl"  # Attack 1 - Projectile Art
-uma1 unreal = 0.150000006                 # Attack 1 - Projectile Arc
+ua1m string = "Abilities\\Weapons\\LordofFlameMissile\\LordofFlameMissile.mdl" # Attack 1 - Projectile Art
+uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
 
 [n010 : nvde]
 unam string = "TRIGSTR_9559"            # Name
@@ -1978,7 +1980,7 @@ ucun string = "TRIGSTR_7810"            # Caster Upgrade Names
 ucua string = "ReplaceableTextures\\CommandButtons\\UPGBerserk.blp" # Caster Upgrade Art
 
 [u009 : uabo]
-utub string = "TRIGSTR_15915" @base     # Tooltip - Extended
+utub string = "|cff808080Spawned Units:|r Dark Abomination (|cffffcc00Melee|r Normal / |cffffcc00Heavy|r)|n|cff808080Health:|r 2150\n|cff808080Spawn Interval:|r 8s \n|cff808080Abilities:|r Unholy Frenzy, Cannabilize & Disease Cloud\n" @base     # Tooltip - Extended
 unam string = "TRIGSTR_9624"            # Name
 utip string = "TRIGSTR_9625"            # Tooltip - Basic
 usca real = 0.7                         # Scaling Value
@@ -2174,7 +2176,7 @@ uclg int = 40                           # Tinting Color 2 (Green)
 uclb int = 40                           # Tinting Color 3 (Blue)
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNEvilIllidan.blp" # Icon - Score Screen
 unsf string = "TRIGSTR_5315"            # Name - Editor Suffix
-ussc real = 1.79999995                    # Selection Scale
+ussc real = 1.8                         # Selection Scale
 
 [o00E : osw3]
 unam string = "TRIGSTR_2363"            # Name
@@ -4758,27 +4760,27 @@ upor string = ""                        # Portrait Model File
 
 [u00G : ucry]
 utub string = "TRIGSTR_6736" @base      # Tooltip - Extended
-ussc real = 1.10000002                    # Selection Scale
+ussc real = 1.1 @base                   # Selection Scale
 ushh real = 150 @base                   # Shadow Image - Height
 ushw real = 150 @base                   # Shadow Image - Width
 ushx real = 50 @base                    # Shadow Image - Center X
 ushy real = 50 @base                    # Shadow Image - Center Y
-unsf string = "(DR Summon 4)"             # Name - Editor Suffix
+unsf string = "TRIGSTR_12901"           # Name - Editor Suffix
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
 umdl string = "war3mapImported\\SkeletonJuggernaut.mdl" # Model File
-ua1m string = ".mdl"                      # Attack 1 - Projectile Art
-usca real = 1.10000002                    # Scaling Value
-uclr int = 125                            # Tinting Color 1 (Red)
-uclg int = 125                            # Tinting Color 2 (Green)
-uclb int = 125                            # Tinting Color 3 (Blue)
+ua1m string = ".mdl"                    # Attack 1 - Projectile Art
+usca real = 1.1                         # Scaling Value
+uclr int = 125                          # Tinting Color 1 (Red)
+uclg int = 125                          # Tinting Color 2 (Green)
+uclb int = 125                          # Tinting Color 3 (Blue)
 usnd string = "SkeletonArcher"          # Unit Sound Set
-unam string = "Skeleton Warrior"          # Name
+unam string = "Skeleton Warrior"           # Name
 ulpx unreal = 20                        # Projectile Launch - X
 ulpy unreal = 30                        # Projectile Launch - Y
 ulpz unreal = 80                        # Projectile Launch - Z
 uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
 uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
-upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl"  # Portrait Model File
+upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model File
 
 [u00H : uskm]
 utub string = "TRIGSTR_6749"            # Tooltip - Extended
@@ -5344,7 +5346,7 @@ uani string = "upgrade,third"           # Required Animation Names
 [u00O : ufro]
 usca real = 1.4                         # Scaling Value
 ussc real = 2.4                         # Selection Scale
-umdl string = "FrostWyrmV201.mdl"       # Model File
+umdl string = "FrostWyrmV201.mdl"      # Model File
 unsf string = "TRIGSTR_11812"           # Name - Editor Suffix
 utub string = "TRIGSTR_7277"            # Tooltip - Extended
 umxp real = 100                         # Maximum Pitch Angle (degrees)
@@ -6912,51 +6914,51 @@ upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl"  # Portrait Model
 usca real = 1                             # Scaling Value
 
 [u00K : ucry]
-utub string = "TRIGSTR_12898" @base     # Tooltip - Extended
-ussc real = 1.29999995                    # Selection Scale
+utub string = "TRIGSTR_12896" @base     # Tooltip - Extended
+ussc real = 1.3 @base                   # Selection Scale
 ushh real = 150 @base                   # Shadow Image - Height
 ushw real = 150 @base                   # Shadow Image - Width
 ushx real = 50 @base                    # Shadow Image - Center X
 ushy real = 50 @base                    # Shadow Image - Center Y
-unsf string = "(DR Summon 3)"             # Name - Editor Suffix
+unsf string = "TRIGSTR_12691"           # Name - Editor Suffix
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
-umdl string = "units\\undead\\Skeleton\\Skeleton.mdl"  # Model File
-ua1m string = ".mdl"                      # Attack 1 - Projectile Art
+umdl string = "units\\undead\\Skeleton\\Skeleton.mdl" # Model File
+ua1m string = ".mdl"                    # Attack 1 - Projectile Art
 usnd string = "SkeletonArcher"          # Unit Sound Set
-unam string = "Skeleton Warrior"          # Name
-usca real = 1.29999995                    # Scaling Value
+unam string = "Skeleton Warrior"           # Name
+usca real = 1.3                         # Scaling Value
 ulpx unreal = 20                        # Projectile Launch - X
 ulpy unreal = 30                        # Projectile Launch - Y
 ulpz unreal = 80                        # Projectile Launch - Z
 uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
 uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
-uclb int = 150                            # Tinting Color 3 (Blue)
-uclg int = 110                            # Tinting Color 2 (Green)
-uclr int = 125                            # Tinting Color 1 (Red)
-upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl"  # Portrait Model File
+upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model File
+uclb int = 150                          # Tinting Color 3 (Blue)
+uclg int = 110                          # Tinting Color 2 (Green)
+uclr int = 125                          # Tinting Color 1 (Red)
 
 [u00L : ucry]
-utub string = "TRIGSTR_12900" @base     # Tooltip - Extended
-ussc real = 1.39999998                    # Selection Scale
+utub string = "TRIGSTR_12898" @base     # Tooltip - Extended
+ussc real = 1.4 @base                   # Selection Scale
 ushh real = 150 @base                   # Shadow Image - Height
 ushw real = 150 @base                   # Shadow Image - Width
 ushx real = 50 @base                    # Shadow Image - Center X
 ushy real = 50 @base                    # Shadow Image - Center Y
-unsf string = "(DR Summon 6)"             # Name - Editor Suffix
+unsf string = "(DR Summon 6)"           # Name - Editor Suffix
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
 umdl string = "war3mapImported\\SkeletonJuggernaut.mdl" # Model File
-usca real = 1.39999998                    # Scaling Value
-ua1m string = ".mdl"                      # Attack 1 - Projectile Art
-uclr int = 75                             # Tinting Color 1 (Red)
-uclg int = 200                            # Tinting Color 2 (Green)
+usca real = 1.4                         # Scaling Value
+ua1m string = ".mdl"                    # Attack 1 - Projectile Art
+uclr int = 75                           # Tinting Color 1 (Red)
 uclb int = 100                          # Tinting Color 3 (Blue)
 usnd string = "SkeletonArcher"          # Unit Sound Set
-unam string = "Skeleton Warrior"          # Name
+unam string = "Skeleton Warrior"           # Name
 ulpx unreal = 20                        # Projectile Launch - X
 ulpy unreal = 30                        # Projectile Launch - Y
 ulpz unreal = 80                        # Projectile Launch - Z
 uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
 uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
+uclg int = 200                          # Tinting Color 2 (Green)
 
 [abom : ucry]
 utub string = "TRIGSTR_13281" @base     # Tooltip - Extended
@@ -7070,7 +7072,7 @@ usnd string = "Chimaera"                # Unit Sound Set
 unam string = "TRIGSTR_10232"           # Name
 ussc real = 2                           # Selection Scale
 unsf string = "TRIGSTR_10189"           # Name - Editor Suffix
-usca real = 1.79999995                    # Scaling Value
+usca real = 1.8                         # Scaling Value
 uclb int = 40                           # Tinting Color 3 (Blue)
 
 [h020 : hfoo]
@@ -7995,9 +7997,9 @@ ubpy int = 0                            # Button Position (Y)
 unsf string = "TRIGSTR_12781"           # Name - Editor Suffix
 
 [h060 : hfoo]
-unam string = "TRIGSTR_13215"           # Name
-utip string = "TRIGSTR_13217"           # Tooltip - Basic
-utub string = "TRIGSTR_13223"           # Tooltip - Extended
+unam string = ""                        # Name
+utip string = ""                        # Tooltip - Basic
+utub string = ""                        # Tooltip - Extended
 
 [oSw1 : oeye]
 uabs string = "Adt1,ATCL"               # Normal Skin
@@ -8125,27 +8127,27 @@ unsf string = " (lawyer -Level 3)"        # Name - Editor Suffix
 utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light, Abolish Magic and Brilliance Aura."  # Tooltip - Extended
 
 [u012 : ucry]
-ua1m string = ".mdl"                      # Attack 1 - Projectile Art
-uclb int = 125                            # Tinting Color 3 (Blue)
-uclg int = 125                            # Tinting Color 2 (Green)
-uclr int = 125                            # Tinting Color 1 (Red)
-uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp"  # Icon - Game Interface
-ulpx unreal = 20                          # Projectile Launch - X
-ulpy unreal = 30                          # Projectile Launch - Y
-ulpz unreal = 80                          # Projectile Launch - Z
-uma1 unreal = 0.100000001                 # Attack 1 - Projectile Arc
-umdl string = "units\\undead\\Skeleton\\Skeleton.mdl"  # Model File
-unam string = "Skeleton Warrior"          # Name
-unsf string = "(DR Summon 2)"             # Name - Editor Suffix
-upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl"  # Portrait Model File
-usca real = 1.20000005                    # Scaling Value
-ushh real = 150                           # Shadow Image - Height
-ushw real = 150                           # Shadow Image - Width
-ushx real = 50                            # Shadow Image - Center X
-ushy real = 50                            # Shadow Image - Center Y
-usnd string = "SkeletonArcher"            # Unit Sound Set
-ussc real = 1.20000005                    # Selection Scale
-utub string = "Ranged combat support creature. Has the Web and Cannibalize abilities.|n|n|cffffcc00Attacks land units.|r"  # Tooltip - Extended
+utub string = "TRIGSTR_13281" @base     # Tooltip - Extended
+ussc real = 1.2 @base                   # Selection Scale
+ushh real = 150 @base                   # Shadow Image - Height
+ushw real = 150 @base                   # Shadow Image - Width
+ushx real = 50 @base                    # Shadow Image - Center X
+ushy real = 50 @base                    # Shadow Image - Center Y
+unsf string = "TRIGSTR_12897"           # Name - Editor Suffix
+uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
+umdl string = "units\\undead\\Skeleton\\Skeleton.mdl" # Model File
+ua1m string = ".mdl"                    # Attack 1 - Projectile Art
+usnd string = "SkeletonArcher"          # Unit Sound Set
+unam string = "Skeleton Warrior"           # Name
+ulpx unreal = 20                        # Projectile Launch - X
+ulpy unreal = 30                        # Projectile Launch - Y
+ulpz unreal = 80                        # Projectile Launch - Z
+uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
+usca real = 1.2                         # Scaling Value
+upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model File
+uclr int = 125                          # Tinting Color 1 (Red)
+uclg int = 125                          # Tinting Color 2 (Green)
+uclb int = 125                          # Tinting Color 3 (Blue)
 
 [oh71 : ohwd]
 uabs string = "Ah71"                      # Normal Skin
@@ -8164,3 +8166,28 @@ uabs string = "Ah75"                      # Normal Skin
 
 [oh76 : ohwd]
 uabs string = "Ah76"                      # Normal Skin
+[oXKd : okod]
+ucua string = "ReplaceableTextures\\CommandButtons\\UPGBerserk.blp"  # Caster Upgrade Art
+ucun string = "Berserker|n Strength,Berserker|n Strength,Berserker|n Strength,Berserker|n Strength,Berserker|n Strength,Berserker|n Strength,Berserker|n Strength"  # Caster Upgrade Names
+ucut string = ""                          # Caster Upgrade Tips
+uico string = "ReplaceableTextures\\CommandButtons\\BTNKotoBeast.blp"  # Icon - Game Interface
+unam string = "Kodo Beast"                # Name
+usca real = 0.680000007                   # Scaling Value
+ussc real = 1.60000002                    # Selection Scale
+utip string = "Kodo Beast"                # Tooltip - Basic
+utub string = "Ranged Elintian unit with Frenzy, Blink, and 15% spell resistance."  # Tooltip - Extended
+
+[hXMr : hrif]
+uico string = "ReplaceableTextures\\CommandButtons\\BTNSC2-Marine.blp"  # Icon - Game Interface
+umdl string = "war3mapImported\\Marine-SC2.mdl"  # Model File
+unam string = "Marine"                    # Name
+utip string = "Marine"                    # Tooltip - Basic
+utub string = "600 HP, 750 range. Stim activates on attack above 100 HP: costs 100 life, grants maximum movement and 50% attack speed for 10 seconds. 30-second cooldown."  # Tooltip - Extended
+
+[eXMg : emtg]
+ucua string = "ReplaceableTextures\\CommandButtons\\BTNHardenedSkin.blp"  # Caster Upgrade Art
+ucun string = "Stone Skin 0/6,Stone Skin 1/6,Stone Skin 2/6,Stone Skin 3/6,Stone Skin 4/6,Stone Skin 5/6,Stone Skin 6/6"  # Caster Upgrade Names
+ucut string = "Blocks 8 damage per attack (minimum 3 damage taken). 0% bonus magic resistance.,Blocks 10 damage per attack (minimum 3 damage taken). 5% bonus magic resistance.,Blocks 12 damage per attack (minimum 3 damage taken). 10% bonus magic resistance.,Blocks 14 damage per attack (minimum 3 damage taken). 15% bonus magic resistance.,Blocks 16 damage per attack (minimum 3 damage taken). 20% bonus magic resistance.,Blocks 18 damage per attack (minimum 3 damage taken). 25% bonus magic resistance.,Blocks 20 damage per attack (minimum 3 damage taken). 30% bonus magic resistance."  # Caster Upgrade Tips
+unam string = "Mountain Giant"            # Name
+utip string = "Mountain Giant"            # Tooltip - Basic
+utub string = "2000 HP. Medium armor. Normal melee attack. Taunt, Hardened Skin and Resistant Skin. Night Elf research improves Stone Skin."  # Tooltip - Extended

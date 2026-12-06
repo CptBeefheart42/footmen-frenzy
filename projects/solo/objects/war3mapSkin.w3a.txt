@@ -166,15 +166,15 @@ aub1.3.0 string = "Sacrifice an eligible friendly unit. Recover 20% of its life 
 atp1.4.0 string = "TRIGSTR_122"         # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_123"         # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_124"         # Tooltip - Normal
-aub1.4.0 string = "Strike up to 10 eligible enemies in a cone for 300 damage each.|nMana 130  •  Cooldown (s) 12  •  Cast range 825"  # Tooltip - Normal - Extended
-aub1.5.0 string = "Strike up to 12 eligible enemies in a cone for 360 damage each.|nMana 140  •  Cooldown (s) 12  •  Cast range 850"  # Tooltip - Normal - Extended
-aub1.6.0 string = "Strike up to 15 eligible enemies in a cone for 585 damage each.|nMana 150  •  Cooldown (s) 12  •  Cast range 850"  # Tooltip - Normal - Extended
-arut.0.0 string = "Strike up to 7/8/9/10/12/15 eligible enemies in a cone for 110/175/250/300/360/585 damage each.|nMana 100/100/110/130/140/150|nCooldown (s) 10/10/12/12/12/12|nCast range 750/750/800/825/850/850"  # Tooltip - Learn - Extended
+aub1.4.0 string = "Strike up to 8 eligible enemies in a cone for 290 damage each.|nMana 130  •  Cooldown (s) 12  •  Cast range 825"  # Tooltip - Normal - Extended
+aub1.5.0 string = "Strike up to 8 eligible enemies in a cone for 350 damage each.|nMana 140  •  Cooldown (s) 12  •  Cast range 850"  # Tooltip - Normal - Extended
+aub1.6.0 string = "Strike up to 12 eligible enemies in a cone for 585 damage each.|nMana 150  •  Cooldown (s) 12  •  Cast range 850"  # Tooltip - Normal - Extended
+arut.0.0 string = "Strike up to 6/6/7/8/8/12 eligible enemies in a cone for 90/160/225/290/350/585 damage each.|nMana 120/120/125/130/140/150|nCooldown (s) 10/10/12/12/12/12|nCast range 750/750/800/825/850/850"  # Tooltip - Learn - Extended
 ahky.0.0 string = "TRIGSTR_1278" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_3375" @base  # Hotkey - Learn
-aub1.1.0 string = "Strike up to 7 eligible enemies in a cone for 110 damage each.|nMana 100  •  Cooldown (s) 10  •  Cast range 750"  # Tooltip - Normal - Extended
-aub1.2.0 string = "Strike up to 8 eligible enemies in a cone for 175 damage each.|nMana 100  •  Cooldown (s) 10  •  Cast range 750"  # Tooltip - Normal - Extended
-aub1.3.0 string = "Strike up to 9 eligible enemies in a cone for 250 damage each.|nMana 110  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
+aub1.1.0 string = "Strike up to 6 eligible enemies in a cone for 90 damage each.|nMana 120  •  Cooldown (s) 10  •  Cast range 750"  # Tooltip - Normal - Extended
+aub1.2.0 string = "Strike up to 6 eligible enemies in a cone for 160 damage each.|nMana 120  •  Cooldown (s) 10  •  Cast range 750"  # Tooltip - Normal - Extended
+aub1.3.0 string = "Strike up to 7 eligible enemies in a cone for 225 damage each.|nMana 125  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_1078"        # Editor Suffix
 
 [AHav]
@@ -1068,20 +1068,20 @@ arhk.0.0 string = "TRIGSTR_4174" @base  # Hotkey - Learn
 aub1.1.0 string = "Takes permanent control of a target enemy unit. |nCharm pierces spell immunity, but cannot be used on Heroes, or creeps above level 5.|n|nMana 50  •  Cooldown (s) 10  •  Cast range 500"  # Tooltip - Normal - Extended
 
 [ANbf]
-aub1.4.0 string = "Breathes a cone of fire at enemy units, dealing 250 initial damage. Units that have Drunken Haze on them will ignite and burn for 25 damage per second for 5 (5) seconds.|n|nMana 110  •  Cooldown (s) 12  •  Cast range 575"  # Tooltip - Normal - Extended
-aub1.5.0 string = "Breathes a cone of fire at enemy units, dealing 325 initial damage. Units that have Drunken Haze on them will ignite and burn for 30 damage per second for 5 (5) seconds.|n|nMana 110  •  Cooldown (s) 12  •  Cast range 600"  # Tooltip - Normal - Extended
-aub1.6.0 string = "Breathes a cone of fire at enemy units, dealing 570 initial damage. Units that have Drunken Haze on them will ignite and burn for 35 damage per second for 5 (5) seconds.|n|nMana 200  •  Cooldown (s) 12  •  Cast range 650"  # Tooltip - Normal - Extended
+aub1.4.0 string = "Breathes a cone of fire at enemy units, dealing 200 initial damage. Units that have Drunken Haze on them will ignite and burn for 25 damage per second for 5 (5) seconds.|n|nMana 110  •  Cooldown (s) 12  •  Cast range 575"  # Tooltip - Normal - Extended
+aub1.5.0 string = "Breathes a cone of fire at enemy units, dealing 250 initial damage. Units that have Drunken Haze on them will ignite and burn for 30 damage per second for 5 (5) seconds.|n|nMana 110  •  Cooldown (s) 12  •  Cast range 600"  # Tooltip - Normal - Extended
+aub1.6.0 string = "Breathes a cone of fire at enemy units, dealing 550 initial damage. Units that have Drunken Haze on them will ignite and burn for 35 damage per second for 5 (5) seconds.|n|nMana 200  •  Cooldown (s) 12  •  Cast range 650"  # Tooltip - Normal - Extended
 atp1.4.0 string = "TRIGSTR_9062"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_9063"        # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_9064" @base  # Tooltip - Normal
-arut.0.0 string = "Breathes a cone of fire at enemy units which deals damage. Units that have Drunken Haze on them will ignite and take burn damage over time.|n|n|cff808080Level 1 - |r|cffffff00DMG|r 85 | |cffffff00Burn|r 10/s for 5 (5)s | |cffffff00Range|r 375|n|cff808080Level 2 - |r|cffffff00DMG|r 135 | |cffffff00Burn|r 20/s for 5 (5)s | |cffffff00Range|r 525|n|cff808080Level 3 - |r|cffffff00DMG|r 190 | |cffffff00Burn|r 22/s for 5 (5)s | |cffffff00Range|r 550|n|cff808080Level 4 - |r|cffffff00DMG|r 250 | |cffffff00Burn|r 25/s for 5 (5)s | |cffffff00Range|r 575|n|cff808080Level 5 - |r|cffffff00DMG|r 325 | |cffffff00Burn|r 30/s for 5 (5)s | |cffffff00Range|r 600|n|cff808080Level 6 - |r|cffffff00DMG|r 570 | |cffffff00Burn|r 35/s for 5 (5)s | |cffffff00Range|r 650|n|nMana 110 / 110 / 110 / 110 / 110 / 200|nCooldown (s) 10 / 10 / 12 / 12 / 12 / 12|nCast range 375 / 525 / 550 / 575 / 600 / 650"  # Tooltip - Learn - Extended
+arut.0.0 string = "Breathes a cone of fire at enemy units which deals damage. Units that have Drunken Haze on them will ignite and take burn damage over time.|n|n|cff808080Level 1 - |r|cffffff00DMG|r 85 | |cffffff00Burn|r 10/s for 5 (5)s | |cffffff00Range|r 375|n|cff808080Level 2 - |r|cffffff00DMG|r 135 | |cffffff00Burn|r 20/s for 5 (5)s | |cffffff00Range|r 525|n|cff808080Level 3 - |r|cffffff00DMG|r 190 | |cffffff00Burn|r 22/s for 5 (5)s | |cffffff00Range|r 550|n|cff808080Level 4 - |r|cffffff00DMG|r 250 | |cffffff00Burn|r 25/s for 5 (5)s | |cffffff00Range|r 575|n|cff808080Level 5 - |r|cffffff00DMG|r 325 | |cffffff00Burn|r 30/s for 5 (5)s | |cffffff00Range|r 600|n|cff808080Level 6 - |r|cffffff00DMG|r 570 | |cffffff00Burn|r 35/s for 5 (5)s | |cffffff00Range|r 650|n|nMana 110/110/110/110/110/200 / 110 / 110 / 110 / 110 / 200|nCooldown (s) 10 / 10 / 12 / 12 / 12 / 12|nCast range 375 / 525 / 550 / 575 / 600 / 650"  # Tooltip - Learn - Extended
 atp1.2.0 string = "TRIGSTR_9066"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_9067"        # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_2027" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_4467" @base  # Hotkey - Learn
-aub1.1.0 string = "Breathes a cone of fire at enemy units, dealing 85 initial damage. Units that have Drunken Haze on them will ignite and burn for 10 damage per second for 5 (5) seconds.|n|nMana 110  •  Cooldown (s) 10  •  Cast range 375"  # Tooltip - Normal - Extended
-aub1.2.0 string = "Breathes a cone of fire at enemy units, dealing 135 initial damage. Units that have Drunken Haze on them will ignite and burn for 20 damage per second for 5 (5) seconds.|n|nMana 110  •  Cooldown (s) 10  •  Cast range 525"  # Tooltip - Normal - Extended
-aub1.3.0 string = "Breathes a cone of fire at enemy units, dealing 190 initial damage. Units that have Drunken Haze on them will ignite and burn for 22 damage per second for 5 (5) seconds.|n|nMana 110  •  Cooldown (s) 12  •  Cast range 550"  # Tooltip - Normal - Extended
+aub1.1.0 string = "Breathes a cone of fire at enemy units, dealing 65 initial damage. Units that have Drunken Haze on them will ignite and burn for 7 damage per second for 5 (5) seconds.|n|nMana 110  •  Cooldown (s) 10  •  Cast range 375"  # Tooltip - Normal - Extended
+aub1.2.0 string = "Breathes a cone of fire at enemy units, dealing 125 initial damage. Units that have Drunken Haze on them will ignite and burn for 14 damage per second for 5 (5) seconds.|n|nMana 110  •  Cooldown (s) 10  •  Cast range 525"  # Tooltip - Normal - Extended
+aub1.3.0 string = "Breathes a cone of fire at enemy units, dealing 170 initial damage. Units that have Drunken Haze on them will ignite and burn for 21 damage per second for 5 (5) seconds.|n|nMana 110  •  Cooldown (s) 12  •  Cast range 550"  # Tooltip - Normal - Extended
 
 [ANdh]
 atp1.4.0 string = "TRIGSTR_220"         # Tooltip - Normal
@@ -1477,10 +1477,10 @@ abpy.0.0 int = 0                        # Button Position - Normal (Y)
 
 [ACtb]
 end = base
-ahky.0.0 string = "TRIGSTR_2961"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_2313"        # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_5164"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_17107" @0    # Editor Suffix
-amac.0.0 unreal = 0.119999997
+amac.0.0 unreal = 0.12                  # Missile Arc
 
 [ACde]
 end = base
@@ -1500,7 +1500,7 @@ aub1.1.0 string = "TRIGSTR_9077"        # Tooltip - Normal - Extended
 end = base
 abpx.0.0 int = 0                        # Button Position - Normal (X)
 ahky.0.0 string = "TRIGSTR_2963"        # Hotkey - Normal
-aub1.1.0 string = "TRIGSTR_843"         # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 250 damage to nearby enemy land units and stunning them for 3 seconds."         # Tooltip - Normal - Extended
 
 [ACrk]
 
@@ -2160,6 +2160,9 @@ end = base
 ansf.0.0 string = "TRIGSTR_4178"        # Editor Suffix
 
 [Abur]
+end = base
+abpx.0.0 int = 1                        # Button Position - Normal (X)
+aubx.0.0 int = 1                        # Button Position - Turn Off (X)
 
 [Arbr]
 
@@ -2411,6 +2414,8 @@ auar.0.0 string = "ReplaceableTextures\\CommandButtons\\ATCFireSword.blp" @0 # I
 end = base
 acat.0.0 string = ""                    # Caster
 acap.0.0 string = ""                    # Caster Attachment Point 1
+abpx.0.0 int = 1                        # Button Position - Normal (X)
+abpy.0.0 int = 1                        # Button Position - Normal (Y)
 
 [Arll]
 end = base
@@ -3905,10 +3910,10 @@ acat.0.0 string = "Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl,Abilitie
 atp1.4.0 string = "TRIGSTR_277"         # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_701"         # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_702"         # Tooltip - Normal
-aub1.4.0 string = "Deal 280 damage to ground enemies within 450. Stuns units for 2.75s and heroes for 2.5s.|nMana 130  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
-aub1.5.0 string = "Deal 375 damage to ground enemies within 500. Stuns units for 3s and heroes for 2.75s.|nMana 140  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
-aub1.6.0 string = "Deal 550 damage to ground enemies within 550. Stuns units for 3.25s and heroes for 3s.|nMana 150  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
-arut.0.0 string = "Deal 80/145/220/280/375/550 damage to ground enemies within 300/350/400/450/500/550. Stuns units for 1.5/2/2.5/2.75/3/3.25s and heroes for 1.5/2/2.25/2.5/2.75/3s.|nMana 100/100/115/130/140/150|nCooldown (s) 10/10/12/12/12/12"  # Tooltip - Learn - Extended
+aub1.4.0 string = "Deal 260 damage to ground enemies within 450. Stuns units for 2.75s and heroes for 2.5s.|nMana 130  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
+aub1.5.0 string = "Deal 320 damage to ground enemies within 500. Stuns units for 3s and heroes for 2.75s.|nMana 140  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
+aub1.6.0 string = "Deal 510 damage to ground enemies within 550. Stuns units for 3.25s and heroes for 3s.|nMana 150  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
+arut.0.0 string = "Deal 75/140/210/260/320/510 damage to ground enemies within 300/350/400/450/500/550. Stuns units for 1.5/2/2.5/2.75/3/3.25s and heroes for 1.5/2/2.25/2.5/2.75/3s.|nMana 100/100/115/130/140/150|nCooldown (s) 10/10/12/12/12/12"  # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_703"         # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_704"         # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_705"         # Tooltip - Normal
@@ -3919,9 +3924,9 @@ aret.0.0 string = "TRIGSTR_5859"        # Tooltip - Learn
 arhk.0.0 string = "TRIGSTR_5454"        # Hotkey - Learn
 abpx.0.0 int = 0                        # Button Position - Normal (X)
 arpx.0.0 int = 0                        # Button Position - Research (X)
-aub1.1.0 string = "Deal 80 damage to ground enemies within 300. Stuns units for 1.5s and heroes for 1.5s.|nMana 100  •  Cooldown (s) 10"  # Tooltip - Normal - Extended
-aub1.2.0 string = "Deal 145 damage to ground enemies within 350. Stuns units for 2s and heroes for 2s.|nMana 100  •  Cooldown (s) 10"  # Tooltip - Normal - Extended
-aub1.3.0 string = "Deal 220 damage to ground enemies within 400. Stuns units for 2.5s and heroes for 2.25s.|nMana 115  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
+aub1.1.0 string = "Deal 75 damage to ground enemies within 300. Stuns units for 1.5s and heroes for 1.5s.|nMana 100  •  Cooldown (s) 10"  # Tooltip - Normal - Extended
+aub1.2.0 string = "Deal 140 damage to ground enemies within 350. Stuns units for 2s and heroes for 2s.|nMana 100  •  Cooldown (s) 10"  # Tooltip - Normal - Extended
+aub1.3.0 string = "Deal 210 damage to ground enemies within 400. Stuns units for 2.5s and heroes for 2.25s.|nMana 115  •  Cooldown (s) 12"  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_8552"        # Editor Suffix
 
 [A04D : AOae]
@@ -4386,13 +4391,13 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNVolcano.blp" # Icon -
 ansf.0.0 string = "TRIGSTR_9387"        # Editor Suffix
 
 [A046 : ANbf]
-aub1.4.0 string = "Breathes a cone of frost at enemy units, dealing 275 initial damage.|n|nMana 145  •  Cooldown (s) 12  •  Cast range 640"  # Tooltip - Normal - Extended
-aub1.5.0 string = "Breathes a cone of frost at enemy units, dealing 350 initial damage.|n|nMana 150  •  Cooldown (s) 12  •  Cast range 740"  # Tooltip - Normal - Extended
-aub1.6.0 string = "Breathes a cone of frost at enemy units, dealing 575 initial damage.|n|nMana 175  •  Cooldown (s) 12  •  Cast range 780"  # Tooltip - Normal - Extended
+aub1.4.0 string = "Breathes a cone of frost at enemy units, dealing 250 initial damage.|n|nMana 145  •  Cooldown (s) 12  •  Cast range 640"  # Tooltip - Normal - Extended
+aub1.5.0 string = "Breathes a cone of frost at enemy units, dealing 325 initial damage.|n|nMana 150  •  Cooldown (s) 12  •  Cast range 740"  # Tooltip - Normal - Extended
+aub1.6.0 string = "Breathes a cone of frost at enemy units, dealing 565 initial damage.|n|nMana 175  •  Cooldown (s) 12  •  Cast range 780"  # Tooltip - Normal - Extended
 atp1.4.0 string = "TRIGSTR_7985"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_7986"        # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_7987" @base  # Tooltip - Normal
-arut.0.0 string = "Breathes a cone of frost at enemy units which deals damage. |n|nImproving this skill will increase the damage, size and casting range of the spell. |n|cff808080Level 1 -|r |cffffff00Damage:|r 85 | |cffffff00Distance:|r 525 | |cffffff00Range:|r 525 |n|cff808080Level 2 -|r |cffffff00Damage:|r 135 | |cffffff00Distance:|r 550 | |cffffff00Range:|r 540 |n|cff808080Level 3 -|r |cffffff00Damage:|r 200 | |cffffff00Distance:|r 600 | |cffffff00Range:|r 590 |n|cff808080Level 4 -|r |cffffff00Damage:|r 275 | |cffffff00Distance:|r 650 | |cffffff00Range:|r 640 |n|cff808080Level 5 -|r |cffffff00Damage:|r 350 | |cffffff00Distance:|r 750 | |cffffff00Range:|r 740 |n|cff808080Level 6 -|r |cffffff00Damage:|r 575 | |cffffff00Distance:|r 800 | |cffffff00Range:|r 780|n|nMana 100 / 110 / 125 / 145 / 150 / 175|nCooldown (s) 10 / 10 / 12 / 12 / 12 / 12|nCast range 525 / 540 / 590 / 640 / 740 / 780"  # Tooltip - Learn - Extended
+arut.0.0 string = "Breathes a cone of frost at enemy units which deals damage. |n|nImproving this skill will increase the damage, size and casting range of the spell. |n|cff808080Level 1 -|r |cffffff00Damage:|r 85 | |cffffff00Distance:|r 525 | |cffffff00Range:|r 525 |n|cff808080Level 2 -|r |cffffff00Damage:|r 135 | |cffffff00Distance:|r 550 | |cffffff00Range:|r 540 |n|cff808080Level 3 -|r |cffffff00Damage:|r 200 | |cffffff00Distance:|r 600 | |cffffff00Range:|r 590 |n|cff808080Level 4 -|r |cffffff00Damage:|r 275 | |cffffff00Distance:|r 650 | |cffffff00Range:|r 640 |n|cff808080Level 5 -|r |cffffff00Damage:|r 350 | |cffffff00Distance:|r 750 | |cffffff00Range:|r 740 |n|cff808080Level 6 -|r |cffffff00Damage:|r 575 | |cffffff00Distance:|r 800 | |cffffff00Range:|r 780|n|nMana 100/110/125/145/150/175 / 110 / 125 / 145 / 150 / 175|nCooldown (s) 10 / 10 / 12 / 12 / 12 / 12|nCast range 525/540/590/640/740/780 / 540 / 590 / 640 / 740 / 780"  # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_7989"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_7990"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_7991"        # Tooltip - Normal
@@ -4402,10 +4407,10 @@ anam.0.0 string = "TRIGSTR_16193"       # Name
 amat.0.0 string = "Abilities\\Spells\\Other\\BreathOfFrost\\BreathOfFrostMissile.mdl" # Missile Art
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Icon - Research
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Icon - Normal
-aub1.2.0 string = "Breathes a cone of frost at enemy units, dealing 135 initial damage.|n|nMana 110  •  Cooldown (s) 10  •  Cast range 540"  # Tooltip - Normal - Extended
-aub1.3.0 string = "Breathes a cone of frost at enemy units, dealing 200 initial damage.|n|nMana 125  •  Cooldown (s) 12  •  Cast range 590"  # Tooltip - Normal - Extended
+aub1.2.0 string = "Breathes a cone of frost at enemy units, dealing 125 initial damage.|n|nMana 110  •  Cooldown (s) 10  •  Cast range 540"  # Tooltip - Normal - Extended
+aub1.3.0 string = "Breathes a cone of frost at enemy units, dealing 190 initial damage.|n|nMana 125  •  Cooldown (s) 12  •  Cast range 590"  # Tooltip - Normal - Extended
 aret.0.0 string = "TRIGSTR_7992"        # Tooltip - Learn
-aub1.1.0 string = "Breathes a cone of frost at enemy units, dealing 85 initial damage.|n|nMana 100  •  Cooldown (s) 10  •  Cast range 525"  # Tooltip - Normal - Extended
+aub1.1.0 string = "Breathes a cone of frost at enemy units, dealing 80 initial damage.|n|nMana 100  •  Cooldown (s) 10  •  Cast range 525"  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_9566"        # Editor Suffix
 
 [A048 : AHbz]
@@ -4652,9 +4657,9 @@ aub1.1.0 string = "TRIGSTR_4379"        # Tooltip - Normal - Extended
 atp1.4.0 string = "TRIGSTR_2103"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_2104"        # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_2105"        # Tooltip - Normal
-aub1.4.0 string = "Deal 275 damage per enemy in a cone, up to 3200 total damage. Travels 825.|nMana 115  •  Cooldown (s) 12  •  Cast range 775"  # Tooltip - Normal - Extended
-aub1.5.0 string = "Deal 330 damage per enemy in a cone, up to 4000 total damage. Travels 850.|nMana 125  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
-aub1.6.0 string = "Deal 600 damage per enemy in a cone, up to 7200 total damage. Travels 900.|nMana 150  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
+aub1.4.0 string = "Deal 275 damage per enemy in a cone, up to 3200 total damage. Travels 800.|nMana 115  •  Cooldown (s) 12  •  Cast range 775"  # Tooltip - Normal - Extended
+aub1.5.0 string = "Deal 320 damage per enemy in a cone, up to 4000 total damage. Travels 800.|nMana 125  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
+aub1.6.0 string = "Deal 570 damage per enemy in a cone, up to 7200 total damage. Travels 900.|nMana 150  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
 arut.0.0 string = "Deal 75/125/200/275/330/600 damage per enemy in a cone, up to 900/1500/2400/3200/4000/7200 total damage. Travels 800/800/800/825/850/900.|nMana 110/110/110/115/125/150|nCooldown (s) 10/10/11/12/12/12|nCast range 700/725/750/775/800/800"  # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_2120"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_2121"        # Tooltip - Normal
@@ -5528,18 +5533,18 @@ aub1.1.0 string = "TRIGSTR_3342" @0     # Tooltip - Normal - Extended
 atp1.4.0 string = "TRIGSTR_127"         # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_128"         # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_129"         # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_130"         # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_131"         # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_132"         # Tooltip - Normal - Extended
+aub1.4.0 string = "Slams the ground, dealing 140 damage to nearby enemy land units and stunning them for 6(4) seconds."         # Tooltip - Normal - Extended
+aub1.5.0 string = "Slams the ground, dealing 160 damage to nearby enemy land units and stunning them for 7(4) seconds."         # Tooltip - Normal - Extended
+aub1.6.0 string = "Slams the ground, dealing 175 damage to nearby enemy land units and stunning them for 8(4) seconds."         # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_1249" @base  # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_134"         # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_135"         # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_136"         # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_6705" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_6054" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_139" @base   # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_140" @base   # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_141" @base   # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 65 damage to nearby enemy land units and stunning them for 3(2) seconds." @base   # Tooltip - Normal - Extended
+aub1.2.0 string = "Slams the ground, dealing 100 damage to nearby enemy land units and stunning them for 4(3) seconds." @base   # Tooltip - Normal - Extended
+aub1.3.0 string = "Slams the ground, dealing 120 damage to nearby enemy land units and stunning them for 5(4) seconds." @base   # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_4898" @base  # Editor Suffix
 
 [A07X : AEim]
@@ -5636,12 +5641,12 @@ atp1.6.0 string = "TRIGSTR_2292"        # Tooltip - Normal
 aub1.4.0 string = "Strike up to 8 eligible enemies in a cone for 220 damage each.|nMana 125  •  Cooldown (s) 11  •  Cast range 750"  # Tooltip - Normal - Extended
 aub1.5.0 string = "Strike up to 9 eligible enemies in a cone for 320 damage each.|nMana 125  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
 aub1.6.0 string = "Strike up to 13 eligible enemies in a cone for 550 damage each.|nMana 125  •  Cooldown (s) 12  •  Cast range 850"  # Tooltip - Normal - Extended
-arut.0.0 string = "Strike up to 5/6/7/8/9/13 eligible enemies in a cone for 100/170/180/220/320/550 damage each.|nMana 120/120/125/125/125/125|nCooldown (s) 11/11/11/11/12/12|nCast range 700/700/750/750/800/850"  # Tooltip - Learn - Extended
+arut.0.0 string = "Strike up to 5/6/7/8/9/13 eligible enemies in a cone for 90/150/180/220/320/550 damage each.|nMana 120/120/125/125/125/125|nCooldown (s) 11/11/11/11/12/12|nCast range 700/700/750/750/800/850"  # Tooltip - Learn - Extended
 ahky.0.0 string = "TRIGSTR_6334" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_6281" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_783"         # Editor Suffix
-aub1.1.0 string = "Strike up to 5 eligible enemies in a cone for 100 damage each.|nMana 120  •  Cooldown (s) 11  •  Cast range 700"  # Tooltip - Normal - Extended
-aub1.2.0 string = "Strike up to 6 eligible enemies in a cone for 170 damage each.|nMana 120  •  Cooldown (s) 11  •  Cast range 700"  # Tooltip - Normal - Extended
+aub1.1.0 string = "Strike up to 5 eligible enemies in a cone for 90 damage each.|nMana 120  •  Cooldown (s) 11  •  Cast range 700"  # Tooltip - Normal - Extended
+aub1.2.0 string = "Strike up to 6 eligible enemies in a cone for 150 damage each.|nMana 120  •  Cooldown (s) 11  •  Cast range 700"  # Tooltip - Normal - Extended
 aub1.3.0 string = "Strike up to 7 eligible enemies in a cone for 180 damage each.|nMana 125  •  Cooldown (s) 11  •  Cast range 750"  # Tooltip - Normal - Extended
 
 [allb : AEbl]
@@ -5693,7 +5698,7 @@ atp1.2.0 string = "TRIGSTR_4872"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_5002"        # Tooltip - Normal
 ahky.0.0 string = "" @base              # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_6150" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_5008" @base  # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 250 damage to nearby enemy land units and stunning them for 3(2) seconds." @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_5009" @base  # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_5010" @base  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_6708" @base  # Editor Suffix
@@ -5833,7 +5838,7 @@ atp1.2.0 string = "TRIGSTR_4997"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_5564"        # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_6798" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_6196" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_5565" @base  # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 150 damage to nearby enemy land units and stunning them for 3(2) seconds." @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_5566" @base  # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_5567" @base  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_10850" @base # Editor Suffix
@@ -5928,18 +5933,18 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNPotionGreen.blp" # Ic
 atp1.4.0 string = "TRIGSTR_5555"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_5556"        # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_5557"        # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_5558"        # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_5559"        # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_5560"        # Tooltip - Normal - Extended
+aub1.4.0 string = "Slams the ground, dealing 270 damage to nearby enemy land units and stunning them for 6(4) seconds."        # Tooltip - Normal - Extended
+aub1.5.0 string = "Slams the ground, dealing 350 damage to nearby enemy land units and stunning them for 7(4) seconds."        # Tooltip - Normal - Extended
+aub1.6.0 string = "Slams the ground, dealing 490 damage to nearby enemy land units and stunning them for 8(4) seconds."        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_4644" @base  # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_5562"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_5563"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_5706"        # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_6829" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_6203" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_5707" @base  # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_5708" @base  # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_5709" @base  # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 75 damage to nearby enemy land units and stunning them for 3(2) seconds." @base  # Tooltip - Normal - Extended
+aub1.2.0 string = "Slams the ground, dealing 135 damage to nearby enemy land units and stunning them for 4(3) seconds." @base  # Tooltip - Normal - Extended
+aub1.3.0 string = "Slams the ground, dealing 205 damage to nearby enemy land units and stunning them for 5(4) seconds." @base  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_6037" @base  # Editor Suffix
 
 [A08J : AHta]
@@ -6915,9 +6920,9 @@ aub1.3.0 string = "Summons reinforcements.|n|nClockwerk Goblin Worker  ×2|nEach
 atp1.1.0 string = "TRIGSTR_12080"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_12081"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_12082"       # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_6663" @base  # Hotkey - Normal
-arhk.0.0 string = "TRIGSTR_6731" @base  # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_12152"       # Name
+ahky.0.0 string = "TRIGSTR_6675" @base  # Hotkey - Normal
+arhk.0.0 string = "TRIGSTR_6541" @base  # Hotkey - Learn
+anam.0.0 string = "Summon Clockwerks"       # Name
 aret.0.0 string = "TRIGSTR_12153"       # Tooltip - Learn
 ausk.0.0 string = ""                    # Unit Skin List
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNMrSteampunk.blp" # Icon - Normal
@@ -7803,18 +7808,18 @@ auhk.0.0 string = "TRIGSTR_8277"        # Hotkey - Turn Off
 
 [A0C9 : Aroa]
 ansf.0.0 string = "TRIGSTR_1947" @base  # Editor Suffix
-ahky.0.0 string = "TRIGSTR_8335"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8338"        # Hotkey - Normal
 abpx.0.0 int = 3                        # Button Position - Normal (X)
 arpx.0.0 int = 3                        # Button Position - Research (X)
-arhk.0.0 string = "TRIGSTR_7096"        # Hotkey - Learn
+arhk.0.0 string = "TRIGSTR_6605"        # Hotkey - Learn
 anam.0.0 string = "TRIGSTR_8261"        # Name
-aub1.1.0 string = "Massively increases the attack damage of nearby allied units for set duration. Upon casting, hero's HP is set to 1%, and they are hexed for 10 seconds.|n|n|cff808080Level 1 -|r |cffffff00Attack|r +0% | |cffffff00Duration|r 1s|n|nMana 200  •  Cooldown (s) 280"  # Tooltip - Normal - Extended
-aub1.2.0 string = "Massively increases the attack damage of nearby allied units for set duration. Upon casting, hero's HP is set to 1%, and they are hexed for 10 seconds.|n||n|cff808080Level 2 -|r |cffffff00Attack|r +0% | |cffffff00Duration|r 1s|n|nMana 300  •  Cooldown (s) 270"  # Tooltip - Normal - Extended
-aub1.3.0 string = "Massively increases the attack damage of nearby allied units for set duration. Upon casting, hero's HP is set to 1%, and they are hexed for 10 seconds.|n|n|cff808080Level 3 -|r |cffffff00Attack|r +0% | |cffffff00Duration|r 1s|n|nMana 400  •  Cooldown (s) 260"  # Tooltip - Normal - Extended
+aub1.1.0 string = "Massively increases the attack damage of nearby allied units for set duration. Upon casting, hero's HP is set to 1%, and they are hexed for 10 seconds.|n\n|cff808080Level 1 -|r |cffffff00Attack|r +<A0C9,DataA1,%>% | |cffffff00Duration|r <A0C9,Dur1>s"       # Tooltip - Normal - Extended
+aub1.2.0 string = "Massively increases the attack damage of nearby allied units for set duration. Upon casting, hero's HP is set to 1%, and they are hexed for 10 seconds.|n|\n|cff808080Level 2 -|r |cffffff00Attack|r +<A0C9,DataA1,%>% | |cffffff00Duration|r <A0C9,Dur1>s\n"       # Tooltip - Normal - Extended
+aub1.3.0 string = "Massively increases the attack damage of nearby allied units for set duration. Upon casting, hero's HP is set to 1%, and they are hexed for 10 seconds.|n\n|cff808080Level 3 -|r |cffffff00Attack|r +<A0C9,DataA1,%>% | |cffffff00Duration|r <A0C9,Dur1>s"       # Tooltip - Normal - Extended
 atp1.2.0 string = "TRIGSTR_9740"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_9741"        # Tooltip - Normal
 aret.0.0 string = "TRIGSTR_8267"        # Tooltip - Learn
-arut.0.0 string = "Massively increases the attack damage of nearby allied units for set duration. Upon casting, hero's HP is set to 1%, and they are hexed for 10 seconds.|n|n|cff808080Level 1 -|r |cffffff00Attack|r +0% | |cffffff00Duration|r 1s|n|cff808080Level 2 -|r |cffffff00Attack|r +<A0C9,DataA2,%>% | |cffffff00Duration|r 1s|n|cff808080Level 3 -|r |cffffff00Attack|r +<A0C9,DataA3,%>% | |cffffff00Duration|r 1s|n|nMana 200 / 300 / 400|nCooldown (s) 280 / 270 / 260"  # Tooltip - Learn - Extended
+arut.0.0 string = "Massively increases the attack damage of nearby allied units for set duration. Upon casting, hero's HP is set to 1%, and they are hexed for 10 seconds.|n\n|cff808080Level 1 -|r |cffffff00Attack|r +<A0C9,DataA1,%>% | |cffffff00Duration|r <A0C9,Dur1>s\n|cff808080Level 2 -|r |cffffff00Attack|r +<A0C9,DataA2,%>% | |cffffff00Duration|r <A0C9,Dur2>s\n|cff808080Level 3 -|r |cffffff00Attack|r +<A0C9,DataA3,%>% | |cffffff00Duration|r <A0C9,Dur3>s"       # Tooltip - Learn - Extended
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBattleRoar.blp" # Icon - Research
 atp1.1.0 string = "TRIGSTR_9746"        # Tooltip - Normal
 aefs.0.0 string = "SargerasRoar"        # Effect Sound
@@ -8469,18 +8474,18 @@ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTychusPortrait.blp" #
 atp1.4.0 string = "TRIGSTR_5636"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_5662"        # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_5699"        # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_5700"        # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_5701"        # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_5702"        # Tooltip - Normal - Extended
+aub1.4.0 string = "Slams the ground, dealing 240 damage to nearby enemy land units and stunning them for 6(4) seconds."        # Tooltip - Normal - Extended
+aub1.5.0 string = "Slams the ground, dealing 300 damage to nearby enemy land units and stunning them for 7(4) seconds."        # Tooltip - Normal - Extended
+aub1.6.0 string = "Slams the ground, dealing 540 damage to nearby enemy land units and stunning them for 8(4) seconds."        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_4974" @base  # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_5704"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_5705"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_6019"        # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_7682" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_7299" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_6020" @base  # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_6021" @base  # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_6022" @base  # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 85 damage to nearby enemy land units and stunning them for 3(2) seconds." @base  # Tooltip - Normal - Extended
+aub1.2.0 string = "Slams the ground, dealing 125 damage to nearby enemy land units and stunning them for 4(3) seconds." @base  # Tooltip - Normal - Extended
+aub1.3.0 string = "Slams the ground, dealing 175 damage to nearby enemy land units and stunning them for 5(4) seconds." @base  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_044" @base   # Editor Suffix
 acat.0.0 string = "Abilities\\Spells\\Undead\\ReplenishHealth\\ReplenishHealthCasterOverhead.mdl" # Caster
 
@@ -8527,9 +8532,9 @@ atp1.6.0 string = "TRIGSTR_6352"        # Tooltip - Normal
 aub1.4.0 string = "TRIGSTR_7700"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_7701"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_7702"        # Tooltip - Normal - Extended
-arut.0.0 string = "TRIGSTR_6358" @base  # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_7251" @base  # Hotkey - Normal
-arhk.0.0 string = "TRIGSTR_8280" @base  # Hotkey - Learn
+arut.0.0 string = "A magical hammer that is thrown at an enemy unit, causing damage and stunning the target.|n\n|cff808080Level 1 -|r |cffffff00DMG:|r <AHtb,DataA1> |cffffff00Duration:|r <AHtb,Dur1,.>(<AHtb,HeroDur1,.>)\n|cff808080Level 2 -|r |cffffff00DMG:|r <AHtb,DataA2> |cffffff00Duration:|r <AHtb,Dur2,.>(<AHtb,HeroDur2,.>)\n|cff808080Level 3 -|r |cffffff00DMG:|r <AHtb,DataA3> |cffffff00Duration:|r <AHtb,Dur3,.>(<AHtb,HeroDur3,.>)\n|cff808080Level 4 -|r |cffffff00DMG:|r <AHtb,DataA4> |cffffff00Duration:|r <AHtb,Dur4,.>(<AHtb,HeroDur4,.>)\n|cff808080Level 5 -|r |cffffff00DMG:|r <AHtb,DataA5> |cffffff00Duration:|r <AHtb,Dur5,.>(<AHtb,HeroDur5,.>)\n|cff808080Level 6 -|r |cffffff00DMG:|r <AHtb,DataA6> |cffffff00Duration:|r <AHtb,Dur6,.>(<AHtb,HeroDur6,.>)" @base  # Tooltip - Learn - Extended
+ahky.0.0 string = "TRIGSTR_7239" @base  # Hotkey - Normal
+arhk.0.0 string = "TRIGSTR_8116" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_7703" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_7704" @base  # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_7705" @base  # Tooltip - Normal - Extended
@@ -8732,14 +8737,14 @@ atp1.1.0 string = "TRIGSTR_6219"        # Tooltip - Normal
 ansf.0.0 string = "TRIGSTR_15886" @0    # Editor Suffix
 aub1.1.0 string = "TRIGSTR_541" @0      # Tooltip - Normal - Extended
 
-[A0DL : ANrf]
-aub1.5.0 string = "Mark enemies in the orb's path. On arrival, it deals |cffff8979375|r damage and stuns marked enemies for 1.5s.|n|nMana 135  •  Cooldown (s) 13  •  Cast range 1100"  # Tooltip - Normal - Extended
-aub1.4.0 string = "Mark enemies in the orb's path. On arrival, it deals |cffff8979285|r damage and stuns marked enemies for 1.25s.|n|nMana 125  •  Cooldown (s) 12  •  Cast range 1000"  # Tooltip - Normal - Extended
-aub1.6.0 string = "Mark enemies in the orb's path. On arrival, it deals |cffff8979575|r damage and stuns marked enemies for 1.75s.|n|nMana 135  •  Cooldown (s) 13  •  Cast range 1200"  # Tooltip - Normal - Extended
+[A0DL : ANcl]
 arut.0.0 string = "Mark enemies in the orb's path. On arrival, it deals |cffff897985|r damage and stuns marked enemies for 0.5s.|n|nMana 100 / 100 / 110 / 125 / 135 / 135|nCooldown (s) 11 / 11 / 12 / 12 / 13 / 13|nCast range 700 / 800 / 900 / 1000 / 1100 / 1200"  # Tooltip - Learn - Extended
 aub1.1.0 string = "Mark enemies in the orb's path. On arrival, it deals |cffff897985|r damage and stuns marked enemies for 0.5s.|n|nMana 100  •  Cooldown (s) 11  •  Cast range 700"  # Tooltip - Normal - Extended
 aub1.2.0 string = "Mark enemies in the orb's path. On arrival, it deals |cffff8979120|r damage and stuns marked enemies for 0.75s.|n|nMana 100  •  Cooldown (s) 11  •  Cast range 800"  # Tooltip - Normal - Extended
 aub1.3.0 string = "Mark enemies in the orb's path. On arrival, it deals |cffff8979190|r damage and stuns marked enemies for 1s.|n|nMana 110  •  Cooldown (s) 12  •  Cast range 900"  # Tooltip - Normal - Extended
+aub1.4.0 string = "Mark enemies in the orb's path. On arrival, it deals |cffff8979285|r damage and stuns marked enemies for 1.25s.|n|nMana 125  •  Cooldown (s) 12  •  Cast range 1000"  # Tooltip - Normal - Extended
+aub1.5.0 string = "Mark enemies in the orb's path. On arrival, it deals |cffff8979375|r damage and stuns marked enemies for 1.5s.|n|nMana 135  •  Cooldown (s) 13  •  Cast range 1100"  # Tooltip - Normal - Extended
+aub1.6.0 string = "Mark enemies in the orb's path. On arrival, it deals |cffff8979575|r damage and stuns marked enemies for 1.75s.|n|nMana 135  •  Cooldown (s) 13  •  Cast range 1200"  # Tooltip - Normal - Extended
 
 [A0EB : ANfb]
 atp1.2.0 string = "TRIGSTR_8038"        # Tooltip - Normal
@@ -9771,7 +9776,7 @@ atp1.2.0 string = "TRIGSTR_10527"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_10528"       # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_8486" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_7574" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_10529" @base # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 75 damage to nearby enemy land units and stunning them for 3(2) seconds." @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_10530" @base # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_10531" @base # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_10722" @base # Editor Suffix
@@ -9902,12 +9907,12 @@ aub1.2.0 string = "Creates four prison walls with 500 HP each for 6.5 seconds. T
 aub1.3.0 string = "Creates four prison walls with 700 HP each for 7 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 6% of maximum life per second.|n|nMana 150  •  Cooldown (s) 300  •  Cast range 700"  # Tooltip - Normal - Extended
 
 [A0GM : AHfa]
-atp1.4.0 string = "TRIGSTR_10827"       # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_10828"       # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_10829"       # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_10830"       # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_10831"       # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_10832"       # Tooltip - Normal - Extended
+atp1.4.0 string = "Searing Arrows"        # Tooltip - Normal
+atp1.5.0 string = "Searing Arrows"        # Tooltip - Normal
+atp1.6.0 string = "Searing Arrows"        # Tooltip - Normal
+aub1.4.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
+aub1.5.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
+aub1.6.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
 aut1.2.0 string = "TRIGSTR_5478"        # Tooltip - Turn Off
 aut1.3.0 string = "TRIGSTR_5479"        # Tooltip - Turn Off
 aut1.4.0 string = "TRIGSTR_5480"        # Tooltip - Turn Off
@@ -9918,13 +9923,13 @@ auu1.3.0 string = "TRIGSTR_6735"        # Tooltip - Turn Off - Extended
 auu1.4.0 string = "TRIGSTR_6742"        # Tooltip - Turn Off - Extended
 auu1.5.0 string = "TRIGSTR_7004"        # Tooltip - Turn Off - Extended
 auu1.6.0 string = "TRIGSTR_7005"        # Tooltip - Turn Off - Extended
-arut.0.0 string = "TRIGSTR_10843" @base # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_8557" @base  # Hotkey - Normal
-arhk.0.0 string = "TRIGSTR_7575" @base  # Hotkey - Learn
-auhk.0.0 string = "TRIGSTR_8591" @base  # Hotkey - Turn Off
-aub1.1.0 string = "TRIGSTR_10844" @base # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_10845"       # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_10846"       # Tooltip - Normal - Extended
+arut.0.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Learn - Extended
+ahky.0.0 string = "TRIGSTR_8419" @base  # Hotkey - Normal
+arhk.0.0 string = "TRIGSTR_7576" @base  # Hotkey - Learn
+auhk.0.0 string = "TRIGSTR_8486" @base  # Hotkey - Turn Off
+aub1.1.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
+aub1.2.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
+aub1.3.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
 anam.0.0 string = "TRIGSTR_10847"       # Name
 
 [A0GN : AIil]
@@ -10080,7 +10085,7 @@ atp1.2.0 string = "TRIGSTR_11013"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_11014"       # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_8563" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_9444" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_11015" @base # Tooltip - Normal - Extended
+aub1.1.0 string = "Breathes a cone of fire at enemy units, dealing 100 initial damage. Units that have Drunken Haze on them will ignite and burn for <A0H4,DataE1> damage per second for <A0H4f,Dur1> (<A0H4,HeroDur1>) seconds." @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_11016"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_11017"       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_11018"       # Editor Suffix
@@ -12240,15 +12245,15 @@ arpx.0.0 int = 3                        # Button Position - Research (X)
 atp1.4.0 string = "TRIGSTR_13052"       # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_13053"       # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_13054"       # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_13055"       # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_13056"       # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_13057"       # Tooltip - Normal - Extended
+aub1.4.0 string = "Deals 135 damage to land units within <A003,Area4> range and stuns them for <A003,Dur4> (<A003,HeroDur4>) seconds."       # Tooltip - Normal - Extended
+aub1.5.0 string = "Deals 170 damage to land units within <A003,Area5> range and stuns them for <A003,Dur5> (<A003,HeroDur5>) seconds."       # Tooltip - Normal - Extended
+aub1.6.0 string = "Deals 250 damage to land units within <A003,Area6> range and stuns them for <A003,Dur6> (<A003,HeroDur6>) seconds."       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_13058" @base # Tooltip - Learn - Extended
 arhk.0.0 string = "TRIGSTR_11617"       # Hotkey - Learn
 ahky.0.0 string = "TRIGSTR_10887"       # Hotkey - Normal
-aub1.1.0 string = "TRIGSTR_13059"       # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_13060"       # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_13061"       # Tooltip - Normal - Extended
+aub1.1.0 string = "Deals 50 damage to land units within <A003,Area1> range and stuns them for <A003,Dur1> (<A003,HeroDur1>) seconds."       # Tooltip - Normal - Extended
+aub1.2.0 string = "Deals 75 damage to land units within <A003,Area2> range and stuns them for <A003,Dur2> (<A003,HeroDur2>) seconds."       # Tooltip - Normal - Extended
+aub1.3.0 string = "Deals 100 damage to land units within <A003,Area3> range and stuns them for <A003,Dur3> (<A003,HeroDur3>) seconds."       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_13062"       # Editor Suffix
 abpx.0.0 int = 0                        # Button Position - Normal (X)
 arpx.0.0 int = 0                        # Button Position - Research (X)
@@ -12655,18 +12660,18 @@ ansf.0.0 string = "TRIGSTR_13636" @0    # Editor Suffix
 atp1.4.0 string = "TRIGSTR_13410"       # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_13411"       # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_13640"       # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_13641"       # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_13642"       # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_13643"       # Tooltip - Normal - Extended
+aub1.4.0 string = "Slams the ground, dealing 275 damage to nearby enemy land units and stunning them for 6(4) seconds."       # Tooltip - Normal - Extended
+aub1.5.0 string = "Slams the ground, dealing 360 damage to nearby enemy land units and stunning them for 7(4) seconds."       # Tooltip - Normal - Extended
+aub1.6.0 string = "Slams the ground, dealing 500 damage to nearby enemy land units and stunning them for 8(4) seconds."       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_13644" @base # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_13645"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_13646"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_13647"       # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_10650" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_7721" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_13648" @base # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_13649" @base # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_13650" @base # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 85 damage to nearby enemy land units and stunning them for 3(2) seconds." @base # Tooltip - Normal - Extended
+aub1.2.0 string = "Slams the ground, dealing 125 damage to nearby enemy land units and stunning them for 4(3) seconds." @base # Tooltip - Normal - Extended
+aub1.3.0 string = "Slams the ground, dealing 185 damage to nearby enemy land units and stunning them for 5(4) seconds." @base # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_13651" @base # Editor Suffix
 
 [A0LU : AUdp]
@@ -13274,7 +13279,7 @@ atp1.2.0 string = "TRIGSTR_14203"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_14204"       # Tooltip - Normal
 ahky.0.0 string = "" @base              # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_7733" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_14205" @base # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 0 damage to nearby enemy land units and stunning them for 3(2) seconds." @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_14206" @base # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_14207" @base # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_15376" @base # Editor Suffix
@@ -13600,15 +13605,15 @@ aani.0.0 string = "stand"               # Animation Names
 atp1.4.0 string = "TRIGSTR_14604"       # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_14605"       # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_14606"       # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_14607"       # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_14608"       # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_14609"       # Tooltip - Normal - Extended
+aub1.4.0 string = "Deals 135 damage to land units within <A003,Area4> range and stuns them for <A003,Dur4> (<A003,HeroDur4>) seconds."       # Tooltip - Normal - Extended
+aub1.5.0 string = "Deals 170 damage to land units within <A003,Area5> range and stuns them for <A003,Dur5> (<A003,HeroDur5>) seconds."       # Tooltip - Normal - Extended
+aub1.6.0 string = "Deals 250 damage to land units within <A003,Area6> range and stuns them for <A003,Dur6> (<A003,HeroDur6>) seconds."       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_14610" @base # Tooltip - Learn - Extended
 arhk.0.0 string = "TRIGSTR_12727"       # Hotkey - Learn
 ahky.0.0 string = "TRIGSTR_11281"       # Hotkey - Normal
-aub1.1.0 string = "TRIGSTR_14611"       # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_14612"       # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_14613"       # Tooltip - Normal - Extended
+aub1.1.0 string = "Deals 0 damage to land units within <A003,Area1> range and stuns them for <A003,Dur1> (<A003,HeroDur1>) seconds."       # Tooltip - Normal - Extended
+aub1.2.0 string = "Deals 0 damage to land units within <A003,Area2> range and stuns them for <A003,Dur2> (<A003,HeroDur2>) seconds."       # Tooltip - Normal - Extended
+aub1.3.0 string = "Deals 0 damage to land units within <A003,Area3> range and stuns them for <A003,Dur3> (<A003,HeroDur3>) seconds."       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_14614"       # Editor Suffix
 abpx.0.0 int = 0                        # Button Position - Normal (X)
 arpx.0.0 int = 0                        # Button Position - Research (X)
@@ -14666,18 +14671,18 @@ ansf.0.0 string = "TRIGSTR_15985"       # Editor Suffix
 atp1.4.0 string = "TRIGSTR_14195"       # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_14196"       # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_14863"       # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_14864"       # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_14865"       # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_14866"       # Tooltip - Normal - Extended
+aub1.4.0 string = "Slams the ground, dealing 230 damage to nearby enemy land units and stunning them for 6(4) seconds."       # Tooltip - Normal - Extended
+aub1.5.0 string = "Slams the ground, dealing 300 damage to nearby enemy land units and stunning them for 7(4) seconds."       # Tooltip - Normal - Extended
+aub1.6.0 string = "Slams the ground, dealing 500 damage to nearby enemy land units and stunning them for 8(4) seconds."       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_14867" @base # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_14868"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_14869"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_14870"       # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_11618" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_7822" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_14871" @base # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_14872" @base # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_14873" @base # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 75 damage to nearby enemy land units and stunning them for 3(2) seconds." @base # Tooltip - Normal - Extended
+aub1.2.0 string = "Slams the ground, dealing 125 damage to nearby enemy land units and stunning them for 4(3) seconds." @base # Tooltip - Normal - Extended
+aub1.3.0 string = "Slams the ground, dealing 175 damage to nearby enemy land units and stunning them for 5(4) seconds." @base # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_15999" @base # Editor Suffix
 
 [A0RG : ANdb]
@@ -15451,7 +15456,7 @@ atp1.2.0 string = "TRIGSTR_15994"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_15995"       # Tooltip - Normal
 ahky.0.0 string = "" @base              # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_7876" @base  # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_15996" @base # Tooltip - Normal - Extended
+aub1.1.0 string = "Slams the ground, dealing 60 damage to nearby enemy land units and stunning them for 3(2) seconds." @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_15997" @base # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_15998" @base # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_16971" @base # Editor Suffix
@@ -15466,10 +15471,10 @@ atp1.6.0 string = "TRIGSTR_16979"       # Tooltip - Normal
 aub1.4.0 string = "TRIGSTR_14450"       # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_14451"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_14452"       # Tooltip - Normal - Extended
-arut.0.0 string = "Channel 12/14/16 waves within 250/275/300 of the target point. Each wave deals 42/62/75 damage. Wave interval 0.3s. The lingering effect deals 10/15/20 damage per second for 3s.|nMana 200/225/250|nCooldown (s) 220|nCast range 850/900/950"  # Tooltip - Learn - Extended
+arut.0.0 string = "Channel 12/14/16 waves within 250/275/300 of the target point. Each wave deals 45 damage. Wave interval 0.3s. The lingering effect deals 10/15/20 damage per second for 3s.|nMana 200|nCooldown (s) 220|nCast range 850"  # Tooltip - Learn - Extended
 ahky.0.0 string = "TRIGSTR_13622" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_11629" @base # Hotkey - Learn
-aub1.1.0 string = "Channel 12 waves within 250 of the target point. Each wave deals 42 damage. Wave interval 0.3s. The lingering effect deals 10 damage per second for 3s.|nMana 200  •  Cooldown (s) 220  •  Cast range 850"  # Tooltip - Normal - Extended
+aub1.1.0 string = "Channel 12 waves within 250 of the target point. Each wave deals 45 damage. Wave interval 0.3s. The lingering effect deals 10 damage per second for 3s.|nMana 200  •  Cooldown (s) 220  •  Cast range 850"  # Tooltip - Normal - Extended
 aub1.2.0 string = "Channel 14 waves within 275 of the target point. Each wave deals 62 damage. Wave interval 0.3s. The lingering effect deals 15 damage per second for 3s.|nMana 225  •  Cooldown (s) 220  •  Cast range 900"  # Tooltip - Normal - Extended
 aub1.3.0 string = "Channel 16 waves within 300 of the target point. Each wave deals 75 damage. Wave interval 0.3s. The lingering effect deals 20 damage per second for 3s.|nMana 250  •  Cooldown (s) 220  •  Cast range 950"  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_14971"       # Editor Suffix
@@ -16928,9 +16933,14 @@ aub1.1.0 string = "TRIGSTR_898"         # Tooltip - Normal - Extended
 auu1.1.0 string = "TRIGSTR_3275"        # Tooltip - Turn Off - Extended
 ansf.0.0 string = "TRIGSTR_14330" @0    # Editor Suffix
 
-[A0D9 : Aap1]
-aub1.1.0 string = "TRIGSTR_6620"        # Tooltip - Normal - Extended
-ansf.0.0 string = "TRIGSTR_2187"        # Editor Suffix
+[A0D9 : Absk]
+ahky.0.0 string = "TRIGSTR_12105" @base # Hotkey - Normal
+aefs.0.0 string = "KnightNoRiderWarcry" @base # Effect Sound
+aub1.1.0 string = "Causes this unit to move 75% faster, and attack 20% faster|n |nLasts 7 seconds." @base   # Tooltip - Normal - Extended
+ansf.0.0 string = "(Charge - Knights)"       # Editor Suffix
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNKnightCharge.blp" # Icon - Normal
+atp1.1.0 string = "Charge"       # Tooltip - Normal
+anam.0.0 string = "Charge"       # Name
 
 [A0DB : ANwk]
 aub1.1.0 string = "TRIGSTR_6160" @base  # Tooltip - Normal - Extended
@@ -17668,3 +17678,125 @@ atp1.3.0 string = "Veil of Silence - Level 3"  # Tooltip - Normal
 aub1.1.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 500 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 220s."  # Tooltip - Normal - Extended
 aub1.2.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 600 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 210s."  # Tooltip - Normal - Extended
 aub1.3.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 700 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 200s."  # Tooltip - Normal - Extended
+[AXT4 : ANcl]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp"  # Icon - Normal
+anam.0.0 string = "Warlock / Kodo Beast"  # Name
+atp1.1.0 string = "Warlock / Kodo Beast"  # Tooltip - Normal
+aub1.1.0 string = "Switch future production between Warlock and Kodo Beast. Existing troops keep their form and share one army cap. Free to switch. This building must keep the new selection for 60 seconds."  # Tooltip - Normal - Extended
+
+[AXSp : AIsx]
+aart.0.0 string = ""                      # Icon - Normal
+anam.0.0 string = "Stim attack speed"     # Name
+atp1.1.0 string = "Stim attack speed"     # Tooltip - Normal
+aub1.1.0 string = ""                      # Tooltip - Normal - Extended
+
+[AXSt : ACev]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSC2-Marine.blp"  # Icon - Normal
+anam.0.0 string = "Stim (passive)"        # Name
+atp1.1.0 string = "Stim (passive)"        # Tooltip - Normal
+aub1.1.0 string = "Automatically pays 100 HP on attack for maximum move speed and +50% attack speed for 10 seconds. Requires over 100 HP. Recharges in 30 seconds."  # Tooltip - Normal - Extended
+
+[AXMh : Assk]
+aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNHardenedSkin.blp"  # Icon - Normal
+anam.0.0 string = "Stone Skin"            # Name
+atp1.1.0 string = "Stone Skin 0/6"        # Tooltip - Normal
+atp1.2.0 string = "Stone Skin 1/6"        # Tooltip - Normal
+atp1.3.0 string = "Stone Skin 2/6"        # Tooltip - Normal
+atp1.4.0 string = "Stone Skin 3/6"        # Tooltip - Normal
+atp1.5.0 string = "Stone Skin 4/6"        # Tooltip - Normal
+atp1.6.0 string = "Stone Skin 5/6"        # Tooltip - Normal
+atp1.7.0 string = "Stone Skin 6/6"        # Tooltip - Normal
+aub1.1.0 string = "Blocks 8 damage per attack (minimum 3 damage taken). 0% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.2.0 string = "Blocks 10 damage per attack (minimum 3 damage taken). 5% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.3.0 string = "Blocks 12 damage per attack (minimum 3 damage taken). 10% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.4.0 string = "Blocks 14 damage per attack (minimum 3 damage taken). 15% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.5.0 string = "Blocks 16 damage per attack (minimum 3 damage taken). 20% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.6.0 string = "Blocks 18 damage per attack (minimum 3 damage taken). 25% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.7.0 string = "Blocks 20 damage per attack (minimum 3 damage taken). 30% bonus magic resistance."  # Tooltip - Normal - Extended
+
+[AWsZ : AOsw]
+end = base
+atp1.4.0 string = "Serpent Ward (Z) - Level 4" # Tooltip - Normal
+aub1.4.0 string = "Summons 3 immobile, spell-immune wards. Each attacks nearby enemies for |cffff897961-65|r piercing damage per hit.|nDuration: 25 seconds|nCooldown: 8 seconds" # Tooltip - Normal - Extended
+atp1.5.0 string = "Serpent Ward (Z) - Level 5" # Tooltip - Normal
+atp1.6.0 string = "Serpent Ward (Z) - Level 6" # Tooltip - Normal
+aub1.5.0 string = "Summons 3 immobile, spell-immune wards. Each attacks nearby enemies for |cffff897971-76|r piercing damage per hit.|nDuration: 25 seconds|nCooldown: 7 seconds" # Tooltip - Normal - Extended
+aub1.6.0 string = "Summons 4 immobile, spell-immune wards. Each attacks nearby enemies for |cffff897971-76|r piercing damage per hit.|nDuration: 30 seconds|nCooldown: 6 seconds" # Tooltip - Normal - Extended
+arut.0.0 string = "Summons spell-immune attacking wards.|nWards: 2/3/2/3/3/4|nPiercing damage per hit: |cffff897926-28/26-28/51-56/61-65/71-76/71-76|r|nDuration: 20/22.5/25/25/25/30 seconds|nCooldown: 11/10/9/8/7/6 seconds" # Tooltip - Learn - Extended
+aub1.2.0 string = "Summons 3 immobile, spell-immune wards. Each attacks nearby enemies for |cffff897926-28|r piercing damage per hit.|nDuration: 22.5 seconds|nCooldown: 10 seconds" # Tooltip - Normal - Extended
+aub1.3.0 string = "Summons 2 immobile, spell-immune wards. Each attacks nearby enemies for |cffff897951-56|r piercing damage per hit.|nDuration: 25 seconds|nCooldown: 9 seconds" # Tooltip - Normal - Extended
+aub1.1.0 string = "Summons 2 immobile, spell-immune wards. Each attacks nearby enemies for |cffff897926-28|r piercing damage per hit.|nDuration: 20 seconds|nCooldown: 11 seconds" # Tooltip - Normal - Extended
+ahky.0.0 string = "Z"                   # Hotkey - Normal
+arhk.0.0 string = "Q"                   # Hotkey - Learn
+ansf.0.0 string = "(wd)" @0             # Editor Suffix
+abpx.0.0 int = 0                        # Button Position - Normal (X)
+arpx.0.0 int = 0                        # Button Position - Research (X)
+abpy.0.0 int = 2                        # Button Position - Normal (Y)
+arpy.0.0 int = 0                        # Button Position - Research (Y)
+aret.0.0 string = "Learn Serpent Ward (Q) - Level %d" # Tooltip - Learn
+atp1.1.0 string = "Serpent Ward (Z) - Level 1" # Tooltip - Normal
+atp1.2.0 string = "Serpent Ward (Z) - Level 2" # Tooltip - Normal
+atp1.3.0 string = "Serpent Ward (Z) - Level 3" # Tooltip - Normal
+
+[AWsX : Aeye]
+atp1.2.0 string = "Sentry Ward (X) - Level 2" # Tooltip - Normal
+atp1.3.0 string = "Sentry Ward (X) - Level 3" # Tooltip - Normal
+atp1.4.0 string = "Sentry Ward (X) - Level 4" # Tooltip - Normal
+atp1.5.0 string = "Sentry Ward (X) - Level 5" # Tooltip - Normal
+atp1.6.0 string = "Sentry Ward (X) - Level 6" # Tooltip - Normal
+ahky.0.0 string = "X"                   # Hotkey - Normal
+arhk.0.0 string = "W"                   # Hotkey - Learn
+arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSentryWard.blp" # Icon - Research
+aub1.2.0 string = "Places a visible, immobile ward with 100 HP that grants vision and reveals nearby invisible units.|nDuration: 12 seconds|nCooldown: 25 seconds" # Tooltip - Normal - Extended
+aub1.3.0 string = "Places a visible, immobile ward with 125 HP that grants vision and reveals nearby invisible units.|nDuration: 15 seconds|nCooldown: 20 seconds" # Tooltip - Normal - Extended
+aub1.4.0 string = "Places a visible, immobile ward with 175 HP that grants vision and reveals nearby invisible units.|nDuration: 20 seconds|nCooldown: 18 seconds" # Tooltip - Normal - Extended
+aub1.5.0 string = "Places a visible, immobile ward with 200 HP that grants vision and reveals nearby invisible units.|nDuration: 25 seconds|nCooldown: 15 seconds" # Tooltip - Normal - Extended
+aub1.6.0 string = "Places a visible, immobile ward with 250 HP that grants vision and reveals nearby invisible units.|nDuration: 30 seconds|nCooldown: 10 seconds" # Tooltip - Normal - Extended
+abpx.0.0 int = 1                        # Button Position - Normal (X)
+arpx.0.0 int = 1                        # Button Position - Research (X)
+abpy.0.0 int = 2                        # Button Position - Normal (Y)
+arpy.0.0 int = 0                        # Button Position - Research (Y)
+aret.0.0 string = "Learn Sentry Ward (W) - Level %d" # Tooltip - Learn
+arut.0.0 string = "Places a visible ward with 50/100/125/175/200/250 HP that grants vision and reveals nearby invisible units.|nDuration: 10/12/15/20/25/30 seconds|nCooldown: 30/25/20/18/15/10 seconds" # Tooltip - Learn - Extended
+atp1.1.0 string = "Sentry Ward (X) - Level 1" # Tooltip - Normal
+aub1.1.0 string = "Places a visible, immobile ward with 50 HP that grants vision and reveals nearby invisible units.|nDuration: 10 seconds|nCooldown: 30 seconds" # Tooltip - Normal - Extended
+
+[AXT2 : ANcl]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp"  # Icon - Normal
+anam.0.0 string = "Knight / Marine"       # Name
+atp1.1.0 string = "Knight / Marine"       # Tooltip - Normal
+aub1.1.0 string = "Switch future production between Knight and Marine. Existing troops keep their form and share one army cap. Free to switch. This building must keep the new selection for 60 seconds."  # Tooltip - Normal - Extended
+
+[AXMm : AIsr]
+
+[AXT3 : ANcl]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp"  # Icon - Normal
+anam.0.0 string = "Berserker / Grunt"     # Name
+atp1.1.0 string = "Berserker / Grunt"     # Tooltip - Normal
+aub1.1.0 string = "Switch future production between Berserker and Grunt. Existing troops keep their form and share one army cap. Free to switch. This building must keep the new selection for 60 seconds."  # Tooltip - Normal - Extended
+
+[AXT1 : ANcl]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNMountainGiant.blp"  # Icon - Normal
+anam.0.0 string = "Dryad / Mountain Giant"  # Name
+atp1.1.0 string = "Dryad / Mountain Giant"  # Tooltip - Normal
+aub1.1.0 string = "Switch future production between Dryads and Mountain Giants. One Giant every 12 seconds. Both share the army cap. Free to switch. This building must keep the new selection for 60 seconds."  # Tooltip - Normal - Extended
+
+[AXT0 : ANcl]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp"  # Icon - Normal
+anam.0.0 string = "Ghoul / Burning Archer"  # Name
+atp1.1.0 string = "Ghoul / Burning Archer"  # Tooltip - Normal
+aub1.1.0 string = "Switch future production between Ghoul and Burning Archer. Existing troops keep their form and share one army cap. Free to switch. This building must keep the new selection for 60 seconds."  # Tooltip - Normal - Extended
+
+[AKfz : Afzy]
+abpx.0.0 int = 0                          # Button Position - Normal (X)
+abpy.0.0 int = 0                          # Button Position - Normal (Y)
+ahky.0.0 string = "Z"                     # Hotkey - Normal
+anam.0.0 string = "Frenzy"                # Name
+ansf.0.0 string = "(Elintian Kodo Beast)"  # Editor Suffix
+atp1.1.0 string = "Frenzy"                # Tooltip - Normal
+aub1.1.0 string = "Increases the unit's attack rate by 50% and movement speed by 25% for 30 seconds."  # Tooltip - Normal - Extended
+aubx.0.0 int = 0                          # Button Position - Turn Off (X)
+auby.0.0 int = 0                          # Button Position - Turn Off (Y)
+auhk.0.0 string = "Z"                     # Hotkey - Turn Off
+
+[AXMr : Arsk]

@@ -1,5 +1,4 @@
--- 799X uses food for its army counter and enforces one hero with the hero limit.
--- Solo keeps the original five food. Check the purchase path, including dead heroes and debug.
+-- Both maps use food for the army count and enforce one hero with the hero limit.
 local lobby = T.defaultLobby()
 if T.map == "799x" then lobby[1] = { name = "CptBeefheart#21297" } end   -- an admin, for the debug-mode control
 T.lobby(lobby)
@@ -17,8 +16,8 @@ end
 
 T.check("every player starts with room for exactly one hero", function()
     for _, s in ipairs(active) do
-        if T.map == "799x" then T.eq(GetPlayerTechMaxAllowed(T.player(s), FourCC("HERO")), 1, "hero limit") end
-        T.eq(GetPlayerState(T.player(s), PLAYER_STATE_RESOURCE_FOOD_CAP), T.map == "799x" and 60 or 5, "food cap of slot " .. s)
+        T.eq(GetPlayerTechMaxAllowed(T.player(s), FourCC("HERO")), 1, "hero limit")
+        T.eq(GetPlayerState(T.player(s), PLAYER_STATE_RESOURCE_FOOD_CAP), 60, "food cap of slot " .. s)
     end
 end)
 

@@ -3206,6 +3206,19 @@ boolean P67_MassEnded = false
 boolean P67_FirstColo = false
 real array P67_Remainder
 unit array P67_LastHero
+boolean array Balanceffgs_xmas_enabled
+boolean array Balanceffgs_obs_enabled
+boolean array Balanceffgs_han_enabled
+integer array Balanceffgs_han_hp_per_level
+boolean array Balanceffgs_r004_enabled
+boolean array Balanceffgs_force_level_two
+boolean array Balanceffgs_footmen_rules
+boolean array Balanceffgs_autosend_enabled
+group array AXArmy
+hashtable AXState=null
+integer array BACountdown
+integer array GruntCountdown
+integer array MGCountdown
 endglobals
 
 //= FFGS-SETTINGS-BEGIN
@@ -13451,7 +13464,7 @@ function Trig_init_Actions takes nothing returns nothing
         exitwhen udg_X > 12
         if ( Trig_init_Func037Func001C() ) then
             // Keep the third-hero stock visible; the altar purchase trigger enforces the 30:00 unlock.
-            call SetPlayerMaxHeroesAllowed(3, ConvertedPlayer(udg_X))
+            call SetPlayerMaxHeroesAllowed(1, ConvertedPlayer(udg_X))
             call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_RESOURCE_FOOD_CAP, 5)
             call SetPlayerFlagBJ(PLAYER_STATE_GIVES_BOUNTY, true, ConvertedPlayer(udg_X))
             call ForceAddPlayerSimple(ConvertedPlayer(udg_X), udg_Active_PlayGroup)
@@ -14190,7 +14203,7 @@ set udg_hero_AGI_base[5]=22
 set udg_hero_AGI_inc[5]=2.5
 set udg_hero_INT_base[5]=17
 set udg_hero_INT_inc[5]=1.6
-set udg_hero_move_base[5]=330
+set udg_hero_move_base[5]=320
 set udg_hero_turnrate[5]=0.7
 
 //Far Seer
@@ -14279,7 +14292,7 @@ set udg_hero_AGI_inc[13]=1.8
 set udg_hero_INT_base[13]=21
 set udg_hero_INT_inc[13]=2.3
 set udg_hero_move_base[13]=320
-set udg_hero_turnrate[13]=0.6
+set udg_hero_turnrate[13]=0.7
 
 //Priestess of the Moon
 set udg_hero_category[14]=2
@@ -14300,7 +14313,7 @@ set udg_hero_AGI_base[15]=21
 set udg_hero_AGI_inc[15]=2.5
 set udg_hero_INT_base[15]=18
 set udg_hero_INT_inc[15]=1.7
-set udg_hero_move_base[15]=330
+set udg_hero_move_base[15]=320
 set udg_hero_turnrate[15]=0.7
 
 //Warden
@@ -14311,7 +14324,7 @@ set udg_hero_AGI_base[16]=18
 set udg_hero_AGI_inc[16]=2.2
 set udg_hero_INT_base[16]=17
 set udg_hero_INT_inc[16]=2
-set udg_hero_move_base[16]=310
+set udg_hero_move_base[16]=320
 set udg_hero_turnrate[16]=0.6
 
 //Brewmaster
@@ -14322,7 +14335,7 @@ set udg_hero_AGI_base[17]=18
 set udg_hero_AGI_inc[17]=1.7
 set udg_hero_INT_base[17]=18
 set udg_hero_INT_inc[17]=1.8
-set udg_hero_move_base[17]=310
+set udg_hero_move_base[17]=320
 set udg_hero_turnrate[17]=0.6
 
 //Falcon
@@ -14366,7 +14379,7 @@ set udg_hero_AGI_base[21]=17
 set udg_hero_AGI_inc[21]=1.8
 set udg_hero_INT_base[21]=17
 set udg_hero_INT_inc[21]=2
-set udg_hero_move_base[21]=320
+set udg_hero_move_base[21]=310
 set udg_hero_turnrate[21]=0.6
 
 //Pit Lord
@@ -14388,7 +14401,7 @@ set udg_hero_AGI_base[23]=17
 set udg_hero_AGI_inc[23]=1.8
 set udg_hero_INT_base[23]=16
 set udg_hero_INT_inc[23]=2
-set udg_hero_move_base[23]=320
+set udg_hero_move_base[23]=310
 set udg_hero_turnrate[23]=0.6
 
 //Edge
@@ -14399,7 +14412,7 @@ set udg_hero_AGI_base[24]=16
 set udg_hero_AGI_inc[24]=2
 set udg_hero_INT_base[24]=18
 set udg_hero_INT_inc[24]=2
-set udg_hero_move_base[24]=310
+set udg_hero_move_base[24]=320
 set udg_hero_turnrate[24]=0.6
 
 //Monkey King
@@ -14421,7 +14434,7 @@ set udg_hero_AGI_base[26]=18
 set udg_hero_AGI_inc[26]=1.8
 set udg_hero_INT_base[26]=18
 set udg_hero_INT_inc[26]=1.8
-set udg_hero_move_base[26]=310
+set udg_hero_move_base[26]=320
 set udg_hero_turnrate[26]=0.6
 
 //Jaood
@@ -14454,7 +14467,7 @@ set udg_hero_AGI_base[29]=20
 set udg_hero_AGI_inc[29]=2.2
 set udg_hero_INT_base[29]=17
 set udg_hero_INT_inc[29]=1.8
-set udg_hero_move_base[29]=300
+set udg_hero_move_base[29]=310
 set udg_hero_turnrate[29]=0.6
 
 //Shadow
@@ -14465,7 +14478,7 @@ set udg_hero_AGI_base[30]=19
 set udg_hero_AGI_inc[30]=2.5
 set udg_hero_INT_base[30]=17
 set udg_hero_INT_inc[30]=1.7
-set udg_hero_move_base[30]=300
+set udg_hero_move_base[30]=310
 set udg_hero_turnrate[30]=0.6
 
 //Ravage
@@ -14476,7 +14489,7 @@ set udg_hero_AGI_base[31]=16
 set udg_hero_AGI_inc[31]=2
 set udg_hero_INT_base[31]=20
 set udg_hero_INT_inc[31]=2
-set udg_hero_move_base[31]=330
+set udg_hero_move_base[31]=310
 set udg_hero_turnrate[31]=0.6
 
 //Tinker
@@ -14487,7 +14500,7 @@ set udg_hero_AGI_base[32]=17
 set udg_hero_AGI_inc[32]=1.8
 set udg_hero_INT_base[32]=19
 set udg_hero_INT_inc[32]=2.2
-set udg_hero_move_base[32]=310
+set udg_hero_move_base[32]=320
 set udg_hero_turnrate[32]=0.6
 
 //Shadow Shifter
@@ -14498,7 +14511,7 @@ set udg_hero_AGI_base[33]=22
 set udg_hero_AGI_inc[33]=2.1
 set udg_hero_INT_base[33]=17
 set udg_hero_INT_inc[33]=1.9
-set udg_hero_move_base[33]=330
+set udg_hero_move_base[33]=320
 set udg_hero_turnrate[33]=0.6
 
 //Firelord
@@ -14509,7 +14522,7 @@ set udg_hero_AGI_base[34]=20
 set udg_hero_AGI_inc[34]=2.4
 set udg_hero_INT_base[34]=17
 set udg_hero_INT_inc[34]=1.7
-set udg_hero_move_base[34]=340
+set udg_hero_move_base[34]=320
 set udg_hero_turnrate[34]=0.7
 
 //Halpmeh
@@ -14520,7 +14533,7 @@ set udg_hero_AGI_base[35]=17
 set udg_hero_AGI_inc[35]=1.7
 set udg_hero_INT_base[35]=19
 set udg_hero_INT_inc[35]=2.4
-set udg_hero_move_base[35]=310
+set udg_hero_move_base[35]=320
 set udg_hero_turnrate[35]=0.6
 
 //Angel of Doom
@@ -14531,7 +14544,7 @@ set udg_hero_AGI_base[36]=20
 set udg_hero_AGI_inc[36]=2.5
 set udg_hero_INT_base[36]=1
 set udg_hero_INT_inc[36]=1
-set udg_hero_move_base[36]=400
+set udg_hero_move_base[36]=360
 set udg_hero_turnrate[36]=0.6
 
 //Strongest Man Ever
@@ -14542,7 +14555,7 @@ set udg_hero_AGI_base[37]=20
 set udg_hero_AGI_inc[37]=2.5
 set udg_hero_INT_base[37]=1
 set udg_hero_INT_inc[37]=0
-set udg_hero_move_base[37]=375
+set udg_hero_move_base[37]=320
 set udg_hero_turnrate[37]=0.6
 
 //Sea Witch
@@ -14575,7 +14588,7 @@ set udg_hero_AGI_base[40]=22
 set udg_hero_AGI_inc[40]=2.4
 set udg_hero_INT_base[40]=19
 set udg_hero_INT_inc[40]=1.9
-set udg_hero_move_base[40]=350
+set udg_hero_move_base[40]=330
 set udg_hero_turnrate[40]=0.6
 
 //Beastmaster
@@ -14586,7 +14599,7 @@ set udg_hero_AGI_base[41]=15
 set udg_hero_AGI_inc[41]=1.6
 set udg_hero_INT_base[41]=17
 set udg_hero_INT_inc[41]=1.8
-set udg_hero_move_base[41]=310
+set udg_hero_move_base[41]=320
 set udg_hero_turnrate[41]=0.6
 
 //Cattle Bruiser
@@ -14597,7 +14610,7 @@ set udg_hero_AGI_base[42]=16
 set udg_hero_AGI_inc[42]=2
 set udg_hero_INT_base[42]=17
 set udg_hero_INT_inc[42]=1.5
-set udg_hero_move_base[42]=310
+set udg_hero_move_base[42]=320
 set udg_hero_turnrate[42]=0.6
 
 //The Summoner
@@ -14641,7 +14654,7 @@ set udg_hero_AGI_base[46]=17
 set udg_hero_AGI_inc[46]=1.7
 set udg_hero_INT_base[46]=19
 set udg_hero_INT_inc[46]=2.3
-set udg_hero_move_base[46]=310
+set udg_hero_move_base[46]=320
 set udg_hero_turnrate[46]=0.6
 
 //Hydralisk
@@ -14652,7 +14665,7 @@ set udg_hero_AGI_base[47]=18
 set udg_hero_AGI_inc[47]=2.4
 set udg_hero_INT_base[47]=17
 set udg_hero_INT_inc[47]=1.7
-set udg_hero_move_base[47]=310
+set udg_hero_move_base[47]=320
 set udg_hero_turnrate[47]=0.6
 
 //Mad Wizard
@@ -14663,7 +14676,7 @@ set udg_hero_AGI_base[48]=15
 set udg_hero_AGI_inc[48]=1.5
 set udg_hero_INT_base[48]=22
 set udg_hero_INT_inc[48]=2.5
-set udg_hero_move_base[48]=330
+set udg_hero_move_base[48]=320
 set udg_hero_turnrate[48]=0.6
 
 //Myrmidon Warrior
@@ -14674,7 +14687,7 @@ set udg_hero_AGI_base[49]=16
 set udg_hero_AGI_inc[49]=1.7
 set udg_hero_INT_base[49]=17
 set udg_hero_INT_inc[49]=1.8
-set udg_hero_move_base[49]=310
+set udg_hero_move_base[49]=320
 set udg_hero_turnrate[49]=0.6
 
 //Thrall
@@ -14696,7 +14709,7 @@ set udg_hero_AGI_base[51]=19
 set udg_hero_AGI_inc[51]=2
 set udg_hero_INT_base[51]=17
 set udg_hero_INT_inc[51]=1.9
-set udg_hero_move_base[51]=340
+set udg_hero_move_base[51]=320
 set udg_hero_turnrate[51]=0.6
 
 //Pander Prospero
@@ -14707,7 +14720,7 @@ set udg_hero_AGI_base[52]=17
 set udg_hero_AGI_inc[52]=2.1
 set udg_hero_INT_base[52]=17
 set udg_hero_INT_inc[52]=1.9
-set udg_hero_move_base[52]=320
+set udg_hero_move_base[52]=310
 set udg_hero_turnrate[52]=0.6
 
 //Expohate
@@ -14751,7 +14764,7 @@ set udg_hero_AGI_base[56]=16
 set udg_hero_AGI_inc[56]=1.7
 set udg_hero_INT_base[56]=20
 set udg_hero_INT_inc[56]=2.2
-set udg_hero_move_base[56]=310
+set udg_hero_move_base[56]=320
 set udg_hero_turnrate[56]=0.6
 
 //YETI
@@ -14773,8 +14786,8 @@ set udg_hero_AGI_base[58]=19
 set udg_hero_AGI_inc[58]=2.5
 set udg_hero_INT_base[58]=16
 set udg_hero_INT_inc[58]=1.8
-set udg_hero_move_base[58]=330
-set udg_hero_turnrate[58]=0.7
+set udg_hero_move_base[58]=320
+set udg_hero_turnrate[58]=0.6
 
 //Lawyer
 set udg_hero_category[59]=7
@@ -14784,7 +14797,7 @@ set udg_hero_AGI_base[59]=18
 set udg_hero_AGI_inc[59]=1.5
 set udg_hero_INT_base[59]=21
 set udg_hero_INT_inc[59]=2.5
-set udg_hero_move_base[59]=310
+set udg_hero_move_base[59]=320
 set udg_hero_turnrate[59]=0.6
 
 //Reptile
@@ -14817,7 +14830,7 @@ set udg_hero_AGI_base[62]=15
 set udg_hero_AGI_inc[62]=1.5
 set udg_hero_INT_base[62]=19
 set udg_hero_INT_inc[62]=2
-set udg_hero_move_base[62]=310
+set udg_hero_move_base[62]=320
 set udg_hero_turnrate[62]=0.6
 
 //Architect
@@ -14839,7 +14852,7 @@ set udg_hero_AGI_base[64]=17
 set udg_hero_AGI_inc[64]=1.9
 set udg_hero_INT_base[64]=18
 set udg_hero_INT_inc[64]=2.2
-set udg_hero_move_base[64]=310
+set udg_hero_move_base[64]=320
 set udg_hero_turnrate[64]=0.6
 
 //Dragon Tamer
@@ -14850,7 +14863,7 @@ set udg_hero_AGI_base[65]=18
 set udg_hero_AGI_inc[65]=2
 set udg_hero_INT_base[65]=18
 set udg_hero_INT_inc[65]=2
-set udg_hero_move_base[65]=310
+set udg_hero_move_base[65]=320
 set udg_hero_turnrate[65]=0.6
 
 //The Nook
@@ -14883,7 +14896,7 @@ set udg_hero_AGI_base[68]=17
 set udg_hero_AGI_inc[68]=1.7
 set udg_hero_INT_base[68]=19
 set udg_hero_INT_inc[68]=2.1
-set udg_hero_move_base[68]=310
+set udg_hero_move_base[68]=320
 set udg_hero_turnrate[68]=0.6
 
 //Man's Best Friend
@@ -14894,7 +14907,7 @@ set udg_hero_AGI_base[69]=13
 set udg_hero_AGI_inc[69]=2
 set udg_hero_INT_base[69]=1
 set udg_hero_INT_inc[69]=1
-set udg_hero_move_base[69]=310
+set udg_hero_move_base[69]=320
 set udg_hero_turnrate[69]=0.6
 
 //Santa
@@ -14993,8 +15006,8 @@ set udg_hero_AGI_base[78]=18
 set udg_hero_AGI_inc[78]=2
 set udg_hero_INT_base[78]=18
 set udg_hero_INT_inc[78]=2
-set udg_hero_move_base[78]=330
-set udg_hero_turnrate[78]=0.7
+set udg_hero_move_base[78]=310
+set udg_hero_turnrate[78]=0.6
 
 //The Guard
 set udg_hero_category[79]=3
@@ -15015,7 +15028,7 @@ set udg_hero_AGI_base[80]=16
 set udg_hero_AGI_inc[80]=1.6
 set udg_hero_INT_base[80]=19
 set udg_hero_INT_inc[80]=2.4
-set udg_hero_move_base[80]=310
+set udg_hero_move_base[80]=320
 set udg_hero_turnrate[80]=0.6
 
 //Reaper
@@ -15026,7 +15039,7 @@ set udg_hero_AGI_base[81]=17
 set udg_hero_AGI_inc[81]=1.8
 set udg_hero_INT_base[81]=19
 set udg_hero_INT_inc[81]=2.2
-set udg_hero_move_base[81]=310
+set udg_hero_move_base[81]=320
 set udg_hero_turnrate[81]=0.6
 
 //Troll
@@ -15037,7 +15050,7 @@ set udg_hero_AGI_base[82]=19
 set udg_hero_AGI_inc[82]=2.4
 set udg_hero_INT_base[82]=17
 set udg_hero_INT_inc[82]=1.6
-set udg_hero_move_base[82]=310
+set udg_hero_move_base[82]=320
 set udg_hero_turnrate[82]=0.6
 
 //Ratling Gunner
@@ -15059,7 +15072,7 @@ set udg_hero_AGI_base[84]=18
 set udg_hero_AGI_inc[84]=2
 set udg_hero_INT_base[84]=18
 set udg_hero_INT_inc[84]=2
-set udg_hero_move_base[84]=310
+set udg_hero_move_base[84]=320
 set udg_hero_turnrate[84]=0.6
 
 //Medivh
@@ -15070,7 +15083,7 @@ set udg_hero_AGI_base[85]=17
 set udg_hero_AGI_inc[85]=1.5
 set udg_hero_INT_base[85]=22
 set udg_hero_INT_inc[85]=2.4
-set udg_hero_move_base[85]=310
+set udg_hero_move_base[85]=320
 set udg_hero_turnrate[85]=0.6
 
 //Deadeye
@@ -15092,7 +15105,7 @@ set udg_hero_AGI_base[87]=20
 set udg_hero_AGI_inc[87]=2
 set udg_hero_INT_base[87]=18
 set udg_hero_INT_inc[87]=2
-set udg_hero_move_base[87]=300
+set udg_hero_move_base[87]=310
 set udg_hero_turnrate[87]=0.6
 
 //Witch Doctor
@@ -15103,7 +15116,7 @@ set udg_hero_AGI_base[88]=16
 set udg_hero_AGI_inc[88]=1.4
 set udg_hero_INT_base[88]=20
 set udg_hero_INT_inc[88]=2.2
-set udg_hero_move_base[88]=320
+set udg_hero_move_base[88]=310
 set udg_hero_turnrate[88]=0.6
 
 //Chieftan's Companion
@@ -16003,36 +16016,7 @@ function InitTrig_MODE_set_standard_units takes nothing returns nothing
     call TriggerAddAction(gg_trg_MODE_set_standard_units, function Trig_MODE_set_standard_units_Actions)
 endfunction
 
-function Trig_MODE_set_bounties_Actions takes nothing returns nothing
-
-set udg_unit_bounty_base[0]=25
-set udg_unit_bounty_base[1]=55
-set udg_unit_bounty_base[2]=102
-set udg_unit_bounty_base[3]=31
-set udg_unit_bounty_base[4]=63
-set udg_unit_bounty_base[5]=125
-set udg_unit_bounty_base[6]=51
-set udg_unit_bounty_base[7]=54
-set udg_unit_bounty_base[8]=105
-set udg_unit_bounty_base[9]=35
-set udg_unit_bounty_base[10]=49
-set udg_unit_bounty_base[11]=63
-set udg_unit_bounty_base[12]=125
-set udg_unit_bounty_base[13]=42
-set udg_unit_bounty_base[14]=49
-set udg_unit_bounty_base[15]=53
-set udg_unit_bounty_base[16]=39
-set udg_unit_bounty_base[17]=20
-set udg_unit_bounty_base[18]=39
-set udg_unit_bounty_base[19]=51
-set udg_unit_bounty_base[20]=39
-set udg_unit_bounty_base[21]=38
-set udg_unit_bounty_base[22]=44
-set udg_unit_bounty_base[23]=35
-set udg_unit_bounty_base[24]=58
-set udg_unit_bounty_base[25]=105
-
-endfunction
+//! shared balance-trig-mode-set-bounties-actions/functions.j
 
 function InitTrig_MODE_set_bounties takes nothing returns nothing
     set gg_trg_MODE_set_bounties=CreateTrigger()
@@ -20195,27 +20179,27 @@ endfunction
 function Trig_Bounty_Timer_1_Actions takes nothing returns nothing
     call PlaySoundBJ(gg_snd_ArrangedTeamInvitation)
     call SoloFootsDisplayMessageToForce(GetPlayersAll(), "TRIGSTR_3460")
-    set udg_unit_bounty_base[0]=30
+    set udg_unit_bounty_base[0]=19
     set udg_unit_bounty_base[1]=55
-    set udg_unit_bounty_base[3]=37
-    set udg_unit_bounty_base[4]=58
-    set udg_unit_bounty_base[6]=45
-    set udg_unit_bounty_base[7]=55
-    set udg_unit_bounty_base[9]=37
-    set udg_unit_bounty_base[10]=46
-    set udg_unit_bounty_base[11]=57
-    set udg_unit_bounty_base[13]=42
-    set udg_unit_bounty_base[14]=45
-    set udg_unit_bounty_base[15]=46
-    set udg_unit_bounty_base[16]=42
-    set udg_unit_bounty_base[17]=35
+    set udg_unit_bounty_base[3]=38
+    set udg_unit_bounty_base[4]=57
+    set udg_unit_bounty_base[6]=42
+    set udg_unit_bounty_base[7]=53
+    set udg_unit_bounty_base[9]=38
+    set udg_unit_bounty_base[10]=42
+    set udg_unit_bounty_base[11]=55
+    set udg_unit_bounty_base[13]=40
+    set udg_unit_bounty_base[14]=42
+    set udg_unit_bounty_base[15]=42
+    set udg_unit_bounty_base[16]=39
+    set udg_unit_bounty_base[17]=36
     set udg_unit_bounty_base[18]=40
-    set udg_unit_bounty_base[19]=46
-    set udg_unit_bounty_base[20]=42
-    set udg_unit_bounty_base[21]=37
-    set udg_unit_bounty_base[22]=42
-    set udg_unit_bounty_base[23]=37
-    set udg_unit_bounty_base[24]=58
+    set udg_unit_bounty_base[19]=42
+    set udg_unit_bounty_base[20]=39
+    set udg_unit_bounty_base[21]=39
+    set udg_unit_bounty_base[22]=40
+    set udg_unit_bounty_base[23]=38
+    set udg_unit_bounty_base[24]=56
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
@@ -20335,7 +20319,7 @@ endfunction
 
 function Trig_change_Revive_time_based_on_level_Actions takes nothing returns nothing
     // Keep all altar choices visible while the dead hero is awaiting revival.
-    call SetPlayerMaxHeroesAllowed(3, GetOwningPlayer(GetDyingUnit()))
+    call SetPlayerMaxHeroesAllowed(1, GetOwningPlayer(GetDyingUnit()))
     // Level 1-3
     if ( Trig_change_Revive_time_based_on_level_Func003C() ) then
         call SetPlayerHandicapReviveTimeBJ(GetOwningPlayer(GetDyingUnit()), 10.00)
@@ -31020,15 +31004,9 @@ function Trig_HERO_Architect_Recruit_Func014Func001Func013Func001Func005C takes 
     return true
 endfunction
 
-function Trig_HERO_Architect_Recruit_Func014Func001Func013Func001C takes player casterPlayer returns boolean
-    if ( not ( GetPlayerTechCountSimple('Rhan', casterPlayer) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_HERO_Architect_Recruit_Func014Func001Func013Func001Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared balance-ff-racialtier/functions.j
+
+//! shared balance-trig-hero-architect-recruit-func014func001func013func001c/functions.j
 
 function Trig_HERO_Architect_Recruit_Func014Func001Func013Func003C takes nothing returns boolean
     if ( ( udg_X_base == 6 ) ) then
@@ -31065,15 +31043,7 @@ function Trig_HERO_Architect_Recruit_Func014Func001Func013Func005C takes nothing
     return true
 endfunction
 
-function Trig_HERO_Architect_Recruit_Func014Func001Func013C takes player casterPlayer returns boolean
-    if ( not ( GetPlayerTechCountSimple('Robs', casterPlayer) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_HERO_Architect_Recruit_Func014Func001Func013Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared balance-trig-hero-architect-recruit-func014func001func013c/functions.j
 
 function Trig_HERO_Architect_Recruit_Func014Func001C takes nothing returns boolean
     if ( not ( GetUnitTypeId(udg_targeted_unit) == udg_spawn_unit[udg_X_base] ) ) then
@@ -38890,10 +38860,76 @@ function Trig_set_variables_Func001C takes nothing returns boolean
     return true
 endfunction
 
+//! shared balance-axunlockproduction/functions.j
+
+//! shared balance-axswitch/functions.j
+
+//! shared balance-mgapply/functions.j
+
+//! shared balance-axowner/functions.j
+
+//! shared balance-axstimready/functions.j
+
+//! shared balance-axstimend/functions.j
+
+//! shared balance-axstim/functions.j
+
+//! shared balance-axcount/functions.j
+
+//! shared balance-mgsync/functions.j
+
+//! shared balance-axfood/functions.j
+
+//! shared balance-axinit/functions.j
+
+function BalanceFFGS_InitBehaviourTables takes nothing returns nothing
+    local integer i= 0
+    loop
+        exitwhen i > 50
+        set Balanceffgs_xmas_enabled[i]=( ( i <= 20 ) or ( i >= 31 ) )
+        set Balanceffgs_obs_enabled[i]=false
+        set Balanceffgs_han_enabled[i]=false
+        set Balanceffgs_han_hp_per_level[i]=45
+        set Balanceffgs_r004_enabled[i]=false
+        set Balanceffgs_force_level_two[i]=( ( i <= 13 ) or ( ( i >= 31 ) and ( i <= 43 ) ) )
+        set Balanceffgs_autosend_enabled[i]=( ( i <= 13 ) or ( ( i >= 31 ) and ( i <= 43 ) ) )
+        set Balanceffgs_footmen_rules[i]=( i == 0 )
+        set i=i + 1
+    endloop
+
+    set Balanceffgs_han_enabled[1]=true
+    set Balanceffgs_han_enabled[2]=true
+    set Balanceffgs_han_enabled[14]=true
+    set Balanceffgs_han_enabled[34]=true
+    set Balanceffgs_han_enabled[35]=true
+    set Balanceffgs_han_enabled[49]=true
+
+    set Balanceffgs_obs_enabled[6]=true
+    set Balanceffgs_obs_enabled[10]=true
+    set Balanceffgs_obs_enabled[11]=true
+    set Balanceffgs_obs_enabled[12]=true
+    set Balanceffgs_obs_enabled[24]=true
+    set Balanceffgs_obs_enabled[25]=true
+    set Balanceffgs_obs_enabled[29]=true
+    set Balanceffgs_obs_enabled[30]=true
+    set Balanceffgs_obs_enabled[40]=true
+    set Balanceffgs_obs_enabled[41]=true
+    set Balanceffgs_obs_enabled[42]=true
+    set Balanceffgs_obs_enabled[43]=true
+
+    set Balanceffgs_r004_enabled[3]=false
+    set Balanceffgs_r004_enabled[4]=true
+    set Balanceffgs_r004_enabled[5]=true
+    set Balanceffgs_r004_enabled[15]=true
+    set Balanceffgs_r004_enabled[32]=true
+    set Balanceffgs_r004_enabled[33]=true
+    set Balanceffgs_r004_enabled[46]=true
+endfunction
+
 function Trig_set_spawn_variables_Actions takes nothing returns nothing
 
 // Footmen
-set udg_spawn_unit[0]='hfoo'
+set udg_spawn_unit[0]='h060'
 set udg_unit_HP[0]=460
 set udg_unit_armor_type[0]=2
 set udg_unit_armor[0]=2
@@ -38946,10 +38982,10 @@ set udg_unit_att_base[3]=35
 set udg_unit_att_num_dice[3]=1
 set udg_unit_att_dice_sides[3]=4
 set udg_unit_att_CD[3]=1.2
-set udg_unit_bounty_base[3]=35
+set udg_unit_bounty_base[3]=38
 set udg_unit_bounty_num_dice[3]=1
 set udg_unit_bounty_dice_sides[3]=3
-set udg_unit_range[3]=660
+set udg_unit_range[3]=655
 set udg_unit_level[3]=2
 
 // Dryad
@@ -39030,17 +39066,17 @@ set udg_unit_level[8]=6
 
 // Banshee
 set udg_spawn_unit[9]='uban'
-set udg_unit_HP[9]=540
+set udg_unit_HP[9]=530
 set udg_unit_armor_type[9]=7
 set udg_unit_armor[9]=1
-set udg_unit_att_base[9]=36
+set udg_unit_att_base[9]=34
 set udg_unit_att_num_dice[9]=1
 set udg_unit_att_dice_sides[9]=4
 set udg_unit_att_CD[9]=1.2
-set udg_unit_bounty_base[9]=35
+set udg_unit_bounty_base[9]=38
 set udg_unit_bounty_num_dice[9]=1
 set udg_unit_bounty_dice_sides[9]=3
-set udg_unit_range[9]=655
+set udg_unit_range[9]=640
 set udg_unit_level[9]=2
 
 // Warlock
@@ -39070,7 +39106,7 @@ set udg_unit_att_CD[11]=1.25
 set udg_unit_bounty_base[11]=55
 set udg_unit_bounty_num_dice[11]=1
 set udg_unit_bounty_dice_sides[11]=6
-set udg_unit_range[11]=775
+set udg_unit_range[11]=750
 set udg_unit_level[11]=4
 
 // Dark Mortar Bombers
@@ -39085,7 +39121,7 @@ set udg_unit_att_CD[12]=1
 set udg_unit_bounty_base[12]=95
 set udg_unit_bounty_num_dice[12]=2
 set udg_unit_bounty_dice_sides[12]=6
-set udg_unit_range[12]=800
+set udg_unit_range[12]=775
 set udg_unit_level[12]=6
 
 // Crypt Fiend
@@ -39093,14 +39129,14 @@ set udg_spawn_unit[13]='ucry'
 set udg_unit_HP[13]=700
 set udg_unit_armor_type[13]=1
 set udg_unit_armor[13]=2
-set udg_unit_att_base[13]=48
+set udg_unit_att_base[13]=47
 set udg_unit_att_num_dice[13]=1
 set udg_unit_att_dice_sides[13]=2
 set udg_unit_att_CD[13]=1.1
 set udg_unit_bounty_base[13]=40
 set udg_unit_bounty_num_dice[13]=1
 set udg_unit_bounty_dice_sides[13]=3
-set udg_unit_range[13]=710
+set udg_unit_range[13]=700
 set udg_unit_level[13]=3
 
 // Spellbreaker
@@ -39111,7 +39147,7 @@ set udg_unit_armor[14]=1
 set udg_unit_att_base[14]=39
 set udg_unit_att_num_dice[14]=1
 set udg_unit_att_dice_sides[14]=3
-set udg_unit_att_CD[14]=1.2
+set udg_unit_att_CD[14]=1.22
 set udg_unit_bounty_base[14]=42
 set udg_unit_bounty_num_dice[14]=1
 set udg_unit_bounty_dice_sides[14]=3
@@ -39145,7 +39181,7 @@ set udg_unit_att_CD[16]=1.2
 set udg_unit_bounty_base[16]=39
 set udg_unit_bounty_num_dice[16]=1
 set udg_unit_bounty_dice_sides[16]=3
-set udg_unit_range[16]=690
+set udg_unit_range[16]=680
 set udg_unit_level[16]=3
 
 // Ghoul
@@ -39153,21 +39189,21 @@ set udg_spawn_unit[17]='ugho'
 set udg_unit_HP[17]=750
 set udg_unit_armor_type[17]=2
 set udg_unit_armor[17]=2
-set udg_unit_att_base[17]=16
+set udg_unit_att_base[17]=18
 set udg_unit_att_num_dice[17]=2
 set udg_unit_att_dice_sides[17]=3
-set udg_unit_att_CD[17]=1.047619048
-set udg_unit_bounty_base[17]=34
+set udg_unit_att_CD[17]=0.9
+set udg_unit_bounty_base[17]=36
 set udg_unit_bounty_num_dice[17]=1
 set udg_unit_bounty_dice_sides[17]=3
-set udg_unit_range[17]=120
+set udg_unit_range[17]=125
 set udg_unit_level[17]=2
 
 // Milita
 set udg_spawn_unit[18]='hmil'
 set udg_unit_HP[18]=950
 set udg_unit_armor_type[18]=2
-set udg_unit_armor[18]=3
+set udg_unit_armor[18]=0
 set udg_unit_att_base[18]=34
 set udg_unit_att_num_dice[18]=1
 set udg_unit_att_dice_sides[18]=3
@@ -39180,7 +39216,7 @@ set udg_unit_level[18]=2
 
 // Skeletal Mage
 set udg_spawn_unit[19]='uskm'
-set udg_unit_HP[19]=815
+set udg_unit_HP[19]=825
 set udg_unit_armor_type[19]=1
 set udg_unit_armor[19]=0
 set udg_unit_att_base[19]=46
@@ -39195,17 +39231,17 @@ set udg_unit_level[19]=3
 
 // Wraith
 set udg_spawn_unit[20]='ngh2'
-set udg_unit_HP[20]=690
+set udg_unit_HP[20]=660
 set udg_unit_armor_type[20]=7
 set udg_unit_armor[20]=0
-set udg_unit_att_base[20]=44
+set udg_unit_att_base[20]=43
 set udg_unit_att_num_dice[20]=1
 set udg_unit_att_dice_sides[20]=3
 set udg_unit_att_CD[20]=1.2
 set udg_unit_bounty_base[20]=39
 set udg_unit_bounty_num_dice[20]=1
 set udg_unit_bounty_dice_sides[20]=3
-set udg_unit_range[20]=700
+set udg_unit_range[20]=680
 set udg_unit_level[20]=3
 
 // Riflemen
@@ -39217,10 +39253,10 @@ set udg_unit_att_base[21]=23
 set udg_unit_att_num_dice[21]=3
 set udg_unit_att_dice_sides[21]=3
 set udg_unit_att_CD[21]=1.2
-set udg_unit_bounty_base[21]=36
+set udg_unit_bounty_base[21]=39
 set udg_unit_bounty_num_dice[21]=1
 set udg_unit_bounty_dice_sides[21]=3
-set udg_unit_range[21]=600
+set udg_unit_range[21]=590
 set udg_unit_level[21]=2
 
 // Huntress
@@ -39235,7 +39271,7 @@ set udg_unit_att_CD[22]=1.20
 set udg_unit_bounty_base[22]=40
 set udg_unit_bounty_num_dice[22]=1
 set udg_unit_bounty_dice_sides[22]=3
-set udg_unit_range[22]=585
+set udg_unit_range[22]=580
 set udg_unit_level[22]=3
 
 // Grunt
@@ -39247,7 +39283,7 @@ set udg_unit_att_base[23]=27
 set udg_unit_att_num_dice[23]=1
 set udg_unit_att_dice_sides[23]=4
 set udg_unit_att_CD[23]=1.2
-set udg_unit_bounty_base[23]=35
+set udg_unit_bounty_base[23]=38
 set udg_unit_bounty_num_dice[23]=1
 set udg_unit_bounty_dice_sides[23]=3
 set udg_unit_range[23]=110
@@ -39255,7 +39291,7 @@ set udg_unit_level[23]=2
 
 // Tauren
 set udg_spawn_unit[24]='otau'
-set udg_unit_HP[24]=1500
+set udg_unit_HP[24]=1450
 set udg_unit_armor_type[24]=2
 set udg_unit_armor[24]=3
 set udg_unit_att_base[24]=57
@@ -39265,7 +39301,7 @@ set udg_unit_att_CD[24]=1.2
 set udg_unit_bounty_base[24]=56
 set udg_unit_bounty_num_dice[24]=1
 set udg_unit_bounty_dice_sides[24]=4
-set udg_unit_range[24]=160
+set udg_unit_range[24]=150
 set udg_unit_level[24]=4
 
 // Dark Tauren
@@ -39280,7 +39316,7 @@ set udg_unit_att_CD[25]=1
 set udg_unit_bounty_base[25]=95
 set udg_unit_bounty_num_dice[25]=2
 set udg_unit_bounty_dice_sides[25]=6
-set udg_unit_range[25]=160
+set udg_unit_range[25]=150
 set udg_unit_level[25]=6
 
 
@@ -39293,10 +39329,10 @@ set udg_unit_att_base[26]=23
 set udg_unit_att_num_dice[26]=3
 set udg_unit_att_dice_sides[26]=3
 set udg_unit_att_CD[26]=1.2
-set udg_unit_bounty_base[26]=36
+set udg_unit_bounty_base[26]=39
 set udg_unit_bounty_num_dice[26]=1
 set udg_unit_bounty_dice_sides[26]=3
-set udg_unit_range[26]=600
+set udg_unit_range[26]=590
 set udg_unit_level[26]=2
 
 // Grunt
@@ -39308,7 +39344,7 @@ set udg_unit_att_base[27]=27
 set udg_unit_att_num_dice[27]=1
 set udg_unit_att_dice_sides[27]=4
 set udg_unit_att_CD[27]=1.2
-set udg_unit_bounty_base[27]=35
+set udg_unit_bounty_base[27]=38
 set udg_unit_bounty_num_dice[27]=1
 set udg_unit_bounty_dice_sides[27]=3
 set udg_unit_range[27]=110
@@ -39326,12 +39362,12 @@ set udg_unit_att_CD[28]=1.20
 set udg_unit_bounty_base[28]=40
 set udg_unit_bounty_num_dice[28]=1
 set udg_unit_bounty_dice_sides[28]=3
-set udg_unit_range[28]=585
+set udg_unit_range[28]=580
 set udg_unit_level[28]=3
 
 // [29] Tauren (from 24)
 set udg_spawn_unit[29]='otau'
-set udg_unit_HP[29]=1500
+set udg_unit_HP[29]=1450
 set udg_unit_armor_type[29]=2
 set udg_unit_armor[29]=3
 set udg_unit_att_base[29]=57
@@ -39341,7 +39377,7 @@ set udg_unit_att_CD[29]=1.2
 set udg_unit_bounty_base[29]=56
 set udg_unit_bounty_num_dice[29]=1
 set udg_unit_bounty_dice_sides[29]=4
-set udg_unit_range[29]=160
+set udg_unit_range[29]=150
 set udg_unit_level[29]=4
 
 // [30] Dark Tauren (from 25)
@@ -39356,7 +39392,7 @@ set udg_unit_att_CD[30]=1
 set udg_unit_bounty_base[30]=95
 set udg_unit_bounty_num_dice[30]=2
 set udg_unit_bounty_dice_sides[30]=6
-set udg_unit_range[30]=160
+set udg_unit_range[30]=150
 set udg_unit_level[30]=6
 
 // [31] Archer (from 3)
@@ -39368,10 +39404,10 @@ set udg_unit_att_base[31]=35
 set udg_unit_att_num_dice[31]=1
 set udg_unit_att_dice_sides[31]=4
 set udg_unit_att_CD[31]=1.2
-set udg_unit_bounty_base[31]=35
+set udg_unit_bounty_base[31]=38
 set udg_unit_bounty_num_dice[31]=1
 set udg_unit_bounty_dice_sides[31]=3
-set udg_unit_range[31]=660
+set udg_unit_range[31]=655
 set udg_unit_level[31]=2
 
 // [32] Dryad (from 4)
@@ -39398,7 +39434,7 @@ set udg_unit_att_base[33]=101
 set udg_unit_att_num_dice[33]=1
 set udg_unit_att_dice_sides[33]=2
 set udg_unit_att_CD[33]=1
-set udg_unit_bounty_base[33]=105
+set udg_unit_bounty_base[33]=108
 set udg_unit_bounty_num_dice[33]=2
 set udg_unit_bounty_dice_sides[33]=6
 set udg_unit_range[33]=500
@@ -39439,14 +39475,14 @@ set udg_spawn_unit[36]='ucry'
 set udg_unit_HP[36]=700
 set udg_unit_armor_type[36]=1
 set udg_unit_armor[36]=2
-set udg_unit_att_base[36]=48
+set udg_unit_att_base[36]=47
 set udg_unit_att_num_dice[36]=1
 set udg_unit_att_dice_sides[36]=2
 set udg_unit_att_CD[36]=1.1
 set udg_unit_bounty_base[36]=40
 set udg_unit_bounty_num_dice[36]=1
 set udg_unit_bounty_dice_sides[36]=3
-set udg_unit_range[36]=710
+set udg_unit_range[36]=700
 set udg_unit_level[36]=3
 
 // [37] Abomination (from 7)
@@ -39481,17 +39517,17 @@ set udg_unit_level[38]=6
 
 // [39] Banshee (from 9)
 set udg_spawn_unit[39]='uban'
-set udg_unit_HP[39]=540
+set udg_unit_HP[39]=530
 set udg_unit_armor_type[39]=7
 set udg_unit_armor[39]=1
-set udg_unit_att_base[39]=36
+set udg_unit_att_base[39]=34
 set udg_unit_att_num_dice[39]=1
 set udg_unit_att_dice_sides[39]=4
 set udg_unit_att_CD[39]=1.2
-set udg_unit_bounty_base[39]=35
+set udg_unit_bounty_base[39]=38
 set udg_unit_bounty_num_dice[39]=1
 set udg_unit_bounty_dice_sides[39]=3
-set udg_unit_range[39]=655
+set udg_unit_range[39]=640
 set udg_unit_level[39]=2
 
 // [40] Warlock (from 10)
@@ -39521,7 +39557,7 @@ set udg_unit_att_CD[41]=1.25
 set udg_unit_bounty_base[41]=55
 set udg_unit_bounty_num_dice[41]=1
 set udg_unit_bounty_dice_sides[41]=6
-set udg_unit_range[41]=775
+set udg_unit_range[41]=750
 set udg_unit_level[41]=4
 
 // [42] Dark Mortar Bomber (from 12)
@@ -39536,7 +39572,7 @@ set udg_unit_att_CD[42]=1
 set udg_unit_bounty_base[42]=95
 set udg_unit_bounty_num_dice[42]=2
 set udg_unit_bounty_dice_sides[42]=6
-set udg_unit_range[42]=800
+set udg_unit_range[42]=775
 set udg_unit_level[42]=6
 
 // [43] Raider (from 6)
@@ -39559,19 +39595,19 @@ set udg_spawn_unit[44]='ugho'
 set udg_unit_HP[44]=750
 set udg_unit_armor_type[44]=2
 set udg_unit_armor[44]=2
-set udg_unit_att_base[44]=16
+set udg_unit_att_base[44]=18
 set udg_unit_att_num_dice[44]=2
 set udg_unit_att_dice_sides[44]=3
-set udg_unit_att_CD[44]=1.047619048
-set udg_unit_bounty_base[44]=34
+set udg_unit_att_CD[44]=0.9
+set udg_unit_bounty_base[44]=36
 set udg_unit_bounty_num_dice[44]=1
 set udg_unit_bounty_dice_sides[44]=3
-set udg_unit_range[44]=120
+set udg_unit_range[44]=125
 set udg_unit_level[44]=2
 
 // [45] Skeletal Mage (from 19)
 set udg_spawn_unit[45]='uskm'
-set udg_unit_HP[45]=815
+set udg_unit_HP[45]=825
 set udg_unit_armor_type[45]=1
 set udg_unit_armor[45]=0
 set udg_unit_att_base[45]=46
@@ -39601,24 +39637,24 @@ set udg_unit_level[46]=3
 
 // [47] Wraith (from 20)
 set udg_spawn_unit[47]='ngh2'
-set udg_unit_HP[47]=690
+set udg_unit_HP[47]=660
 set udg_unit_armor_type[47]=7
 set udg_unit_armor[47]=0
-set udg_unit_att_base[47]=44
+set udg_unit_att_base[47]=43
 set udg_unit_att_num_dice[47]=1
 set udg_unit_att_dice_sides[47]=3
 set udg_unit_att_CD[47]=1.2
 set udg_unit_bounty_base[47]=39
 set udg_unit_bounty_num_dice[47]=1
 set udg_unit_bounty_dice_sides[47]=3
-set udg_unit_range[47]=700
+set udg_unit_range[47]=680
 set udg_unit_level[47]=3
 
 // [48] Militia (from 18)
 set udg_spawn_unit[48]='hmil'
 set udg_unit_HP[48]=950
 set udg_unit_armor_type[48]=2
-set udg_unit_armor[48]=3
+set udg_unit_armor[48]=0
 set udg_unit_att_base[48]=34
 set udg_unit_att_num_dice[48]=1
 set udg_unit_att_dice_sides[48]=3
@@ -39637,7 +39673,7 @@ set udg_unit_armor[49]=1
 set udg_unit_att_base[49]=39
 set udg_unit_att_num_dice[49]=1
 set udg_unit_att_dice_sides[49]=3
-set udg_unit_att_CD[49]=1.2
+set udg_unit_att_CD[49]=1.22
 set udg_unit_bounty_base[49]=42
 set udg_unit_bounty_num_dice[49]=1
 set udg_unit_bounty_dice_sides[49]=3
@@ -39656,63 +39692,187 @@ set udg_unit_att_CD[50]=1.2
 set udg_unit_bounty_base[50]=39
 set udg_unit_bounty_num_dice[50]=1
 set udg_unit_bounty_dice_sides[50]=3
-set udg_unit_range[50]=690
+set udg_unit_range[50]=680
 set udg_unit_level[50]=3
 
 
 call DestroyTrigger(GetTriggeringTrigger())
 
     set SyncTicks[0]=32
-    set SyncTicks[1]=26
+    set SyncTicks[1]=28
     set SyncTicks[2]=28
-    set SyncTicks[3]=24
-    set SyncTicks[4]=26
+    set SyncTicks[3]=25
+    set SyncTicks[4]=28
     set SyncTicks[5]=28
-    set SyncTicks[6]=25
-    set SyncTicks[7]=26
-    set SyncTicks[8]=28
-    set SyncTicks[9]=24
-    set SyncTicks[10]=25
-    set SyncTicks[11]=26
+    set SyncTicks[6]=27
+    set SyncTicks[7]=28
+    set SyncTicks[8]=30
+    set SyncTicks[9]=25
+    set SyncTicks[10]=27
+    set SyncTicks[11]=28
     set SyncTicks[12]=28
-    set SyncTicks[13]=24
+    set SyncTicks[13]=26
     set SyncTicks[14]=24
     set SyncTicks[15]=24
-    set SyncTicks[16]=24
-    set SyncTicks[17]=22
+    set SyncTicks[16]=25
+    set SyncTicks[17]=23
     set SyncTicks[18]=24
-    set SyncTicks[19]=24
-    set SyncTicks[20]=24
-    set SyncTicks[21]=25
-    set SyncTicks[22]=26
-    set SyncTicks[23]=23
-    set SyncTicks[24]=28
-    set SyncTicks[25]=28
-    set SyncTicks[26]=25
-    set SyncTicks[27]=23
-    set SyncTicks[28]=26
-    set SyncTicks[29]=28
-    set SyncTicks[30]=28
-    set SyncTicks[31]=24
-    set SyncTicks[32]=26
+    set SyncTicks[19]=25
+    set SyncTicks[20]=25
+    set SyncTicks[21]=27
+    set SyncTicks[22]=27
+    set SyncTicks[23]=27
+    set SyncTicks[24]=32
+    set SyncTicks[25]=34
+    set SyncTicks[26]=27
+    set SyncTicks[27]=27
+    set SyncTicks[28]=27
+    set SyncTicks[29]=32
+    set SyncTicks[30]=34
+    set SyncTicks[31]=25
+    set SyncTicks[32]=28
     set SyncTicks[33]=28
-    set SyncTicks[34]=26
+    set SyncTicks[34]=28
     set SyncTicks[35]=28
-    set SyncTicks[36]=24
-    set SyncTicks[37]=26
-    set SyncTicks[38]=28
-    set SyncTicks[39]=24
-    set SyncTicks[40]=25
-    set SyncTicks[41]=26
+    set SyncTicks[36]=26
+    set SyncTicks[37]=28
+    set SyncTicks[38]=30
+    set SyncTicks[39]=25
+    set SyncTicks[40]=27
+    set SyncTicks[41]=28
     set SyncTicks[42]=28
-    set SyncTicks[43]=25
-    set SyncTicks[44]=22
-    set SyncTicks[45]=24
+    set SyncTicks[43]=27
+    set SyncTicks[44]=23
+    set SyncTicks[45]=25
     set SyncTicks[46]=24
-    set SyncTicks[47]=24
+    set SyncTicks[47]=25
     set SyncTicks[48]=24
     set SyncTicks[49]=24
-    set SyncTicks[50]=24
+    set SyncTicks[50]=25
+
+    call BalanceFFGS_InitBehaviourTables()
+    set udg_spawn_unit[51]='nskf'
+    set udg_unit_bounty_base[51]=37
+    set udg_unit_HP[51]=540
+    set udg_unit_armor_type[51]=1
+    set udg_unit_armor[51]=0
+    set udg_unit_att_base[51]=28
+    set udg_unit_att_num_dice[51]=1
+    set udg_unit_att_dice_sides[51]=3
+    set udg_unit_att_CD[51]=1.1
+    set udg_unit_bounty_num_dice[51]=1
+    set udg_unit_bounty_dice_sides[51]=3
+    set udg_unit_range[51]=640
+    set udg_unit_level[51]=2
+    set Balanceffgs_obs_enabled[51]=Balanceffgs_obs_enabled[17]
+    set Balanceffgs_han_enabled[51]=Balanceffgs_han_enabled[17]
+    set Balanceffgs_han_hp_per_level[51]=Balanceffgs_han_hp_per_level[17]
+    set Balanceffgs_r004_enabled[51]=Balanceffgs_r004_enabled[17]
+    set Balanceffgs_autosend_enabled[51]=Balanceffgs_autosend_enabled[17]
+    set Balanceffgs_xmas_enabled[51]=Balanceffgs_xmas_enabled[17]
+    set udg_spawn_unit[52]='eXMg'
+    set udg_unit_bounty_base[52]=57
+    set udg_unit_HP[52]=2000
+    set udg_unit_armor_type[52]=1
+    set udg_unit_armor[52]=0
+    set udg_unit_att_base[52]=51
+    set udg_unit_att_num_dice[52]=2
+    set udg_unit_att_dice_sides[52]=7
+    set udg_unit_att_CD[52]=1.5
+    set udg_unit_bounty_num_dice[52]=1
+    set udg_unit_bounty_dice_sides[52]=5
+    set udg_unit_range[52]=140
+    set udg_unit_level[52]=4
+    set Balanceffgs_obs_enabled[52]=Balanceffgs_obs_enabled[4]
+    set Balanceffgs_han_enabled[52]=Balanceffgs_han_enabled[4]
+    set Balanceffgs_han_hp_per_level[52]=Balanceffgs_han_hp_per_level[4]
+    set Balanceffgs_r004_enabled[52]=false
+    set Balanceffgs_autosend_enabled[52]=Balanceffgs_autosend_enabled[4]
+    set Balanceffgs_xmas_enabled[52]=Balanceffgs_xmas_enabled[4]
+    set udg_spawn_unit[53]='hXMr'
+    set udg_unit_bounty_base[53]=55
+    set udg_unit_HP[53]=600
+    set udg_unit_armor_type[53]=1
+    set udg_unit_armor[53]=2
+    set udg_unit_att_base[53]=39
+    set udg_unit_att_num_dice[53]=3
+    set udg_unit_att_dice_sides[53]=3
+    set udg_unit_att_CD[53]=1.25
+    set udg_unit_bounty_num_dice[53]=1
+    set udg_unit_bounty_dice_sides[53]=4
+    set udg_unit_range[53]=750
+    set udg_unit_level[53]=4
+    set Balanceffgs_obs_enabled[53]=Balanceffgs_obs_enabled[1]
+    set Balanceffgs_han_enabled[53]=Balanceffgs_han_enabled[1]
+    set Balanceffgs_han_hp_per_level[53]=Balanceffgs_han_hp_per_level[1]
+    set Balanceffgs_r004_enabled[53]=Balanceffgs_r004_enabled[1]
+    set Balanceffgs_autosend_enabled[53]=Balanceffgs_autosend_enabled[1]
+    set Balanceffgs_xmas_enabled[53]=Balanceffgs_xmas_enabled[1]
+    set udg_spawn_unit[54]='ogru'
+    set udg_unit_bounty_base[54]=37
+    set udg_unit_HP[54]=1000
+    set udg_unit_armor_type[54]=2
+    set udg_unit_armor[54]=2
+    set udg_unit_att_base[54]=30
+    set udg_unit_att_num_dice[54]=1
+    set udg_unit_att_dice_sides[54]=4
+    set udg_unit_att_CD[54]=1.1
+    set udg_unit_bounty_num_dice[54]=1
+    set udg_unit_bounty_dice_sides[54]=3
+    set udg_unit_range[54]=115
+    set udg_unit_level[54]=3
+    set Balanceffgs_obs_enabled[54]=Balanceffgs_obs_enabled[16]
+    set Balanceffgs_han_enabled[54]=Balanceffgs_han_enabled[16]
+    set Balanceffgs_han_hp_per_level[54]=Balanceffgs_han_hp_per_level[16]
+    set Balanceffgs_r004_enabled[54]=Balanceffgs_r004_enabled[16]
+    set Balanceffgs_autosend_enabled[54]=Balanceffgs_autosend_enabled[16]
+    set Balanceffgs_xmas_enabled[54]=Balanceffgs_xmas_enabled[16]
+    set udg_spawn_unit[55]='oXKd'
+    set udg_unit_bounty_base[55]=42
+    set udg_unit_HP[55]=775
+    set udg_unit_armor_type[55]=2
+    set udg_unit_armor[55]=1
+    set udg_unit_att_base[55]=34
+    set udg_unit_att_num_dice[55]=1
+    set udg_unit_att_dice_sides[55]=2
+    set udg_unit_att_CD[55]=1.2
+    set udg_unit_bounty_num_dice[55]=1
+    set udg_unit_bounty_dice_sides[55]=3
+    set udg_unit_range[55]=475
+    set udg_unit_level[55]=3
+    set Balanceffgs_obs_enabled[55]=Balanceffgs_obs_enabled[10]
+    set Balanceffgs_han_enabled[55]=Balanceffgs_han_enabled[10]
+    set Balanceffgs_han_hp_per_level[55]=Balanceffgs_han_hp_per_level[10]
+    set Balanceffgs_r004_enabled[55]=Balanceffgs_r004_enabled[10]
+    set Balanceffgs_autosend_enabled[55]=Balanceffgs_autosend_enabled[10]
+    set Balanceffgs_xmas_enabled[55]=Balanceffgs_xmas_enabled[10]
+    set udg_spawn_unit[23]='ohun'
+    set udg_unit_bounty_base[23]=38
+    set udg_unit_HP[23]=540
+    set udg_unit_armor_type[23]=1
+    set udg_unit_armor[23]=1
+    set udg_unit_att_base[23]=24
+    set udg_unit_att_num_dice[23]=2
+    set udg_unit_att_dice_sides[23]=3
+    set udg_unit_att_CD[23]=1.10
+    set udg_unit_bounty_num_dice[23]=1
+    set udg_unit_bounty_dice_sides[23]=3
+    set udg_unit_range[23]=600
+    set udg_unit_level[23]=2
+    set udg_spawn_unit[27]='ohun'
+    set udg_unit_bounty_base[27]=38
+    set udg_unit_HP[27]=540
+    set udg_unit_armor_type[27]=1
+    set udg_unit_armor[27]=1
+    set udg_unit_att_base[27]=24
+    set udg_unit_att_num_dice[27]=2
+    set udg_unit_att_dice_sides[27]=3
+    set udg_unit_att_CD[27]=1.10
+    set udg_unit_bounty_num_dice[27]=1
+    set udg_unit_bounty_dice_sides[27]=3
+    set udg_unit_range[27]=600
+    set udg_unit_level[27]=2
+    call AXInit()
 endfunction
 
 function InitTrig_set_spawn_variables takes nothing returns nothing
@@ -40198,14 +40358,97 @@ function SoloFootsMassRelease takes nothing returns nothing
     set u=null
 endfunction
 
+//! shared balance-axslot/functions.j
+
+function BalanceFF_RacialTier takes integer idx returns boolean
+    return idx == 1 or idx == 2 or idx == 4 or idx == 5 or idx == 6 or idx == 7 or idx == 8 or idx == 10 or idx == 11 or idx == 12 or idx == 14 or idx == 15 or idx == 19 or idx == 24 or idx == 25 or idx == 29 or idx == 30 or idx == 32 or idx == 33 or idx == 34 or idx == 35 or idx == 37 or idx == 38 or idx == 40 or idx == 41 or idx == 42 or idx == 43 or idx == 45 or idx == 46 or idx == 49 or idx == 52 or idx == 53 or idx == 55
+endfunction
+
+function BalanceFFGS_ComputeStats takes integer idx,integer pn returns nothing
+    local player p= ConvertedPlayer(pn)
+    local integer lvl
+
+    set udg_unit_att_num_dice_actual[idx]=( udg_unit_att_num_dice[idx] + GetPlayerTechCountSimple('Rhme', p) )
+    set udg_unit_armor_actual[idx]=( udg_unit_armor[idx] + ( I2R(GetPlayerTechCountSimple('Rhar', p)) * 2.00 ) )
+    set udg_unit_att_actual[idx]=udg_unit_att_base[idx]
+
+    if BalanceFF_RacialTier(idx) and Balanceffgs_obs_enabled[idx] and ( GetPlayerTechCountSimple('Robs', p) > 0 ) then
+        set lvl=GetPlayerTechCountSimple('Robs', p)
+        if lvl == 1 then
+            set udg_unit_HP_actual[idx]=( udg_unit_HP[idx] + 100 )
+            set udg_unit_att_actual[idx]=( udg_unit_att_actual[idx] + 3 )
+        else
+            set udg_unit_HP_actual[idx]=( ( udg_unit_HP[idx] + 100 ) + ( 45 * ( lvl - 1 ) ) )
+            set udg_unit_att_actual[idx]=( ( udg_unit_att_actual[idx] + 3 ) + ( 2 * ( lvl - 1 ) ) )
+        endif
+    else
+        if BalanceFF_RacialTier(idx) and Balanceffgs_han_enabled[idx] and ( GetPlayerTechCountSimple('Rhan', p) > 0 ) then
+            set lvl=GetPlayerTechCountSimple('Rhan', p)
+            if lvl == 1 then
+                set udg_unit_HP_actual[idx]=( udg_unit_HP[idx] + 100 )
+            else
+                set udg_unit_HP_actual[idx]=( ( udg_unit_HP[idx] + 100 ) + ( Balanceffgs_han_hp_per_level[idx] * ( lvl - 1 ) ) )
+            endif
+        else
+            set udg_unit_HP_actual[idx]=udg_unit_HP[idx]
+        endif
+    endif
+
+    if BalanceFF_RacialTier(idx) and Balanceffgs_r004_enabled[idx] and ( GetPlayerTechCountSimple('R004', p) > 0 ) then
+        set lvl=GetPlayerTechCountSimple('R004', p)
+        if lvl == 1 then
+            set udg_unit_range_actual[idx]=( udg_unit_range[idx] + 100.00 )
+        else
+            set udg_unit_range_actual[idx]=( ( udg_unit_range[idx] + 100.00 ) + ( 55.00 * ( I2R(lvl) - 1 ) ) )
+        endif
+    else
+        set udg_unit_range_actual[idx]=udg_unit_range[idx]
+    endif
+
+    set p=null
+endfunction
+
+function BalanceStats takes unit u, integer idx, integer pn returns nothing
+    // stats
+    set udg_Is_A_Spawn[GetUnitUserData(u)] = true
+    call BlzSetUnitArmor(u, udg_unit_armor_actual[idx])
+    call BlzSetUnitMaxHP(u, R2I(( I2R(udg_unit_HP_actual[idx]) * udg_hp_buff )))
+    call BlzSetUnitRealField(u, UNIT_RF_HP, GetUnitState(u, UNIT_STATE_MAX_LIFE))
+    call BlzSetUnitIntegerField(u, UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[idx])
+    call BlzSetUnitBaseDamage(u, udg_unit_att_actual[idx], 0)
+    call BlzSetUnitDiceNumber(u, udg_unit_att_num_dice_actual[idx], 0)
+    call BlzSetUnitDiceSides(u, udg_unit_att_dice_sides[idx], 0)
+    call BlzSetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[idx])
+    call MF_SetAttackRange(u, udg_unit_range_actual[idx])
+    call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[idx])
+    if udg_mode_overdrive then
+
+    endif
+    // bounty
+    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[idx])
+    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[idx])
+    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[idx])
+    call GroupAddUnit(AXArmy[pn],u)
+    if idx==52 then
+        call MGApply(u)
+    elseif idx==51 then
+        call IssueImmediateOrder(u,"flamingarrows")
+    endif
+endfunction
+
 function SoloFootsSpawnForIndex takes integer playerNumber, integer spawnIndex returns nothing
     local integer i=1
-    local integer spawnType=FFOD_SpawnType(spawnIndex, playerNumber)
+    local integer stat=AXSlot(spawnIndex,playerNumber)
+    local integer spawnType=udg_spawn_unit[stat]
     local integer count=IMinBJ(udg_number_of_spawned_units[playerNumber], SoloFootsSpawnCapacity(playerNumber, spawnType))
     local location wall
     local unit spawned=null
     local real spawnX=GetUnitX(udg_base[playerNumber])
     local real spawnY=GetUnitY(udg_base[playerNumber])
+    set count=IMinBJ(count,60-AXCount(playerNumber))
+    if stat==52 then
+        set count=IMinBJ(1,count)
+    endif
     if count < 1 then
         return
     endif
@@ -40213,7 +40456,7 @@ function SoloFootsSpawnForIndex takes integer playerNumber, integer spawnIndex r
     set udg_X_base=spawnIndex
     set udg_spawnCount=count
     set udg_temp_player=ConvertedPlayer(playerNumber)
-    call SoloFootsSpawnPrepareStats(playerNumber, spawnIndex)
+    call BalanceFFGS_ComputeStats(stat,playerNumber)
     loop
         exitwhen i > count
         if spawnIndex==0 then
@@ -40225,7 +40468,8 @@ function SoloFootsSpawnForIndex takes integer playerNumber, integer spawnIndex r
         set spawned=CreateUnit(udg_temp_player, spawnType, spawnX, spawnY, bj_UNIT_FACING)
         set bj_lastCreatedUnit=spawned
         set udg_spawned_unit[i]=spawned
-        call SoloFootsSpawnApplyStats(spawned, playerNumber, spawnIndex)
+        call SoloFootsSpawnApplyStats(spawned, playerNumber, stat)
+        call BalanceStats(spawned,stat,playerNumber)
         set i=i + 1
     endloop
     set spawned=null
@@ -40331,6 +40575,18 @@ function SoloFootsSpawnPlayerBand takes integer playerNumber, integer firstIndex
     endif
 endfunction
 
+function BalanceTicks takes integer idx,integer pn returns integer
+    local integer slot=AXSlot(idx,pn)
+    if slot==51 then
+        return 25
+    elseif slot==52 then
+        return 48
+    elseif slot==54 then
+        return 24
+    endif
+    return SyncTicks[idx]
+endfunction
+
 function SoloFootsSpawnTick takes nothing returns nothing
     local integer slot=0
     local integer playerNumber
@@ -40350,7 +40606,7 @@ function SoloFootsSpawnTick takes nothing returns nothing
         set idx=0
         loop
             exitwhen idx>50
-            if (idx<14 or (idx>=31 and idx<=43) or sf_spawn_t1_unlocked) and ModuloInteger(SyncClock,SyncTicks[idx])==0 and GetUnitTypeId(udg_base[playerNumber])==udg_base_type[idx] then
+            if (idx<14 or (idx>=31 and idx<=43) or sf_spawn_t1_unlocked) and ModuloInteger(SyncClock,BalanceTicks(idx,playerNumber))==0 and GetUnitTypeId(udg_base[playerNumber])==udg_base_type[idx] then
                 call SoloFootsSpawnPlayerBand(playerNumber,idx,idx)
             endif
             set idx=idx+1
@@ -43307,6 +43563,12 @@ function Trig_HERO_Chaos_Bark_Actions takes nothing returns nothing
 endfunction
 
 //! shared overnight-hero-spells/InitTrig_HERO_Chaos_Bark.j
+
+
+
+
+
+
 
 function InitCustomTriggers takes nothing returns nothing
     call InitTrig_Mute_Setup()
