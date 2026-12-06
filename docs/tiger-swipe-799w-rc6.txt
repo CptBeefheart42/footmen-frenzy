@@ -1,0 +1,4 @@
+**Shere-Khan • Tiger Swipe • 799X and Solo**
+• **Damage per target, ranks 1–6** — 799W-RC6 `95/155/230/300/375/575` → `95/150/215/275/375/575`.
+• Rank 2 drops by 5, rank 3 by 15 and rank 4 by 25. Ranks 1, 5 and 6 match RC6.
+• The total damage cap, radius, mana cost and cooldown are unchanged by this patch.
