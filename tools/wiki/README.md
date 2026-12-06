@@ -51,3 +51,5 @@ the binary layouts follow War3Net's readers
 
 Tests: `tests/test_wiki.py` (part of `ff check`). The export test of the real 9v3 map runs where the stock pack is in
 the blob cache.
+
+The public bundle filters the technical trace through `player_catalog.py`. Items can enter through shops, drops, starting inventory or recipes. A debug grant, spell-selection token, mode button or hidden spell-caster item cannot establish availability. Transformations such as Chemical Rage keep their ability description and rank values on the spell page. Actual summons, including summons cast through a helper, retain links to their spell and ranks.
