@@ -1,0 +1,114 @@
+Slot	Field	799W-RC6	Current
+0	udg_spawn_unit	hfoo	h060
+17	udg_spawn_unit	nskf	ugho
+44	udg_spawn_unit	nskf	ugho
+51	udg_spawn_unit	not stored	nskf
+52	udg_spawn_unit	not stored	eXMg
+53	udg_spawn_unit	not stored	hXMr
+54	udg_spawn_unit	not stored	ogru
+55	udg_spawn_unit	not stored	oXKd
+3	udg_unit_HP	540	535
+9	udg_unit_HP	540	530
+14	udg_unit_HP	680	700
+17	udg_unit_HP	570	750
+20	udg_unit_HP	680	660
+31	udg_unit_HP	540	535
+39	udg_unit_HP	540	530
+44	udg_unit_HP	570	750
+47	udg_unit_HP	680	660
+49	udg_unit_HP	680	700
+51	udg_unit_HP	not stored	540
+52	udg_unit_HP	not stored	2000
+53	udg_unit_HP	not stored	600
+54	udg_unit_HP	not stored	1000
+55	udg_unit_HP	not stored	775
+17	udg_unit_armor	0	2
+18	udg_unit_armor	3	0
+44	udg_unit_armor	0	2
+48	udg_unit_armor	3	0
+51	udg_unit_armor	not stored	0
+52	udg_unit_armor	not stored	0
+53	udg_unit_armor	not stored	2
+54	udg_unit_armor	not stored	2
+55	udg_unit_armor	not stored	1
+9	udg_unit_armor_type	1	7
+17	udg_unit_armor_type	1	2
+18	udg_unit_armor_type	1	2
+20	udg_unit_armor_type	1	7
+39	udg_unit_armor_type	1	7
+44	udg_unit_armor_type	1	2
+47	udg_unit_armor_type	1	7
+48	udg_unit_armor_type	1	2
+51	udg_unit_armor_type	not stored	1
+52	udg_unit_armor_type	not stored	1
+53	udg_unit_armor_type	not stored	1
+54	udg_unit_armor_type	not stored	2
+55	udg_unit_armor_type	not stored	2
+13	udg_unit_att_CD	1.2	1.1
+17	udg_unit_att_CD	1.1	0.9
+36	udg_unit_att_CD	1.2	1.1
+44	udg_unit_att_CD	1.10	0.9
+51	udg_unit_att_CD	not stored	1.1
+52	udg_unit_att_CD	not stored	1.5
+53	udg_unit_att_CD	not stored	1.25
+54	udg_unit_att_CD	not stored	1.1
+55	udg_unit_att_CD	not stored	1.2
+9	udg_unit_att_base	35	34
+17	udg_unit_att_base	36	18
+20	udg_unit_att_base	44	43
+39	udg_unit_att_base	35	34
+44	udg_unit_att_base	36	18
+47	udg_unit_att_base	44	43
+51	udg_unit_att_base	not stored	28
+52	udg_unit_att_base	not stored	51
+53	udg_unit_att_base	not stored	39
+54	udg_unit_att_base	not stored	30
+55	udg_unit_att_base	not stored	34
+51	udg_unit_att_dice_sides	not stored	3
+52	udg_unit_att_dice_sides	not stored	7
+53	udg_unit_att_dice_sides	not stored	3
+54	udg_unit_att_dice_sides	not stored	4
+55	udg_unit_att_dice_sides	not stored	2
+17	udg_unit_att_num_dice	1	2
+44	udg_unit_att_num_dice	1	2
+51	udg_unit_att_num_dice	not stored	1
+52	udg_unit_att_num_dice	not stored	2
+53	udg_unit_att_num_dice	not stored	3
+54	udg_unit_att_num_dice	not stored	1
+55	udg_unit_att_num_dice	not stored	1
+17	udg_unit_bounty_base	37	36
+33	udg_unit_bounty_base	105	108
+44	udg_unit_bounty_base	37	36
+51	udg_unit_bounty_base	not stored	37
+52	udg_unit_bounty_base	not stored	57
+53	udg_unit_bounty_base	not stored	55
+54	udg_unit_bounty_base	not stored	37
+55	udg_unit_bounty_base	not stored	42
+51	udg_unit_bounty_dice_sides	not stored	3
+52	udg_unit_bounty_dice_sides	not stored	5
+53	udg_unit_bounty_dice_sides	not stored	4
+54	udg_unit_bounty_dice_sides	not stored	3
+55	udg_unit_bounty_dice_sides	not stored	3
+51	udg_unit_bounty_num_dice	not stored	1
+52	udg_unit_bounty_num_dice	not stored	1
+53	udg_unit_bounty_num_dice	not stored	1
+54	udg_unit_bounty_num_dice	not stored	1
+55	udg_unit_bounty_num_dice	not stored	1
+51	udg_unit_level	not stored	2
+52	udg_unit_level	not stored	4
+53	udg_unit_level	not stored	4
+54	udg_unit_level	not stored	3
+55	udg_unit_level	not stored	3
+1	udg_unit_range	130	135
+9	udg_unit_range	650	640
+17	udg_unit_range	640	125
+20	udg_unit_range	690	680
+34	udg_unit_range	130	135
+39	udg_unit_range	650	640
+44	udg_unit_range	640	125
+47	udg_unit_range	690	680
+51	udg_unit_range	not stored	640
+52	udg_unit_range	not stored	140
+53	udg_unit_range	not stored	750
+54	udg_unit_range	not stored	115
+55	udg_unit_range	not stored	475

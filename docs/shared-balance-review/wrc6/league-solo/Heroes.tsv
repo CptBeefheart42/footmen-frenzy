@@ -1,0 +1,407 @@
+Hero	ID	Field	799W-RC6	League Solo
+Akama	E00Z	AGI base	20	19
+Alchemist	N01C	AGI inc	1.8	2
+Alchemist	N01C	INT base	17	16
+Alchemist	N01C	INT inc	2	1.8
+Alchemist	N01C	move base	310	320
+Angel of Doom	E00V	AGI base	20	17
+Angel of Doom	E00V	STR base	20	19
+Angel of Doom	E00V	move base	360	400
+Archangel	H03U	INT inc	1.8	2
+Archangel	H03U	STR inc	2.2	2
+Architect	N035	AGI base	18	17
+Architect	N035	AGI inc	1.6	1.8
+Architect	N035	INT base	20	19
+Architect	N035	INT inc	2.4	2.2
+Architect	N035	STR base	19	18
+Archmage	H008	AGI inc	1.7	1.5
+Archmage	H008	STR inc	1.7	2
+Avalanche	N00O	AGI inc	1.8	2
+Avalanche	N00O	INT base	18	17
+Avalanche	N00O	INT inc	1.8	2
+Avalanche	N00O	STR base	21	20
+Avalanche	N00O	STR inc	2.6	2.5
+Avalanche	N00O	move base	320	310
+Beastmaster	N00D	AGI base	15	16
+Beastmaster	N00D	AGI inc	1.6	1.9
+Beastmaster	N00D	INT base	17	16
+Beastmaster	N00D	INT inc	1.8	2
+Beastmaster	N00D	STR base	20	18
+Beastmaster	N00D	STR inc	2.4	2.1
+Beastmaster	N00D	move base	320	310
+Blademaster	O003	AGI inc	2.5	2
+Blademaster	O003	INT base	17	16
+Blademaster	O003	INT inc	1.6	2
+Blademaster	O003	move base	320	330
+Blood Mage	H009	AGI base	18	17
+Blood Mage	H009	AGI inc	2.1	1.7
+Blood Mage	H009	INT base	18	22
+Blood Mage	H009	INT inc	2.1	2.3
+Blood Mage	H009	STR inc	2.1	2
+Blooddancer	O00G	INT base	17	19
+Blooddancer	O00G	INT inc	1.9	2
+Blooddancer	O00G	STR base	21	22
+Blooddancer	O00G	move base	320	340
+Blooddancer	O00G	Hero ability list	Pulverize [A0C6], Blood Mark [A0K6]	A0EK, A07X, A07H, A078
+Brewmaster	N00I	AGI base	18	17
+Brewmaster	N00I	AGI inc	1.7	1.5
+Brewmaster	N00I	INT base	18	17
+Brewmaster	N00I	INT inc	1.8	1.5
+Brewmaster	N00I	move base	320	310
+CattleBruiser	N00N	AGI base	16	15
+CattleBruiser	N00N	AGI inc	2	2.25
+CattleBruiser	N00N	INT base	17	16
+CattleBruiser	N00N	STR base	18	17
+CattleBruiser	N00N	STR inc	2.3	2.25
+CattleBruiser	N00N	move base	320	310
+Chieftan's Companion	H04F	AGI base	20	18
+Chieftan's Companion	H04F	INT base	16	17
+Chieftan's Companion	H04F	INT inc	1.6	1.8
+Corruptor	H015	AGI inc	2	1.8
+Corruptor	H015	INT base	18	21
+Corruptor	H015	INT inc	2	2.2
+Corruptor	H015	move base	310	330
+Corruptor	H015	turnrate	0.6	0.7
+Crypt Lord	U005	AGI base	16	17
+Crypt Lord	U005	AGI inc	1.6	1.75
+Crypt Lord	U005	INT inc	1.7	1.75
+Crypt Lord	U005	STR base	21	20
+Dark Necromancer	H01R	AGI inc	1.7	1.8
+Dark Necromancer	H01R	INT base	19	16
+Dark Necromancer	H01R	INT inc	2.1	2
+Dark Necromancer	H01R	STR inc	2.1	2.2
+Dark Necromancer	H01R	move base	320	310
+Dark Ranger	N05H	AGI inc	2.4	2
+Dark Ranger	N05H	INT base	19	17
+Dark Ranger	N05H	INT inc	1.9	2
+Dark Ranger	N05H	STR inc	1.8	2
+Dark Ranger	N05H	move base	330	350
+Dark Sorceress	O010	AGI base	16	17
+Dark Sorceress	O010	AGI inc	1.7	1.8
+Dark Sorceress	O010	STR inc	1.8	2
+Deadeye	H04W	AGI base	21	19
+Deadeye	H04W	INT inc	1.5	1.9
+Deadeye	H04W	STR inc	1.9	1.8
+Death Knight	U002	STR base	20	22
+Demon Hunter	E00F	AGI base	21	20
+Demon Hunter	E00F	AGI inc	2.5	2.3
+Demon Hunter	E00F	INT base	18	17
+Demon Hunter	E00F	STR inc	1.9	2
+Demon Hunter	E00F	move base	320	330
+Dino Din	O00D	INT base	18	17
+Dino Din	O00D	STR base	18	17
+Dragon Tamer	H03I	AGI base	18	16
+Dragon Tamer	H03I	INT base	18	19
+Dragon Tamer	H03I	STR base	18	17
+Dragon Tamer	H03I	move base	320	310
+Dread Lord	U004	AGI inc	1.8	1.75
+Dread Lord	U004	INT inc	1.8	2
+Dread Lord	U004	STR inc	2.4	2.25
+Drunken Templar	E00Y	INT base	21	19
+Drunken Templar	E00Y	INT inc	2.3	2.4
+Drunken Templar	E00Y	STR base	19	18
+Drunken Templar	E00Y	STR inc	1.9	2
+Edge	E007	move base	320	310
+Elemental Spirit	O00I	AGI base	20	18
+Expohate	H01U	AGI base	16	18
+Expohate	H01U	AGI inc	1.7	2
+Expohate	H01U	INT base	18	19
+Expohate	H01U	STR inc	2.3	2
+Falcon	E00E	AGI inc	1.9	1.85
+Falcon	E00E	INT inc	1.8	1.95
+Far Seer	O004	AGI inc	1.7	1.5
+Far Seer	O004	INT base	20	19
+Far Seer	O004	INT inc	2.4	2.2
+Far Seer	O004	STR base	18	17
+Firelord	N01D	AGI base	21	20
+Firelord	N01D	AGI inc	2.4	2.25
+Firelord	N01D	INT base	19	17
+Firelord	N01D	INT inc	1.7	1.75
+Firelord	N01D	STR base	19	18
+Firelord	N01D	STR inc	1.9	2
+Firelord	N01D	move base	320	340
+Footgirl	H01F	INT base	19	20
+Footgirl	H01F	INT inc	1.9	2.2
+Footgirl	H01F	STR base	19	18
+Footgirl	H01F	STR inc	2.1	2
+Fox	O008	AGI inc	1.9	2
+Fox	O008	INT base	17	18
+Fox	O008	INT inc	1.7	2
+Fox	O008	STR base	21	22
+Gragas	HGr1	Registered hero	False	True
+Gragas	HGr1	AGI base	not stored	17
+Gragas	HGr1	AGI inc	not stored	1.5
+Gragas	HGr1	INT base	not stored	17
+Gragas	HGr1	INT inc	not stored	1.8
+Gragas	HGr1	STR base	not stored	22
+Gragas	HGr1	STR inc	not stored	2.6
+Gragas	HGr1	move base	not stored	330
+Gragas	HGr1	turnrate	not stored	1
+Gragas	HGr1	Hero ability list	not stored	Barrel Roll [AGr1], Drunken Fortitude [AGr2], Body Slam [AGr3], Explosive Cask [AGr4]
+Guardian	H043	INT base	21	20
+Guardian	H043	Hero ability list	Time Warp [A0DL], Force Field [AFOR], Conduit Aura [AENC], Time Spiral [A0GG]	Time Warp [A0DL], Force Field [AFOR], Psionic Recall [ATfd], Guardian Shield [AZd1]
+Gul'dan	HOr1	Registered hero	False	True
+Gul'dan	HOr1	AGI base	not stored	17
+Gul'dan	HOr1	AGI inc	not stored	2
+Gul'dan	HOr1	INT base	not stored	22
+Gul'dan	HOr1	INT inc	not stored	2.5
+Gul'dan	HOr1	STR base	not stored	17
+Gul'dan	HOr1	STR inc	not stored	1.7
+Gul'dan	HOr1	move base	not stored	310
+Gul'dan	HOr1	turnrate	not stored	0.6
+Gul'dan	HOr1	Hero ability list	not stored	Felbolt [AOz1], Felfire Pulse [AOz2], Soul Pact [AOz3], Nether Vortex [AOz4]
+Halpmeh	H00K	AGI base	17	16
+Halpmeh	H00K	AGI inc	1.7	1.8
+Halpmeh	H00K	INT base	19	18
+Halpmeh	H00K	STR base	17	16
+Halpmeh	H00K	move base	320	310
+HatoUP	N015	AGI base	20	18
+HatoUP	N015	AGI inc	2.2	2
+HatoUP	N015	INT base	17	18
+HatoUP	N015	INT inc	1.8	2
+HatoUP	N015	STR base	18	16
+HatoUP	N015	STR inc	1.9	2
+HatoUP	N015	move base	310	300
+Heavenly Death Healer	E00T	AGI inc	1.8	1.9
+Heavenly Death Healer	E00T	STR inc	1.8	1.9
+Hydralisk	H01H	AGI inc	2.4	2
+Hydralisk	H01H	INT base	17	18
+Hydralisk	H01H	INT inc	1.7	2
+Hydralisk	H01H	STR base	17	18
+Hydralisk	H01H	STR inc	1.9	2
+Hydralisk	H01H	move base	320	310
+Jaina	H01I	AGI inc	1.7	1.75
+Jaina	H01I	INT inc	2.3	2.25
+Jaina	H01I	STR inc	1.7	2
+Jaina	H01I	move base	320	310
+Jaood	E00A	AGI base	21	20
+Jaood	E00A	AGI inc	2.4	2
+Jaood	E00A	INT inc	1.7	2
+Jaood	E00A	STR base	20	17
+Jaood	E00A	STR inc	1.8	2
+Keeper of the Grove	E002	AGI base	18	17
+Keeper of the Grove	E002	INT base	21	19
+Keeper of the Grove	E002	INT inc	2.3	2.2
+Keeper of the Grove	E002	STR inc	1.8	2
+Keeper of the Grove	E002	turnrate	0.7	0.6
+Lawyer	O00O	move base	320	310
+Lich	U003	AGI inc	1.6	1.7
+Lich	U003	STR inc	1.7	1.8
+Mad Wizard	N027	AGI base	15	18
+Mad Wizard	N027	STR inc	1.8	2
+Mad Wizard	N027	move base	320	330
+Man's Best Friend	H03Q	AGI base	13	14
+Man's Best Friend	H03Q	INT base	1	6
+Man's Best Friend	H03Q	STR base	14	15
+Man's Best Friend	H03Q	move base	320	310
+Man's Best Friend	H03Q	Hero ability list	Holy Dog Aura [A0CA], Unholy Dog Aura [A0HR], Trueshot Dog Aura [A0HS], Stampede [ANst]	Holy Dog Aura [A0CA], Unholy Dog Aura [A0HR], Trueshot Dog Aura [A0HS], A0C9
+Medivh	H04U	INT inc	2.4	2.5
+Medivh	H04U	STR base	16	17
+Medivh	H04U	STR inc	1.9	2
+Medivh	H04U	move base	320	310
+Monkey King	O01B	AGI inc	2.1	2
+Monkey King	O01B	STR base	19	18
+Mountain King	H00A	AGI base	18	17
+Mountain King	H00A	INT base	17	18
+Mountain King	H00A	INT inc	1.6	1.8
+Mountain King	H00A	STR inc	2.7	2.2
+Myrmidon Warrior	N02O	AGI inc	1.7	2
+Myrmidon Warrior	N02O	INT base	17	15
+Myrmidon Warrior	N02O	INT inc	1.8	2
+Myrmidon Warrior	N02O	STR base	19	18
+Myrmidon Warrior	N02O	STR inc	2.5	2
+Myrmidon Warrior	N02O	move base	320	310
+Nerubian Queen	H04X	AGI base	20	19
+Nerubian Queen	H04X	AGI inc	2	2.25
+Nerubian Queen	H04X	INT base	18	17
+Nerubian Queen	H04X	STR base	18	17
+Nerubian Queen	H04X	STR inc	1.8	1.75
+Nerubian Queen	H04X	move base	310	300
+Paladin	H005	AGI base	13	17
+Paladin	H005	AGI inc	1.5	1.8
+Paladin	H005	INT base	15	16
+Paladin	H005	INT inc	1.8	2
+Paladin	H005	STR base	18	17
+Paladin	H005	STR inc	2.5	2.2
+Pander Prospero	H02J	AGI base	17	19
+Pander Prospero	H02J	AGI inc	2.1	2
+Pander Prospero	H02J	INT base	17	18
+Pander Prospero	H02J	INT inc	1.9	2
+Pander Prospero	H02J	STR base	17	18
+Pander Prospero	H02J	STR inc	1.7	2
+Pander Prospero	H02J	move base	310	320
+Pirate	H02G	AGI base	17	16
+Pirate	H02G	INT inc	1.8	2
+Pirate	H02G	STR base	17	16
+Pirate	H02G	STR inc	1.7	2
+Pit Lord	N00P	AGI base	20	19
+Pit Lord	N00P	AGI inc	1.8	1.7
+Pit Lord	N00P	INT inc	1.8	2
+Pit Lord	N00P	STR inc	2.6	2.3
+Priestess of the Moon	E003	AGI base	20	18
+Priestess of the Moon	E003	STR base	17	16
+Ranger	H02D	AGI base	21	20
+Ranger	H02D	AGI inc	2.3	2.2
+Ranger	H02D	INT inc	1.6	1.9
+Ranger	H02D	STR base	17	16
+Ratling Gunner	E011	AGI base	21	20
+Ratling Gunner	E011	AGI inc	2.4	2.2
+Ratling Gunner	E011	INT inc	1.8	2
+Ratling Gunner	E011	STR base	17	18
+Ravage	O000	AGI base	16	17
+Ravage	O000	STR base	16	17
+Ravage	O000	STR inc	1.8	2
+Ravage	O000	move base	310	330
+Reaper	U00R	AGI base	17	16
+Reaper	U00R	AGI inc	1.8	1.5
+Reaper	U00R	INT base	19	18
+Reaper	U00R	INT inc	2.2	2.5
+Reaper	U00R	STR base	17	16
+Reaper	U00R	move base	320	310
+Reptile	O00T	INT inc	1.8	1.5
+Reptile	O00T	STR base	18	20
+Reptile	O00T	STR inc	1.9	2
+Santa	U00F	INT inc	2.4	2.5
+Santa	U00F	STR base	18	17
+Sea Giant	O01L	AGI inc	1.8	2
+Sea Giant	O01L	STR base	18	17
+Sea Giant	O01L	STR inc	2.5	2.3
+Sea Witch	N00C	AGI base	20	16
+Sea Witch	N00C	AGI inc	2	1.75
+Sea Witch	N00C	INT inc	2.4	2.5
+Sea Witch	N00C	STR inc	1.7	1.75
+Shadow	E00O	AGI base	19	15
+Shadow	E00O	AGI inc	2.5	2
+Shadow	E00O	INT base	17	16
+Shadow	E00O	INT inc	1.7	1.75
+Shadow	E00O	STR base	17	15
+Shadow	E00O	STR inc	1.8	2
+Shadow	E00O	move base	310	300
+Shadow Hunter	O006	AGI base	20	17
+Shadow Hunter	O006	AGI inc	2.1	1.5
+Shadow Hunter	O006	INT base	20	21
+Shadow Hunter	O006	INT inc	2	2.5
+Shadow Hunter	O006	STR inc	1.9	2
+Shadow Shifter	N01L	AGI base	22	20
+Shadow Shifter	N01L	AGI inc	2.1	2
+Shadow Shifter	N01L	INT inc	1.9	1.8
+Shadow Shifter	N01L	STR base	21	22
+Shadow Shifter	N01L	STR inc	2.1	2.2
+Shadow Shifter	N01L	move base	320	330
+Shere-Khan	O00X	AGI base	20	21
+Shere-Khan	O00X	INT inc	1.7	1.6
+Shere-Khan	O00X	STR inc	1.8	2
+Ship's Doctor	E00P	AGI base	15	17
+Ship's Doctor	E00P	AGI inc	1.5	1.75
+Ship's Doctor	E00P	STR base	19	18
+Ship's Doctor	E00P	STR inc	2.1	2.25
+Ship's Doctor	E00P	move base	320	310
+Shredder	E018	AGI base	18	16
+Shredder	E018	INT base	18	16
+Shredder	E018	STR base	18	17
+Shredder	E018	STR inc	2.2	2
+Shredder	E018	move base	320	310
+Soviet Sniper	H036	AGI base	19	20
+Soviet Sniper	H036	AGI inc	2.5	2.2
+Soviet Sniper	H036	INT base	16	18
+Soviet Sniper	H036	INT inc	1.8	2
+Soviet Sniper	H036	STR base	16	17
+Soviet Sniper	H036	STR inc	1.7	1.8
+Soviet Sniper	H036	move base	320	330
+Soviet Sniper	H036	turnrate	0.6	0.7
+Strongest Man Ever	H00T	AGI base	20	18
+Strongest Man Ever	H00T	AGI inc	2.5	2
+Strongest Man Ever	H00T	STR inc	2.5	2
+Strongest Man Ever	H00T	move base	320	375
+Sylvanus	N00H	AGI base	20	19
+Sylvanus	N00H	INT base	17	19
+Sylvanus	N00H	INT inc	1.9	2
+Tactician	H02Z	AGI base	16	15
+Tactician	H02Z	AGI inc	1.7	1.75
+Tactician	H02Z	INT base	20	17
+Tactician	H02Z	INT inc	2.2	2.5
+Tactician	H02Z	STR base	17	16
+Tactician	H02Z	STR inc	1.8	1.75
+Tactician	H02Z	move base	320	310
+Tauren Chieftain	O005	AGI base	18	17
+Tauren Chieftain	O005	AGI inc	1.7	1.75
+Tauren Chieftain	O005	INT inc	1.8	1.75
+Tauren Chieftain	O005	STR inc	2.6	2.5
+The Craziest Cat Ever	E00U	INT base	16	17
+The Craziest Cat Ever	E00U	INT inc	2	2.2
+The Craziest Cat Ever	E00U	STR inc	1.8	2
+The Craziest Cat Ever	E00U	move base	310	320
+The Guard	E010	AGI inc	1.6	2
+The Guard	E010	INT base	19	18
+The Guard	E010	INT inc	1.8	2
+The Guard	E010	STR base	20	18
+The Guard	E010	STR inc	2.4	2
+The NooK	N03J	AGI base	17	18
+The NooK	N03J	AGI inc	1.6	1.8
+The NooK	N03J	INT inc	1.7	2
+The NooK	N03J	STR base	20	19
+The NooK	N03J	STR inc	2.4	2.2
+The Summoner	H02E	AGI base	16	17
+The Summoner	H02E	AGI inc	1.8	2
+The Summoner	H02E	INT base	16	17
+The Summoner	H02E	INT inc	1.7	2
+The Summoner	H02E	STR base	18	17
+The Summoner	H02E	STR inc	2.3	2
+Thor	H048	AGI inc	1.6	1.8
+Thor	H048	INT inc	1.6	1.7
+Thor	H048	STR base	21	20
+Thrall	H02C	INT base	19	18
+Thrall	H02C	INT inc	1.8	2
+Tinker	N00Z	AGI inc	1.8	2
+Tinker	N00Z	INT base	19	18
+Tinker	N00Z	INT inc	2.2	2
+Tinker	N00Z	STR base	21	20
+Tinker	N00Z	move base	320	310
+Troll	O016	AGI base	19	18
+Troll	O016	AGI inc	2.4	2
+Troll	O016	INT base	17	18
+Troll	O016	INT inc	1.6	2
+Troll	O016	STR base	17	18
+Troll	O016	move base	320	310
+Troll	O016	Hero ability list	Thunder Axe [A0L0], Hex [A0IA], Bloodlust [A0ID], Portal [A0OH]	Thunder Axe [A0L0], Hex [AOhx], Bloodlust [A0ID], Portal [A0OH]
+W-a-r-l-o-c-k	H02R	AGI base	17	18
+W-a-r-l-o-c-k	H02R	AGI inc	1.9	2
+W-a-r-l-o-c-k	H02R	INT base	20	19
+W-a-r-l-o-c-k	H02R	INT inc	2.2	2
+W-a-r-l-o-c-k	H02R	STR inc	1.9	2
+Warden	E005	AGI base	18	17
+Warden	E005	INT base	17	16
+Warden	E005	STR base	18	16
+Warden	E005	move base	320	310
+Warrior Mage	H01B	AGI inc	1.6	1.8
+Warrior Mage	H01B	INT base	18	19
+Warrior Mage	H01B	INT inc	2	2.2
+Warrior Mage	H01B	STR inc	2.2	2
+Wheelchair Warlock	N03B	AGI inc	1.9	1.75
+Wheelchair Warlock	N03B	INT base	18	20
+Wheelchair Warlock	N03B	INT inc	2.2	2.25
+Wheelchair Warlock	N03B	STR base	17	18
+Wheelchair Warlock	N03B	move base	320	310
+Witch Doctor	H04Y	AGI base	16	17
+Witch Doctor	H04Y	AGI inc	1.4	1.75
+Witch Doctor	H04Y	STR inc	2	1.75
+Witch Doctor	H04Y	move base	310	320
+Witch Doctor	H04Y	Hero ability list	Forked Bolt [A0LI], Healing Ward [A0M2], Phase Shift [A0KW], Transmute [ANtm]	Healing Ward [A0M2], A0E5, A0LF, Transmute [ANtm]
+WooJ	H03N	AGI base	17	19
+WooJ	H03N	AGI inc	1.7	2.25
+WooJ	H03N	INT base	18	17
+WooJ	H03N	INT inc	2.3	2.25
+WooJ	H03N	STR base	19	18
+WooJ	H03N	STR inc	1.8	1.5
+YETI	H02I	AGI base	19	18
+YETI	H02I	AGI inc	2.2	2
+YETI	H02I	INT base	17	18
+YETI	H02I	INT inc	1.6	2
+YETI	H02I	STR base	22	21
+YETI	H02I	STR inc	2.3	2
+Zeus	H04T	AGI base	16	15
+Zeus	H04T	AGI inc	1.6	1.8
+Zeus	H04T	INT base	19	18
+Zeus	H04T	INT inc	2.4	2.2
+Zeus	H04T	STR inc	1.8	2
+Zeus	H04T	move base	320	310

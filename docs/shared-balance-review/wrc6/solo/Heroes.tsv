@@ -1,0 +1,41 @@
+Hero	ID	Field	799W-RC6	Solo
+Akama	E00Z	Hero ability list	Shadow Step [ASHS], Shadow Strike [A0LH], Life Drain [ALDR], Shadow Clone [A00Q]	Shadow Step [ASHS], Shadow Strike [A0LH], Life Drain [ALDR], Veil of Silence [AkSv]
+Avalanche	N00O	STR base	21	20
+Dino Din	O00D	Hero ability list	Unholy Aura [A005], Summon Hawk [A0IB], Firebolt [ANfb], Summon Druids [A00Y]	Unholy Aura [A005], Summon Hawk [A0IB], Firebolt [Ad5f], Summon Druids [A00Y]
+Falcon	E00E	Hero ability list	Summon Bear [ANsg], Hex [AOhx], Brilliance Aura [AHab], Transmute [ANtm]	Summon Bear [Af5b], Hex [AOhx], Brilliance Aura [AHab], Transmute [ANtm]
+Firelord	N01D	AGI base	21	20
+Firelord	N01D	INT base	19	17
+Firelord	N01D	STR base	19	18
+Gragas	HGr1	Registered hero	False	True
+Gragas	HGr1	AGI base	not stored	18
+Gragas	HGr1	AGI inc	not stored	1.7
+Gragas	HGr1	INT base	not stored	17
+Gragas	HGr1	INT inc	not stored	1.8
+Gragas	HGr1	STR base	not stored	22
+Gragas	HGr1	STR inc	not stored	2.6
+Gragas	HGr1	move base	not stored	330
+Gragas	HGr1	turnrate	not stored	1
+Gragas	HGr1	Hero ability list	not stored	Barrel Roll [AGr1], Drunken Fortitude [AGr2], Body Slam [AGr3], Explosive Cask [AGr4]
+Guardian	H043	Hero ability list	Time Warp [A0DL], Force Field [AFOR], Conduit Aura [AENC], Time Spiral [A0GG]	Time Warp [A0DL], Force Field [AFg1], Psionic Recall [ATfd], Guardian Shield [AZd1]
+Gul'dan	HOr1	Registered hero	False	True
+Gul'dan	HOr1	AGI base	not stored	17
+Gul'dan	HOr1	AGI inc	not stored	1.6
+Gul'dan	HOr1	INT base	not stored	22
+Gul'dan	HOr1	INT inc	not stored	2.5
+Gul'dan	HOr1	STR base	not stored	17
+Gul'dan	HOr1	STR inc	not stored	1.7
+Gul'dan	HOr1	move base	not stored	310
+Gul'dan	HOr1	turnrate	not stored	0.6
+Gul'dan	HOr1	Hero ability list	not stored	Felbolt [AOz1], Felfire Pulse [AOz2], Soul Pact [AOz3], Nether Vortex [AOz4]
+Keeper of the Grove	E002	Hero ability list	Entangling Roots [AEer], Thorns Aura [AEah], Force Of Nature [A007], Tranquility [AEtq]	Entangling Roots [AEer], Thorns Aura [AEah], Force Of Nature [Ak5t], Tranquility [AEtq]
+Ratling Gunner	E011	Hero ability list	Spirit Link [A0KE], Decoy Bomb [ADEC], Cannon Ball Rain [A0BI], Bloodlust [A00X]	Spirit Link [A0KE], Decoy Bomb [ADEC], Cannon Ball Rain [Ar5u], Bloodlust [Ar5b]
+Shere-Khan	O00X	AGI base	20	19
+Shere-Khan	O00X	AGI inc	2.4	2.5
+Shere-Khan	O00X	INT base	17	14
+Shere-Khan	O00X	INT inc	1.7	1.5
+Shere-Khan	O00X	STR base	19	17
+Shere-Khan	O00X	STR inc	1.8	2
+The Craziest Cat Ever	E00U	Hero ability list	Moon Walk [A019], Thunder Clap [AHtc], Cleaving Attack [ANca], Reincarnation [A0TN]	Moon Walk [A019], Thunder Clap [AHtc], Drunken Haze [AChz], Reincarnation [A0TN]
+The Guard	E010	Hero ability list	Justice Hook [A0GU], Howl of Terror [ANht], Invisibility [A0H8], Prison Cell [A0GL]	Justice Hook [A0GU], Howl of Terror [Agh4], Invisibility [A0H8], Prison Cell [A0GL]
+The Summoner	H02E	Hero ability list	Entangling Roots [AEer], Endurance Aura [A0IJ], Summon Quilbeast [ANsq], CHIMERA [A039]	Entangling Roots [AEer], Endurance Aura [A0IJ], Summon Quilbeast [As5p], CHIMERA [A039]
+Witch Doctor	H04Y	Hero ability list	Forked Bolt [A0LI], Healing Ward [A0M2], Phase Shift [A0KW], Transmute [ANtm]	Healing Ward [Aw7h], Serpent Ward [Aw7z], Sentry Ward [Aw7x], Transmute [ANtm]

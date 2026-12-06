@@ -1,41 +1,33 @@
-# Shared balance test
+# Footmen Frenzy balance changes from 799W-RC6
 
-This revision supersedes the earlier Discord numbers for the listed spells and bounties. PR #15 applies the final rules after the hero changes in #14. The local FFA + King tester shares the balance changes and remains a separate map.
+Every **before** value on this page comes from the original **Reforged Footmen Frenzy v7.9.9W-rc6**. Its SHA-256 is `830b60abd5c7cae999b5b562925d7a54c2b5ed96238277f7431eab9660bc409a`. Each current map is compared independently to that file. An unchanged value is identified as such.
 
-## Heroes and units
+[Copy the Discord posts](Discord%20summary.txt) · [Hero notes](Heroes%20-%20Discord.txt) · [Spell ranks](Spells%20-%20Discord.txt) · [Units](Units%20-%20Discord.txt) · [Bounties](Gold%20-%20Discord.txt)
 
-- **New for Solo and local FFA** — the 799X hero kits, including Witch Doctor and Guardian, and the five two-way production switches. The choices are Ghoul/Burning Archer, Dryad/Mountain Giant, Knight/Marine, Berserker/Grunt, and Warlock/Kodo Beast.
-- A production switch locks for 60 seconds. The shared army display has a 60-unit limit. Normal play allows one hero. Drafts, base positions, scoring and other mode-specific rules remain separate.
-- The verified native packs have matching combat attributes and loadouts for all 94 registered heroes. Internal spell IDs can differ where a map already uses the same ID for an unrelated spell.
-- **Bounties** use the normal 799W RC6 troop table across the bounty-setting triggers. Warlock changes from 50–52 to 43–45. Ghoul gives 37–39 and Grunt gives 38–40. Those units had no production rows of their own in WRC6. Their values use the early Archer and Berserker reference rolls, each reduced by two. Other alternate units use their WRC6 production counterparts.
+## Tiger Strike
 
-The packed league maps also agree on all 728 production table entries for the 56 slots. The native testers were checked independently.
+| Rank | 799W-RC6 evasion | Current evasion | Difference |
+|---|---:|---:|---:|
+| 1 | 10% | 10% | unchanged |
+| 2 | 20% | 20% | unchanged |
+| 3 | 30% | 25% | −5 percentage points |
+| 4 | 40% | 30% | −10 percentage points |
+| 5 | 50% | 40% | −10 percentage points |
+| 6 | 60% | 50% | −10 percentage points |
 
-## Spell changes
+The 799X, Solo and local FFA Shared Balance archives already contain this evasion curve. The separate private 799X and Solo League Item Cleanup testers received an evasion-only patch. Their cleanup and critical-strike damage were preserved.
 
-Values run from lowest to highest affected rank. The rows below use the previous 799X/Solo balance for comparison.
+The critical-damage multiplier is a separate comparison. 799W-RC6 uses **2/3/4/5.5/6/6.5×**. Shared Balance uses **2/2.5/3/4/5/6×**. The two League Tiger Strike testers keep the WRC6 multiplier.
 
-| Spell | Field and ranks | Previous | Revised |
-|---|---|---|---|
-| Chain Lightning | Damage, ranks 4–6 | 275/350/580 | 275/350/580, buff retained |
-| Breath of Fire | Damage, six ranks | 85/135/190/250/325/570 | 65/125/170/200/250/550 |
-| Breath of Fire | Total damage cap | 1200/1800/2750/3800/5000/8000 | 1000/1600/2500/3400/4500/7500 |
-| Breath of Fire | Burn damage per second, ranks 1–3 | 10/20/22 | 7/14/21 |
-| Breath of Fire, three-rank variant | Damage | 125/150/200 | 100/125/175 |
-| Breath of Frost | Damage | 85/135/200/275/350/575 | 80/125/190/250/325/565 |
-| Breath of Frost | Burn damage per second, ranks 5–6 | 21/21 | 0/0 |
-| Chaotic Frost | Damage | 80/145/220/280/375/550 | 75/140/210/260/320/510 |
-| Monsoon | Damage per wave | 42/62/75 | 45/70/85 |
-| Tornado Stomp | Damage | 400/600/800 | 350/550/750 |
-| War Stomp (A003) | Damage | 80/100/145/175/225/275 | 80/100/145/175/225/275, verified against 799W |
-| Forked Lightning | Damage per target, ranks 1–5 | 110/175/250/300/360 | 90/160/225/290/350 |
-| Forked Lightning | Maximum targets | 7/8/9/10/12/15 | 6/6/7/8/8/12 |
-| Forked Lightning | Mana cost, ranks 1–3 | 100/100/110 | 120/120/125 |
-| Forked Lightning, alternate variant | Damage per target, ranks 1–2 | 100/170 | 90/150 |
-| Water Blast | Damage per target, ranks 5–6 | 330/600 | 320/570 |
-| Water Blast | Travel distance, ranks 4–5 | 825/850 | 800/800 |
+## Itemized review
 
-War Stomp variants use their own 799W settings. Deliberate cooldown increases on the other named spells remain. Timed Public gold sharing, open Pro/Private sharing, and unrestricted item transfers are unchanged by this revision.
+The folders link to tab-separated data read from the final map archives. **Heroes** lists registered roster changes, runtime starting stats and growth, and stored ability lists. **Spells** lists differing numeric per-rank fields. **Troops** lists ordinary production slots and their setup. The downloadable local audit also contains raw object fields, including text and metadata. **Changed functions** is a code index. An inherited or missing value is never treated as zero. Temporary mode modifiers and trigger-written values are separate from editor object fields.
+
+- **799X** · 799X Shared Balance.w3x · [Heroes](wrc6/799x/Heroes.tsv) · [Spells](wrc6/799x/Spell%20rank%20changes.tsv) · [Troops](wrc6/799x/Troop%20setup%20changes.tsv) · [Changed functions](wrc6/799x/Changed%20functions.tsv)
+- **Solo** · Solo Foots Shared Balance.w3x · [Heroes](wrc6/solo/Heroes.tsv) · [Spells](wrc6/solo/Spell%20rank%20changes.tsv) · [Troops](wrc6/solo/Troop%20setup%20changes.tsv) · [Changed functions](wrc6/solo/Changed%20functions.tsv)
+- **FFA** · FFA Foots Shared Balance.w3x · [Heroes](wrc6/ffa/Heroes.tsv) · [Spells](wrc6/ffa/Spell%20rank%20changes.tsv) · [Troops](wrc6/ffa/Troop%20setup%20changes.tsv) · [Changed functions](wrc6/ffa/Changed%20functions.tsv)
+- **League 799X** · 799X League Tiger Strike.w3x · [Heroes](wrc6/league-799x/Heroes.tsv) · [Spells](wrc6/league-799x/Spell%20rank%20changes.tsv) · [Troops](wrc6/league-799x/Troop%20setup%20changes.tsv) · [Changed functions](wrc6/league-799x/Changed%20functions.tsv)
+- **League Solo** · Solo Foots League Tiger Strike.w3x · [Heroes](wrc6/league-solo/Heroes.tsv) · [Spells](wrc6/league-solo/Spell%20rank%20changes.tsv) · [Troops](wrc6/league-solo/Troop%20setup%20changes.tsv) · [Changed functions](wrc6/league-solo/Changed%20functions.tsv)
 
 ## Review and release
 
@@ -44,15 +36,5 @@ Review [#6](https://github.com/CptBeefheart42/footmen-frenzy/pull/6), then [#13]
 Before publishing, run the forge checks on the merged head, test one full Warcraft III lobby on each league map, and verify the deployed bot reads the result. In the client, try all five switches, both race trees, a second hero purchase, both Ghoul attacks, ward ownership, Guardian spells and item transfers. Check gold before and after the Public unlock and after the late bounty trigger.
 
 
-## How to review the diff
 
-The gameplay commit contains the updated tables, triggers and tests. The following format-only commit normalizes the object text using the league runner. Packing the object files before and after that commit produced byte-identical files on both maps.
-
-## Test evidence and copy-ready posts
-
-- The packed 799X and Solo league maps agree on the 553 checked spell fields and all 728 production table entries. The private 799X, Solo and FFA maps passed JASS compilation and archive roundtrip checks. Each old map was retained in the test and main archives.
-- The gameplay suite passed 344 checks and the result-document suite passed 74. The Linux tooling run passed 148 tests and skipped 6.
-- The unmodified Linux release gate stops on NuGet advisory NU1903 for the existing DotNetZip 1.16.0 dependency. Functional validation reports that advisory as a warning in an isolated checkout. The repository's default warning policy is unchanged.
-- There was no live Warcraft III playtest or deployed-bot parser run. Keep the league release on hold.
-- [Private native authoring source and checksums](https://github.com/NorthStarEnergy/Footmen-Frenzy/tree/c34af1cc5c6ec7ef1c0c9a86d73b2c528d1ee8ca/overnight-authoring/shared-balance)
-- [Copy-ready Discord summary](Discord%20summary.txt) · [Heroes](Heroes%20-%20Discord.txt) · [Spells](Spells%20-%20Discord.txt) · [Units](Units%20-%20Discord.txt) · [Gold](Gold%20-%20Discord.txt). Blank lines separate messages. The detailed posts compare the previous private testers to these testers. The earlier overnight changelog remains the record of changes leading up to those predecessors.
+The earlier full release verification covered the shared-balance stack. The League evasion-only follow-up was checked by reading back the private archives. No live Warcraft III game or deployed-bot test was run for this revision. The repository’s default Linux validation still requires the existing DotNetZip advisory to be resolved.

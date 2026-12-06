@@ -25,6 +25,8 @@ class SharedCombatTest(unittest.TestCase):
                         with self.subTest(family=family, spell=spell, field=field, rank=rank):
                             self.assertAlmostEqual(values[spell, field, int(rank)], expected, places=4)
             self.assertEqual([values['AOcl', 'Ocl1', rank] for rank in (4, 5, 6)], [275, 350, 580])
+            self.assertEqual([round(100 * values['A0CT', 'Ocr4', rank]) for rank in range(1, 7)],
+                             [10, 20, 25, 30, 40, 50])
             self.assertEqual([values['A003', 'Wrs1', rank] for rank in range(1, 7)],
                              [80, 100, 145, 175, 225, 275])
 
