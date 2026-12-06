@@ -3183,6 +3183,29 @@ real array AkamaDrainPulse
 real array udg_Pounce_Damage
 trigger array AkamaDrainWatch
 unit array AkamaDrainHero
+integer array udg_death_ward_bounty
+trigger gg_trg_HERO_Dark_Ranger_Mass_Charm= null
+trigger gg_trg_HERO_Blooddancer_Ancient_Ritual= null
+trigger gg_trg_HERO_Chaos_Bark= null
+constant real P67_POST7_RATE = 70.00
+constant real P67_CATCHUP_RATE = 200.00
+constant real P67_APPROACH6_RATE = 150.00
+boolean P67_Reached4 = false
+boolean P67_Reached6 = false
+boolean P78_Reached10 = false
+constant real P80_FREE_LEAD = 1.00
+constant real P80_REDUCTION_PER_LEVEL = 0.15
+constant real P80_MAX_REDUCTION = 0.60
+constant integer P80_MIN_LEVEL = 7
+constant real P78_BONUS_PER_LEVEL = 40.00
+constant integer P78_XP_LEVEL7 = 2700
+constant integer P78_XP_LEVEL8 = 3500
+constant integer P78_XP_LEVEL9 = 4400
+constant integer P78_XP_LEVEL10 = 5400
+boolean P67_MassEnded = false
+boolean P67_FirstColo = false
+real array P67_Remainder
+unit array P67_LastHero
 endglobals
 
 //= FFGS-SETTINGS-BEGIN
@@ -31977,7 +32000,9 @@ endfunction
 
 //! shared overnight-hero-spells/P80_Curve.j
 
-//! shared overnight-hero-spells/P67_Enabled.j
+function P67_Enabled takes nothing returns boolean
+    return udg_mode_pub and not udg_mode_777club and not udg_mode_inhouse and not udg_mode_overdrive and not udg_mode_no_mass and udg_colossal_on
+endfunction
 
 //! shared overnight-hero-spells/P80_Factor.j
 
@@ -43535,7 +43560,6 @@ function InitCustomTriggers takes nothing returns nothing
     call InitTrig_Helios_Collision_Loop()
     call InitTrig_Helios_Collision_Dummy_Removal()
     call InitTrig_Guardian_Force_Field_Learn()
-    call InitTrig_Guardian_Force_Field_Detonate()
     call InitTrig_Guardian_Force_Field_Cast()
     call InitTrig_Guardian_Force_Field_Loop()
     call InitTrig_Guardian_Force_Field_Damage()
@@ -43629,7 +43653,6 @@ function InitCustomTriggers takes nothing returns nothing
     call InitTrig_HERO_Mad_Wizard_Bomb_show()
     call InitTrig_HERO_Mad_Wizard_Bomb_detonate()
     call InitTrig_HERO_Mad_Wizard_Bomb_remove_bomb()
-    call InitTrig_HERO_Mans_best_friend_Chaos_Bark()
     call InitTrig_HERO_Myrmidon_Sinkhole_start()
     call InitTrig_HERO_Myrmidon_Sinkhole_suck()
     call InitTrig_HERO_Myrmidon_Sinkhole_end()
@@ -43754,8 +43777,6 @@ function InitCustomTriggers takes nothing returns nothing
     call InitTrig_player_destroyed()
     call InitTrig_Visibility()
     call InitTrig_END()
-    call InitAkamaDrain()
-    call AKV_Init()
 endfunction
 
 function RunInitializationTriggers takes nothing returns nothing
@@ -50275,6 +50296,12 @@ call ExecuteFunc("TimerUtils___init")
     call InitGlobals()
     set FF_DraftPageClick = CreateSound("Sound\\Interface\\MouseClick1.wav",false,false,false,10,10,"")
     call InitCustomTriggers()
+    call InitAkamaDrain()
+    call AKV_Init()
+    call InitTrig_HERO_Blooddancer_Ancient_Ritual()
+    call InitTrig_HERO_Chaos_Bark()
+    call InitTrig_HERO_Dark_Ranger_Mass_Charm()
+    call InitTrig_Fire_Wall_notused()
     call RunInitializationTriggers()
     call OM_Init()
     call FS_Init()
