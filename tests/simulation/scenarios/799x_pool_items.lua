@@ -1,9 +1,12 @@
--- Standard Pub with pooling allowed (pub_open_s = 230): PBI is off, so allies can drop, pass, and combine items
+-- Pooling-allowed Pub (voted Pool): PBI is off, so allies can drop, pass, and combine items
 -- freely without being blocked by the no-pool item-binding rules.
+local M = require("modes")
 T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" },
           [4] = { name = "Delta#4444" } }, 1)
 T.boot()
-T.advance(20)
+T.advance(2)
+M.startPub(true, "SD")
+T.advance(10)
 T.pickHeroes()
 
 local h1 = udg_herO[1]

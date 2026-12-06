@@ -16,8 +16,9 @@
   ],
   "settings": {
     "pooling": {
-      "pub_open_s": 230,
-      "pro_open_s": 0,
+      "pub_open_s": -1,
+      "pub_voted_open_s": 230,
+      "pro_open_s": 230,
       "pair_limit": 0
     },
     "modes": {

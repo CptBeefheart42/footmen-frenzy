@@ -1,20 +1,14 @@
 -- Shared steps and checks of the game-mode scenarios (scenarios/*_mode_*.lua): the host's game-type dialog, the
--- hero-mode vote, the taverns each hero mode needs, and the gold pool / trading rules of each mode.
+-- all-player dialog votes (Public pooling + hero mode, Pro colossal waves), Private colossals, taverns, and the gold
+-- pool / trading rules of each mode.
 --   local M = require("modes")
---
--- The checks look at what a player sees (taverns standing, heroes for sale, the pool dialog opening, gold moving,
--- the trading flags, the modes row of ff_result), not at the map's mode globals, so the same scenarios hold for a
--- map version that implements the modes differently.
 local M = {}
 
--- The host's game-type dialog, in the order the buttons are shown. On 799X, Custom opens a second dialog: Private /
--- Tournament (the in-house mode), and 4k when its setting is on.
+-- The host's game-type dialog, in the order the buttons are shown.
 local BUTTONS = {
-    ["799x"] = { pub = 1, pro = 2, custom = 3, debug = 4 },
+    ["799x"] = { pub = 1, pro = 2, inhouse = 3 },
     solo = { normal = 1, ["4k"] = 2 },
 }
-local CUSTOM = { ["799x"] = { inhouse = 1, ["4k"] = 2 } }
--- 799X's Private host picks the hero mode in a dialog.
 local HERO_MODE = { SD = "Single Draft (SD)", AR = "All Random (AR)", AP = "All Pick (AP)" }
 local POOL_THRESHOLD = "TRIGSTR_1683"   -- pool dialog: set the gold kept back
 local POOL_CANCEL = "TRIGSTR_1684"
@@ -23,52 +17,86 @@ local THRESHOLD_150 = "TRIGSTR_1674"    -- threshold dialog, third button: keep 
 M.TRADING_LOCKED = MAP_LOCK_RESOURCE_TRADING
 M.TRADING_ALLIES_ONLY = MAP_RESOURCE_TRADING_ALLIES_ONLY
 
+--- The 1-based slot of the map's chosen host (799X: Teal when active human, else first active human; Solo: slot 1).
+function M.hostSlot()
+    if udg_Host then return GetConvertedPlayerId(udg_Host) end
+    return 1
+end
+
+--- Active human slots (1..12) in the current lobby.
+function M.activeHumans()
+    local out = {}
+    for slot = 1, 12 do
+        local p = ConvertedPlayer(slot)
+        if GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(p) == MAP_CONTROL_USER then
+            out[#out + 1] = slot
+        end
+    end
+    return out
+end
+
 --- Boots the standard lobby (three players on the main map: 1 and 2 allied, 4 the enemy; four on Solo) and
 --- waits until the host's dialog is up.
-function M.boot()
-    T.lobby()
+function M.boot(lobby)
+    if lobby then T.lobby(lobby) else T.lobby() end
     T.boot()
     T.advance(2)
 end
 
---- The host picks game type `mode` in the dialog (799X "pub", "pro", "debug", and through Custom "inhouse", "4k";
---- Solo "normal", "4k"), or picks nothing for "afk" (the map's AFK default starts the game about 11 s in: follow with
---- M.untilStarted).
+--- The host picks game type `mode` in the dialog (799X "pub", "pro", "inhouse"; Solo "normal", "4k"), or picks
+--- nothing for "afk" (the map's AFK default starts the game about 11 s in: follow with M.untilStarted).
 function M.pick(mode)
     if mode == "afk" then T.advance(5) return end
-    local sub = CUSTOM[T.map] and CUSTOM[T.map][mode]
-    if sub then
-        T.click(1, T.buttons(1)[BUTTONS[T.map].custom])
-        T.advance(0.1)
-        T.click(1, T.buttons(1)[sub])
-    else
-        T.click(1, T.buttons(1)[BUTTONS[T.map][mode]])
-    end
-    T.advance(0.1)                          -- the next dialog opens on a short timer
+    local h = M.hostSlot()
+    T.click(h, T.buttons(h)[BUTTONS[T.map][mode]])
+    T.advance(0.1)                          -- the next dialog opens on a short timer (if any)
 end
 
---- The host's Custom dialog: its buttons.
-function M.customButtons()
-    T.click(1, T.buttons(1)[BUTTONS[T.map].custom])
-    T.advance(0.1)
-    return T.buttons(1)
+--- Public Vote 1: `slot` votes for pooling (`true` = Allow Pooling, `false` = No Pool).
+function M.votePool(slot, allow)
+    T.click(slot, allow and "Allow Pooling" or "No Pool (Default)")
+    T.advance(0)
 end
 
---- In-house only: whether the host is asked about colossals (799X: how many); answers the first button so the game
---- goes on.
-function M.declineColossals()
-    local buttons = T.buttons(1)
+--- Public Vote 2: `slot` votes for hero mode `kind` ("SD", "AP", "AR").
+function M.voteHero(slot, kind)
+    T.click(slot, HERO_MODE[kind])
+    T.advance(0)
+end
+
+--- Pro Vote: `slot` votes for `waves` (5 or 10) colossal waves.
+function M.voteProColos(slot, waves)
+    T.click(slot, waves == 5 and "5 Waves" or "10 Waves (Default)")
+    T.advance(0)
+end
+
+--- Private / Tournament: whether the host is asked about colossals; picks `choice` ("off" or 1..10, default "off").
+function M.pickPrivateColos(choice)
+    local h = M.hostSlot()
+    local buttons = T.buttons(h)
     if #buttons == 0 then return false end
-    T.click(1, buttons[1])
+    local label = (choice == nil or choice == "off" or choice == 0) and "Colossals Off" or tostring(choice)
+    T.click(h, label)
     T.advance(0.1)
     return true
 end
 
---- The hero mode `kind` ("SD", "AP", "AR") is chosen: 799X's Private host picks it in a dialog (other players have
---- no say).
-function M.vote(slot, kind)
-    if slot == 1 then T.click(1, HERO_MODE[kind]) end
-    T.advance(0)
+--- Convenience: host picks Public and every active human votes `allowPool` (bool) and `heroKind` ("SD"/"AP"/"AR"),
+--- triggering early-finish immediately.
+function M.startPub(allowPool, heroKind)
+    M.pick("pub")
+    for _, slot in ipairs(M.activeHumans()) do
+        M.votePool(slot, allowPool)
+        M.voteHero(slot, heroKind or "SD")
+    end
+end
+
+--- Convenience: host picks Pro and every active human votes `waves` (default 10), triggering early-finish immediately.
+function M.startPro(waves)
+    M.pick("pro")
+    for _, slot in ipairs(M.activeHumans()) do
+        M.voteProColos(slot, waves or 10)
+    end
 end
 
 --- How often the game has started (Start_game ran).
@@ -103,9 +131,7 @@ function M.heroesIn(shop)
     return out
 end
 
---- Check: hero mode `kind` sells heroes and slot 1 can buy one. 799X sells through each team's draft tavern (nTDP,
---- stocked from the mode's hidden taverns: SD the 4 `n02I`, AP the 9 `n01A`), bought with the player's wisp.
---- `check` is T.check (the default) or T.knownBug, as for every check here.
+--- Check: hero mode `kind` sells heroes and slot 1 can buy one.
 function M.checkTaverns(kind, check)
     local run = check or T.check
     run(kind .. " taverns stand and sell heroes", function()
@@ -155,8 +181,7 @@ function M.checkOwnTaverns(slots)
     end)
 end
 
---- The modes row of ff_result as { key = value } (written once the modes are final, 15 s after the start, then
---- with the next file write), or nil.
+--- The modes row of ff_result as { key = value }, or nil.
 function M.modes()
     local r = T.rows(T.dataFile("ff_result"), "modes")[1]
     return r and r.kv
@@ -253,8 +278,7 @@ function M.checkAlliesOnly(on, when, check)
     end)
 end
 
---- Check: the game has started exactly once, and slot 1 got `gold` start gold (read by the caller right at the
---- start, see M.untilStarted).
+--- Check: the game has started exactly once, and slot 1 got `gold` start gold.
 function M.checkStart(gold, startGold, check)
     local run = check or T.check
     run("the game starts once, with start gold " .. startGold, function()
@@ -263,9 +287,12 @@ function M.checkStart(gold, startGold, check)
     end)
 end
 
---- Checks of Pub's gold rules, from right after the start: -pool and the autopool stay locked for 230 s, then open
---- between allies (on Solo with the Allies menu too).
-function M.checkPubTrading()
+--- Checks of pooling-enabled Pub/Pro gold rules: -pool and the autopool stay locked for 230 s, then open between
+--- allies, and PBI is inactive.
+function M.checkPoolAfter230()
+    T.check("pooling-enabled: PBI is inactive", function()
+        T.eq(PBI_Active(), false, "PBI_Active")
+    end)
     T.advance(10)
     M.checkTradingOpen(false, "10 s in")
     M.checkPoolDialog(false, "10 s in")
@@ -274,6 +301,19 @@ function M.checkPubTrading()
     M.checkAlliesOnly(true, "after 230 s")
     M.checkPoolDialog(true, "after 230 s")
     M.checkAutopool("after 230 s")
+end
+
+--- Checks of No-Pool Pub rules: -pool stays refused even after 240 s, and PBI stays active.
+function M.checkNoPool()
+    T.check("no-pool: PBI is active", function()
+        T.eq(PBI_Active(), true, "PBI_Active")
+    end)
+    T.advance(10)
+    M.checkTradingOpen(false, "10 s in")
+    M.checkPoolDialog(false, "10 s in")
+    T.advance(235)
+    M.checkTradingOpen(false, "after 245 s")
+    M.checkPoolDialog(false, "after 245 s")
 end
 
 return M
