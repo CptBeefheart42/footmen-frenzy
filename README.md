@@ -23,6 +23,12 @@ ff check       # every check a change passes before it is committed
 On Linux, `./ff`; on Windows, `ff` (`ff.cmd`). `ff install` uses `Documents/Warcraft III/Maps` on Windows; elsewhere,
 set `maps_folder` in `ff.local.json` (a local settings file Git ignores).
 
+## 799X host timeout
+
+A player-hosted lobby gives the host 10 seconds to pick a game type. Choosing Private / Tournament opens a second
+10-second dialog for the Colossal wave limit. If either dialog times out, the lobby starts Public No-Pool Single
+Draft with 100 gold and endless Colossals. Choosing Off in time keeps the game Private and disables the waves.
+
 ## Releases
 
 A tag `v<version>` (e.g. `v7.9.9X-rc1`) releases both maps on the forge (`.github/workflows/release.yml`): one zip
