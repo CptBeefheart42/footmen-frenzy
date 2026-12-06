@@ -75,8 +75,11 @@ def build_scenario(proj: Project, scenario: str, bot: str = CLIENT) -> Path:
     if (folder / 'object_overrides.csv').is_file():
         overrides.append(folder / 'object_overrides.csv')
     parts = TestParts(staged / 'jass', staged / 'map', tuple(p for p in overrides if p.is_file()), slots(proj, scenario))
-    settings_file = folder / 'settings.json'
-    settings = json.loads(settings_file.read_text(encoding='utf-8')) if settings_file.is_file() else None
+    settings = None
+    for name in (f'settings.{proj.name}.json', 'settings.json'):
+        if (folder / name).is_file():
+            settings = json.loads((folder / name).read_text(encoding='utf-8'))
+            break
     return build(proj, f'ff-e2e-{run_name(proj, scenario)}.w3x', out=OUT, settings=settings, test=parts,
                  title=lobby_name(proj, scenario))
 
