@@ -3503,6 +3503,15 @@ real array AkamaDrainPulse
 real array udg_Pounce_Damage
 trigger array AkamaDrainWatch
 unit array AkamaDrainHero
+boolean FF_LateMassBatch=false
+boolean FF_XP13 = false
+boolean FF_XP16 = false
+group FF_FirstSideOgres=null
+group array AXArmy
+hashtable AXState=null
+integer array BACountdown
+integer array GruntCountdown
+integer array MGCountdown
 endglobals
 // The persistent Cloud field supplies native silence; Tornado aura supplies an undispellable marker.
 // The channel guard uses active source timers, never a removable buff, to close dispel/application gaps.
@@ -10218,56 +10227,56 @@ function FFGS_InitSettings takes nothing returns nothing
     set ffgs_spawn_enabled[49]=true
     set ffgs_spawn_enabled[50]=true
     set ffgs_spawn_interval[0]=8.00
-    set ffgs_spawn_interval[1]=6.50
+    set ffgs_spawn_interval[1]=7.00
     set ffgs_spawn_interval[2]=7.00
-    set ffgs_spawn_interval[3]=6.00
-    set ffgs_spawn_interval[4]=6.50
+    set ffgs_spawn_interval[3]=6.25
+    set ffgs_spawn_interval[4]=7.00
     set ffgs_spawn_interval[5]=7.00
-    set ffgs_spawn_interval[6]=6.25
-    set ffgs_spawn_interval[7]=6.50
-    set ffgs_spawn_interval[8]=7.00
-    set ffgs_spawn_interval[9]=6.00
-    set ffgs_spawn_interval[10]=6.25
-    set ffgs_spawn_interval[11]=6.50
+    set ffgs_spawn_interval[6]=6.75
+    set ffgs_spawn_interval[7]=7
+    set ffgs_spawn_interval[8]=7.5
+    set ffgs_spawn_interval[9]=6.25
+    set ffgs_spawn_interval[10]=6.75
+    set ffgs_spawn_interval[11]=7
     set ffgs_spawn_interval[12]=7.00
-    set ffgs_spawn_interval[13]=6.00
+    set ffgs_spawn_interval[13]=6.5
     set ffgs_spawn_interval[14]=6.00
     set ffgs_spawn_interval[15]=6.00
-    set ffgs_spawn_interval[16]=6.00
-    set ffgs_spawn_interval[17]=5.50
+    set ffgs_spawn_interval[16]=6.25
+    set ffgs_spawn_interval[17]=5.75
     set ffgs_spawn_interval[18]=6.00
-    set ffgs_spawn_interval[19]=6.00
-    set ffgs_spawn_interval[20]=6.00
-    set ffgs_spawn_interval[21]=6.25
-    set ffgs_spawn_interval[22]=6.50
-    set ffgs_spawn_interval[23]=5.75
-    set ffgs_spawn_interval[24]=7.00
-    set ffgs_spawn_interval[25]=7.00
-    set ffgs_spawn_interval[26]=6.25
-    set ffgs_spawn_interval[27]=5.75
-    set ffgs_spawn_interval[28]=6.50
-    set ffgs_spawn_interval[29]=7.00
-    set ffgs_spawn_interval[30]=7.00
-    set ffgs_spawn_interval[31]=6.00
-    set ffgs_spawn_interval[32]=6.50
+    set ffgs_spawn_interval[19]=6.25
+    set ffgs_spawn_interval[20]=6.25
+    set ffgs_spawn_interval[21]=6.75
+    set ffgs_spawn_interval[22]=6.75
+    set ffgs_spawn_interval[23]=6.75
+    set ffgs_spawn_interval[24]=8
+    set ffgs_spawn_interval[25]=8.5
+    set ffgs_spawn_interval[26]=6.75
+    set ffgs_spawn_interval[27]=6.75
+    set ffgs_spawn_interval[28]=6.75
+    set ffgs_spawn_interval[29]=8
+    set ffgs_spawn_interval[30]=8.5
+    set ffgs_spawn_interval[31]=6.25
+    set ffgs_spawn_interval[32]=7.00
     set ffgs_spawn_interval[33]=7.00
-    set ffgs_spawn_interval[34]=6.50
+    set ffgs_spawn_interval[34]=7.00
     set ffgs_spawn_interval[35]=7.00
-    set ffgs_spawn_interval[36]=6.00
-    set ffgs_spawn_interval[37]=6.50
-    set ffgs_spawn_interval[38]=7.00
-    set ffgs_spawn_interval[39]=6.00
-    set ffgs_spawn_interval[40]=6.25
-    set ffgs_spawn_interval[41]=6.50
+    set ffgs_spawn_interval[36]=6.5
+    set ffgs_spawn_interval[37]=7
+    set ffgs_spawn_interval[38]=7.5
+    set ffgs_spawn_interval[39]=6.25
+    set ffgs_spawn_interval[40]=6.75
+    set ffgs_spawn_interval[41]=7
     set ffgs_spawn_interval[42]=7.00
-    set ffgs_spawn_interval[43]=6.25
-    set ffgs_spawn_interval[44]=5.50
-    set ffgs_spawn_interval[45]=6.00
+    set ffgs_spawn_interval[43]=6.75
+    set ffgs_spawn_interval[44]=5.75
+    set ffgs_spawn_interval[45]=6.25
     set ffgs_spawn_interval[46]=6.00
-    set ffgs_spawn_interval[47]=6.00
+    set ffgs_spawn_interval[47]=6.25
     set ffgs_spawn_interval[48]=6.00
     set ffgs_spawn_interval[49]=6.00
-    set ffgs_spawn_interval[50]=6.00
+    set ffgs_spawn_interval[50]=6.25
     set ffgs_spawn_unlock_phase[0]=0
     set ffgs_spawn_unlock_phase[1]=0
     set ffgs_spawn_unlock_phase[2]=0
@@ -10442,6 +10451,10 @@ function FFGS_CountLivingOfType takes integer unitId,player whichPlayer returns 
     return n
 endfunction
 
+function FF_RacialTier takes integer idx returns boolean
+    return idx == 1 or idx == 2 or idx == 4 or idx == 5 or idx == 6 or idx == 7 or idx == 8 or idx == 10 or idx == 11 or idx == 12 or idx == 14 or idx == 15 or idx == 19 or idx == 24 or idx == 25 or idx == 29 or idx == 30 or idx == 32 or idx == 33 or idx == 34 or idx == 35 or idx == 37 or idx == 38 or idx == 40 or idx == 41 or idx == 42 or idx == 43 or idx == 45 or idx == 46 or idx == 49 or idx == 52 or idx == 53 or idx == 55
+endfunction
+
 function FFGS_ComputeStats takes integer idx,integer pn returns nothing
     local player p= ConvertedPlayer(pn)
     local integer lvl
@@ -10450,7 +10463,7 @@ function FFGS_ComputeStats takes integer idx,integer pn returns nothing
     set udg_unit_armor_actual[idx]=( udg_unit_armor[idx] + ( I2R(GetPlayerTechCountSimple('Rhar', p)) * 2.00 ) )
     set udg_unit_att_actual[idx]=udg_unit_att_base[idx]
 
-    if ffgs_obs_enabled[idx] and ( GetPlayerTechCountSimple('Robs', p) > 0 ) then
+    if FF_RacialTier(idx) and ffgs_obs_enabled[idx] and ( GetPlayerTechCountSimple('Robs', p) > 0 ) then
         set lvl=GetPlayerTechCountSimple('Robs', p)
         if lvl == 1 then
             set udg_unit_HP_actual[idx]=( udg_unit_HP[idx] + 100 )
@@ -10460,7 +10473,7 @@ function FFGS_ComputeStats takes integer idx,integer pn returns nothing
             set udg_unit_att_actual[idx]=( ( udg_unit_att_actual[idx] + 3 ) + ( 2 * ( lvl - 1 ) ) )
         endif
     else
-        if ffgs_han_enabled[idx] and ( GetPlayerTechCountSimple('Rhan', p) > 0 ) then
+        if FF_RacialTier(idx) and ffgs_han_enabled[idx] and ( GetPlayerTechCountSimple('Rhan', p) > 0 ) then
             set lvl=GetPlayerTechCountSimple('Rhan', p)
             if lvl == 1 then
                 set udg_unit_HP_actual[idx]=( udg_unit_HP[idx] + 100 )
@@ -10472,7 +10485,7 @@ function FFGS_ComputeStats takes integer idx,integer pn returns nothing
         endif
     endif
 
-    if ffgs_r004_enabled[idx] and ( GetPlayerTechCountSimple('R004', p) > 0 ) then
+    if FF_RacialTier(idx) and ffgs_r004_enabled[idx] and ( GetPlayerTechCountSimple('R004', p) > 0 ) then
         set lvl=GetPlayerTechCountSimple('R004', p)
         if lvl == 1 then
             set udg_unit_range_actual[idx]=( udg_unit_range[idx] + 100.00 )
@@ -10516,7 +10529,11 @@ function FFR7_ApplyMassSpeed takes unit u returns nothing
     call SaveUnitHandle(FFR7_MassSpeedHash, key, 0, u)
     call SaveReal(FFR7_MassSpeedHash, key, 1, GetUnitMoveSpeed(u))
     call SetUnitMoveSpeed(u, GetUnitMoveSpeed(u) * 1.30)
-    call TimerStart(t, 6.00, false, function FFR7_MassSpeedExpire)
+    if FF_LateMassBatch then
+        call TimerStart(t, 10.00, false, function FFR7_MassSpeedExpire)
+    else
+        call TimerStart(t, 6.00, false, function FFR7_MassSpeedExpire)
+    endif
     set t=null
 endfunction
 
@@ -10673,6 +10690,239 @@ function F35_ReleaseMass takes nothing returns nothing
     set u=null
 endfunction
 
+function AXCount takes integer pn returns integer
+    local group g=AXArmy[pn]
+    local integer i=BlzGroupGetSize(g)-1
+    local unit u
+    loop
+        exitwhen i<0
+        set u=BlzGroupUnitAt(g,i)
+        if GetUnitTypeId(u)==0 or GetWidgetLife(u)<=0.405 or GetOwningPlayer(u)!=Player(pn-1) then
+            call GroupRemoveUnit(g,u)
+        endif
+        set i=i-1
+    endloop
+    set i=BlzGroupGetSize(g)
+    set u=null
+    set g=null
+    return i
+endfunction
+
+function AXSlot takes integer idx, integer pn returns integer
+    local unit b=udg_base[pn]
+    local boolean alt=LoadBoolean(AXState,GetHandleId(b),GetUnitTypeId(b))
+    set b=null
+    if alt then
+        if idx==17 or idx==44 then
+            return 51
+        elseif idx==4 or idx==32 then
+            return 52
+        elseif idx==1 or idx==34 then
+            return 53
+        elseif idx==16 or idx==50 then
+            return 54
+        elseif idx==10 or idx==40 then
+            return 55
+        endif
+    endif
+    return idx
+endfunction
+
+function AXUnlockProduction takes nothing returns nothing
+    local timer t=GetExpiredTimer()
+    local integer k=GetHandleId(t)
+    local unit b=LoadUnitHandle(AXState,k,0)
+    call RemoveSavedHandle(AXState,GetHandleId(b),-60)
+    call FlushChildHashtable(AXState,k)
+    call DestroyTimer(t)
+    set b=null
+    set t=null
+endfunction
+
+function AXSwitch takes nothing returns nothing
+    local integer id=GetSpellAbilityId()
+    local unit b=GetTriggerUnit()
+    local integer key=GetHandleId(b)
+    local integer typ=GetUnitTypeId(b)
+    local string msg
+    local boolean alt=not LoadBoolean(AXState,key,typ)
+    local timer lock
+    if id!='AXT0' and id!='AXT1' and id!='AXT2' and id!='AXT3' and id!='AXT4' then
+        set b=null
+        return
+    endif
+    if HaveSavedHandle(AXState,key,-60) then
+        set b=null
+        return
+    endif
+    if id=='AXT0' then
+        set BACountdown[GetPlayerId(GetOwningPlayer(b))+1]=0
+        set msg="Ghoul"
+        if alt then
+            set msg="Burning Archer"
+        endif
+    elseif id=='AXT1' then
+        set msg="Dryad"
+        set MGCountdown[GetPlayerId(GetOwningPlayer(b))+1]=0
+        if alt then
+            set msg="Mountain Giant"
+        endif
+    elseif id=='AXT2' then
+        set msg="Knight"
+        if alt then
+            set msg="Marine"
+        endif
+    elseif id=='AXT3' then
+        set GruntCountdown[GetPlayerId(GetOwningPlayer(b))+1]=0
+        set msg="Berserker"
+        if alt then
+            set msg="Grunt"
+        endif
+    elseif id=='AXT4' then
+        set msg="Warlock"
+        if alt then
+            set msg="Kodo Beast"
+        endif
+    else
+        set b=null
+        return
+    endif
+    call SaveBoolean(AXState,key,typ,alt)
+    set lock=CreateTimer()
+    call SaveTimerHandle(AXState,key,-60,lock)
+    call SaveUnitHandle(AXState,GetHandleId(lock),0,b)
+    call TimerStart(lock,60.,false,function AXUnlockProduction)
+    set lock=null
+    call DisplayTimedTextToPlayer(GetOwningPlayer(b),0,0,5,"Now producing: "+msg)
+    set b=null
+endfunction
+
+function MGApply takes unit u returns nothing
+    local integer lv=IMinBJ(6,GetPlayerTechCount(GetOwningPlayer(u),'R004',true))+1
+    call SetUnitAbilityLevel(u,'AXMh',lv)
+    call SetUnitAbilityLevel(u,'AXMm',lv)
+endfunction
+
+function MGSync takes integer pn, player p returns nothing
+    local integer rank=IMinBJ(6,GetPlayerTechCount(p,'R004',true))
+    local integer i=0
+    local unit u
+    if rank!=GetPlayerTechCount(p,'RXMg',true) then
+        call SetPlayerTechResearched(p,'RXMg',rank)
+        loop
+            exitwhen i>=BlzGroupGetSize(AXArmy[pn])
+            set u=BlzGroupUnitAt(AXArmy[pn],i)
+            if GetUnitTypeId(u)=='eXMg' then
+                call MGApply(u)
+            endif
+            set i=i+1
+        endloop
+        set u=null
+    endif
+endfunction
+
+function AXFood takes nothing returns nothing
+    local integer i=1
+    local integer n
+    local player p
+    loop
+        exitwhen i>12
+        if udg_player_active[i] then
+            set p=Player(i-1)
+            set n=AXCount(i)
+            call MGSync(i,p)
+            call SetPlayerState(p,PLAYER_STATE_FOOD_CAP_CEILING,60)
+            call SetPlayerState(p,PLAYER_STATE_RESOURCE_FOOD_CAP,60)
+            call SetPlayerState(p,PLAYER_STATE_RESOURCE_FOOD_USED,n)
+        endif
+        set i=i+1
+    endloop
+    set p=null
+endfunction
+
+function AXOwner takes nothing returns nothing
+    local unit u=GetTriggerUnit()
+    local integer from=GetPlayerId(GetChangingUnitPrevOwner())+1
+    local integer dest=GetPlayerId(GetOwningPlayer(u))+1
+    if from>=1 and from<=12 and IsUnitInGroup(u,AXArmy[from]) then
+        call GroupRemoveUnit(AXArmy[from],u)
+        if dest>=1 and dest<=12 then
+            call GroupAddUnit(AXArmy[dest],u)
+            if GetUnitTypeId(u)=='eXMg' then
+                call MGApply(u)
+            endif
+        endif
+    endif
+    set u=null
+endfunction
+
+function AXStimReady takes nothing returns nothing
+    local timer t=GetExpiredTimer()
+    local integer key=GetHandleId(t)
+    local unit u=LoadUnitHandle(AXState,key,0)
+    call RemoveSavedBoolean(AXState,GetHandleId(u),-1)
+    call FlushChildHashtable(AXState,key)
+    call DestroyTimer(t)
+    set t=null
+    set u=null
+endfunction
+
+function AXStimEnd takes nothing returns nothing
+    local timer t=GetExpiredTimer()
+    local integer key=GetHandleId(t)
+    local unit u=LoadUnitHandle(AXState,key,0)
+    if GetUnitTypeId(u)!=0 then
+        call UnitRemoveAbility(u,'AXSp')
+        call SetUnitMoveSpeed(u,LoadReal(AXState,key,1))
+    endif
+    call TimerStart(t,20.,false,function AXStimReady)
+    set u=null
+    set t=null
+endfunction
+
+function AXStim takes nothing returns nothing
+    local unit u=GetAttacker()
+    local timer t
+    local integer key
+    if GetUnitTypeId(u)=='hXMr' and IsUnitEnemy(GetTriggerUnit(),GetOwningPlayer(u)) and GetWidgetLife(u)>100.405 and not LoadBoolean(AXState,GetHandleId(u),-1) then
+        set t=CreateTimer()
+        set key=GetHandleId(t)
+        call SaveBoolean(AXState,GetHandleId(u),-1,true)
+        call SaveUnitHandle(AXState,key,0,u)
+        call SaveReal(AXState,key,1,GetUnitMoveSpeed(u))
+        call SetWidgetLife(u,GetWidgetLife(u)-100.)
+        call SetUnitMoveSpeed(u,435.)
+        call UnitAddAbility(u,'AXSp')
+        call BlzStartUnitAbilityCooldown(u,'AXSt',30.)
+        call TimerStart(t,10.,false,function AXStimEnd)
+        set t=null
+    endif
+    set u=null
+endfunction
+
+function AXInit takes nothing returns nothing
+    local integer i=1
+    local trigger t=CreateTrigger()
+    local trigger o=CreateTrigger()
+    local trigger s=CreateTrigger()
+    set AXState=InitHashtable()
+    loop
+        exitwhen i>12
+        set AXArmy[i]=CreateGroup()
+        set i=i+1
+    endloop
+    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SPELL_EFFECT)
+    call TriggerAddAction(t,function AXSwitch)
+    call TriggerRegisterAnyUnitEventBJ(o,EVENT_PLAYER_UNIT_CHANGE_OWNER)
+    call TriggerAddAction(o,function AXOwner)
+    call TriggerRegisterAnyUnitEventBJ(s,EVENT_PLAYER_UNIT_ATTACKED)
+    call TriggerAddAction(s,function AXStim)
+    call TimerStart(CreateTimer(),0.50,true,function AXFood)
+    set t=null
+    set o=null
+    set s=null
+endfunction
+
 function FFGS_SpawnForPlayer takes integer idx, integer pn, integer count returns nothing
     local player p = ConvertedPlayer(pn)
     local real x = GetUnitX(udg_base[pn])
@@ -10681,30 +10931,43 @@ function FFGS_SpawnForPlayer takes integer idx, integer pn, integer count return
     local integer team = (pn - 1) / 3
     local integer sequence
     local integer i = 1
+    local integer stat=AXSlot(idx,pn)
     local boolean stage=idx == 0 and not F35_MassReleased and F35_MassEnabled()
 
+    set count=IMinBJ(count,60-AXCount(pn))
     loop
         exitwhen i > count
-        if idx == 0 then
+        if FF_LateMassBatch and idx == 0 then
+            set heading=Atan2(ffgs_center_y-GetUnitY(udg_base[pn]),ffgs_center_x-GetUnitX(udg_base[pn]))
+            set x=GetUnitX(udg_base[pn])+208.00*Cos(heading)-I2R(i-3)*48.00*Sin(heading)
+            set y=GetUnitY(udg_base[pn])+208.00*Sin(heading)+I2R(i-3)*48.00*Cos(heading)
+            set heading=heading*bj_RADTODEG
+        elseif idx == 0 then
             set sequence=F35_TeamSpawnSlot[team]
             set x=F35_WallX(team,sequence)
             set y=F35_WallY(team,sequence)
             set heading=Atan2(GetRectCenterY(gg_rct_MAP_CENTER)-y,GetRectCenterX(gg_rct_MAP_CENTER)-x)*bj_RADTODEG
             set F35_TeamSpawnSlot[team]=ModuloInteger(sequence+1,210)
         endif
-        set ffgs_new_unit[i]=CreateUnit(p,udg_spawn_unit[idx],x,y,heading)
+        set ffgs_new_unit[i]=CreateUnit(p,udg_spawn_unit[stat],x,y,heading)
         if stage then
             call F35_StageFootman(ffgs_new_unit[i], pn)
         endif
         set i = i + 1
     endloop
 
-    call FFGS_ComputeStats(idx, pn)
+    call FFGS_ComputeStats(stat, pn)
 
     set i = 1
     loop
         exitwhen i > count
-        call FFGS_ApplyUnit(ffgs_new_unit[i], idx, pn)
+        call FFGS_ApplyUnit(ffgs_new_unit[i], stat, pn)
+        call GroupAddUnit(AXArmy[pn],ffgs_new_unit[i])
+        if stat == 52 then
+            call MGApply(ffgs_new_unit[i])
+        elseif stat == 51 then
+            call IssueImmediateOrder(ffgs_new_unit[i],"flamingarrows")
+        endif
         set ffgs_new_unit[i] = null
         set i = i + 1
     endloop
@@ -10729,7 +10992,7 @@ function FFGS_PlayerEligible takes integer idx,integer pn,integer count returns 
         return false
     endif
     // RC5 allows a full wave while existing units of this type are at most 60.
-    if FFGS_CountLivingOfType(udg_spawn_unit[idx] , ConvertedPlayer(pn)) > ffgs_unit_type_limit then
+    if AXCount(pn) >= 60 then
         return false
     endif
     return true
@@ -10739,7 +11002,7 @@ function FFGS_ProcessIndex takes integer idx returns nothing
     local integer pn= 1
     loop
         exitwhen pn > ffgs_player_batch
-        if FFGS_PlayerEligible(idx , pn , udg_number_of_spawned_units[pn]) then
+        if AXSlot(idx,pn)!=52 and AXSlot(idx,pn)!=51 and AXSlot(idx,pn)!=54 and FFGS_PlayerEligible(idx , pn , udg_number_of_spawned_units[pn]) then
             call FFGS_SpawnForPlayer(idx , pn , udg_number_of_spawned_units[pn])
         endif
         set pn=pn + 1
@@ -10748,8 +11011,89 @@ function FFGS_ProcessIndex takes integer idx returns nothing
     set udg_X_playernumber=ffgs_player_batch + 1
 endfunction
 
+function MGTicks takes nothing returns nothing
+    local integer pn=1
+    local integer typ
+    local integer idx
+    loop
+        exitwhen pn>12
+        set typ=GetUnitTypeId(udg_base[pn])
+        set idx=4
+        if typ==udg_base_type[32] then
+            set idx=32
+        endif
+        if typ==udg_base_type[idx] and AXSlot(idx,pn)==52 and not udg_balanced and ffgs_spawn_enabled[idx] and ffgs_spawn_unlocked[idx] then
+            set MGCountdown[pn]=MGCountdown[pn]+1
+            if MGCountdown[pn]>=R2I(12.00/ffgs_tick_seconds+0.5) then
+                set MGCountdown[pn]=0
+                if FFGS_PlayerEligible(idx,pn,1) then
+                    call FFGS_SpawnForPlayer(idx,pn,1)
+                endif
+            endif
+        else
+            set MGCountdown[pn]=0
+        endif
+        set pn=pn+1
+    endloop
+endfunction
+
+function BATicks takes nothing returns nothing
+    local integer pn=1
+    local integer typ
+    local integer idx
+    loop
+        exitwhen pn>12
+        set typ=GetUnitTypeId(udg_base[pn])
+        set idx=17
+        if typ==udg_base_type[44] then
+            set idx=44
+        endif
+        if typ==udg_base_type[idx] and AXSlot(idx,pn)==51 and not udg_balanced and ffgs_spawn_enabled[idx] and ffgs_spawn_unlocked[idx] then
+            set BACountdown[pn]=BACountdown[pn]+1
+            if BACountdown[pn]>=R2I(6.25/ffgs_tick_seconds+0.5) then
+                set BACountdown[pn]=0
+                if FFGS_PlayerEligible(idx,pn,udg_number_of_spawned_units[pn]) then
+                    call FFGS_SpawnForPlayer(idx,pn,udg_number_of_spawned_units[pn])
+                endif
+            endif
+        else
+            set BACountdown[pn]=0
+        endif
+        set pn=pn+1
+    endloop
+endfunction
+
+function GruntTicks takes nothing returns nothing
+    local integer pn=1
+    local integer typ
+    local integer idx
+    loop
+        exitwhen pn>12
+        set typ=GetUnitTypeId(udg_base[pn])
+        set idx=16
+        if typ==udg_base_type[50] then
+            set idx=50
+        endif
+        if typ==udg_base_type[idx] and AXSlot(idx,pn)==54 and not udg_balanced and ffgs_spawn_enabled[idx] and ffgs_spawn_unlocked[idx] then
+            set GruntCountdown[pn]=GruntCountdown[pn]+1
+            if GruntCountdown[pn]>=R2I(6.00/ffgs_tick_seconds+0.5) then
+                set GruntCountdown[pn]=0
+                if FFGS_PlayerEligible(idx,pn,udg_number_of_spawned_units[pn]) then
+                    call FFGS_SpawnForPlayer(idx,pn,udg_number_of_spawned_units[pn])
+                endif
+            endif
+        else
+            set GruntCountdown[pn]=0
+        endif
+        set pn=pn+1
+    endloop
+endfunction
+
 function FFGS_Tick takes nothing returns nothing
     local integer idx= 0
+    call MGTicks()
+    call BATicks()
+    call GruntTicks()
     loop
         exitwhen idx > 50
         if ffgs_spawn_ticks[idx] > 0 then
@@ -10841,7 +11185,7 @@ function FFGS_InitBehaviourTables takes nothing returns nothing
     set ffgs_obs_enabled[42]=true
     set ffgs_obs_enabled[43]=true
 
-    set ffgs_r004_enabled[3]=true
+    set ffgs_r004_enabled[3]=false
     set ffgs_r004_enabled[4]=true
     set ffgs_r004_enabled[5]=true
     set ffgs_r004_enabled[15]=true
@@ -10876,6 +11220,128 @@ function FFGS_SchedulerStart takes nothing returns nothing
     endif
 
     call FFGS_InitBehaviourTables()
+    set udg_spawn_unit[51]='nskf'
+    set udg_unit_bounty_base[51]=23
+    set udg_unit_HP[51]=540
+    set udg_unit_armor_type[51]=1
+    set udg_unit_armor[51]=0
+    set udg_unit_att_base[51]=28
+    set udg_unit_att_num_dice[51]=1
+    set udg_unit_att_dice_sides[51]=3
+    set udg_unit_att_CD[51]=1.1
+    set udg_unit_bounty_num_dice[51]=1
+    set udg_unit_bounty_dice_sides[51]=3
+    set udg_unit_range[51]=640
+    set udg_unit_level[51]=2
+    set ffgs_obs_enabled[51]=ffgs_obs_enabled[17]
+    set ffgs_han_enabled[51]=ffgs_han_enabled[17]
+    set ffgs_han_hp_per_level[51]=ffgs_han_hp_per_level[17]
+    set ffgs_r004_enabled[51]=ffgs_r004_enabled[17]
+    set ffgs_autosend_enabled[51]=ffgs_autosend_enabled[17]
+    set ffgs_xmas_enabled[51]=ffgs_xmas_enabled[17]
+    set udg_spawn_unit[52]='eXMg'
+    set udg_unit_bounty_base[52]=68
+    set udg_unit_HP[52]=2000
+    set udg_unit_armor_type[52]=1
+    set udg_unit_armor[52]=0
+    set udg_unit_att_base[52]=51
+    set udg_unit_att_num_dice[52]=2
+    set udg_unit_att_dice_sides[52]=7
+    set udg_unit_att_CD[52]=1.5
+    set udg_unit_bounty_num_dice[52]=1
+    set udg_unit_bounty_dice_sides[52]=5
+    set udg_unit_range[52]=140
+    set udg_unit_level[52]=4
+    set ffgs_obs_enabled[52]=ffgs_obs_enabled[4]
+    set ffgs_han_enabled[52]=ffgs_han_enabled[4]
+    set ffgs_han_hp_per_level[52]=ffgs_han_hp_per_level[4]
+    set ffgs_r004_enabled[52]=false
+    set ffgs_autosend_enabled[52]=ffgs_autosend_enabled[4]
+    set ffgs_xmas_enabled[52]=ffgs_xmas_enabled[4]
+    set udg_spawn_unit[53]='hXMr'
+    set udg_unit_bounty_base[53]=55
+    set udg_unit_HP[53]=600
+    set udg_unit_armor_type[53]=1
+    set udg_unit_armor[53]=2
+    set udg_unit_att_base[53]=39
+    set udg_unit_att_num_dice[53]=3
+    set udg_unit_att_dice_sides[53]=3
+    set udg_unit_att_CD[53]=1.25
+    set udg_unit_bounty_num_dice[53]=1
+    set udg_unit_bounty_dice_sides[53]=4
+    set udg_unit_range[53]=750
+    set udg_unit_level[53]=4
+    set ffgs_obs_enabled[53]=ffgs_obs_enabled[1]
+    set ffgs_han_enabled[53]=ffgs_han_enabled[1]
+    set ffgs_han_hp_per_level[53]=ffgs_han_hp_per_level[1]
+    set ffgs_r004_enabled[53]=ffgs_r004_enabled[1]
+    set ffgs_autosend_enabled[53]=ffgs_autosend_enabled[1]
+    set ffgs_xmas_enabled[53]=ffgs_xmas_enabled[1]
+    set udg_spawn_unit[54]='ogru'
+    set udg_unit_bounty_base[54]=37
+    set udg_unit_HP[54]=1000
+    set udg_unit_armor_type[54]=2
+    set udg_unit_armor[54]=2
+    set udg_unit_att_base[54]=30
+    set udg_unit_att_num_dice[54]=1
+    set udg_unit_att_dice_sides[54]=4
+    set udg_unit_att_CD[54]=1.1
+    set udg_unit_bounty_num_dice[54]=1
+    set udg_unit_bounty_dice_sides[54]=3
+    set udg_unit_range[54]=115
+    set udg_unit_level[54]=3
+    set ffgs_obs_enabled[54]=ffgs_obs_enabled[16]
+    set ffgs_han_enabled[54]=ffgs_han_enabled[16]
+    set ffgs_han_hp_per_level[54]=ffgs_han_hp_per_level[16]
+    set ffgs_r004_enabled[54]=ffgs_r004_enabled[16]
+    set ffgs_autosend_enabled[54]=ffgs_autosend_enabled[16]
+    set ffgs_xmas_enabled[54]=ffgs_xmas_enabled[16]
+    set udg_spawn_unit[55]='oXKd'
+    set udg_unit_bounty_base[55]=49
+    set udg_unit_HP[55]=775
+    set udg_unit_armor_type[55]=2
+    set udg_unit_armor[55]=1
+    set udg_unit_att_base[55]=34
+    set udg_unit_att_num_dice[55]=1
+    set udg_unit_att_dice_sides[55]=2
+    set udg_unit_att_CD[55]=1.2
+    set udg_unit_bounty_num_dice[55]=1
+    set udg_unit_bounty_dice_sides[55]=3
+    set udg_unit_range[55]=475
+    set udg_unit_level[55]=3
+    set ffgs_obs_enabled[55]=ffgs_obs_enabled[10]
+    set ffgs_han_enabled[55]=ffgs_han_enabled[10]
+    set ffgs_han_hp_per_level[55]=ffgs_han_hp_per_level[10]
+    set ffgs_r004_enabled[55]=ffgs_r004_enabled[10]
+    set ffgs_autosend_enabled[55]=ffgs_autosend_enabled[10]
+    set ffgs_xmas_enabled[55]=ffgs_xmas_enabled[10]
+    set udg_spawn_unit[23]='ohun'
+    set udg_unit_bounty_base[23]=38
+    set udg_unit_HP[23]=540
+    set udg_unit_armor_type[23]=1
+    set udg_unit_armor[23]=1
+    set udg_unit_att_base[23]=24
+    set udg_unit_att_num_dice[23]=2
+    set udg_unit_att_dice_sides[23]=3
+    set udg_unit_att_CD[23]=1.10
+    set udg_unit_bounty_num_dice[23]=1
+    set udg_unit_bounty_dice_sides[23]=3
+    set udg_unit_range[23]=600
+    set udg_unit_level[23]=2
+    set udg_spawn_unit[27]='ohun'
+    set udg_unit_bounty_base[27]=38
+    set udg_unit_HP[27]=540
+    set udg_unit_armor_type[27]=1
+    set udg_unit_armor[27]=1
+    set udg_unit_att_base[27]=24
+    set udg_unit_att_num_dice[27]=2
+    set udg_unit_att_dice_sides[27]=3
+    set udg_unit_att_CD[27]=1.10
+    set udg_unit_bounty_num_dice[27]=1
+    set udg_unit_bounty_dice_sides[27]=3
+    set udg_unit_range[27]=600
+    set udg_unit_level[27]=2
+    call AXInit()
 
     loop
         exitwhen pn > 12
@@ -20865,7 +21331,7 @@ function Trig_init_Actions takes nothing returns nothing
     loop
         exitwhen udg_X > 12
         if ( Trig_init_Func031Func001C() ) then
-            call SetPlayerMaxHeroesAllowed(2, ConvertedPlayer(udg_X))
+            call SetPlayerMaxHeroesAllowed(1, ConvertedPlayer(udg_X))
             call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_RESOURCE_FOOD_CAP, 5)
             call SetPlayerFlagBJ(PLAYER_STATE_GIVES_BOUNTY, true, ConvertedPlayer(udg_X))
             call ForceAddPlayerSimple(ConvertedPlayer(udg_X), udg_Active_PlayGroup)
@@ -24396,13 +24862,13 @@ function Trig_MODE_set_bounties_Actions takes nothing returns nothing
 set udg_unit_bounty_base[0]=25
 set udg_unit_bounty_base[1]=55
 set udg_unit_bounty_base[2]=102
-set udg_unit_bounty_base[3]=31
+set udg_unit_bounty_base[3]=34
 set udg_unit_bounty_base[4]=63
 set udg_unit_bounty_base[5]=125
 set udg_unit_bounty_base[6]=51
 set udg_unit_bounty_base[7]=54
 set udg_unit_bounty_base[8]=105
-set udg_unit_bounty_base[9]=35
+set udg_unit_bounty_base[9]=38
 set udg_unit_bounty_base[10]=49
 set udg_unit_bounty_base[11]=63
 set udg_unit_bounty_base[12]=125
@@ -24410,13 +24876,13 @@ set udg_unit_bounty_base[13]=42
 set udg_unit_bounty_base[14]=49
 set udg_unit_bounty_base[15]=53
 set udg_unit_bounty_base[16]=39
-set udg_unit_bounty_base[17]=20
+set udg_unit_bounty_base[17]=32
 set udg_unit_bounty_base[18]=39
 set udg_unit_bounty_base[19]=51
 set udg_unit_bounty_base[20]=39
-set udg_unit_bounty_base[21]=38
+set udg_unit_bounty_base[21]=41
 set udg_unit_bounty_base[22]=44
-set udg_unit_bounty_base[23]=35
+set udg_unit_bounty_base[23]=38
 set udg_unit_bounty_base[24]=58
 set udg_unit_bounty_base[25]=105
 
@@ -25109,7 +25575,7 @@ function SoloSub_TryReplace takes player lostPlayer,integer observerId returns b
     // v60: let the substitute buy a hero. Only slots 1-12 get a food cap and
     // a hero limit at init, so an observer sits at cap 0 and the tavern
     // refuses the purchase before any trigger can run.
-    call SetPlayerMaxHeroesAllowed(2, observer)
+    call SetPlayerMaxHeroesAllowed(1, observer)
     call SetPlayerState(observer, PLAYER_STATE_RESOURCE_FOOD_CAP, 5)
     // v60: open the resource proxy at the slot's true balance.
     set SoloSub_goldShadow[observerId]=GetPlayerState(lostPlayer, PLAYER_STATE_RESOURCE_GOLD)
@@ -27257,7 +27723,19 @@ endfunction
 // Percentage points added to the existing 70% rate. No XP is granted here.
 //! shared overnight-hero-spells/P78_Rate.j
 
-//! shared overnight-hero-spells/P67_HeroRate.j
+function P67_HeroRate takes unit u returns real
+    local integer level = GetHeroLevel(u)
+    if udg_maphack[GetPlayerId(GetOwningPlayer(u)) + 1] then
+        return 25.00
+    endif
+    if (P67_Reached4 and level < 4) or (P67_Reached6 and level < 5) or (P67_FirstColo and level < 7) or (FF_XP13 and level < 10) or (FF_XP16 and level < 13) then
+        return 200.00
+    endif
+    if level == 5 and not P67_FirstColo then
+        return 150.00
+    endif
+    return 100.00
+endfunction
 
 // Stock cumulative XP thresholds, verified against this map's gameplay constants.
 //! shared overnight-hero-spells/P79_LevelXP.j
@@ -27415,7 +27893,7 @@ endfunction
 
 // Map's GrantHeroXP table and native GrantNormalXP recurrence.
 function FF_IsTierOne takes integer id returns boolean
-    return id == 'hrif' or id == 'ogru' or id == 'ugho' or id == 'earc' or id == 'uban'
+    return id == 'hrif' or id == 'ohun' or id == 'nskf' or id == 'ugho' or id == 'earc' or id == 'uban'
 endfunction
 
 function P80_BaseXP takes integer level, boolean hero returns integer
@@ -27537,9 +28015,17 @@ function P80_OnDeath takes nothing returns nothing
             set tag = null
         endif
     endif
-    set baseXP = FF_ColoBaseXP(victim, I2R(P80_BaseXP(GetUnitLevel(victim), IsUnitType(victim, UNIT_TYPE_HERO))))
-    if FF_IsTierOne(GetUnitTypeId(victim)) then
-        set baseXP = baseXP - 10.00
+    set baseXP = I2R(P80_BaseXP(GetUnitLevel(victim), IsUnitType(victim, UNIT_TYPE_HERO)))
+    if GetUnitTypeId(victim)=='ugho' then
+        set baseXP=baseXP-1.00
+    elseif GetUnitTypeId(victim)=='eXMg' then
+        set baseXP=baseXP+5.00
+    endif
+    if IsUnitInGroup(victim, FF_FirstSideOgres) then
+        set baseXP=baseXP+7.00
+    endif
+    if GetUnitTypeId(victim) == 'h060' or GetUnitTypeId(victim) == 'hfoo' then
+        set baseXP = baseXP - 1.00
     endif
     if IsUnitType(killer, UNIT_TYPE_STRUCTURE) or (IsUnitType(victim, UNIT_TYPE_STRUCTURE) and not BlzGetUnitWeaponBooleanField(victim, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0) and not BlzGetUnitWeaponBooleanField(victim, UNIT_WEAPON_BF_ATTACKS_ENABLED, 1)) or GetUnitAbilityLevel(victim, 'Aloc') > 0 then
         set baseXP = 0.00
@@ -27561,7 +28047,7 @@ function P80_OnDeath takes nothing returns nothing
                 set nearby = nearby + 1
             endif
             call SaveUnitHandle(P80_Rewards, id, pn, hero)
-            call SaveReal(P80_Rewards, id, pn + 12, baseXP * P67_HeroRate(hero) * 0.01 * P80_Factor(hero, victim))
+            call SaveReal(P80_Rewards, id, pn + 12, baseXP * P67_HeroRate(hero) * 0.01)
             set count = count + 1
         endif
         set pn = pn + 1
@@ -27599,7 +28085,8 @@ function P80_Init takes nothing returns nothing
     if not P80_Initialized then
         set P80_Initialized = true
         set P80_Rewards = InitHashtable()
-        set P79_Table = InitHashtable()
+        set FF_FirstSideOgres=CreateGroup()
+        // No separate wave XP payouts.
     endif
 endfunction
 
@@ -27653,15 +28140,17 @@ function P67_Refresh takes nothing returns nothing
         exitwhen pn > 12
         set u = udg_herO[pn]
         if P67_ValidHero(u) then
-            if GetHeroLevel(u) >= 4 then
+            if udg_mass_active and GetHeroLevel(u) >= 4 then
                 set P67_Reached4 = true
             endif
-            if GetHeroLevel(u) >= 6 then
+            if udg_mass_active and GetHeroLevel(u) >= 6 then
                 set P67_Reached6 = true
             endif
-            if GetHeroLevel(u) >= 10 and not P78_Reached10 then
-                set P78_Reached10 = true
-                call DisplayTextToForce(GetPlayersAll(), "|cff00ffffPub XP:|r Level 10 reached. Heroes below 10 now earn catch-up XP based on their own level progress.")
+            if GetHeroLevel(u) >= 13 then
+                set FF_XP13 = true
+            endif
+            if GetHeroLevel(u) >= 16 then
+                set FF_XP16 = true
             endif
         endif
         set pn = pn + 1
@@ -27675,7 +28164,6 @@ function P67_Refresh takes nothing returns nothing
         endif
         set pn = pn + 1
     endloop
-    call P79_Refresh()
     set u = null
 endfunction
 
@@ -27685,7 +28173,33 @@ function P67_OnLevel takes nothing returns nothing
     endif
 endfunction
 
-//! shared overnight-hero-spells/P67_AddSupplement.j
+function P67_AddSupplement takes unit u, real amount, unit victim returns nothing
+    local integer pn
+    local integer earned
+    local real total
+    if not P67_ValidHero(u) or amount <= 0.00 then
+        return
+    endif
+    set pn = GetPlayerId(GetOwningPlayer(u)) + 1
+    if P67_LastHero[pn] != u then
+        set P67_LastHero[pn] = u
+        set P67_Remainder[pn] = 0.00
+    endif
+    // These scripted supplements use SetHeroXP, so native handicap alone
+    // cannot slow them. Preserve fractional XP from sharing and scaling.
+    if not IsUnitAliveBJ(u) or GetHeroLevel(u) >= 18 or IsSuspendedXP(u) then
+        return
+    endif
+    if udg_maphack[pn] then
+        set amount = amount * 0.25
+    endif
+    set total = P67_Remainder[pn] + amount
+    set earned = R2I(total)
+    set P67_Remainder[pn] = total - I2R(earned)
+    if earned > 0 then
+        call SetHeroXP(u, GetHeroXP(u) + earned, true)
+    endif
+endfunction
 
 function P67_MassFinished takes nothing returns nothing
     if P67_Enabled() then
@@ -27712,7 +28226,7 @@ function P67_Start takes nothing returns nothing
     // Covers hiring, repicks, substitutions and revives. This only sets the
     // rate: no timer, milestone or wave event awards any experience.
     call TimerStart(CreateTimer(), 1.00, true, function P67_Refresh)
-    call DisplayTextToForce(GetPlayersAll(), "|cff00ffffPub XP:|r Earn boosted kill XP while catching up to level 7. Level 7+ kill XP is 70%; once a hero reaches 10, heroes at levels 7-9 gain proportional catch-up until 10.")
+    call DisplayTextToForce(GetPlayersAll(), "|cff00ffffPub XP:|r Double kill XP below 4 when Mass reaches 4, below 5 when Mass reaches 6, below 7 from wave one, below 10 when anyone reaches 13, and below 13 when anyone reaches 16. Level 5 earns 150% before wave one. Bonuses never stack.")
 endfunction
 
 // Run after normal death XP; only the extra grant is clamped to the milestone.
@@ -30012,9 +30526,7 @@ endfunction
 
 function Trig_Footy_Bounty_Increase_Delay_Actions takes nothing returns nothing
     // Pub recovery follows individual levels instead of map-load time.
-    if not P67_Enabled() then
-        call DisableTrigger(gg_trg_Foot_Exp_system)
-    endif
+    call DisableTrigger(gg_trg_Foot_Exp_system)
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
@@ -30113,7 +30625,7 @@ function Trig_Unit_Experience_System_Func005Func014C takes nothing returns boole
     if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'orai' ) ) then
         return true
     endif
-    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'n04X' ) ) then
+    if ( ( (GetUnitTypeId(udg_ExpDeadUnit) == 'n04X' or GetUnitTypeId(udg_ExpDeadUnit) == 'oXKd') ) ) then
         return true
     endif
     if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'uskm' ) ) then
@@ -30169,13 +30681,13 @@ function Trig_Unit_Experience_System_Func006Func012A takes nothing returns nothi
 endfunction
 
 function Trig_Unit_Experience_System_Func006Func014C takes nothing returns boolean
-    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'esen' ) ) then
+    if ( ( (GetUnitTypeId(udg_ExpDeadUnit_T2) == 'esen') ) ) then
         return true
     endif
     if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'u014' ) ) then
         return true
     endif
-    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'otbk' ) ) then
+    if ( ( (GetUnitTypeId(udg_ExpDeadUnit_T2) == 'otbk' or GetUnitTypeId(udg_ExpDeadUnit_T2) == 'ogru') ) ) then
         return true
     endif
     if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'ngh2' ) ) then
@@ -30324,9 +30836,7 @@ function Trig_Foot_Exp_system_Actions takes nothing returns nothing
             set udg_exp_sys_low_Foot=26
         endif
         set udg_exp_sys_level_Foot=6
-        if P67_Enabled() and P67_FirstColo then
-            set udg_exp_sys_level_Foot=7
-        endif
+
         set udg_ExpPoint_Foot=GetUnitLoc(udg_ExpDeadUnit_Foot)
         set udg_ExpGroup_Foot=GetUnitsInRangeOfLocMatching(1500.00, udg_ExpPoint_Foot, Condition(function Trig_Foot_Exp_system_Func002Func008002003))
         call RemoveLocation(udg_ExpPoint_Foot)
@@ -30752,6 +31262,23 @@ function F35_MassPoint takes integer pn returns location
     return Location(F35_WallX(team,position), F35_WallY(team,position))
 endfunction
 
+function FF_LateMassSpawn takes nothing returns nothing
+    local integer pn=1
+    call DestroyTimer(GetExpiredTimer())
+    if not udg_mass_active or not P67_Enabled() then
+        return
+    endif
+    set FF_LateMassBatch=true
+    loop
+        exitwhen pn > 12
+        if udg_player_active[pn] and FFGS_PlayerEligible(0,pn,5) then
+            call FFGS_SpawnForPlayer(0,pn,5)
+        endif
+        set pn=pn+1
+    endloop
+    set FF_LateMassBatch=false
+endfunction
+
 function Trig_Mass_START_Actions takes nothing returns nothing
     local group massFootmen
     call TimerDialogDisplayBJ(false, udg_timer_window_premass)
@@ -30786,6 +31313,10 @@ function Trig_Mass_START_Actions takes nothing returns nothing
         call DestroyTextTagBJ(udg_game_mode_floating_text)
         call DestroyTextTagBJ(udg_wonky_mode_floating_text)
         set udg_t_mass=ffgs_mass_duration_normal
+        if P67_Enabled() then
+            set udg_t_mass=udg_t_mass+30.00
+            call TimerStart(CreateTimer(), udg_t_mass-45.00, false, function FF_LateMassSpawn)
+        endif
         call StartTimerBJ(udg_timer_mass, false, udg_t_mass)
         call CreateTimerDialogBJ(udg_timer_mass, "TRIGSTR_10294")
         set udg_timer_window_mass=GetLastCreatedTimerDialogBJ()
@@ -30848,7 +31379,6 @@ function InitTrig_Mass_START takes nothing returns nothing
 endfunction
 
 function Trig_Mass_END_Actions takes nothing returns nothing
-    call P67_MassFinished()
     call TimerDialogDisplayBJ(false, udg_timer_window_mass)
     call EnableTrigger(gg_trg_move_unit_hero_showroom)
     set udg_mass_active=false
@@ -32320,26 +32850,26 @@ endfunction
 function Trig_Bounty_Timer_1_Actions takes nothing returns nothing
     call PlaySoundBJ(gg_snd_ArrangedTeamInvitation)
     call DisplayTextToForce(GetPlayersAll(), "TRIGSTR_3460")
-    set udg_unit_bounty_base[0]=30
+    set udg_unit_bounty_base[0]=25
     set udg_unit_bounty_base[1]=55
-    set udg_unit_bounty_base[3]=37
-    set udg_unit_bounty_base[4]=58
-    set udg_unit_bounty_base[6]=45
-    set udg_unit_bounty_base[7]=55
-    set udg_unit_bounty_base[9]=37
-    set udg_unit_bounty_base[10]=46
-    set udg_unit_bounty_base[11]=57
+    set udg_unit_bounty_base[3]=34
+    set udg_unit_bounty_base[4]=63
+    set udg_unit_bounty_base[6]=51
+    set udg_unit_bounty_base[7]=54
+    set udg_unit_bounty_base[9]=38
+    set udg_unit_bounty_base[10]=49
+    set udg_unit_bounty_base[11]=63
     set udg_unit_bounty_base[13]=42
-    set udg_unit_bounty_base[14]=45
-    set udg_unit_bounty_base[15]=46
-    set udg_unit_bounty_base[16]=42
-    set udg_unit_bounty_base[17]=35
-    set udg_unit_bounty_base[18]=40
-    set udg_unit_bounty_base[19]=46
-    set udg_unit_bounty_base[20]=42
-    set udg_unit_bounty_base[21]=37
-    set udg_unit_bounty_base[22]=42
-    set udg_unit_bounty_base[23]=37
+    set udg_unit_bounty_base[14]=49
+    set udg_unit_bounty_base[15]=53
+    set udg_unit_bounty_base[16]=39
+    set udg_unit_bounty_base[17]=32
+    set udg_unit_bounty_base[18]=39
+    set udg_unit_bounty_base[19]=51
+    set udg_unit_bounty_base[20]=39
+    set udg_unit_bounty_base[21]=41
+    set udg_unit_bounty_base[22]=44
+    set udg_unit_bounty_base[23]=38
     set udg_unit_bounty_base[24]=58
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
@@ -32525,6 +33055,9 @@ function Trig_colossal_variables_Actions takes nothing returns nothing
     set udg_colossal_wave=1
     set udg_colossal_wave_id=1
     set udg_t_colossal_initial=290.00
+    if P67_Enabled() then
+        set udg_t_colossal_initial=udg_t_colossal_initial+30.00
+    endif
     set udg_t_colossal_reoccuring=330.00
     //                                                                                                   
     // Colossal Timers (Spawn 10 seconds after expiring)
@@ -33233,8 +33766,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
     call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
     call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
     call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[udg_colossal_unit_id[udg_X_colo]])
-    call C77_ApplyColoLevel(udg_spawned_colo, udg_X_colo)
-    call P79_Tag(udg_spawned_colo, udg_colossal_wave, true)
     call RemoveLocation(udg_temp_point)
     // SPAWN BASES
     set udg_colossal_aggro_range=250.00
@@ -33252,6 +33783,9 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
                         exitwhen udg_X > udg_colossal_number_of_units[udg_X_colo]
                         call CreateNUnitsAtLoc(1, udg_colossal_unit_type[udg_colossal_unit_id[udg_X_colo]], Player(PLAYER_NEUTRAL_AGGRESSIVE), udg_colossal_point[udg_temp_int], bj_UNIT_FACING)
                         set udg_spawned_colo=GetLastCreatedUnit()
+                        if udg_colossal_wave == 1 and udg_X_colo == 3 and P67_Enabled() then
+                            call GroupAddUnit(FF_FirstSideOgres, udg_spawned_colo)
+                        endif
                         // calculate actual
                         set udg_colossal_unit_hp_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_hp_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_hp_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
                         set udg_colossal_unit_dmg_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_dmg_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_dmg_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
@@ -33266,8 +33800,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
                         call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
                         call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
                         call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[udg_colossal_unit_id[udg_X_colo]])
-    call C77_ApplyColoLevel(udg_spawned_colo, udg_X_colo)
-    call P79_Tag(udg_spawned_colo, udg_colossal_wave, false)
                         set udg_X=udg_X + 1
                     endloop
                 else
@@ -33297,8 +33829,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
                         call BlzSetUnitArmor(udg_spawned_colo, udg_colossal_unit_armor[udg_colossal_unit_id[udg_X_colo]])
                         call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
                         call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
-    call C77_ApplyColoLevel(udg_spawned_colo, udg_X_colo)
-    call P79_Tag(udg_spawned_colo, udg_colossal_wave, false)
                         set udg_X=udg_X + 1
                     endloop
                 else
@@ -33321,7 +33851,7 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
             call DoNothing()
         endif
         call StartTimerBJ(udg_timer_colossal, false, udg_t_colossal_reoccuring)
-        call CreateTimerDialogBJ(udg_timer_colossal, FFColo_TimerTitle())
+        call CreateTimerDialogBJ(udg_timer_colossal, ( "Colossal #" + ( I2S(udg_colossal_wave) + ( " / " + I2S(udg_colossal_max_wave) ) ) ))
         set udg_timer_window_colossal=GetLastCreatedTimerDialogBJ()
         call TimerDialogDisplayBJ(true, udg_timer_window_colossal)
     else
@@ -43969,6 +44499,9 @@ function Trig_HERO_Architect_Recruit_Func014Func001Func013Func001Func005C takes 
 endfunction
 
 function Trig_HERO_Architect_Recruit_Func014Func001Func013Func001C takes player casterPlayer returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', casterPlayer) > 0 ) ) then
         return false
     endif
@@ -44014,6 +44547,9 @@ function Trig_HERO_Architect_Recruit_Func014Func001Func013Func005C takes nothing
 endfunction
 
 function Trig_HERO_Architect_Recruit_Func014Func001Func013C takes player casterPlayer returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', casterPlayer) > 0 ) ) then
         return false
     endif
@@ -51771,7 +52307,7 @@ set udg_unit_att_base[0]=12
 set udg_unit_att_num_dice[0]=1
 set udg_unit_att_dice_sides[0]=2
 set udg_unit_att_CD[0]=1.1
-set udg_unit_bounty_base[0]=19
+set udg_unit_bounty_base[0]=25
 set udg_unit_bounty_num_dice[0]=1
 set udg_unit_bounty_dice_sides[0]=2
 set udg_unit_range[0]=110
@@ -51801,7 +52337,7 @@ set udg_unit_att_base[2]=115
 set udg_unit_att_num_dice[2]=1
 set udg_unit_att_dice_sides[2]=3
 set udg_unit_att_CD[2]=1
-set udg_unit_bounty_base[2]=95
+set udg_unit_bounty_base[2]=102
 set udg_unit_bounty_num_dice[2]=2
 set udg_unit_bounty_dice_sides[2]=6
 set udg_unit_range[2]=150
@@ -51816,7 +52352,7 @@ set udg_unit_att_base[3]=35
 set udg_unit_att_num_dice[3]=1
 set udg_unit_att_dice_sides[3]=4
 set udg_unit_att_CD[3]=1.2
-set udg_unit_bounty_base[3]=35
+set udg_unit_bounty_base[3]=34
 set udg_unit_bounty_num_dice[3]=1
 set udg_unit_bounty_dice_sides[3]=3
 set udg_unit_range[3]=655
@@ -51831,7 +52367,7 @@ set udg_unit_att_base[4]=43
 set udg_unit_att_num_dice[4]=1
 set udg_unit_att_dice_sides[4]=3
 set udg_unit_att_CD[4]=1.2
-set udg_unit_bounty_base[4]=57
+set udg_unit_bounty_base[4]=63
 set udg_unit_bounty_num_dice[4]=1
 set udg_unit_bounty_dice_sides[4]=5
 set udg_unit_range[4]=525
@@ -51846,7 +52382,7 @@ set udg_unit_att_base[5]=101
 set udg_unit_att_num_dice[5]=1
 set udg_unit_att_dice_sides[5]=2
 set udg_unit_att_CD[5]=1
-set udg_unit_bounty_base[5]=108
+set udg_unit_bounty_base[5]=125
 set udg_unit_bounty_num_dice[5]=2
 set udg_unit_bounty_dice_sides[5]=6
 set udg_unit_range[5]=500
@@ -51861,7 +52397,7 @@ set udg_unit_att_base[6]=43
 set udg_unit_att_num_dice[6]=1
 set udg_unit_att_dice_sides[6]=2
 set udg_unit_att_CD[6]=1.2
-set udg_unit_bounty_base[6]=42
+set udg_unit_bounty_base[6]=51
 set udg_unit_bounty_num_dice[6]=1
 set udg_unit_bounty_dice_sides[6]=3
 set udg_unit_range[6]=150
@@ -51877,7 +52413,7 @@ set udg_unit_att_base[7]=56
 set udg_unit_att_num_dice[7]=1
 set udg_unit_att_dice_sides[7]=3
 set udg_unit_att_CD[7]=1.3
-set udg_unit_bounty_base[7]=53
+set udg_unit_bounty_base[7]=54
 set udg_unit_bounty_num_dice[7]=1
 set udg_unit_bounty_dice_sides[7]=5
 set udg_unit_range[7]=150
@@ -51892,7 +52428,7 @@ set udg_unit_att_base[8]=101
 set udg_unit_att_num_dice[8]=1
 set udg_unit_att_dice_sides[8]=3
 set udg_unit_att_CD[8]=1.1
-set udg_unit_bounty_base[8]=95
+set udg_unit_bounty_base[8]=105
 set udg_unit_bounty_num_dice[8]=2
 set udg_unit_bounty_dice_sides[8]=6
 set udg_unit_range[8]=150
@@ -51907,7 +52443,7 @@ set udg_unit_att_base[9]=34
 set udg_unit_att_num_dice[9]=1
 set udg_unit_att_dice_sides[9]=4
 set udg_unit_att_CD[9]=1.2
-set udg_unit_bounty_base[9]=35
+set udg_unit_bounty_base[9]=38
 set udg_unit_bounty_num_dice[9]=1
 set udg_unit_bounty_dice_sides[9]=3
 set udg_unit_range[9]=640
@@ -51922,7 +52458,7 @@ set udg_unit_att_base[10]=34
 set udg_unit_att_num_dice[10]=1
 set udg_unit_att_dice_sides[10]=2
 set udg_unit_att_CD[10]=1.2
-set udg_unit_bounty_base[10]=42
+set udg_unit_bounty_base[10]=49
 set udg_unit_bounty_num_dice[10]=1
 set udg_unit_bounty_dice_sides[10]=3
 set udg_unit_range[10]=685
@@ -51937,7 +52473,7 @@ set udg_unit_att_base[11]=42
 set udg_unit_att_num_dice[11]=1
 set udg_unit_att_dice_sides[11]=2
 set udg_unit_att_CD[11]=1.25
-set udg_unit_bounty_base[11]=55
+set udg_unit_bounty_base[11]=63
 set udg_unit_bounty_num_dice[11]=1
 set udg_unit_bounty_dice_sides[11]=6
 set udg_unit_range[11]=750
@@ -51952,7 +52488,7 @@ set udg_unit_att_base[12]=101
 set udg_unit_att_num_dice[12]=1
 set udg_unit_att_dice_sides[12]=2
 set udg_unit_att_CD[12]=1
-set udg_unit_bounty_base[12]=95
+set udg_unit_bounty_base[12]=125
 set udg_unit_bounty_num_dice[12]=2
 set udg_unit_bounty_dice_sides[12]=6
 set udg_unit_range[12]=775
@@ -51967,7 +52503,7 @@ set udg_unit_att_base[13]=47
 set udg_unit_att_num_dice[13]=1
 set udg_unit_att_dice_sides[13]=2
 set udg_unit_att_CD[13]=1.1
-set udg_unit_bounty_base[13]=40
+set udg_unit_bounty_base[13]=42
 set udg_unit_bounty_num_dice[13]=1
 set udg_unit_bounty_dice_sides[13]=3
 set udg_unit_range[13]=700
@@ -51982,7 +52518,7 @@ set udg_unit_att_base[14]=39
 set udg_unit_att_num_dice[14]=1
 set udg_unit_att_dice_sides[14]=3
 set udg_unit_att_CD[14]=1.22
-set udg_unit_bounty_base[14]=42
+set udg_unit_bounty_base[14]=49
 set udg_unit_bounty_num_dice[14]=1
 set udg_unit_bounty_dice_sides[14]=3
 set udg_unit_range[14]=475
@@ -51997,7 +52533,7 @@ set udg_unit_att_base[15]=47
 set udg_unit_att_num_dice[15]=1
 set udg_unit_att_dice_sides[15]=2
 set udg_unit_att_CD[15]=1
-set udg_unit_bounty_base[15]=42
+set udg_unit_bounty_base[15]=53
 set udg_unit_bounty_num_dice[15]=1
 set udg_unit_bounty_dice_sides[15]=3
 set udg_unit_range[15]=570
@@ -52023,14 +52559,14 @@ set udg_spawn_unit[17]='ugho'
 set udg_unit_HP[17]=750
 set udg_unit_armor_type[17]=2
 set udg_unit_armor[17]=2
-set udg_unit_att_base[17]=16
+set udg_unit_att_base[17]=18
 set udg_unit_att_num_dice[17]=2
 set udg_unit_att_dice_sides[17]=3
-set udg_unit_att_CD[17]=1.047619048
-set udg_unit_bounty_base[17]=34
+set udg_unit_att_CD[17]=0.9
+set udg_unit_bounty_base[17]=32
 set udg_unit_bounty_num_dice[17]=1
 set udg_unit_bounty_dice_sides[17]=3
-set udg_unit_range[17]=120
+set udg_unit_range[17]=125
 set udg_unit_level[17]=2
 
 // Milita
@@ -52041,8 +52577,8 @@ set udg_unit_armor[18]=0
 set udg_unit_att_base[18]=34
 set udg_unit_att_num_dice[18]=1
 set udg_unit_att_dice_sides[18]=3
-set udg_unit_att_CD[18]=1.222222222
-set udg_unit_bounty_base[18]=40
+set udg_unit_att_CD[18]=1.1
+set udg_unit_bounty_base[18]=39
 set udg_unit_bounty_num_dice[18]=1
 set udg_unit_bounty_dice_sides[18]=2
 set udg_unit_range[18]=130
@@ -52057,7 +52593,7 @@ set udg_unit_att_base[19]=46
 set udg_unit_att_num_dice[19]=1
 set udg_unit_att_dice_sides[19]=2
 set udg_unit_att_CD[19]=1.1
-set udg_unit_bounty_base[19]=42
+set udg_unit_bounty_base[19]=51
 set udg_unit_bounty_num_dice[19]=1
 set udg_unit_bounty_dice_sides[19]=3
 set udg_unit_range[19]=800
@@ -52087,7 +52623,7 @@ set udg_unit_att_base[21]=23
 set udg_unit_att_num_dice[21]=3
 set udg_unit_att_dice_sides[21]=3
 set udg_unit_att_CD[21]=1.2
-set udg_unit_bounty_base[21]=36
+set udg_unit_bounty_base[21]=41
 set udg_unit_bounty_num_dice[21]=1
 set udg_unit_bounty_dice_sides[21]=3
 set udg_unit_range[21]=590
@@ -52102,7 +52638,7 @@ set udg_unit_att_base[22]=31
 set udg_unit_att_num_dice[22]=1
 set udg_unit_att_dice_sides[22]=2
 set udg_unit_att_CD[22]=1.20
-set udg_unit_bounty_base[22]=40
+set udg_unit_bounty_base[22]=44
 set udg_unit_bounty_num_dice[22]=1
 set udg_unit_bounty_dice_sides[22]=3
 set udg_unit_range[22]=580
@@ -52117,7 +52653,7 @@ set udg_unit_att_base[23]=27
 set udg_unit_att_num_dice[23]=1
 set udg_unit_att_dice_sides[23]=4
 set udg_unit_att_CD[23]=1.2
-set udg_unit_bounty_base[23]=35
+set udg_unit_bounty_base[23]=38
 set udg_unit_bounty_num_dice[23]=1
 set udg_unit_bounty_dice_sides[23]=3
 set udg_unit_range[23]=110
@@ -52132,7 +52668,7 @@ set udg_unit_att_base[24]=57
 set udg_unit_att_num_dice[24]=1
 set udg_unit_att_dice_sides[24]=3
 set udg_unit_att_CD[24]=1.2
-set udg_unit_bounty_base[24]=56
+set udg_unit_bounty_base[24]=58
 set udg_unit_bounty_num_dice[24]=1
 set udg_unit_bounty_dice_sides[24]=4
 set udg_unit_range[24]=150
@@ -52147,7 +52683,7 @@ set udg_unit_att_base[25]=105
 set udg_unit_att_num_dice[25]=1
 set udg_unit_att_dice_sides[25]=3
 set udg_unit_att_CD[25]=1
-set udg_unit_bounty_base[25]=95
+set udg_unit_bounty_base[25]=105
 set udg_unit_bounty_num_dice[25]=2
 set udg_unit_bounty_dice_sides[25]=6
 set udg_unit_range[25]=150
@@ -52163,7 +52699,7 @@ set udg_unit_att_base[26]=23
 set udg_unit_att_num_dice[26]=3
 set udg_unit_att_dice_sides[26]=3
 set udg_unit_att_CD[26]=1.2
-set udg_unit_bounty_base[26]=36
+set udg_unit_bounty_base[26]=41
 set udg_unit_bounty_num_dice[26]=1
 set udg_unit_bounty_dice_sides[26]=3
 set udg_unit_range[26]=590
@@ -52178,7 +52714,7 @@ set udg_unit_att_base[27]=27
 set udg_unit_att_num_dice[27]=1
 set udg_unit_att_dice_sides[27]=4
 set udg_unit_att_CD[27]=1.2
-set udg_unit_bounty_base[27]=35
+set udg_unit_bounty_base[27]=38
 set udg_unit_bounty_num_dice[27]=1
 set udg_unit_bounty_dice_sides[27]=3
 set udg_unit_range[27]=110
@@ -52193,7 +52729,7 @@ set udg_unit_att_base[28]=31
 set udg_unit_att_num_dice[28]=1
 set udg_unit_att_dice_sides[28]=2
 set udg_unit_att_CD[28]=1.20
-set udg_unit_bounty_base[28]=40
+set udg_unit_bounty_base[28]=44
 set udg_unit_bounty_num_dice[28]=1
 set udg_unit_bounty_dice_sides[28]=3
 set udg_unit_range[28]=580
@@ -52208,7 +52744,7 @@ set udg_unit_att_base[29]=57
 set udg_unit_att_num_dice[29]=1
 set udg_unit_att_dice_sides[29]=3
 set udg_unit_att_CD[29]=1.2
-set udg_unit_bounty_base[29]=56
+set udg_unit_bounty_base[29]=58
 set udg_unit_bounty_num_dice[29]=1
 set udg_unit_bounty_dice_sides[29]=4
 set udg_unit_range[29]=150
@@ -52223,7 +52759,7 @@ set udg_unit_att_base[30]=105
 set udg_unit_att_num_dice[30]=1
 set udg_unit_att_dice_sides[30]=3
 set udg_unit_att_CD[30]=1
-set udg_unit_bounty_base[30]=95
+set udg_unit_bounty_base[30]=105
 set udg_unit_bounty_num_dice[30]=2
 set udg_unit_bounty_dice_sides[30]=6
 set udg_unit_range[30]=150
@@ -52238,7 +52774,7 @@ set udg_unit_att_base[31]=35
 set udg_unit_att_num_dice[31]=1
 set udg_unit_att_dice_sides[31]=4
 set udg_unit_att_CD[31]=1.2
-set udg_unit_bounty_base[31]=35
+set udg_unit_bounty_base[31]=34
 set udg_unit_bounty_num_dice[31]=1
 set udg_unit_bounty_dice_sides[31]=3
 set udg_unit_range[31]=655
@@ -52253,7 +52789,7 @@ set udg_unit_att_base[32]=43
 set udg_unit_att_num_dice[32]=1
 set udg_unit_att_dice_sides[32]=3
 set udg_unit_att_CD[32]=1.2
-set udg_unit_bounty_base[32]=57
+set udg_unit_bounty_base[32]=63
 set udg_unit_bounty_num_dice[32]=1
 set udg_unit_bounty_dice_sides[32]=5
 set udg_unit_range[32]=525
@@ -52268,7 +52804,7 @@ set udg_unit_att_base[33]=101
 set udg_unit_att_num_dice[33]=1
 set udg_unit_att_dice_sides[33]=2
 set udg_unit_att_CD[33]=1
-set udg_unit_bounty_base[33]=105
+set udg_unit_bounty_base[33]=125
 set udg_unit_bounty_num_dice[33]=2
 set udg_unit_bounty_dice_sides[33]=6
 set udg_unit_range[33]=500
@@ -52298,7 +52834,7 @@ set udg_unit_att_base[35]=115
 set udg_unit_att_num_dice[35]=1
 set udg_unit_att_dice_sides[35]=3
 set udg_unit_att_CD[35]=1
-set udg_unit_bounty_base[35]=95
+set udg_unit_bounty_base[35]=102
 set udg_unit_bounty_num_dice[35]=2
 set udg_unit_bounty_dice_sides[35]=6
 set udg_unit_range[35]=150
@@ -52313,7 +52849,7 @@ set udg_unit_att_base[36]=47
 set udg_unit_att_num_dice[36]=1
 set udg_unit_att_dice_sides[36]=2
 set udg_unit_att_CD[36]=1.1
-set udg_unit_bounty_base[36]=40
+set udg_unit_bounty_base[36]=42
 set udg_unit_bounty_num_dice[36]=1
 set udg_unit_bounty_dice_sides[36]=3
 set udg_unit_range[36]=700
@@ -52328,7 +52864,7 @@ set udg_unit_att_base[37]=56
 set udg_unit_att_num_dice[37]=1
 set udg_unit_att_dice_sides[37]=3
 set udg_unit_att_CD[37]=1.3
-set udg_unit_bounty_base[37]=53
+set udg_unit_bounty_base[37]=54
 set udg_unit_bounty_num_dice[37]=1
 set udg_unit_bounty_dice_sides[37]=5
 set udg_unit_range[37]=150
@@ -52343,7 +52879,7 @@ set udg_unit_att_base[38]=101
 set udg_unit_att_num_dice[38]=1
 set udg_unit_att_dice_sides[38]=3
 set udg_unit_att_CD[38]=1.1
-set udg_unit_bounty_base[38]=95
+set udg_unit_bounty_base[38]=105
 set udg_unit_bounty_num_dice[38]=2
 set udg_unit_bounty_dice_sides[38]=6
 set udg_unit_range[38]=150
@@ -52358,7 +52894,7 @@ set udg_unit_att_base[39]=34
 set udg_unit_att_num_dice[39]=1
 set udg_unit_att_dice_sides[39]=4
 set udg_unit_att_CD[39]=1.2
-set udg_unit_bounty_base[39]=35
+set udg_unit_bounty_base[39]=38
 set udg_unit_bounty_num_dice[39]=1
 set udg_unit_bounty_dice_sides[39]=3
 set udg_unit_range[39]=640
@@ -52373,7 +52909,7 @@ set udg_unit_att_base[40]=34
 set udg_unit_att_num_dice[40]=1
 set udg_unit_att_dice_sides[40]=2
 set udg_unit_att_CD[40]=1.2
-set udg_unit_bounty_base[40]=42
+set udg_unit_bounty_base[40]=49
 set udg_unit_bounty_num_dice[40]=1
 set udg_unit_bounty_dice_sides[40]=3
 set udg_unit_range[40]=685
@@ -52388,7 +52924,7 @@ set udg_unit_att_base[41]=42
 set udg_unit_att_num_dice[41]=1
 set udg_unit_att_dice_sides[41]=2
 set udg_unit_att_CD[41]=1.25
-set udg_unit_bounty_base[41]=55
+set udg_unit_bounty_base[41]=63
 set udg_unit_bounty_num_dice[41]=1
 set udg_unit_bounty_dice_sides[41]=6
 set udg_unit_range[41]=750
@@ -52403,7 +52939,7 @@ set udg_unit_att_base[42]=101
 set udg_unit_att_num_dice[42]=1
 set udg_unit_att_dice_sides[42]=2
 set udg_unit_att_CD[42]=1
-set udg_unit_bounty_base[42]=95
+set udg_unit_bounty_base[42]=125
 set udg_unit_bounty_num_dice[42]=2
 set udg_unit_bounty_dice_sides[42]=6
 set udg_unit_range[42]=775
@@ -52418,7 +52954,7 @@ set udg_unit_att_base[43]=43
 set udg_unit_att_num_dice[43]=1
 set udg_unit_att_dice_sides[43]=2
 set udg_unit_att_CD[43]=1.2
-set udg_unit_bounty_base[43]=42
+set udg_unit_bounty_base[43]=51
 set udg_unit_bounty_num_dice[43]=1
 set udg_unit_bounty_dice_sides[43]=3
 set udg_unit_range[43]=150
@@ -52429,14 +52965,14 @@ set udg_spawn_unit[44]='ugho'
 set udg_unit_HP[44]=750
 set udg_unit_armor_type[44]=2
 set udg_unit_armor[44]=2
-set udg_unit_att_base[44]=16
+set udg_unit_att_base[44]=18
 set udg_unit_att_num_dice[44]=2
 set udg_unit_att_dice_sides[44]=3
-set udg_unit_att_CD[44]=1.047619048
-set udg_unit_bounty_base[44]=34
+set udg_unit_att_CD[44]=0.9
+set udg_unit_bounty_base[44]=32
 set udg_unit_bounty_num_dice[44]=1
 set udg_unit_bounty_dice_sides[44]=3
-set udg_unit_range[44]=120
+set udg_unit_range[44]=125
 set udg_unit_level[44]=2
 
 // [45] Skeletal Mage (from 19)
@@ -52448,7 +52984,7 @@ set udg_unit_att_base[45]=46
 set udg_unit_att_num_dice[45]=1
 set udg_unit_att_dice_sides[45]=2
 set udg_unit_att_CD[45]=1.1
-set udg_unit_bounty_base[45]=42
+set udg_unit_bounty_base[45]=51
 set udg_unit_bounty_num_dice[45]=1
 set udg_unit_bounty_dice_sides[45]=3
 set udg_unit_range[45]=800
@@ -52463,7 +52999,7 @@ set udg_unit_att_base[46]=47
 set udg_unit_att_num_dice[46]=1
 set udg_unit_att_dice_sides[46]=2
 set udg_unit_att_CD[46]=1
-set udg_unit_bounty_base[46]=42
+set udg_unit_bounty_base[46]=53
 set udg_unit_bounty_num_dice[46]=1
 set udg_unit_bounty_dice_sides[46]=3
 set udg_unit_range[46]=570
@@ -52492,8 +53028,8 @@ set udg_unit_armor[48]=0
 set udg_unit_att_base[48]=34
 set udg_unit_att_num_dice[48]=1
 set udg_unit_att_dice_sides[48]=3
-set udg_unit_att_CD[48]=1.222222222
-set udg_unit_bounty_base[48]=40
+set udg_unit_att_CD[48]=1.1
+set udg_unit_bounty_base[48]=39
 set udg_unit_bounty_num_dice[48]=1
 set udg_unit_bounty_dice_sides[48]=2
 set udg_unit_range[48]=130
@@ -52508,7 +53044,7 @@ set udg_unit_att_base[49]=39
 set udg_unit_att_num_dice[49]=1
 set udg_unit_att_dice_sides[49]=3
 set udg_unit_att_CD[49]=1.22
-set udg_unit_bounty_base[49]=42
+set udg_unit_bounty_base[49]=49
 set udg_unit_bounty_num_dice[49]=1
 set udg_unit_bounty_dice_sides[49]=3
 set udg_unit_range[49]=475
@@ -52767,6 +53303,9 @@ function Trig_eight_Func001Func001Func001Func019Func001Func005C takes nothing re
 endfunction
 
 function Trig_eight_Func001Func001Func001Func019Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -52806,6 +53345,9 @@ function Trig_eight_Func001Func001Func001Func019Func005C takes nothing returns b
 endfunction
 
 function Trig_eight_Func001Func001Func001Func019C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -52839,6 +53381,9 @@ function Trig_eight_Func001Func001Func001Func020Func005C takes nothing returns b
 endfunction
 
 function Trig_eight_Func001Func001Func001Func020C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -52941,6 +53486,9 @@ function Trig_eight_Func001Func002Func001Func018Func001Func005C takes nothing re
 endfunction
 
 function Trig_eight_Func001Func002Func001Func018Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -52992,6 +53540,9 @@ function Trig_eight_Func001Func002Func001Func018Func005C takes nothing returns b
 endfunction
 
 function Trig_eight_Func001Func002Func001Func018C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53031,6 +53582,9 @@ function Trig_eight_Func001Func002Func001Func019Func005C takes nothing returns b
 endfunction
 
 function Trig_eight_Func001Func002Func001Func019C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53377,6 +53931,9 @@ function Trig_eight_mass_bonus_Func007Func003Func010Func001Func005C takes nothin
 endfunction
 
 function Trig_eight_mass_bonus_Func007Func003Func010Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53416,6 +53973,9 @@ function Trig_eight_mass_bonus_Func007Func003Func010Func005C takes nothing retur
 endfunction
 
 function Trig_eight_mass_bonus_Func007Func003Func010C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53449,6 +54009,9 @@ function Trig_eight_mass_bonus_Func007Func003Func019Func005C takes nothing retur
 endfunction
 
 function Trig_eight_mass_bonus_Func007Func003Func019C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53554,6 +54117,9 @@ function Trig_eight_mass_bonus_Func008Func001Func018Func001Func005C takes nothin
 endfunction
 
 function Trig_eight_mass_bonus_Func008Func001Func018Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53605,6 +54171,9 @@ function Trig_eight_mass_bonus_Func008Func001Func018Func005C takes nothing retur
 endfunction
 
 function Trig_eight_mass_bonus_Func008Func001Func018C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53644,6 +54213,9 @@ function Trig_eight_mass_bonus_Func008Func001Func019Func005C takes nothing retur
 endfunction
 
 function Trig_eight_mass_bonus_Func008Func001Func019C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53778,6 +54350,9 @@ function Trig_five_Func001Func001Func001Func020Func001Func005C takes nothing ret
 endfunction
 
 function Trig_five_Func001Func001Func001Func020Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53817,6 +54392,9 @@ function Trig_five_Func001Func001Func001Func020Func005C takes nothing returns bo
 endfunction
 
 function Trig_five_Func001Func001Func001Func020C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53850,6 +54428,9 @@ function Trig_five_Func001Func001Func001Func021Func005C takes nothing returns bo
 endfunction
 
 function Trig_five_Func001Func001Func001Func021C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53913,6 +54494,9 @@ function Trig_five_Func001Func002Func001Func020Func001Func005C takes nothing ret
 endfunction
 
 function Trig_five_Func001Func002Func001Func020Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53952,6 +54536,9 @@ function Trig_five_Func001Func002Func001Func020Func005C takes nothing returns bo
 endfunction
 
 function Trig_five_Func001Func002Func001Func020C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -53988,6 +54575,9 @@ function Trig_five_Func001Func002Func001Func021Func005C takes nothing returns bo
 endfunction
 
 function Trig_five_Func001Func002Func001Func021C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -54245,6 +54835,9 @@ function Trig_ten_Func001Func001Func001Func019Func001Func005C takes nothing retu
 endfunction
 
 function Trig_ten_Func001Func001Func001Func019Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -54290,6 +54883,9 @@ function Trig_ten_Func001Func001Func001Func019Func005C takes nothing returns boo
 endfunction
 
 function Trig_ten_Func001Func001Func001Func019C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -54323,6 +54919,9 @@ function Trig_ten_Func001Func001Func001Func020Func005C takes nothing returns boo
 endfunction
 
 function Trig_ten_Func001Func001Func001Func020C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -54340,6 +54939,9 @@ function Trig_ten_Func001Func001Func001Func021Func003C takes nothing returns boo
 endfunction
 
 function Trig_ten_Func001Func001Func001Func021C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R00O', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -58516,7 +59118,9 @@ endfunction
 
 function FF_RewardDeath takes nothing returns nothing
     call P80_OnDeath()
-    call P79_OnDeath()
+    if IsUnitInGroup(GetTriggerUnit(), FF_FirstSideOgres) then
+        call GroupRemoveUnit(FF_FirstSideOgres, GetTriggerUnit())
+    endif
 endfunction
 
 function InitTrig_FF_Runtime takes nothing returns nothing

@@ -20,8 +20,8 @@ class TroopBalanceTest(unittest.TestCase):
                 for unit, speed in [('uban', 1600), ('earc', 1750), ('ngh2', 1700), ('o019', 1300)]:
                     self.assertEqual(units[unit]['ua1z'], speed)
                 self.assertEqual((units['o019']['udef'], units['o019']['uhpm']), (0, 725))
-                self.assertEqual(struct.pack('<f', units['ugho']['ua1c']), struct.pack('<f', 1.1 / 1.05))
-                self.assertEqual(struct.pack('<f', units['ugho']['ua2c']), struct.pack('<f', 1.0 / 1.05))
+                self.assertEqual(struct.pack('<f', units['ugho']['ua1c']), struct.pack('<f', 0.90 if family == '799x' else 1.1 / 1.05))
+                self.assertEqual(struct.pack('<f', units['ugho']['ua2c']), struct.pack('<f', 0.82 if family == '799x' else 1.0 / 1.05))
                 script = (project / 'src/war3map.j').read_text(encoding='utf-8')
                 slots = re.findall(r"set udg_spawn_unit\[(\d+)\]\s*=\s*'ugho'", script)
                 self.assertEqual(len(slots), 2)

@@ -19677,7 +19677,7 @@ Hfa1.5.1 unreal = 225                   # Damage Bonus
 Hfa1.6.1 unreal = 250                   # Damage Bonus
 Hfa1.2.1 unreal = 50                    # Damage Bonus
 Hfa1.3.1 unreal = 100                   # Damage Bonus
-Hfa1.1.1 unreal = 5                     # Damage Bonus
+Hfa1.1.1 unreal = 10                      # Damage Bonus
 amcs.1.0 int = 7 @0                     # Mana Cost
 amcs.2.0 int = 5 @0                     # Mana Cost
 amcs.3.0 int = 5 @0                     # Mana Cost
@@ -48295,3 +48295,140 @@ atar.1.0 string = "air,ground,enemies,vuln"  # Targets Allowed
 atar.2.0 string = "air,ground,enemies,vuln"  # Targets Allowed
 atar.3.0 string = "air,ground,enemies,vuln"  # Targets Allowed
 atat.0.0 string = ""                      # Target
+[AKfz : Afzy]
+Blo1.1.1 unreal = 0.5                     # Attack Speed Increase (%)
+adur.1.0 unreal = 30                      # Duration - Normal
+ahdu.1.0 unreal = 30                      # Duration - Hero
+aher.0.0 int = 0                          # Hero Ability
+alev.0.0 int = 1                          # Levels
+amcs.1.0 int = 0                          # Mana Cost
+areq.0.0 string = ""                      # Requirements
+
+[AXT0 : ANcl]
+Ncl1.1.1 unreal = 0                       # Follow Through Time
+Ncl2.1.2 int = 0                          # Target Type
+Ncl3.1.3 int = 2                          # Options
+Ncl4.1.4 unreal = 0                       # Art Duration
+Ncl5.1.5 int = 0                          # Disable Other Abilities
+Ncl6.1.6 string = "channel"               # Base Order ID
+acdn.1.0 unreal = 60                      # Cooldown
+aher.0.0 int = 0                          # Hero Ability
+alev.0.0 int = 1                          # Levels
+amcs.1.0 int = 0                          # Mana Cost
+
+[AXT1 : ANcl]
+Ncl1.1.1 unreal = 0                       # Follow Through Time
+Ncl2.1.2 int = 0                          # Target Type
+Ncl3.1.3 int = 2                          # Options
+Ncl4.1.4 unreal = 0                       # Art Duration
+Ncl5.1.5 int = 0                          # Disable Other Abilities
+Ncl6.1.6 string = "channel"               # Base Order ID
+acdn.1.0 unreal = 60                      # Cooldown
+aher.0.0 int = 0                          # Hero Ability
+alev.0.0 int = 1                          # Levels
+amcs.1.0 int = 0                          # Mana Cost
+
+[AXT2 : ANcl]
+Ncl1.1.1 unreal = 0                       # Follow Through Time
+Ncl2.1.2 int = 0                          # Target Type
+Ncl3.1.3 int = 2                          # Options
+Ncl4.1.4 unreal = 0                       # Art Duration
+Ncl5.1.5 int = 0                          # Disable Other Abilities
+Ncl6.1.6 string = "channel"               # Base Order ID
+acdn.1.0 unreal = 60                      # Cooldown
+aher.0.0 int = 0                          # Hero Ability
+alev.0.0 int = 1                          # Levels
+amcs.1.0 int = 0                          # Mana Cost
+
+[AXT3 : ANcl]
+Ncl1.1.1 unreal = 0                       # Follow Through Time
+Ncl2.1.2 int = 0                          # Target Type
+Ncl3.1.3 int = 2                          # Options
+Ncl4.1.4 unreal = 0                       # Art Duration
+Ncl5.1.5 int = 0                          # Disable Other Abilities
+Ncl6.1.6 string = "channel"               # Base Order ID
+acdn.1.0 unreal = 60                      # Cooldown
+aher.0.0 int = 0                          # Hero Ability
+alev.0.0 int = 1                          # Levels
+amcs.1.0 int = 0                          # Mana Cost
+
+[AXT4 : ANcl]
+Ncl1.1.1 unreal = 0                       # Follow Through Time
+Ncl2.1.2 int = 0                          # Target Type
+Ncl3.1.3 int = 2                          # Options
+Ncl4.1.4 unreal = 0                       # Art Duration
+Ncl5.1.5 int = 0                          # Disable Other Abilities
+Ncl6.1.6 string = "channel"               # Base Order ID
+acdn.1.0 unreal = 60                      # Cooldown
+aher.0.0 int = 0                          # Hero Ability
+alev.0.0 int = 1                          # Levels
+amcs.1.0 int = 0                          # Mana Cost
+
+[AXSt : ACev]
+Eev1.1.1 unreal = 0.100000001             # Chance to Evade
+
+[AXSp : AIsx]
+Isx1.1.1 unreal = 0.5                     # Attack Speed Increase
+
+[AXMh : Assk]
+Ssk1.1.1 unreal = 100                     # Chance to Reduce Damage (%)
+Ssk1.2.1 unreal = 100                     # Chance to Reduce Damage (%)
+Ssk1.3.1 unreal = 100                     # Chance to Reduce Damage (%)
+Ssk1.4.1 unreal = 100                     # Chance to Reduce Damage (%)
+Ssk1.5.1 unreal = 100                     # Chance to Reduce Damage (%)
+Ssk1.6.1 unreal = 100                     # Chance to Reduce Damage (%)
+Ssk1.7.1 unreal = 100                     # Chance to Reduce Damage (%)
+Ssk2.1.2 unreal = 3                       # Minimum Damage
+Ssk2.2.2 unreal = 3                       # Minimum Damage
+Ssk2.3.2 unreal = 3                       # Minimum Damage
+Ssk2.4.2 unreal = 3                       # Minimum Damage
+Ssk2.5.2 unreal = 3                       # Minimum Damage
+Ssk2.6.2 unreal = 3                       # Minimum Damage
+Ssk2.7.2 unreal = 3                       # Minimum Damage
+Ssk3.1.3 unreal = 8                       # Ignored Damage
+Ssk3.2.3 unreal = 10                      # Ignored Damage
+Ssk3.3.3 unreal = 12                      # Ignored Damage
+Ssk3.4.3 unreal = 14                      # Ignored Damage
+Ssk3.5.3 unreal = 16                      # Ignored Damage
+Ssk3.6.3 unreal = 18                      # Ignored Damage
+Ssk3.7.3 unreal = 20                      # Ignored Damage
+Ssk4.1.4 int = 1                          # Include Ranged Damage
+Ssk4.2.4 int = 1                          # Include Ranged Damage
+Ssk4.3.4 int = 1                          # Include Ranged Damage
+Ssk4.4.4 int = 1                          # Include Ranged Damage
+Ssk4.5.4 int = 1                          # Include Ranged Damage
+Ssk4.6.4 int = 1                          # Include Ranged Damage
+Ssk4.7.4 int = 1                          # Include Ranged Damage
+Ssk5.1.5 int = 1                          # Include Melee Damage
+Ssk5.2.5 int = 1                          # Include Melee Damage
+Ssk5.3.5 int = 1                          # Include Melee Damage
+Ssk5.4.5 int = 1                          # Include Melee Damage
+Ssk5.5.5 int = 1                          # Include Melee Damage
+Ssk5.6.5 int = 1                          # Include Melee Damage
+Ssk5.7.5 int = 1                          # Include Melee Damage
+aher.0.0 int = 0                          # Hero Ability
+aite.0.0 int = 0                          # Item Ability
+alev.0.0 int = 7                          # Levels
+areq.0.0 string = ""                      # Requirements
+arqa.0.0 string = ""                      # Requirements - Levels
+
+[AXMr : Arsk]
+aher.0.0 int = 0                          # Hero Ability
+aite.0.0 int = 0                          # Item Ability
+alev.0.0 int = 1                          # Levels
+areq.0.0 string = ""                      # Requirements
+arqa.0.0 string = ""                      # Requirements - Levels
+
+[AXMm : AIsr]
+aher.0.0 int = 0                          # Hero Ability
+aite.0.0 int = 0                          # Item Ability
+alev.0.0 int = 7                          # Levels
+areq.0.0 string = ""                      # Requirements
+arqa.0.0 string = ""                      # Requirements - Levels
+isr2.1.2 unreal = 0                       # Damage Reduction
+isr2.2.2 unreal = 0.0500000007            # Damage Reduction
+isr2.3.2 unreal = 0.100000001             # Damage Reduction
+isr2.4.2 unreal = 0.150000006             # Damage Reduction
+isr2.5.2 unreal = 0.200000003             # Damage Reduction
+isr2.6.2 unreal = 0.25                    # Damage Reduction
+isr2.7.2 unreal = 0.300000012             # Damage Reduction

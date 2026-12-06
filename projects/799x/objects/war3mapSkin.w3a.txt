@@ -9892,12 +9892,12 @@ aub1.2.0 string = "Creates four prison walls with 500 HP each for 6.5 seconds. T
 aub1.3.0 string = "Creates four prison walls with 700 HP each for 7 seconds. Terrain and buildings can leave gaps. Trapped units in Death and Decay lose 6% of maximum life per second.|n|nMana 150  •  Cooldown (s) 300  •  Cast range 700"  # Tooltip - Normal - Extended
 
 [A0GM : AHfa]
-atp1.4.0 string = "TRIGSTR_10827"       # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_10828"       # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_10829"       # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_10830"       # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_10831"       # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_10832"       # Tooltip - Normal - Extended
+atp1.4.0 string = "Searing Arrows"        # Tooltip - Normal
+atp1.5.0 string = "Searing Arrows"        # Tooltip - Normal
+atp1.6.0 string = "Searing Arrows"        # Tooltip - Normal
+aub1.4.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
+aub1.5.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
+aub1.6.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
 aut1.2.0 string = "TRIGSTR_5478"        # Tooltip - Turn Off
 aut1.3.0 string = "TRIGSTR_5479"        # Tooltip - Turn Off
 aut1.4.0 string = "TRIGSTR_5480"        # Tooltip - Turn Off
@@ -9908,13 +9908,13 @@ auu1.3.0 string = "TRIGSTR_6735"        # Tooltip - Turn Off - Extended
 auu1.4.0 string = "TRIGSTR_6742"        # Tooltip - Turn Off - Extended
 auu1.5.0 string = "TRIGSTR_7004"        # Tooltip - Turn Off - Extended
 auu1.6.0 string = "TRIGSTR_7005"        # Tooltip - Turn Off - Extended
-arut.0.0 string = "TRIGSTR_10843" @base # Tooltip - Learn - Extended
+arut.0.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Learn - Extended
 ahky.0.0 string = "TRIGSTR_8419" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_7576" @base  # Hotkey - Learn
 auhk.0.0 string = "TRIGSTR_8486" @base  # Hotkey - Turn Off
-aub1.1.0 string = "TRIGSTR_10844" @base # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_10845"       # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_10846"       # Tooltip - Normal - Extended
+aub1.1.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
+aub1.2.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
+aub1.3.0 string = "Adds 10 damage per arrow for 7 mana per shot."  # Tooltip - Normal - Extended
 anam.0.0 string = "TRIGSTR_10847"       # Name
 
 [A0GN : AIil]
@@ -18178,3 +18178,78 @@ atp1.3.0 string = "Veil of Silence - Level 3"  # Tooltip - Normal
 aub1.1.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 500 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 220s."  # Tooltip - Normal - Extended
 aub1.2.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 600 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 210s."  # Tooltip - Normal - Extended
 aub1.3.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 700 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 200s."  # Tooltip - Normal - Extended
+[AKfz : Afzy]
+abpx.0.0 int = 0                          # Button Position - Normal (X)
+abpy.0.0 int = 0                          # Button Position - Normal (Y)
+ahky.0.0 string = "Z"                     # Hotkey - Normal
+anam.0.0 string = "Frenzy"                # Name
+ansf.0.0 string = "(Elintian Kodo Beast)"  # Editor Suffix
+atp1.1.0 string = "Frenzy"                # Tooltip - Normal
+aub1.1.0 string = "Increases the unit's attack rate by 50% and movement speed by 25% for 30 seconds."  # Tooltip - Normal - Extended
+aubx.0.0 int = 0                          # Button Position - Turn Off (X)
+auby.0.0 int = 0                          # Button Position - Turn Off (Y)
+auhk.0.0 string = "Z"                     # Hotkey - Turn Off
+
+[AXT0 : ANcl]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp"  # Icon - Normal
+anam.0.0 string = "Ghoul / Burning Archer"  # Name
+atp1.1.0 string = "Ghoul / Burning Archer"  # Tooltip - Normal
+aub1.1.0 string = "Switch future production between Ghoul and Burning Archer. Existing troops keep their form and share one army cap. Free to switch. This building must keep the new selection for 60 seconds."  # Tooltip - Normal - Extended
+
+[AXT1 : ANcl]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNMountainGiant.blp"  # Icon - Normal
+anam.0.0 string = "Dryad / Mountain Giant"  # Name
+atp1.1.0 string = "Dryad / Mountain Giant"  # Tooltip - Normal
+aub1.1.0 string = "Switch future production between Dryads and Mountain Giants. One Giant every 12 seconds. Both share the army cap. Free to switch. This building must keep the new selection for 60 seconds."  # Tooltip - Normal - Extended
+
+[AXT2 : ANcl]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp"  # Icon - Normal
+anam.0.0 string = "Knight / Marine"       # Name
+atp1.1.0 string = "Knight / Marine"       # Tooltip - Normal
+aub1.1.0 string = "Switch future production between Knight and Marine. Existing troops keep their form and share one army cap. Free to switch. This building must keep the new selection for 60 seconds."  # Tooltip - Normal - Extended
+
+[AXT3 : ANcl]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp"  # Icon - Normal
+anam.0.0 string = "Berserker / Grunt"     # Name
+atp1.1.0 string = "Berserker / Grunt"     # Tooltip - Normal
+aub1.1.0 string = "Switch future production between Berserker and Grunt. Existing troops keep their form and share one army cap. Free to switch. This building must keep the new selection for 60 seconds."  # Tooltip - Normal - Extended
+
+[AXT4 : ANcl]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp"  # Icon - Normal
+anam.0.0 string = "Warlock / Kodo Beast"  # Name
+atp1.1.0 string = "Warlock / Kodo Beast"  # Tooltip - Normal
+aub1.1.0 string = "Switch future production between Warlock and Kodo Beast. Existing troops keep their form and share one army cap. Free to switch. This building must keep the new selection for 60 seconds."  # Tooltip - Normal - Extended
+
+[AXSt : ACev]
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSC2-Marine.blp"  # Icon - Normal
+anam.0.0 string = "Stim (passive)"        # Name
+atp1.1.0 string = "Stim (passive)"        # Tooltip - Normal
+aub1.1.0 string = "Automatically pays 100 HP on attack for maximum move speed and +50% attack speed for 10 seconds. Requires over 100 HP. Recharges in 30 seconds."  # Tooltip - Normal - Extended
+
+[AXSp : AIsx]
+aart.0.0 string = ""                      # Icon - Normal
+anam.0.0 string = "Stim attack speed"     # Name
+atp1.1.0 string = "Stim attack speed"     # Tooltip - Normal
+aub1.1.0 string = ""                      # Tooltip - Normal - Extended
+
+[AXMh : Assk]
+aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNHardenedSkin.blp"  # Icon - Normal
+anam.0.0 string = "Stone Skin"            # Name
+atp1.1.0 string = "Stone Skin 0/6"        # Tooltip - Normal
+atp1.2.0 string = "Stone Skin 1/6"        # Tooltip - Normal
+atp1.3.0 string = "Stone Skin 2/6"        # Tooltip - Normal
+atp1.4.0 string = "Stone Skin 3/6"        # Tooltip - Normal
+atp1.5.0 string = "Stone Skin 4/6"        # Tooltip - Normal
+atp1.6.0 string = "Stone Skin 5/6"        # Tooltip - Normal
+atp1.7.0 string = "Stone Skin 6/6"        # Tooltip - Normal
+aub1.1.0 string = "Blocks 8 damage per attack (minimum 3 damage taken). 0% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.2.0 string = "Blocks 10 damage per attack (minimum 3 damage taken). 5% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.3.0 string = "Blocks 12 damage per attack (minimum 3 damage taken). 10% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.4.0 string = "Blocks 14 damage per attack (minimum 3 damage taken). 15% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.5.0 string = "Blocks 16 damage per attack (minimum 3 damage taken). 20% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.6.0 string = "Blocks 18 damage per attack (minimum 3 damage taken). 25% bonus magic resistance."  # Tooltip - Normal - Extended
+aub1.7.0 string = "Blocks 20 damage per attack (minimum 3 damage taken). 30% bonus magic resistance."  # Tooltip - Normal - Extended
+
+[AXMr : Arsk]
+
+[AXMm : AIsr]
