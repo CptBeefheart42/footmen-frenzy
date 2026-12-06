@@ -32,4 +32,23 @@ T.check("pooling-allowed Pub: ally can pick up packhorse-bought item", function(
     RemoveItem(it)
 end)
 
+T.check("enabling no-pool binds inventory to its current holder", function()
+    local held = T.buyItem(h1, shop, "prvt")
+    local packItem = T.buyItem(pack1, shop, "pmna")
+    T.eq(GetItemUserData(held), 0, "held before lock and unbound")
+    T.eq(GetItemUserData(packItem), 0, "packhorse item starts unbound")
+    UnitRemoveItem(h1, held)
+    T.eq(T.pickupItem(h2, held), true, "legal transfer while pooling is open")
+    FFR4NoPool = true
+    FFR4_LockPooling()
+    T.eq(GetItemUserData(held), 2, "current holder owns the transferred item")
+    T.eq(GetItemUserData(packItem), 1, "packhorse inventory also bound")
+    UnitRemoveItem(h2, held)
+    T.eq(T.orderTargetItem(h1, held), "stop", "former holder cannot take it")
+    T.eq(T.pickupItem(h1, held), false, "foreign pickup rejected")
+    T.eq(T.pickupItem(h2, held), true, "current owner can recover it")
+    RemoveItem(held)
+    RemoveItem(packItem)
+end)
+
 T.flush()

@@ -6187,7 +6187,9 @@ endfunction
 function PBI_OnTargetOrder takes nothing returns nothing
     local unit u = GetTriggerUnit()
     local item target = GetOrderTargetItem()
-    if target != null and not PBI_ItemAllowed(u, target) then
+    local integer order = GetIssuedOrderId()
+    // Smart and Get Item acquire a ground item. Attack and item-targeted spells do not.
+    if (order == 851971 or order == 851981) and target != null and not PBI_ItemAllowed(u, target) then
         call PauseUnit(u, true)
         call IssueImmediateOrder(u, "stop")
         call PauseUnit(u, false)
@@ -6232,12 +6234,38 @@ endfunction
 function PBI_BindInventory takes nothing returns nothing
     local unit carrier = GetEnumUnit()
     local integer slot = 0
+    local integer pid = GetPlayerId(GetOwningPlayer(carrier))
+    local item held
+    if pid >= 12 or IsUnitIllusion(carrier) then
+        set carrier = null
+        return
+    endif
     loop
         exitwhen slot >= 6
-        call PBI_Bind(carrier, UnitItemInSlot(carrier, slot))
+        set held = UnitItemInSlot(carrier, slot)
+        if held != null then
+            // An item may have changed hands legally while pooling was open.
+            call SetItemUserData(held, pid + 1)
+        endif
         set slot = slot + 1
     endloop
+    set held = null
     set carrier = null
+endfunction
+
+function PBI_BindHeldItems takes nothing returns nothing
+    local group existing
+    local rect bounds
+    if PBI_Active() then
+        set existing = CreateGroup()
+        set bounds = GetWorldBounds()
+        call GroupEnumUnitsInRect(existing, bounds, null)
+        call ForGroup(existing, function PBI_BindInventory)
+        call DestroyGroup(existing)
+        call RemoveRect(bounds)
+        set existing = null
+        set bounds = null
+    endif
 endfunction
 
 function PBI_Init takes nothing returns nothing
@@ -6246,8 +6274,6 @@ function PBI_Init takes nothing returns nothing
     local trigger purchase = CreateTrigger()
     local trigger order = CreateTrigger()
     local integer index = 0
-    local group existing = CreateGroup()
-    local rect bounds = GetWorldBounds()
     loop
         exitwhen index >= bj_MAX_PLAYER_SLOTS
         call TriggerRegisterPlayerUnitEvent(pickup, Player(index), EVENT_PLAYER_UNIT_PICKUP_ITEM, null)
@@ -6262,12 +6288,7 @@ function PBI_Init takes nothing returns nothing
     call TriggerAddAction(order, function PBI_OnTargetOrder)
     set purchase = null
     set order = null
-    call GroupEnumUnitsInRect(existing, bounds, null)
-    call ForGroup(existing, function PBI_BindInventory)
-    call DestroyGroup(existing)
-    call RemoveRect(bounds)
-    set existing = null
-    set bounds = null
+    call PBI_BindHeldItems()
     set pickup = null
     set pawn = null
 endfunction
@@ -23888,6 +23909,7 @@ endfunction
 
 function FFR4_LockPooling takes nothing returns nothing
     local integer i=1
+    call PBI_BindHeldItems()
     set udg_autopoool_allowed=false
     call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
     call PauseTimer(udg_timer_trading)
