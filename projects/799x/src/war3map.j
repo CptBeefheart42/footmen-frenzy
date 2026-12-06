@@ -24059,7 +24059,6 @@ function FFVote_Finish takes nothing returns nothing
     set udg_Host_Picked_A_Game_Mode=true
     set FFMode4K=false
     set FFModePrivateVote=false
-    set udg_FFCH_Mode=false
     set udg_mode_overdrive=false
     set udg_mode_promode=false
     set udg_mode_inhouse=false
