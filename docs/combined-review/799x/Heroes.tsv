@@ -1,6 +1,16 @@
 Hero	ID	Field	799W-RC6	799X
 Akama	E00Z	Hero ability list	Shadow Step [ASHS], Shadow Strike [A0LH], Life Drain [ALDR], Shadow Clone [A00Q]	Shadow Step [ASHS], Shadow Strike [A0LH], Life Drain [ALDR], Veil of Silence [AkSv]
 Avalanche	N00O	STR base	21	20
+Blooddancer	O00G	Registered hero	True	False
+Blooddancer	O00G	AGI base	19	not stored
+Blooddancer	O00G	AGI inc	2	not stored
+Blooddancer	O00G	INT base	17	not stored
+Blooddancer	O00G	INT inc	1.9	not stored
+Blooddancer	O00G	STR base	21	not stored
+Blooddancer	O00G	STR inc	2.2	not stored
+Blooddancer	O00G	move base	320	not stored
+Blooddancer	O00G	turnrate	0.6	not stored
+Blooddancer	O00G	Hero ability list	Pulverize [A0C6], Blood Mark [A0K6]	not stored
 Dino Din	O00D	Hero ability list	Unholy Aura [A005], Summon Hawk [A0IB], Firebolt [ANfb], Summon Druids [A00Y]	Unholy Aura [A005], Summon Hawk [A0IB], Firebolt [Ad5f], Summon Druids [A00Y]
 Falcon	E00E	Hero ability list	Summon Bear [ANsg], Hex [AOhx], Brilliance Aura [AHab], Transmute [ANtm]	Summon Bear [Af5b], Hex [AOhx], Brilliance Aura [AHab], Transmute [ANtm]
 Firelord	N01D	AGI base	21	20

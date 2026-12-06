@@ -59,13 +59,13 @@ class ExtractTest(unittest.TestCase):
 
     def test_identical_function_moves_and_assembles_to_the_same_bytes(self):
         originals = scripts()
-        edited = extract('tf-alive', ['TFP_TF_Alive'], [], originals, self.shared)
+        edited = extract('fs-alive', ['FS_Alive'], [], originals, self.shared)
         for project in PROJECTS:
             with self.subTest(project=project):
-                self.assertIn(b'//! shared tf-alive/functions.j', edited[project])
-                self.assertNotIn(b'function TFP_TF_Alive takes', edited[project])
+                self.assertIn(b'//! shared fs-alive/functions.j', edited[project])
+                self.assertNotIn(b'function FS_Alive takes', edited[project])
                 self.assertEqual(assemble(edited[project], self.shared), assemble(originals[project], self.shared))
-        self.assertTrue((self.shared / 'tf-alive' / 'functions.j').read_bytes().startswith(b'function TFP_TF_Alive'))
+        self.assertTrue((self.shared / 'fs-alive' / 'functions.j').read_bytes().startswith(b'function FS_Alive'))
 
     def test_function_that_differs_between_maps_is_refused(self):
         with self.assertRaisesRegex(SharedCodeError, 'functions differ'):
@@ -74,11 +74,11 @@ class ExtractTest(unittest.TestCase):
 
     def test_functions_that_are_spread_out_are_refused(self):
         with self.assertRaisesRegex(SharedCodeError, 'not next to each other'):
-            extract('apart', ['TFP_TF_Alive', 'TFP_TF_CardDebuff'], [], scripts(), self.shared)
+            extract('apart', ['FS_Alive', 'TFP_LinkEnemy'], [], scripts(), self.shared)
 
     def test_existing_module_is_not_overwritten(self):
         with self.assertRaisesRegex(SharedCodeError, 'already exists'):
-            extract('ff-config', ['TFP_TF_Alive'], [], scripts(), self.shared)
+            extract('ff-config', ['FS_Alive'], [], scripts(), self.shared)
 
 
 class ModulesTest(unittest.TestCase):

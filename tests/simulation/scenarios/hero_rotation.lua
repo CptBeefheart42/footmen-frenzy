@@ -2,7 +2,7 @@
 T.lobby()
 T.boot()
 T.advance(20)
-local retired = {"HMu1", "HDk1", "HVg1", "HTf1"}
+local retired = {"HMu1", "HDk1", "HVg1", "HTf1", "O00G"}
 T.check("retired heroes are absent from the playable roster", function()
     for _, code in ipairs(retired) do
         for index = 1, udg_total_hero_count do

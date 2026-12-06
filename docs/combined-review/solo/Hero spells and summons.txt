@@ -37,8 +37,6 @@
 • Avalanche • Fury Dive • Cooldown [acdn] R1,2,3 — 260/240/220 → 270/250/230
 • Beastmaster • Stampede • Beast Collision Radius [Nst2] R1,2,3 — 60/60/60 → 56/57/59
 • Beastmaster • Stampede • Damage Radius [Nst4] R1,2,3 — 270/280/290 → 250/260/280
-• Blooddancer • Blood Mark • Decaying Damage [Esh1] R5,6 — 0/0 → 45/45
-• Blooddancer • Blood Mark • Decay Power [Esh4] R5,6 — 0/0 → 3/3
 • CattleBruiser • Cold Strike • Area of Effect Damage [Ufn1] R5,6 — 0/0 → 150/150
 • CattleBruiser • Cold Strike • Area of Effect [aare] R5,6 — 0/0 → 200/200
 • Chieftan's Companion • Feral Spirit • Big Bad Wolf [o001] Attack 1 - Damage Base [ua1b] — 45 → 50
@@ -46,9 +44,9 @@
 • Chieftan's Companion • Feral Spirit • Shadow Wolf [o007] Attack 1 - Damage Base [ua1b] — 38 → 42
 • Chieftan's Companion • Feral Spirit • Shadow Wolf [o007] Hit Points Maximum (Base) [uhpm] — 950 → 1000
 • Chieftan's Companion • Feral Spirit • Shadow Wolf [o014] Attack 1 - Damage Base [ua1b] — 42 → 46
+• Chieftan's Companion • Feral Spirit • Shadow Wolf [o014] Hit Points Maximum (Base) [uhpm] — 975 → 1050
 
 **Solo Foots • Registered hero spell and summon fields • 799W-RC6 → #19**
-• Chieftan's Companion • Feral Spirit • Shadow Wolf [o014] Hit Points Maximum (Base) [uhpm] — 975 → 1050
 • Chieftan's Companion • Feral Spirit • Shadow Wolf [o015] Attack 1 - Damage Base [ua1b] — 35 → 39
 • Chieftan's Companion • Feral Spirit • Shadow Wolf [o015] Hit Points Maximum (Base) [uhpm] — 900 → 950
 • Chieftan's Companion • Feral Spirit • Dire Wolf [osw2] Attack 1 - Damage Base [ua1b] — 18 → 20
@@ -70,9 +68,9 @@
 • Deadeye • Crippling Wave • Distance [Ucs3] R5,6 — 0/0 → 800/800
 • Deadeye • Crippling Wave • Final Area [Ucs4] R5,6 — 0/0 → 300/300
 • Deadeye • Crippling Wave • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• Death Knight • Death Pact • Mana Cost [amcs] R5,6 — 0/0 → 50/50
 
 **Solo Foots • Registered hero spell and summon fields • 799W-RC6 → #19**
-• Death Knight • Death Pact • Mana Cost [amcs] R5,6 — 0/0 → 50/50
 • Demon Hunter • Immolation • Area of Effect [aare] R1,2,3 — 210/215/225 → 235/240/250
 • Demon Hunter • Metamorphosis • E000 [E000] Food Cost [ufoo] — not stored → 0
 • Demon Hunter • Metamorphosis • E001 [E001] Food Cost [ufoo] — not stored → 0

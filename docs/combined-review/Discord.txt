@@ -1,3 +1,10 @@
+# NEW • Roster exclusions for 799X and Solo
+• Twisted Fate, Blooddancer, Demon Knight and Veigar are absent from this build. They cannot be picked, rolled or spawned.
+• Removed Blooddancer’s placed copies. Gragas occupies the vacated slot. The main roster has 92 entries plus one reserved entry.
+• Demon Hunter, Death Knight and Guardian remain. No surviving hero’s stats or spell kit changed in this cleanup.
+• Removed 25 unused hero art files in 799X and 23 in Solo. Guardian keeps its shared chain effect. Both playable maps omit the old World Editor triggers.
+• The item and summon cleanup totals below exclude this separate roster change.
+
 # Heroes • 799X and Solo
 Every arrow compares the original **799W-RC6** with the combined **799X and Solo** private test maps.
 • **Tiger Strike evasion** `10/20/30/40/50/60 → 10/20/25/30/40/50`%. Ranks 1–2 stay the same. Ranks 3–6 lose 5/10/10/10 percentage points. Maximum evasion is **50%**.

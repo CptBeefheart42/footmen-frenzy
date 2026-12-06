@@ -1636,15 +1636,13 @@ Summon |cffffcc00Blademaster|r
 }
 
 STRING 269
-// Units: O00G (Blooddancer), Name (Name)
 {
-Blooddancer
+Retired
 }
 
 STRING 270
-// Units: O00G (Blooddancer), Tip (Tooltip - Basic)
 {
-Summon |cffffcc00Blooddancer|r
+Summon |cffffcc00Retired|r
 }
 
 STRING 271
@@ -14283,15 +14281,13 @@ No pool/no share - [|cffffcc00Level 1|r]
 }
 
 STRING 2318
-// Units: O00G (Blooddancer), Awakentip (Tooltip - Awaken)
 {
-Revive Blooddancer
+Revive Retired
 }
 
 STRING 2319
-// Units: O00G (Blooddancer), Revivetip (Tooltip - Revive)
 {
-Revive Blooddancer
+Revive Retired
 }
 
 STRING 2320
@@ -15830,7 +15826,6 @@ S
 }
 
 STRING 2576
-// Units: O00G (Blooddancer), Hotkey (Hotkey)
 {
 S
 }
@@ -20831,7 +20826,7 @@ STRING 3398
 STRING 3399
 // Abilities: A068 (Bloodrush), EditorSuffix (Editor Suffix)
 {
-(Blooddancer - passive drain)
+(Retired - passive drain)
 }
 
 STRING 3400
@@ -23209,7 +23204,7 @@ STRING 3772
 STRING 3773
 // Abilities: A078 (Soul Link), EditorSuffix (Editor Suffix)
 {
-(Blooddancer)
+(Retired)
 }
 
 STRING 3774
@@ -28896,7 +28891,7 @@ Objection! - [|cffffcc00Level 4|r]
 }
 
 STRING 4688
-// Units: n02T (Blooddancer Image), EditorSuffix (Name - Editor Suffix)
+// Units: n02T (Retired Image), EditorSuffix (Name - Editor Suffix)
 {
  (Ulti Summon)
 }
@@ -29006,9 +29001,9 @@ Reinforcements - [|cffffcc00Level 1|r]
 }
 
 STRING 4704
-// Units: n02T (Blooddancer Image), Name (Name)
+// Units: n02T (Retired Image), Name (Name)
 {
-Blooddancer Image
+Retired Image
 }
 
 STRING 4705
@@ -29490,7 +29485,6 @@ Channels an Earthquake in the target area. Units have their movement speed reduc
 }
 
 STRING 4783
-// Units: O00G (Blooddancer), Ubertip (Tooltip - Extended)
 {
 |cff808080Skills:|r |cffd45e19Rejuvernation|r, |cffd45e19Bloodrush|r, |cffd45e19Spirit Link|r
 |cff808080Ultimate:|r |cffd45e19Soul Link|r
@@ -32411,37 +32405,37 @@ Bloodrush - [|cffffcc00Level 6|r]
 STRING 5251
 // Abilities: A068 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Drains <A068,DataA2> points of damage per second from the Blooddancer.
+Drains <A068,DataA2> points of damage per second from the Retired.
 }
 
 STRING 5252
 // Abilities: A068 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Drains <A068,DataA3> points of damage per second from the Blooddancer.
+Drains <A068,DataA3> points of damage per second from the Retired.
 }
 
 STRING 5253
 // Abilities: A068 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Drains <A068,DataA4> points of damage per second from the Blooddancer.
+Drains <A068,DataA4> points of damage per second from the Retired.
 }
 
 STRING 5254
 // Abilities: A068 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Drains <A068,DataA5> points of damage per second from the Blooddancer.
+Drains <A068,DataA5> points of damage per second from the Retired.
 }
 
 STRING 5255
 // Abilities: A068 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Drains <A068,DataA6> points of damage per second from the Blooddancer.
+Drains <A068,DataA6> points of damage per second from the Retired.
 }
 
 STRING 5256
 // Abilities: A068 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Drains <A068,DataA1> points of damage per second from the Blooddancer.
+Drains <A068,DataA1> points of damage per second from the Retired.
 }
 
 STRING 5257
@@ -32471,19 +32465,19 @@ automatically sends all units towards the center of the map |cffff0000(excludes:
 STRING 5261
 // Abilities: A069 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Increases the Blooddancers movement speed by <A069,DataA4,%>% and attack rate by <A069,DataB4,%>%.
+Increases the Retireds movement speed by <A069,DataA4,%>% and attack rate by <A069,DataB4,%>%.
 }
 
 STRING 5262
 // Abilities: A069 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Increases the Blooddancers movement speed by <A069,DataA5,%>% and attack rate by <A069,DataB5,%>%.
+Increases the Retireds movement speed by <A069,DataA5,%>% and attack rate by <A069,DataB5,%>%.
 }
 
 STRING 5263
 // Abilities: A069 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Increases the Blooddancers movement speed by <A069,DataA6,%>% and attack rate by <A069,DataB6,%>%.
+Increases the Retireds movement speed by <A069,DataA6,%>% and attack rate by <A069,DataB6,%>%.
 }
 
 STRING 5264
@@ -32507,25 +32501,25 @@ Transformation - [|cffffcc00Level 3|r]
 STRING 5267
 // Abilities: A069 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Increases the Blooddancers movement speed by <A069,DataA1,%>% and attack rate by <A069,DataB1,%>%.
+Increases the Retireds movement speed by <A069,DataA1,%>% and attack rate by <A069,DataB1,%>%.
 }
 
 STRING 5268
 // Abilities: A069 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Increases the Blooddancers movement speed by <A069,DataA2,%>% and attack rate by <A069,DataB2,%>%.
+Increases the Retireds movement speed by <A069,DataA2,%>% and attack rate by <A069,DataB2,%>%.
 }
 
 STRING 5269
 // Abilities: A069 (Bloodrush), Ubertip (Tooltip - Normal - Extended)
 {
-Increases the Blooddancers movement speed by <A069,DataA3,%>% and attack rate by <A069,DataB3,%>%.
+Increases the Retireds movement speed by <A069,DataA3,%>% and attack rate by <A069,DataB3,%>%.
 }
 
 STRING 5270
 // Abilities: A069 (Bloodrush), EditorSuffix (Editor Suffix)
 {
-(Blooddancer - passive increase)
+(Retired - passive increase)
 }
 
 STRING 5271
@@ -32579,7 +32573,7 @@ STRING 5278
 STRING 5279
 // Abilities: A07C (Warhymn), EditorSuffix (Editor Suffix)
 {
-(Blooddancer)
+(Retired)
 }
 
 STRING 5280
@@ -32654,7 +32648,7 @@ STRING 5290
 STRING 5291
 // Abilities: A07D (Sacrifice), Ubertip (Tooltip - Normal - Extended)
 {
-Sacrificing the Illusion will grant the Blooddancer full health and Mana.
+Sacrificing the Illusion will grant the Retired full health and Mana.
 }
 
 STRING 5292
@@ -34202,7 +34196,7 @@ Life Steal - [|cffffcc00Level 4|r]
 STRING 5540
 // Buffs/Effects: B00N (), Bufftip (Tooltip)
 {
-Blooddancer Image
+Retired Image
 }
 
 STRING 5541
@@ -34526,7 +34520,7 @@ STRING 5592
 STRING 5593
 // Abilities: A07X (Bloodrush), EditorSuffix (Editor Suffix)
 {
-(Blooddancer - NEW)
+(Retired - NEW)
 }
 
 STRING 5594
@@ -60460,7 +60454,7 @@ Brings back to life the corpses of <AHre,DataA3> friendly nearby units.
 STRING 9745
 // Abilities: A05F (Whirlwind), EditorSuffix (Editor Suffix)
 {
-(Blooddancer ult)
+(Retired ult)
 }
 
 STRING 9746
@@ -63302,7 +63296,7 @@ Whirlwind
 STRING 10179
 // Abilities: A0AR (Whirlwind), EditorSuffix (Editor Suffix)
 {
-(Blooddancer)
+(Retired)
 }
 
 STRING 10180
@@ -63646,25 +63640,25 @@ Nether Dragon
 STRING 10233
 // Abilities: A078 (Soul Link), Researchubertip (Tooltip - Learn - Extended)
 {
-The Blooddancer summons a powerful illusion with Wind Walk, Whirlwind, Command Aura, and War Hymn. |n|nCasting Soul Link sets the Blooddancer's HP to 10%
+The Retired summons a powerful illusion with Wind Walk, Whirlwind, Command Aura, and War Hymn. |n|nCasting Soul Link sets the Retired's HP to 10%
 }
 
 STRING 10234
 // Abilities: A078 (Soul Link), Ubertip (Tooltip - Normal - Extended)
 {
-The Blooddancer summons a powerful illusion with Wind Walk, Whirlwind, Command Aura, and War Hymn. |n|nCasting Soul Link sets the Blooddancer's HP to 10%
+The Retired summons a powerful illusion with Wind Walk, Whirlwind, Command Aura, and War Hymn. |n|nCasting Soul Link sets the Retired's HP to 10%
 }
 
 STRING 10235
 // Abilities: A078 (Soul Link), Ubertip (Tooltip - Normal - Extended)
 {
-The Blooddancer summons a powerful illusion with Wind Walk, Whirlwind, Command Aura, and War Hymn. |n|nCasting Soul Link sets the Blooddancer's HP to 10%
+The Retired summons a powerful illusion with Wind Walk, Whirlwind, Command Aura, and War Hymn. |n|nCasting Soul Link sets the Retired's HP to 10%
 }
 
 STRING 10236
 // Abilities: A078 (Soul Link), Ubertip (Tooltip - Normal - Extended)
 {
-The Blooddancer summons a powerful illusion with Wind Walk, Whirlwind, Command Aura, and War Hymn. |n|nCasting Soul Link sets the Blooddancer's HP to 10%
+The Retired summons a powerful illusion with Wind Walk, Whirlwind, Command Aura, and War Hymn. |n|nCasting Soul Link sets the Retired's HP to 10%
 }
 
 STRING 10237
@@ -70046,7 +70040,6 @@ Z
 }
 
 STRING 11219
-// Units: O00G (Blooddancer), Propernames (Proper Names)
 {
 racehorse77
 }

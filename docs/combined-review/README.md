@@ -2,6 +2,8 @@
 
 **Merge on hold.** Main now includes a separate lobby and pooling update. Resolve that conflict with the maintainer before landing this candidate. Keep the authorized gold lock separate from item binding. Also review Dark Dryad slot 33, which pays three more gold than RC6.
 
+**New roster exclusion.** Twisted Fate, Blooddancer, Demon Knight and Veigar are absent from the league maps. Gragas takes Blooddancer’s former slot 51. Zero-availability checks retain the four IDs to block accidental selection. The build removes Blooddancer’s placement from the packaged editor data while preserving the original base archive. Playable builds omit both outdated World Editor trigger files (WCT and WTG). Keep using the source JASS and original base archives for editing. Guardian’s Psionic Recall uses part of the former spell system, including landing damage of 40/70/90/120/140/200. Check Recall, taverns and random selection in both lobbies.
+
 **Hero and summon review** · [799X](799x/Hero%20spells%20and%20summons.txt) · [Solo](solo/Hero%20spells%20and%20summons.txt)
 
 These per-hero lists compare numeric ability and summoned-unit fields, including dedicated spell versions. Missing overrides can inherit stock values. Read the Discord notes for script-controlled values such as Brewer stats, Absinthe and the Queen’s actual Web radius. Phoenix belongs to Edge. No separate Phoenix balance change was found.

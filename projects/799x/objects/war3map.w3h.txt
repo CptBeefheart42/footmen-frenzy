@@ -54,8 +54,6 @@ frac string = "human"                   # Race
 
 [B00M : BUfa]
 
-[B00N : BOsf]
-
 [B00O : BEim]
 
 [B00P : Bstt]

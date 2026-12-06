@@ -318,6 +318,28 @@ static class Pack
                 Console.WriteLine($"PACK: {missing.Count} changed binary file(s) are not downloaded yet.");
                 return 3;
             }
+            // The editor placement is separate from CreateNeutralPassive in JASS.
+            // These pinned blobs contain one level-18 Blooddancer. Never infer a
+            // record boundary in an unknown placement format.
+            const string unitsFile = "war3mapUnits.doo";
+            if (entries.TryGetValue(unitsFile, out var readUnits) || probe.FileExists(unitsFile))
+            {
+                var units = readUnits != null ? readUnits() : ReadAll(probe.OpenFile(unitsFile));
+                var id = Encoding.ASCII.GetBytes("O00G");
+                int start = units.AsSpan().IndexOf(id);
+                if (start >= 0)
+                {
+                    int length = Sha256(units).ToLowerInvariant() switch
+                    {
+                        "306d87a58edd82adb645b0bf592de532d691488459ef90a37f0fa84ffa52fbe2" => 131,
+                        "5bb609ad8a90e4b39a71467bd8dba143f1a45615bdb59debb4f6cb1fdd123e9d" => 115,
+                        _ => throw new InvalidDataException("Review retired hero placement in new units file")
+                    };
+                    var kept = units.Take(start).Concat(units.Skip(start + length)).ToArray();
+                    BitConverter.GetBytes(BitConverter.ToInt32(units, 12) - 1).CopyTo(kept, 12);
+                    entries[unitsFile] = () => kept;
+                }
+            }
             foreach (var (name, read) in entries)
             {
                 if (name is "(listfile)" or "(attributes)" or "(signature)")

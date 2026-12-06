@@ -118,10 +118,6 @@ fart string = "ReplaceableTextures\\CommandButtons\\BTNAdvancedMoonArmor.blp" # 
 ftat string = "Abilities\\Spells\\Orc\\SpiritLink\\SpiritLinkTarget.mdl" # Target
 fube string = "TRIGSTR_4777"            # Tooltip - Extended
 
-[B00N : BOsf]
-fart string = "ReplaceableTextures\\CommandButtons\\BTNChaosBlademaster.blp" # Icon
-ftip string = "TRIGSTR_5540"            # Tooltip
-
 [B00O : BEim]
 ftip string = "TRIGSTR_5594"            # Tooltip
 fube string = "TRIGSTR_5632"            # Tooltip - Extended

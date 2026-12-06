@@ -2332,13 +2332,8 @@ trigger gg_trg_HERO_Architect_raise_morale= null
 trigger gg_trg_HERO_Architect_tower_heal= null
 trigger gg_trg_UNIT_Clockwerk_Goblin_Kaboom= null
 trigger gg_trg_HERO_Bill_Ulti= null
-trigger gg_trg_HERO_Blooddancer_Rejuvination= null
-trigger gg_trg_HERO_Blooddancer_Bloodrush_ON= null
-trigger gg_trg_HERO_Blooddancer_Bloodrush_periodic= null
-trigger gg_trg_HERO_Blooddancer_Illusions_summon= null
-trigger gg_trg_HERO_Blooddancer_Illusions_sacrifice= null
-trigger gg_trg_HERO_Blooddancer_Illusions_die= null
-trigger gg_trg_HERO_Blooddancer_Illusions_Warhymn= null
+trigger gg_trg_HERO_Shared_Rejuvenation= null
+trigger gg_trg_HERO_Shared_Warhymn= null
 trigger gg_trg_HERO_BM_Illusion_Bounty_adjust= null
 trigger gg_trg_HERO_Blademaster_Illusions= null
 trigger gg_trg_HERO_Corruptor_Corruption_Mass_Curse= null
@@ -2958,27 +2953,6 @@ hashtable GD_Data = InitHashtable()
 group GD_Enum = CreateGroup()
 timer GD_Timer = CreateTimer()
 location GD_Loc = Location(0.0, 0.0)
-hashtable DK_Hash = null
-timer DK_Timer = null
-real DK_Now = 0.0
-integer DK_High = 0
-integer array DK_Kind
-unit array DK_Source
-unit array DK_Target
-player array DK_Owner
-effect array DK_FX
-group array DK_Hit
-group array DK_Pulled
-real array DK_X
-real array DK_Y
-real array DK_DX
-real array DK_DY
-real array DK_Left
-real array DK_End
-real array DK_Damage
-integer array DK_Stacks
-integer array DK_Parent
-boolean array DK_Return
 hashtable MU_Hash = null
 unit array MU_Hero
 integer MU_Count = 0
@@ -2986,92 +2960,7 @@ timer MU_Timer = null
 trigger MU_CleaverHit = null
 real MU_Now = 0.0
 group FF_TestRecruited = CreateGroup()
-hashtable TFP_Table___ht= InitHashtable()
-constant integer TFP_tfConsts_CASTER_DUMMY_ID='htf2'
-constant integer TFP_tfConsts_CARD_DUMMY_ID='htf1'
-constant integer TFP_tfConsts_WILD_CARDS_ID='ATf1'
-constant integer TFP_tfConsts_PICK_A_CARD_ID='ATf2'
-constant integer TFP_tfConsts_BLUE_CARD_ID='ATf3'
-constant integer TFP_tfConsts_RED_CARD_ID='ATf4'
-constant integer TFP_tfConsts_GOLD_CARD_ID='ATf5'
-constant integer TFP_tfConsts_DUMMY_SLOW_ID='ATf9'
-constant integer TFP_tfConsts_DUMMY_STUN_ID='ATfa'
-constant integer TFP_tfConsts_DESTINY_ID='ATfb'
-constant integer TFP_tfConsts_GATE_ID='ATfc'
-constant real TFP_tfConsts_FPS=1. / 30.
-constant integer TFP_tfConsts_BLUE_CARD=0
-constant integer TFP_tfConsts_RED_CARD=1
-constant integer TFP_tfConsts_GOLD_CARD=2
-integer TFP_tfConsts_hiddenCard
-constant real TFP_wildCards___OFFSET_ANGLE=18. * bj_DEGTORAD
-constant real TFP_wildCards___PROJECTILE_SPEED=1100.
-constant real TFP_wildCards___ENUM_RADIUS=32.
-integer array TFP_wildCards___datDB
-integer TFP_wildCards___dbIndex=- 1
-timer TFP_wildCards___time=CreateTimer()
-group TFP_wildCards___grp=CreateGroup()
-integer TFP_wildCards___cdrTable
-constant real TFP_pickACard___CYCLE_MAX_DURATION=6.
-constant real TFP_pickACard___CARD_CYCLE_PERIOD=.6
-constant real TFP_pickACard___RED_CARD_ENUM_RANGE=250.
-constant string TFP_pickACard___BLUEFX="Units\\NightElf\\Wisp\\WispExplode.mdl"
-constant string TFP_pickACard___REDFX="Abilities\\Spells\\Human\\Feedback\\SpellBreakerAttack.mdl"
-constant string TFP_pickACard___GOLDFX="Abilities\\Weapons\\Bolt\\BoltImpact.mdl"
-integer TFP_pickACard___fromTimer
-integer TFP_pickACard___fromFate
-integer array TFP_pickACard___dummyDB
-integer TFP_pickACard___dummyDBIndex=- 1
-timer TFP_pickACard___dummyClock=CreateTimer()
-constant string TFP_destiny___GATE_SOUND="Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.wav"
-integer array TFP_destiny___destinyDB
-timer TFP_destiny___time=CreateTimer()
-integer TFP_destiny___dbIndex=- 1
-integer TFP_destiny___attachments
-integer TFP_destiny___cdrTable
-integer TFP_si__Table___GTable_F=0
-integer TFP_si__Table___GTable_I=0
-integer array TFP_si__Table___GTable_V
-integer TFP_si__wildCards___cardDat_F=0
-integer TFP_si__wildCards___cardDat_I=0
-integer array TFP_si__wildCards___cardDat_V
-unit array TFP_s__wildCards___cardDat_caster
-unit array TFP_s___wildCards___cardDat_cards
-integer array TFP_s__wildCards___cardDat_cards
-real array TFP_s___wildCards___cardDat_gradX
-integer array TFP_s__wildCards___cardDat_gradX
-real array TFP_s___wildCards___cardDat_gradY
-integer array TFP_s__wildCards___cardDat_gradY
 sound FF_DraftPageClick
-real array TFP_WildDamage
-real array TFP_s__wildCards___cardDat_damage
-real array TFP_s__wildCards___cardDat_traveled
-group array TFP_s__wildCards___cardDat_struckUnits
-integer TFP_si__pickACard___pickDat_F=0
-integer TFP_si__pickACard___pickDat_I=0
-integer array TFP_si__pickACard___pickDat_V
-unit array TFP_s__pickACard___pickDat_fate
-integer array TFP_s__pickACard___pickDat_revertAbilityLevel
-real array TFP_s__pickACard___pickDat_elapsedTime
-boolean array TFP_s__pickACard___pickDat_locked
-boolean array TFP_s__pickACard___pickDat_thrown
-integer TFP_si__pickACard___dummyCardDat_F=0
-integer TFP_si__pickACard___dummyCardDat_I=0
-integer array TFP_si__pickACard___dummyCardDat_V
-effect array TFP_s__pickACard___dummyCardDat_dummy
-unit array TFP_s__pickACard___dummyCardDat_fate
-integer TFP_si__destiny___target_F=0
-integer TFP_si__destiny___target_I=0
-integer array TFP_si__destiny___target_V
-unit array TFP_s__destiny___target_who
-integer TFP_si__destiny___destinyDat_F=0
-integer TFP_si__destiny___destinyDat_I=0
-integer array TFP_si__destiny___destinyDat_V
-unit array TFP_s__destiny___destinyDat_fate
-group array TFP_s__destiny___destinyDat_visionDummies
-real array TFP_s__destiny___destinyDat_elapsedTime
-real array TFP_s__destiny___destinyDat_duration
-integer array TFP_s__tfConsts_CARD_ID
-integer array TFP_si__Table___GTable_type
 constant integer TFP_FFDP_ABIL_CAST   = 'ATfd' // "Psionic Recall"  (target point, base Carrion Swarm)
 constant integer TFP_FFDP_UNIT_LANTERN= 'htf4' // lantern dummy unit
 constant integer TFP_FFDP_ABIL_CROW   = 'Amrf' // Crow Form, used to unlock SetUnitFlyHeight
@@ -3143,23 +3032,11 @@ boolean array TFP_FFDP_OwnInvul
 constant integer TFP_FFDP_TRAVEL_INVUL = 'ATfe'
 constant real TFP_FFDP_JUMP_LIMIT = 128.0
 effect array TFP_FFDP_GroundFx
-boolean array TFP_TF_CardLocked
-integer array TFP_TF_LockedThrow
 hashtable MQ_Hash = InitHashtable()
 trigger MQ_FinishTrigger = CreateTrigger()
 trigger MQ_RemoveTrigger = CreateTrigger()
 hashtable MD_Hash = InitHashtable()
 hashtable MD_Types = InitHashtable()
-hashtable TF33_H=InitHashtable()
-hashtable TF33_G=InitHashtable()
-hashtable TF45_Gate=InitHashtable()
-hashtable TF46_H=InitHashtable()
-real array TF46_ZRange
-group TF33_Heroes=CreateGroup()
-hashtable VG_Hash = null
-hashtable VG_PrevX = null
-hashtable VG_PrevY = null
-unit array VG_Hero
 hashtable MM_Hash=InitHashtable()
 integer array MDV_Code
 boolean array MDV_Used
@@ -3185,7 +3062,6 @@ trigger array AkamaDrainWatch
 unit array AkamaDrainHero
 integer array udg_death_ward_bounty
 trigger gg_trg_HERO_Dark_Ranger_Mass_Charm= null
-trigger gg_trg_HERO_Blooddancer_Ancient_Ritual= null
 trigger gg_trg_HERO_Chaos_Bark= null
 constant real P67_POST7_RATE = 70.00
 constant real P67_CATCHUP_RATE = 200.00
@@ -12201,8 +12077,7 @@ function CreateNeutralPassive takes nothing returns nothing
     call SetHeroLevel(u, 18, false)
     set u=BlzCreateUnitWithSkin(p, 'H02J', - 536.4, - 960.8, 259.362, 'H02J')
     call SetHeroLevel(u, 18, false)
-    set u=BlzCreateUnitWithSkin(p, 'O00G', - 320.1, - 935.4, 273.165, 'O00G')
-    call SetHeroLevel(u, 18, false)
+
     set u=BlzCreateUnitWithSkin(p, 'H01U', - 1000.1, - 1111.2, 261.155, 'H01U')
     call SetHeroLevel(u, 18, false)
     set u=BlzCreateUnitWithSkin(p, 'E00T', - 319.0, 466.6, 272.755, 'E00T')
@@ -14066,7 +13941,6 @@ function Trig_set_hero_numbers_Actions takes nothing returns nothing
     set udg_hero_type[48]='N027'
     set udg_hero_type[49]='N02O'
     set udg_hero_type[50]='H02C'
-    set udg_hero_type[51]='O00G'
     set udg_hero_type[52]='H02J'
     set udg_hero_type[53]='H01U'
     set udg_hero_type[54]='H02R'
@@ -14108,7 +13982,7 @@ function Trig_set_hero_numbers_Actions takes nothing returns nothing
     set udg_hero_type[90]='O01L'
     set udg_hero_type[91]='N00H'
     // set hero count
-    set udg_total_hero_count=93
+    set udg_total_hero_count=92
     // ##########################################
     set udg_hero_type[99]='H02W'
     // Hero Showroom
@@ -14701,16 +14575,6 @@ set udg_hero_INT_inc[50]=1.8
 set udg_hero_move_base[50]=320
 set udg_hero_turnrate[50]=0.6
 
-//Blooddancer
-set udg_hero_category[51]=0
-set udg_hero_STR_base[51]=21
-set udg_hero_STR_inc[51]=2.2
-set udg_hero_AGI_base[51]=19
-set udg_hero_AGI_inc[51]=2
-set udg_hero_INT_base[51]=17
-set udg_hero_INT_inc[51]=1.9
-set udg_hero_move_base[51]=320
-set udg_hero_turnrate[51]=0.6
 
 //Pander Prospero
 set udg_hero_category[52]=0
@@ -15164,24 +15028,15 @@ set udg_hero_INT_base[92]=22
 set udg_hero_INT_inc[92]=2.5
 set udg_hero_move_base[92]=310
 set udg_hero_turnrate[92]=0.6
-set udg_hero_category[93]=16
-set udg_hero_STR_base[93]=22
-set udg_hero_STR_inc[93]=2.6
-set udg_hero_AGI_base[93]=udg_hero_AGI_base[17]
-set udg_hero_AGI_inc[93]=udg_hero_AGI_inc[17]
-set udg_hero_INT_base[93]=17
-set udg_hero_INT_inc[93]=1.8
-set udg_hero_move_base[93]=330
-set udg_hero_turnrate[93]=1.0
-set udg_hero_category[94]=0
-set udg_hero_STR_base[94]=24
-set udg_hero_STR_inc[94]=2.8
-set udg_hero_AGI_base[94]=udg_hero_AGI_base[66]
-set udg_hero_AGI_inc[94]=udg_hero_AGI_inc[66]
-set udg_hero_INT_base[94]=17
-set udg_hero_INT_inc[94]=1.8
-set udg_hero_move_base[94]=310
-set udg_hero_turnrate[94]=0.6
+set udg_hero_category[51]=16
+set udg_hero_STR_base[51]=22
+set udg_hero_STR_inc[51]=2.6
+set udg_hero_AGI_base[51]=udg_hero_AGI_base[17]
+set udg_hero_AGI_inc[51]=udg_hero_AGI_inc[17]
+set udg_hero_INT_base[51]=17
+set udg_hero_INT_inc[51]=1.8
+set udg_hero_move_base[51]=330
+set udg_hero_turnrate[51]=1.0
 set udg_hero_category[95]=15
 set udg_hero_STR_base[95]=20
 set udg_hero_STR_inc[95]=2.5
@@ -15191,15 +15046,6 @@ set udg_hero_INT_base[95]=1
 set udg_hero_INT_inc[95]=0
 set udg_hero_move_base[95]=320
 set udg_hero_turnrate[95]=0.6
-set udg_hero_category[94]=16
-set udg_hero_STR_base[94]=18
-set udg_hero_STR_inc[94]=1.8
-set udg_hero_AGI_base[94]=udg_hero_AGI_base[68]
-set udg_hero_AGI_inc[94]=udg_hero_AGI_inc[68]
-set udg_hero_INT_base[94]=19
-set udg_hero_INT_inc[94]=1.9
-set udg_hero_move_base[94]=330
-set udg_hero_turnrate[94]=0.6
 set udg_hero_category[97]=6
 set udg_hero_STR_base[97]=15
 set udg_hero_STR_inc[97]=1.5
@@ -15210,8 +15056,8 @@ set udg_hero_INT_inc[97]=3.0
 set udg_hero_move_base[97]=270
 set udg_hero_turnrate[97]=0.6
 set udg_hero_type[92]='HOr1'
-set udg_hero_type[93]='HGr1'
-set udg_total_hero_count=93
+set udg_hero_type[51]='HGr1'
+set udg_total_hero_count=92
 endfunction
 
 function InitTrig_set_hero_stats takes nothing returns nothing
@@ -17410,7 +17256,7 @@ function DraftHostAllPick takes nothing returns nothing
         set p = p + 1
     endloop
     set DraftAllPick = true
-    set udg_total_hero_count=93
+    set udg_total_hero_count=92
     call ExecuteFunc("AddAPHeroesToDraft")
     call DisplayTextToForce(GetPlayersAll(), "All Pick enabled. All eligible heroes are available in your tavern.")
 endfunction
@@ -23147,7 +22993,7 @@ function Trig_debugmode_Actions takes nothing returns nothing
     call EnableTrigger(gg_trg_debug)
     call EnableTrigger(gg_trg_debug_show_order_ids)
     set udg_mode_debugmode=true
-    set udg_total_hero_count=93
+    set udg_total_hero_count=92
     call ExecuteFunc("AddAPHeroesToDraft")
     set udg_version=5
     set udg_ap_number_of_heros=2
@@ -31470,14 +31316,14 @@ function InitTrig_HERO_Bill_Ulti takes nothing returns nothing
     call TriggerAddAction(gg_trg_HERO_Bill_Ulti, function Trig_HERO_Bill_Ulti_Actions)
 endfunction
 
-function Trig_HERO_Blooddancer_Rejuvination_Conditions takes nothing returns boolean
+function Trig_HERO_Shared_Rejuvenation_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0EK' ) ) then
         return false
     endif
     return true
 endfunction
 
-function Trig_HERO_Blooddancer_Rejuvination_Actions takes nothing returns nothing
+function Trig_HERO_Shared_Rejuvenation_Actions takes nothing returns nothing
     set udg_temp_unit=GetTriggerUnit()
     set udg_temp_player=GetOwningPlayer(udg_temp_unit)
     set udg_temp_target=GetSpellTargetUnit()
@@ -31492,301 +31338,52 @@ function Trig_HERO_Blooddancer_Rejuvination_Actions takes nothing returns nothin
     call RemoveLocation(udg_temp_point)
 endfunction
 
-function InitTrig_HERO_Blooddancer_Rejuvination takes nothing returns nothing
-    set gg_trg_HERO_Blooddancer_Rejuvination=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Blooddancer_Rejuvination, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Blooddancer_Rejuvination, Condition(function Trig_HERO_Blooddancer_Rejuvination_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Blooddancer_Rejuvination, function Trig_HERO_Blooddancer_Rejuvination_Actions)
+function InitTrig_HERO_Shared_Rejuvenation takes nothing returns nothing
+    set gg_trg_HERO_Shared_Rejuvenation=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Shared_Rejuvenation, EVENT_PLAYER_UNIT_SPELL_EFFECT)
+    call TriggerAddCondition(gg_trg_HERO_Shared_Rejuvenation, Condition(function Trig_HERO_Shared_Rejuvenation_Conditions))
+    call TriggerAddAction(gg_trg_HERO_Shared_Rejuvenation, function Trig_HERO_Shared_Rejuvenation_Actions)
 endfunction
 
-function Trig_HERO_Blooddancer_Bloodrush_ON_Conditions takes nothing returns boolean
-    if ( not ( GetSpellAbilityId() == 'A07X' ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Bloodrush_ON_Actions takes nothing returns nothing
-    call EnableTrigger(gg_trg_HERO_Blooddancer_Bloodrush_periodic)
-endfunction
 
-function InitTrig_HERO_Blooddancer_Bloodrush_ON takes nothing returns nothing
-    set gg_trg_HERO_Blooddancer_Bloodrush_ON=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Blooddancer_Bloodrush_ON, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Blooddancer_Bloodrush_ON, Condition(function Trig_HERO_Blooddancer_Bloodrush_ON_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Blooddancer_Bloodrush_ON, function Trig_HERO_Blooddancer_Bloodrush_ON_Actions)
-endfunction
 
-function Trig_HERO_Blooddancer_Bloodrush_periodic_Func001Func001Func002C takes nothing returns boolean
-    if ( not ( UnitHasBuffBJ(udg_herO[udg_X], 'B00O') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Bloodrush_periodic_Func001Func001C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_herO[udg_X]) == 'O00G' ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Bloodrush_periodic_Actions takes nothing returns nothing
-    local integer i=1
-    local integer level
-    local unit hero=null
-    local boolean anyActive=false
 
-    loop
-        exitwhen i > 12
-        set hero=udg_herO[i]
-        if ( GetUnitTypeId(hero) == 'O00G' ) then
-            if ( GetUnitAbilityLevel(hero, 'B00O') > 0 ) then
-                set anyActive=true
-                set level=GetUnitAbilityLevel(hero, 'A07X')
-                call UnitAddAbility(hero, 'A068')
-                call SetUnitAbilityLevel(hero, 'A068', level)
-            else
-                call UnitRemoveAbility(hero, 'A068')
-            endif
-        endif
-        set i=i + 1
-    endloop
-    if ( not anyActive ) then
-        call DisableTrigger(GetTriggeringTrigger())
-    endif
-    set hero=null
-endfunction
 
-//! shared overnight-hero-spells/InitTrig_HERO_Blooddancer_Bloodrush_periodic.j
 
-function Trig_HERO_Blooddancer_Illusions_summon_Conditions takes nothing returns boolean
-    if ( not ( GetSpellAbilityId() == 'A078' ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_summon_Func007Func006C takes nothing returns boolean
-    if ( not ( udg_abilitylevel == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_summon_Func007Func007C takes nothing returns boolean
-    if ( not ( udg_abilitylevel == 2 ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_summon_Func007Func008C takes nothing returns boolean
-    if ( not ( udg_abilitylevel == 3 ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_summon_Func007A takes nothing returns nothing
-    // udg_abilitylevel was captured before the wait; re-reading the event here would be stale.
-    call SetUnitAbilityLevelSwapped('A07A', GetEnumUnit(), udg_abilitylevel)
-    call SetUnitAbilityLevelSwapped('A07B', GetEnumUnit(), udg_abilitylevel)
-    call SetUnitAbilityLevelSwapped('A07C', GetEnumUnit(), udg_abilitylevel)
-    call SetUnitAbilityLevelSwapped('AOcr', GetEnumUnit(), udg_abilitylevel)
-    if ( Trig_HERO_Blooddancer_Illusions_summon_Func007Func006C() ) then
-        call UnitRemoveAbilityBJ('AOcr', GetEnumUnit())
-        // Unit Stats
-        call BlzSetUnitMaxHP(GetEnumUnit(), 2500)
-        call BlzSetUnitRealFieldBJ(GetEnumUnit(), UNIT_RF_HP, 2250.00)
-        call BlzSetUnitMaxMana(GetEnumUnit(), 500)
-        call BlzSetUnitRealFieldBJ(GetEnumUnit(), UNIT_RF_MANA, 500.00)
-        call BlzSetUnitArmor(GetEnumUnit(), 20.00)
-        call BlzSetUnitBaseDamage(GetEnumUnit(), 50, 0)
-        call BlzSetUnitDiceNumber(GetEnumUnit(), 2, 0)
-        call BlzSetUnitDiceSides(GetEnumUnit(), 9, 0)
-        call UnitAddAbilityBJ('A0AR', GetEnumUnit())
-        call SetUnitAbilityLevelSwapped('A0AR', GetEnumUnit(), 1)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_HERO_Blooddancer_Illusions_summon_Func007Func007C() ) then
-        // Unit Stats
-        call BlzSetUnitMaxHP(GetEnumUnit(), 3500)
-        call BlzSetUnitRealFieldBJ(GetEnumUnit(), UNIT_RF_HP, 3000.00)
-        call BlzSetUnitMaxMana(GetEnumUnit(), 600)
-        call BlzSetUnitRealFieldBJ(GetEnumUnit(), UNIT_RF_MANA, 600.00)
-        call BlzSetUnitArmor(GetEnumUnit(), 25.00)
-        call BlzSetUnitBaseDamage(GetEnumUnit(), 65, 0)
-        call BlzSetUnitDiceNumber(GetEnumUnit(), 3, 0)
-        call BlzSetUnitDiceSides(GetEnumUnit(), 10, 0)
-        call UnitAddAbilityBJ('A0AR', GetEnumUnit())
-        call SetUnitAbilityLevelSwapped('A0AR', GetEnumUnit(), 2)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_HERO_Blooddancer_Illusions_summon_Func007Func008C() ) then
-        // Unit Stats
-        call BlzSetUnitMaxHP(GetEnumUnit(), 4000)
-        call BlzSetUnitRealFieldBJ(GetEnumUnit(), UNIT_RF_HP, 4000.00)
-        call BlzSetUnitMaxMana(GetEnumUnit(), 750)
-        call BlzSetUnitRealFieldBJ(GetEnumUnit(), UNIT_RF_MANA, 750.00)
-        call BlzSetUnitArmor(GetEnumUnit(), 30.00)
-        call BlzSetUnitBaseDamage(GetEnumUnit(), 99, 0)
-        call BlzSetUnitDiceNumber(GetEnumUnit(), 3, 0)
-        call BlzSetUnitDiceSides(GetEnumUnit(), 14, 0)
-        call UnitAddAbilityBJ('A0AR', GetEnumUnit())
-        call SetUnitAbilityLevelSwapped('A0AR', GetEnumUnit(), 3)
-    else
-        call DoNothing()
-    endif
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_summon_Actions takes nothing returns nothing
-    local unit caster= GetSpellAbilityUnit()
-    local integer lvl= GetUnitAbilityLevelSwapped(GetSpellAbilityId(), caster)
-    local group illusions
-    // Event responses are not reliable after a wait: if this trigger fires again while this
-    // thread sleeps, the natives below return the NEWER event. Locals are per-thread, so the
-    // values are captured up front and the shared globals rebuilt from them after the wait.
-    call TriggerSleepAction(0.50)
-    set udg_temp_unit=caster
-    set udg_temp_player=GetOwningPlayer(caster)
-    set udg_abilitylevel=lvl
-    call SetUnitLifePercentBJ(caster, 10.00)
-    set illusions=GetUnitsOfPlayerAndTypeId(udg_temp_player, 'n02T')
-    call ForGroup(illusions, function Trig_HERO_Blooddancer_Illusions_summon_Func007A)
-    call DestroyGroup(illusions)
-    set caster=null
-    set illusions=null
-endfunction
 
-function InitTrig_HERO_Blooddancer_Illusions_summon takes nothing returns nothing
-    set gg_trg_HERO_Blooddancer_Illusions_summon=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Blooddancer_Illusions_summon, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Blooddancer_Illusions_summon, Condition(function Trig_HERO_Blooddancer_Illusions_summon_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Blooddancer_Illusions_summon, function Trig_HERO_Blooddancer_Illusions_summon_Actions)
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_sacrifice_Conditions takes nothing returns boolean
-    if ( not ( GetSpellAbilityId() == 'A07D' ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_sacrifice_Func005A takes nothing returns nothing
-    call SetUnitManaBJ(GetEnumUnit(), GetUnitStateSwap(UNIT_STATE_MAX_MANA, GetEnumUnit()))
-    call SetUnitLifeBJ(GetEnumUnit(), GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetEnumUnit()))
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_sacrifice_Func006A takes nothing returns nothing
-    call SetUnitManaBJ(GetEnumUnit(), GetUnitStateSwap(UNIT_STATE_MAX_MANA, GetEnumUnit()))
-    call SetUnitLifeBJ(GetEnumUnit(), GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetEnumUnit()))
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_sacrifice_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    call KillUnit(udg_temp_unit)
-    call ForGroupBJ(GetUnitsOfPlayerAndTypeId(udg_temp_player, 'O00J'), function Trig_HERO_Blooddancer_Illusions_sacrifice_Func005A)
-    call ForGroupBJ(GetUnitsOfPlayerAndTypeId(udg_temp_player, 'O00G'), function Trig_HERO_Blooddancer_Illusions_sacrifice_Func006A)
-endfunction
 
-function InitTrig_HERO_Blooddancer_Illusions_sacrifice takes nothing returns nothing
-    set gg_trg_HERO_Blooddancer_Illusions_sacrifice=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Blooddancer_Illusions_sacrifice, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Blooddancer_Illusions_sacrifice, Condition(function Trig_HERO_Blooddancer_Illusions_sacrifice_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Blooddancer_Illusions_sacrifice, function Trig_HERO_Blooddancer_Illusions_sacrifice_Actions)
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_die_Conditions takes nothing returns boolean
-    if ( not ( GetUnitTypeId(GetDyingUnit()) == 'n02T' ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_die_Func001Func003C takes nothing returns boolean
-    if ( not ( udg_mode_debugmode == true ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_die_Func001Func004Func001C takes nothing returns boolean
-    if ( not ( UnitId2StringBJ(GetUnitTypeId(GetKillingUnitBJ())) != "" ) ) then
-        return false
-    endif
-    if ( not ( GetOwningPlayer(GetKillingUnitBJ()) != GetOwningPlayer(GetDyingUnit()) ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_die_Func001Func004Func005A takes nothing returns nothing
-    call KillUnit(GetEnumUnit())
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_die_Func001Func004C takes nothing returns boolean
-    if ( not Trig_HERO_Blooddancer_Illusions_die_Func001Func004Func001C() ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_die_Func001C takes nothing returns boolean
-    if ( not ( false == true ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-function Trig_HERO_Blooddancer_Illusions_die_Actions takes nothing returns nothing
-    if ( Trig_HERO_Blooddancer_Illusions_die_Func001C() ) then
-        if ( Trig_HERO_Blooddancer_Illusions_die_Func001Func003C() ) then
-            call SoloFootsDisplayMessageToForce(GetPlayersAll(), ( "killer: " + GetPlayerName(ConvertedPlayer(udg_temp_playernumber)) ))
-            call SoloFootsDisplayMessageToForce(GetPlayersAll(), ( "killing unit type: " + UnitId2StringBJ(GetUnitTypeId(GetKillingUnitBJ())) ))
-            call SoloFootsDisplayMessageToForce(GetPlayersAll(), ( "hero of owner: " + GetUnitName(udg_herO[udg_temp_playernumber]) ))
-            call SoloFootsDisplayMessageToForce(GetPlayersAll(), ( "owner of dying unit: " + GetPlayerName(GetOwningPlayer(GetDyingUnit())) ))
-            call SoloFootsDisplayMessageToForce(GetPlayersAll(), ( "dying unit type:" + UnitId2StringBJ(GetUnitTypeId(GetDyingUnit())) ))
-            call SoloFootsDisplayMessageToForce(GetPlayersAll(), ( "dying unit lvl" + I2S(udg_temp_level) ))
-        else
-            call DoNothing()
-        endif
-        if ( Trig_HERO_Blooddancer_Illusions_die_Func001Func004C() ) then
-            set udg_temp_playernumber=GetConvertedPlayerId(GetOwningPlayer(GetDyingUnit()))
-            set udg_temp_player=GetOwningPlayer(GetDyingUnit())
-            call ForGroupBJ(GetUnitsOfPlayerAndTypeId(udg_temp_player, 'O00G'), function Trig_HERO_Blooddancer_Illusions_die_Func001Func004Func005A)
-            call SoloFootsDisplayMessageToForce(GetForceOfPlayer(udg_temp_player), "TRIGSTR_1764")
-            // xxxx
-        else
-            call DoNothing()
-        endif
-    else
-        call DoNothing()
-    endif
-endfunction
 
-function InitTrig_HERO_Blooddancer_Illusions_die takes nothing returns nothing
-    set gg_trg_HERO_Blooddancer_Illusions_die=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Blooddancer_Illusions_die, EVENT_PLAYER_UNIT_DEATH)
-    call TriggerAddCondition(gg_trg_HERO_Blooddancer_Illusions_die, Condition(function Trig_HERO_Blooddancer_Illusions_die_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Blooddancer_Illusions_die, function Trig_HERO_Blooddancer_Illusions_die_Actions)
-endfunction
-
-function Trig_HERO_Blooddancer_Illusions_Warhymn_Conditions takes nothing returns boolean
+function Trig_HERO_Shared_Warhymn_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A07C' ) ) then
         return false
     endif
     return true
 endfunction
 
-function Trig_HERO_Blooddancer_Illusions_Warhymn_Func006002003 takes nothing returns boolean
+function Trig_HERO_Shared_Warhymn_Func006002003 takes nothing returns boolean
     return ( IsUnitAlly(GetFilterUnit(), udg_temp_player) == true )
 endfunction
 
-function Trig_HERO_Blooddancer_Illusions_Warhymn_Func008Func001Func001C takes nothing returns boolean
+function Trig_HERO_Shared_Warhymn_Func008Func001Func001C takes nothing returns boolean
     if ( ( IsUnitType(GetEnumUnit(), UNIT_TYPE_STRUCTURE) == true ) ) then
         return true
     endif
@@ -31802,88 +31399,88 @@ function Trig_HERO_Blooddancer_Illusions_Warhymn_Func008Func001Func001C takes no
     return false
 endfunction
 
-function Trig_HERO_Blooddancer_Illusions_Warhymn_Func008Func001C takes nothing returns boolean
-    if ( not Trig_HERO_Blooddancer_Illusions_Warhymn_Func008Func001Func001C() ) then
+function Trig_HERO_Shared_Warhymn_Func008Func001C takes nothing returns boolean
+    if ( not Trig_HERO_Shared_Warhymn_Func008Func001Func001C() ) then
         return false
     endif
     return true
 endfunction
 
-function Trig_HERO_Blooddancer_Illusions_Warhymn_Func008A takes nothing returns nothing
-    if ( Trig_HERO_Blooddancer_Illusions_Warhymn_Func008Func001C() ) then
+function Trig_HERO_Shared_Warhymn_Func008A takes nothing returns nothing
+    if ( Trig_HERO_Shared_Warhymn_Func008Func001C() ) then
         call GroupRemoveUnitSimple(GetEnumUnit(), udg_temp_unitgroup)
     else
     endif
 endfunction
 
-function Trig_HERO_Blooddancer_Illusions_Warhymn_Func011C takes nothing returns boolean
+function Trig_HERO_Shared_Warhymn_Func011C takes nothing returns boolean
     if ( not ( udg_abilitylevel == 1 ) ) then
         return false
     endif
     return true
 endfunction
 
-function Trig_HERO_Blooddancer_Illusions_Warhymn_Func012C takes nothing returns boolean
+function Trig_HERO_Shared_Warhymn_Func012C takes nothing returns boolean
     if ( not ( udg_abilitylevel == 2 ) ) then
         return false
     endif
     return true
 endfunction
 
-function Trig_HERO_Blooddancer_Illusions_Warhymn_Func013C takes nothing returns boolean
+function Trig_HERO_Shared_Warhymn_Func013C takes nothing returns boolean
     if ( not ( udg_abilitylevel == 3 ) ) then
         return false
     endif
     return true
 endfunction
 
-function Trig_HERO_Blooddancer_Illusions_Warhymn_Func015A takes nothing returns nothing
+function Trig_HERO_Shared_Warhymn_Func015A takes nothing returns nothing
     call UnitAddAbilityBJ('A0GH', GetEnumUnit())
     call SetUnitAbilityLevelSwapped('A0GH', GetEnumUnit(), udg_abilitylevel)
     call IssueImmediateOrderBJ(GetEnumUnit(), "berserk")
     call UnitRemoveAbilityBJ('A0GH', GetEnumUnit())
 endfunction
 
-function Trig_HERO_Blooddancer_Illusions_Warhymn_Actions takes nothing returns nothing
+function Trig_HERO_Shared_Warhymn_Actions takes nothing returns nothing
     set udg_temp_unit=GetTriggerUnit()
     set udg_temp_player=GetOwningPlayer(udg_temp_unit)
     set udg_temp_point=GetUnitLoc(udg_temp_unit)
     set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
     set udg_temp_AoE=600.00
-    set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(udg_temp_AoE, udg_temp_point, Condition(function Trig_HERO_Blooddancer_Illusions_Warhymn_Func006002003))
+    set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(udg_temp_AoE, udg_temp_point, Condition(function Trig_HERO_Shared_Warhymn_Func006002003))
     call BlzStartUnitAbilityCooldown(udg_temp_unit, 'A07C', 20.00)
-    call ForGroupBJ(udg_temp_unitgroup, function Trig_HERO_Blooddancer_Illusions_Warhymn_Func008A)
+    call ForGroupBJ(udg_temp_unitgroup, function Trig_HERO_Shared_Warhymn_Func008A)
     call CreateNUnitsAtLoc(1, 'h01K', udg_temp_player, udg_temp_point, bj_UNIT_FACING)
     set udg_dummy=GetLastCreatedUnit()
-    if ( Trig_HERO_Blooddancer_Illusions_Warhymn_Func011C() ) then
+    if ( Trig_HERO_Shared_Warhymn_Func011C() ) then
         call UnitAddItemByIdSwapped('I01U', udg_dummy)
         call UnitUseItem(udg_dummy, GetItemOfTypeFromUnitBJ(udg_dummy, 'I01U'))
     else
         call DoNothing()
     endif
-    if ( Trig_HERO_Blooddancer_Illusions_Warhymn_Func012C() ) then
+    if ( Trig_HERO_Shared_Warhymn_Func012C() ) then
         call UnitAddItemByIdSwapped('I01T', udg_dummy)
         call UnitUseItem(udg_dummy, GetItemOfTypeFromUnitBJ(udg_dummy, 'I01T'))
     else
         call DoNothing()
     endif
-    if ( Trig_HERO_Blooddancer_Illusions_Warhymn_Func013C() ) then
+    if ( Trig_HERO_Shared_Warhymn_Func013C() ) then
         call UnitAddItemByIdSwapped('I01V', udg_dummy)
         call UnitUseItem(udg_dummy, GetItemOfTypeFromUnitBJ(udg_dummy, 'I01V'))
     else
         call DoNothing()
     endif
     call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy)
-    call ForGroupBJ(udg_temp_unitgroup, function Trig_HERO_Blooddancer_Illusions_Warhymn_Func015A)
+    call ForGroupBJ(udg_temp_unitgroup, function Trig_HERO_Shared_Warhymn_Func015A)
     call RemoveLocation(udg_temp_point)
     call DestroyGroup(udg_temp_unitgroup)
 endfunction
 
-function InitTrig_HERO_Blooddancer_Illusions_Warhymn takes nothing returns nothing
-    set gg_trg_HERO_Blooddancer_Illusions_Warhymn=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Blooddancer_Illusions_Warhymn, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Blooddancer_Illusions_Warhymn, Condition(function Trig_HERO_Blooddancer_Illusions_Warhymn_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Blooddancer_Illusions_Warhymn, function Trig_HERO_Blooddancer_Illusions_Warhymn_Actions)
+function InitTrig_HERO_Shared_Warhymn takes nothing returns nothing
+    set gg_trg_HERO_Shared_Warhymn=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Shared_Warhymn, EVENT_PLAYER_UNIT_SPELL_EFFECT)
+    call TriggerAddCondition(gg_trg_HERO_Shared_Warhymn, Condition(function Trig_HERO_Shared_Warhymn_Conditions))
+    call TriggerAddAction(gg_trg_HERO_Shared_Warhymn, function Trig_HERO_Shared_Warhymn_Actions)
 endfunction
 
 function Trig_HERO_BM_Illusion_Bounty_adjust_Conditions takes nothing returns boolean
@@ -43878,13 +43475,8 @@ function InitCustomTriggers takes nothing returns nothing
     call InitTrig_HERO_Architect_tower_heal()
     call InitTrig_UNIT_Clockwerk_Goblin_Kaboom()
     call InitTrig_HERO_Bill_Ulti()
-    call InitTrig_HERO_Blooddancer_Rejuvination()
-    call InitTrig_HERO_Blooddancer_Bloodrush_ON()
-    call InitTrig_HERO_Blooddancer_Bloodrush_periodic()
-    call InitTrig_HERO_Blooddancer_Illusions_summon()
-    call InitTrig_HERO_Blooddancer_Illusions_sacrifice()
-    call InitTrig_HERO_Blooddancer_Illusions_die()
-    call InitTrig_HERO_Blooddancer_Illusions_Warhymn()
+    call InitTrig_HERO_Shared_Rejuvenation()
+    call InitTrig_HERO_Shared_Warhymn()
     call InitTrig_HERO_BM_Illusion_Bounty_adjust()
     call InitTrig_HERO_Blademaster_Illusions()
     call InitTrig_HERO_Corruptor_Corruption_Mass_Curse()
@@ -46239,28 +45831,14 @@ endfunction
 
 //! shared overnight-hero-spells/InitTrig_HERO_Dark_Ranger_Mass_Charm.j
 
-//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002C.j
 
-//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002Func002Func002C.j
 
-//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004C.j
 
-//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002C.j
 
-//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002C.j
 
-//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002Func002C.j
 
-//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Actions.j
 
-function Trig_HERO_Blooddancer_Ancient_Ritual_Conditions takes nothing returns boolean
-    if ( not ( GetSpellAbilityId() == 'Az6a' ) ) then
-        return false
-    endif
-    return true
-endfunction
 
-//! shared overnight-hero-spells/InitTrig_HERO_Blooddancer_Ancient_Ritual.j
 
 //! shared overnight-hero-spells/AkamaDrainDamage.j
 
@@ -49086,940 +48664,58 @@ function TFP_InitTrig_FFDP_DarkPassage takes nothing returns nothing
     set t = null
 endfunction
 
-function TF_GatePointer takes nothing returns nothing
-    local integer h=GetPlayerId(GetTriggerPlayer())
-    call SaveReal(TF46_H,h,1,BlzGetTriggerPlayerMouseX())
-    call SaveReal(TF46_H,h,2,BlzGetTriggerPlayerMouseY())
-endfunction
 
-function TF45_Track takes unit u returns nothing
-    local player owner=GetOwningPlayer(u)
-    local integer pid=GetPlayerId(owner)
-    local trigger pointer
-    if GetUnitTypeId(u)=='HTf1' and not IsUnitIllusion(u) then
-        if pid < 12 and not HaveSavedHandle(TF46_H,pid,8) then
-            set pointer=CreateTrigger()
-            call TriggerRegisterPlayerEvent(pointer,owner,EVENT_PLAYER_MOUSE_MOVE)
-            call TriggerAddAction(pointer,function TF_GatePointer)
-            call SaveTriggerHandle(TF46_H,pid,8,pointer)
-            set pointer=null
-        endif
-        call GroupAddUnit(TF33_Heroes,u)
-    endif
-endfunction
 
-function TF45_GateClear takes unit u returns nothing
-    local integer h=GetHandleId(u)
-    local timer t=LoadTimerHandle(TF45_Gate,h,0)
-    if t!=null then
-        call DestroyEffect(LoadEffectHandle(TF45_Gate,h,1))
-        call DestroyEffect(LoadEffectHandle(TF45_Gate,h,2))
-        call DestroyEffect(LoadEffectHandle(TF45_Gate,h,3))
-        call FlushChildHashtable(TF45_Gate,GetHandleId(t))
-        call FlushChildHashtable(TF45_Gate,h)
-        call PauseTimer(t)
-        call DestroyTimer(t)
-    endif
-    set t=null
-endfunction
 
-function TF_GateInputEnd takes unit c returns nothing
-    local integer h=GetHandleId(c)
-    local trigger key=LoadTriggerHandle(TF46_H,h,2)
-    if key!=null then
-        call FlushChildHashtable(TF46_H,GetHandleId(key))
-        call DestroyTrigger(key)
-        call RemoveSavedHandle(TF46_H,h,2)
-    endif
-    set key=null
-endfunction
 
-function TF46_RevealEnd takes nothing returns nothing
-    local timer t=GetExpiredTimer()
-    local integer h=GetHandleId(t)
-    local unit c=LoadUnitHandle(TF46_H,h,0)
-    local group g=LoadGroupHandle(TF46_H,h,1)
-    local fogmodifier fog=LoadFogModifierHandle(TF46_H,h,2)
-    local unit u
-    loop
-        set u=FirstOfGroup(g)
-        exitwhen u==null
-        call GroupRemoveUnit(g,u)
-        call RemoveUnit(u)
-    endloop
-    call DestroyGroup(g)
-    call FogModifierStop(fog)
-    call DestroyFogModifier(fog)
-    call TF_GateInputEnd(c)    
-    call TF45_GateClear(c)
-    if GetUnitAbilityLevel(c,'ATfc')>0 then
-        call UnitRemoveAbility(c,'ATfc')
-        call BlzUnitHideAbility(c,'ATfb',false)
-    endif
-    call RemoveSavedHandle(TF46_H,GetHandleId(c),0)
-    call FlushChildHashtable(TF46_H,h)
-    call DestroyTimer(t)
-    set c=null
-    set g=null
-    set fog=null
-    set t=null
-    set u=null
-endfunction
 
-function TFP_TF_Alive takes unit u returns boolean
-    return u != null and GetUnitTypeId(u) != 0 and GetWidgetLife(u) > 0.405 and not IsUnitType(u, UNIT_TYPE_DEAD)
-endfunction
 
-function TF45_GateFinish takes nothing returns nothing
-    local unit u=LoadUnitHandle(TF45_Gate,GetHandleId(GetExpiredTimer()),0)
-    local integer h=GetHandleId(u)
-    local real x=LoadReal(TF45_Gate,h,5)
-    local real y=LoadReal(TF45_Gate,h,6)
-    call TF45_GateClear(u)
-    if TFP_TF_Alive(u) and GetUnitAbilityLevel(u,'ATfc')>0 then
-        if not IsTerrainPathable(x,y,PATHING_TYPE_WALKABILITY) then
-            call SetUnitPosition(u,x,y)
-            call DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\MassTeleport\\MassTeleportTarget.mdl",GetUnitX(u),GetUnitY(u)))
-            call UnitRemoveAbility(u,'ATfc')
-            call BlzUnitHideAbility(u,'ATfb',false)
-        else
-            call DisplayTextToPlayer(GetOwningPlayer(u),0.,0.,"Gate requires a walkable destination.")
-        endif
-    endif
-    set u=null
-endfunction
 
-function TF45_GateStart takes unit u, real x, real y returns nothing
-    local integer h=GetHandleId(u)
-    local timer t
-    local real dx=x-GetUnitX(u)
-    local real dy=y-GetUnitY(u)
-    local real distance=SquareRoot(dx*dx+dy*dy)
-    if GetUnitAbilityLevel(u,'ATfc')>0 and TFP_TF_Alive(u) and not HaveSavedHandle(TF45_Gate,h,0) then
-        if distance>5500. then
-            set x=GetUnitX(u)+5500.*dx/distance
-            set y=GetUnitY(u)+5500.*dy/distance
-        endif
-        call SaveReal(TF45_Gate,h,5,x)
-        call SaveReal(TF45_Gate,h,6,y)
-        set t=CreateTimer()
-        call SaveTimerHandle(TF45_Gate,h,0,t)
-        call SaveUnitHandle(TF45_Gate,GetHandleId(t),0,u)
-        call SaveEffectHandle(TF45_Gate,h,1,AddSpecialEffect("war3mapImported\\TFGateway.mdx",GetUnitX(u),GetUnitY(u)))
-        call SaveEffectHandle(TF45_Gate,h,2,AddSpecialEffect("war3mapImported\\TFGateway.mdx",x,y))
-        call SaveEffectHandle(TF45_Gate,h,3,AddSpecialEffectTarget("Abilities\\Spells\\Human\\MassTeleport\\MassTeleportCaster.mdl",u,"origin"))
-        call SetUnitAnimation(u,"spell")
-        call TimerStart(t,2./3.,false,function TF45_GateFinish)
-    endif
-    set t=null
-    set u=null
-endfunction
 
-function TF_GateKey takes nothing returns nothing
-    local integer h=GetHandleId(GetTriggeringTrigger())
-    local unit c=LoadUnitHandle(TF46_H,h,0)
-    local integer pointer=GetPlayerId(GetTriggerPlayer())
-    if HaveSavedReal(TF46_H,pointer,1) and TFP_TF_Alive(c) and IsUnitSelected(c,GetTriggerPlayer()) and GetUnitAbilityLevel(c,'ATfc')>0 and not HaveSavedHandle(TF45_Gate,GetHandleId(c),0) then
-        call TF45_GateStart(c,LoadReal(TF46_H,pointer,1),LoadReal(TF46_H,pointer,2))
-    endif
-    set c=null
-endfunction
 
-function TF_GateInputStart takes unit c returns nothing
-    local trigger key=CreateTrigger()
-    call BlzTriggerRegisterPlayerKeyEvent(key,GetOwningPlayer(c),OSKEY_V,0,true)
-    call TriggerAddAction(key,function TF_GateKey)
-    call SaveTriggerHandle(TF46_H,GetHandleId(c),2,key)
-    call SaveUnitHandle(TF46_H,GetHandleId(key),0,c)
-    set key=null
-endfunction
 
-function TFP_destiny___c takes nothing returns boolean
-    local unit c=GetTriggerUnit()
-    local unit u
-    local player p=GetOwningPlayer(c)
-    local integer rank=GetUnitAbilityLevel(c,'ATfb')
-    local real duration=10.
-    local rect bounds
-    local real x
-    local real y
-    local timer t
-    local integer h
-    local group g
-    local fogmodifier fog
-    if GetSpellAbilityId()=='ATfb' and not HaveSavedHandle(TF46_H,GetHandleId(c),0) then
-        call TF45_Track(c)
-        if rank==2 then
-            set duration=13.
-        elseif rank>=3 then
-            set duration=15.
-        endif
-        set bounds=GetWorldBounds()
-        set t=CreateTimer()
-        set h=GetHandleId(t)
-        set g=CreateGroup()
-        set fog=CreateFogModifierRect(p,FOG_OF_WAR_VISIBLE,bounds,true,false)
-        call FogModifierStart(fog)
-        set x=GetRectMinX(bounds)+900.
-        loop
-            exitwhen x>GetRectMaxX(bounds)+900.
-            set y=GetRectMinY(bounds)+900.
-            loop
-                exitwhen y>GetRectMaxY(bounds)+900.
-                set u=CreateUnit(p,'ht46',x,y,0.)
-                call GroupAddUnit(g,u)
-                set y=y+1800.
-            endloop
-            set x=x+1800.
-        endloop
-        call SaveUnitHandle(TF46_H,h,0,c)
-        call SaveGroupHandle(TF46_H,h,1,g)
-        call SaveFogModifierHandle(TF46_H,h,2,fog)
-        call SaveTimerHandle(TF46_H,GetHandleId(c),0,t)
-        call BlzUnitHideAbility(c,'ATfb',true)
-        call UnitAddAbility(c,'ATfc')
-        call TF_GateInputStart(c)
-        call TimerStart(t,duration,false,function TF46_RevealEnd)
-        call RemoveRect(bounds)
-    endif
-    set c=null
-    set u=null
-    set p=null
-    set bounds=null
-    set t=null
-    set g=null
-    set fog=null
-    return false
-endfunction
 
-function TFP_destiny___gateC takes nothing returns boolean
-    if GetSpellAbilityId()=='ATfc' then
-        call TF45_GateStart(GetTriggerUnit(),GetSpellTargetX(),GetSpellTargetY())
-    endif
-    return false
-endfunction
 
-function TFP_destiny___preloadSound takes nothing returns nothing
-        local sound s=CreateSound(TFP_destiny___GATE_SOUND, false, true, true, 12700, 12700, "")
-        if s != null then
-            call SetSoundVolume(s, 1)
-            call SetSoundPosition(s, 0., 0., 100.)
-            call StartSound(s)
-            call KillSoundWhenDone(s)
-        endif
-        call DestroyTimer(GetExpiredTimer())
-        set s=null
-    endfunction
 
-function TFP_s__Table___GTable__allocate takes nothing returns integer
- local integer this=TFP_si__Table___GTable_F
-    if (this!=0) then
-        set TFP_si__Table___GTable_F=TFP_si__Table___GTable_V[this]
-    else
-        set TFP_si__Table___GTable_I=TFP_si__Table___GTable_I+1
-        set this=TFP_si__Table___GTable_I
-    endif
-    if (this>8100) then
-        return 0
-    endif
 
-    set TFP_si__Table___GTable_type[this]=3
-    set TFP_si__Table___GTable_V[this]=-1
- return this
-endfunction
 
-function TFP_s__HandleTable__allocate takes nothing returns integer
- local integer this=TFP_s__Table___GTable__allocate()
- local integer kthis
-    if(this==0) then
-        return 0
-    endif
-    set TFP_si__Table___GTable_type[this]=6
-    set kthis=this
 
- return this
-endfunction
 
-function TFP_destiny___i takes nothing returns nothing
-        local trigger t=CreateTrigger()
-        local trigger gate=CreateTrigger()
-        call TriggerRegisterAnyUnitEventBJ(gate, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-        call TriggerAddCondition(gate, Condition(function TFP_destiny___gateC))
-        call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-        call TriggerAddCondition(t, Condition(function TFP_destiny___c))
-        call TimerStart(CreateTimer(), 0.01, false, function TFP_destiny___preloadSound)
-        set TFP_destiny___attachments=TFP_s__HandleTable__allocate()
-        set TFP_destiny___cdrTable=TFP_s__HandleTable__allocate()
-        set gate=null
-        set t=null
-    endfunction
-
-function TF33_Close takes unit c, real cooldown returns nothing
-    local integer h=GetHandleId(c)
-    local timer t=LoadTimerHandle(TF33_H,h,1)
-    if HaveSavedString(TF33_H,h,11) then
-        call BlzSetUnitWeaponStringField(c,UNIT_WEAPON_SF_ATTACK_PROJECTILE_ART,0,LoadStr(TF33_H,h,11))
-    endif
-    call UnitRemoveAbility(c,'ATf3')
-    call UnitRemoveAbility(c,'ATf4')
-    call UnitRemoveAbility(c,'ATf5')
-    call UnitRemoveAbility(c,'ATf6')
-    call UnitRemoveAbility(c,'ATf7')
-    call UnitRemoveAbility(c,'ATf8')
-    call ShowUnit(LoadUnitHandle(TF33_H,h,2),false)
-    call RemoveUnit(LoadUnitHandle(TF33_H,h,2))
-    call BlzUnitHideAbility(c,'ATf2',false)
-    if cooldown>0. then
-        call BlzStartUnitAbilityCooldown(c,'ATf2',cooldown)
-    endif
-    call FlushChildHashtable(TF33_H,GetHandleId(t))
-    call PauseTimer(t)
-    call DestroyTimer(t)
-    call FlushChildHashtable(TF33_H,h)
-    set t=null
-endfunction
-
-function TF33_Enemy takes unit c, unit v returns boolean
-    return TFP_TF_Alive(v) and IsUnitEnemy(v,GetOwningPlayer(c)) and not IsUnitType(v,UNIT_TYPE_STRUCTURE) and not IsUnitType(v,UNIT_TYPE_MAGIC_IMMUNE) and not BlzIsUnitInvulnerable(v)
-endfunction
 
 function TFP_DamageType_dealCodeDamage takes unit who, unit target, real damage, damagetype how returns nothing
     call UnitDamageTarget(who, target, damage, false, false, ATTACK_TYPE_NORMAL, how, null)
 endfunction
 
-function TFP_TF_CardDebuff takes unit caster, unit target, integer abilityId, integer rank, string order returns nothing
-    local unit dummy=CreateUnit(GetOwningPlayer(caster),TFP_tfConsts_CASTER_DUMMY_ID,GetUnitX(target),GetUnitY(target),0.)
-    call UnitAddAbility(dummy,abilityId)
-    call SetUnitAbilityLevel(dummy,abilityId,rank)
-    call IssueTargetOrder(dummy,order,target)
-    call UnitApplyTimedLife(dummy,'BTLF',2.)
-    set dummy=null
-endfunction
 
-function TF33_Impact takes unit c, unit v, integer color, integer rank, real multiplier returns nothing
-    local group g=CreateGroup()
-    local unit u
-    local real x=GetUnitX(v)
-    local real y=GetUnitY(v)
-    local boolean healed=false
-    local real heal=(30.+20.*rank)*multiplier
-    local sound healSound
-    local effect healFx
-    if color == 1 then
-        call TFP_DamageType_dealCodeDamage(c,v,(90.+60.*rank)*multiplier,DAMAGE_TYPE_MAGIC)
-        call DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Other\\Incinerate\\FireLordDeathExplode.mdl",x,y))
-        call GroupEnumUnitsInRange(g,x,y,250.,null)
-        loop
-            set u=FirstOfGroup(g)
-            exitwhen u == null
-            call GroupRemoveUnit(g,u)
-            if u != v and TF33_Enemy(c,u) then
-                call TFP_DamageType_dealCodeDamage(c,u,(45.+30.*rank)*multiplier,DAMAGE_TYPE_MAGIC)
-            endif
-        endloop
-    elseif color == 2 then
-        if multiplier > 1.0 then
-            call TFP_TF_CardDebuff(c,v,'ATgS',rank,"thunderbolt")
-        else
-            call TFP_TF_CardDebuff(c,v,'ATfa',rank,"thunderbolt")
-        endif
-        call TFP_DamageType_dealCodeDamage(c,v,(75.+50.*rank)*multiplier,DAMAGE_TYPE_MAGIC)
-        call DestroyEffect(AddSpecialEffectTarget(TFP_pickACard___GOLDFX,v,"origin"))
-    else
-        call TFP_DamageType_dealCodeDamage(c,v,(40.+40.*rank)*multiplier,DAMAGE_TYPE_MAGIC)
-        if TFP_TF_Alive(c) then
-            call GroupEnumUnitsInRange(g,GetUnitX(c),GetUnitY(c),300.,null)
-            loop
-                set u=FirstOfGroup(g)
-                exitwhen u == null
-                call GroupRemoveUnit(g,u)
-                if TFP_TF_Alive(u) and IsUnitAlly(u,GetOwningPlayer(c)) and not IsUnitType(u,UNIT_TYPE_STRUCTURE) and not IsUnitType(u,UNIT_TYPE_MECHANICAL) then
-                    if GetWidgetLife(u)<GetUnitState(u,UNIT_STATE_MAX_LIFE) then
-                        set healed=true
-                    endif
-                    if IsUnitType(u,UNIT_TYPE_HERO) then
-                        call SetWidgetLife(u,RMinBJ(GetUnitState(u,UNIT_STATE_MAX_LIFE),GetWidgetLife(u)+heal))
-                    else
-                        call SetWidgetLife(u,RMinBJ(GetUnitState(u,UNIT_STATE_MAX_LIFE),GetWidgetLife(u)+heal*.5))
-                    endif
-                endif
-            endloop
-            if healed then
-            set healSound=CreateSound("Spells\\Orianna\\Feedback\\Heal.wav",false,true,true,0,0,"SpellsEAX")
-            call SetSoundDuration(healSound,700)
-            call SetSoundChannel(healSound,0)
-            call SetSoundVolume(healSound,52)
-            call SetSoundDistances(healSound,300.,2400.)
-            call SetSoundDistanceCutoff(healSound,2600.)
-            call AttachSoundToUnit(healSound,c)
-            call StartSound(healSound)
-            call KillSoundWhenDone(healSound)
-                    set healFx=AddSpecialEffectTarget("Abilities\\Spells\\Orc\\HealingWave\\HealingWaveTarget.mdl",c,"origin")
-                    call BlzSetSpecialEffectColor(healFx,65,255,100)
-                    call BlzSetSpecialEffectScale(healFx,0.45)
-                    call DestroyEffect(healFx)
-            endif
-        endif
-    endif
-    call DestroyGroup(g)
-    set g=null
-    set u=null
-    set healSound=null
-    set healFx=null
-endfunction
 
-function TF33_Flight takes nothing returns nothing
-    local timer t=GetExpiredTimer()
-    local integer h=GetHandleId(t)
-    local unit c=LoadUnitHandle(TF33_H,h,0)
-    local unit v=LoadUnitHandle(TF33_H,h,1)
-    local unit orb=LoadUnitHandle(TF33_H,h,2)
-    local real dx=GetUnitX(v)-GetUnitX(orb)
-    local real dy=GetUnitY(v)-GetUnitY(orb)
-    local real distance=SquareRoot(dx*dx+dy*dy)
-    local real age=LoadReal(TF33_H,h,3)+.03
-    local boolean done=not TF33_Enemy(c,v) or GetUnitTypeId(c)==0 or age>=4.
-    if not done and distance<=33. then
-        call TF33_Impact(c,v,LoadInteger(TF33_H,h,4),LoadInteger(TF33_H,h,5),1.0)
-        set done=true
-    endif
-    if done then
-        call ShowUnit(orb,false)
-        call RemoveUnit(orb)
-        call FlushChildHashtable(TF33_H,h)
-        call PauseTimer(t)
-        call DestroyTimer(t)
-    else
-        call SetUnitFacing(orb,Atan2(dy,dx)*bj_RADTODEG)
-        call SetUnitX(orb,GetUnitX(orb)+33.*dx/distance)
-        call SetUnitY(orb,GetUnitY(orb)+33.*dy/distance)
-        call SetUnitFlyHeight(orb,GetUnitFlyHeight(v)+70.,0.)
-        call SaveReal(TF33_H,h,3,age)
-    endif
-    set t=null
-    set c=null
-    set v=null
-    set orb=null
-endfunction
 
-function TF33_Tint takes unit u, integer color returns nothing
-    if color == 1 then
-        call SetUnitVertexColor(u,255,45,45,255)
-    elseif color == 2 then
-        call SetUnitVertexColor(u,255,210,30,255)
-    else
-        call SetUnitVertexColor(u,70,159,255,255)
-    endif
-endfunction
 
-function TF33_Show takes unit c returns nothing
-    local integer h=GetHandleId(c)
-    local unit orb=LoadUnitHandle(TF33_H,h,2)
-    local integer ticks=LoadInteger(TF33_H,h,6)
-    local real pulse=0.
-    local real scale
-    if LoadBoolean(TF33_H,h,5) and ticks<8 then
-        set pulse=Sin(3.14159265*I2R(ticks)/8.)
-    endif
-    set scale=1.8*(1.+.08*pulse)
-    call SetUnitX(orb,GetUnitX(c))
-    call SetUnitY(orb,GetUnitY(c))
-    call SetUnitFlyHeight(orb,GetUnitFlyHeight(c)+250.+12.*pulse,0.)
-    call SetUnitScale(orb,scale,scale,scale)
-    call TF33_Tint(orb,LoadInteger(TF33_H,h,4))
-    set orb=null
-endfunction
 
-function TF33_SelectTick takes nothing returns nothing
-    local timer t=GetExpiredTimer()
-    local unit c=LoadUnitHandle(TF33_H,GetHandleId(t),0)
-    local integer h=GetHandleId(c)
-    local integer ticks=LoadInteger(TF33_H,h,6)+1
-    local integer color=LoadInteger(TF33_H,h,4)
-    if not TFP_TF_Alive(c) or GetUnitAbilityLevel(c,'ATf2')==0 or (LoadBoolean(TF33_H,h,5) and ticks>=200) then
-        call TF33_Close(c,0.)
-    else
-        call SaveInteger(TF33_H,h,6,ticks)
-        if not LoadBoolean(TF33_H,h,5) and ticks>=100 then
-            call TF33_Close(c,0.)
-            set c=null
-            set t=null
-            return
-        elseif not LoadBoolean(TF33_H,h,5) and ModuloInteger(ticks,12)==0 then
-            call UnitRemoveAbility(c,TFP_s__tfConsts_CARD_ID[color])
-            set color=ModuloInteger(color+1,3)
-            call SaveInteger(TF33_H,h,4,color)
-            call UnitAddAbility(c,TFP_s__tfConsts_CARD_ID[color])
-        endif
-        call TF33_Show(c)
-    endif
-    set c=null
-    set t=null
-endfunction
 
-function TF47_Lock takes unit c, integer color returns nothing
-    local integer h=GetHandleId(c)
-    local integer id
-    call UnitRemoveAbility(c,TFP_s__tfConsts_CARD_ID[LoadInteger(TF33_H,h,4)])
-    call SaveInteger(TF33_H,h,4,color)
-    call SaveBoolean(TF33_H,h,5,true)
-    call SaveInteger(TF33_H,h,6,0)
-    if color==0 then
-        set id='ATf6'
-    elseif color==1 then
-        set id='ATf7'
-    else
-        set id='ATf8'
-    endif
-    call SaveStr(TF33_H,h,11,BlzGetUnitWeaponStringField(c,UNIT_WEAPON_SF_ATTACK_PROJECTILE_ART,0))
-    if color==0 then
-        call BlzSetUnitWeaponStringField(c,UNIT_WEAPON_SF_ATTACK_PROJECTILE_ART,0,"war3mapImported\\TFAttackBlue.mdx")
-    elseif color==1 then
-        call BlzSetUnitWeaponStringField(c,UNIT_WEAPON_SF_ATTACK_PROJECTILE_ART,0,"war3mapImported\\TFAttackRed.mdx")
-    else
-        call BlzSetUnitWeaponStringField(c,UNIT_WEAPON_SF_ATTACK_PROJECTILE_ART,0,"war3mapImported\\TFAttackGold.mdx")
-    endif
-    call UnitAddAbility(c,id)
-    call SetUnitAbilityLevel(c,id,GetUnitAbilityLevel(c,'ATf2'))
-    call TF33_Show(c)
-endfunction
 
-function TF33_Cast takes nothing returns nothing
-    local unit c=GetTriggerUnit()
-    local unit v=GetSpellTargetUnit()
-    local integer id=GetSpellAbilityId()
-    local integer h=GetHandleId(c)
-    local integer color
-    local integer rank=GetUnitAbilityLevel(c,'ATf2')
-    local unit orb
-    local timer t
-    if id=='ATf2' and not HaveSavedHandle(TF33_H,h,1) then
-        set t=CreateTimer()
-        set orb=CreateUnit(GetOwningPlayer(c),'htf1',GetUnitX(c),GetUnitY(c),0.)
-        call SetUnitScale(orb,0.85,0.85,0.85)
-        call SaveTimerHandle(TF33_H,h,1,t)
-        call SaveUnitHandle(TF33_H,h,2,orb)
-        call SaveInteger(TF33_H,h,4,1)
-        call SaveUnitHandle(TF33_H,GetHandleId(t),0,c)
-        call BlzUnitHideAbility(c,'ATf2',true)
-        call BlzEndUnitAbilityCooldown(c,'ATf2')
-        call UnitAddAbility(c,'ATf4')
-        call TF33_Show(c)
-        call TimerStart(t,.05,true,function TF33_SelectTick)
-    elseif HaveSavedHandle(TF33_H,h,1) then
-        set color=LoadInteger(TF33_H,h,4)
-        if id==TFP_s__tfConsts_CARD_ID[color] and not LoadBoolean(TF33_H,h,5) then
-            call TF47_Lock(c,color)
-        elseif ((color==0 and id=='ATf6') or (color==1 and id=='ATf7') or (color==2 and id=='ATf8')) and LoadBoolean(TF33_H,h,5) and TF33_Enemy(c,v) then
-            set t=CreateTimer()
-            set orb=CreateUnit(GetOwningPlayer(c),'htz1',GetUnitX(c),GetUnitY(c),0.)
-            call SetUnitTimeScale(orb,0.9)
-            call SetUnitScale(orb,1.45,1.45,1.45)
-            call TF33_Tint(orb,color)
-            call SaveUnitHandle(TF33_H,GetHandleId(t),0,c)
-            call SaveUnitHandle(TF33_H,GetHandleId(t),1,v)
-            call SaveUnitHandle(TF33_H,GetHandleId(t),2,orb)
-            call SaveInteger(TF33_H,GetHandleId(t),4,color)
-            call SaveInteger(TF33_H,GetHandleId(t),5,rank)
-            call TimerStart(t,.03,true,function TF33_Flight)
-            call TF33_Close(c,9.)
-        endif
-    endif
-    set c=null
-    set v=null
-    set orb=null
-    set t=null
-endfunction
 
-function TF33_IncomeHero takes nothing returns nothing
-    local unit u=GetEnumUnit()
-    local integer h=GetHandleId(u)
-    if GetUnitTypeId(u)==0 or IsUnitIllusion(u) then
-        call GroupRemoveUnit(TF33_Heroes,u)
-        call FlushChildHashtable(TF33_G,h)
-    elseif TFP_TF_Alive(u) then
-        call SaveReal(TF33_G,h,1,RMinBJ(900.,LoadReal(TF33_G,h,1)+1.))
-    else
-        call FlushChildHashtable(TF33_G,h)
-    endif
-    set u=null
-endfunction
 
-function TF33_IncomeTick takes nothing returns nothing
-    call ForGroup(TF33_Heroes,function TF33_IncomeHero)
-endfunction
 
-function TF33_Learn takes nothing returns nothing
-    if GetLearnedSkill()=='ATfg' and not IsUnitIllusion(GetTriggerUnit()) then
-        call GroupAddUnit(TF33_Heroes,GetTriggerUnit())
-    endif
-endfunction
 
-function TF45_Death takes nothing returns nothing
-    local unit dead=GetTriggerUnit()
-    local unit killer=GetKillingUnit()
-    local integer h=GetHandleId(killer)
-    if IsUnitInGroup(dead,TF33_Heroes) then
-        call FlushChildHashtable(TF33_G,GetHandleId(dead))
-    endif
-    if killer!=null and IsUnitInGroup(killer,TF33_Heroes) and TFP_TF_Alive(killer) and IsUnitType(dead,UNIT_TYPE_HERO) and not IsUnitIllusion(dead) and IsUnitEnemy(dead,GetOwningPlayer(killer)) then
-        call SaveInteger(TF33_G,h,2,IMinBJ(5,LoadInteger(TF33_G,h,2)+1))
-    endif
-    set dead=null
-    set killer=null
-endfunction
 
-function TF45_Enter takes nothing returns nothing
-    call TF45_Track(GetTriggerUnit())
-endfunction
 
-function TF45_Existing takes nothing returns nothing
-    call TF45_Track(GetEnumUnit())
-endfunction
 
-function TF45_Odds takes unit u returns real
-    local integer h=GetHandleId(u)
-    return 50. + RMinBJ(10.,LoadReal(TF33_G,h,1)/90.) + 2.*I2R(IMinBJ(5,LoadInteger(TF33_G,h,2)))
-endfunction
 
-function TF45_ShareLoss takes player loser returns nothing
-    local force eligible=CreateForce()
-    local group g=CreateGroup()
-    local unit u
-    local player p
-    local integer i=0
-    local integer count=0
-    local integer remaining=50
-    local integer share
-    local integer start=GetRandomInt(0,11)
-    loop
-        exitwhen i>=12
-        set p=Player(i)
-        if p!=loser and IsPlayerEnemy(p,loser) and GetPlayerSlotState(p)==PLAYER_SLOT_STATE_PLAYING then
-            call GroupEnumUnitsOfPlayer(g,p,null)
-            loop
-                set u=FirstOfGroup(g)
-                exitwhen u==null
-                call GroupRemoveUnit(g,u)
-                if TFP_TF_Alive(u) and IsUnitType(u,UNIT_TYPE_HERO) and not IsUnitIllusion(u) then
-                    call ForceAddPlayer(eligible,p)
-                    set count=count+1
-                    call GroupClear(g)
-                endif
-            endloop
-        endif
-        set i=i+1
-    endloop
-    set i=0
-    loop
-        exitwhen i>=12 or count==0
-        set p=Player(ModuloInteger(start+i,12))
-        if IsPlayerInForce(p,eligible) then
-            set share=R2I(I2R(remaining)/I2R(count))
-            call SetPlayerState(p,PLAYER_STATE_RESOURCE_GOLD,GetPlayerState(p,PLAYER_STATE_RESOURCE_GOLD)+share)
-            call DisplayTextToPlayer(p,0.,0.,"|cffffcc00Loaded Dice: +"+I2S(share)+" gold from an enemy's lost roll.|r")
-            set remaining=remaining-share
-            set count=count-1
-        endif
-        set i=i+1
-    endloop
-    call DestroyGroup(g)
-    call DestroyForce(eligible)
-    set g=null
-    set eligible=null
-    set p=null
-    set u=null
-endfunction
 
-function TF45_Roll takes nothing returns nothing
-    local unit u=GetTriggerUnit()
-    local player p=GetOwningPlayer(u)
-    local integer gold=GetPlayerState(p,PLAYER_STATE_RESOURCE_GOLD)
-    local real odds=TF45_Odds(u)
-    if GetSpellAbilityId()=='ATfg' then
-        if gold<50 or IsUnitIllusion(u) or not TFP_TF_Alive(u) then
-            call BlzEndUnitAbilityCooldown(u,'ATfg')
-            call DisplayTextToPlayer(p,0.,0.,"Loaded Dice requires at least 50 gold.")
-        else
-            call BlzStartUnitAbilityCooldown(u,'ATfg',60.)
-            if GetRandomReal(0.,100.)<odds then
-                call SetPlayerState(p,PLAYER_STATE_RESOURCE_GOLD,gold+50)
-                call DisplayTextToPlayer(p,0.,0.,"|cffffcc00Loaded Dice: WIN +50 gold!|r ("+I2S(R2I(odds))+"% win chance)")
-            else
-                call SetPlayerState(p,PLAYER_STATE_RESOURCE_GOLD,gold-50)
-                call TF45_ShareLoss(p)
-                call DisplayTextToPlayer(p,0.,0.,"|cffff5555Loaded Dice: LOSS -50 gold.|r ("+I2S(R2I(odds))+"% win chance)")
-            endif
-        endif
-    endif
-    set u=null
-    set p=null
-endfunction
 
-function TF45_DiceInit takes nothing returns nothing
-    local trigger t=CreateTrigger()
-    local region r=CreateRegion()
-    local group g=CreateGroup()
-    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_DEATH)
-    call TriggerAddAction(t,function TF45_Death)
-    set t=CreateTrigger()
-    call RegionAddRect(r,bj_mapInitialPlayableArea)
-    call TriggerRegisterEnterRegion(t,r,null)
-    call TriggerAddAction(t,function TF45_Enter)
-    set t=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddAction(t,function TF45_Roll)
-    call GroupEnumUnitsInRect(g,bj_mapInitialPlayableArea,null)
-    call ForGroup(g,function TF45_Existing)
-    call DestroyGroup(g)
-    set g=null
-    set r=null
-    set t=null
-endfunction
 
-function TF_CardAttack takes nothing returns nothing
-    local unit c=GetEventDamageSource()
-    local unit v=GetTriggerUnit()
-    local integer h=GetHandleId(c)
-    local integer rank
-    local integer color
-    local real cost
-    if BlzGetEventIsAttack() and GetEventDamage()>0.0 and LoadBoolean(TF33_H,h,5) and TF33_Enemy(c,v) then
-        set rank=GetUnitAbilityLevel(c,'ATf2')
-        set color=LoadInteger(TF33_H,h,4)
-        set cost=50.+10.*rank
-        if GetUnitState(c,UNIT_STATE_MANA)>=cost then
-            call SetUnitState(c,UNIT_STATE_MANA,GetUnitState(c,UNIT_STATE_MANA)-cost)
-            call TF33_Close(c,9.)
-            call TF33_Impact(c,v,color,rank,1.2)
-        endif
-    endif
-    set c=null
-    set v=null
-endfunction
 
-function TF33_Init takes nothing returns nothing
-    local trigger t=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddAction(t,function TF33_Cast)
-    set t=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_DAMAGED)
-    call TriggerAddAction(t,function TF_CardAttack)
-    set t=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_HERO_SKILL)
-    call TriggerAddAction(t,function TF33_Learn)
-    call TimerStart(CreateTimer(),1.,true,function TF33_IncomeTick)
-    call TF45_DiceInit()
-    set t=null
-endfunction
 
-function TFP_pickACard___i takes nothing returns nothing
-    call TF33_Init()
-endfunction
 
-function TFP_tfConsts___i takes nothing returns nothing
-    set TFP_tfConsts_hiddenCard=TFP_s__HandleTable__allocate()
-    set TFP_s__tfConsts_CARD_ID[0]=TFP_tfConsts_BLUE_CARD_ID
-    set TFP_s__tfConsts_CARD_ID[1]=TFP_tfConsts_RED_CARD_ID
-    set TFP_s__tfConsts_CARD_ID[2]=TFP_tfConsts_GOLD_CARD_ID
-endfunction
 
-function TFP_s__wildCards___cardDat__allocate takes nothing returns integer
- local integer this=TFP_si__wildCards___cardDat_F
-    if (this!=0) then
-        set TFP_si__wildCards___cardDat_F=TFP_si__wildCards___cardDat_V[this]
-    else
-        set TFP_si__wildCards___cardDat_I=TFP_si__wildCards___cardDat_I+1
-        set this=TFP_si__wildCards___cardDat_I
-    endif
-    if (this>2729) then
-        return 0
-    endif
-    set TFP_s__wildCards___cardDat_cards[this]=(this-1)*3
-    set TFP_s__wildCards___cardDat_gradX[this]=(this-1)*3
-    set TFP_s__wildCards___cardDat_gradY[this]=(this-1)*3
-   set TFP_s__wildCards___cardDat_traveled[this]=0.
-    set TFP_si__wildCards___cardDat_V[this]=-1
- return this
-endfunction
 
-function TF45_LineHit takes real x, real y, real ax, real ay, real bx, real by returns boolean
-    local real dx=bx-ax
-    local real dy=by-ay
-    local real t=0.
-    if dx*dx+dy*dy>0. then
-        set t=RMaxBJ(0.,RMinBJ(1.,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)))
-    endif
-    set dx=x-ax-t*dx
-    set dy=y-ay-t*dy
-    return dx*dx+dy*dy<=TFP_wildCards___ENUM_RADIUS*TFP_wildCards___ENUM_RADIUS
-endfunction
 
-function TFP_s__wildCards___cardDat_deallocate takes integer this returns nothing
-    if this==null then
-        return
-    elseif (TFP_si__wildCards___cardDat_V[this]!=-1) then
-        return
-    endif
-    set TFP_si__wildCards___cardDat_V[this]=TFP_si__wildCards___cardDat_F
-    set TFP_si__wildCards___cardDat_F=this
-endfunction
 
-function TF_CardClip takes unit victim returns nothing
-    local effect cut=AddSpecialEffectTarget("Objects\\Spawnmodels\\Human\\HumanBlood\\HumanBloodFootman.mdl",victim,"chest")
-    local sound slice=CreateSound("war3mapImported\\TFCardSlice.wav",false,true,true,0,0,"SpellsEAX")
-    call BlzSetSpecialEffectScale(cut,0.38)
-    call BlzSetSpecialEffectAlpha(cut,108)
-    call BlzSetSpecialEffectTimeScale(cut,1.8)
-    call DestroyEffect(cut)
-    call SetSoundDuration(slice,105)
-    call SetSoundVolume(slice,62)
-    call SetSoundDistances(slice,250.,1100.)
-    call SetSoundPosition(slice,GetUnitX(victim),GetUnitY(victim),GetUnitFlyHeight(victim)+65.)
-    call StartSound(slice)
-    call KillSoundWhenDone(slice)
-    set cut=null
-    set slice=null
-endfunction
 
-function TFP_wildCards___p takes nothing returns nothing
-        local integer index=0
-        local integer tripleLooper
-        local integer tempDat
-        local real oldX
-        local real oldY
-        local real uX
-        local real uY
-        local unit FoG
-        loop
-            exitwhen index > TFP_wildCards___dbIndex
-            set tempDat=TFP_wildCards___datDB[index]
-            set tripleLooper=0
-            loop
-                exitwhen tripleLooper > 2
-                set oldX=GetUnitX(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+tripleLooper])
-                set oldY=GetUnitY(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+tripleLooper])
-                set uX=GetUnitX(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+tripleLooper]) + TFP_s___wildCards___cardDat_gradX[TFP_s__wildCards___cardDat_gradX[tempDat]+tripleLooper]
-                set uY=GetUnitY(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+tripleLooper]) + TFP_s___wildCards___cardDat_gradY[TFP_s__wildCards___cardDat_gradY[tempDat]+tripleLooper]
-                call SetUnitX(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+tripleLooper], uX)
-                call SetUnitY(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+tripleLooper], uY)
-                call GroupEnumUnitsInRange(TFP_wildCards___grp, (oldX+uX)*.5, (oldY+uY)*.5, TFP_wildCards___ENUM_RADIUS+TFP_wildCards___PROJECTILE_SPEED*TFP_tfConsts_FPS*.5, null)
-                loop
-                    set FoG=FirstOfGroup(TFP_wildCards___grp)
-                    exitwhen FoG == null
-                    if TF45_LineHit(GetUnitX(FoG),GetUnitY(FoG),oldX,oldY,uX,uY) and IsUnitEnemy(FoG, GetOwningPlayer(TFP_s__wildCards___cardDat_caster[tempDat])) and IsUnitType(FoG, UNIT_TYPE_DEAD) == false and IsUnitType(FoG, UNIT_TYPE_STRUCTURE) == false and not IsUnitType(FoG, UNIT_TYPE_MAGIC_IMMUNE) and IsUnitInGroup(FoG, TFP_s__wildCards___cardDat_struckUnits[tempDat]) == false then
-                        call TFP_DamageType_dealCodeDamage(TFP_s__wildCards___cardDat_caster[tempDat] , FoG , TFP_s__wildCards___cardDat_damage[tempDat] , DAMAGE_TYPE_MAGIC)
-                        call TF_CardClip(FoG)
-                        call GroupAddUnit(TFP_s__wildCards___cardDat_struckUnits[tempDat], FoG)
-                    endif
-                    call GroupRemoveUnit(TFP_wildCards___grp, FoG)
-                endloop
-                set tripleLooper=tripleLooper + 1
-            endloop
-            set TFP_s__wildCards___cardDat_traveled[tempDat]=TFP_s__wildCards___cardDat_traveled[tempDat] + TFP_wildCards___PROJECTILE_SPEED * TFP_tfConsts_FPS
-            if TFP_s__wildCards___cardDat_traveled[tempDat] >= TF46_ZRange[tempDat] then
-                call RemoveUnit(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]])
-                call RemoveUnit(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+1])
-                call RemoveUnit(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+2])
-                call DestroyGroup(TFP_s__wildCards___cardDat_struckUnits[tempDat])
-                call TFP_s__wildCards___cardDat_deallocate(tempDat)
-                set TFP_wildCards___datDB[index]=TFP_wildCards___datDB[TFP_wildCards___dbIndex]
-                set index=index - 1
-                set TFP_wildCards___dbIndex=TFP_wildCards___dbIndex - 1
-                if TFP_wildCards___dbIndex == - 1 then
-                    call PauseTimer(TFP_wildCards___time)
-                endif
-            endif
-            set index=index + 1
-        endloop
-    endfunction
 
-function TF_CardProjectile takes unit u, integer lane returns nothing
-    call SetUnitTimeScale(u,1.25)
-    call SetUnitScale(u,1.45,1.45,1.45)
-    if lane==0 then
-        call SetUnitVertexColor(u,70,159,255,255)
-    elseif lane==1 then
-        call SetUnitVertexColor(u,255,81,99,255)
-    else
-        call SetUnitVertexColor(u,255,213,74,255)
-    endif
-endfunction
 
-function TFP_wildCards___c takes nothing returns boolean
-        local integer tempDat
-        local integer ridiculousUseOfStruct
-        local player owner
-        local unit tU
-        local real tX
-        local real tY
-        local real tUX
-        local real tUY
-        local real angle
-        local timer cdrClock
-        if GetSpellAbilityId() == TFP_tfConsts_WILD_CARDS_ID then
-            set tU=GetTriggerUnit()
-            set owner=GetOwningPlayer(tU)
-            set tX=GetSpellTargetX()
-            set tY=GetSpellTargetY()
-            set tUX=GetUnitX(tU)
-            set tUY=GetUnitY(tU)
-            set angle=Atan2(tY - tUY, tX - tUX)
-            set tempDat=TFP_s__wildCards___cardDat__allocate()
-            set TF46_ZRange[tempDat]=1400.+50.*I2R(GetUnitAbilityLevel(tU,'ATf1'))
-            set TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]]=CreateUnit(owner, 'htz1', 0., 0., ( angle - TFP_wildCards___OFFSET_ANGLE ) * bj_RADTODEG)
-            set TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+1]=CreateUnit(owner, 'htz1', 0., 0., angle * bj_RADTODEG)
-            set TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+2]=CreateUnit(owner, 'htz1', 0., 0., ( angle + TFP_wildCards___OFFSET_ANGLE ) * bj_RADTODEG)
-            call TF_CardProjectile(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]],0)
-            call TF_CardProjectile(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+1],1)
-            call TF_CardProjectile(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+2],2)
-            call SetUnitX(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]], tUX)
-            call SetUnitX(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+1], tUX)
-            call SetUnitX(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+2], tUX)
-            call SetUnitY(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]], tUY)
-            call SetUnitY(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+1], tUY)
-            call SetUnitY(TFP_s___wildCards___cardDat_cards[TFP_s__wildCards___cardDat_cards[tempDat]+2], tUY)
-            set TFP_s___wildCards___cardDat_gradX[TFP_s__wildCards___cardDat_gradX[tempDat]]=TFP_wildCards___PROJECTILE_SPEED * TFP_tfConsts_FPS * Cos(angle - TFP_wildCards___OFFSET_ANGLE)
-            set TFP_s___wildCards___cardDat_gradX[TFP_s__wildCards___cardDat_gradX[tempDat]+1]=TFP_wildCards___PROJECTILE_SPEED * TFP_tfConsts_FPS * Cos(angle)
-            set TFP_s___wildCards___cardDat_gradX[TFP_s__wildCards___cardDat_gradX[tempDat]+2]=TFP_wildCards___PROJECTILE_SPEED * TFP_tfConsts_FPS * Cos(angle + TFP_wildCards___OFFSET_ANGLE)
-            set TFP_s___wildCards___cardDat_gradY[TFP_s__wildCards___cardDat_gradY[tempDat]]=TFP_wildCards___PROJECTILE_SPEED * TFP_tfConsts_FPS * Sin(angle - TFP_wildCards___OFFSET_ANGLE)
-            set TFP_s___wildCards___cardDat_gradY[TFP_s__wildCards___cardDat_gradY[tempDat]+1]=TFP_wildCards___PROJECTILE_SPEED * TFP_tfConsts_FPS * Sin(angle)
-            set TFP_s___wildCards___cardDat_gradY[TFP_s__wildCards___cardDat_gradY[tempDat]+2]=TFP_wildCards___PROJECTILE_SPEED * TFP_tfConsts_FPS * Sin(angle + TFP_wildCards___OFFSET_ANGLE)
-            set TFP_s__wildCards___cardDat_struckUnits[tempDat]=CreateGroup()
-            set TFP_s__wildCards___cardDat_caster[tempDat]=tU
-            set TFP_s__wildCards___cardDat_damage[tempDat]=TFP_WildDamage[GetUnitAbilityLevel(tU, TFP_tfConsts_WILD_CARDS_ID)]
-            set TFP_wildCards___dbIndex=TFP_wildCards___dbIndex + 1
-            set TFP_wildCards___datDB[TFP_wildCards___dbIndex]=tempDat
-            if TFP_wildCards___dbIndex == 0 then
-                call TimerStart(TFP_wildCards___time, TFP_tfConsts_FPS, true, function TFP_wildCards___p)
-            endif
 
-            set tU=null
-        endif
-        return false
-    endfunction
 
-function TFP_wildCards___i takes nothing returns nothing
-        local trigger t=CreateTrigger()
-        call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-        call TriggerAddCondition(t, Condition(function TFP_wildCards___c))
-        set TFP_wildCards___cdrTable=TFP_s__HandleTable__allocate()
-        set t=null
-        set TFP_WildDamage[1] = 90.0
-    set TFP_WildDamage[2] = 175.0
-    set TFP_WildDamage[3] = 225.0
-    set TFP_WildDamage[4] = 300.0
-    set TFP_WildDamage[5] = 400.0
-    set TFP_WildDamage[6] = 550.0
-endfunction
-
-function TFP_Init takes nothing returns nothing
-    call TFP_tfConsts___i()
-    call TFP_wildCards___i()
-    call TFP_pickACard___i()
-    call TFP_destiny___i()
-    call TFP_InitTrig_FFDP_DarkPassage()
-endfunction
 
 function FF_DebugHeroReady takes unit u returns nothing
     if not udg_mode_debugmode or u == null or GetUnitTypeId(u) == 0 or not IsUnitType(u, UNIT_TYPE_HERO) or GetPlayerId(GetOwningPlayer(u)) >= 12 then
@@ -50560,7 +49256,6 @@ call ExecuteFunc("TimerUtils___init")
     call InitCustomTriggers()
     call InitAkamaDrain()
     call AKV_Init()
-    call InitTrig_HERO_Blooddancer_Ancient_Ritual()
     call InitTrig_HERO_Chaos_Bark()
     call InitTrig_HERO_Dark_Ranger_Mass_Charm()
     call InitTrig_Fire_Wall_notused()
@@ -50576,7 +49271,7 @@ call ExecuteFunc("TimerUtils___init")
     call GPS_Init()
     call GTW_Init()
     call DPS_Init()
-    call TFP_Init()
+    call TFP_InitTrig_FFDP_DarkPassage()
     call FF_CompactHeroTooltips_Init()
     call SpellKeysInit(BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI,0))
 endfunction
@@ -51169,358 +49864,4 @@ call ExecuteFunc("s__WorldBounds_WorldBounds___WorldBoundInit___onInit")
 
 
     call ExecuteFunc("s__Missiles___Pool_onInit")
-endfunction
-
-function TFP_s__pickACard___dummyCardDat_deallocate takes integer this returns nothing
-    if this==null then
-        return
-    elseif (TFP_si__pickACard___dummyCardDat_V[this]!=-1) then
-        return
-    endif
-    set TFP_si__pickACard___dummyCardDat_V[this]=TFP_si__pickACard___dummyCardDat_F
-    set TFP_si__pickACard___dummyCardDat_F=this
-endfunction
-
-function TFP_pickACard___dummyP takes nothing returns nothing
-        local integer index=0
-        local integer tempDat
-        loop
-            exitwhen index > TFP_pickACard___dummyDBIndex
-            set tempDat=TFP_pickACard___dummyDB[index]
-            if GetUnitAbilityLevel(TFP_s__pickACard___dummyCardDat_fate[tempDat], TFP_s__tfConsts_CARD_ID[TFP_tfConsts_BLUE_CARD]) > 0 or GetUnitAbilityLevel(TFP_s__pickACard___dummyCardDat_fate[tempDat], 'ATf6') > 0 then
-                call BlzSetSpecialEffectColor(TFP_s__pickACard___dummyCardDat_dummy[tempDat], 80, 80, 255)
-            elseif GetUnitAbilityLevel(TFP_s__pickACard___dummyCardDat_fate[tempDat], TFP_s__tfConsts_CARD_ID[TFP_tfConsts_RED_CARD]) > 0 or GetUnitAbilityLevel(TFP_s__pickACard___dummyCardDat_fate[tempDat], 'ATf7') > 0 then
-                call BlzSetSpecialEffectColor(TFP_s__pickACard___dummyCardDat_dummy[tempDat], 255, 55, 55)
-            elseif GetUnitAbilityLevel(TFP_s__pickACard___dummyCardDat_fate[tempDat], TFP_s__tfConsts_CARD_ID[TFP_tfConsts_GOLD_CARD]) > 0 or GetUnitAbilityLevel(TFP_s__pickACard___dummyCardDat_fate[tempDat], 'ATf8') > 0 then
-                call BlzSetSpecialEffectColor(TFP_s__pickACard___dummyCardDat_dummy[tempDat], 255, 245, 55)
-            else
-                call BlzSetSpecialEffectAlpha(TFP_s__pickACard___dummyCardDat_dummy[tempDat], 0)
-                call DestroyEffect(TFP_s__pickACard___dummyCardDat_dummy[tempDat])
-                set TFP_s__pickACard___dummyCardDat_dummy[tempDat]=null
-                set TFP_s__pickACard___dummyCardDat_fate[tempDat]=null
-                call TFP_s__pickACard___dummyCardDat_deallocate(tempDat)
-                set TFP_pickACard___dummyDB[index]=TFP_pickACard___dummyDB[TFP_pickACard___dummyDBIndex]
-                set TFP_pickACard___dummyDBIndex=TFP_pickACard___dummyDBIndex - 1
-                set index=index - 1
-                if TFP_pickACard___dummyDBIndex == - 1 then
-                    call PauseTimer(TFP_pickACard___dummyClock)
-                endif
-            endif
-            set index=index + 1
-        endloop
-    endfunction
-
-function TFP_s__destiny___destinyDat__allocate takes nothing returns integer
- local integer this=TFP_si__destiny___destinyDat_F
-    if (this!=0) then
-        set TFP_si__destiny___destinyDat_F=TFP_si__destiny___destinyDat_V[this]
-    else
-        set TFP_si__destiny___destinyDat_I=TFP_si__destiny___destinyDat_I+1
-        set this=TFP_si__destiny___destinyDat_I
-    endif
-    if (this>8190) then
-        return 0
-    endif
-
-   set TFP_s__destiny___destinyDat_elapsedTime[this]=0.
-    set TFP_si__destiny___destinyDat_V[this]=-1
- return this
-endfunction
-
-function TFP_s__pickACard___pickDat_deallocate takes integer this returns nothing
-    if this==null then
-        return
-    elseif (TFP_si__pickACard___pickDat_V[this]!=-1) then
-        return
-    endif
-    set TFP_si__pickACard___pickDat_V[this]=TFP_si__pickACard___pickDat_F
-    set TFP_si__pickACard___pickDat_F=this
-endfunction
-
-function TFP_s__destiny___target_deallocate takes integer this returns nothing
-    if this==null then
-        return
-    elseif (TFP_si__destiny___target_V[this]!=-1) then
-        return
-    endif
-    set TFP_si__destiny___target_V[this]=TFP_si__destiny___target_F
-    set TFP_si__destiny___target_F=this
-endfunction
-
-function TFP_pickACard___secondC takes nothing returns boolean
-    local integer id=GetSpellAbilityId()
-    local unit caster=GetTriggerUnit()
-    local unit target=GetSpellTargetUnit()
-    local unit u
-    local group g
-    local integer d
-    local integer rank
-    if (id==TFP_tfConsts_BLUE_CARD_ID or id==TFP_tfConsts_RED_CARD_ID or id==TFP_tfConsts_GOLD_CARD_ID) and HaveSavedInteger(TFP_Table___ht,TFP_pickACard___fromFate,GetHandleId(caster)) then
-        set d=LoadInteger(TFP_Table___ht,TFP_pickACard___fromFate,GetHandleId(caster))
-        if not TFP_TF_CardLocked[d] and not TFP_s__pickACard___pickDat_thrown[d] and TFP_TF_Alive(caster) then
-            set TFP_TF_CardLocked[d]=true
-            set TFP_s__pickACard___pickDat_elapsedTime[d]=0.
-            if id==TFP_tfConsts_BLUE_CARD_ID then
-                set TFP_TF_LockedThrow[d]='ATf6'
-            elseif id==TFP_tfConsts_RED_CARD_ID then
-                set TFP_TF_LockedThrow[d]='ATf7'
-            else
-                set TFP_TF_LockedThrow[d]='ATf8'
-            endif
-            call UnitRemoveAbility(caster,TFP_tfConsts_BLUE_CARD_ID)
-            call UnitRemoveAbility(caster,TFP_tfConsts_RED_CARD_ID)
-            call UnitRemoveAbility(caster,TFP_tfConsts_GOLD_CARD_ID)
-            call UnitAddAbility(caster,TFP_TF_LockedThrow[d])
-        endif
-    elseif (id=='ATf6' or id=='ATf7' or id=='ATf8') and HaveSavedInteger(TFP_Table___ht,TFP_pickACard___fromFate,GetHandleId(caster)) then
-        set d=LoadInteger(TFP_Table___ht,TFP_pickACard___fromFate,GetHandleId(caster))
-        set rank=TFP_s__pickACard___pickDat_revertAbilityLevel[d]
-        if TFP_TF_CardLocked[d] and id==TFP_TF_LockedThrow[d] and not TFP_s__pickACard___pickDat_thrown[d] and TFP_TF_Alive(caster) and TFP_TF_Alive(target) and IsUnitEnemy(target,GetOwningPlayer(caster)) and not IsUnitType(target,UNIT_TYPE_STRUCTURE) and not IsUnitType(target,UNIT_TYPE_MAGIC_IMMUNE) and not BlzIsUnitInvulnerable(target) then
-            set TFP_s__pickACard___pickDat_thrown[d]=true
-            if id=='ATf6' then
-                call TFP_DamageType_dealCodeDamage(caster,target,20.+20.*rank,DAMAGE_TYPE_MAGIC)
-                call SetUnitState(caster,UNIT_STATE_MANA,RMinBJ(GetUnitState(caster,UNIT_STATE_MAX_MANA),GetUnitState(caster,UNIT_STATE_MANA)+40.+20.*rank))
-                call DestroyEffect(AddSpecialEffectTarget(TFP_pickACard___BLUEFX,target,"origin"))
-            elseif id=='ATf7' then
-                set g=CreateGroup()
-                call GroupEnumUnitsInRange(g,GetUnitX(target),GetUnitY(target),TFP_pickACard___RED_CARD_ENUM_RANGE,null)
-                loop
-                    set u=FirstOfGroup(g)
-                    exitwhen u==null
-                    call GroupRemoveUnit(g,u)
-                    if TFP_TF_Alive(u) and IsUnitEnemy(u,GetOwningPlayer(caster)) and not IsUnitType(u,UNIT_TYPE_STRUCTURE) and not IsUnitType(u,UNIT_TYPE_MAGIC_IMMUNE) and not BlzIsUnitInvulnerable(u) then
-                        call TFP_TF_CardDebuff(caster,u,TFP_tfConsts_DUMMY_SLOW_ID,rank,"slow")
-                        call TFP_DamageType_dealCodeDamage(caster,u,15.+15.*rank,DAMAGE_TYPE_MAGIC)
-                    endif
-                endloop
-                call DestroyGroup(g)
-                set g=null
-                call DestroyEffect(AddSpecialEffectTarget(TFP_pickACard___REDFX,target,"origin"))
-            else
-                call TFP_TF_CardDebuff(caster,target,TFP_tfConsts_DUMMY_STUN_ID,rank,"thunderbolt")
-                call TFP_DamageType_dealCodeDamage(caster,target,7.5+7.5*rank,DAMAGE_TYPE_MAGIC)
-                call DestroyEffect(AddSpecialEffectTarget(TFP_pickACard___GOLDFX,target,"origin"))
-            endif
-        endif
-    endif
-    set caster=null
-    set target=null
-    return false
-endfunction
-
-function TFP_s__pickACard___dummyCardDat__allocate takes nothing returns integer
- local integer this=TFP_si__pickACard___dummyCardDat_F
-    if (this!=0) then
-        set TFP_si__pickACard___dummyCardDat_F=TFP_si__pickACard___dummyCardDat_V[this]
-    else
-        set TFP_si__pickACard___dummyCardDat_I=TFP_si__pickACard___dummyCardDat_I+1
-        set this=TFP_si__pickACard___dummyCardDat_I
-    endif
-    if (this>8190) then
-        return 0
-    endif
-
-    set TFP_si__pickACard___dummyCardDat_V[this]=-1
- return this
-endfunction
-
-function TFP_destiny___move takes nothing returns nothing
-        local unit enum=GetEnumUnit()
-        local integer tempDat=(LoadInteger(TFP_Table___ht, ((TFP_destiny___attachments)), GetHandleId((enum)))) // INLINED!!
-        call SetUnitX(enum, GetUnitX(TFP_s__destiny___target_who[tempDat]))
-        call SetUnitY(enum, GetUnitY(TFP_s__destiny___target_who[tempDat]))
-        set enum=null
-    endfunction
-
-function TFP_s__pickACard___pickDat__allocate takes nothing returns integer
- local integer this=TFP_si__pickACard___pickDat_F
-    if (this!=0) then
-        set TFP_si__pickACard___pickDat_F=TFP_si__pickACard___pickDat_V[this]
-    else
-        set TFP_si__pickACard___pickDat_I=TFP_si__pickACard___pickDat_I+1
-        set this=TFP_si__pickACard___pickDat_I
-    endif
-    if (this>8190) then
-        return 0
-    endif
-
-   set TFP_s__pickACard___pickDat_locked[this]=false
-   set TFP_s__pickACard___pickDat_thrown[this]=false
-   set TFP_TF_CardLocked[this]=false
-   set TFP_TF_LockedThrow[this]=0
-    set TFP_si__pickACard___pickDat_V[this]=-1
- return this
-endfunction
-
-function TFP_s__destiny___target__allocate takes nothing returns integer
- local integer this=TFP_si__destiny___target_F
-    if (this!=0) then
-        set TFP_si__destiny___target_F=TFP_si__destiny___target_V[this]
-    else
-        set TFP_si__destiny___target_I=TFP_si__destiny___target_I+1
-        set this=TFP_si__destiny___target_I
-    endif
-    if (this>8190) then
-        return 0
-    endif
-
-    set TFP_si__destiny___target_V[this]=-1
- return this
-endfunction
-
-function TFP_pickACard___p takes nothing returns nothing
-    local timer time=GetExpiredTimer()
-    local integer d=LoadInteger(TFP_Table___ht,TFP_pickACard___fromTimer,GetHandleId(time))
-    local unit caster=TFP_s__pickACard___pickDat_fate[d]
-    local integer color=LoadInteger(TFP_Table___ht,TFP_tfConsts_hiddenCard,GetHandleId(caster))
-    set TFP_s__pickACard___pickDat_elapsedTime[d]=TFP_s__pickACard___pickDat_elapsedTime[d]+TFP_pickACard___CARD_CYCLE_PERIOD
-    if TFP_s__pickACard___pickDat_thrown[d] or not TFP_TF_Alive(caster) or TFP_s__pickACard___pickDat_elapsedTime[d]>=TFP_pickACard___CYCLE_MAX_DURATION then
-        call UnitRemoveAbility(caster,TFP_tfConsts_BLUE_CARD_ID)
-        call UnitRemoveAbility(caster,TFP_tfConsts_RED_CARD_ID)
-        call UnitRemoveAbility(caster,TFP_tfConsts_GOLD_CARD_ID)
-        call UnitRemoveAbility(caster,'ATf6')
-        call UnitRemoveAbility(caster,'ATf7')
-        call UnitRemoveAbility(caster,'ATf8')
-        set TFP_TF_CardLocked[d]=false
-        set TFP_TF_LockedThrow[d]=0
-        call BlzUnitHideAbility(caster,TFP_tfConsts_PICK_A_CARD_ID,false)
-        call BlzStartUnitAbilityCooldown(caster,TFP_tfConsts_PICK_A_CARD_ID,6.)
-        call RemoveSavedInteger(TFP_Table___ht,TFP_pickACard___fromFate,GetHandleId(caster))
-        call RemoveSavedInteger(TFP_Table___ht,TFP_pickACard___fromTimer,GetHandleId(time))
-        set TFP_s__pickACard___pickDat_fate[d]=null
-        call TFP_s__pickACard___pickDat_deallocate(d)
-        call DestroyTimer(time)
-    elseif not TFP_TF_CardLocked[d] then
-        call UnitRemoveAbility(caster,TFP_s__tfConsts_CARD_ID[color])
-        set color=ModuloInteger(color+1,3)
-        call UnitAddAbility(caster,TFP_s__tfConsts_CARD_ID[color])
-        call SaveInteger(TFP_Table___ht,TFP_tfConsts_hiddenCard,GetHandleId(caster),color)
-    endif
-    set time=null
-    set caster=null
-endfunction
-
-function TFP_pickACard___c takes nothing returns boolean
-        local integer tempDat
-        local integer tempDCDat
-        local timer time
-        if GetSpellAbilityId() == TFP_tfConsts_PICK_A_CARD_ID and not HaveSavedInteger(TFP_Table___ht,TFP_pickACard___fromFate,GetHandleId(GetTriggerUnit())) then
-            //store all data in struct instance
-            set tempDat=TFP_s__pickACard___pickDat__allocate()
-            set TFP_s__pickACard___pickDat_fate[tempDat]=GetTriggerUnit()
-            set TFP_s__pickACard___pickDat_revertAbilityLevel[tempDat]=GetUnitAbilityLevel(TFP_s__pickACard___pickDat_fate[tempDat], TFP_tfConsts_PICK_A_CARD_ID)
-            set TFP_s__pickACard___pickDat_elapsedTime[tempDat]=0.
-            //make the ability unavailable
-            call BlzUnitHideAbility(TFP_s__pickACard___pickDat_fate[tempDat], TFP_tfConsts_PICK_A_CARD_ID, true)
-            //add the proper ability depending on the current value stored in the table
-            call UnitAddAbility(TFP_s__pickACard___pickDat_fate[tempDat], TFP_s__tfConsts_CARD_ID[(LoadInteger(TFP_Table___ht, ((TFP_tfConsts_hiddenCard)), GetHandleId((TFP_s__pickACard___pickDat_fate[tempDat]))))]) // INLINED!!
-            //create new timer, because sharing a periodic timer with a card cycle period between 0.3 and 0.7 seconds will not only look poor,
-            //but potentially cause problems for TF vs TF situations.
-                //begin counting towards the duration. After picking a card, this same duration will be kept, and after the max is reached,
-                //or the card is thrown, the ability will reset to the original ability.
-            set time=CreateTimer()
-            call SaveInteger(TFP_Table___ht, ((TFP_pickACard___fromTimer)), GetHandleId((time)), ( tempDat)) // INLINED!!
-            call SaveInteger(TFP_Table___ht, ((TFP_pickACard___fromFate)), GetHandleId((TFP_s__pickACard___pickDat_fate[tempDat])), ( tempDat)) // INLINED!!
-            call TimerStart(time, TFP_pickACard___CARD_CYCLE_PERIOD, true, function TFP_pickACard___p)
-            //create the dummy card and give it the proper color. we need to attach it to a different, more smooth timer. This one will be stack based.
-            set tempDCDat=TFP_s__pickACard___dummyCardDat__allocate()
-            set TFP_s__pickACard___dummyCardDat_fate[tempDCDat]=TFP_s__pickACard___pickDat_fate[tempDat]
-            set TFP_s__pickACard___dummyCardDat_dummy[tempDCDat]=AddSpecialEffectTarget("war3mapImported\\TFPickedCard.mdx", TFP_s__pickACard___pickDat_fate[tempDat], "origin")
-            set TFP_pickACard___dummyDBIndex=TFP_pickACard___dummyDBIndex + 1
-            set TFP_pickACard___dummyDB[TFP_pickACard___dummyDBIndex]=tempDCDat
-            if TFP_pickACard___dummyDBIndex == 0 then
-                call TimerStart(TFP_pickACard___dummyClock, TFP_tfConsts_FPS, true, function TFP_pickACard___dummyP)
-            endif
-            set time=null
-        endif
-        return false
-    endfunction
-
-function TFP_s__destiny___destinyDat_deallocate takes integer this returns nothing
-    if this==null then
-        return
-    elseif (TFP_si__destiny___destinyDat_V[this]!=-1) then
-        return
-    endif
-    set TFP_si__destiny___destinyDat_V[this]=TFP_si__destiny___destinyDat_F
-    set TFP_si__destiny___destinyDat_F=this
-endfunction
-
-function TFP_destiny___flusher takes nothing returns nothing
-        local unit enum=GetEnumUnit()
-        local integer d=LoadInteger(TFP_Table___ht,TFP_destiny___attachments,GetHandleId(enum))
-        set TFP_s__destiny___target_who[d]=null
-        call TFP_s__destiny___target_deallocate(d)
-        call RemoveSavedInteger(TFP_Table___ht, ((TFP_destiny___attachments)), GetHandleId((enum))) // INLINED!!
-        call RemoveUnit(enum)
-        set enum=null
-    endfunction
-
-function TFP_destiny___p takes nothing returns nothing
-        local integer index=0
-        local integer tempDat
-        loop
-            exitwhen index > TFP_destiny___dbIndex
-            set tempDat=TFP_destiny___destinyDB[index]
-            set TFP_s__destiny___destinyDat_elapsedTime[tempDat]=TFP_s__destiny___destinyDat_elapsedTime[tempDat] + TFP_tfConsts_FPS
-            if TFP_s__destiny___destinyDat_elapsedTime[tempDat] < TFP_s__destiny___destinyDat_duration[tempDat] then
-                call ForGroup(TFP_s__destiny___destinyDat_visionDummies[tempDat], function TFP_destiny___move)
-            else
-                call UnitRemoveAbility(TFP_s__destiny___destinyDat_fate[tempDat], TFP_tfConsts_GATE_ID)
-                call BlzUnitHideAbility(TFP_s__destiny___destinyDat_fate[tempDat],TFP_tfConsts_DESTINY_ID,false)
-                call ForGroup(TFP_s__destiny___destinyDat_visionDummies[tempDat], function TFP_destiny___flusher)
-                call DestroyGroup(TFP_s__destiny___destinyDat_visionDummies[tempDat])
-                set TFP_s__destiny___destinyDat_visionDummies[tempDat]=null
-                set TFP_s__destiny___destinyDat_fate[tempDat]=null
-                call TFP_s__destiny___destinyDat_deallocate(tempDat)
-                set TFP_destiny___destinyDB[index]=TFP_destiny___destinyDB[TFP_destiny___dbIndex]
-                set TFP_destiny___dbIndex=TFP_destiny___dbIndex - 1
-                set index=index - 1
-                if TFP_destiny___dbIndex == - 1 then
-                    call PauseTimer(TFP_destiny___time)
-                endif
-            endif
-            set index=index + 1
-        endloop
-    endfunction
-
-function VG_StunVisualTick takes nothing returns nothing
-    local timer t = GetExpiredTimer()
-    local integer h = GetHandleId(t)
-    local unit u = LoadUnitHandle(VG_Hash, h, 0)
-    local real age = LoadReal(VG_Hash, h, 1) + 0.03125
-    local boolean active = GetUnitAbilityLevel(u, 'BPSE') > 0
-    local effect fx = LoadEffectHandle(VG_Hash, h, 2)
-    local texttag label = LoadTextTagHandle(VG_Hash, h, 3)
-    call SaveReal(VG_Hash, h, 1, age)
-    if GetUnitTypeId(u) == 0 or GetWidgetLife(u) <= 0.405 or age >= 4.0 or (not active and (fx != null or age >= 0.25)) then
-        if fx != null then
-            call BlzSetSpecialEffectAlpha(fx, 0)
-            call DestroyEffect(fx)
-        endif
-        if label != null then
-            call DestroyTextTag(label)
-        endif
-        call FlushChildHashtable(VG_Hash, h)
-        call PauseTimer(t)
-        call DestroyTimer(t)
-    elseif active then
-        if fx == null then
-            set fx = AddSpecialEffectTarget("Abilities\\Spells\\Human\\Thunderclap\\ThunderclapTarget.mdl", u, "overhead")
-            call BlzSetSpecialEffectScale(fx, 1.8)
-            call BlzSetSpecialEffectColor(fx, 210, 150, 255)
-            call SaveEffectHandle(VG_Hash, h, 2, fx)
-            set label = CreateTextTag()
-            call SetTextTagText(label, "STUNNED", 0.022)
-            call SetTextTagColor(label, 235, 185, 255, 255)
-            call SetTextTagPermanent(label, false)
-            call SetTextTagLifespan(label, 4.1)
-            call SaveTextTagHandle(VG_Hash, h, 3, label)
-        endif
-        call SetTextTagPosUnit(label, u, 110.0)
-    endif
-    set label = null
-    set fx = null
-    set u = null
-    set t = null
 endfunction

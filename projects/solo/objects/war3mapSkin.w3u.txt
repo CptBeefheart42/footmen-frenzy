@@ -3058,23 +3058,6 @@ ussc real = 1.4                         # Selection Scale
 ubpx int = 0                            # Button Position (X)
 unsf string = "TRIGSTR_5062"            # Name - Editor Suffix
 
-[O00G : Obla]
-ubpy int = 1                            # Button Position (Y)
-utip string = "TRIGSTR_270"             # Tooltip - Basic
-uhot string = "TRIGSTR_2576"            # Hotkey
-ussi string = "UI\\Glues\\ScoreScreen\\scorescreen-hero-chaosblademaster.blp" # Icon - Score Screen
-unam string = "TRIGSTR_269"             # Name
-upro string = "TRIGSTR_11219"
-uico string = "ReplaceableTextures\\CommandButtons\\BTNChaosBlademaster.blp" # Icon - Game Interface
-uspa string = "Objects\\Spawnmodels\\Undead\\UndeadLargeDeathExplode\\UndeadLargeDeathExplode.mdl" # Special
-umdl string = "units\\demon\\HeroChaosBladeMaster\\HeroChaosBladeMaster.mdl" # Model File
-uawt string = "TRIGSTR_2318"
-utpr string = "TRIGSTR_2319"
-utub string = "TRIGSTR_4783"            # Tooltip - Extended
-upru int = 1
-ussc real = 1.4                         # Selection Scale
-ubpx int = 1                            # Button Position (X)
-
 [E00T : Efur]
 unam string = "TRIGSTR_9285" @base      # Name
 utub string = "|cffffcc00Heavenly Death Healer|r  •  Support  •  Easy|nHoly Light  •  Death Coil  •  Healing Wave|n|cffffcc00Ultimate|r  AoE Invisibility|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  16  +1.8|nINT  18  +2.2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Healing Wave" # Tooltip - Extended
@@ -3270,20 +3253,6 @@ utub string = "TRIGSTR_9307" @base      # Tooltip - Extended
 unsf string = "TRIGSTR_5759"            # Name - Editor Suffix
 uhot string = "TRIGSTR_290"             # Hotkey
 ubpx int = 1                            # Button Position (X)
-
-[n02T : ngz3]
-unsf string = "TRIGSTR_4688"            # Name - Editor Suffix
-ussc real = 2                           # Selection Scale
-usca real = 1.05                        # Scaling Value
-unam string = "TRIGSTR_4704"            # Name
-uabs string = ""                        # Normal Skin
-uico string = "ReplaceableTextures\\CommandButtons\\BTNChaosBlademaster.blp" # Icon - Game Interface
-umdl string = "units\\demon\\HeroChaosBladeMaster\\HeroChaosBladeMaster.mdl" # Model File
-usnd string = "HeroBladeMaster"         # Unit Sound Set
-uclg int = 100                          # Tinting Color 2 (Green)
-uclb int = 100                          # Tinting Color 3 (Blue)
-uclr int = 150                          # Tinting Color 1 (Red)
-upor string = ""                        # Portrait Model File
 
 [H01U : Hjai]
 unam string = "TRIGSTR_5229"            # Name

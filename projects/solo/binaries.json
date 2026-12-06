@@ -183,10 +183,6 @@
   "sha256": "4a0f4cb4aa7e93a546ef7a09ed882cca51e1b3f7080d6b302db2747de960f0f4",
   "size": 19307
  },
- "DemonKnight.blp": {
-  "sha256": "c8ea898655491dc0a7bf9b371410196918ca66c99142988b3dda1153bb89ede8",
-  "size": 175942
- },
  "DrunkenRageBuff.mdx": {
   "sha256": "ac75a7bb3ee0e489eb9ee31fd2f01bcb7919a35d2cc90869f02eab99035e7244",
   "size": 1423
@@ -1779,26 +1775,6 @@
   "sha256": "9fdd114b178fc40a8c26637f82ac9d6e8cd631940a3381a2c252ef79bb563249",
   "size": 15169
  },
- "ReplaceableTextures/CommandButtons/BTNVeigarE.blp": {
-  "sha256": "6afa940257fa630231892bd69b5c6ff68142ea6eaf85acbb842e6c7667d4d1fd",
-  "size": 6641
- },
- "ReplaceableTextures/CommandButtons/BTNVeigarHero.blp": {
-  "sha256": "1a22ef6abf6a5c22ed0d2e2b2908e16d075d5ebbb2034ac02e63b1b3328b9d4d",
-  "size": 6641
- },
- "ReplaceableTextures/CommandButtons/BTNVeigarQ.blp": {
-  "sha256": "aec56fb8fa049450e68379f51178986ad525e46ecc284f326c09fdb0e18f7a9d",
-  "size": 6641
- },
- "ReplaceableTextures/CommandButtons/BTNVeigarR.blp": {
-  "sha256": "193c354de3a9d7fe4c55683f96b33bdcf7aee5fca927fd9374fc739c03bcd69c",
-  "size": 6641
- },
- "ReplaceableTextures/CommandButtons/BTNVeigarW.blp": {
-  "sha256": "749fed67dc961b0e266ec544b89b0237afbaed345ea56323e90460e76aa532d0",
-  "size": 4194004
- },
  "ReplaceableTextures/CommandButtons/BTNWarpPortal.blp": {
   "sha256": "6915d9083e6ce806a640b3ffbf52fea22d3788b8c292c525c23217c03769b151",
   "size": 6641
@@ -3215,26 +3191,6 @@
   "sha256": "768ccafbc71709ca2934f0b91354adacd94b4d1faf0d6091d393591913495285",
   "size": 3786
  },
- "ReplaceableTextures/CommandButtonsDisabled/DISBTNVeigarE.blp": {
-  "sha256": "531df355e2b6be9436c31d48fdabcd36599bf35c5ee79c72a643f983f98aa9cc",
-  "size": 6641
- },
- "ReplaceableTextures/CommandButtonsDisabled/DISBTNVeigarHero.blp": {
-  "sha256": "b5649acd2ba735c473793311e4655146204b829b6ac955a124244e8dbaa3a0be",
-  "size": 6641
- },
- "ReplaceableTextures/CommandButtonsDisabled/DISBTNVeigarQ.blp": {
-  "sha256": "d17bbaf8cd1d7c35e67caabf4cc51987e64966bb447063514392e90b8fb11443",
-  "size": 6641
- },
- "ReplaceableTextures/CommandButtonsDisabled/DISBTNVeigarR.blp": {
-  "sha256": "e45e03d1e40c094f0d4a32cbf455f01c88d1d3c101136dc8139a1bbad2992b5c",
-  "size": 6641
- },
- "ReplaceableTextures/CommandButtonsDisabled/DISBTNVeigarW.blp": {
-  "sha256": "63285709505f65c97d617380ad6def2c8d5425f1e86731d05b5bb78020ff3499",
-  "size": 4194004
- },
  "ReplaceableTextures/CommandButtonsDisabled/DISBTNWarpPortal.blp": {
   "sha256": "9ecb477bec6140e9c337c87cbd94c3f00b390a1dbeb05e367287c01c51ad4450",
   "size": 6300
@@ -3567,10 +3523,6 @@
   "sha256": "768ccafbc71709ca2934f0b91354adacd94b4d1faf0d6091d393591913495285",
   "size": 3786
  },
- "ReplaceableTextures/CommandButtonsDisabled/DISPASVeigarHero.blp": {
-  "sha256": "35b71752af9747d2fb3d05eb2191a10110235f562deedea86736a4452024b06c",
-  "size": 6641
- },
  "ReplaceableTextures/CommandButtonsDisabled/DISPASWarpPortal.blp": {
   "sha256": "9ecb477bec6140e9c337c87cbd94c3f00b390a1dbeb05e367287c01c51ad4450",
   "size": 6300
@@ -3774,10 +3726,6 @@
  "ReplaceableTextures/PassiveButtons/PASVR.blp": {
   "sha256": "c2e2636c36fcd284cf468dd28c132617d79653c7b03f1025467bb00729fcc8da",
   "size": 5054
- },
- "ReplaceableTextures/PassiveButtons/PASVeigarHero.blp": {
-  "sha256": "3ce00b71e07156f051c9c1429c96bd1d19a51facab5ef52edd4a6025e498920d",
-  "size": 6641
  },
  "ReplaceableTextures/PassiveButtons/PASWarpPortal.blp": {
   "sha256": "bd88bd1fde0b775ab96f2c5a8e4b30785f892f9df4fcf814bba1b8b14260f052",
@@ -4235,26 +4183,6 @@
   "sha256": "0a3b19b8cdd49dee06f1aa142f3dbb23ba35886a498311f202783e173a7988e3",
   "size": 23027
  },
- "Spells/Veigar/QuietImpact.mdx": {
-  "sha256": "095cf119e91353a9a4bccb3801269945dc63ba7dda4d8b001008d9da4dfe6ab8",
-  "size": 3140
- },
- "Spells/Veigar69/BalefulOrb.mdx": {
-  "sha256": "0ada7240ad64c3a44841b238c2c10522d14de965d03dcb173c15fa0c1959ec5a",
-  "size": 2441
- },
- "Spells/Veigar69/Meteor.mdx": {
-  "sha256": "f1c6921b30aff87358d8b4599a4abbcfca9eadd464e3293e27f49e725fca2e11",
-  "size": 6368
- },
- "Spells/Veigar69/MeteorImpact.mdx": {
-  "sha256": "710ca70e222e7bfb874ebd353c3b5cb11cd80e30833c895b1885b01267c146a8",
-  "size": 19018
- },
- "Spells/Veigar69/PrimordialOrb.mdx": {
-  "sha256": "a061559b9a1d45f4a93ba41175435b727d2744861c57204abeeb9bab8759734a",
-  "size": 2441
- },
  "Storm Bolt.mdx": {
   "sha256": "cacc0b2e092e940d6be7c835cae84a44c47de523f303a83195e94f9007878db0",
   "size": 62514
@@ -4366,10 +4294,6 @@
  "Units/Stalker/Stalker.mdx": {
   "sha256": "1bc0e2816fb74af04329fd38bd515b811b3c1231f118b0fb1689d9c6e91fe401",
   "size": 171459
- },
- "VeigarPalette.tga": {
-  "sha256": "0a421ba6a754efc02893ae921bd0a434dbc687d7545c7594a01a3961821c5e29",
-  "size": 3145772
  },
  "Void Disc.mdx": {
   "sha256": "4ed25e9cdfe6fd0c87bb6bd24088a1bdba75a95b64fa6b0fd15f79b05e6acbcc",
@@ -4515,17 +4439,9 @@
   "sha256": "3a4ad9bf246d455c67c99f9f16dd4f0ca5aedfd124d24214c6bfb281bd7650dc",
   "size": 7225
  },
- "war3map.wct": {
-  "sha256": "c5cae594a9b6a13bf463a795342ea631c8767b8fed1e85c586042299374882ac",
-  "size": 433561
- },
  "war3map.wpm": {
   "sha256": "41d2dd49bfd1c61d87b993f811eb16dae5838bc9e0da75db72ee98a741d6b642",
   "size": 65552
- },
- "war3map.wtg": {
-  "sha256": "d87ca55e213accda12c7094020674dee551f8505967b495b858127c0ba5503cd",
-  "size": 1697237
  },
  "war3mapImported/ATCWightScythe.blp": {
   "sha256": "f7e77e2f969f157834c2f18636ea95fcaf89b55950694d4f6a2f168d94eaf54a",
@@ -4786,14 +4702,6 @@
  "war3mapImported/Deathwing.mdx": {
   "sha256": "72294ca30f9e6fb6414d374a6214a65ab3c7cb22b57f7f8388e16e2cd5471263",
   "size": 227499
- },
- "war3mapImported/DemonKnight.mdx": {
-  "sha256": "fbff37206cdbdc20b6f0359d5bcfa61a2f11bc3006481d2ac22257d356e481b7",
-  "size": 186303
- },
- "war3mapImported/DemonKnight_Portrait.mdx": {
-  "sha256": "7621aa6a0feb8a92787e2c2a402a6843a0cf00c15f7c1eb3513b34858658576a",
-  "size": 33863
  },
  "war3mapImported/DiskOfScythes.mdx": {
   "sha256": "c77bd8d4a71553434d944301fc3e41ea6b5a4a0437e14a075de870ef0c108fa9",
@@ -5434,14 +5342,6 @@
  "war3mapImported/UPGratlingicpn.blp": {
   "sha256": "5067af986408b12575de78637ad31a1790849329c0261892888c36a5a2fc4388",
   "size": 4339
- },
- "war3mapImported/Veigar.mdx": {
-  "sha256": "ea32229c9ffc1caefb5ae96e0197d382d9d1d7c1cfd41016776a8f6e9bec1dd9",
-  "size": 265170
- },
- "war3mapImported/Veigar_Portrait.mdx": {
-  "sha256": "d1bd620912508e5f091403a9108907fc15c626e0fa5c78b2077c63a4d16e6ea6",
-  "size": 261186
  },
  "war3mapImported/VengeanceNoSpin.mdx": {
   "sha256": "de4a90338cb7bda017f02b65ade18e1a4793f3d7c278fa95f1bcc9d8bf3db81d",

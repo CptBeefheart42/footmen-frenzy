@@ -5218,108 +5218,6 @@ aret.0.0 string = "TRIGSTR_7944"        # Tooltip - Learn
 arhk.0.0 string = "TRIGSTR_5401"        # Hotkey - Learn
 arut.0.0 string = "TRIGSTR_7945"        # Tooltip - Learn - Extended
 
-[A068 : Apig]
-ansf.0.0 string = "TRIGSTR_3399"        # Editor Suffix
-anam.0.0 string = "TRIGSTR_4671"        # Name
-abpx.0.0 int = 1                        # Button Position - Normal (X)
-abpy.0.0 int = 1                        # Button Position - Normal (Y)
-atp1.2.0 string = "TRIGSTR_5222"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_5223"        # Tooltip - Normal
-atp1.4.0 string = "TRIGSTR_5224"        # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_5225"        # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_5226"        # Tooltip - Normal
-aub1.2.0 string = "TRIGSTR_5251"        # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_5252"        # Tooltip - Normal - Extended
-aub1.4.0 string = "TRIGSTR_5253"        # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_5254"        # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_5255"        # Tooltip - Normal - Extended
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNLifeDrain.blp" # Icon - Normal
-aub1.1.0 string = "TRIGSTR_5256"        # Tooltip - Normal - Extended
-atp1.1.0 string = "TRIGSTR_5242"        # Tooltip - Normal
-
-[A069 : AOae]
-atp1.4.0 string = "TRIGSTR_5248"        # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_5249"        # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_5250"        # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_5261"        # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_5262"        # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_5263"        # Tooltip - Normal - Extended
-arut.0.0 string = "TRIGSTR_2135" @base  # Tooltip - Learn - Extended
-aret.0.0 string = "TRIGSTR_1389"        # Tooltip - Learn
-anam.0.0 string = "TRIGSTR_4689"        # Name
-atp1.1.0 string = "TRIGSTR_5257"        # Tooltip - Normal
-atp1.2.0 string = "TRIGSTR_5246"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_5247"        # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_5267"        # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_5268"        # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_5269"        # Tooltip - Normal - Extended
-ansf.0.0 string = "TRIGSTR_5270"        # Editor Suffix
-abpy.0.0 int = 1                        # Button Position - Normal (Y)
-atat.0.0 string = ""                    # Target
-aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNStatUp.blp" # Icon - Normal
-
-[A078 : ACs7]
-anam.0.0 string = "TRIGSTR_5175"        # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHire.blp" # Icon - Normal
-arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHire.blp" # Icon - Research
-asat.0.0 string = "Abilities\\Spells\\Orc\\MirrorImage\\MirrorImageCaster.mdl" # Special
-aret.0.0 string = "TRIGSTR_5271"        # Tooltip - Learn
-arut.0.0 string = "Rank 1: Summons a spirit for 90 seconds. After 0.5 seconds the caster is set to 10% life. All of your Soul Link spirits are set to 2250/2500 HP, 20 armor, 52–68 attack damage and 500 mana. Their granted combat abilities use rank 1.|nMana 300  •  Cooldown (s) 220  •  Cast range 800|nRank 2: Summons a spirit for 90 seconds. After 0.5 seconds the caster is set to 10% life. All of your Soul Link spirits are set to 3000/3500 HP, 25 armor, 68–95 attack damage and 600 mana. Their granted combat abilities use rank 2.|nMana 350  •  Cooldown (s) 210  •  Cast range 800|nRank 3: Summons a spirit for 90 seconds. After 0.5 seconds the caster is set to 10% life. All of your Soul Link spirits are set to 4000/4000 HP, 30 armor, 102–141 attack damage and 750 mana. Their granted combat abilities use rank 3.|nMana 400  •  Cooldown (s) 200  •  Cast range 800" # Tooltip - Learn - Extended
-aub1.1.0 string = "Summons a spirit for 90 seconds. After 0.5 seconds the caster is set to 10% life. All of your Soul Link spirits are set to 2250/2500 HP, 20 armor, 52–68 attack damage and 500 mana. Their granted combat abilities use rank 1.|nMana 300  •  Cooldown (s) 220  •  Cast range 800" # Tooltip - Normal - Extended
-aub1.2.0 string = "Summons a spirit for 90 seconds. After 0.5 seconds the caster is set to 10% life. All of your Soul Link spirits are set to 3000/3500 HP, 25 armor, 68–95 attack damage and 600 mana. Their granted combat abilities use rank 2.|nMana 350  •  Cooldown (s) 210  •  Cast range 800" # Tooltip - Normal - Extended
-aub1.3.0 string = "Summons a spirit for 90 seconds. After 0.5 seconds the caster is set to 10% life. All of your Soul Link spirits are set to 4000/4000 HP, 30 armor, 102–141 attack damage and 750 mana. Their granted combat abilities use rank 3.|nMana 400  •  Cooldown (s) 200  •  Cast range 800" # Tooltip - Normal - Extended
-atp1.1.0 string = "TRIGSTR_5276"        # Tooltip - Normal
-atp1.2.0 string = "TRIGSTR_5277"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_5278"        # Tooltip - Normal
-arhk.0.0 string = "TRIGSTR_5648"        # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_6314"        # Hotkey - Normal
-abpx.0.0 int = 3                        # Button Position - Normal (X)
-arpx.0.0 int = 3                        # Button Position - Research (X)
-atat.0.0 string = "Abilities\\Spells\\Other\\Levelup\\LevelupCaster.mdl" # Target
-aefs.0.0 string = "FeralSpiritDone"     # Effect Sound
-ansf.0.0 string = "TRIGSTR_3773"        # Editor Suffix
-amat.0.0 string = "Abilities\\Spells\\Orc\\MirrorImage\\MirrorImageMissile.mdl" # Missile Art
-
-[A07A : AOwk]
-atp1.4.0 string = "TRIGSTR_142"         # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_143"         # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_144"         # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_145"         # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_146"         # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_147"         # Tooltip - Normal - Extended
-arut.0.0 string = "TRIGSTR_148" @base   # Tooltip - Learn - Extended
-atp1.1.0 string = "TRIGSTR_149"         # Tooltip - Normal
-atp1.2.0 string = "TRIGSTR_150"         # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_151"         # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_5904" @base  # Hotkey - Normal
-arhk.0.0 string = "TRIGSTR_5776" @base  # Hotkey - Learn
-ansf.0.0 string = "TRIGSTR_5124"        # Editor Suffix
-aub1.1.0 string = "TRIGSTR_3459"        # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_12393"       # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_12394"       # Tooltip - Normal - Extended
-aani.0.0 string = "spell,slam"          # Animation Names
-
-[A07B : ACac]
-atp1.2.0 string = "TRIGSTR_3677"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_5126"        # Tooltip - Normal
-atp1.4.0 string = "TRIGSTR_5127"        # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_5128"        # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_5129"        # Tooltip - Normal
-aub1.2.0 string = "TRIGSTR_1567"        # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_1568"        # Tooltip - Normal - Extended
-aub1.4.0 string = "TRIGSTR_1569"        # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_1570"        # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_1571"        # Tooltip - Normal - Extended
-abpx.0.0 int = 3                        # Button Position - Normal (X)
-arpx.0.0 int = 1                        # Button Position - Research (X)
-arhk.0.0 string = "TRIGSTR_5778"        # Hotkey - Learn
-aret.0.0 string = "TRIGSTR_1573"        # Tooltip - Learn
-arut.0.0 string = "TRIGSTR_1574"        # Tooltip - Learn - Extended
-aub1.1.0 string = "TRIGSTR_1575"        # Tooltip - Normal - Extended
-atp1.1.0 string = "TRIGSTR_5189"        # Tooltip - Normal
-arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNGnollCommandAura.blp" # Icon - Research
-ansf.0.0 string = "TRIGSTR_5190"        # Editor Suffix
-
 [A07C : ANht]
 atp1.4.0 string = "TRIGSTR_5280"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_5281"        # Tooltip - Normal
@@ -5340,26 +5238,6 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcCaptureFlag.blp" #
 aub1.4.0 string = "TRIGSTR_10772"       # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_10773"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_10774"       # Tooltip - Normal - Extended
-
-[A07D : AHtc]
-atp1.4.0 string = "TRIGSTR_1885"        # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_1886"        # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_1921"        # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_1922"        # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_1937"        # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_2174"        # Tooltip - Normal - Extended
-arut.0.0 string = "" @base              # Tooltip - Learn - Extended
-atp1.1.0 string = "TRIGSTR_5221"        # Tooltip - Normal
-atp1.2.0 string = "TRIGSTR_3424"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_3455"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_6444" @base  # Hotkey - Normal
-arhk.0.0 string = "" @base              # Hotkey - Learn
-aret.0.0 string = ""                    # Tooltip - Learn
-aub1.1.0 string = "TRIGSTR_5291"        # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_5292"        # Name
-acat.0.0 string = ""                    # Caster
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSacrifice.blp" # Icon - Normal
-abpx.0.0 int = 3                        # Button Position - Normal (X)
 
 [A07G : ANca]
 atp1.4.0 string = "TRIGSTR_3849"        # Tooltip - Normal
@@ -5576,42 +5454,6 @@ aub1.1.0 string = "Slams the ground, dealing 65 damage to nearby enemy land unit
 aub1.2.0 string = "Slams the ground, dealing 100 damage to nearby enemy land units and stunning them for 4(3) seconds." @base # Tooltip - Normal - Extended
 aub1.3.0 string = "Slams the ground, dealing 120 damage to nearby enemy land units and stunning them for 5(4) seconds." @base # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_4898" @base  # Editor Suffix
-
-[A07X : AEim]
-atp1.4.0 string = "TRIGSTR_9119"        # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_9120"        # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_9121"        # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_9122"        # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_9123"        # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_9124"        # Tooltip - Normal - Extended
-aut1.2.0 string = "TRIGSTR_9125"        # Tooltip - Turn Off
-aut1.3.0 string = "TRIGSTR_9126"        # Tooltip - Turn Off
-aut1.4.0 string = "TRIGSTR_9127"        # Tooltip - Turn Off
-aut1.5.0 string = "TRIGSTR_9128"        # Tooltip - Turn Off
-aut1.6.0 string = "TRIGSTR_9129"        # Tooltip - Turn Off
-auu1.2.0 string = "TRIGSTR_9130"        # Tooltip - Turn Off - Extended
-auu1.3.0 string = "TRIGSTR_9131"        # Tooltip - Turn Off - Extended
-auu1.4.0 string = "TRIGSTR_9132"        # Tooltip - Turn Off - Extended
-auu1.5.0 string = "TRIGSTR_9133"        # Tooltip - Turn Off - Extended
-auu1.6.0 string = "TRIGSTR_9134"        # Tooltip - Turn Off - Extended
-atp1.1.0 string = "TRIGSTR_9135"        # Tooltip - Normal
-atp1.2.0 string = "TRIGSTR_9136"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_9137"        # Tooltip - Normal
-aut1.1.0 string = "TRIGSTR_9138"        # Tooltip - Turn Off
-ahky.0.0 string = "TRIGSTR_6704" @base  # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_6705" @base  # Hotkey - Turn Off
-arhk.0.0 string = "TRIGSTR_6083" @base  # Hotkey - Learn
-ansf.0.0 string = "TRIGSTR_5593"        # Editor Suffix
-anam.0.0 string = "TRIGSTR_5138"        # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNPossession.blp" # Icon - Normal
-arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNPossession.blp" # Icon - Research
-auar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNPossession.blp" # Icon - Turn Off
-aret.0.0 string = "TRIGSTR_9139"        # Tooltip - Learn
-arut.0.0 string = "TRIGSTR_9140"        # Tooltip - Learn - Extended
-aub1.1.0 string = "TRIGSTR_9141"        # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_9142"        # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_9143"        # Tooltip - Normal - Extended
-auu1.1.0 string = "TRIGSTR_9144"        # Tooltip - Turn Off - Extended
 
 [A07Y : AEim]
 atp1.4.0 string = "TRIGSTR_9145"        # Tooltip - Normal
@@ -16304,24 +16146,6 @@ ansf.0.0 string = ""                    # Editor Suffix
 atat.0.0 string = "war3mapImported\\GeneralHeroGlow.mdx" # Target
 ata0.0.0 string = "origin"              # Target Attachment Point 1
 
-[A0C6 : ACpv]
-ansf.0.0 string = "TRIGSTR_1271"        # Editor Suffix
-abpx.0.0 int = 1                        # Button Position - Normal (X)
-arpx.0.0 int = 1                        # Button Position - Research (X)
-arhk.0.0 string = "TRIGSTR_8037"        # Hotkey - Learn
-aub1.1.0 string = "Gives Sea Giant a chance to deal bonus damage in an AoE on each attack|n|n|cff808080Level 1 -|r |cffffff00AoE|r 250 | |cffffff00DMG|r 100 | |cffffff00Pulverize Chance|r 20%|n|nPulverize · Rank 1 of 6" # Tooltip - Normal - Extended
-aub1.2.0 string = "Gives Sea Giant a chance to deal bonus damage in an AoE on each attack|n|n|cff808080Level 2 -|r |cffffff00AoE|r 275 | |cffffff00DMG|r 125 | |cffffff00Pulverize Chance|r 20%|n|nPulverize · Rank 2 of 6" # Tooltip - Normal - Extended
-aub1.3.0 string = "Gives Sea Giant a chance to deal bonus damage in an AoE on each attack|n|n|cff808080Level 3 -|r |cffffff00AoE|r 300 | |cffffff00DMG|r 150 | |cffffff00Pulverize Chance|r 20%|n|nPulverize · Rank 3 of 6" # Tooltip - Normal - Extended
-arar.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNSeaGiantPulverize.blp" # Icon - Research
-arut.0.0 string = "Gives Sea Giant a chance to deal bonus damage in an AoE on each attack|n|n|cff808080Level 1 -|r |cffffff00AoE|r 250 | |cffffff00DMG|r 100 | |cffffff00Pulverize Chance|r 20% |n|cff808080Level 2 -|r |cffffff00AoE|r 275 | |cffffff00DMG|r 125 | |cffffff00Pulverize Chance|r 20% |n|cff808080Level 3 -|r |cffffff00AoE|r 300 | |cffffff00DMG|r 150 | |cffffff00Pulverize Chance|r 20%|n|n6 ranks" # Tooltip - Learn - Extended
-atp1.1.0 string = "TRIGSTR_8251"        # Tooltip - Normal
-atp1.2.0 string = "TRIGSTR_8526"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_8607"        # Tooltip - Normal
-aani.0.0 string = "attack,walk,stand,spin" # Animation Names
-aub1.4.0 string = "Gives a 20% chance that an attack will deal 40 damage to nearby units.|n|nPulverize · Rank 4 of 6" # Tooltip - Normal - Extended
-aub1.5.0 string = "Gives a 20% chance that an attack will deal 40 damage to nearby units.|n|nPulverize · Rank 5 of 6" # Tooltip - Normal - Extended
-aub1.6.0 string = "Gives a 20% chance that an attack will deal 40 damage to nearby units.|n|nPulverize · Rank 6 of 6" # Tooltip - Normal - Extended
-
 [A0CS : AHca]
 anam.0.0 string = "TRIGSTR_3451"        # Name
 amac.0.0 unreal = 0.05                  # Missile Arc
@@ -16768,36 +16592,6 @@ arhk.0.0 string = "TRIGSTR_8365"        # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_9564"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_9571"        # Editor Suffix
 
-[A05F : AEfk]
-atp1.4.0 string = "TRIGSTR_9588"        # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_9607"        # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_9623"        # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_9632"        # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_9633"        # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_9634"        # Tooltip - Normal - Extended
-arut.0.0 string = "TRIGSTR_9636" @base  # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_12929" @base # Hotkey - Normal
-arhk.0.0 string = "TRIGSTR_14174" @base # Hotkey - Learn
-aub1.1.0 string = "TRIGSTR_9638" @base  # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_9659"        # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_9666"        # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_9676"        # Name
-aeat.0.0 string = "Reapers Claws Red.mdx" # Effect
-aret.0.0 string = "TRIGSTR_9677"        # Tooltip - Learn
-abpx.0.0 int = 1                        # Button Position - Normal (X)
-arpx.0.0 int = 2                        # Button Position - Research (X)
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNGnollFurySlash.blp" # Icon - Normal
-arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNGnollFurySlash.blp" # Icon - Research
-atp1.1.0 string = "TRIGSTR_9737"        # Tooltip - Normal
-atp1.2.0 string = "TRIGSTR_9738"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_9739"        # Tooltip - Normal
-amat.0.0 string = ""                    # Missile Art
-atat.0.0 string = "war3mapImported\\Reaper's Claws Red.mdx" # Target
-ata0.0.0 string = "weapon"              # Target Attachment Point 1
-atac.0.0 int = 1                        # Target Attachments
-aani.0.0 string = "walk,stand,spin"     # Animation Names
-ansf.0.0 string = "TRIGSTR_9745"        # Editor Suffix
-
 [A08P : Aphx]
 end = base
 ansf.0.0 string = "TRIGSTR_9908"        # Editor Suffix
@@ -16818,23 +16612,6 @@ ahky.0.0 string = "TRIGSTR_14631"       # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_12141"       # Hotkey - Learn
 aret.0.0 string = "TRIGSTR_10293"       # Tooltip - Learn
 ansf.0.0 string = "TRIGSTR_10022"       # Editor Suffix
-
-[A0AR : AOww]
-atp1.2.0 string = "TRIGSTR_10190"       # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_10192"       # Tooltip - Normal
-aub1.2.0 string = "TRIGSTR_10228"       # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_10229"       # Tooltip - Normal - Extended
-arut.0.0 string = "TRIGSTR_10174" @base # Tooltip - Learn - Extended
-atp1.1.0 string = "TRIGSTR_10230"       # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_12930" @base # Hotkey - Normal
-arhk.0.0 string = "TRIGSTR_12179" @base # Hotkey - Learn
-aret.0.0 string = "TRIGSTR_11847" @base # Tooltip - Learn
-aub1.1.0 string = "TRIGSTR_10231" @base # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_10178"       # Name
-abpx.0.0 int = 1                        # Button Position - Normal (X)
-ansf.0.0 string = "TRIGSTR_9058"        # Editor Suffix
-aani.0.0 string = "attack,walk,stand,spin" # Animation Names
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNFireTornado.blp" # Icon - Normal
 
 [A0AU : AOae]
 atp1.4.0 string = "TRIGSTR_11052"       # Tooltip - Normal
@@ -16929,33 +16706,6 @@ aub1.2.0 string = "TRIGSTR_12739"       # Tooltip - Normal - Extended
 atp1.2.0 string = "TRIGSTR_13683"       # Tooltip - Normal
 ansf.0.0 string = "TRIGSTR_11519" @0    # Editor Suffix
 abpx.0.0 int = 1 @0                     # Button Position - Normal (X)
-
-[A0EA : Arpl]
-ansf.0.0 string = "TRIGSTR_10179" @base # Editor Suffix
-anam.0.0 string = "TRIGSTR_9270"        # Name
-abpx.0.0 int = 2                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14368"       # Hotkey - Normal
-auhk.0.0 string = ""                    # Hotkey - Turn Off
-arhk.0.0 string = "TRIGSTR_14175"       # Hotkey - Learn
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNNatureRestore.blp" # Icon - Normal
-auar.0.0 string = ""                    # Icon - Turn Off
-auby.0.0 int = 0                        # Button Position - Turn Off (Y)
-aefs.0.0 string = "Cripple"             # Effect Sound
-acat.0.0 string = "Abilities\\Spells\\Undead\\ReplenishHealth\\ReplenishHealthCaster.mdl,Abilities\\Spells\\Undead\\DeathPact\\DeathPactCaster.mdl" # Caster
-
-[A0EG : AEtq]
-end = base
-atp1.2.0 string = "TRIGSTR_9027" @0     # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_11999" @0    # Tooltip - Normal
-aub1.2.0 string = "TRIGSTR_12000" @0    # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_12001" @0    # Tooltip - Normal - Extended
-arut.0.0 string = "TRIGSTR_12002"       # Tooltip - Learn - Extended
-atp1.1.0 string = "TRIGSTR_12003" @0    # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_14639"       # Hotkey - Normal
-aret.0.0 string = "TRIGSTR_12022"       # Tooltip - Learn
-arhk.0.0 string = "TRIGSTR_12357"       # Hotkey - Learn
-ansf.0.0 string = "TRIGSTR_12023"       # Editor Suffix
-aub1.1.0 string = "TRIGSTR_12025"       # Tooltip - Normal - Extended
 
 [A0EM : AOeq]
 atp1.2.0 string = "TRIGSTR_12427"       # Tooltip - Normal
@@ -17148,21 +16898,6 @@ ansf.0.0 string = "TRIGSTR_12469"       # Editor Suffix
 atp1.1.0 string = "TRIGSTR_13023"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_13160"       # Tooltip - Normal - Extended
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNHumanArtilleryUpOne.blp" # Icon - Normal
-
-[A0K6 : AEsh]
-anam.0.0 string = "TRIGSTR_13478"       # Name
-amat.0.0 string = "Abilities\\Spells\\Undead\\DeathandDecay\\DeathandDecayTarget.mdl" # Missile Art
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-arpx.0.0 int = 0                        # Button Position - Research (X)
-arhk.0.0 string = "TRIGSTR_13475"       # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_12552"       # Hotkey - Normal
-arut.0.0 string = "Hurls a poisoned dagger which deals large initial damage, and then deals damage over time. The poisoned unit has its movement speed slowed for a short duration. |n|n|cffffcc00Level 1|r - 75 strike damage, 20 duration damage. |n|cffffcc00Level 2|r - 150 strike damage, 60 duration damage. |n|cffffcc00Level 3|r - 225 strike damage, 90 duration damage.|n|nMana 75 / 75 / 75 / 65 / 65 / 65|nCooldown (s) 8|nCast range 300" # Tooltip - Learn - Extended
-aub1.1.0 string = "Hurls a poisoned dagger at a target enemy unit, dealing 75 initial damage, and 20 damage every 3 seconds for 15 seconds. The poison slows the movement speed of the targeted unit for a short duration.|n|nMana 75  •  Cooldown (s) 8  •  Cast range 300" # Tooltip - Normal - Extended
-aub1.2.0 string = "Hurls a poisoned dagger at a target enemy unit, dealing 150 initial damage, and 60 damage every 3 seconds for 16 seconds. The poison slows the movement speed of the targeted unit for a short duration.|n|nMana 75  •  Cooldown (s) 8  •  Cast range 300" # Tooltip - Normal - Extended
-aub1.3.0 string = "Hurls a poisoned dagger at a target enemy unit, dealing 225 initial damage, and 90 damage every 3 seconds for 17 seconds. The poison slows the movement speed of the targeted unit for a short duration.|n|nMana 75  •  Cooldown (s) 8  •  Cast range 300" # Tooltip - Normal - Extended
-aub1.4.0 string = "Hurls a poisoned dagger at a target enemy unit, dealing 225 initial damage, and 90 damage every 3 seconds for 17 seconds. The poison slows the movement speed of the targeted unit for a short duration.|n|nMana 65  •  Cooldown (s) 8  •  Cast range 300" # Tooltip - Normal - Extended
-aub1.5.0 string = "Hurls a poisoned dagger at a target enemy unit, dealing 225 initial damage, and 90 damage every 3 seconds for 17 seconds. The poison slows the movement speed of the targeted unit for a short duration.|n|nMana 65  •  Cooldown (s) 8  •  Cast range 300" # Tooltip - Normal - Extended
-aub1.6.0 string = "Hurls a poisoned dagger at a target enemy unit, dealing 225 initial damage, and 90 damage every 3 seconds for 17 seconds. The poison slows the movement speed of the targeted unit for a short duration.|n|nMana 65  •  Cooldown (s) 8  •  Cast range 300" # Tooltip - Normal - Extended
 
 [A0K7 : ANss]
 ansf.0.0 string = "TRIGSTR_13487"       # Editor Suffix

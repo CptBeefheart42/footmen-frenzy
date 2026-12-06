@@ -6838,32 +6838,6 @@ urq1 string = ""
 urq2 string = ""
 ufoo int = 0                            # Food Cost
 
-[O00G : Obla]
-ugol int = 0                            # Gold Cost
-ulum int = 0                            # Lumber Cost
-usrg int = 3600                         # Stock Replenish Interval
-ubba int = 250                          # Gold Bounty Awarded - Base
-uhab string = "A0C6,A0K6"
-ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
-uagi int = 21
-urqc int = 0
-urq1 string = ""
-urq2 string = ""
-upra string = "STR"
-ustr int = 15
-uinp unreal = 2
-urac string = "other"                   # Race
-uagp unreal = 2
-udaa string = ""                        # Default Active Ability
-uhpm int = 150                          # Hit Points Maximum (Base)
-uhpr unreal = 0.75                      # Hit Points Regeneration Rate
-ua1r int = 150                          # Attack 1 - Range
-ubs1 unreal = 0.4                       # Attack 1 - Animation Backswing Point
-udp1 unreal = 0.25                      # Attack 1 - Animation Damage Point
-ucpt unreal = 0.2                       # Animation - Cast Point
-ucbs unreal = 0.3                       # Animation - Cast Backswing
-ufoo int = 0                            # Food Cost
-
 [E00T : Efur]
 uhab string = "AHhb,A03Q,A08B,A06C" @base
 uhrt string = "always" @base            # Hit Points Regeneration Type
@@ -7235,29 +7209,6 @@ ulbs int = 100 @0                       # Lumber Bounty Awarded - Sides per Die
 usrg int = 60 @0                        # Stock Replenish Interval
 ucpt unreal = 0.2 @0                    # Animation - Cast Point
 ucbs unreal = 0.5 @0                    # Animation - Cast Backswing
-
-[n02T : ngz3]
-uabi string = "A07A,A07B,A07C"          # Normal
-upgr string = ""                        # Upgrades Used
-ubba int = 235                          # Gold Bounty Awarded - Base
-ucol unreal = 30                        # Collision Size
-umpm int = 500                          # Mana Maximum
-umpi int = 500                          # Mana Initial Amount
-umpr unreal = 6                         # Mana Regeneration
-ulev int = 10                           # Level
-udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
-ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
-ucbs unreal = 0.2                       # Animation - Cast Backswing
-ua1c unreal = 1                         # Attack 1 - Cooldown Time
-ua1r int = 150                          # Attack 1 - Range
-ua1b int = 45                           # Attack 1 - Damage Base
-uacq unreal = 200                       # Acquisition Range
-ucpt unreal = 0.2                       # Animation - Cast Point
-uhpr unreal = 10                        # Hit Points Regeneration Rate
-umvs int = 375                          # Speed Base
-umvr unreal = 0.7                       # Turn Rate
-ubsi int = 5                            # Gold Bounty Awarded - Sides per Die
-ubdi int = 5                            # Gold Bounty Awarded - Number of Dice
 
 [H01U : Hjai]
 ugol int = 0                            # Gold Cost

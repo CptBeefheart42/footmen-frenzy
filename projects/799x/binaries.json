@@ -1655,10 +1655,6 @@
   "sha256": "4ff978fa74636040c6e532e2c0a61e5f422fa7bfe2a70aa3c30645daeea92e8a",
   "size": 4991
  },
- "ReplaceableTextures/CommandButtons/BTNTwistedFate.tga": {
-  "sha256": "7b20796d021812a93c2af904c1896676a27faa4678ece76d3b231f0e9c84a6ab",
-  "size": 12332
- },
  "ReplaceableTextures/CommandButtons/BTNTychusPortrait.blp": {
   "sha256": "c1d7144640cf17600da8d3076a0826e4bfcca925f4de5ec4f7669a77645403fe",
   "size": 5463
@@ -2983,10 +2979,6 @@
   "sha256": "5c522f63cb6eec0997434517a9fe9ece9b4ac18fe993bcc1516e5f16bfe1a6f0",
   "size": 3271
  },
- "ReplaceableTextures/CommandButtonsDisabled/DISBTNTwistedFate.tga": {
-  "sha256": "5074546bf2f58e1d6983436b206eacaf6fe3529f4d13a9ff517c7227ee6358b0",
-  "size": 12332
- },
  "ReplaceableTextures/CommandButtonsDisabled/DISBTNTychusPortrait.blp": {
   "sha256": "ada547cf487f7d4ea82f48f967804f3dff87c2281741f28bfd044b476e4d06d2",
   "size": 3541
@@ -3875,10 +3867,6 @@
   "sha256": "0a3b19b8cdd49dee06f1aa142f3dbb23ba35886a498311f202783e173a7988e3",
   "size": 23027
  },
- "Spells/Veigar/QuietImpact.mdx": {
-  "sha256": "095cf119e91353a9a4bccb3801269945dc63ba7dda4d8b001008d9da4dfe6ab8",
-  "size": 3140
- },
  "Storm Bolt.mdx": {
   "sha256": "cacc0b2e092e940d6be7c835cae84a44c47de523f303a83195e94f9007878db0",
   "size": 62514
@@ -3966,10 +3954,6 @@
  "Units/Orc/AncestralGuardian/AncestralGuardianAttack1.flac": {
   "sha256": "ffbc43150a09a1675b932205a3981eb41b6747422a65839387c5f7505288be15",
   "size": 47716
- },
- "VeigarPalette.tga": {
-  "sha256": "0a421ba6a754efc02893ae921bd0a434dbc687d7545c7594a01a3961821c5e29",
-  "size": 3145772
  },
  "Void Disc.mdx": {
   "sha256": "4ed25e9cdfe6fd0c87bb6bd24088a1bdba75a95b64fa6b0fd15f79b05e6acbcc",
@@ -4123,17 +4107,9 @@
   "sha256": "47f53cc8c93dcd7a785dcbae784187bf7a372537d737ddc75ff3f2f61190ee3d",
   "size": 7508
  },
- "war3map.wct": {
-  "sha256": "6860196087f7a6717de24597c34fd7388be273006e481952ea8e7c3df4e9b5bd",
-  "size": 2776854
- },
  "war3map.wpm": {
   "sha256": "29b261bd7a05a33c35c48feb328b51297836d6bb7766ce351f9893c5db9d2382",
   "size": 65552
- },
- "war3map.wtg": {
-  "sha256": "72f86463fff8c5e9dd2d79b190103f5c607dc1c9c2c2de67190a54238253c3d1",
-  "size": 497
  },
  "war3mapImported/ATCWightScythe.blp": {
   "sha256": "f7e77e2f969f157834c2f18636ea95fcaf89b55950694d4f6a2f168d94eaf54a",
@@ -4990,14 +4966,6 @@
  "war3mapImported/UPGratlingicpn.blp": {
   "sha256": "5067af986408b12575de78637ad31a1790849329c0261892888c36a5a2fc4388",
   "size": 4339
- },
- "war3mapImported/Veigar.mdx": {
-  "sha256": "ea32229c9ffc1caefb5ae96e0197d382d9d1d7c1cfd41016776a8f6e9bec1dd9",
-  "size": 265170
- },
- "war3mapImported/Veigar_Portrait.mdx": {
-  "sha256": "d1bd620912508e5f091403a9108907fc15c626e0fa5c78b2077c63a4d16e6ea6",
-  "size": 261186
  },
  "war3mapImported/VengeanceNoSpin.mdx": {
   "sha256": "de4a90338cb7bda017f02b65ade18e1a4793f3d7c278fa95f1bcc9d8bf3db81d",

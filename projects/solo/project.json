@@ -11,6 +11,33 @@
   "start_map": {
     "name": "Solo Foots UPDATE38.w3x"
   },
+  "drop_entries": [
+    "DemonKnight.blp",
+    "ReplaceableTextures/CommandButtons/BTNVeigarE.blp",
+    "ReplaceableTextures/CommandButtons/BTNVeigarHero.blp",
+    "ReplaceableTextures/CommandButtons/BTNVeigarQ.blp",
+    "ReplaceableTextures/CommandButtons/BTNVeigarR.blp",
+    "ReplaceableTextures/CommandButtons/BTNVeigarW.blp",
+    "ReplaceableTextures/CommandButtonsDisabled/DISBTNVeigarE.blp",
+    "ReplaceableTextures/CommandButtonsDisabled/DISBTNVeigarHero.blp",
+    "ReplaceableTextures/CommandButtonsDisabled/DISBTNVeigarQ.blp",
+    "ReplaceableTextures/CommandButtonsDisabled/DISBTNVeigarR.blp",
+    "ReplaceableTextures/CommandButtonsDisabled/DISBTNVeigarW.blp",
+    "ReplaceableTextures/CommandButtonsDisabled/DISPASVeigarHero.blp",
+    "ReplaceableTextures/PassiveButtons/PASVeigarHero.blp",
+    "Spells/Veigar/QuietImpact.mdx",
+    "Spells/Veigar69/BalefulOrb.mdx",
+    "Spells/Veigar69/Meteor.mdx",
+    "Spells/Veigar69/MeteorImpact.mdx",
+    "Spells/Veigar69/PrimordialOrb.mdx",
+    "VeigarPalette.tga",
+    "war3mapImported/DemonKnight.mdx",
+    "war3mapImported/DemonKnight_Portrait.mdx",
+    "war3mapImported/Veigar.mdx",
+    "war3mapImported/Veigar_Portrait.mdx",
+    "war3map.wct",
+    "war3map.wtg"
+  ],
   "stub_functions": [
     "SoloFootsFFWriteHeroKill",
     "SoloFootsFFWriteResult",
