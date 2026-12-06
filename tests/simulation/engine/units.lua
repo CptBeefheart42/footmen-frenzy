@@ -115,6 +115,7 @@ function UnitAlive(u) return u and u.alive or false end
 function IsUnitAliveBJ(u) return u and u.alive or false end
 function GetWidgetLife(u) return u and (u.alive and u.life or 0.0) or 0.0 end
 function SetWidgetLife(u, v) if u then u.life = v end end
+function BlzGetUnitMaxHP(u) return u and math.floor(u.maxLife or 0) or 0 end
 function GetUnitState(u, s)
     if not u then return 0.0 end
     if s == UNIT_STATE_LIFE then return u.alive and u.life or 0.0 end
