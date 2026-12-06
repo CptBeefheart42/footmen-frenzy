@@ -1,6 +1,6 @@
--- Private / Tournament (in-house), the host's third button: host picks colossals (Off or 1-10) and the game starts
--- directly in Single Draft (no AP/AR vote). In-house rules: start gold 275, no towers, no autosend, pooling open from
--- the start.
+-- Private / Tournament (in-house), the host's third button: host picks colossals (Off or 1-10; a 10 s timeout without
+-- a choice returns the lobby to Public Default Single Draft) and the game starts directly in Single Draft (no AP/AR
+-- vote). In-house rules: start gold 275, no towers, no autosend, pooling open from the start.
 local M = require("modes")
 M.boot()
 M.pick("inhouse")
@@ -30,4 +30,4 @@ M.checkPoolDialog(true, "right after the start")
 M.checkAutopool("right after the start")
 T.advance(20)
 T.flush()
-M.checkModes({ pub = 0, inhouse = 1, sel = 3 })
+M.checkModes({ pub = 0, inhouse = 1, sel = 3, colossal = 0 })

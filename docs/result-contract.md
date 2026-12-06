@@ -69,7 +69,8 @@ go away; a key whose meaning changes gets a new name instead.
 `modes,<k>=<v>,...` (written once, when the modes are final): `sel`, `pub`, `inhouse`, `koth`, `club777`, `madness`,
 `mirror`, `overdrive`, `colossal`, `onev1`, `debug`, `nomass`, `strong`. 799X adds `pro`, `notransmute`, `4k` and
 `ffdebug` (our `-debug` was used: the row is written again with `ffdebug=1` when it comes after the modes were final);
-Solo adds `nopool`. All are 0/1 except `sel` (the selected mode) and `colossal`.
+Solo adds `nopool`. All are 0/1 except `sel` (the selected mode) and `colossal` (`0` = off, positive integer = capped wave
+count, `-1` = endless).
 
 `koth,<side>,hold=<s>,caps=<n>`: sides are numbered like `out` / `placement` (`team1..team4`, `west` / `east` in
 6v6).

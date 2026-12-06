@@ -24,4 +24,4 @@ T.check("after 230 s: the autopool keeps back the threshold the player set", fun
     T.eq(moved, 850, "gold arrived at slot 2")
 end)
 T.flush()
-M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 1 })
+M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 1, colossal = 10 })
