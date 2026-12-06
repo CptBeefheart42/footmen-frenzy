@@ -1,3 +1,11 @@
+Expanded roster verification
+
+All 94 registered heroes have a resolved kit on each of the five maps. Ten kits inherit their spells from stock unit abilities. The earlier explicit-only scan below omitted those kits. The expanded saved-record check follows stock hero and unit ability lists, direct references and related trigger references. It covers 637 stored ability records and 361 unit records. Known cross-map ability aliases are matched for the retention check. The attached local Hero verification archive separates RC6 differences from saved-edit exceptions.
+
+Numeric exceptions include the six spells listed below, four War Stomp variants, Shere-Khan attributes, food costs, shop fields and the map-specific hhou building (Carry Tavern Site in 799X, Altar in Solo and FFA). Hellfire uses only the first three ranks of helper A0CD. Its script and the Immolation radius were checked on all five builds. A trigger reference is a lead for review and does not by itself prove a live effect. No live gameplay was tested.
+
+Earlier scan and raw archive counts
+
 The balance baseline is the original 799W-RC6. The saved 799X Set 5 snapshot is used only to check retention. The local deep archive lists decoded map and skin fields, parent changes, string changes, whole scripts, changed function bodies, script diffs and changed named payload hashes. Unnamed data, engine defaults and in-game effects cannot all be verified from these comparisons.
 
 Across five builds, the numeric overrides in 411 linked abilities and 179 linked units differed from saved 799X only for Moon Walk, Tiger Strike, Tiger Swipe, Breath of Frost, Monsoon and Dino Din's Firebolt, plus Fox and Alchemist shop/placement fields on smaller maps. This traversal follows explicit object references. Script-only summons and stock defaults may require separate review.

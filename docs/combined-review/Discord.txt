@@ -76,3 +76,30 @@ All comparisons use **the normal WRC6 production table**. A missing WRC6 product
 • Feral Spirit wolf count 2/3/4/5/6/7 → 2/3/4/5/7/8.
 • Wolf HP 550/750/900/950/975/1000 → 600/800/950/1000/1050/1100.
 • Wolf base damage before dice 18/32/35/38/42/45 → 20/35/39/42/46/50.
+
+# Inherited spells and Hellfire • 799X and Solo
+**799W-RC6 → #19** • These changes were already in the maps.
+
+**Demon Hunter**
+• Immolation radius — 210/215/225/240/260/290 → 235/240/250/240/260/290.
+• Ranks 1–3 gain 25 radius. Rank 4 is 10 smaller than rank 3. Immolation damage is unchanged.
+
+**Elemental Spirit**
+• Hellfire cooldown (s) — 200/190/180 → 220/210/200.
+• Radius of each of the six flame strikes — 225/250/275 → 202.5/225/247.5 (10% smaller).
+• Helper lifetime (s) — 4 → 5. That is the lifetime of the casting unit. The spell’s damage ticks and programmed durations are unchanged.
+• Chaotic Frost damage matches RC6 at 80/145/220/280/375/550. Static Screen and Cyclone retain their numeric spell values.
+
+**Beastmaster**
+• Stampede collision radius — 60/60/60 → 56/57/59.
+• Stampede damage radius — 270/280/290 → 250/260/280.
+
+**Death Knight**
+• Death Pact mana, ranks 5–6 — 0/0 → 50/50.
+
+**Pit Lord**
+• Rain of Fire cooldown (s) — 9/9/9/9/11/1 → 10/10/10/10/11/11. RC6 explicitly stored 1 second at rank 6.
+• Cleaving Attack radius — 275/300/300/300/300/325 → 250/260/270/280/290/300.
+• Cleaving Attack secondary damage, ranks 4 and 6 — 60%/80% → 55%/75%.
+• Doom cooldown (s) — 180/170/160 → 220/220/220.
+• Doom summon lifetime (s) — 70/70/70 → 65/65/65.
