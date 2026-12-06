@@ -536,7 +536,7 @@ icla string = "Miscellaneous"           # Classification
 
 [I002 : ram4]
 iabi string = "A02E,Avul,A01G"          # Abilities
-igol int = 50000                          # Gold Cost
+igol int = 50000                        # Gold Cost
 istr int = 0                            # Stock Replenish Interval
 
 [I003 : ratf]

@@ -494,11 +494,12 @@ greq.2.0 string = "R00J"                # Requirements
 grqc.1.0 string = "1"                   # Requirements - Levels
 
 [R0TC : Rhfl]
+
 [RXMg : Rers]
-gcls.0.0 string = "caster"                # Class
-gef1.0.0 string = "_"                     # Effect 1
-gef2.0.0 string = "_"                     # Effect 2
-gef3.0.0 string = "_"                     # Effect 3
-gef4.0.0 string = "_"                     # Effect 4
-glvl.0.0 int = 6                          # Levels
-grac.0.0 string = "nightelf"              # Race
+gcls.0.0 string = "caster"              # Class
+gef1.0.0 string = "_"                   # Effect 1
+gef2.0.0 string = "_"                   # Effect 2
+gef3.0.0 string = "_"                   # Effect 3
+gef4.0.0 string = "_"                   # Effect 4
+glvl.0.0 int = 6                        # Levels
+grac.0.0 string = "nightelf"            # Race

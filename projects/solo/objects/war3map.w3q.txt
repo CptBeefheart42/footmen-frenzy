@@ -969,11 +969,12 @@ glvl.0.0 int = 1                        # Levels
 gtim.0.0 int = 3 @0                     # Time Increment
 gba1.0.0 unreal = 100 @0                # Effect 1 - %s
 gcls.0.0 string = "TRIGSTR_14458" @0    # Class
+
 [RXMg : Rers]
-gcls.0.0 string = "caster"                # Class
-gef1.0.0 string = "_"                     # Effect 1
-gef2.0.0 string = "_"                     # Effect 2
-gef3.0.0 string = "_"                     # Effect 3
-gef4.0.0 string = "_"                     # Effect 4
-glvl.0.0 int = 6                          # Levels
-grac.0.0 string = "nightelf"              # Race
+gcls.0.0 string = "caster"              # Class
+gef1.0.0 string = "_"                   # Effect 1
+gef2.0.0 string = "_"                   # Effect 2
+gef3.0.0 string = "_"                   # Effect 3
+gef4.0.0 string = "_"                   # Effect 4
+glvl.0.0 int = 6                        # Levels
+grac.0.0 string = "nightelf"            # Race

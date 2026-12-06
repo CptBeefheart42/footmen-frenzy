@@ -407,20 +407,22 @@ fta0 string = "overhead"                # Target Attachment Point 1
 ftac int = 1                            # Target Attachments
 feat string = ""                        # Effect
 fsat string = ""                        # Special
+
 [B02C : BEim]
 
 [B02D : BEsh]
 
 [BZd1 : Basl]
-fart string = "ReplaceableTextures\\CommandButtons\\BTNDivineIntervention.blp"  # Icon
-fnam string = "Guardian Dome"             # Name (Editor Only)
-ftat string = ""                          # Target
-ftip string = "Guardian Dome"             # Tooltip
-fube string = "Movement speed reduced by 60% while inside an enemy Guardian dome."  # Tooltip - Extended
+fart string = "ReplaceableTextures\\CommandButtons\\BTNDivineIntervention.blp" # Icon
+fnam string = "Guardian Dome"           # Name (Editor Only)
+ftat string = ""                        # Target
+ftip string = "Guardian Dome"           # Tooltip
+fube string = "Movement speed reduced by 60% while inside an enemy Guardian dome." # Tooltip - Extended
 
 [BkSv : BNsi]
-fnam string = "Veil of Silence"           # Name (Editor Only)
-ftat string = ""                          # Target
-ftip string = "Silenced"                  # Tooltip
-fube string = "Cannot cast spells and moves 25% slower."  # Tooltip - Extended
+fnam string = "Veil of Silence"         # Name (Editor Only)
+ftat string = ""                        # Target
+ftip string = "Silenced"                # Tooltip
+fube string = "Cannot cast spells and moves 25% slower." # Tooltip - Extended
+
 [B02B : Bbsk]

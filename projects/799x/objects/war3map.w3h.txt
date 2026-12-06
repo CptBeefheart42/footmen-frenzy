@@ -436,8 +436,9 @@ fsat string = ""                        # Special
 fmat string = ""                        # Missile Art
 flig string = ""                        # Lightning
 ftac int = 0                            # Target Attachments
+
 [BkSv : BNsi]
-fnam string = "Veil of Silence"           # Name (Editor Only)
-ftat string = ""                          # Target
-ftip string = "Silenced"                  # Tooltip
-fube string = "Cannot cast spells and moves 25% slower."  # Tooltip - Extended
+fnam string = "Veil of Silence"         # Name (Editor Only)
+ftat string = ""                        # Target
+ftip string = "Silenced"                # Tooltip
+fube string = "Cannot cast spells and moves 25% slower." # Tooltip - Extended
