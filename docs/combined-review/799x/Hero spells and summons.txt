@@ -1,0 +1,708 @@
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Akama • Veil of Silence • Button Position - Normal (X) [abpx] — not stored → 3
+• Akama • Veil of Silence • Cooldown [acdn] R1,2,3 — not stored/not stored/not stored → 220/210/200
+• Akama • Veil of Silence • Check Dependencies [achd] — not stored → 0
+• Akama • Veil of Silence • Duration - Normal [adur] R1,2,3 — not stored/not stored/not stored → 0.01/0.01/0.01
+• Akama • Veil of Silence • Duration - Hero [ahdu] R1,2,3 — not stored/not stored/not stored → 0.01/0.01/0.01
+• Akama • Veil of Silence • Hero Ability [aher] — not stored → 1
+• Akama • Veil of Silence • Levels [alev] — not stored → 3
+• Akama • Veil of Silence • Level Skip Requirement [alsk] — not stored → 5
+• Akama • Veil of Silence • Mana Cost [amcs] R1,2,3 — not stored/not stored/not stored → 150/150/150
+• Akama • Veil of Silence • Required Level [arlv] — not stored → 6
+• Akama • Veil of Silence • Button Position - Research (X) [arpx] — not stored → 3
+• Akama • Veil of Silence • Movement Speed Increase [bsk1] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Akama • Veil of Silence • Attack Speed Increase [bsk2] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Akama • Veil of Silence • Damage Taken Increase [bsk3] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Alchemist • Chemical Rage • Duration - Normal [adur] R5,6 — 0/0 → 0.35/0.35
+• Alchemist • Chemical Rage • Mana Cost [amcs] R5,6 — 0/0 → 25/25
+• Alchemist • Chemical Rage • Alchemist [N01C] Food Cost [ufoo] — not stored → 0
+• Alchemist • Chemical Rage • N01G [N01G] Food Cost [ufoo] — not stored → 0
+• Alchemist • Chemical Rage • N01H [N01H] Food Cost [ufoo] — not stored → 0
+• Alchemist • Chemical Rage • N01I [N01I] Food Cost [ufoo] — not stored → 0
+• Architect • Raise Morale • Damage [Osh1] R5,6 — 0/0 → 340/570
+• Architect • Raise Morale • Maximum Damage [Osh2] R5,6 — 0/0 → 4080/7200
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Architect • Raise Morale • Distance [Osh3] R5,6 — 0/0 → 950/975
+• Architect • Raise Morale • Final Area [Osh4] R5,6 — 0/0 → 165/175
+• Architect • Raise Morale • Area of Effect [aare] R5,6 — 0/0 → 165/175
+• Avalanche • Craggy Exterior • Area of Effect [aare] R5,6 — 0/0 → 900/900
+• Avalanche • Trample • Damage [Osh1] R5,6 — 0/0 → 200/200
+• Avalanche • Trample • Maximum Damage [Osh2] R5,6 — 0/0 → 2400/2400
+• Avalanche • Trample • Distance [Osh3] R5,6 — 0/0 → 800/800
+• Avalanche • Trample • Final Area [Osh4] R5,6 — 0/0 → 125/125
+• Avalanche • Trample • Area of Effect [aare] R5,6 — 0/0 → 125/125
+• Avalanche • Trample • Cast Range [aran] R1,2,3,4,5,6 — 1100/1100/1100/1200/1200/1200 → 1000/1000/1000/1100/1100/1100
+• Avalanche • Fury Dive • Area of Effect [aare] R1,2,3 — 400/500/600 → 375/450/550
+• Avalanche • Fury Dive • Cooldown [acdn] R1,2,3 — 260/240/220 → 270/250/230
+• Blooddancer • Blood Mark • Decaying Damage [Esh1] R5,6 — 0/0 → 45/45
+• Blooddancer • Blood Mark • Decay Power [Esh4] R5,6 — 0/0 → 3/3
+• CattleBruiser • Cold Strike • Area of Effect Damage [Ufn1] R5,6 — 0/0 → 150/150
+• CattleBruiser • Cold Strike • Area of Effect [aare] R5,6 — 0/0 → 200/200
+• Chieftan's Companion • Feral Spirit • Big Bad Wolf [o001] Attack 1 - Damage Base [ua1b] — 45 → 50
+• Chieftan's Companion • Feral Spirit • Big Bad Wolf [o001] Hit Points Maximum (Base) [uhpm] — 1000 → 1100
+• Chieftan's Companion • Feral Spirit • Shadow Wolf [o007] Attack 1 - Damage Base [ua1b] — 38 → 42
+• Chieftan's Companion • Feral Spirit • Shadow Wolf [o007] Hit Points Maximum (Base) [uhpm] — 950 → 1000
+• Chieftan's Companion • Feral Spirit • Shadow Wolf [o014] Attack 1 - Damage Base [ua1b] — 42 → 46
+• Chieftan's Companion • Feral Spirit • Shadow Wolf [o014] Hit Points Maximum (Base) [uhpm] — 975 → 1050
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Chieftan's Companion • Feral Spirit • Shadow Wolf [o015] Attack 1 - Damage Base [ua1b] — 35 → 39
+• Chieftan's Companion • Feral Spirit • Shadow Wolf [o015] Hit Points Maximum (Base) [uhpm] — 900 → 950
+• Chieftan's Companion • Feral Spirit • Dire Wolf [osw2] Attack 1 - Damage Base [ua1b] — 18 → 20
+• Chieftan's Companion • Feral Spirit • Dire Wolf [osw2] Hit Points Maximum (Base) [uhpm] — 550 → 600
+• Chieftan's Companion • Feral Spirit • Shadow Wolf [osw3] Attack 1 - Damage Base [ua1b] — 32 → 35
+• Chieftan's Companion • Feral Spirit • Shadow Wolf [osw3] Hit Points Maximum (Base) [uhpm] — 750 → 800
+• Chieftan's Companion • Fetch • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• Chieftan's Companion • Fetch • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• Chieftan's Companion • Fetch • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+• Chieftan's Companion • Fetch • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• Corruptor • Defile • Damage per Second to Buildings [Oeq2] R5,6 — 0/0 → 40/40
+• Corruptor • Defile • Units Slowed (%) [Oeq3] R5,6 — 0/0 → 0.75/0.75
+• Dark Necromancer • Summon Frost Wyrm • u00O [u00O] Defense Base [udef] — 2 → 5
+• Dark Necromancer • Summon Frost Wyrm • u00P [u00P] Defense Base [udef] — not stored → 4
+• Dark Sorceress • Death Ward • Damage per Second to Buildings [Oeq2] R5,6 — 0/0 → 40/40
+• Dark Sorceress • Death Ward • Units Slowed (%) [Oeq3] R5,6 — 0/0 → 0.75/0.75
+• Deadeye • Crippling Wave • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• Deadeye • Crippling Wave • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• Deadeye • Crippling Wave • Distance [Ucs3] R5,6 — 0/0 → 800/800
+• Deadeye • Crippling Wave • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+• Deadeye • Crippling Wave • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• Dino Din • Firebolt • Damage [Htb1] R1,2,3,4,5,6 — 100/150/200/250/300/550 → 125/175/225/285/350/600
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Dino Din • Firebolt • Missile Speed [amsp] — 1100 → 1200
+• Dragon Tamer • Swift Aura • Life Regeneration Increase (%) [Uau2] R5,6 — 0/0 → 1.5/1.5
+• Dragon Tamer • Summon Elemental Dragons • Damage Increase (%) [Roa1] R5,6 — 0/0 → 0.45/0.45
+• Dragon Tamer • Summon Elemental Dragons • Area of Effect [aare] R5,6 — 0/0 → 500/500
+• Edge • Blink • Minimum Range [Ebl2] R6 — 0 → 200
+• Elemental Spirit • Hellfire • Cooldown [acdn] R1,2,3 — 200/190/180 → 220/210/200
+• Falcon • Summon Bear • Raging Bear [n5b1] Hit Points Maximum (Base) [uhpm] — 1000 → 1100
+• Falcon • Summon Bear • Spirit Bear [n5b3] Hit Points Maximum (Base) [uhpm] — 1500 → 1650
+• Falcon • Summon Bear • Misha [n5b4] Hit Points Maximum (Base) [uhpm] — not stored → 2475
+• Far Seer • Feral Spirit • Number of Summoned Units [Osf2] R5,6 — 6/7 → 7/8
+• Far Seer • Feral Spirit • Big Bad Wolf [o001] Attack 1 - Damage Base [ua1b] — 45 → 50
+• Far Seer • Feral Spirit • Big Bad Wolf [o001] Hit Points Maximum (Base) [uhpm] — 1000 → 1100
+• Far Seer • Feral Spirit • Shadow Wolf [o007] Attack 1 - Damage Base [ua1b] — 38 → 42
+• Far Seer • Feral Spirit • Shadow Wolf [o007] Hit Points Maximum (Base) [uhpm] — 950 → 1000
+• Far Seer • Feral Spirit • Shadow Wolf [o014] Attack 1 - Damage Base [ua1b] — 42 → 46
+• Far Seer • Feral Spirit • Shadow Wolf [o014] Hit Points Maximum (Base) [uhpm] — 975 → 1050
+• Far Seer • Feral Spirit • Shadow Wolf [o015] Attack 1 - Damage Base [ua1b] — 35 → 39
+• Far Seer • Feral Spirit • Shadow Wolf [o015] Hit Points Maximum (Base) [uhpm] — 900 → 950
+• Far Seer • Feral Spirit • Dire Wolf [osw2] Attack 1 - Damage Base [ua1b] — 18 → 20
+• Far Seer • Feral Spirit • Dire Wolf [osw2] Hit Points Maximum (Base) [uhpm] — 550 → 600
+• Far Seer • Feral Spirit • Shadow Wolf [osw3] Attack 1 - Damage Base [ua1b] — 32 → 35
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Far Seer • Feral Spirit • Shadow Wolf [osw3] Hit Points Maximum (Base) [uhpm] — 750 → 800
+• Far Seer • Chain Lightning • Damage per Target [Ocl1] R4,5,6 — 265/330/575 → 275/350/580
+• Far Seer • Chain Lightning • Number of Targets Hit [Ocl2] R1 — 5 → 6
+• Firelord • Incinerate • Death Damage Full Amount [Nic2] R2 — 55 → 50
+• Firelord • Incinerate • Death Damage Full Area [Nic3] R2 — 150 → 130
+• Footgirl • Mass Entangling Roots • Damage per Second to Buildings [Oeq2] R5,6 — 0/0 → 40/40
+• Footgirl • Mass Entangling Roots • Units Slowed (%) [Oeq3] R5,6 — 0/0 → 0.75/0.75
+• Fox • Demonic Transformation • E00J [E00J] Food Cost [ufoo] — not stored → 0
+• Fox • Demonic Transformation • E00K [E00K] Food Cost [ufoo] — not stored → 0
+• Fox • Demonic Transformation • E00L [E00L] Food Cost [ufoo] — not stored → 0
+• Fox • Demonic Transformation • Fox [O008] Button Position (X) [ubpx] — 2 → 3
+• Fox • Demonic Transformation • Fox [O008] Button Position (Y) [ubpy] — not stored → 1
+• Fox • Demonic Transformation • Fox [O008] Food Cost [ufoo] — not stored → 0
+• Gragas • Barrel Roll • Follow Through Time [Ncl1] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Barrel Roll • Target Type [Ncl2] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 2/2/2/2/2/2
+• Gragas • Barrel Roll • Options [Ncl3] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 3/3/3/3/3/3
+• Gragas • Barrel Roll • Art Duration [Ncl4] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Barrel Roll • Disable Other Abilities [Ncl5] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Gragas • Barrel Roll • Area of Effect [aare] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 260/260/260/260/260/260
+• Gragas • Barrel Roll • Button Position - Normal (X) [abpx] — not stored → 0
+• Gragas • Barrel Roll • Button Position - Normal (Y) [abpy] — not stored → 2
+• Gragas • Barrel Roll • Cooldown [acdn] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 10/10/12/12/12/13
+• Gragas • Barrel Roll • Duration - Normal [adur] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Barrel Roll • Duration - Hero [ahdu] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Barrel Roll • Hero Ability [aher] — not stored → 1
+• Gragas • Barrel Roll • Item Ability [aite] — not stored → 0
+• Gragas • Barrel Roll • Levels [alev] — not stored → 6
+• Gragas • Barrel Roll • Level Skip Requirement [alsk] — not stored → 3
+• Gragas • Barrel Roll • Mana Cost [amcs] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 75/85/95/110/130/150
+• Gragas • Barrel Roll • Cast Range [aran] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1000/1000/1000/1000/1000/1000
+• Gragas • Barrel Roll • Required Level [arlv] — not stored → 1
+• Gragas • Barrel Roll • Button Position - Research (X) [arpx] — not stored → 0
+• Gragas • Barrel Roll • Button Position - Research (Y) [arpy] — not stored → 0
+• Gragas • Drunken Fortitude • Follow Through Time [Ncl1] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Drunken Fortitude • Target Type [Ncl2] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Gragas • Drunken Fortitude • Options [Ncl3] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1/1/1/1/1/1
+• Gragas • Drunken Fortitude • Art Duration [Ncl4] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Drunken Fortitude • Disable Other Abilities [Ncl5] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Drunken Fortitude • Area of Effect [aare] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Drunken Fortitude • Button Position - Normal (X) [abpx] — not stored → 1
+• Gragas • Drunken Fortitude • Button Position - Normal (Y) [abpy] — not stored → 2
+• Gragas • Drunken Fortitude • Cooldown [acdn] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 12/12/12/12/12/12
+• Gragas • Drunken Fortitude • Duration - Normal [adur] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Drunken Fortitude • Duration - Hero [ahdu] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Drunken Fortitude • Hero Ability [aher] — not stored → 1
+• Gragas • Drunken Fortitude • Item Ability [aite] — not stored → 0
+• Gragas • Drunken Fortitude • Levels [alev] — not stored → 6
+• Gragas • Drunken Fortitude • Level Skip Requirement [alsk] — not stored → 3
+• Gragas • Drunken Fortitude • Mana Cost [amcs] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 50/60/70/80/90/100
+• Gragas • Drunken Fortitude • Cast Range [aran] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Drunken Fortitude • Required Level [arlv] — not stored → 1
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Gragas • Drunken Fortitude • Button Position - Research (X) [arpx] — not stored → 1
+• Gragas • Drunken Fortitude • Button Position - Research (Y) [arpy] — not stored → 0
+• Gragas • Body Slam • Follow Through Time [Ncl1] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Body Slam • Target Type [Ncl2] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 2/2/2/2/2/2
+• Gragas • Body Slam • Options [Ncl3] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1/1/1/1/1/1
+• Gragas • Body Slam • Art Duration [Ncl4] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Body Slam • Disable Other Abilities [Ncl5] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Body Slam • Area of Effect [aare] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Body Slam • Button Position - Normal (X) [abpx] — not stored → 2
+• Gragas • Body Slam • Button Position - Normal (Y) [abpy] — not stored → 2
+• Gragas • Body Slam • Cooldown [acdn] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 15/15/15/15/15/15
+• Gragas • Body Slam • Duration - Normal [adur] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Body Slam • Duration - Hero [ahdu] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gragas • Body Slam • Hero Ability [aher] — not stored → 1
+• Gragas • Body Slam • Item Ability [aite] — not stored → 0
+• Gragas • Body Slam • Levels [alev] — not stored → 6
+• Gragas • Body Slam • Level Skip Requirement [alsk] — not stored → 3
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Gragas • Body Slam • Mana Cost [amcs] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 75/85/95/110/130/150
+• Gragas • Body Slam • Cast Range [aran] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 600/600/600/600/600/600
+• Gragas • Body Slam • Required Level [arlv] — not stored → 1
+• Gragas • Body Slam • Button Position - Research (X) [arpx] — not stored → 2
+• Gragas • Body Slam • Button Position - Research (Y) [arpy] — not stored → 0
+• Gragas • Explosive Cask • Follow Through Time [Ncl1] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Gragas • Explosive Cask • Target Type [Ncl2] R1,2,3 — not stored/not stored/not stored → 2/2/2
+• Gragas • Explosive Cask • Options [Ncl3] R1,2,3 — not stored/not stored/not stored → 1/1/1
+• Gragas • Explosive Cask • Art Duration [Ncl4] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Gragas • Explosive Cask • Disable Other Abilities [Ncl5] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Gragas • Explosive Cask • Area of Effect [aare] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Gragas • Explosive Cask • Button Position - Normal (X) [abpx] — not stored → 3
+• Gragas • Explosive Cask • Button Position - Normal (Y) [abpy] — not stored → 2
+• Gragas • Explosive Cask • Cooldown [acdn] R1,2,3 — not stored/not stored/not stored → 200/200/200
+• Gragas • Explosive Cask • Duration - Normal [adur] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Gragas • Explosive Cask • Duration - Hero [ahdu] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Gragas • Explosive Cask • Hero Ability [aher] — not stored → 1
+• Gragas • Explosive Cask • Item Ability [aite] — not stored → 0
+• Gragas • Explosive Cask • Levels [alev] — not stored → 3
+• Gragas • Explosive Cask • Level Skip Requirement [alsk] — not stored → 5
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Gragas • Explosive Cask • Mana Cost [amcs] R1,2,3 — not stored/not stored/not stored → 150/175/200
+• Gragas • Explosive Cask • Cast Range [aran] R1,2,3 — not stored/not stored/not stored → 1000/1000/1000
+• Gragas • Explosive Cask • Required Level [arlv] — not stored → 6
+• Gragas • Explosive Cask • Button Position - Research (X) [arpx] — not stored → 3
+• Gragas • Explosive Cask • Button Position - Research (Y) [arpy] — not stored → 0
+• Guardian • Time Warp • Number of Waves [Hbz1] R1,2,3,4,5,6 — 1/1/1/1/1/1 → 180/180/180/180/180/180
+• Guardian • Time Warp • Damage [Hbz2] R1,2,3,4,5,6 — 1/1/1/1/1/1 → 0/0/0/0/0/0
+• Guardian • Time Warp • Number of Shards [Hbz3] R1,2,3,4,5,6 — 1/1/1/1/1/1 → 0/0/0/0/0/0
+• Guardian • Time Warp • Building Reduction [Hbz4] R1,2,3,4,5,6 — 0/0/0/0/0/0 → 0.98/0.98/0.98/0.98/0.98/0.98
+• Guardian • Time Warp • Damage Per Second [Hbz5] R1,2,3,4,5,6 — 0/0/0/0/0/0 → 1/1/1/1/1/1
+• Guardian • Time Warp • Maximum Damage per Wave [Hbz6] R1,2,3 — 0/0/0 → channel/channel/channel
+• Guardian • Time Warp • Follow Through Time [Ncl1] R1,2,3,4,5,6 — 6/8/10/10/10/10 → 0/0/0/0/0/0
+• Guardian • Time Warp • Target Type [Ncl2] R1,2,3,4,5,6 — 25/30/35/35/35/35 → 2/2/2/2/2/2
+• Guardian • Time Warp • Options [Ncl3] R1,2,3,4,5,6 — 6/7/10/10/10/10 → 1/1/1/1/1/1
+• Guardian • Time Warp • Art Duration [Ncl4] R1,2,3,4,5,6 — 0.5/0.5/0.5/0.5/0.5/0.5 → 0/0/0/0/0/0
+• Guardian • Time Warp • Disable Other Abilities [Ncl5] R1,2,3,4,5,6 — 5/10/15/15/15/15 → 0/0/0/0/0/0
+• Guardian • Time Warp • Base Order ID [Ncl6] R1,2,3,4,5,6 — 125/150/175/175/175/175 → channel/channel/channel/channel/channel/channel
+• Guardian • Time Warp • Area of Effect [aare] R1,2,3,4,5,6 — 250/275/300/325/335/350 → 280/280/280/280/280/280
+• Guardian • Time Warp • Button Position - Normal (X) [abpx] — not stored → 0
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Guardian • Time Warp • Button Position - Normal (Y) [abpy] — not stored → 2
+• Guardian • Time Warp • Check Dependencies [achd] — 0 → 1
+• Guardian • Time Warp • Cast Range [aran] R1,2,4,5,6 — 900/900/900/900/900 → 700/800/1000/1100/1200
+• Guardian • Time Warp • Button Position - Research (X) [arpx] — not stored → 0
+• Guardian • Time Warp • Button Position - Research (Y) [arpy] — not stored → 0
+• Guardian • Force Field • Follow Through Time [Ncl1] R1,2,3,4,5,6 — 75/125/200/200/200/200 → 0/0/0/0/0/0
+• Guardian • Force Field • Target Type [Ncl2] R1,2,3,4,5,6 — 300/600/1000/1000/1000/1000 → 2/2/2/2/2/2
+• Guardian • Force Field • Options [Ncl3] R1,2,3,4,5,6 — 800/800/800/800/800/800 → 1/1/1/1/1/1
+• Guardian • Force Field • Art Duration [Ncl4] R1,2,3,4,5,6 — 300/300/300/300/300/300 → 0/0/0/0/0/0
+• Guardian • Force Field • Disable Other Abilities [Ncl5] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Guardian • Force Field • Damage [Ucs1] R1,2,3,4,5,6 — 0/0/0/0/0/0 → 180/180/180/180/180/180
+• Guardian • Force Field • Final Area [Ucs4] R1,2,3,4,5,6 — 0/0/0/0/0/0 → 0.98/0.98/0.98/0.98/0.98/0.98
+• Guardian • Force Field • Area of Effect [aare] R1,2,3,4,5,6 — 0/0/0/0/0/0 → 210/210/210/210/210/210
+• Guardian • Force Field • Button Position - Normal (Y) [abpy] — not stored → 2
+• Guardian • Force Field • Cooldown [acdn] R1,2,3,4,5,6 — 1/1/1/1/1/1 → 30/30/30/30/30/30
+• Guardian • Force Field • Mana Cost [amcs] R1,2,3,4,5,6 — 90/90/90/90/90/90 → 25/25/25/25/25/25
+• Guardian • Force Field • Missile Speed [amsp] — 0 → not stored
+• Guardian • Force Field • Cast Range [aran] R1,2,3,4,5,6 — 700/750/775/800/825/850 → 900/900/900/900/900/900
+• Guardian • Force Field • Button Position - Research (Y) [arpy] — not stored → 0
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Guardian • Psionic Recall • Follow Through Time [Ncl1] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Guardian • Psionic Recall • Target Type [Ncl2] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 2/2/2/2/2/2
+• Guardian • Psionic Recall • Options [Ncl3] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 3/3/3/3/3/3
+• Guardian • Psionic Recall • Art Duration [Ncl4] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Guardian • Psionic Recall • Disable Other Abilities [Ncl5] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Guardian • Psionic Recall • Area of Effect [aare] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 162.5/162.5/162.5/162.5/162.5/162.5
+• Guardian • Psionic Recall • Button Position - Normal (X) [abpx] — not stored → 2
+• Guardian • Psionic Recall • Button Position - Normal (Y) [abpy] — not stored → 2
+• Guardian • Psionic Recall • Cooldown [acdn] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 13/12/11/10/9/8
+• Guardian • Psionic Recall • Hero Ability [aher] — not stored → 1
+• Guardian • Psionic Recall • Levels [alev] — not stored → 6
+• Guardian • Psionic Recall • Level Skip Requirement [alsk] — not stored → 3
+• Guardian • Psionic Recall • Mana Cost [amcs] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 60/70/80/90/100/110
+• Guardian • Psionic Recall • Cast Range [aran] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1000/1000/1000/1000/1000/1000
+• Guardian • Psionic Recall • Required Level [arlv] — not stored → 1
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Guardian • Psionic Recall • Button Position - Research (X) [arpx] — not stored → 2
+• Guardian • Psionic Recall • Button Position - Research (Y) [arpy] — not stored → 0
+• Guardian • Guardian Shield • Follow Through Time [Ncl1] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Guardian • Guardian Shield • Target Type [Ncl2] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Guardian • Guardian Shield • Options [Ncl3] R1,2,3 — not stored/not stored/not stored → 1/1/1
+• Guardian • Guardian Shield • Art Duration [Ncl4] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Guardian • Guardian Shield • Disable Other Abilities [Ncl5] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Guardian • Guardian Shield • Area of Effect [aare] R1,2,3 — not stored/not stored/not stored → 600/600/600
+• Guardian • Guardian Shield • Button Position - Normal (X) [abpx] — not stored → 3
+• Guardian • Guardian Shield • Button Position - Normal (Y) [abpy] — not stored → 2
+• Guardian • Guardian Shield • Cooldown [acdn] R1,2,3 — not stored/not stored/not stored → 160/160/160
+• Guardian • Guardian Shield • Hero Ability [aher] — not stored → 1
+• Guardian • Guardian Shield • Levels [alev] — not stored → 3
+• Guardian • Guardian Shield • Level Skip Requirement [alsk] — not stored → 5
+• Guardian • Guardian Shield • Mana Cost [amcs] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Guardian • Guardian Shield • Cast Range [aran] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Guardian • Guardian Shield • Required Level [arlv] — not stored → 6
+• Guardian • Guardian Shield • Button Position - Research (X) [arpx] — not stored → 3
+• Guardian • Guardian Shield • Button Position - Research (Y) [arpy] — not stored → 0
+• Gul'dan • Felbolt • Follow Through Time [Ncl1] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Gul'dan • Felbolt • Target Type [Ncl2] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 2/2/2/2/2/2
+• Gul'dan • Felbolt • Options [Ncl3] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1/1/1/1/1/1
+• Gul'dan • Felbolt • Art Duration [Ncl4] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gul'dan • Felbolt • Disable Other Abilities [Ncl5] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gul'dan • Felbolt • Area of Effect [aare] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 90/103.5/112.5/130.5/135/157.5
+• Gul'dan • Felbolt • Button Position - Normal (X) [abpx] — not stored → 0
+• Gul'dan • Felbolt • Button Position - Normal (Y) [abpy] — not stored → 2
+• Gul'dan • Felbolt • Cooldown [acdn] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 6/6/6/6/6/6
+• Gul'dan • Felbolt • Hero Ability [aher] — not stored → 1
+• Gul'dan • Felbolt • Levels [alev] — not stored → 6
+• Gul'dan • Felbolt • Level Skip Requirement [alsk] — not stored → 3
+• Gul'dan • Felbolt • Mana Cost [amcs] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 60/65/70/75/80/90
+• Gul'dan • Felbolt • Cast Range [aran] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1000/1000/1000/1000/1000/1000
+• Gul'dan • Felbolt • Required Level [arlv] — not stored → 1
+• Gul'dan • Felbolt • Button Position - Research (X) [arpx] — not stored → 0
+• Gul'dan • Felfire Pulse • Follow Through Time [Ncl1] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Gul'dan • Felfire Pulse • Target Type [Ncl2] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gul'dan • Felfire Pulse • Options [Ncl3] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1/1/1/1/1/1
+• Gul'dan • Felfire Pulse • Art Duration [Ncl4] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gul'dan • Felfire Pulse • Disable Other Abilities [Ncl5] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gul'dan • Felfire Pulse • Area of Effect [aare] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 259.875/281.5312/303.1875/346.5/389.8125/433.125
+• Gul'dan • Felfire Pulse • Button Position - Normal (X) [abpx] — not stored → 1
+• Gul'dan • Felfire Pulse • Button Position - Normal (Y) [abpy] — not stored → 2
+• Gul'dan • Felfire Pulse • Cooldown [acdn] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 12/12/12/12/12/12
+• Gul'dan • Felfire Pulse • Hero Ability [aher] — not stored → 1
+• Gul'dan • Felfire Pulse • Levels [alev] — not stored → 6
+• Gul'dan • Felfire Pulse • Level Skip Requirement [alsk] — not stored → 3
+• Gul'dan • Felfire Pulse • Mana Cost [amcs] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 75/85/95/110/130/150
+• Gul'dan • Felfire Pulse • Cast Range [aran] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1000/1000/1000/1000/1000/1000
+• Gul'dan • Felfire Pulse • Required Level [arlv] — not stored → 1
+• Gul'dan • Felfire Pulse • Button Position - Research (X) [arpx] — not stored → 1
+• Gul'dan • Soul Pact • Follow Through Time [Ncl1] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Gul'dan • Soul Pact • Target Type [Ncl2] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1/1/1/1/1/1
+• Gul'dan • Soul Pact • Options [Ncl3] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1/1/1/1/1/1
+• Gul'dan • Soul Pact • Art Duration [Ncl4] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gul'dan • Soul Pact • Disable Other Abilities [Ncl5] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0/0/0/0/0/0
+• Gul'dan • Soul Pact • Area of Effect [aare] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 100/115/125/145/150/175
+• Gul'dan • Soul Pact • Button Position - Normal (X) [abpx] — not stored → 2
+• Gul'dan • Soul Pact • Button Position - Normal (Y) [abpy] — not stored → 2
+• Gul'dan • Soul Pact • Cooldown [acdn] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 15/15/15/15/15/15
+• Gul'dan • Soul Pact • Hero Ability [aher] — not stored → 1
+• Gul'dan • Soul Pact • Levels [alev] — not stored → 6
+• Gul'dan • Soul Pact • Level Skip Requirement [alsk] — not stored → 3
+• Gul'dan • Soul Pact • Mana Cost [amcs] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 60/70/80/90/100/110
+• Gul'dan • Soul Pact • Cast Range [aran] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 1000/1000/1000/1000/1000/1000
+• Gul'dan • Soul Pact • Required Level [arlv] — not stored → 1
+• Gul'dan • Soul Pact • Button Position - Research (X) [arpx] — not stored → 2
+• Gul'dan • Nether Vortex • Follow Through Time [Ncl1] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Gul'dan • Nether Vortex • Target Type [Ncl2] R1,2,3 — not stored/not stored/not stored → 0/0/0
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Gul'dan • Nether Vortex • Options [Ncl3] R1,2,3 — not stored/not stored/not stored → 1/1/1
+• Gul'dan • Nether Vortex • Art Duration [Ncl4] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Gul'dan • Nether Vortex • Disable Other Abilities [Ncl5] R1,2,3 — not stored/not stored/not stored → 0/0/0
+• Gul'dan • Nether Vortex • Area of Effect [aare] R1,2,3 — not stored/not stored/not stored → 264.6875/317.625/370.5625
+• Gul'dan • Nether Vortex • Button Position - Normal (X) [abpx] — not stored → 3
+• Gul'dan • Nether Vortex • Button Position - Normal (Y) [abpy] — not stored → 2
+• Gul'dan • Nether Vortex • Cooldown [acdn] R1,2,3 — not stored/not stored/not stored → 200/200/200
+• Gul'dan • Nether Vortex • Hero Ability [aher] — not stored → 1
+• Gul'dan • Nether Vortex • Levels [alev] — not stored → 3
+• Gul'dan • Nether Vortex • Level Skip Requirement [alsk] — not stored → 5
+• Gul'dan • Nether Vortex • Mana Cost [amcs] R1,2,3 — not stored/not stored/not stored → 150/175/200
+• Gul'dan • Nether Vortex • Cast Range [aran] R1,2,3 — not stored/not stored/not stored → 1000/1000/1000
+• Gul'dan • Nether Vortex • Required Level [arlv] — not stored → 6
+• Gul'dan • Nether Vortex • Button Position - Research (X) [arpx] — not stored → 3
+• HatoUP • Stampede • Beast Collision Radius [Nst2] R1,2,3 — 60/60/60 → 56/57/59
+• HatoUP • Stampede • Damage Radius [Nst4] R1,2,3 — 270/280/290 → 250/260/280
+• Jaina • Breath of Frost • Distance [Ucs3] R1 — 500 → 525
+• Jaina • Breath of Frost • Final Area [Ucs4] R1 — 150 → 200
+• Jaina • Breath of Frost • Cast Range [aran] R1,2,3,4,5,6 — 500/525/550/575/600/650 → 525/540/590/640/740/780
+• Jaina • Blink • Minimum Range [Ebl2] R6 — 0 → 200
+• Keeper of the Grove • Entangling Roots • Cooldown [acdn] R4,5,6 — 9.5/9.5/9.5 → 9/8/8
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Keeper of the Grove • Entangling Roots • Cast Range [aran] R1,2,3,4,5,6 — 600/625/650/700/750/800 → 650/700/750/800/850/875
+• Keeper of the Grove • Force Of Nature • n5t2 [n5t2] Speed Base [umvs] — 350 → 370
+• Keeper of the Grove • Force Of Nature • n5t3 [n5t3] Speed Base [umvs] — 375 → 395
+• Keeper of the Grove • Force Of Nature • n5t1 [n5t1] Speed Base [umvs] — 320 → 340
+• Lawyer • Student Debt • Spawn Interval [Nsy1] R1,2,3,4,5,6 — 4/4/3/2.5/2.5/2 → 3.5/3.5/3.2/3/2.75/2.25
+• Lawyer • Student Debt • Spawn Unit Duration [Nsy3] R1,2,3,4,5,6 — 12/13/14/15/15/15 → 13/14/15/16/16/17
+• Lawyer • Student Debt • Leash Range [Nsy5] R1,2,4,5 — 1000/1100/1400/1460 → 1200/1250/1325/1350
+• Lawyer • Student Debt • Duration - Normal [adur] R3,4,5,6 — 40/40/40/40 → 42/45/47/50
+• Lawyer • Student Debt • Duration - Hero [ahdu] R3,4,5,6 — 40/40/40/40 → 42/45/47/50
+• Lawyer • Student Debt • Mana Cost [amcs] R5 — 175 → 150
+• Lawyer • Student Debt • Pocket Factory [n02F] Mana Initial Amount [umpi] — not stored → 500
+• Lawyer • Student Debt • Pocket Factory [n02F] Mana Maximum [umpm] — not stored → 500
+• Lawyer • Student Debt • Pocket Factory [n02F] Mana Regeneration [umpr] — not stored → 1.5
+• Lawyer • Student Debt • Pocket Factory [n030] Mana Initial Amount [umpi] — not stored → 750
+• Lawyer • Student Debt • Pocket Factory [n030] Mana Maximum [umpm] — not stored → 750
+• Lawyer • Student Debt • Pocket Factory [n030] Mana Regeneration [umpr] — not stored → 2
+• Lawyer • Student Debt • Pocket Factory [n031] Mana Maximum [umpm] — not stored → 350
+• Lawyer • Student Debt • Pocket Factory [n031] Mana Regeneration [umpr] — not stored → 1
+• Lawyer • Student Debt • Pocket Factory [n032] Mana Maximum [umpm] — not stored → 400
+• Lawyer • Student Debt • Pocket Factory [n032] Mana Regeneration [umpr] — not stored → 1.2
+• Lawyer • Objection! • Cooldown [acdn] R1,2 — 10/10 → 12/11
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Lawyer • Legal Research • Cooldown [acdn] R5,6 — 5/5 → 6/6
+• Lich • Frost Nova • Area of Effect [aare] R1 — 0 → 200
+• Mad Wizard • Mass Hex • Damage per Second to Buildings [Oeq2] R5,6 — 0/0 → 40/40
+• Mad Wizard • Mass Hex • Units Slowed (%) [Oeq3] R5,6 — 0/0 → 0.75/0.75
+• Mad Wizard • Forked Bolt • Mana Cost [amcs] R1,2,3,4,5,6 — 100/100/100/100/100/100 → 50/50/50/50/50/50
+• Man's Best Friend • Holy Dog Aura • Armor Bonus [Had1] R2,3,4,5,6 — 3.5/5.5/7.5/9/11 → 6/5/7/8/10
+• Man's Best Friend • Holy Dog Aura • Duration - Normal [adur] R2,3,4,5,6 — 4/4/4/4/4 → 2/2/3/3/3
+• Man's Best Friend • Stampede • Beast Collision Radius [Nst2] R1,2,3 — 60/60/60 → 56/57/59
+• Man's Best Friend • Stampede • Damage Radius [Nst4] R1,2,3 — 270/280/290 → 250/260/280
+• Medivh • Gust • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• Medivh • Gust • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• Medivh • Gust • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+• Medivh • Gust • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• Monkey King • Staff of the Jungle • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• Monkey King • Staff of the Jungle • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• Monkey King • Staff of the Jungle • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+• Monkey King • Staff of the Jungle • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• Monkey King • Staff of the Jungle • Cast Range [aran] R1,2,3,4,5,6 — 1100/1100/1100/1100/1100/1100 → 1050/1050/1050/1050/1050/1050
+• Monkey King • Staff of the River • Damage [Osh1] R5,6 — 0/0 → 200/200
+• Monkey King • Staff of the River • Maximum Damage [Osh2] R5,6 — 0/0 → 2400/2400
+• Monkey King • Staff of the River • Distance [Osh3] R5,6 — 0/0 → 800/800
+• Monkey King • Jungle Brawler • Chance to Evade [Ocr4] R4,5,6 — 0.4/0.45/0.5 → 0.35/0.4/0.45
+• Monkey King • Fury Dive • Area of Effect [aare] R1,2,3 — 400/500/600 → 375/450/550
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Monkey King • Fury Dive • Cooldown [acdn] R1,2,3 — 260/240/220 → 270/250/230
+• Myrmidon Warrior • Cleaving Attack • Area of Effect [aare] R1,2,3,4,5,6 — 275/225/300/275/300/350 → 250/260/270/280/290/300
+• Myrmidon Warrior • Cleaving Attack • Distributed Damage Factor [nca1] R2,3,4,5,6 — 0.6/0.9/1.2/1.5/1.9 → 0.4/0.5/0.55/0.7/0.75
+• Nerubian Queen • Web • Cast Range [aran] R1,2,3,4,5,6 — 700/800/800/825/850/900 → 650/750/750/775/800/850
+• Nerubian Queen • Summon Nightmares • Nightmare 1 [n05K] Attack 1 - Damage Base [ua1b] — 17 → 16
+• Nerubian Queen • Spiderling Swarm • Area of Effect [aare] R1,2,3 — 250/300/350 → 200/225/250
+• Nerubian Queen • Spiderling Swarm • Cooldown [acdn] R1,2,3 — 200/190/180 → 220/210/200
+• Pirate • Send Pirate Ship • Damage per Second to Buildings [Oeq2] R5,6 — 0/0 → 40/40
+• Pirate • Send Pirate Ship • Units Slowed (%) [Oeq3] R5,6 — 0/0 → 0.75/0.75
+• Pirate • Send Pirate Ship • Duration - Normal [adur] R5,6 — 0/0 → 20/20
+• Pirate • Send Pirate Ship • Duration - Hero [ahdu] R5,6 — 0/0 → 20/20
+• Priestess of the Moon • Scout • Cooldown [acdn] R5,6 — 20/20 → 18/18
+• Priestess of the Moon • Scout • Duration - Normal [adur] R1,2,3,4,5,6 — 30/30/30/30/30/30 → 33/33/33/33/33/33
+• Priestess of the Moon • Scout • Duration - Hero [ahdu] R1,2,3,4,5,6 — 30/30/30/30/30/30 → 33/33/33/33/33/33
+• Priestess of the Moon • Scout • Mana Cost [amcs] R3,4 — 100/100 → 125/125
+• Priestess of the Moon • Scout • Owl Scout [n00B] Attack 1 - Range [ua1r] — 650 → 700
+• Priestess of the Moon • Scout • Owl Scout [n00W] Attack 1 - Animation Backswing Point [ubs1] — 0.4 → 0.2
+• Priestess of the Moon • Scout • Owl Scout [n00W] Attack 1 - Animation Damage Point [udp1] — 0.4 → 0.2
+• Priestess of the Moon • Scout • Owl Scout [n00X] Attack 1 - Range [ua1r] — 550 → 600
+• Priestess of the Moon • Scout • Owl Scout [n03G] Attack 1 - Range [ua1r] — 500 → 550
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Priestess of the Moon • Scout • Owl Scout [n03H] Attack 1 - Range [ua1r] — 600 → 650
+• Ratling Gunner • Spirit Link • Duration - Normal [adur] R1,2,3,4,5,6 — 30/30/30/30/30/30 → 120/120/120/120/120/120
+• Ratling Gunner • Spirit Link • Duration - Hero [ahdu] R1,2,3,4,5,6 — 30/30/30/30/30/30 → 120/120/120/120/120/120
+• Ratling Gunner • Spirit Link • Mana Cost [amcs] R1,2,3,4,5,6 — 50/75/75/75/75/75 → 10/10/10/10/10/10
+• Ratling Gunner • Spirit Link • Distributed Damage Factor [spl1] R1,2,3,4,5,6 — 0.4/0.55/0.6/0.6/0.6/0.6 → 0.3/0.3/0.3/0.3/0.3/0.3
+• Ratling Gunner • Spirit Link • Maximum Number of Targets [spl2] R1,2,3,4,5,6 — 8/10/12/14/16/20 → 4/5/6/7/8/8
+• Ratling Gunner • Decoy Bomb • Damage Amount [Ncs1] R5,6 — 0/0 → 25/25
+• Ratling Gunner • Decoy Bomb • Max Damage [Ncs4] R5,6 — 0/0 → 300/300
+• Ratling Gunner • Decoy Bomb • Mana Cost [amcs] R1,2,3,4,5,6 — 80/80/80/90/90/90 → 10/10/10/10/10/10
+• Ratling Gunner • Cannon Ball Rain • Mana Cost [amcs] R1,2,3 — 150/150/150 → 15/15/15
+• Ratling Gunner • Bloodlust • Mana Cost [amcs] R1,2,3,4,5,6 — 30/35/35/35/35/35 → 5/5/5/5/5/5
+• Ravage • Entangling Roots • Cooldown [acdn] R4,5,6 — 9.5/9.5/9.5 → 9/8/8
+• Ravage • Entangling Roots • Cast Range [aran] R1,2,3,4,5,6 — 600/625/650/700/750/800 → 650/700/750/800/850/875
+• Ravage • Hop • Minimum Range [Ebl2] R6 — 0 → 200
+• Santa • Throw Snowball • Damage per Second to Buildings [Oeq2] R5,6 — 0/0 → 40/40
+• Santa • Throw Snowball • Units Slowed (%) [Oeq3] R5,6 — 0/0 → 0.75/0.75
+• Santa • Throw Snowball • Duration - Normal [adur] R5,6 — 0/0 → 20/20
+• Santa • Throw Snowball • Duration - Hero [ahdu] R5,6 — 0/0 → 20/20
+• Sea Giant • Elemental Wave • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• Sea Giant • Elemental Wave • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• Sea Giant • Elemental Wave • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Sea Giant • Elemental Wave • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• Sea Giant • Tidal Smash • Damage per Target [Ocl1] R5,6 — 0/0 → 180/180
+• Sea Giant • Tidal Smash • Damage Reduction per Target [Ocl3] R5,6 — 0/0 → 0.15/0.15
+• Shadow • Moon Walk • Backstab Damage [Owk3] R6 — 500 → 450
+• Shadow • Moon Walk • Duration - Normal [adur] R1,2,3,4,5,6 — 16/20/22/25/27/30 → 15/16/17/18/19/20
+• Shadow • Moon Walk • Duration - Hero [ahdu] R1,2,3,4,5,6 — 16/20/23/25/27/30 → 15/16/17/18/19/20
+• Shadow • ICE Blast • Area of Effect Damage [Ufn1] R5,6 — 0/0 → 150/150
+• Shadow Shifter • Blink • Minimum Range [Ebl2] R6 — 0 → 200
+• Shere-Khan • Moon Walk • Backstab Damage [Owk3] R6 — 500 → 450
+• Shere-Khan • Moon Walk • Duration - Normal [adur] R1,2,3,4,5,6 — 16/20/22/25/27/30 → 15/16/17/18/19/20
+• Shere-Khan • Moon Walk • Duration - Hero [ahdu] R1,2,3,4,5,6 — 16/20/23/25/27/30 → 15/16/17/18/19/20
+• Shere-Khan • Tiger Strike • Damage Multiplier [Ocr2] R2,3,4,5,6 — 3/4/5.5/6/6.5 → 2.5/3/4/5/6
+• Shere-Khan • Tiger Strike • Chance to Evade [Ocr4] R3,4,5,6 — 0.3/0.4/0.5/0.6 → 0.25/0.3/0.4/0.5
+• Shere-Khan • Tiger Swipe • Damage Per Target [Efk1] R2,3,4 — 155/230/300 → 150/215/275
+• Shere-Khan • Tiger Swipe • Mana Cost [amcs] R2,3,4,5,6 — 100/100/100/100/100 → 110/125/135/150/150
+• Shredder • Boomerang Blade • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• Shredder • Boomerang Blade • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• Shredder • Boomerang Blade • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+• Shredder • Boomerang Blade • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• Soviet Sniper • Reposition • Transition Time [Owk1] R5,6 — 0/0 → 0.6/0.6
+• Soviet Sniper • Reposition • Backstab Damage [Owk3] R2,3,4,5,6 — 150/200/250/300/350 → 140/180/225/275/325
+• Soviet Sniper • Reposition • Duration - Normal [adur] R1,2,3,4,5,6 — 15/16/18/19/20/23 → 14/14/15/15/16/17
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Soviet Sniper • Reposition • Duration - Hero [ahdu] R1,2,3,4,5,6 — 15/16/18/19/20/23 → 14/14/15/15/16/17
+• Soviet Sniper • Searing Shot • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• Soviet Sniper • Searing Shot • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• Soviet Sniper • Searing Shot • Distance [Ucs3] R5,6 — 0/0 → 800/800
+• Soviet Sniper • Searing Shot • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+• Soviet Sniper • Searing Shot • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• Soviet Sniper • Golovu Shot • Cooldown [acdn] R1,2,3 — 220/210/200 → 300/300/300
+• Soviet Sniper • Golovu Shot • Mana Cost [amcs] R1,2,3 — 150/175/200 → 200/225/250
+• Sylvanus • Dark Binding • Effect Delay [Oeq1] R5,6 — 0/0 → 0.5/0.5
+• Sylvanus • Dark Binding • Damage per Second to Buildings [Oeq2] R5,6 — 0/0 → 40/40
+• Sylvanus • Dark Binding • Units Slowed (%) [Oeq3] R5,6 — 0/0 → 0.75/0.75
+• Sylvanus • Dark Binding • Cooldown [acdn] R1,2,3,4,5,6 — 11/11/11/11/11/11 → 12/12/12/12/12/12
+• Sylvanus • Dark Binding • Cast Range [aran] R2,3,4,5,6 — 800/825/850/875/900 → 850/875/900/925/950
+• The Craziest Cat Ever • Moon Walk • Backstab Damage [Owk3] R6 — 500 → 450
+• The Craziest Cat Ever • Moon Walk • Duration - Normal [adur] R1,2,3,4,5,6 — 16/20/22/25/27/30 → 15/16/17/18/19/20
+• The Craziest Cat Ever • Moon Walk • Duration - Hero [ahdu] R1,2,3,4,5,6 — 16/20/23/25/27/30 → 15/16/17/18/19/20
+• The Craziest Cat Ever • Drunken Haze • Chance To Miss (%) [Nsi2] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0.1/0.2/0.3/0.4/0.5/0.6
+• The Craziest Cat Ever • Drunken Haze • Movement Speed Modifier [Nsi3] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 0.1/0.2/0.3/0.4/0.5/0.6
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• The Craziest Cat Ever • Drunken Haze • Area of Effect [aare] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 250/350/400/450/500/550
+• The Craziest Cat Ever • Drunken Haze • Button Position - Normal (X) [abpx] — not stored → 2
+• The Craziest Cat Ever • Drunken Haze • Button Position - Normal (Y) [abpy] — not stored → 2
+• The Craziest Cat Ever • Drunken Haze • Cooldown [acdn] R1,2,5,6 — not stored/not stored/not stored/not stored → 10/11/12/12
+• The Craziest Cat Ever • Drunken Haze • Duration - Normal [adur] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 7/8/9/9/9/9
+• The Craziest Cat Ever • Drunken Haze • Duration - Hero [ahdu] R2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored → 5.5/6/6.5/7/7.5
+• The Craziest Cat Ever • Drunken Haze • Levels [alev] — not stored → 6
+• The Craziest Cat Ever • Drunken Haze • Level Skip Requirement [alsk] — not stored → 3
+• The Craziest Cat Ever • Drunken Haze • Mana Cost [amcs] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 90/90/90/90/100/100
+• The Craziest Cat Ever • Drunken Haze • Cast Range [aran] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 600/750/800/825/850/900
+• The Craziest Cat Ever • Drunken Haze • Button Position - Research (X) [arpx] — not stored → 2
+• The Craziest Cat Ever • Drunken Haze • Button Position - Research (Y) [arpy] — not stored → 0
+• The Guard • Justice Hook • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• The Guard • Justice Hook • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• The Guard • Justice Hook • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+• The Guard • Justice Hook • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• The Guard • Justice Hook • Mana Cost [amcs] R1,2,3,4,5,6 — 100/100/100/100/100/100 → 75/75/75/75/75/75
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• The Guard • Howl of Terror • Mana Cost [amcs] R1,2,3,4,5,6 — 70/80/90/100/110/125 → 50/60/70/80/90/100
+• The Guard • Invisibility • Mana Cost [amcs] R1,2,3,4,5,6 — 75/75/75/75/75/75 → 55/55/55/55/55/55
+• The Guard • Prison Cell • Mana Cost [amcs] R1,2,3 — 200/200/200 → 150/150/150
+• The NooK • Hellseeker • Follow Through Time [Ncl1] R5,6 — 0/0 → 180/180
+• The NooK • Hellseeker • Disable Other Abilities [Ncl5] R5,6 — 0/0 → 1/1
+• The NooK • Reap • Damage [Wrs1] R5,6 — 0/0 → 100/100
+• The NooK • Reap • Area of Effect [aare] R5,6 — 0/0 → 350/350
+• The Summoner • Entangling Roots • Cooldown [acdn] R4,5,6 — 9.5/9.5/9.5 → 9/8/8
+• The Summoner • Entangling Roots • Cast Range [aran] R1,2,3,4,5,6 — 600/625/650/700/750/800 → 650/700/750/800/850/875
+• The Summoner • Summon Quilbeast • Berserk Quilbeast [n5p6] Speed Base [umvs] — not stored → 320
+• The Summoner • Summon Quilbeast • Raging Quilbeast [n5p3] Speed Base [umvs] — not stored → 320
+• The Summoner • Summon Quilbeast • Quilbeast [n5p1] Speed Base [umvs] — not stored → 320
+• The Summoner • Summon Quilbeast • Dire Quilbeast [n5p2] Speed Base [umvs] — not stored → 320
+• The Summoner • Summon Quilbeast • Raging Quilbeast [n5p4] Speed Base [umvs] — not stored → 320
+• The Summoner • Summon Quilbeast • Berserk Quilbeast [n5p5] Speed Base [umvs] — not stored → 320
+• Thor • Throw Mjölnir  • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• Thor • Throw Mjölnir  • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• Thor • Throw Mjölnir  • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+• Thor • Throw Mjölnir  • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• Thrall • Feral Spirit • Number of Summoned Units [Osf2] R5,6 — 6/7 → 7/8
+• Thrall • Feral Spirit • Big Bad Wolf [o001] Attack 1 - Damage Base [ua1b] — 45 → 50
+• Thrall • Feral Spirit • Big Bad Wolf [o001] Hit Points Maximum (Base) [uhpm] — 1000 → 1100
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Thrall • Feral Spirit • Shadow Wolf [o007] Attack 1 - Damage Base [ua1b] — 38 → 42
+• Thrall • Feral Spirit • Shadow Wolf [o007] Hit Points Maximum (Base) [uhpm] — 950 → 1000
+• Thrall • Feral Spirit • Shadow Wolf [o014] Attack 1 - Damage Base [ua1b] — 42 → 46
+• Thrall • Feral Spirit • Shadow Wolf [o014] Hit Points Maximum (Base) [uhpm] — 975 → 1050
+• Thrall • Feral Spirit • Shadow Wolf [o015] Attack 1 - Damage Base [ua1b] — 35 → 39
+• Thrall • Feral Spirit • Shadow Wolf [o015] Hit Points Maximum (Base) [uhpm] — 900 → 950
+• Thrall • Feral Spirit • Dire Wolf [osw2] Attack 1 - Damage Base [ua1b] — 18 → 20
+• Thrall • Feral Spirit • Dire Wolf [osw2] Hit Points Maximum (Base) [uhpm] — 550 → 600
+• Thrall • Feral Spirit • Shadow Wolf [osw3] Attack 1 - Damage Base [ua1b] — 32 → 35
+• Thrall • Feral Spirit • Shadow Wolf [osw3] Hit Points Maximum (Base) [uhpm] — 750 → 800
+• Troll • Thunder Axe • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• Troll • Thunder Axe • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• Troll • Thunder Axe • Distance [Ucs3] R5,6 — 0/0 → 800/800
+• Troll • Thunder Axe • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+• Troll • Thunder Axe • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• W-a-r-l-o-c-k • Charge • Damage [Osh1] R5,6 — 0/0 → 200/200
+• W-a-r-l-o-c-k • Charge • Maximum Damage [Osh2] R5,6 — 0/0 → 2400/2400
+• W-a-r-l-o-c-k • Charge • Distance [Osh3] R5,6 — 0/0 → 800/800
+• W-a-r-l-o-c-k • Charge • Final Area [Osh4] R5,6 — 0/0 → 125/125
+• W-a-r-l-o-c-k • Charge • Area of Effect [aare] R5,6 — 0/0 → 125/125
+• W-a-r-l-o-c-k • Charge • Cast Range [aran] R1,2,3,4,5,6 — 1100/1100/1100/1200/1200/1200 → 1000/1000/1000/1100/1100/1100
+• Warden • Blink • Minimum Range [Ebl2] R6 — 0 → 200
+• Wheelchair Warlock • Charge • Damage [Osh1] R5,6 — 0/0 → 200/200
+• Wheelchair Warlock • Charge • Maximum Damage [Osh2] R5,6 — 0/0 → 2400/2400
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Wheelchair Warlock • Charge • Distance [Osh3] R5,6 — 0/0 → 800/800
+• Wheelchair Warlock • Charge • Final Area [Osh4] R5,6 — 0/0 → 125/125
+• Wheelchair Warlock • Charge • Area of Effect [aare] R5,6 — 0/0 → 125/125
+• Wheelchair Warlock • Charge • Cast Range [aran] R1,2,3,4,5,6 — 1100/1100/1100/1200/1200/1200 → 1000/1000/1000/1100/1100/1100
+• Witch Doctor • Healing Ward • Button Position - Normal (X) [abpx] — 3 → 2
+• Witch Doctor • Healing Ward • Button Position - Normal (Y) [abpy] — not stored → 2
+• Witch Doctor • Healing Ward • Button Position - Research (Y) [arpy] — not stored → 0
+• Witch Doctor • Serpent Ward • Summoned Unit Count [Hwe2] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 2/3/2/3/3/4
+• Witch Doctor • Serpent Ward • Button Position - Normal (X) [abpx] — not stored → 0
+• Witch Doctor • Serpent Ward • Button Position - Normal (Y) [abpy] — not stored → 2
+• Witch Doctor • Serpent Ward • Cooldown [acdn] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 11/10/9/8/7/6
+• Witch Doctor • Serpent Ward • Duration - Normal [adur] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 20/22.5/25/25/25/30
+• Witch Doctor • Serpent Ward • Duration - Hero [ahdu] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 20/22.5/25/25/25/30
+• Witch Doctor • Serpent Ward • Levels [alev] — not stored → 6
+• Witch Doctor • Serpent Ward • Level Skip Requirement [alsk] — not stored → 3
+• Witch Doctor • Serpent Ward • Mana Cost [amcs] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 75/75/75/75/75/75
+• Witch Doctor • Serpent Ward • Cast Range [aran] R2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored → 525/550/575/600/650
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Witch Doctor • Serpent Ward • Button Position - Research (X) [arpx] — not stored → 0
+• Witch Doctor • Serpent Ward • Button Position - Research (Y) [arpy] — not stored → 0
+• Witch Doctor • Serpent Ward • Serpent Ward [osp1] Attack 1 - Damage Base [ua1b] — not stored → 25
+• Witch Doctor • Serpent Ward • Serpent Ward [osp1] Gold Bounty Awarded - Base [ubba] — not stored → 10
+• Witch Doctor • Serpent Ward • Serpent Ward [osp1] Gold Bounty Awarded - Number of Dice [ubdi] — not stored → 0
+• Witch Doctor • Serpent Ward • Serpent Ward [osp1] Gold Bounty Awarded - Sides per Die [ubsi] — not stored → 0
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Attack 1 - Damage Base [ua1b] — not stored → 50
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Attack 1 - Cooldown Time [ua1c] — not stored → 1.3
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Attack 1 - Damage Number of Dice [ua1d] — not stored → 1
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Attack 1 - Range [ua1r] — not stored → 725
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Attack 1 - Damage Sides per Die [ua1s] — not stored → 6
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Attack 1 - Projectile Speed [ua1z] — not stored → 1000
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Acquisition Range [uacq] — not stored → 725
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Gold Bounty Awarded - Base [ubba] — not stored → 15
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Gold Bounty Awarded - Number of Dice [ubdi] — not stored → 0
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Attack 1 - Animation Backswing Point [ubs1] — not stored → 0.3
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Gold Bounty Awarded - Sides per Die [ubsi] — not stored → 0
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Defense Base [udef] — not stored → 1
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Attack 1 - Animation Damage Point [udp1] — not stored → 0.3
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Hit Points Maximum (Base) [uhpm] — not stored → 150
+• Witch Doctor • Serpent Ward • Serpent Ward [ows2] Level [ulev] — not stored → 1
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Attack 1 - Damage Base [ua1b] — not stored → 60
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Attack 1 - Cooldown Time [ua1c] — not stored → 1.3
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Attack 1 - Damage Number of Dice [ua1d] — not stored → 1
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Attack 1 - Range [ua1r] — not stored → 750
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Attack 1 - Damage Sides per Die [ua1s] — not stored → 5
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Attack 1 - Projectile Speed [ua1z] — not stored → 1000
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Acquisition Range [uacq] — not stored → 750
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Gold Bounty Awarded - Base [ubba] — not stored → 17
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Gold Bounty Awarded - Number of Dice [ubdi] — not stored → 1
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Attack 1 - Animation Backswing Point [ubs1] — not stored → 0.3
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Gold Bounty Awarded - Sides per Die [ubsi] — not stored → 2
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Defense Base [udef] — not stored → 2
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Attack 1 - Animation Damage Point [udp1] — not stored → 0.3
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Hit Points Maximum (Base) [uhpm] — not stored → 175
+• Witch Doctor • Serpent Ward • Serpent Ward [ows3] Level [ulev] — not stored → 1
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Attack 1 - Damage Base [ua1b] — not stored → 70
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Attack 1 - Cooldown Time [ua1c] — not stored → 1.3
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Attack 1 - Damage Number of Dice [ua1d] — not stored → 1
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Attack 1 - Range [ua1r] — not stored → 800
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Attack 1 - Damage Sides per Die [ua1s] — not stored → 6
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Attack 1 - Projectile Speed [ua1z] — not stored → 1000
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Acquisition Range [uacq] — not stored → 800
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Gold Bounty Awarded - Base [ubba] — not stored → 25
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Gold Bounty Awarded - Number of Dice [ubdi] — not stored → 2
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Attack 1 - Animation Backswing Point [ubs1] — not stored → 0.7
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Defense Base [udef] — not stored → 2
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Attack 1 - Animation Damage Point [udp1] — not stored → 0.3
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Formation Rank [ufor] — not stored → 9
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Hit Points Maximum (Base) [uhpm] — not stored → 225
+• Witch Doctor • Serpent Ward • Serpent Ward [ows4] Level [ulev] — not stored → 1
+• Witch Doctor • Sentry Ward • Area of Effect [aare] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 300/400/500/600/700/800
+• Witch Doctor • Sentry Ward • Button Position - Normal (X) [abpx] — not stored → 1
+• Witch Doctor • Sentry Ward • Button Position - Normal (Y) [abpy] — not stored → 2
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Witch Doctor • Sentry Ward • Cooldown [acdn] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 30/25/20/18/15/10
+• Witch Doctor • Sentry Ward • Duration - Normal [adur] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 10/12/15/20/25/30
+• Witch Doctor • Sentry Ward • Duration - Hero [ahdu] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 10/12/15/20/25/30
+• Witch Doctor • Sentry Ward • Hero Ability [aher] — not stored → 1
+• Witch Doctor • Sentry Ward • Levels [alev] — not stored → 6
+• Witch Doctor • Sentry Ward • Level Skip Requirement [alsk] — not stored → 3
+• Witch Doctor • Sentry Ward • Mana Cost [amcs] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 75/75/60/60/50/45
+• Witch Doctor • Sentry Ward • Priority for Spell Steal [apri] — not stored → 2
+• Witch Doctor • Sentry Ward • Cast Range [aran] R1,2,3,4,5,6 — not stored/not stored/not stored/not stored/not stored/not stored → 400/400/500/600/650/700
+• Witch Doctor • Sentry Ward • Required Level [arlv] — not stored → 1
+• Witch Doctor • Sentry Ward • Button Position - Research (X) [arpx] — not stored → 1
+• Witch Doctor • Sentry Ward • Button Position - Research (Y) [arpy] — not stored → 0
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw1] Gold Bounty Awarded - Base [ubba] — not stored → 10
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw1] Gold Bounty Awarded - Number of Dice [ubdi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw1] Gold Bounty Awarded - Sides per Die [ubsi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw1] Hit Points Maximum (Base) [uhpm] — not stored → 50
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw1] Sight Radius (Day) [usid] — not stored → 600
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw1] Sight Radius (Night) [usin] — not stored → 600
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw2] Gold Bounty Awarded - Base [ubba] — not stored → 10
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw2] Gold Bounty Awarded - Number of Dice [ubdi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw2] Gold Bounty Awarded - Sides per Die [ubsi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw2] Hit Points Maximum (Base) [uhpm] — not stored → 100
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw2] Sight Radius (Day) [usid] — not stored → 600
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw2] Sight Radius (Night) [usin] — not stored → 600
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw3] Gold Bounty Awarded - Base [ubba] — not stored → 10
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw3] Gold Bounty Awarded - Number of Dice [ubdi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw3] Gold Bounty Awarded - Sides per Die [ubsi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw3] Hit Points Maximum (Base) [uhpm] — not stored → 125
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw3] Sight Radius (Day) [usid] — not stored → 600
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw3] Sight Radius (Night) [usin] — not stored → 600
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw4] Gold Bounty Awarded - Base [ubba] — not stored → 10
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw4] Gold Bounty Awarded - Number of Dice [ubdi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw4] Gold Bounty Awarded - Sides per Die [ubsi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw4] Hit Points Maximum (Base) [uhpm] — not stored → 175
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw4] Sight Radius (Day) [usid] — not stored → 600
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw4] Sight Radius (Night) [usin] — not stored → 600
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw5] Gold Bounty Awarded - Base [ubba] — not stored → 10
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw5] Gold Bounty Awarded - Number of Dice [ubdi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw5] Gold Bounty Awarded - Sides per Die [ubsi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw5] Hit Points Maximum (Base) [uhpm] — not stored → 200
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw5] Sight Radius (Day) [usid] — not stored → 600
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw5] Sight Radius (Night) [usin] — not stored → 600
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw6] Gold Bounty Awarded - Base [ubba] — not stored → 10
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw6] Gold Bounty Awarded - Number of Dice [ubdi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw6] Gold Bounty Awarded - Sides per Die [ubsi] — not stored → 2
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw6] Hit Points Maximum (Base) [uhpm] — not stored → 250
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw6] Sight Radius (Day) [usid] — not stored → 600
+• Witch Doctor • Sentry Ward • Sentry Ward [oSw6] Sight Radius (Night) [usin] — not stored → 600
+• WooJ • Dash • Damage [Osh1] R5,6 — 0/0 → 200/200
+• WooJ • Dash • Maximum Damage [Osh2] R5,6 — 0/0 → 2400/2400
+• WooJ • Dash • Distance [Osh3] R5,6 — 0/0 → 800/800
+• WooJ • Dash • Final Area [Osh4] R5,6 — 0/0 → 125/125
+• WooJ • Dash • Area of Effect [aare] R5,6 — 0/0 → 125/125
+• WooJ • Hammer • Damage [Ucs1] R5,6 — 0/0 → 200/200
+• WooJ • Hammer • Max Damage [Ucs2] R5,6 — 0/0 → 1000/1000
+• WooJ • Hammer • Distance [Ucs3] R5,6 — 0/0 → 800/800
+• WooJ • Hammer • Final Area [Ucs4] R5,6 — 0/0 → 300/300
+
+**799X • Registered hero spell and summon fields • 799W-RC6 → #19**
+• WooJ • Hammer • Area of Effect [aare] R5,6 — 0/0 → 100/100
+• YETI • Hibernate • Duration - Normal [adur] R5,6 — 0/0 → 60/60
+• YETI • Cleaving Attack • Area of Effect [aare] R1,2,3,4,5,6 — 275/300/325/375/400/400 → 250/260/270/280/290/300
+• YETI • Cleaving Attack • Distributed Damage Factor [nca1] R4,6 — 0.6/0.8 → 0.55/0.75
+• Zeus • Chain Lightning • Damage per Target [Ocl1] R4,5,6 — 265/330/575 → 275/350/580
+• Zeus • Chain Lightning • Number of Targets Hit [Ocl2] R1 — 5 → 6
+• Zeus • Monsoon • Damage [Hbz2] R1,2,3 — 42/62/75 → 50/75/85

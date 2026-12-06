@@ -1,5 +1,11 @@
 # Combined 799X and Solo review
 
+**Merge on hold.** Main now includes a separate lobby and pooling update. Resolve that conflict with the maintainer before landing this candidate. Keep the authorized gold lock separate from item binding. Also review Dark Dryad slot 33, which pays three more gold than RC6.
+
+**Hero and summon review** · [799X](799x/Hero%20spells%20and%20summons.txt) · [Solo](solo/Hero%20spells%20and%20summons.txt)
+
+These per-hero lists compare numeric ability and summoned-unit fields, including dedicated spell versions. Missing overrides can inherit stock values. Read the Discord notes for script-controlled values such as Brewer stats, Absinthe and the Queen’s actual Web radius. Phoenix belongs to Edge. No separate Phoenix balance change was found.
+
 This is a private test candidate. The only balance baseline is the original **799W-RC6** archive. [Copy the Discord posts](Discord.txt) or inspect [the filenames and SHA-256 hashes](sources.json). The two maps are compared separately.
 
 | Map | Hero stats and kits | Ability values by rank | Production stats | Script changes |

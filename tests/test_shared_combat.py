@@ -19,6 +19,11 @@ class SharedCombatTest(unittest.TestCase):
                 for row in read(folder / name):
                     for cell in row.cells:
                         values[row.code, cell.field, cell.level] = cell.value
+            self.assertEqual(values['Ad5f', 'amsp', 0], 1200)
+            self.assertEqual([values['A0U6', 'Hbz2', i] for i in range(1,4)], [50,75,85])
+            script = (folder.parent / 'src/war3map.j').read_text(encoding='utf8')
+            for rule in ('INT_base[71]=15', 'STR_inc[71]=1.8', 'INT_inc[71]=1.7'):
+                self.assertIn('udg_hero_' + rule, script)
             for spell, fields in wanted.items():
                 for field, ranks in fields.items():
                     for rank, expected in ranks.items():

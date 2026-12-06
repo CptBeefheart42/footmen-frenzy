@@ -31,10 +31,8 @@ Keeper of the Grove	E002	Hero ability list	Entangling Roots [AEer], Thorns Aura 
 Ratling Gunner	E011	Hero ability list	Spirit Link [A0KE], Decoy Bomb [ADEC], Cannon Ball Rain [A0BI], Bloodlust [A00X]	Spirit Link [A0KE], Decoy Bomb [ADEC], Cannon Ball Rain [Ar5u], Bloodlust [Ar5b]
 Shere-Khan	O00X	AGI base	20	19
 Shere-Khan	O00X	AGI inc	2.4	2.5
-Shere-Khan	O00X	INT base	17	14
-Shere-Khan	O00X	INT inc	1.7	1.5
+Shere-Khan	O00X	INT base	17	15
 Shere-Khan	O00X	STR base	19	17
-Shere-Khan	O00X	STR inc	1.8	2
 The Craziest Cat Ever	E00U	Hero ability list	Moon Walk [A019], Thunder Clap [AHtc], Cleaving Attack [ANca], Reincarnation [A0TN]	Moon Walk [A019], Thunder Clap [AHtc], Drunken Haze [AChz], Reincarnation [A0TN]
 The Guard	E010	Hero ability list	Justice Hook [A0GU], Howl of Terror [ANht], Invisibility [A0H8], Prison Cell [A0GL]	Justice Hook [A0GU], Howl of Terror [Agh4], Invisibility [A0H8], Prison Cell [A0GL]
 The Summoner	H02E	Hero ability list	Entangling Roots [AEer], Endurance Aura [A0IJ], Summon Quilbeast [ANsq], CHIMERA [A039]	Entangling Roots [AEer], Endurance Aura [A0IJ], Summon Quilbeast [As5p], CHIMERA [A039]

@@ -51,8 +51,6 @@ Dark Binding	A03B	aran	Cast Range	3	825	875
 Dark Binding	A03B	aran	Cast Range	4	850	900
 Dark Binding	A03B	aran	Cast Range	5	875	925
 Dark Binding	A03B	aran	Cast Range	6	900	950
-Breath of Frost	A046	Ucs1	Damage	2	135	125
-Breath of Frost	A046	Ucs1	Damage	6	570	565
 Breath of Frost	A046	Ucs3	Distance	1	500	525
 Breath of Frost	A046	Ucs4	Final Area	1	150	200
 Breath of Frost	A046	aran	Cast Range	1	500	525
@@ -61,12 +59,6 @@ Breath of Frost	A046	aran	Cast Range	3	550	590
 Breath of Frost	A046	aran	Cast Range	4	575	640
 Breath of Frost	A046	aran	Cast Range	5	600	740
 Breath of Frost	A046	aran	Cast Range	6	650	780
-Chaotic Frost	A04A	Wrs1	Damage	1	80	75
-Chaotic Frost	A04A	Wrs1	Damage	2	145	140
-Chaotic Frost	A04A	Wrs1	Damage	3	220	210
-Chaotic Frost	A04A	Wrs1	Damage	4	280	260
-Chaotic Frost	A04A	Wrs1	Damage	5	375	320
-Chaotic Frost	A04A	Wrs1	Damage	6	550	510
 A04E	A04E	acdn	Cooldown	5	0	8
 A04E	A04E	acdn	Cooldown	6	0	8
 A04E	A04E	amcs	Mana Cost	5	0	75
@@ -93,13 +85,6 @@ Cleaving Attack	A05W	nca1	Distributed Damage Factor	3	0.9	0.5
 Cleaving Attack	A05W	nca1	Distributed Damage Factor	4	1.2	0.55
 Cleaving Attack	A05W	nca1	Distributed Damage Factor	5	1.5	0.7
 Cleaving Attack	A05W	nca1	Distributed Damage Factor	6	1.9	0.75
-Water Blast	A05X	Ucs1	Damage	5	330	320
-Water Blast	A05X	Ucs1	Damage	6	600	570
-Water Blast	A05X	Ucs3	Distance	4	825	800
-Water Blast	A05X	Ucs3	Distance	5	850	800
-Tornado Stomp	A05Z	Wrs1	Damage	1	400	350
-Tornado Stomp	A05Z	Wrs1	Damage	2	600	550
-Tornado Stomp	A05Z	Wrs1	Damage	3	800	750
 A06O	A06O	Oeq2	Damage per Second to Buildings	5	0	40
 A06O	A06O	Oeq2	Damage per Second to Buildings	6	0	40
 A06O	A06O	Oeq3	Units Slowed (%)	5	0	0.75
@@ -133,8 +118,6 @@ A07X	A07X	Eim2	Mana Drained per Second	5	0	7
 A07X	A07X	Eim2	Mana Drained per Second	6	0	7
 A07X	A07X	Eim3	Buffer Mana Required	5	0	10
 A07X	A07X	Eim3	Buffer Mana Required	6	0	10
-Forked Lightning (alternate)	A07Z	Ocl1	Damage per Target	1	100	90
-Forked Lightning (alternate)	A07Z	Ocl1	Damage per Target	2	170	150
 Charge	A08G	Osh1	Damage	5	0	200
 Charge	A08G	Osh1	Damage	6	0	200
 Charge	A08G	Osh2	Maximum Damage	5	0	2400
@@ -717,9 +700,6 @@ Justice Hook	A0GU	amcs	Mana Cost	3	100	75
 Justice Hook	A0GU	amcs	Mana Cost	4	100	75
 Justice Hook	A0GU	amcs	Mana Cost	5	100	75
 Justice Hook	A0GU	amcs	Mana Cost	6	100	75
-Breath of Fire (alternate)	A0H4	Ucs1	Damage	1	125	100
-Breath of Fire (alternate)	A0H4	Ucs1	Damage	2	150	125
-Breath of Fire (alternate)	A0H4	Ucs1	Damage	3	200	175
 A0H5	A0H5	adur	Duration - Normal	1	60	120
 A0H5	A0H5	ahdu	Duration - Hero	1	60	120
 A0H7	A0H7	Ctc1	Damage	1	5	0
@@ -1055,8 +1035,8 @@ A0TI	A0TI	amcs	Mana Cost	1	not stored	25
 A0TI	A0TI	aran	Cast Range	1	not stored	600
 A0TO	A0TO	Ocl1	Damage per Target	6	571	565
 A0TU	A0TU	acdn	Cooldown	3	12	11
-Monsoon	A0U6	Hbz2	Damage	1	42	45
-Monsoon	A0U6	Hbz2	Damage	2	62	70
+Monsoon	A0U6	Hbz2	Damage	1	42	50
+Monsoon	A0U6	Hbz2	Damage	2	62	75
 Monsoon	A0U6	Hbz2	Damage	3	75	85
 A0UF	A0UF	Htb1	Damage	5	0	300
 A0UF	A0UF	Htb1	Damage	6	0	300
@@ -2523,21 +2503,6 @@ Hammer	ANSP	Ucs4	Final Area	5	0	300
 Hammer	ANSP	Ucs4	Final Area	6	0	300
 Hammer	ANSP	aare	Area of Effect	5	0	100
 Hammer	ANSP	aare	Area of Effect	6	0	100
-Breath of Fire	ANbf	Nbf5	Damage Per Second	1	10	7
-Breath of Fire	ANbf	Nbf5	Damage Per Second	2	20	14
-Breath of Fire	ANbf	Nbf5	Damage Per Second	3	22	21
-Breath of Fire	ANbf	Ucs1	Damage	1	85	65
-Breath of Fire	ANbf	Ucs1	Damage	2	135	125
-Breath of Fire	ANbf	Ucs1	Damage	3	190	170
-Breath of Fire	ANbf	Ucs1	Damage	4	250	200
-Breath of Fire	ANbf	Ucs1	Damage	5	325	250
-Breath of Fire	ANbf	Ucs1	Damage	6	570	550
-Breath of Fire	ANbf	Ucs2	Max Damage	1	1200	1000
-Breath of Fire	ANbf	Ucs2	Max Damage	2	1800	1600
-Breath of Fire	ANbf	Ucs2	Max Damage	3	2750	2500
-Breath of Fire	ANbf	Ucs2	Max Damage	4	3800	3400
-Breath of Fire	ANbf	Ucs2	Max Damage	5	5000	4500
-Breath of Fire	ANbf	Ucs2	Max Damage	6	8000	7500
 Cleaving Attack	ANca	aare	Area of Effect	1	275	250
 Cleaving Attack	ANca	aare	Area of Effect	2	300	260
 Cleaving Attack	ANca	aare	Area of Effect	3	300	270
@@ -2556,20 +2521,6 @@ Doom	ANdo	Ndo3	Summoned Unit Duration (seconds)	3	70	65
 Doom	ANdo	acdn	Cooldown	1	180	220
 Doom	ANdo	acdn	Cooldown	2	170	220
 Doom	ANdo	acdn	Cooldown	3	160	220
-Forked Lightning	ANfl	Ocl1	Damage per Target	1	110	90
-Forked Lightning	ANfl	Ocl1	Damage per Target	2	175	160
-Forked Lightning	ANfl	Ocl1	Damage per Target	3	250	225
-Forked Lightning	ANfl	Ocl1	Damage per Target	4	300	290
-Forked Lightning	ANfl	Ocl1	Damage per Target	5	360	350
-Forked Lightning	ANfl	Ocl2	Number of Targets Hit	1	7	6
-Forked Lightning	ANfl	Ocl2	Number of Targets Hit	2	8	6
-Forked Lightning	ANfl	Ocl2	Number of Targets Hit	3	9	7
-Forked Lightning	ANfl	Ocl2	Number of Targets Hit	4	10	8
-Forked Lightning	ANfl	Ocl2	Number of Targets Hit	5	12	8
-Forked Lightning	ANfl	Ocl2	Number of Targets Hit	6	15	12
-Forked Lightning	ANfl	amcs	Mana Cost	1	100	120
-Forked Lightning	ANfl	amcs	Mana Cost	2	100	120
-Forked Lightning	ANfl	amcs	Mana Cost	3	110	125
 Incinerate	ANic	Nic2	Death Damage Full Amount	2	55	50
 Incinerate	ANic	Nic3	Death Damage Full Area	2	150	130
 Rain of Fire	ANrf	acdn	Cooldown	1	9	10

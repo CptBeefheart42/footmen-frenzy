@@ -14924,11 +14924,11 @@ set udg_hero_turnrate[70]=0.6
 //Shere-Khan
 set udg_hero_category[71]=0
 set udg_hero_STR_base[71]=17
-set udg_hero_STR_inc[71]=2.0
+set udg_hero_STR_inc[71]=1.8
 set udg_hero_AGI_base[71]=19
 set udg_hero_AGI_inc[71]=2.5
-set udg_hero_INT_base[71]=14
-set udg_hero_INT_inc[71]=1.5
+set udg_hero_INT_base[71]=15
+set udg_hero_INT_inc[71]=1.7
 set udg_hero_move_base[71]=320
 set udg_hero_turnrate[71]=0.6
 

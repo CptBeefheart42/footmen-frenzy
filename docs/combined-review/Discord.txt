@@ -2,31 +2,48 @@
 Every arrow compares the original **799W-RC6** with the combined **799X and Solo** private test maps.
 • **Tiger Strike evasion** `10/20/30/40/50/60 → 10/20/25/30/40/50`%. Ranks 1–2 stay the same. Ranks 3–6 lose 5/10/10/10 percentage points. Maximum evasion is **50%**.
 • **Tiger Strike critical-damage multiplier** `2/3/4/5.5/6/6.5 → 2/2.5/3/4/5/6`×.
-• **Shere-Khan** — Starting STR/AGI/INT `19/20/17 → 17/19/14`. Growth per level `1.8/2.4/1.7 → 2/2.5/1.5`.
+• **Shere-Khan** — Starting STR/AGI/INT `19/20/17 → 17/19/15`. Growth per level `1.8/2.4/1.7 → 1.8/2.5/1.7`.
 • **Firelord** — Starting STR/AGI/INT `19/21/19 → 18/20/17`. **Avalanche** — Starting STR `21 → 20`.
 • **Witch Doctor** — Forked Bolt and Phase Shift → Serpent Ward and Sentry Ward. Healing Ward and Transmute remain.
 • **Guardian** — Conduit Aura → Psionic Recall. Time Spiral → Guardian Shield. Time Warp and Force Field remain in the kit.
 • **Akama** — Shadow Clone → Veil of Silence. **The Craziest Cat Ever** — Cleaving Attack → Drunken Haze.
 • **New registered hero kits versus WRC6** — Gragas has Barrel Roll, Drunken Fortitude, Body Slam and Explosive Cask. Gul'dan has Felbolt, Felfire Pulse, Soul Pact and Nether Vortex. Registration alone does not guarantee a hero is available in every draft.
 
+# Summons and hero spells • 799X and Solo
+• **Keeper of the Grove — Treant movement speed** 320/350/375/375/380/380 → 340/370/395/375/380/380.
+• **The Summoner — Quilbeast movement speed** 300 → 320 at all six ranks.
+• **Nerubian Queen — Web range** 700/800/800/825/850/900 → 650/750/750/775/800/850.
+• **Nightmares — base attack** 17/22/37/40/50/85 → 16/22/37/40/50/85. HP remains 500/700/800/900/1000/1100.
+• **Spiderling Swarm — cooldown** 200/190/180 → 220/210/200 seconds.
+• **Spiderling Swarm — actual Web radius** 225/250/275 → 200/225/250. RC6 displayed 250/300/350. The script now reads the displayed area.
+• **Falcon bears — HP** 1000/1000/1500/2250/2250/3500 → 1100/1100/1650/2475/2475/3500.
+• **Drunken Templar — Brewer HP** 700/950/1500/2000/2400/3000 → 800/1100/1700/2250/2850/3250.
+• **Brewer base attack** 15/25/40/50/65/95 → 15/28/44/55/72/105.
+• **Absinthe — actual shield radius** 350/400/500 → 500/550/600. The script now uses the ability radius.
+• **Dino Din — Firebolt damage** 100/150/200/250/300/550 → 125/175/225/285/350/600.
+• **NEW Firebolt projectile speed** 1100 → 1200. This affects Dino Din only.
+• **Moon Walk duration** 16/20/23/25/27/30 → 15/16/17/18/19/20 seconds. Rank 6 bonus damage 500 → 450.
+• **Tiger Swipe mana** 100 at every rank → 100/110/125/135/150/150.
+• **Phoenix** — No additional Phoenix edit identified in the saved hero balance records. Phoenix is separate from Absinthe.
+
 # Spells • 799X and Solo
 **799W-RC6 → combined 799X and Solo**. Values run from lowest to highest rank.
 • **Shere-Khan — Tiger Swipe damage per target** `95/155/230/300/375/575 → 95/150/215/275/375/575`.
 • **Chain Lightning damage, ranks 4–6** `265/330/575 → 275/350/580`.
-• **Breath of Fire hit damage** `85/135/190/250/325/570 → 65/125/170/200/250/550`.
-• **Breath of Fire total damage cap** `1200/1800/2750/3800/5000/8000 → 1000/1600/2500/3400/4500/7500`.
-• **Breath of Fire burn per second, ranks 1–3** `10/20/22 → 7/14/21`.
-• **Breath of Fire alternate, hit damage at ranks 1–3** `125/150/200 → 100/125/175`.
-• **Breath of Frost hit damage** `80/135/190/250/325/570 → 80/125/190/250/325/565`.
-• **Chaotic Frost damage** `80/145/220/280/375/550 → 75/140/210/260/320/510`.
-• **Monsoon damage per wave, ranks 1–3** `42/62/75 → 45/70/85`.
-• **Tornado Stomp damage** `400/600/800 → 350/550/750`.
-• **Forked Lightning damage per target** `110/175/250/300/360/585 → 90/160/225/290/350/585`.
-• **Forked Lightning maximum targets** `7/8/9/10/12/15 → 6/6/7/8/8/12`.
-• **Forked Lightning mana, ranks 1–3** `100/100/110 → 120/120/125`.
-• **Forked Lightning alternate, damage at ranks 1–2** `100/170 → 90/150`.
-• **Water Blast hit damage, ranks 5–6** `330/600 → 320/570`.
-• **Water Blast travel distance, ranks 4–5** `825/850 → 800/800`.
+• **Breath of Fire hit damage** unchanged at `85/135/190/250/325/570`.
+• **Breath of Fire total damage cap** unchanged at `1200/1800/2750/3800/5000/8000`.
+• **Breath of Fire burn per second, ranks 1–3** unchanged at `10/20/22`.
+• **Breath of Fire alternate, hit damage at ranks 1–3** unchanged at `125/150/200`.
+• **Breath of Frost hit damage** unchanged at `80/135/190/250/325/570`.
+• **Chaotic Frost damage** unchanged at `80/145/220/280/375/550`.
+• **Monsoon damage per wave, ranks 1–3** `42/62/75 → 50/75/85`.
+• **Tornado Stomp damage** unchanged at `400/600/800`.
+• **Forked Lightning damage per target** unchanged at `110/175/250/300/360/585`.
+• **Forked Lightning maximum targets** unchanged at `7/8/9/10/12/15`.
+• **Forked Lightning mana, ranks 1–3** unchanged at `100/100/110`.
+• **Forked Lightning alternate, damage at ranks 1–2** unchanged at `100/170`.
+• **Water Blast hit damage, ranks 5–6** unchanged at `330/600`.
+• **Water Blast travel distance, ranks 4–5** unchanged at `825/850`.
 • **Unchanged from WRC6** — Main War Stomp damage is `80/100/145/175/225/275`. Breath of Frost burn is zero at each rank.
 
 # Units and gold • 799X and Solo
@@ -37,6 +54,7 @@ All comparisons use **the normal WRC6 production table**. A missing WRC6 product
 • **Grunt** — No WRC6 production row. Current payout **38–40**, two below the WRC6 Berserker roll of 40–42.
 • **Burning Archer** — WRC6 normal payout **38–40**. Its current alternate production slot also pays **38–40**.
 • **New alternate slots** — Mountain Giant pays 58–62, Marine 56–59, and Kodo Beast 43–45.
+• **Review required — Dark Dryad slot 33** 107–117 → 110–120 gold per kill.
 
 # Pooling, cleanup and wiki • 799X and Solo
 • **799X Public gold** unlocks after 230 seconds (3:50). Pro and Private open immediately. Items remain shareable on heroes and packhorses.
