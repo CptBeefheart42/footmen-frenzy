@@ -6,5 +6,5 @@ All comparisons use **the normal WRC6 production table**. A missing WRC6 product
 • **Grunt** — No WRC6 production row. Current payout **38–40**, two below the WRC6 Berserker roll of 40–42.
 • **Burning Archer** — WRC6 normal payout **38–40**. Its current alternate production slot also pays **38–40**.
 • **New alternate slots** — Mountain Giant pays 58–62, Marine 56–59, and Kodo Beast 43–45.
-• **Items and track scope** — Shared Balance and League Item Cleanup are separate builds. The League testers retain their item cleanup. The latest Tiger Strike patch there changes evasion only.
+• **Items and track scope** — Shared Balance and League are separate builds. Both use the new Tiger Swipe damage curve. The League testers retain their item and summon cleanup.
 • **Test status** — Values checked in the packed map files. No live lobby was played for this comparison.

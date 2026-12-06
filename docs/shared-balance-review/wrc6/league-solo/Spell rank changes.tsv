@@ -516,8 +516,9 @@ A0DB	A0DB	ahdu	Duration - Hero	1	30	20
 A0DB	A0DB	ahdu	Duration - Hero	2	40	not stored
 A0DB	A0DB	ahdu	Duration - Hero	3	60	not stored
 A0DB	A0DB	amcs	Mana Cost	1	0	50
-Tiger Swipe	A0DG	Efk1	Damage Per Target	5	375	340
-Tiger Swipe	A0DG	Efk1	Damage Per Target	6	575	550
+Tiger Swipe	A0DG	Efk1	Damage Per Target	2	155	150
+Tiger Swipe	A0DG	Efk1	Damage Per Target	3	230	215
+Tiger Swipe	A0DG	Efk1	Damage Per Target	4	300	275
 Tiger Swipe	A0DG	acdn	Cooldown	3	11	10
 Tiger Swipe	A0DG	acdn	Cooldown	4	11	10
 Tiger Swipe	A0DG	acdn	Cooldown	5	11	10

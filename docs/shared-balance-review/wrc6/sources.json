@@ -4,23 +4,23 @@
     "sha256": "830b60abd5c7cae999b5b562925d7a54c2b5ed96238277f7431eab9660bc409a"
   },
   "799X": {
-    "file": "799X Shared Balance.w3x",
-    "sha256": "022c69382f76fab97b0b809a2b07a3d1126519d61089a58e67cc23b1238489ee"
+    "file": "799X Shared Balance Tiger Swipe.w3x",
+    "sha256": "b9d9540af36594ebc87058f8d9589611561eb9876f3a0099116d562ffa8d8b0e"
   },
   "Solo": {
-    "file": "Solo Foots Shared Balance.w3x",
-    "sha256": "e5db67647d84d562350ca96ed7a0ddc0f99c54e0e9a4434768ea138989108aa8"
+    "file": "Solo Foots Shared Balance Tiger Swipe.w3x",
+    "sha256": "187643ed4ea005bf2ab5b43fa302e573a2aefbb885c4d866c915aa384d72d3ca"
   },
   "FFA": {
     "file": "FFA Foots Shared Balance.w3x",
     "sha256": "f6e8c2d29dd8c63d7bfac7b16a59d61f3b2b23f2655f3e8a0ca833672116a4c2"
   },
   "League 799X": {
-    "file": "799X League Tiger Strike.w3x",
-    "sha256": "06e4574fb3aa00e07d298d95dc3eed92f5c517d227b5617c44bb6fabddd534e4"
+    "file": "799X League Tiger Swipe.w3x",
+    "sha256": "22fe3421ac429f78f465cf542f1640e93f67c108294dc34d2d4b4af16e4fd709"
   },
   "League Solo": {
-    "file": "Solo Foots League Tiger Strike.w3x",
-    "sha256": "efd7bf6b06f7f8af2b6a59e7570a5fc3a4bf3e3fc0769942eca21ccfc7323d11"
+    "file": "Solo Foots League Tiger Swipe.w3x",
+    "sha256": "d95e8ce1fec7ab2bc510c0c8f8e720107b5f2843fb55d53f0cff4db917fb81a0"
   }
 }

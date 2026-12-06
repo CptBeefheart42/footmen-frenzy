@@ -1,5 +1,5 @@
 # 🐯 Heroes • 799W-RC6 → Shared Balance
-Every arrow compares the original **799W-RC6** with the current **799X Shared Balance** map. Solo and FFA Shared Balance use the same hero combat stats. The separate League Item Cleanup testers are listed separately in the audit.
+Every arrow compares the original **799W-RC6** with the current **799X Shared Balance** map. Solo and FFA Shared Balance use the same hero combat stats. The audit also covers the separate League testers.
 • **Tiger Strike evasion** `10/20/30/40/50/60 → 10/20/25/30/40/50`%. Ranks 1–2 stay the same. Ranks 3–6 lose 5/10/10/10 percentage points. Maximum evasion is **50%**.
 • **Tiger Strike critical-damage multiplier** `2/3/4/5.5/6/6.5 → 2/2.5/3/4/5/6`× in Shared Balance. That was an earlier, separate change. The League tester’s evasion-only update keeps the WRC6 multiplier.
 • **Shere-Khan** — Starting STR/AGI/INT `19/20/17 → 17/19/14`. Growth per level `1.8/2.4/1.7 → 2/2.5/1.5`.
@@ -11,6 +11,7 @@ Every arrow compares the original **799W-RC6** with the current **799X Shared Ba
 
 # ⚡ Spells • 799W-RC6 → Shared Balance
 All values below compare **799W-RC6 → 799X Shared Balance**. Ranks run from lowest to highest unless specified.
+• **Shere-Khan — Tiger Swipe damage per target** `95/155/230/300/375/575 → 95/150/215/275/375/575`.
 • **Chain Lightning damage, ranks 4–6** `265/330/575 → 275/350/580`.
 • **Breath of Fire hit damage** `85/135/190/250/325/570 → 65/125/170/200/250/550`.
 • **Breath of Fire total damage cap** `1200/1800/2750/3800/5000/8000 → 1000/1600/2500/3400/4500/7500`.
@@ -36,5 +37,5 @@ All comparisons use **the normal WRC6 production table**. A missing WRC6 product
 • **Grunt** — No WRC6 production row. Current payout **38–40**, two below the WRC6 Berserker roll of 40–42.
 • **Burning Archer** — WRC6 normal payout **38–40**. Its current alternate production slot also pays **38–40**.
 • **New alternate slots** — Mountain Giant pays 58–62, Marine 56–59, and Kodo Beast 43–45.
-• **Items and track scope** — Shared Balance and League Item Cleanup are separate builds. The League testers retain their item cleanup. The latest Tiger Strike patch there changes evasion only.
+• **Items and track scope** — Shared Balance and League are separate builds. Both use the new Tiger Swipe damage curve. The League testers retain their item and summon cleanup.
 • **Test status** — Values checked in the packed map files. No live lobby was played for this comparison.

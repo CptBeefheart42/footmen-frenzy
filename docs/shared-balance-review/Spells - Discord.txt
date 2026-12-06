@@ -1,5 +1,6 @@
 # ⚡ Spells • 799W-RC6 → Shared Balance
 All values below compare **799W-RC6 → 799X Shared Balance**. Ranks run from lowest to highest unless specified.
+• **Shere-Khan — Tiger Swipe damage per target** `95/155/230/300/375/575 → 95/150/215/275/375/575`.
 • **Chain Lightning damage, ranks 4–6** `265/330/575 → 275/350/580`.
 • **Breath of Fire hit damage** `85/135/190/250/325/570 → 65/125/170/200/250/550`.
 • **Breath of Fire total damage cap** `1200/1800/2750/3800/5000/8000 → 1000/1600/2500/3400/4500/7500`.

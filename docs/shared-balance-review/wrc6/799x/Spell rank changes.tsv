@@ -290,6 +290,9 @@ A0D6	A0D6	Nab5	Secondary Damage	5	0	12
 A0D6	A0D6	Nab5	Secondary Damage	6	0	12
 A0D6	A0D6	aare	Area of Effect	5	0	200
 A0D6	A0D6	aare	Area of Effect	6	0	200
+Tiger Swipe	A0DG	Efk1	Damage Per Target	2	155	150
+Tiger Swipe	A0DG	Efk1	Damage Per Target	3	230	215
+Tiger Swipe	A0DG	Efk1	Damage Per Target	4	300	275
 Tiger Swipe	A0DG	amcs	Mana Cost	2	100	110
 Tiger Swipe	A0DG	amcs	Mana Cost	3	100	125
 Tiger Swipe	A0DG	amcs	Mana Cost	4	100	135
