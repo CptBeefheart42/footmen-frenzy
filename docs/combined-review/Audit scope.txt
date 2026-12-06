@@ -1,0 +1,15 @@
+The balance baseline is the original 799W-RC6. The saved 799X Set 5 snapshot is used only to check retention. The local deep archive lists decoded map and skin fields, parent changes, string changes, whole scripts, changed function bodies, script diffs and changed named payload hashes. Unnamed data, engine defaults and in-game effects cannot all be verified from these comparisons.
+
+Across five builds, the numeric overrides in 411 linked abilities and 179 linked units differed from saved 799X only for Moon Walk, Tiger Strike, Tiger Swipe, Breath of Frost, Monsoon and Dino Din's Firebolt, plus Fox and Alchemist shop/placement fields on smaller maps. This traversal follows explicit object references. Script-only summons and stock defaults may require separate review.
+
+The wider saved exceptions include deliberate deletions, War Stomp reversals, aliases, absent overrides and differences in map-specific systems. An exception is a review candidate, not proof of loss. A blank in the exception tables means no stored value. Raw difference counts include formatting and tooltips. The public Discord posts are highlights. The per-hero files and tables are more detailed.
+
+799X — 19428 raw fields, 1200 function bodies differ from RC6. 598 saved numeric exceptions.
+
+Solo — 15793 raw fields, 1642 function bodies differ from RC6. 5393 saved numeric exceptions.
+
+Shared 799X — 18361 raw fields, 1193 function bodies differ from RC6. 680 saved numeric exceptions.
+
+Shared Solo — 14317 raw fields, 1719 function bodies differ from RC6. 5822 saved numeric exceptions.
+
+FFA — 16467 raw fields, 1577 function bodies differ from RC6. 5875 saved numeric exceptions.

@@ -63,3 +63,16 @@ All comparisons use **the normal WRC6 production table**. A missing WRC6 product
 • **Summon cleanup** — Removed 38 obsolete unit definitions in 799X and 35 in Solo. Solo keeps the Purification Nova helper. The ranked Blue Drake, spiderlings and six Chemical Rage forms remain.
 • **NEW player wiki** — Hides retired items, internal helpers and separate transformation entries. One Alchemist entry covers Chemical Rage.
 • Cleanup counts refer to retired records in league source. The balance comparisons use original RC6. These builds are private and await a live lobby and bot verification.
+
+# Lawyer and Feral Spirit • 799X and Solo
+**799W-RC6 → #19** • Lowest rank first
+• Lawyer — Student Debt spawn interval (s) 4/4/3/2.5/2.5/2 → 3.5/3.5/3.2/3/2.75/2.25.
+• Student lifetime (s) 12/13/14/15/15/15 → 13/14/15/16/16/17.
+• Factory lifetime (s) 40/40/40/40/40/40 → 40/40/42/45/47/50.
+• Leash range 1000/1100/1300/1400/1460/1500 → 1200/1250/1300/1325/1350/1500.
+• Rank 5 mana 175 → 150.
+• Objection! cooldown at ranks 1–2 (s) 10/10 → 12/11.
+• Legal Research cooldown at ranks 5–6 (s) 5/5 → 6/6.
+• Feral Spirit wolf count 2/3/4/5/6/7 → 2/3/4/5/7/8.
+• Wolf HP 550/750/900/950/975/1000 → 600/800/950/1000/1050/1100.
+• Wolf base damage before dice 18/32/35/38/42/45 → 20/35/39/42/46/50.
