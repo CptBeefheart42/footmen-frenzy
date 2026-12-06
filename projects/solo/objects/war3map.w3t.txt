@@ -580,11 +580,6 @@ iabi string = "A02L,A02J,A02H"          # Abilities
 igol int = 1500                         # Gold Cost
 istr int = 120                          # Stock Replenish Interval
 
-[I007 : sand]
-iabi string = "A02F"                    # Abilities
-igol int = 2500                         # Gold Cost
-iuse int = 2                            # Number of Charges
-
 [I008 : sror]
 icla string = "Miscellaneous"           # Classification
 iuse int = 2                            # Number of Charges
@@ -799,18 +794,6 @@ istr int = 5                            # Stock Replenish Interval
 igol int = 0 @0                         # Gold Cost
 iabi string = "A06G" @0                 # Abilities
 
-[I01A : rsps]
-igol int = 0                            # Gold Cost
-iabi string = "A06J"                    # Abilities
-iicd int = 1                            # Ignore Cooldown
-
-[I01B : shas]
-isto int = 3 @base                      # Stock Maximum
-istr int = 5 @base                      # Stock Replenish Interval
-ista int = 6                            # Max Stacks
-igol int = 0                            # Gold Cost
-iuse int = 2                            # Number of Charges
-
 [I01C : sror]
 end = base
 isst int = 0                            # Stock Start Delay
@@ -819,12 +802,6 @@ iabi string = "A0EH"                    # Abilities
 igol int = 0                            # Gold Cost
 ista int = 6                            # Max Stacks
 isto int = 0                            # Stock Maximum
-
-[I01E : pghe]
-end = base
-igol int = 2000                         # Gold Cost
-istr int = 1200                         # Stock Replenish Interval
-iabi string = "A07V" @0                 # Abilities
 
 [I01F : shas]
 end = base
@@ -969,11 +946,6 @@ end = base
 igol int = 0                            # Gold Cost
 iuse int = 1                            # Number of Charges
 
-[I026 : mort]
-end = base
-isto int = 0                            # Stock Maximum
-igol int = 0 @0                         # Gold Cost
-
 [I00J : hslv]
 igol int = 0 @base                      # Gold Cost
 iuse int = 1                            # Number of Charges
@@ -990,49 +962,9 @@ istr int = 60 @0                        # Stock Replenish Interval
 ista int = 6                            # Max Stacks
 igol int = 0                            # Gold Cost
 
-[I029 : will]
-end = base
-igol int = 0                            # Gold Cost
-iuse int = 1                            # Number of Charges
-istr int = 80 @0                        # Stock Replenish Interval
-
-[I02A : pams]
-end = base
-iabi string = "A0A7"                    # Abilities
-isto int = 1                            # Stock Maximum
-igol int = 0                            # Gold Cost
-ureq string = "" @0                     # Requirements
-
-[I02B : whwd]
-end = base
-igol int = 0                            # Gold Cost
-iuse int = 1                            # Number of Charges
-istr int = 180                          # Stock Replenish Interval
-
-[I02C : gobm]
-end = base
-igol int = 0                            # Gold Cost
-isto int = 1                            # Stock Maximum
-istr int = 200                          # Stock Replenish Interval
-iabi string = "Asta"                    # Abilities
-iuse int = 1 @0                         # Number of Charges
-
 [I01J : rhe3]
 iabi string = "A0H1"                    # Abilities
 igol int = 0                            # Gold Cost
-
-[I02D : whwd]
-end = base
-igol int = 0                            # Gold Cost
-iuse int = 1                            # Number of Charges
-istr int = 180                          # Stock Replenish Interval
-
-[I02E : shas]
-isto int = 3 @base                      # Stock Maximum
-istr int = 5 @base                      # Stock Replenish Interval
-ista int = 1                            # Max Stacks
-igol int = 0                            # Gold Cost
-iabi string = "A0H6"                    # Abilities
 
 [I02F : will]
 end = base
@@ -1040,13 +972,6 @@ igol int = 40                           # Gold Cost
 iuse int = 1                            # Number of Charges
 ista int = 1                            # Max Stacks
 istr int = 10                           # Stock Replenish Interval
-
-[I02G : dust]
-end = base
-iuse int = 6                            # Number of Charges
-igol int = 0                            # Gold Cost
-istr int = 6                            # Stock Replenish Interval
-isto int = 2                            # Stock Maximum
 
 [nams : pams]
 iabi string = "A0A7" @base              # Abilities
@@ -1061,14 +986,6 @@ ihtp int = 500000                       # Hit Points
 
 [I025 : rspd]
 iabi string = "A0IL"                    # Abilities
-
-[I02H : rre1]
-iabi string = "A0J4"                    # Abilities
-
-[I02I : wswd]
-end = base
-istr int = 180                          # Stock Replenish Interval
-igol int = 50                           # Gold Cost
 
 [I02J : rde3]
 iabi string = "A0JT,A0IC" @base         # Abilities
@@ -1097,13 +1014,6 @@ iper int = 0 @0                         # Perishable
 iabi string = "A0JY,AI2m,A0K1,A0RJ" @0  # Abilities
 ilev int = 2 @0                         # Level
 
-[I02K : hslv]
-igol int = 0 @base                      # Gold Cost
-istr int = 0                            # Stock Replenish Interval
-isto int = 99                           # Stock Maximum
-iabi string = "A0K9"                    # Abilities
-iuse int = 2                            # Number of Charges
-
 [I02P : spro]
 end = base
 igol int = 3000                         # Gold Cost
@@ -1112,27 +1022,6 @@ isto int = 1                            # Stock Maximum
 ista int = 1 @0                         # Max Stacks
 iabi string = "A0KZ" @0                 # Abilities
 istr int = 1800 @0                      # Stock Replenish Interval
-
-[I02Q : pinv]
-end = base
-igol int = 0                            # Gold Cost
-isst int = 0                            # Stock Start Delay
-istr int = 90                           # Stock Replenish Interval
-
-[I02R : pinv]
-end = base
-igol int = 30                           # Gold Cost
-isst int = 0                            # Stock Start Delay
-istr int = 5                            # Stock Replenish Interval
-isto int = 5 @0                         # Stock Maximum
-icid string = "AIv2" @0                 # Cooldown Group
-iabi string = "AIv2" @0                 # Abilities
-
-[I02S : infs]
-ureq string = "R00J"                    # Requirements
-istr int = 600                          # Stock Replenish Interval
-igol int = 600                          # Gold Cost
-isst int = 800                          # Stock Start Delay
 
 [I02T : wneg]
 igol int = 800 @base                    # Gold Cost
@@ -1192,28 +1081,6 @@ isst int = 1500                         # Stock Start Delay
 istr int = 900                          # Stock Replenish Interval
 ista int = 1                            # Max Stacks
 
-[I03A : woms]
-iabi string = "A0QP"                    # Abilities
-iuse int = 1                            # Number of Charges
-istr int = 600                          # Stock Replenish Interval
-ista int = 2                            # Max Stacks
-icid string = "A0QP"                    # Cooldown Group
-igol int = 600                          # Gold Cost
-isst int = 780                          # Stock Start Delay
-
-[I03H : shar]
-
-[I03M : wlsd]
-iabi string = "A0SJ"                    # Abilities
-icid string = "A0SJ"                    # Cooldown Group
-igol int = 50                           # Gold Cost
-iuse int = 1                            # Number of Charges
-ista int = 1                            # Max Stacks
-isst int = 300                          # Stock Start Delay
-istr int = 3                            # Stock Replenish Interval
-isto int = 2                            # Stock Maximum
-isit int = 2                            # Stock Initial After Start Delay
-
 [I03N : kpin]
 iusa int = 1                            # Actively Used
 iabi string = "A0SM,A01O,A0SN"          # Abilities
@@ -1221,37 +1088,6 @@ icid string = "A0SM"                    # Cooldown Group
 igol int = 1300                         # Gold Cost
 istr int = 1                            # Stock Replenish Interval
 icla string = "Miscellaneous"           # Classification
-
-[I03P : bspd]
-end = base
-igol int = 200                          # Gold Cost
-iabi string = "A0TB" @0                 # Abilities
-
-[I03Q : manh]
-istr int = 0                            # Stock Replenish Interval
-igol int = 0                            # Gold Cost
-iabi string = ""                        # Abilities
-icid string = ""                        # Cooldown Group
-
-[I03S : manh]
-istr int = 0                            # Stock Replenish Interval
-igol int = 0                            # Gold Cost
-iabi string = ""                        # Abilities
-icid string = ""                        # Cooldown Group
-
-[I03T : manh]
-istr int = 0                            # Stock Replenish Interval
-igol int = 0                            # Gold Cost
-iabi string = ""                        # Abilities
-icid string = ""                        # Cooldown Group
-
-[I03U : manh]
-istr int = 0                            # Stock Replenish Interval
-igol int = 0                            # Gold Cost
-iabi string = ""                        # Abilities
-icid string = ""                        # Cooldown Group
-
-[I03V : pgin]
 
 [I03X : gold]
 end = base
@@ -1273,15 +1109,6 @@ isst int = 1                            # Stock Start Delay
 istr int = 9999                         # Stock Replenish Interval
 icid string = "AIi1"                    # Cooldown Group
 
-[I040 : will]
-end = base
-igol int = 300                          # Gold Cost
-iuse int = 1                            # Number of Charges
-ista int = 1                            # Max Stacks
-istr int = 600                          # Stock Replenish Interval
-iabi string = "A0V4" @0                 # Abilities
-isst int = 600 @0                       # Stock Start Delay
-
 [I041 : scav]
 istr int = 360                          # Stock Replenish Interval
 igol int = 150                          # Gold Cost
@@ -1301,18 +1128,11 @@ isst int = 0                            # Stock Start Delay
 istr int = 30                           # Stock Replenish Interval
 ista int = 2                            # Max Stacks
 
-[I034 : lmbr]
-
 [I048 : rde3]
 end = base
 iabi string = "A0U7,A0BT"               # Abilities
 igol int = 10000                        # Gold Cost
 istr int = 300 @0                       # Stock Replenish Interval
-
-[I049 : nspi]
-end = base
-igol int = 12000                        # Gold Cost
-istr int = 1                            # Stock Replenish Interval
 
 [I04A : dust]
 end = base
