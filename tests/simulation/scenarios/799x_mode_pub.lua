@@ -1,7 +1,7 @@
 -- Public with tied/default votes: host picks Public, slot 1 votes Allow Pooling while slot 2 votes No Pool (1-1 tie ->
--- No Pool) and hero mode ties SD vs AP (tie -> SD); slot 4 doesn't vote so the 10 s timer resolves it. Verifies
+-- Pooling ON) and hero mode ties SD vs AP (tie -> SD); slot 4 doesn't vote so the 10 s timer resolves it. Verifies
 -- per-player immediate progression (slot 1 gets Hero Mode dialog immediately after clicking Pooling, without waiting
--- for slot 2 or slot 4), No-Pool + PBI active, SD taverns, and endless colossals.
+-- for slot 2 or slot 4), Pooling ON + PBI inactive, SD taverns, and endless colossals.
 local M = require("modes")
 M.boot()
 M.pick("pub")
@@ -35,6 +35,6 @@ T.check("endless colossals in Pub", function()
     T.eq(udg_colossal_max_wave, 0, "endless colossals (0)")
 end)
 M.checkTaverns("SD")
-M.checkNoPool()
+M.checkPoolAfter230()
 T.flush()
 M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0 })

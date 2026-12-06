@@ -287,8 +287,8 @@ class LeagueRulesTest(unittest.TestCase):
         self.assertIn('set FF_hostBotGame = FF_HostBotInGame()', (LEAGUE / '90-init.j').read_text())
         self.assertIn('call ConditionalTriggerExecute(gg_trg_MODE_set_pub_game)', (ADDONS['solo'] / 'anchors.txt').read_text())
         own = (ADDONS['799x'].parent / 'src' / 'war3map.j').read_text(encoding='utf-8', errors='replace')
-        self.assertRegex(own, r'(?s)// RC6BOT HOST BEGIN\s+if FF_hostBotGame then.*?gg_trg_MODE_set_pub_game_default',
-                         '799X starts a bot-hosted game in Pub mode itself')
+        self.assertRegex(own, r'(?s)// RC6BOT HOST BEGIN\s+if FF_hostBotGame then.*?FFVote_Start\(3\)',
+                         '799X starts a bot-hosted game in Pub mode with the pooling vote')
 
 
 if __name__ == '__main__':

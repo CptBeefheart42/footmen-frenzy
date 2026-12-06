@@ -24042,9 +24042,15 @@ endfunction
 
 function FFVote_ShowPubPool takes integer pn returns nothing
     call DialogClear(FFVoteDlg[pn])
-    call DialogSetMessage(FFVoteDlg[pn], "Allow Pooling? (10s, tie = No Pool)")
-    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "No Pool (Default)", 0)
-    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "Allow Pooling", 0)
+    if FF_CFG_POOLING_PUB_OPEN_S < 0 then
+        call DialogSetMessage(FFVoteDlg[pn], "Allow Pooling? (10s, tie = No Pool)")
+        set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "No Pool (Default)", 0)
+        set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "Allow Pooling", 0)
+    else
+        call DialogSetMessage(FFVoteDlg[pn], "Allow Pooling? (10s, tie = Pooling)")
+        set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "Allow Pooling (Default)", 0)
+        set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "No Pool", 0)
+    endif
     set FFVoteBtnC[pn]=null
     call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
 endfunction
@@ -24104,7 +24110,7 @@ function FFVote_Finish takes nothing returns nothing
     set udg_mode_pub=true
     set udg_mode_koth=true
     set udg_colossal_on=true
-    if kind == 1 then
+    if kind == 1 or kind == 3 then
         loop
             exitwhen i > 12
             if FFVotePoolChoice[i] == 1 then
@@ -24112,17 +24118,23 @@ function FFVote_Finish takes nothing returns nothing
             elseif FFVotePoolChoice[i] == 2 then
                 set poolVotes=poolVotes + 1
             endif
-            if FFVoteHeroChoice[i] == 1 then
-                set sdVotes=sdVotes + 1
-            elseif FFVoteHeroChoice[i] == 2 then
-                set apVotes=apVotes + 1
-            elseif FFVoteHeroChoice[i] == 3 then
-                set arVotes=arVotes + 1
+            if kind == 1 then
+                if FFVoteHeroChoice[i] == 1 then
+                    set sdVotes=sdVotes + 1
+                elseif FFVoteHeroChoice[i] == 2 then
+                    set apVotes=apVotes + 1
+                elseif FFVoteHeroChoice[i] == 3 then
+                    set arVotes=arVotes + 1
+                endif
             endif
             set i=i + 1
         endloop
         set FFR4Pro=false
-        set FFR4NoPool=not (poolVotes > noPoolVotes)
+        if FF_CFG_POOLING_PUB_OPEN_S < 0 then
+            set FFR4NoPool=not (poolVotes > noPoolVotes)
+        else
+            set FFR4NoPool=noPoolVotes > poolVotes
+        endif
         set udg_colossal_max_wave=0
         set udg_game_mode_display[1]=" Pub Mode"
         if FFR4NoPool then
@@ -24131,10 +24143,10 @@ function FFVote_Finish takes nothing returns nothing
         else
             call DisplayTextToForce(udg_all_players, "|cff32cd32Public Mode: Pooling enabled (" + I2S(poolVotes) + " vs " + I2S(noPoolVotes) + ").|r")
         endif
-        if apVotes > sdVotes and apVotes > arVotes then
+        if kind == 1 and apVotes > sdVotes and apVotes > arVotes then
             call EnableTrigger(gg_trg_Start_AP)
             call ConditionalTriggerExecute(gg_trg_Start_AP)
-        elseif arVotes > sdVotes and arVotes > apVotes then
+        elseif kind == 1 and arVotes > sdVotes and arVotes > apVotes then
             call EnableTrigger(gg_trg_Start_AR)
             call ConditionalTriggerExecute(gg_trg_Start_AR)
         else
@@ -24178,20 +24190,35 @@ function FFVote_OnClick takes nothing returns nothing
         set b=null
         return
     endif
-    if FFVoteKind == 1 then
+    if FFVoteKind == 1 or FFVoteKind == 3 then
         if FFVoteStep[pn] == 1 then
             if b == FFVoteBtnA[pn] then
-                set FFVotePoolChoice[pn]=1
+                if FF_CFG_POOLING_PUB_OPEN_S < 0 then
+                    set FFVotePoolChoice[pn]=1
+                else
+                    set FFVotePoolChoice[pn]=2
+                endif
             elseif b == FFVoteBtnB[pn] then
-                set FFVotePoolChoice[pn]=2
+                if FF_CFG_POOLING_PUB_OPEN_S < 0 then
+                    set FFVotePoolChoice[pn]=2
+                else
+                    set FFVotePoolChoice[pn]=1
+                endif
             else
                 set p=null
                 set b=null
                 return
             endif
             set FFVoteStep[pn]=2
-            call FFVote_ShowPubHero(pn)
-        elseif FFVoteStep[pn] == 2 then
+            if FFVoteKind == 1 then
+                call FFVote_ShowPubHero(pn)
+            else
+                call DialogDisplay(p, FFVoteDlg[pn], false)
+                if FFVote_AllDone() then
+                    call FFVote_Finish()
+                endif
+            endif
+        elseif FFVoteKind == 1 and FFVoteStep[pn] == 2 then
             if b == FFVoteBtnA[pn] then
                 set FFVoteHeroChoice[pn]=1
             elseif b == FFVoteBtnB[pn] then
@@ -24283,7 +24310,7 @@ function FFVote_Start takes integer kind returns nothing
         set FFVoteColoChoice[i]=0
         if FFMode_IsActiveHuman(ConvertedPlayer(i)) then
             set FFVoteStep[i]=1
-            if kind == 1 then
+            if kind == 1 or kind == 3 then
                 call FFVote_ShowPubPool(i)
             else
                 call FFVote_ShowProColo(i)
@@ -24483,7 +24510,7 @@ function Trig_MODE_GUI_show_Actions takes nothing returns nothing
         call PauseTimer(udg_Host_AFK_Timer)
         call PauseTimer(udg_timer_voting)
         set FFModeStage=0
-        call ConditionalTriggerExecute(gg_trg_MODE_set_pub_game_default)
+        call FFVote_Start(3)
         set p=null
         return
     endif
@@ -24605,7 +24632,9 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
         set udg_game_mode_display[1]=" Pro Mode"
     else
         set udg_game_mode_display[1]=" Pub Mode"
-        set udg_wmd[10]="|cff00ffffNo Pool:|r |cff00ff00On|r"
+        if FFR4NoPool then
+            set udg_wmd[10]="|cff00ffffNo Pool:|r |cff00ff00On|r"
+        endif
     endif
     set udg_mode_inhouse=false
     set udg_mode_pub=true

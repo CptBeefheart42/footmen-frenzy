@@ -54,7 +54,14 @@ end
 
 --- Public Vote 1: `slot` votes for pooling (`true` = Allow Pooling, `false` = No Pool).
 function M.votePool(slot, allow)
-    T.click(slot, allow and "Allow Pooling" or "No Pool (Default)")
+    local noPoolDefault = FF_CFG_POOLING_PUB_OPEN_S and FF_CFG_POOLING_PUB_OPEN_S < 0
+    local label
+    if noPoolDefault then
+        label = allow and "Allow Pooling" or "No Pool (Default)"
+    else
+        label = allow and "Allow Pooling (Default)" or "No Pool"
+    end
+    T.click(slot, label)
     T.advance(0)
 end
 

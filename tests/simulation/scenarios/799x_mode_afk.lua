@@ -1,4 +1,4 @@
--- The host picks no game type: after 10 s the map starts a Pub No-Pool SD game by itself, with PBI active and
+-- The host picks no game type: after 10 s the map starts a Pub Pooling-ON SD game by itself, with PBI inactive and
 -- endless colossals.
 local M = require("modes")
 M.boot()
@@ -16,6 +16,6 @@ T.check("endless colossals in Pub", function()
     T.eq(Trig_colossal_spawn_Func028C(), true, "next wave always scheduled")
 end)
 M.checkTaverns("SD")
-M.checkNoPool()
+M.checkPoolAfter230()
 T.flush()
 M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0 })
