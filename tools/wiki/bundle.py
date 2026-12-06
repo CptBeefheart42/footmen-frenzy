@@ -14,6 +14,8 @@ import os
 import tempfile
 from pathlib import Path
 
+from .player_catalog import player_trace
+
 SCHEMA = 1
 OBJECT_KEYS = ('id', 'group', 'name', 'parent', 'defined', 'art', 'command', 'linked_fields', 'stats')
 STAT_KEYS = ('field', 'label', 'level', 'value', 'additional')
@@ -43,7 +45,7 @@ def slim(index: dict, source: dict) -> dict:
         index: The full index, with its `trace` and `portraits`.
         source: What the bundle was made from (`input`: the map, `commit`: the repository's commit).
     """
-    trace = index['trace']
+    trace = player_trace(index['trace'], index['objects'])
     keys = set(trace['via']) | set(trace['support']) | set(trace['parents'])
     for edges in trace['edges'].values():
         keys |= {e['to'] for e in edges}
