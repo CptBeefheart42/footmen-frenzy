@@ -16,6 +16,7 @@
 
 ## Also
 
+- Target branch: <!-- main (productive: focused fix / small agreed tweak / cleanup) or dev (experimental: new heroes / mechanics / broad balance) -->
 - Maps: <!-- 799X / Solo / both -->
 - Settings or defaults changed: <!-- none, or which -->
 - Related pull requests or issues: <!-- none, or links -->

@@ -10,8 +10,11 @@ description: Start a new change to the maps (a fix, a feature, a balance change)
    changes, list them and ask which one comes first; the others become later changes.
 2. **Check it isn't already being done.** `gh pr list --repo CptBeefheart42/footmen-frenzy --state open` (and `--search "<keywords>"`). If an open
    pull request is about the same thing, tell the person and continue on that branch instead (`gh pr checkout <n>`).
-3. **Start from the newest main.** `git fetch origin && git switch -c <type>/<short-topic> origin/main` with type
-   `fix`, `feat`, `balance` or `docs` (e.g. `balance/footman-cost`).
+3. **Start from the right base branch (`main` vs `dev`).** Pick `origin/main` for productive/release-ready changes
+   (focused fixes, small agreed tweaks, cleanups) or `origin/dev` for experimental/playtest-first changes (new heroes,
+   hero reworks, new mechanics, broad balance overhauls, mode/pooling changes, or new art imports — see `AGENTS.md`).
+   Run `git fetch origin && git switch -c <type>/<short-topic> origin/<main|dev>` with type `fix`, `feat`, `balance`
+   or `docs` (e.g. `balance/footman-cost`).
 4. **Find where it lives** before editing: the map script (`projects/<map>/src/war3map.j`), object data
    (`projects/<map>/objects/*.txt`), a setting (`project.json`), league code (`league/`) or shared code (`shared/`).
    If it exists in both maps, the change goes into both.

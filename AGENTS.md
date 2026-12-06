@@ -17,7 +17,7 @@ commit on a work branch.
 
 Ask first, every time: pushing a branch, opening or commenting on a pull request, uploading a binary file
 (`ff blobs upload`), changing a gameplay default (a setting in `project.json`, a mode, a timer), deleting anything that
-is not yours. Never push to `main`, never create tags or releases, never deploy.
+is not yours. Never push to `main` or `dev`, never create tags or releases, never deploy.
 
 ## The repository
 
@@ -59,6 +59,10 @@ On Linux `./ff`, on Windows `ff`. `ff docker check` runs the same checks in a co
 - **Code first.** `src/war3map.j` and `objects/*.txt` are the sources. The World Editor's trigger files inside a map
   are out of date: never save the map in the World Editor and copy its script back. The World Editor is only for
   terrain, doodads, placed units, regions and imports (the `world-editor-change` skill).
+- **Target branch: `main` vs `dev`.** Pick the base branch before creating your work branch:
+  - **`main` (productive / release-ready):** focused bug fixes, agreed single-value balance tweaks (e.g. tuning one spell's damage), dead-object / wiki / doc cleanups, and small tooling or test fixes that keep existing game modes, defaults, and pooling rules intact.
+  - **`dev` (experimental / playtest-first):** new heroes or reworked hero kits, new scripted spell systems, new gameplay mechanics (e.g. troop switching, mode or pooling/economy rule changes), broad multi-ability balance overhauls, or anything requiring live Warcraft III lobby playtesting or new binary/art imports before release.
+  - **No mega-rollups or generated review dumps in git.** Never stack competing mode/pooling/default rewrites underneath unrelated hero or balance PRs, never drop already-merged `main` behavior without explicit maintainer agreement, and keep generated comparison TSVs or Discord draft texts in the PR description/comments rather than committing them under `docs/`.
 - **One change, one branch, one pull request.** Before starting, look at the open pull requests (`gh pr list --repo CptBeefheart42/footmen-frenzy`); if one
   is about the same thing, continue there instead of starting another. If a change grows into several topics, stop and
   ask which one to do first.

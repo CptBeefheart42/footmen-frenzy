@@ -5,8 +5,12 @@ description: Open a pull request for the current branch on GitHub (from the pers
 
 # Open a pull request
 
-1. **One topic.** `git log origin/main..HEAD --oneline` and `git diff --stat origin/main`: if the branch holds more than
-   the one agreed change, stop and tell the person; split it before opening anything.
+1. **One topic and right base branch.** Choose `--base main` (productive: focused fixes, small agreed tweaks, cleanups)
+   or `--base dev` (experimental: new heroes/reworks, new mechanics, broad balance overhauls, mode/pooling changes, or
+   changes needing live playtesting — see `AGENTS.md`). Run `git log origin/<base>..HEAD --oneline` and
+   `git diff --stat origin/<base>`: if the branch bundles multiple topics, stacks unrelated/competing changes (such as
+   mode or pooling rewrites), or commits generated review TSVs / Discord draft dumps under `docs/`, stop and tell the
+   person; split or clean it before opening anything.
 2. **Not a duplicate.** `gh pr list --repo CptBeefheart42/footmen-frenzy --state open --search "<keywords>"`; if one exists, say so and ask whether to add
    to it instead.
 3. **Tested.** `ff check` passes. A new feature or fix has a new or changed test; otherwise the PR says why not.
@@ -19,7 +23,7 @@ description: Open a pull request for the current branch on GitHub (from the pers
    open only after a clear yes: `git push -u origin <branch>` — never push directly to
    `CptBeefheart42/footmen-frenzy` (it is a push mirror that prunes unmirrored branches; contributors push to their fork
    `origin` and maintainers push to the maintainers' forge `origin`, which mirrors the branch to GitHub). Then
-   `gh pr create --repo CptBeefheart42/footmen-frenzy --draft --fill-first` with that body.
+   `gh pr create --repo CptBeefheart42/footmen-frenzy --base <main|dev> --draft --fill-first` with that body.
    A practice or unfinished change stays a draft.
 5. If `gh` is not logged in, ask the person to run `gh auth login` themselves; never ask for a token in the chat.
 6. Tell the person what happens next: a maintainer reads the change, tests it in the project's CI (which runs on the
