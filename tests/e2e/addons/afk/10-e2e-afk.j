@@ -3,7 +3,7 @@
 // on the hosting-bot list (E2E_BOT), so the map starts in Pub mode without the host's dialog.
 //   mass      the map's pre-mass countdown runs out (main 90 s, Solo 50 s): `mass,t=..`
 //   +6 s      after the warning: still in the game, a screenshot of the warning (`seq-<n>-0.png`)
-//   kick      15 s after the mass, once the gold pool is open (both maps: +15 s): an action after the map addon's own kick (FF_afk_kickHook) records
+//   kick      15 s after the mass, once the gold pool is open (Public waits until 3:50 from game start; Solo: +15 s): an action after the map addon's own kick (FF_afk_kickHook) records
 //             the state the kick left, asks for a screenshot of the defeat dialog and ends the scenario. The dialog
 //             pauses the single-player game, so nothing after the kick would run.
 

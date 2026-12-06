@@ -51,6 +51,7 @@ globals
 
     hashtable GFB_Data = InitHashtable()
 boolean FFR4Pro=false
+boolean FFPoolBotLock=false
     // Generated
 rect gg_rct_ALL_HERO= null
 rect gg_rct_ALL_HERO_NEW= null
@@ -23776,6 +23777,13 @@ function InitTrig_Camera_Zoom takes nothing returns nothing
     call zoom_Init()
 endfunction
 
+function FFPool_ClosedMessage takes nothing returns string
+    if FFPoolBotLock then
+        return "The league bot disabled gold sharing for this Public game."
+    endif
+    return "Public gold sharing opens 3:50 after match start."
+endfunction
+
 function FFR4_PoolingAllowed takes nothing returns boolean
     return udg_autopoool_allowed
 endfunction
@@ -28568,10 +28576,21 @@ function Trig_Start_game_Actions takes nothing returns nothing
     if udg_FFCH_Mode then
         call FFCH_Start()
     endif
-    // Ally transfers are available as soon as the match starts.
-    set udg_autopoool_allowed=true
     call SetMapFlag(MAP_RESOURCE_TRADING_ALLIES_ONLY, true)
-    call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
+    if udg_mode_pub and not FFR4Pro and not udg_mode_promode and not udg_mode_inhouse and not udg_mode_debugmode then
+        set udg_autopoool_allowed=false
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
+        set udg_t_trading=230.00
+        call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
+        if not FFPoolBotLock then
+            call CreateTimerDialogBJ(udg_timer_trading, "Ally gold unlock")
+            set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+        endif
+    else
+        set FFPoolBotLock=false
+        set udg_autopoool_allowed=true
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
+    endif
     // START TIMERS
     call ConditionalTriggerExecute(gg_trg_start_timers)
     call FFRandom_Stock()
@@ -32848,10 +32867,49 @@ function Trig_turn_trading_ON_Func002C takes nothing returns boolean
 endfunction
 
 function Trig_turn_trading_ON_Actions takes nothing returns nothing
-    // Trading is already available at game start.
+    if udg_timer_window_trading != null then
+        call TimerDialogDisplayBJ(false, udg_timer_window_trading)
+    endif
+    if not FFPoolBotLock then
+        set udg_autopoool_allowed=true
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
+        call DisplayTextToForce(udg_all_players, "Allied gold sharing is now open.")
+    endif
+endfunction
+
+// Capture the original host account slots at initialization, before display names change.
+function FFPool_BotCommand takes nothing returns nothing
+    if not FFPoolBotLock and not udg_autopoool_allowed then
+        set FFPoolBotLock=true
+        if udg_timer_window_trading != null then
+            call TimerDialogDisplayBJ(false, udg_timer_window_trading)
+        endif
+        call DisplayTextToForce(GetPlayersAll(), "League bot: gold sharing is off for this Public game. Items remain shareable.")
+    endif
 endfunction
 
 function InitTrig_turn_trading_ON takes nothing returns nothing
+    local trigger cmd=CreateTrigger()
+    local integer i=0
+    local player p
+    local string tag
+    call SetMapFlag(MAP_RESOURCE_TRADING_ALLIES_ONLY, true)
+    call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
+    loop
+        exitwhen i >= bj_MAX_PLAYER_SLOTS
+        set p=Player(i)
+        set tag=GetPlayerName(p)
+        if SubString(tag, 0, 5) == "(EFL)" then
+            set tag=SubString(tag, 5, StringLength(tag))
+        endif
+        if GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(p) == MAP_CONTROL_USER and (tag == "CoralShark#113567" or tag == "OhNaahs#1537" or tag == "LustyPuppy#1929") then
+            call TriggerRegisterPlayerChatEvent(cmd, p, "-nopool", true)
+        endif
+        set i=i+1
+    endloop
+    call TriggerAddAction(cmd, function FFPool_BotCommand)
+    set cmd=null
+    set p=null
     set gg_trg_turn_trading_ON=CreateTrigger()
     call TriggerRegisterTimerExpireEventBJ(gg_trg_turn_trading_ON, udg_timer_trading)
     call TriggerAddAction(gg_trg_turn_trading_ON, function Trig_turn_trading_ON_Actions)
@@ -35362,7 +35420,7 @@ function Trig_autopool_command_Actions takes nothing returns nothing
         set udg_dlg_btn_pool_cancel[udg_temp_playernumber]=GetLastCreatedButtonBJ()
         call DialogDisplayBJ(true, udg_dlg_pool[udg_temp_playernumber], GetTriggerPlayer())
     else
-        call DisplayTextToForce(udg_temp_playergroup, "Pooling opens when the match starts.")
+        call DisplayTextToForce(udg_temp_playergroup, FFPool_ClosedMessage())
     endif
     call DestroyForce(udg_temp_playergroup)
 endfunction
@@ -35816,7 +35874,7 @@ function F3_SendAllGold_Callback takes nothing returns nothing
     local integer requested = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD) - udg_pool_threshold[senderId]
     local integer amount
     if not FFR4_PoolingAllowed() then
-        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "Pooling opens when the match starts.")
+        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, FFPool_ClosedMessage())
     elseif targetId < 1 or targetId > 12 or targetId == senderId or not SoloSub_CanReceiveGold(targetId) or not IsPlayerAlly(ConvertedPlayer(targetId), sender) then
         call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffff0000F3: choose an available teammate with -pool first.|r")
     elseif requested <= 0 then

@@ -253,11 +253,10 @@ function M.checkAutopool(when, check)
     end)
 end
 
---- Check: gold trading through the Allies menu is open (or locked) right now. 799X keeps the Allies menu locked in
---- every mode (gold moves only through -pool, the autopool and F3), so there it is always locked.
+--- Check: gold trading through the Allies menu is open (or locked) right now. The native menu follows the same clock as scripted gold transfers.
 function M.checkTradingOpen(open, when, check)
     local run = check or T.check
-    local menuOpen = open and T.map ~= "799x"
+    local menuOpen = open
     run(when .. ": the Allies menu's gold trading " .. (menuOpen and "open" or "locked"), function()
         T.eq(T.mapFlag(M.TRADING_LOCKED), not menuOpen, "trading locked")
     end)
@@ -282,15 +281,36 @@ end
 
 --- Exercise the production transfer immediately, including a hostile slot.
 function M.checkOpenPool()
-    M.checkAlliesOnly(true, "at match start")
-    M.checkPoolDialog(true, "at match start")
+    M.checkTradingOpen(true, "when gold is available")
+    M.checkAlliesOnly(true, "when gold is available")
+    M.checkPoolDialog(true, "when gold is available")
     T.check("gold cannot be sent to the opposing team", function()
         local from, enemy = T.gold(1), T.gold(4)
         T.eq(FFP_Transfer(1, 4, 50), 0, "refused")
         T.eq(T.gold(1), from, "sender unchanged")
         T.eq(T.gold(4), enemy, "enemy unchanged")
     end)
-    M.checkAutopool("at match start")
+    M.checkAutopool("when gold is available")
+end
+
+-- The RC6 timer starts at match start, independently of the hero-mode vote.
+function M.checkPublicPool()
+    local left = TimerGetRemaining(udg_timer_trading)
+    T.check("Public starts a 230-second gold timer", function()
+        T.eq(udg_t_trading, 230, "Public delay")
+        T.ok(left > 225 and left <= 230, "timer started with the match")
+    end)
+    T.pickHeroes()
+    T.advance(TimerGetRemaining(udg_timer_trading) - 0.1)
+    M.checkTradingOpen(false, "just before 3:50")
+    T.check("allied gold cannot move at 3:49.9", function()
+        local a, b = T.gold(1), T.gold(2)
+        T.eq(FFP_Transfer(1, 2, 1), 0, "ally transfer refused")
+        T.eq(T.gold(1), a, "sender unchanged")
+        T.eq(T.gold(2), b, "recipient unchanged")
+    end)
+    T.advance(0.1 + 0.001)
+    M.checkOpenPool()
 end
 
 return M
