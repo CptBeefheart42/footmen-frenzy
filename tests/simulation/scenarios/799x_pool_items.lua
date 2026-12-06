@@ -32,4 +32,19 @@ T.check("pooling-allowed Pub: ally can pick up packhorse-bought item", function(
     RemoveItem(it)
 end)
 
+T.check("enabling no-pool binds items already held before the switch", function()
+    local preItem = T.buyItem(h1, shop, "prvt")
+    T.eq(GetItemUserData(preItem), 0, "held item starts unbound while pooling is on")
+    FFR4NoPool = true
+    FFR4_LockPooling()
+    T.eq(PBI_Active(), true, "PBI active after switch")
+    T.eq(GetItemUserData(preItem), 1, "pre-switch held item bound to slot 1")
+    UnitRemoveItem(h1, preItem)
+    T.eq(T.orderTargetItem(h2, preItem, "smart"), "stop", "ally pickup order on pre-switch item stopped")
+    T.eq(T.orderTargetItem(h2, preItem, "attack"), nil, "ally attack order on pre-switch item allowed")
+    T.eq(T.pickupItem(h2, preItem), false, "ally pickup of pre-switch item ejected")
+    T.eq(T.pickupItem(h1, preItem), true, "owner can pick back up pre-switch item")
+    RemoveItem(preItem)
+end)
+
 T.flush()

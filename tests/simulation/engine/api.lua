@@ -136,10 +136,10 @@ function T.pickupItem(unit, it)
     return it.holder == unit
 end
 
---- `unit` is ordered to target ground item `it`; returns the order issued in response (or nil).
-function T.orderTargetItem(unit, it)
+--- `unit` is ordered to target ground item `it` (default order: `"smart"`); returns the order issued in response (or nil).
+function T.orderTargetItem(unit, it, order)
     local before = unit.orders and #unit.orders or 0
-    W.fireUnit(EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER.name, unit, { orderItem = it })
+    W.fireUnit(EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER.name, unit, { orderItem = it, order = OrderId(order or "smart") })
     return unit.orders and #unit.orders > before and unit.orders[#unit.orders] or nil
 end
 

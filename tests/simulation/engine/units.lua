@@ -18,6 +18,23 @@ T.id, T.str = s2id, id2s
 -- The game's own Lua native: the transpiled scripts write object codes as FourCC("hfoo").
 FourCC = s2id
 
+local ORDER_IDS = {
+    smart = 851971,
+    stop = 851972,
+    attack = 851983,
+    move = 851986,
+    patrol = 851990,
+}
+local nextOrderId = 852900
+function OrderId(name)
+    if type(name) ~= "string" or name == "" then return 0 end
+    if not ORDER_IDS[name] then
+        nextOrderId = nextOrderId + 1
+        ORDER_IDS[name] = nextOrderId
+    end
+    return ORDER_IDS[name]
+end
+
 -- Per-type facts the script cannot read from the object data, declared by tests or unit_types.lua:
 -- structure, townhall, summoned, ancient, mechanical, flying, peon, name, life, ifield = { [UNIT_IF_*] = v }.
 -- A hero is a type whose code starts with a capital letter (WC3's own rule).

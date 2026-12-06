@@ -6187,7 +6187,7 @@ endfunction
 function PBI_OnTargetOrder takes nothing returns nothing
     local unit u = GetTriggerUnit()
     local item target = GetOrderTargetItem()
-    if target != null and not PBI_ItemAllowed(u, target) then
+    if target != null and GetIssuedOrderId() == OrderId("smart") and not PBI_ItemAllowed(u, target) then
         call PauseUnit(u, true)
         call IssueImmediateOrder(u, "stop")
         call PauseUnit(u, false)
@@ -6240,14 +6240,28 @@ function PBI_BindInventory takes nothing returns nothing
     set carrier = null
 endfunction
 
+function PBI_BindAll takes nothing returns nothing
+    local group existing
+    local rect bounds
+    if not PBI_Active() then
+        return
+    endif
+    set existing = CreateGroup()
+    set bounds = GetWorldBounds()
+    call GroupEnumUnitsInRect(existing, bounds, null)
+    call ForGroup(existing, function PBI_BindInventory)
+    call DestroyGroup(existing)
+    call RemoveRect(bounds)
+    set existing = null
+    set bounds = null
+endfunction
+
 function PBI_Init takes nothing returns nothing
     local trigger pickup = CreateTrigger()
     local trigger pawn = CreateTrigger()
     local trigger purchase = CreateTrigger()
     local trigger order = CreateTrigger()
     local integer index = 0
-    local group existing = CreateGroup()
-    local rect bounds = GetWorldBounds()
     loop
         exitwhen index >= bj_MAX_PLAYER_SLOTS
         call TriggerRegisterPlayerUnitEvent(pickup, Player(index), EVENT_PLAYER_UNIT_PICKUP_ITEM, null)
@@ -6262,12 +6276,7 @@ function PBI_Init takes nothing returns nothing
     call TriggerAddAction(order, function PBI_OnTargetOrder)
     set purchase = null
     set order = null
-    call GroupEnumUnitsInRect(existing, bounds, null)
-    call ForGroup(existing, function PBI_BindInventory)
-    call DestroyGroup(existing)
-    call RemoveRect(bounds)
-    set existing = null
-    set bounds = null
+    call PBI_BindAll()
     set pickup = null
     set pawn = null
 endfunction
@@ -23899,6 +23908,7 @@ function FFR4_LockPooling takes nothing returns nothing
         set udg_autopoolto[i]=0
         set i=i+1
     endloop
+    call PBI_BindAll()
 endfunction
 
 function FFStart_RemoveSelector takes nothing returns nothing

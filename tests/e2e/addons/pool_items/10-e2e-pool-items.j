@@ -20,9 +20,9 @@ function FF_E2E_PiToggleCheck takes nothing returns nothing
 endfunction
 
 function FF_E2E_PiToggle takes nothing returns nothing
+    set FF_E2E_piItem = UnitAddItemById(FF_E2E_piH1, 'prvt')
     set FFR4NoPool = true
     call FFR4_LockPooling()
-    set FF_E2E_piItem = UnitAddItemById(FF_E2E_piH1, 'prvt')
     call UnitRemoveItem(FF_E2E_piH1, FF_E2E_piItem)
     call SetItemPosition(FF_E2E_piItem, -2540.0, -300.0)
     call SetUnitPosition(FF_E2E_piH2, -2500.0, -300.0)
