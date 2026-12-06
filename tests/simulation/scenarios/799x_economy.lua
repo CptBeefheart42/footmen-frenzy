@@ -1,7 +1,10 @@
 -- Purchases, research, base tiers, towers and the gold pool on the main map.
+local M = require("modes")
 T.lobby()
 T.boot()
-T.advance(20)
+T.advance(2)
+M.startPro()
+T.advance(10)
 T.pickHeroes()
 
 local hero = T.unit(1, "H005")

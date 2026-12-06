@@ -6,9 +6,7 @@
 // map makes: a player's mode selector at the start, a freshly picked hero, a shop such as 799X's draft tavern), chatting, buying an item or unit, starting research,
 // an upgrade or training, the arrow keys, Esc and the F keys. Orders don't count: the map orders units itself
 // (autosend). Removing a player hands their base
-// and gold to the allies, a pool in all but name, so the kick waits until pooling is allowed: in a main-map Pub game
-// that is the trading timer (230 s after the game started); in Pro, In-house and debug the pool is open from the
-// start; Solo has no pool (its trading timer never runs), so there the kick comes FF_AFK_KICK seconds after the mass.
+// and gold to the allies. Gold sharing in 799X opens immediately at match start.
 // Everyone about to be removed is warned FF_AFK_WARN seconds after the mass began, and again FF_AFK_WARN_AGAIN seconds
 // before a later kick.
 // "No hero" = the map's per-slot hero global (udg_herO) is empty: a hero that died still counts as picked.

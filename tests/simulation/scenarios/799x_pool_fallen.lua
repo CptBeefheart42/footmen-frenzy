@@ -1,12 +1,14 @@
 -- Autopool from a fallen ally: the map's timer checks only the receiver, so a player who is out keeps
 -- forwarding gold that reaches their slot. That gold is inherited, never pool: pool_out / pool_in count only
 -- what a player still in the game chose to send. A leaver's autopool the map switches off itself.
+local M = require("modes")
 T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" },
           [4] = { name = "Delta#4444" } }, 1)
 T.boot()
-T.advance(20)
+T.advance(2)
+M.startPro()
+T.advance(10)
 T.pickHeroes()
-T.advance(222)                                     -- 799X opens the pool 230 s after its start (about 11 s in)
 
 T.chat(2, "-pool"); T.click(2, "Alpha")
 T.chat(3, "-pool"); T.click(3, "Alpha")

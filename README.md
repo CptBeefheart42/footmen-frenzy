@@ -108,3 +108,7 @@ Without a release store, the files of the imported maps come from the Git LFS st
 
 No license is claimed over Warcraft III or the third-party models, textures, sounds and scripts inside the maps;
 their owners' rights and permissions still apply.
+
+### 799X lobby choices
+
+Allies can pass items between heroes and packhorses and share gold from match start through `-pool` or F3. Public votes on SD, AP or AR for up to 10 seconds. Ties default to SD. Public has endless Colossal waves. Bot-hosted games skip straight to Public SD. Pro votes on 5 or 10 waves (ties default to 10). Private chooses Off or 1–10 waves.

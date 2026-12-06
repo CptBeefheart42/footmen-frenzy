@@ -15,6 +15,10 @@ T.check("the map picked Pub mode by itself", function()
     T.ok(udg_mode_pub, "udg_mode_pub")
     T.ok(not udg_mode_set_by_host, "not set by a host click")
     T.eq(udg_selected_mode, 3, "udg_selected_mode (SD)")
+    if T.map == "799x" then
+        T.ok(FFR4_PoolingAllowed(), "bot-hosted Pub opens allied transfers")
+        T.eq(udg_colossal_max_wave, 0, "endless colossals in bot-hosted Pub")
+    end
 end)
 
 local starts = GetTriggerExecCount(gg_trg_Start_game)

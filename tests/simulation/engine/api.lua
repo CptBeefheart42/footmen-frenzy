@@ -119,6 +119,13 @@ function T.buyItem(buyer, shop, code)
     return it
 end
 
+--- Pick up a ground item, including the map's pickup triggers.
+function T.pickupGroundItem(u, it)
+    if not UnitAddItem(u, it) then return false end
+    W.fireUnit("EVENT_PLAYER_UNIT_PICKUP_ITEM", u, { item = it })
+    return it.holder == u
+end
+
 --- `seller` sells item `it` back to `shop`: the engine fires the pawn event and removes the item.
 function T.pawnItem(seller, shop, it)
     W.fireUnit("EVENT_PLAYER_UNIT_PAWN_ITEM", seller, { seller = seller, buyer = shop, soldItem = it })

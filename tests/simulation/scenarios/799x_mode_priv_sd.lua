@@ -1,15 +1,20 @@
--- In-house (private / tournament), the host's third button, with Single Draft voted: the host is asked about
--- colossals, the host's vote decides the hero mode, and Single Draft brings the four shared taverns as in Pub.
--- In-house rules: start gold 275, no towers, no autosend, the gold pool open between allies from the start.
+-- Private / Tournament (in-house), the host's third button: host picks colossals (Off or 1-10) and the game starts
+-- directly in Single Draft (no AP/AR vote). In-house rules: start gold 275, no towers, no autosend, pooling open from
+-- the start.
 local M = require("modes")
 M.boot()
 M.pick("inhouse")
-T.check("the host is asked about colossals", function() T.ok(M.declineColossals(), "colossal dialog shown") end)
-M.vote(1, "SD")
-local started = M.untilStarted(15)
+T.check("the host is asked about colossals (Off + 1-10)", function()
+    local btns = T.buttons(M.hostSlot())
+    T.eq(#btns, 11, "11 buttons: Colossals Off + 1..10")
+    T.ok(M.pickPrivateColos("off"), "picked Colossals Off")
+end)
 local gold = T.gold(1)
 
-T.check("the vote starts the game", function() T.ok(started, "game started") end)
+T.check("Private starts immediately in SD after colossals choice (no hero vote)", function()
+    T.eq(M.starts(), 1, "game started immediately")
+    T.eq(udg_colossal_on, false, "colossals off")
+end)
 M.checkStart(gold, 275)
 M.checkTaverns("SD")
 T.check("no towers and no autosend", function()
@@ -25,5 +30,4 @@ M.checkPoolDialog(true, "right after the start")
 M.checkAutopool("right after the start")
 T.advance(20)
 T.flush()
-M.checkModes({ pub = 0, inhouse = 1 })
-M.checkModes({ sel = 3 })
+M.checkModes({ colossal = 0, pub = 0, inhouse = 1, sel = 3 })

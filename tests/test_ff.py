@@ -85,8 +85,9 @@ class SettingsTest(unittest.TestCase):
 
     def test_799x_settings_become_constants(self):
         text = build.settings_addon(projects()['799x'])
-        self.assertIn('constant integer FF_CFG_POOLING_PUB_OPEN_S = 230', text)
-        self.assertIn('constant integer FF_CFG_POOLING_PRO_OPEN_S = 0', text)
+        self.assertNotIn('POOLING_PUB_OPEN_S', text)
+        self.assertNotIn('POOLING_PRO_OPEN_S', text)
+        self.assertIn('constant integer FF_CFG_POOLING_PAIR_LIMIT = 0', text)
         self.assertIn('constant boolean FF_CFG_MODES_4K = false', text)
         self.assertTrue(text.splitlines()[1] == 'globals' and text.rstrip().endswith('endglobals'))
 

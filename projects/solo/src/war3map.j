@@ -198,7 +198,6 @@ timerdialog udg_timer_window_madness_random= null
 timer udg_timer_madness_random= null
 integer array udg_madness_playernumber
 boolean udg_mode_madness= false
-boolean udg_mode_no_pool= false
 boolean udg_mode_777club= false
 button array udg_dlg_btn_mode_11
 button array udg_dlg_btn_mode_10
@@ -7711,7 +7710,6 @@ function InitGlobals takes nothing returns nothing
     endloop
 
     set udg_mode_madness=false
-    set udg_mode_no_pool=false
     set udg_mode_777club=false
     set i=0
     loop
@@ -13390,7 +13388,6 @@ function Trig_init_Actions takes nothing returns nothing
     set udg_colossal_on=true
     set udg_colossal_max_wave=10
     set udg_mode_pub=true
-    set udg_mode_no_pool=false
     set udg_hp_buff=1.00
     call IssueImmediateOrderBJ(gg_unit_nfro_0137, "holdposition")
     call IssueImmediateOrderBJ(gg_unit_necr_0140, "holdposition")
@@ -22171,9 +22168,6 @@ function InitTrig_swap_execute takes nothing returns nothing
 endfunction
 
 function Trig_autopool_command_Conditions takes nothing returns boolean
-    if ( not ( udg_mode_no_pool == false ) ) then
-        return false
-    endif
     return true
 endfunction
 
@@ -22257,9 +22251,6 @@ function InitTrig_autopool_command takes nothing returns nothing
 endfunction
 
 function Trig_autopool_execute_Conditions takes nothing returns boolean
-    if ( not ( udg_mode_no_pool == false ) ) then
-        return false
-    endif
     return true
 endfunction
 
@@ -22353,6 +22344,10 @@ function InitTrig_autopool_execute takes nothing returns nothing
 endfunction
 
 function Trig_autopool_time_Func001Func001C takes nothing returns boolean
+    local integer recipient = udg_autopoolto[udg_temp_playernumber]
+    if recipient < 1 or recipient > 12 or recipient == udg_temp_playernumber or not IsPlayerAlly(ConvertedPlayer(recipient), ConvertedPlayer(udg_temp_playernumber)) then
+        return false
+    endif
     if ( not ( udg_player_active[udg_autopoolto[udg_temp_playernumber]] == true ) ) then
         return false
     endif
@@ -31319,12 +31314,7 @@ function Trig_Rune_of_AMS_Actions takes nothing returns nothing
     call RemoveLocation(udg_Rune_AMS_Point)
 endfunction
 
-function InitTrig_Rune_of_AMS takes nothing returns nothing
-    set gg_trg_Rune_of_AMS=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Rune_of_AMS, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Rune_of_AMS, Condition(function Trig_Rune_of_AMS_Conditions))
-    call TriggerAddAction(gg_trg_Rune_of_AMS, function Trig_Rune_of_AMS_Actions)
-endfunction
+//! shared item-trigger-rune-of-ams/functions.j
 
 function Trig_Reptile_Acid_Armor_Cast_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A09E' ) ) then
@@ -37094,11 +37084,7 @@ function Trig_ITEM_limits_Actions takes nothing returns nothing
     set owner=null
 endfunction
 
-function InitTrig_ITEM_limits takes nothing returns nothing
-    set gg_trg_ITEM_limits=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_limits, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddAction(gg_trg_ITEM_limits, function Trig_ITEM_limits_Actions)
-endfunction
+//! shared item-trigger-item-limits/functions.j
 
 function ItemCombo_SlotConflicts takes integer firstTypeId, integer secondTypeId returns boolean
     local integer slotTypeId= GetItemTypeId(UnitItemInSlotBJ(udg_temp_unit, udg_X))
@@ -37146,11 +37132,7 @@ function Trig_ITEM_combo_limits_Actions takes nothing returns nothing
     endif
 endfunction
 
-function InitTrig_ITEM_combo_limits takes nothing returns nothing
-    set gg_trg_ITEM_combo_limits=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_combo_limits, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddAction(gg_trg_ITEM_combo_limits, function Trig_ITEM_combo_limits_Actions)
-endfunction
+//! shared item-trigger-item-combo-limits/functions.j
 
 function Trig_ITEM_packhorse_pickup_Conditions takes nothing returns boolean
     if ( not ( GetUnitTypeId(GetTriggerUnit()) == 'hrdh' ) ) then
@@ -37336,12 +37318,7 @@ function Trig_ITEM_tomes_on_lv18_Actions takes nothing returns nothing
     endif
 endfunction
 
-function InitTrig_ITEM_tomes_on_lv18 takes nothing returns nothing
-    set gg_trg_ITEM_tomes_on_lv18=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_tomes_on_lv18, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_tomes_on_lv18, Condition(function Trig_ITEM_tomes_on_lv18_Conditions))
-    call TriggerAddAction(gg_trg_ITEM_tomes_on_lv18, function Trig_ITEM_tomes_on_lv18_Actions)
-endfunction
+//! shared item-trigger-item-tomes-on-lv18/functions.j
 
 function Trig_ITEM_Thunderfury_Staff_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0QM' ) ) then
@@ -37729,12 +37706,7 @@ function Trig_ITEM_Rune_of_Inner_Fire_Actions takes nothing returns nothing
     call DestroyGroup(udg_temp_unitgroup)
 endfunction
 
-function InitTrig_ITEM_Rune_of_Inner_Fire takes nothing returns nothing
-    set gg_trg_ITEM_Rune_of_Inner_Fire=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_Rune_of_Inner_Fire, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_Rune_of_Inner_Fire, Condition(function Trig_ITEM_Rune_of_Inner_Fire_Conditions))
-    call TriggerAddAction(gg_trg_ITEM_Rune_of_Inner_Fire, function Trig_ITEM_Rune_of_Inner_Fire_Actions)
-endfunction
+//! shared item-trigger-item-rune-of-inner-fire/functions.j
 
 function Trig_ITEM_Scroll_of_Illusion_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0D8' ) ) then
@@ -37857,12 +37829,7 @@ function Trig_ITEM_Interchange_pickup_Actions takes nothing returns nothing
     call BlzStartUnitAbilityCooldown(udg_casting_hero[udg_temp_playernumber], 'A0DA', TimerGetRemaining(udg_timer_interchange[udg_temp_playernumber]))
 endfunction
 
-function InitTrig_ITEM_Interchange_pickup takes nothing returns nothing
-    set gg_trg_ITEM_Interchange_pickup=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_Interchange_pickup, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_Interchange_pickup, Condition(function Trig_ITEM_Interchange_pickup_Conditions))
-    call TriggerAddAction(gg_trg_ITEM_Interchange_pickup, function Trig_ITEM_Interchange_pickup_Actions)
-endfunction
+//! shared item-trigger-item-interchange-pickup/functions.j
 
 function Trig_ITEM_Forked_Fury_NEW_Conditions takes nothing returns boolean
     if ( not ( IsUnitType(GetAttacker(), UNIT_TYPE_HERO) == true ) ) then
@@ -40190,12 +40157,7 @@ function Trig_miRaculix_Amulett_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_miRaculix_Amulett takes nothing returns nothing
-    set gg_trg_miRaculix_Amulett=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_miRaculix_Amulett, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_miRaculix_Amulett, Condition(function Trig_miRaculix_Amulett_Conditions))
-    call TriggerAddAction(gg_trg_miRaculix_Amulett, function Trig_miRaculix_Amulett_Actions)
-endfunction
+//! shared item-trigger-miraculix-amulett/functions.j
 
 function Trig_Druids_Amulet_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02O') == true ) ) then
@@ -40231,12 +40193,7 @@ function Trig_Druids_Amulet_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Druids_Amulet takes nothing returns nothing
-    set gg_trg_Druids_Amulet=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Druids_Amulet, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Druids_Amulet, Condition(function Trig_Druids_Amulet_Conditions))
-    call TriggerAddAction(gg_trg_Druids_Amulet, function Trig_Druids_Amulet_Actions)
-endfunction
+//! shared item-trigger-druids-amulet/functions.j
 
 function Trig_Amulet_of_Clarity_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02X') == true ) ) then
@@ -40268,12 +40225,7 @@ function Trig_Amulet_of_Clarity_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Amulet_of_Clarity takes nothing returns nothing
-    set gg_trg_Amulet_of_Clarity=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_Clarity, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_Clarity, Condition(function Trig_Amulet_of_Clarity_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_Clarity, function Trig_Amulet_of_Clarity_Actions)
-endfunction
+//! shared item-trigger-amulet-of-clarity/functions.j
 
 function Trig_Amulet_of_Vigor_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I03Z') == true ) ) then
@@ -40305,12 +40257,7 @@ function Trig_Amulet_of_Vigor_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Amulet_of_Vigor takes nothing returns nothing
-    set gg_trg_Amulet_of_Vigor=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_Vigor, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_Vigor, Condition(function Trig_Amulet_of_Vigor_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_Vigor, function Trig_Amulet_of_Vigor_Actions)
-endfunction
+//! shared item-trigger-amulet-of-vigor/functions.j
 
 function Trig_Guardian_Shield_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02W') == true ) ) then
@@ -40342,12 +40289,7 @@ function Trig_Guardian_Shield_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Guardian_Shield takes nothing returns nothing
-    set gg_trg_Guardian_Shield=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Guardian_Shield, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Guardian_Shield, Condition(function Trig_Guardian_Shield_Conditions))
-    call TriggerAddAction(gg_trg_Guardian_Shield, function Trig_Guardian_Shield_Actions)
-endfunction
+//! shared item-trigger-guardian-shield/functions.j
 
 function Trig_Fist_of_the_Titans_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00B') == true ) ) then
@@ -40383,12 +40325,7 @@ function Trig_Fist_of_the_Titans_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Fist_of_the_Titans takes nothing returns nothing
-    set gg_trg_Fist_of_the_Titans=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Fist_of_the_Titans, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Fist_of_the_Titans, Condition(function Trig_Fist_of_the_Titans_Conditions))
-    call TriggerAddAction(gg_trg_Fist_of_the_Titans, function Trig_Fist_of_the_Titans_Actions)
-endfunction
+//! shared item-trigger-fist-of-the-titans/functions.j
 
 function Trig_Natures_Blessing_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02L') == true ) ) then
@@ -40420,12 +40357,7 @@ function Trig_Natures_Blessing_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Natures_Blessing takes nothing returns nothing
-    set gg_trg_Natures_Blessing=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Natures_Blessing, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Natures_Blessing, Condition(function Trig_Natures_Blessing_Conditions))
-    call TriggerAddAction(gg_trg_Natures_Blessing, function Trig_Natures_Blessing_Actions)
-endfunction
+//! shared item-trigger-natures-blessing/functions.j
 
 function Trig_Ice_Claws_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00K') == true ) ) then
@@ -40461,12 +40393,7 @@ function Trig_Ice_Claws_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Ice_Claws takes nothing returns nothing
-    set gg_trg_Ice_Claws=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ice_Claws, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ice_Claws, Condition(function Trig_Ice_Claws_Conditions))
-    call TriggerAddAction(gg_trg_Ice_Claws, function Trig_Ice_Claws_Actions)
-endfunction
+//! shared item-trigger-ice-claws/functions.j
 
 function Trig_Holy_Maiden_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00L') == true ) ) then
@@ -40502,12 +40429,7 @@ function Trig_Holy_Maiden_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Holy_Maiden takes nothing returns nothing
-    set gg_trg_Holy_Maiden=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Holy_Maiden, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Holy_Maiden, Condition(function Trig_Holy_Maiden_Conditions))
-    call TriggerAddAction(gg_trg_Holy_Maiden, function Trig_Holy_Maiden_Actions)
-endfunction
+//! shared item-trigger-holy-maiden/functions.j
 
 function Trig_LightSpeed_Shoes_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00M') == true ) ) then
@@ -40543,12 +40465,7 @@ function Trig_LightSpeed_Shoes_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_LightSpeed_Shoes takes nothing returns nothing
-    set gg_trg_LightSpeed_Shoes=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_LightSpeed_Shoes, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_LightSpeed_Shoes, Condition(function Trig_LightSpeed_Shoes_Conditions))
-    call TriggerAddAction(gg_trg_LightSpeed_Shoes, function Trig_LightSpeed_Shoes_Actions)
-endfunction
+//! shared item-trigger-lightspeed-shoes/functions.j
 
 function Trig_Night_Terror_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00Q') == true ) ) then
@@ -40584,12 +40501,7 @@ function Trig_Night_Terror_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Night_Terror takes nothing returns nothing
-    set gg_trg_Night_Terror=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Night_Terror, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Night_Terror, Condition(function Trig_Night_Terror_Conditions))
-    call TriggerAddAction(gg_trg_Night_Terror, function Trig_Night_Terror_Actions)
-endfunction
+//! shared item-trigger-night-terror/functions.j
 
 function Trig_Ninja_Cloak_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00P') == true ) ) then
@@ -40625,12 +40537,7 @@ function Trig_Ninja_Cloak_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Ninja_Cloak takes nothing returns nothing
-    set gg_trg_Ninja_Cloak=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ninja_Cloak, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ninja_Cloak, Condition(function Trig_Ninja_Cloak_Conditions))
-    call TriggerAddAction(gg_trg_Ninja_Cloak, function Trig_Ninja_Cloak_Actions)
-endfunction
+//! shared item-trigger-ninja-cloak/functions.j
 
 function Trig_Ring_of_Superiority_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00O') == true ) ) then
@@ -40666,12 +40573,7 @@ function Trig_Ring_of_Superiority_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Ring_of_Superiority takes nothing returns nothing
-    set gg_trg_Ring_of_Superiority=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ring_of_Superiority, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ring_of_Superiority, Condition(function Trig_Ring_of_Superiority_Conditions))
-    call TriggerAddAction(gg_trg_Ring_of_Superiority, function Trig_Ring_of_Superiority_Actions)
-endfunction
+//! shared item-trigger-ring-of-superiority/functions.j
 
 function Trig_Scepter_of_the_Archmage_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00N') == true ) ) then
@@ -40707,12 +40609,7 @@ function Trig_Scepter_of_the_Archmage_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Scepter_of_the_Archmage takes nothing returns nothing
-    set gg_trg_Scepter_of_the_Archmage=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Scepter_of_the_Archmage, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Scepter_of_the_Archmage, Condition(function Trig_Scepter_of_the_Archmage_Conditions))
-    call TriggerAddAction(gg_trg_Scepter_of_the_Archmage, function Trig_Scepter_of_the_Archmage_Actions)
-endfunction
+//! shared item-trigger-scepter-of-the-archmage/functions.j
 
 function Trig_Staff_of_Sanctuary_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00S') == true ) ) then
@@ -40744,12 +40641,7 @@ function Trig_Staff_of_Sanctuary_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Staff_of_Sanctuary takes nothing returns nothing
-    set gg_trg_Staff_of_Sanctuary=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Staff_of_Sanctuary, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Staff_of_Sanctuary, Condition(function Trig_Staff_of_Sanctuary_Conditions))
-    call TriggerAddAction(gg_trg_Staff_of_Sanctuary, function Trig_Staff_of_Sanctuary_Actions)
-endfunction
+//! shared item-trigger-staff-of-sanctuary/functions.j
 
 function Trig_Demogorgons_Scepter_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I01I') == true ) ) then
@@ -40781,12 +40673,7 @@ function Trig_Demogorgons_Scepter_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Demogorgons_Scepter takes nothing returns nothing
-    set gg_trg_Demogorgons_Scepter=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Demogorgons_Scepter, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Demogorgons_Scepter, Condition(function Trig_Demogorgons_Scepter_Conditions))
-    call TriggerAddAction(gg_trg_Demogorgons_Scepter, function Trig_Demogorgons_Scepter_Actions)
-endfunction
+//! shared item-trigger-demogorgons-scepter/functions.j
 
 function Trig_Chaos_Cloak_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I01S') == true ) ) then
@@ -40818,12 +40705,7 @@ function Trig_Chaos_Cloak_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Chaos_Cloak takes nothing returns nothing
-    set gg_trg_Chaos_Cloak=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Chaos_Cloak, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Chaos_Cloak, Condition(function Trig_Chaos_Cloak_Conditions))
-    call TriggerAddAction(gg_trg_Chaos_Cloak, function Trig_Chaos_Cloak_Actions)
-endfunction
+//! shared item-trigger-chaos-cloak/functions.j
 
 function Trig_Amulet_of_the_Wind_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'cnob') == true ) ) then
@@ -40855,12 +40737,7 @@ function Trig_Amulet_of_the_Wind_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Amulet_of_the_Wind takes nothing returns nothing
-    set gg_trg_Amulet_of_the_Wind=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_the_Wind, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_the_Wind, Condition(function Trig_Amulet_of_the_Wind_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_the_Wind, function Trig_Amulet_of_the_Wind_Actions)
-endfunction
+//! shared item-trigger-amulet-of-the-wind/functions.j
 
 function Trig_Forked_Fury_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'gcel') == true ) ) then
@@ -40892,12 +40769,7 @@ function Trig_Forked_Fury_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Forked_Fury takes nothing returns nothing
-    set gg_trg_Forked_Fury=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Forked_Fury, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Forked_Fury, Condition(function Trig_Forked_Fury_Conditions))
-    call TriggerAddAction(gg_trg_Forked_Fury, function Trig_Forked_Fury_Actions)
-endfunction
+//! shared item-trigger-forked-fury/functions.j
 
 function Trig_Spawn_Unit_Is_Recycled_Actions takes nothing returns nothing
     // This Event runs whenever the Unit Indexer recycles a unit's custom value!
