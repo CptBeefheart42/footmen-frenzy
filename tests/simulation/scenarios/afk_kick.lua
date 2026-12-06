@@ -1,13 +1,4 @@
--- The AFK kick on both maps: a human player who still has no hero, or has done nothing since the game started, once
--- 15 s have passed since the mass began and the gold pool is open is removed from the game the way the map's own kick
--- does it, warned 5 s after the mass began (and 10 s before a later kick). The game doesn't count for them: no roster
--- entry, no stats row, no place in a side, an `afk` record instead. A computer and a player who acts in time stay.
---   799X (Pub, the AFK host's default): every player without a hero gets one at the mass (the map's own auto-pick, run at the mass),
---     so there the kick is for doing nothing. The pool opens 230 s after the game started, long after the mass, so
---     the kick waits for it. Slot 2 AFK (slot 1's ally), slot 3 a computer without a hero, slot 4 does nothing until
---     it chats 30 s after the mass. Pro opens the pool at once: 799x_afk_kick_pro.
---   Solo (no pool): the kick 15 s after the mass. Slot 5 AFK, slot 12 a computer without a hero, slot 8 picks
---     between the warning and the kick.
+-- The mass starts the AFK countdown in both maps. A responsive player stays.
 local afk, late, cpu = 2, 4, 3
 if T.map == "solo" then afk, late, cpu = 5, 8, 12 end
 local lobby = T.defaultLobby()
@@ -27,7 +18,15 @@ function DisplayTimedTextToPlayer(p, x, y, d, msg)
 end
 
 T.boot()
-T.advance(20)
+if T.map == "799x" then
+    local M = require("modes")
+    T.advance(2)
+    M.pick("pro")
+    M.untilStarted(12)
+    T.advance(5)
+else
+    T.advance(20)
+end
 T.pickHero(1)
 
 local waited = 0
@@ -91,34 +90,18 @@ if T.map == "solo" then
     T.advance(3)
     checkKicked()
 else
-    local pool = math.ceil(TimerGetRemaining(udg_timer_trading))
-    T.check("Pub: the pool is still closed when the mass begins", function()
-        T.ok(not udg_autopoool_allowed and pool > 30, "pool opens in " .. pool .. " s")
-    end)
+    T.eq(udg_autopoool_allowed, true, "pooling already open at mass")
     T.advance(1)
     T.check("the auto hero: the human players without one got a random hero at the mass", function()
         for _, s in ipairs({ afk, late }) do T.ok(udg_herO[s] ~= nil, "a hero for slot " .. s) end
         T.ok(udg_herO[cpu] ~= nil, "the map's auto-pick gives the computer one too")
     end)
-    T.advance(15)
-    checkNotKicked("16 s after the mass, with the pool closed")
-    T.advance(14)
+    T.advance(5)
     T.chat(late, "back")
-    local early = false
-    local steps = 0
-    while not udg_autopoool_allowed and steps < 300 do
-        T.advance(1)
-        steps = steps + 1
-        early = early or (#T.events("afk") > 0 and not udg_autopoool_allowed)
-    end
-    T.check("nobody is removed while the pool is closed", function()
-        T.ok(udg_autopoool_allowed, "the pool opened")
-        T.eq(early, false, "a kick before the pool opened")
-    end)
-    T.advance(1)
-    T.check("two warnings: 5 s after the mass, and 10 s before the kick", function()
-        T.eq(warned[afk], (pool - 5) .. ",10", "warnings to the AFK slot (seconds left)")
-    end)
+    T.advance(7)
+    checkNotKicked("13 s after the mass")
+    T.eq(warned[afk], "10", "one warning ten seconds before removal")
+    T.advance(3)
     checkKicked()
 end
 

@@ -1,11 +1,13 @@
 -- Autopool into an ally who has left: the map keeps sending, and an ally can collect the gold back from the
 -- leaver's base. Gold moving to a leaver is inherited, never pool, so the round trip earns no pool_out.
+local M = require("modes")
 T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" },
           [4] = { name = "Delta#4444" } }, 1)
 T.boot()
-T.advance(20)
+T.advance(2)
+M.startPro()
+T.advance(10)
 T.pickHeroes()
-T.advance(222)                                     -- 799X opens the pool 230 s after its start (about 11 s in)
 
 T.chat(1, "-pool"); T.click(1, "Bravo")
 T.gold(1, 0); T.gold(2, 0)

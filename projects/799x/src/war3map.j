@@ -51,7 +51,7 @@ globals
 
     hashtable GFB_Data = InitHashtable()
 boolean FFR4Pro=false
-boolean FFR4NoPool=true
+boolean FFPoolBotLock=false
     // Generated
 rect gg_rct_ALL_HERO= null
 rect gg_rct_ALL_HERO_NEW= null
@@ -2124,6 +2124,17 @@ integer FFModeStage=0
 boolean FFMode4K=false
 boolean FFModePrivateVote=false
 timer FFModeMenuTimer=null
+integer FFVoteKind=0
+timer FFVoteTimer=null
+trigger FFVoteTrigger=null
+dialog array FFVoteDlg
+button array FFVoteBtnA
+button array FFVoteBtnB
+button array FFVoteBtnC
+integer array FFVoteStep
+integer array FFVoteHeroChoice
+integer array FFVoteColoChoice
+button udg_dlg_btn_colossal_off=null
 integer udg_voting_mode= 0
 timer udg_timer_tech_delay_Captains_4= null
 timer udg_timer_foots_increase= null
@@ -6145,87 +6156,17 @@ function FF_IsStandardPub takes nothing returns boolean
     return udg_mode_pub and not FFR4Pro and not FFMode4K
 endfunction
 
-// Pooling never opens in this game: standard Pub when its unlock time is set to -1 (project.json settings).
-function FFPool_PubClosed takes nothing returns boolean
-    return FF_IsStandardPub() and FF_CFG_POOLING_PUB_OPEN_S < 0
-endfunction
 
-function PBI_Allowed takes nothing returns boolean
-    local integer owner = GetItemUserData(GetManipulatedItem())
-    return owner == 0 or owner == GetPlayerId(GetOwningPlayer(GetTriggerUnit())) + 1
-endfunction
 
-function PBI_Bind takes unit carrier, item whichItem returns nothing
-    if whichItem != null and GetItemTypeId(whichItem) != 0 and not IsItemPowerup(whichItem) and IsUnitType(carrier, UNIT_TYPE_HERO) and not IsUnitIllusion(carrier) and GetItemUserData(whichItem) == 0 then
-        call SetItemUserData(whichItem, GetPlayerId(GetOwningPlayer(carrier)) + 1)
-    endif
-endfunction
 
-function PBI_OnPickup takes nothing returns nothing
-    local unit carrier = GetTriggerUnit()
-    local item picked = GetManipulatedItem()
-    if not PBI_Allowed() then
-        call UnitRemoveItem(carrier, picked)
-        call DisplayTimedTextToPlayer(GetOwningPlayer(carrier), 0.0, 0.0, 3.0, "|cffffcc00This item is bound to " + GetPlayerName(Player(GetItemUserData(picked) - 1)) + ".|r")
-    else
-        call PBI_Bind(carrier, picked)
-    endif
-    set picked = null
-    set carrier = null
-endfunction
 
-function PBI_OnPurchase takes nothing returns nothing
-    local item purchased = GetSoldItem()
-    local unit buyer = GetBuyingUnit()
-    if FF_IsStandardPub() and buyer != null and purchased != null and not IsItemPowerup(purchased) then
-        call SetItemUserData(purchased, GetPlayerId(GetOwningPlayer(buyer)) + 1)
-    endif
-    set purchased = null
-    set buyer = null
-endfunction
 
-function PBI_OnPawn takes nothing returns nothing
-    call SetItemUserData(GetManipulatedItem(), 0)
-endfunction
 
-function PBI_BindInventory takes nothing returns nothing
-    local unit carrier = GetEnumUnit()
-    local integer slot = 0
-    loop
-        exitwhen slot >= 6
-        call PBI_Bind(carrier, UnitItemInSlot(carrier, slot))
-        set slot = slot + 1
-    endloop
-    set carrier = null
-endfunction
 
-function PBI_Init takes nothing returns nothing
-    local trigger pickup = CreateTrigger()
-    local trigger pawn = CreateTrigger()
-    local trigger purchase = CreateTrigger()
-    local integer index = 0
-    local group existing = CreateGroup()
-    local rect bounds = GetWorldBounds()
-    loop
-        exitwhen index >= bj_MAX_PLAYER_SLOTS
-        call TriggerRegisterPlayerUnitEvent(pickup, Player(index), EVENT_PLAYER_UNIT_PICKUP_ITEM, null)
-        call TriggerRegisterPlayerUnitEvent(purchase, Player(index), EVENT_PLAYER_UNIT_SELL_ITEM, null)
-        call TriggerRegisterPlayerUnitEvent(pawn, Player(index), EVENT_PLAYER_UNIT_PAWN_ITEM, null)
-        set index = index + 1
-    endloop
-    call TriggerAddAction(pickup, function PBI_OnPickup)
-    call TriggerAddAction(purchase, function PBI_OnPurchase)
-    set purchase = null
-    call TriggerAddAction(pawn, function PBI_OnPawn)
-    call GroupEnumUnitsInRect(existing, bounds, null)
-    call ForGroup(existing, function PBI_BindInventory)
-    call DestroyGroup(existing)
-    call RemoveRect(bounds)
-    set existing = null
-    set bounds = null
-    set pickup = null
-    set pawn = null
-endfunction
+
+
+
+
 
 
 
@@ -21195,7 +21136,6 @@ function Trig_init_JASS_Actions takes nothing returns nothing
 
 set udg_wmd[3]=( "|cff00ffffNo Transmute:|r |cffff0000Off|r" )
 set udg_wmd[7]=( "|cff00ffff777 Club:|r |cffff0000Off|r" )
-set udg_wmd[10]=( "|cff00ffffNo Pool:|r |cffff0000Off|r" )
 
 set udg_mm_hero_1[0]=9
 set udg_mm_hero_2[0]=11
@@ -23837,24 +23777,17 @@ function InitTrig_Camera_Zoom takes nothing returns nothing
     call zoom_Init()
 endfunction
 
-function FFR4_PoolingAllowed takes nothing returns boolean
-    return not FFPool_PubClosed() and not FFR4NoPool and not udg_mode_promode and udg_autopoool_allowed
+function FFPool_ClosedMessage takes nothing returns string
+    if FFPoolBotLock then
+        return "The league bot disabled gold sharing for this Public game."
+    endif
+    return "Public gold sharing opens 3:50 after match start."
 endfunction
 
-function FFR4_LockPooling takes nothing returns nothing
-    local integer i=1
-    set udg_autopoool_allowed=false
-    call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
-    call PauseTimer(udg_timer_trading)
-    if udg_timer_window_trading != null then
-        call TimerDialogDisplayBJ(false, udg_timer_window_trading)
-    endif
-    loop
-        exitwhen i > 12
-        set udg_autopoolto[i]=0
-        set i=i+1
-    endloop
+function FFR4_PoolingAllowed takes nothing returns boolean
+    return udg_autopoool_allowed
 endfunction
+
 
 function FFStart_RemoveSelector takes nothing returns nothing
     call RemoveUnit(GetEnumUnit())
@@ -23917,12 +23850,238 @@ function FFStart_ShowSelection takes nothing returns nothing
     call DialogDisplay(udg_Host,FFStartDialog,true)
 endfunction
 
+function FFMode_IsActiveHuman takes player p returns boolean
+    return p != null and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(p) == MAP_CONTROL_USER
+endfunction
+
+function FFMode_PickHost takes nothing returns player
+    local integer i=0
+    local player p=Player(2)
+    if FFMode_IsActiveHuman(p) then
+        return p
+    endif
+    loop
+        exitwhen i >= 12
+        set p=Player(i)
+        if FFMode_IsActiveHuman(p) then
+            return p
+        endif
+        set i=i + 1
+    endloop
+    set p=null
+    return Player(0)
+endfunction
+
+function FFColo_TimerTitle takes nothing returns string
+    if udg_colossal_max_wave <= 0 then
+        return "Colossal #" + I2S(udg_colossal_wave)
+    endif
+    return "Colossal #" + I2S(udg_colossal_wave) + " / " + I2S(udg_colossal_max_wave)
+endfunction
+
+function FFVote_HideAll takes nothing returns nothing
+    local integer i=1
+    loop
+        exitwhen i > 12
+        if FFVoteDlg[i] != null then
+            call DialogDisplay(ConvertedPlayer(i), FFVoteDlg[i], false)
+        endif
+        set i=i + 1
+    endloop
+endfunction
+
+function FFVote_AllDone takes nothing returns boolean
+    local integer i=1
+    loop
+        exitwhen i > 12
+        if FFVoteStep[i] > 0 and FFVoteStep[i] < 2 and FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+            return false
+        endif
+        set i=i + 1
+    endloop
+    return true
+endfunction
+
+
+function FFVote_ShowPubHero takes integer pn returns nothing
+    call DialogClear(FFVoteDlg[pn])
+    call DialogSetMessage(FFVoteDlg[pn], "Choose Hero Mode (tie = SD)")
+    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "Single Draft (SD)", 0)
+    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "All Pick (AP)", 0)
+    set FFVoteBtnC[pn]=DialogAddButton(FFVoteDlg[pn], "All Random (AR)", 0)
+    call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
+endfunction
+
+function FFVote_ShowProColo takes integer pn returns nothing
+    call DialogClear(FFVoteDlg[pn])
+    call DialogSetMessage(FFVoteDlg[pn], "Colossal Waves? (10s, tie = 10)")
+    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "10 Waves (Default)", 0)
+    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "5 Waves", 0)
+    set FFVoteBtnC[pn]=null
+    call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
+endfunction
+
+function OD_ApplyBonusTavernGate takes nothing returns nothing
+    local integer i = 1
+    loop
+        exitwhen i > 12
+        call SetPlayerUnitAvailableBJ('hhou', false, ConvertedPlayer(i))
+        set i = i + 1
+    endloop
+endfunction
+
+function FFVote_Finish takes nothing returns nothing
+    local integer kind=FFVoteKind
+    local integer i=1
+    local integer sdVotes=0
+    local integer apVotes=0
+    local integer arVotes=0
+    local integer votes5=0
+    local integer votes10=0
+    if kind == 0 then
+        return
+    endif
+    set FFVoteKind=0
+    if FFVoteTimer != null then
+        call PauseTimer(FFVoteTimer)
+    endif
+    call FFVote_HideAll()
+    set udg_Host_Picked_A_Game_Mode=true
+    set FFMode4K=false
+    set FFModePrivateVote=false
+    set udg_FFCH_Mode=false
+    set udg_mode_overdrive=false
+    set udg_mode_promode=false
+    set udg_mode_inhouse=false
+    set udg_mode_pub=true
+    set udg_mode_koth=true
+    set udg_colossal_on=true
+    if kind == 1 then
+        loop
+            exitwhen i > 12
+            if FFVoteHeroChoice[i] == 1 then
+                set sdVotes=sdVotes + 1
+            elseif FFVoteHeroChoice[i] == 2 then
+                set apVotes=apVotes + 1
+            elseif FFVoteHeroChoice[i] == 3 then
+                set arVotes=arVotes + 1
+            endif
+            set i=i + 1
+        endloop
+        set FFR4Pro=false
+        set udg_colossal_max_wave=0
+        set udg_game_mode_display[1]=" Pub Mode"
+        if apVotes > sdVotes and apVotes > arVotes then
+            call EnableTrigger(gg_trg_Start_AP)
+            call ConditionalTriggerExecute(gg_trg_Start_AP)
+        elseif arVotes > sdVotes and arVotes > apVotes then
+            call EnableTrigger(gg_trg_Start_AR)
+            call ConditionalTriggerExecute(gg_trg_Start_AR)
+        else
+            call EnableTrigger(gg_trg_Start_SD)
+            call ConditionalTriggerExecute(gg_trg_Start_SD)
+        endif
+        call ConditionalTriggerExecute(gg_trg_Start_game)
+        call OD_ApplyBonusTavernGate()
+    elseif kind == 2 then
+        loop
+            exitwhen i > 12
+            if FFVoteColoChoice[i] == 5 then
+                set votes5=votes5 + 1
+            elseif FFVoteColoChoice[i] == 10 then
+                set votes10=votes10 + 1
+            endif
+            set i=i + 1
+        endloop
+        set FFR4Pro=true
+        if votes5 > votes10 then
+            set udg_colossal_max_wave=5
+        else
+            set udg_colossal_max_wave=10
+        endif
+        set udg_game_mode_display[1]=" Pro Mode"
+        call DisplayTextToForce(udg_all_players, "|cff32cd32Pro Mode: " + I2S(udg_colossal_max_wave) + " colossal waves (" + I2S(votes5) + " for 5, " + I2S(votes10) + " for 10).|r")
+        call EnableTrigger(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_game)
+        call OD_ApplyBonusTavernGate()
+    endif
+endfunction
+
+function FFVote_OnClick takes nothing returns nothing
+    local player p=GetTriggerPlayer()
+    local integer pn=GetConvertedPlayerId(p)
+    local button b=GetClickedButton()
+    if FFVoteKind == 0 or pn < 1 or pn > 12 then
+        set p=null
+        set b=null
+        return
+    endif
+    if FFVoteKind == 1 then
+        if FFVoteStep[pn] == 1 then
+            if b == FFVoteBtnA[pn] then
+                set FFVoteHeroChoice[pn]=1
+            elseif b == FFVoteBtnB[pn] then
+                set FFVoteHeroChoice[pn]=2
+            elseif b == FFVoteBtnC[pn] then
+                set FFVoteHeroChoice[pn]=3
+            else
+                set p=null
+                set b=null
+                return
+            endif
+            set FFVoteStep[pn]=2
+            call DialogDisplay(p, FFVoteDlg[pn], false)
+            if FFVote_AllDone() then
+                call FFVote_Finish()
+            endif
+        endif
+    elseif FFVoteKind == 2 then
+        if FFVoteStep[pn] == 1 then
+            if b == FFVoteBtnA[pn] then
+                set FFVoteColoChoice[pn]=10
+            elseif b == FFVoteBtnB[pn] then
+                set FFVoteColoChoice[pn]=5
+            else
+                set p=null
+                set b=null
+                return
+            endif
+            set FFVoteStep[pn]=2
+            call DialogDisplay(p, FFVoteDlg[pn], false)
+            if FFVote_AllDone() then
+                call FFVote_Finish()
+            endif
+        endif
+    endif
+    set p=null
+    set b=null
+endfunction
+
+function FFVote_EnsureInit takes nothing returns nothing
+    local integer i=1
+    if FFVoteTimer == null then
+        set FFVoteTimer=CreateTimer()
+    endif
+    if FFVoteTrigger == null then
+        set FFVoteTrigger=CreateTrigger()
+        call TriggerAddAction(FFVoteTrigger, function FFVote_OnClick)
+        loop
+            exitwhen i > 12
+            set FFVoteDlg[i]=DialogCreate()
+            call TriggerRegisterDialogEvent(FFVoteTrigger, FFVoteDlg[i])
+            set i=i + 1
+        endloop
+    endif
+endfunction
+
 function FFMode_HideMenus takes nothing returns nothing
     local player p=udg_Host
     local integer pn=GetConvertedPlayerId(p)
     call DialogDisplay(p, udg_dlg_mode[pn], false)
     call DialogDisplay(p, udg_dlg_colossal, false)
     call DialogDisplay(p, udg_dlg_colossal_amount, false)
+    call FFVote_HideAll()
     set p=null
 endfunction
 
@@ -23938,13 +24097,43 @@ function FFMode_Resolve takes nothing returns nothing
     call PauseTimer(udg_Host_AFK_Timer)
 endfunction
 
+function FFVote_Start takes integer kind returns nothing
+    local integer i=1
+    call FFVote_EnsureInit()
+    call FFMode_Resolve()
+    set FFVoteKind=kind
+    loop
+        exitwhen i > 12
+        set FFVoteStep[i]=0
+        set FFVoteHeroChoice[i]=0
+        set FFVoteColoChoice[i]=0
+        if FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+            set FFVoteStep[i]=1
+            if kind == 1 then
+                call FFVote_ShowPubHero(i)
+            else
+                call FFVote_ShowProColo(i)
+            endif
+        endif
+        set i=i + 1
+    endloop
+    if FFVote_AllDone() then
+        call FFVote_Finish()
+    else
+        call TimerStart(FFVoteTimer, 10.00, false, function FFVote_Finish)
+    endif
+endfunction
+
 function FFMode_ForcePub takes nothing returns nothing
     call FFMode_HideMenus()
     call PauseTimer(udg_Host_AFK_Timer)
     call PauseTimer(udg_timer_voting)
+    if FFVoteTimer != null then
+        call PauseTimer(FFVoteTimer)
+    endif
+    set FFVoteKind=0
     set FFModeStage=0
     set FFR4Pro=false
-    set FFR4NoPool=FF_CFG_POOLING_PUB_OPEN_S < 0
     set FFMode4K=false
     set FFModePrivateVote=false
     set udg_FFCH_Mode=false
@@ -23981,7 +24170,8 @@ endfunction
 function FFMode_ShowPrivateColoAmount takes nothing returns nothing
     local integer i=1
     call DialogClear(udg_dlg_colossal_amount)
-    call DialogSetMessage(udg_dlg_colossal_amount, "How Many Colossals? (1-10)")
+    call DialogSetMessage(udg_dlg_colossal_amount, "How Many Colossals? (10 seconds)")
+    set udg_dlg_btn_colossal_off=DialogAddButton(udg_dlg_colossal_amount, "Colossals Off", 0)
     loop
         exitwhen i > 10
         set udg_colossal_wave_steps[i]=i
@@ -24106,13 +24296,11 @@ function Trig_MODE_GUI_show_Func008C takes nothing returns boolean
 endfunction
 
 function Trig_MODE_GUI_show_Actions takes nothing returns nothing
-    local player p=Player(0)
-    local integer pn=1
+    local player p=FFMode_PickHost()
+    local integer pn=GetConvertedPlayerId(p)
     set udg_Host=p
     call FFStart_ClearSelectors()
-    call FFR4_LockPooling()
     set FFR4Pro=false
-    set FFR4NoPool=FF_CFG_POOLING_PUB_OPEN_S < 0
     // RC6BOT HOST BEGIN
     if FF_hostBotGame then
         call PauseTimer(udg_Host_AFK_Timer)
@@ -24125,10 +24313,10 @@ function Trig_MODE_GUI_show_Actions takes nothing returns nothing
     // RC6BOT HOST END
     call DialogClear(udg_dlg_mode[pn])
     call DialogSetMessage(udg_dlg_mode[pn], "Choose Game Type (10 seconds)")
-    set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn], "Pub Mode", 0)
-    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Pro Mode", 0)
-    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Custom Mode", 0)
-    set udg_dlg_btn_mode_04[pn]=DialogAddButton(udg_dlg_mode[pn], "Debug Mode", 0)
+    set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn], "Public", 0)
+    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Pro", 0)
+    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Private / Tournament", 0)
+    set udg_dlg_btn_mode_04[pn]=null
     call DialogDisplay(p, udg_dlg_mode[pn], true)
     call FFMode_BeginCountdown(1)
     set p=null
@@ -24178,9 +24366,9 @@ endfunction
 
 function Trig_MODE_GUI_execute_Actions takes nothing returns nothing
     local player p=GetTriggerPlayer()
-    local integer pn=1
+    local integer pn=GetConvertedPlayerId(p)
     local button clicked=GetClickedButton()
-    if p != Player(0) then
+    if p != udg_Host then
         set clicked=null
         set p=null
         return
@@ -24189,21 +24377,13 @@ function Trig_MODE_GUI_execute_Actions takes nothing returns nothing
     set udg_mode_set_by_host=true
     set udg_game_mode_display[2]=" Host"
     if FFModeStage == 1 then
-        if clicked == udg_dlg_btn_mode_01[pn] or clicked == udg_dlg_btn_mode_02[pn] then
-            set FFR4Pro=clicked == udg_dlg_btn_mode_02[pn]
-            set FFR4NoPool=not FFR4Pro and FF_CFG_POOLING_PUB_OPEN_S < 0
-            call FFMode_Resolve()
-            call ConditionalTriggerExecute(gg_trg_MODE_set_pub_game_default)
-        elseif clicked == udg_dlg_btn_mode_04[pn] then
-            call FFMode_Resolve()
-            set FFR4Pro=false
-            set FFR4NoPool=true
-            call EnableTrigger(gg_trg_debugmode)
-            call ConditionalTriggerExecute(gg_trg_debugmode)
+        if clicked == udg_dlg_btn_mode_01[pn] then
+            call FFVote_Start(1)
+        elseif clicked == udg_dlg_btn_mode_02[pn] then
+            call FFVote_Start(2)
         elseif clicked == udg_dlg_btn_mode_03[pn] then
-            call PauseTimer(udg_Host_AFK_Timer)
-            set FFModeStage=0
-            call TimerStart(FFModeMenuTimer, 0.01, false, function FFMode_ShowCustomMenu)
+            call FFMode_Resolve()
+            call ConditionalTriggerExecute(gg_trg_MODE_set_inhouse)
         endif
     elseif FFModeStage == 2 then
         if clicked == udg_dlg_btn_mode_01[pn] then
@@ -24235,15 +24415,6 @@ function InitTrig_MODE_GUI_execute takes nothing returns nothing
     call TriggerAddAction(gg_trg_MODE_GUI_execute, function Trig_MODE_GUI_execute_Actions)
 endfunction
 
-function OD_ApplyBonusTavernGate takes nothing returns nothing
-    local integer i = 1
-    loop
-        exitwhen i > 12
-        call SetPlayerUnitAvailableBJ('hhou', false, ConvertedPlayer(i))
-        set i = i + 1
-    endloop
-endfunction
-
 function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
     set udg_Host_Picked_A_Game_Mode=true
     //                                                                                                                                     
@@ -24257,7 +24428,6 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
         set udg_game_mode_display[1]=" Pro Mode"
     else
         set udg_game_mode_display[1]=" Pub Mode"
-        set udg_wmd[10]="|cff00ffffNo Pool:|r |cff00ff00On|r"
     endif
     set udg_mode_inhouse=false
     set udg_mode_pub=true
@@ -24266,7 +24436,11 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
     //   
     // ENABLE DEFAULT PUB MODES & COLOSSAL
     set udg_colossal_on=true
-    set udg_colossal_max_wave=10
+    if FFR4Pro then
+        set udg_colossal_max_wave=10
+    else
+        set udg_colossal_max_wave=0
+    endif
     //   
     call EnableTrigger(gg_trg_Start_SD)
     call ConditionalTriggerExecute(gg_trg_Start_SD)
@@ -24281,7 +24455,6 @@ endfunction
 
 function Trig_MODE_set_pub_game_custom_Actions takes nothing returns nothing
     set FFR4Pro=false
-    set FFR4NoPool=FF_CFG_POOLING_PUB_OPEN_S < 0
     call FFMode_Resolve()
     call ConditionalTriggerExecute(gg_trg_MODE_set_pub_game_default)
 endfunction
@@ -24294,7 +24467,6 @@ endfunction
 function Trig_MODE_set_pro_mode_Actions takes nothing returns nothing
     call FFMode_Resolve()
     set FFR4Pro=false
-    set FFR4NoPool=false
     set udg_mode_promode=false
     set FFMode4K=true
     set FFModePrivateVote=false
@@ -24328,7 +24500,6 @@ endfunction
 function Trig_MODE_set_inhouse_Actions takes nothing returns nothing
     call FFMode_Resolve()
     set FFR4Pro=false
-    set FFR4NoPool=false
     set udg_mode_promode=false
     set FFMode4K=false
     set FFModePrivateVote=false
@@ -24415,17 +24586,30 @@ function Trig_MODE_colossal_amount_GUI_execute_Actions takes nothing returns not
         set clicked=null
         return
     endif
-    loop
-        exitwhen i > 10
-        if clicked == udg_dlg_btn_colossal_amount[i] then
-            set udg_colossal_max_wave=i
-            set chosen=true
-            call DisplayTextToForce(udg_all_players, I2S(udg_colossal_max_wave) + " colossals selected.")
-        endif
-        set i=i + 1
-    endloop
+    if clicked == udg_dlg_btn_colossal_off then
+        set udg_colossal_on=false
+        set udg_colossal_max_wave=0
+        set udg_wmd[2]="|cff00ffffColossals:|r |cffff0000Off|r"
+        set chosen=true
+        call DisplayTextToForce(udg_all_players, "Colossals turned off.")
+    else
+        loop
+            exitwhen i > 10
+            if clicked == udg_dlg_btn_colossal_amount[i] then
+                set udg_colossal_on=true
+                set udg_colossal_max_wave=i
+                set udg_wmd[2]="|cff00ffffColossals:|r |cff00ff00On|r"
+                set chosen=true
+                call DisplayTextToForce(udg_all_players, I2S(udg_colossal_max_wave) + " colossals selected.")
+            endif
+            set i=i + 1
+        endloop
+    endif
     if chosen then
-        call FFMode_StartPrivateVote()
+        call FFMode_Resolve()
+        call EnableTrigger(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_game)
     endif
     set clicked=null
 endfunction
@@ -24548,14 +24732,6 @@ function Trig_MODE_new_Actions takes nothing returns nothing
         else
             call DisplayTextToForce(bj_FORCE_PLAYER[0], "TRIGSTR_11621")
         endif
-    else
-        call DoNothing()
-    endif
-    if ( Trig_MODE_new_Func017C() ) then
-        set udg_wmd[10]=( "|cff00ffffNo TP:|r |cff00ff00On|r" )
-        call DisplayTextToForce(udg_all_players, "TRIGSTR_13547")
-        call DisplayTextToForce(udg_all_players, ( ( "|cff32cd32" + GetPlayerName(GetTriggerPlayer()) ) + " has selected to play without Pooling.|r" ))
-        set udg_mode_promode=true
     else
         call DoNothing()
     endif
@@ -28270,7 +28446,7 @@ function Trig_Start_game_Actions takes nothing returns nothing
         call ConditionalTriggerExecute(gg_trg_colossal_variables)
         set udg_wmd[2]=( "|cff00ffffColossals:|r |cff00ff00On|r" )
         call StartTimerBJ(udg_timer_colossal, false, udg_t_colossal_initial)
-        call CreateTimerDialogBJ(udg_timer_colossal, ( "Colossal #" + ( I2S(udg_colossal_wave) + ( " / " + I2S(udg_colossal_max_wave) ) ) ))
+        call CreateTimerDialogBJ(udg_timer_colossal, FFColo_TimerTitle())
         set udg_timer_window_colossal=GetLastCreatedTimerDialogBJ()
     else
         call DoNothing()
@@ -28310,9 +28486,6 @@ function Trig_Start_game_Actions takes nothing returns nothing
     call EnableTrigger(gg_trg_autopool_execute)
     if ( Trig_Start_game_Func016C() ) then
         // MODE = PRIV
-        call StartTimerBJ(udg_timer_trading, false, 0.00)
-        set udg_autopoool_allowed=true
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
         set udg_startgold=275
         // Remove towers
         set udg_X=1
@@ -28342,23 +28515,8 @@ function Trig_Start_game_Actions takes nothing returns nothing
         endif
     else
         // MODE = PUB
-        set udg_autopoool_allowed=false
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
         set udg_startgold=100
         set udg_mode_pub=true
-        // TRADE TIMER
-        if ( Trig_Start_game_Func016Func010C() ) then
-            set udg_t_trading=3.00
-        elseif FFR4Pro then
-            set udg_t_trading=I2R(FF_CFG_POOLING_PRO_OPEN_S)
-        else
-            set udg_t_trading=I2R(FF_CFG_POOLING_PUB_OPEN_S)
-        endif
-        if not FFPool_PubClosed() and not FFR4NoPool then
-            call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
-            call CreateTimerDialogBJ(udg_timer_trading, "Pooling unlock")
-            set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
-        endif
         call DestroyTrigger(GetTriggeringTrigger())
         set udg_X=1
         loop
@@ -28374,10 +28532,7 @@ function Trig_Start_game_Actions takes nothing returns nothing
     // MODE: DEBUGMODE
     // MODE: WONKY MODES
     if ( Trig_Start_game_Func022C() ) then
-        set udg_autopoool_allowed=true
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
         set udg_startgold=140
-        set udg_t_trading=5.00
     else
         call DoNothing()
     endif
@@ -28421,8 +28576,20 @@ function Trig_Start_game_Actions takes nothing returns nothing
     if udg_FFCH_Mode then
         call FFCH_Start()
     endif
-    if FFPool_PubClosed() or (FFR4NoPool and not udg_mode_pub) then
-        call FFR4_LockPooling()
+    call SetMapFlag(MAP_RESOURCE_TRADING_ALLIES_ONLY, true)
+    if udg_mode_pub and not FFR4Pro and not udg_mode_promode and not udg_mode_inhouse and not udg_mode_debugmode then
+        set udg_autopoool_allowed=false
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
+        set udg_t_trading=230.00
+        call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
+        if not FFPoolBotLock then
+            call CreateTimerDialogBJ(udg_timer_trading, "Ally gold unlock")
+            set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+        endif
+    else
+        set FFPoolBotLock=false
+        set udg_autopoool_allowed=true
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
     endif
     // START TIMERS
     call ConditionalTriggerExecute(gg_trg_start_timers)
@@ -32700,29 +32867,49 @@ function Trig_turn_trading_ON_Func002C takes nothing returns boolean
 endfunction
 
 function Trig_turn_trading_ON_Actions takes nothing returns nothing
-    if FFPool_PubClosed() or FFR4NoPool then
-        call FFR4_LockPooling()
-        return
-    endif
     if udg_timer_window_trading != null then
         call TimerDialogDisplayBJ(false, udg_timer_window_trading)
     endif
-    if ( Trig_turn_trading_ON_Func002C() ) then
-        call DoNothing()
-    else
+    if not FFPoolBotLock then
         set udg_autopoool_allowed=true
-        call SetMapFlag(MAP_RESOURCE_TRADING_ALLIES_ONLY, true)
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
-        if FFR4Pro or FF_CFG_POOLING_PAIR_LIMIT <= 0 then
-            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool or F3.")
-        else
-            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool or F3. Limit: " + I2S(FF_CFG_POOLING_PAIR_LIMIT) + " gold per teammate.")
-        endif
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
+        call DisplayTextToForce(udg_all_players, "Allied gold sharing is now open.")
     endif
-    call DestroyTrigger(GetTriggeringTrigger())
+endfunction
+
+// Capture the original host account slots at initialization, before display names change.
+function FFPool_BotCommand takes nothing returns nothing
+    if not FFPoolBotLock and not udg_autopoool_allowed then
+        set FFPoolBotLock=true
+        if udg_timer_window_trading != null then
+            call TimerDialogDisplayBJ(false, udg_timer_window_trading)
+        endif
+        call DisplayTextToForce(GetPlayersAll(), "League bot: gold sharing is off for this Public game. Items remain shareable.")
+    endif
 endfunction
 
 function InitTrig_turn_trading_ON takes nothing returns nothing
+    local trigger cmd=CreateTrigger()
+    local integer i=0
+    local player p
+    local string tag
+    call SetMapFlag(MAP_RESOURCE_TRADING_ALLIES_ONLY, true)
+    call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
+    loop
+        exitwhen i >= bj_MAX_PLAYER_SLOTS
+        set p=Player(i)
+        set tag=GetPlayerName(p)
+        if SubString(tag, 0, 5) == "(EFL)" then
+            set tag=SubString(tag, 5, StringLength(tag))
+        endif
+        if GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(p) == MAP_CONTROL_USER and (tag == "CoralShark#113567" or tag == "OhNaahs#1537" or tag == "LustyPuppy#1929") then
+            call TriggerRegisterPlayerChatEvent(cmd, p, "-nopool", true)
+        endif
+        set i=i+1
+    endloop
+    call TriggerAddAction(cmd, function FFPool_BotCommand)
+    set cmd=null
+    set p=null
     set gg_trg_turn_trading_ON=CreateTrigger()
     call TriggerRegisterTimerExpireEventBJ(gg_trg_turn_trading_ON, udg_timer_trading)
     call TriggerAddAction(gg_trg_turn_trading_ON, function Trig_turn_trading_ON_Actions)
@@ -33415,10 +33602,7 @@ function Trig_colossal_spawn_Func028Func005C takes nothing returns boolean
 endfunction
 
 function Trig_colossal_spawn_Func028C takes nothing returns boolean
-    if ( not ( udg_colossal_wave < udg_colossal_max_wave ) ) then
-        return false
-    endif
-    return true
+    return udg_colossal_max_wave <= 0 or udg_colossal_wave < udg_colossal_max_wave
 endfunction
 
 // Per-spawn XP levels; base-pack targets exclude the separate center boss.
@@ -33735,7 +33919,7 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
             call DoNothing()
         endif
         call StartTimerBJ(udg_timer_colossal, false, udg_t_colossal_reoccuring)
-        call CreateTimerDialogBJ(udg_timer_colossal, ( "Colossal #" + ( I2S(udg_colossal_wave) + ( " / " + I2S(udg_colossal_max_wave) ) ) ))
+        call CreateTimerDialogBJ(udg_timer_colossal, FFColo_TimerTitle())
         set udg_timer_window_colossal=GetLastCreatedTimerDialogBJ()
         call TimerDialogDisplayBJ(true, udg_timer_window_colossal)
     else
@@ -35236,7 +35420,7 @@ function Trig_autopool_command_Actions takes nothing returns nothing
         set udg_dlg_btn_pool_cancel[udg_temp_playernumber]=GetLastCreatedButtonBJ()
         call DialogDisplayBJ(true, udg_dlg_pool[udg_temp_playernumber], GetTriggerPlayer())
     else
-        call DisplayTextToForce(udg_temp_playergroup, "Pooling is disabled in this mode.")
+        call DisplayTextToForce(udg_temp_playergroup, FFPool_ClosedMessage())
     endif
     call DestroyForce(udg_temp_playergroup)
 endfunction
@@ -35690,7 +35874,7 @@ function F3_SendAllGold_Callback takes nothing returns nothing
     local integer requested = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD) - udg_pool_threshold[senderId]
     local integer amount
     if not FFR4_PoolingAllowed() then
-        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "Pooling is disabled in this mode.")
+        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, FFPool_ClosedMessage())
     elseif targetId < 1 or targetId > 12 or targetId == senderId or not SoloSub_CanReceiveGold(targetId) or not IsPlayerAlly(ConvertedPlayer(targetId), sender) then
         call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffff0000F3: choose an available teammate with -pool first.|r")
     elseif requested <= 0 then
@@ -44551,13 +44735,7 @@ function Trig_Rune_of_AMS_Actions takes nothing returns nothing
     call RemoveLocation(udg_Rune_AMS_Point)
 endfunction
 
-function InitTrig_Rune_of_AMS takes nothing returns nothing
-    set gg_trg_Rune_of_AMS=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Rune_of_AMS, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Rune_of_AMS, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Rune_of_AMS, Condition(function Trig_Rune_of_AMS_Conditions))
-    call TriggerAddAction(gg_trg_Rune_of_AMS, function Trig_Rune_of_AMS_Actions)
-endfunction
+//! shared item-trigger-rune-of-ams/functions.j
 
 function Trig_Reptile_Acid_Armor_Cast_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A09E' ) ) then
@@ -50983,12 +51161,7 @@ function Trig_ITEM_limits_Actions takes nothing returns nothing
     set owner=null
 endfunction
 
-function InitTrig_ITEM_limits takes nothing returns nothing
-    set gg_trg_ITEM_limits=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_limits, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_limits, Condition(function PBI_Allowed))
-    call TriggerAddAction(gg_trg_ITEM_limits, function Trig_ITEM_limits_Actions)
-endfunction
+//! shared item-trigger-item-limits/functions.j
 
 function Trig_ITEM_combo_limits_Func007Func003Func001Func003C takes nothing returns boolean
     if ( ( GetItemTypeId(UnitItemInSlotBJ(udg_temp_unit, udg_X)) == 'hval' ) ) then
@@ -51091,12 +51264,7 @@ function Trig_ITEM_combo_limits_Actions takes nothing returns nothing
     endif
 endfunction
 
-function InitTrig_ITEM_combo_limits takes nothing returns nothing
-    set gg_trg_ITEM_combo_limits=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_combo_limits, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_combo_limits, Condition(function PBI_Allowed))
-    call TriggerAddAction(gg_trg_ITEM_combo_limits, function Trig_ITEM_combo_limits_Actions)
-endfunction
+//! shared item-trigger-item-combo-limits/functions.j
 
 function Trig_ITEM_packhorse_pickup_Conditions takes nothing returns boolean
     if ( not ( GetUnitTypeId(GetTriggerUnit()) == 'hrdh' ) ) then
@@ -51263,13 +51431,7 @@ function Trig_ITEM_tomes_on_lv18_Actions takes nothing returns nothing
     endif
 endfunction
 
-function InitTrig_ITEM_tomes_on_lv18 takes nothing returns nothing
-    set gg_trg_ITEM_tomes_on_lv18=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_tomes_on_lv18, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_tomes_on_lv18, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_ITEM_tomes_on_lv18, Condition(function Trig_ITEM_tomes_on_lv18_Conditions))
-    call TriggerAddAction(gg_trg_ITEM_tomes_on_lv18, function Trig_ITEM_tomes_on_lv18_Actions)
-endfunction
+//! shared item-trigger-item-tomes-on-lv18/functions.j
 
 function Trig_ITEM_Null_Rod_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0I8' ) ) then
@@ -51733,13 +51895,7 @@ function Trig_ITEM_Rune_of_Inner_Fire_Actions takes nothing returns nothing
     call DestroyGroup(udg_temp_unitgroup)
 endfunction
 
-function InitTrig_ITEM_Rune_of_Inner_Fire takes nothing returns nothing
-    set gg_trg_ITEM_Rune_of_Inner_Fire=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_Rune_of_Inner_Fire, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_Rune_of_Inner_Fire, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_ITEM_Rune_of_Inner_Fire, Condition(function Trig_ITEM_Rune_of_Inner_Fire_Conditions))
-    call TriggerAddAction(gg_trg_ITEM_Rune_of_Inner_Fire, function Trig_ITEM_Rune_of_Inner_Fire_Actions)
-endfunction
+//! shared item-trigger-item-rune-of-inner-fire/functions.j
 
 function Trig_ITEM_Scroll_of_Illusion_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0D8' ) ) then
@@ -51875,13 +52031,7 @@ function Trig_ITEM_Interchange_pickup_Actions takes nothing returns nothing
     call BlzStartUnitAbilityCooldown(udg_casting_hero[udg_temp_playernumber], 'A0DA', TimerGetRemaining(udg_timer_interchange[udg_temp_playernumber]))
 endfunction
 
-function InitTrig_ITEM_Interchange_pickup takes nothing returns nothing
-    set gg_trg_ITEM_Interchange_pickup=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_Interchange_pickup, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_Interchange_pickup, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_ITEM_Interchange_pickup, Condition(function Trig_ITEM_Interchange_pickup_Conditions))
-    call TriggerAddAction(gg_trg_ITEM_Interchange_pickup, function Trig_ITEM_Interchange_pickup_Actions)
-endfunction
+//! shared item-trigger-item-interchange-pickup/functions.j
 
 function Trig_ITEM_Forked_Fury_NEW_Conditions takes nothing returns boolean
     if ( not ( IsUnitType(GetAttacker(), UNIT_TYPE_HERO) == true ) ) then
@@ -53526,13 +53676,7 @@ function Trig_miRaculix_Amulett_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_miRaculix_Amulett takes nothing returns nothing
-    set gg_trg_miRaculix_Amulett=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_miRaculix_Amulett, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_miRaculix_Amulett, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_miRaculix_Amulett, Condition(function Trig_miRaculix_Amulett_Conditions))
-    call TriggerAddAction(gg_trg_miRaculix_Amulett, function Trig_miRaculix_Amulett_Actions)
-endfunction
+//! shared item-trigger-miraculix-amulett/functions.j
 
 function Trig_Druids_Amulet_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02O') == true ) ) then
@@ -53568,13 +53712,7 @@ function Trig_Druids_Amulet_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Druids_Amulet takes nothing returns nothing
-    set gg_trg_Druids_Amulet=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Druids_Amulet, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Druids_Amulet, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Druids_Amulet, Condition(function Trig_Druids_Amulet_Conditions))
-    call TriggerAddAction(gg_trg_Druids_Amulet, function Trig_Druids_Amulet_Actions)
-endfunction
+//! shared item-trigger-druids-amulet/functions.j
 
 function Trig_Amulet_of_Clarity_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02X') == true ) ) then
@@ -53606,13 +53744,7 @@ function Trig_Amulet_of_Clarity_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Amulet_of_Clarity takes nothing returns nothing
-    set gg_trg_Amulet_of_Clarity=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_Clarity, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_Clarity, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Amulet_of_Clarity, Condition(function Trig_Amulet_of_Clarity_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_Clarity, function Trig_Amulet_of_Clarity_Actions)
-endfunction
+//! shared item-trigger-amulet-of-clarity/functions.j
 
 function Trig_Amulet_of_Vigor_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I03Z') == true ) ) then
@@ -53644,13 +53776,7 @@ function Trig_Amulet_of_Vigor_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Amulet_of_Vigor takes nothing returns nothing
-    set gg_trg_Amulet_of_Vigor=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_Vigor, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_Vigor, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Amulet_of_Vigor, Condition(function Trig_Amulet_of_Vigor_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_Vigor, function Trig_Amulet_of_Vigor_Actions)
-endfunction
+//! shared item-trigger-amulet-of-vigor/functions.j
 
 function Trig_Guardian_Shield_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02W') == true ) ) then
@@ -53682,13 +53808,7 @@ function Trig_Guardian_Shield_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Guardian_Shield takes nothing returns nothing
-    set gg_trg_Guardian_Shield=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Guardian_Shield, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Guardian_Shield, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Guardian_Shield, Condition(function Trig_Guardian_Shield_Conditions))
-    call TriggerAddAction(gg_trg_Guardian_Shield, function Trig_Guardian_Shield_Actions)
-endfunction
+//! shared item-trigger-guardian-shield/functions.j
 
 function Trig_Fist_of_the_Titans_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00B') == true ) ) then
@@ -53724,13 +53844,7 @@ function Trig_Fist_of_the_Titans_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Fist_of_the_Titans takes nothing returns nothing
-    set gg_trg_Fist_of_the_Titans=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Fist_of_the_Titans, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Fist_of_the_Titans, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Fist_of_the_Titans, Condition(function Trig_Fist_of_the_Titans_Conditions))
-    call TriggerAddAction(gg_trg_Fist_of_the_Titans, function Trig_Fist_of_the_Titans_Actions)
-endfunction
+//! shared item-trigger-fist-of-the-titans/functions.j
 
 function Trig_Natures_Blessing_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02L') == true ) ) then
@@ -53762,13 +53876,7 @@ function Trig_Natures_Blessing_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Natures_Blessing takes nothing returns nothing
-    set gg_trg_Natures_Blessing=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Natures_Blessing, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Natures_Blessing, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Natures_Blessing, Condition(function Trig_Natures_Blessing_Conditions))
-    call TriggerAddAction(gg_trg_Natures_Blessing, function Trig_Natures_Blessing_Actions)
-endfunction
+//! shared item-trigger-natures-blessing/functions.j
 
 function Trig_Ice_Claws_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00K') == true ) ) then
@@ -53804,13 +53912,7 @@ function Trig_Ice_Claws_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Ice_Claws takes nothing returns nothing
-    set gg_trg_Ice_Claws=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ice_Claws, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ice_Claws, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Ice_Claws, Condition(function Trig_Ice_Claws_Conditions))
-    call TriggerAddAction(gg_trg_Ice_Claws, function Trig_Ice_Claws_Actions)
-endfunction
+//! shared item-trigger-ice-claws/functions.j
 
 function Trig_Holy_Maiden_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00L') == true ) ) then
@@ -53846,13 +53948,7 @@ function Trig_Holy_Maiden_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Holy_Maiden takes nothing returns nothing
-    set gg_trg_Holy_Maiden=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Holy_Maiden, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Holy_Maiden, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Holy_Maiden, Condition(function Trig_Holy_Maiden_Conditions))
-    call TriggerAddAction(gg_trg_Holy_Maiden, function Trig_Holy_Maiden_Actions)
-endfunction
+//! shared item-trigger-holy-maiden/functions.j
 
 function Trig_LightSpeed_Shoes_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00M') == true ) ) then
@@ -53888,13 +53984,7 @@ function Trig_LightSpeed_Shoes_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_LightSpeed_Shoes takes nothing returns nothing
-    set gg_trg_LightSpeed_Shoes=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_LightSpeed_Shoes, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_LightSpeed_Shoes, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_LightSpeed_Shoes, Condition(function Trig_LightSpeed_Shoes_Conditions))
-    call TriggerAddAction(gg_trg_LightSpeed_Shoes, function Trig_LightSpeed_Shoes_Actions)
-endfunction
+//! shared item-trigger-lightspeed-shoes/functions.j
 
 function Trig_Night_Terror_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00Q') == true ) ) then
@@ -53930,13 +54020,7 @@ function Trig_Night_Terror_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Night_Terror takes nothing returns nothing
-    set gg_trg_Night_Terror=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Night_Terror, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Night_Terror, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Night_Terror, Condition(function Trig_Night_Terror_Conditions))
-    call TriggerAddAction(gg_trg_Night_Terror, function Trig_Night_Terror_Actions)
-endfunction
+//! shared item-trigger-night-terror/functions.j
 
 function Trig_Ninja_Cloak_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00P') == true ) ) then
@@ -53972,13 +54056,7 @@ function Trig_Ninja_Cloak_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Ninja_Cloak takes nothing returns nothing
-    set gg_trg_Ninja_Cloak=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ninja_Cloak, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ninja_Cloak, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Ninja_Cloak, Condition(function Trig_Ninja_Cloak_Conditions))
-    call TriggerAddAction(gg_trg_Ninja_Cloak, function Trig_Ninja_Cloak_Actions)
-endfunction
+//! shared item-trigger-ninja-cloak/functions.j
 
 function Trig_Ring_of_Superiority_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00O') == true ) ) then
@@ -54014,13 +54092,7 @@ function Trig_Ring_of_Superiority_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Ring_of_Superiority takes nothing returns nothing
-    set gg_trg_Ring_of_Superiority=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ring_of_Superiority, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ring_of_Superiority, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Ring_of_Superiority, Condition(function Trig_Ring_of_Superiority_Conditions))
-    call TriggerAddAction(gg_trg_Ring_of_Superiority, function Trig_Ring_of_Superiority_Actions)
-endfunction
+//! shared item-trigger-ring-of-superiority/functions.j
 
 function Trig_Scepter_of_the_Archmage_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00N') == true ) ) then
@@ -54056,13 +54128,7 @@ function Trig_Scepter_of_the_Archmage_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Scepter_of_the_Archmage takes nothing returns nothing
-    set gg_trg_Scepter_of_the_Archmage=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Scepter_of_the_Archmage, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Scepter_of_the_Archmage, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Scepter_of_the_Archmage, Condition(function Trig_Scepter_of_the_Archmage_Conditions))
-    call TriggerAddAction(gg_trg_Scepter_of_the_Archmage, function Trig_Scepter_of_the_Archmage_Actions)
-endfunction
+//! shared item-trigger-scepter-of-the-archmage/functions.j
 
 function Trig_Staff_of_Sanctuary_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00S') == true ) ) then
@@ -54098,13 +54164,7 @@ function Trig_Staff_of_Sanctuary_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Staff_of_Sanctuary takes nothing returns nothing
-    set gg_trg_Staff_of_Sanctuary=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Staff_of_Sanctuary, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Staff_of_Sanctuary, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Staff_of_Sanctuary, Condition(function Trig_Staff_of_Sanctuary_Conditions))
-    call TriggerAddAction(gg_trg_Staff_of_Sanctuary, function Trig_Staff_of_Sanctuary_Actions)
-endfunction
+//! shared item-trigger-staff-of-sanctuary/functions.j
 
 function Trig_Demogorgons_Scepter_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I01I') == true ) ) then
@@ -54136,13 +54196,7 @@ function Trig_Demogorgons_Scepter_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Demogorgons_Scepter takes nothing returns nothing
-    set gg_trg_Demogorgons_Scepter=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Demogorgons_Scepter, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Demogorgons_Scepter, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Demogorgons_Scepter, Condition(function Trig_Demogorgons_Scepter_Conditions))
-    call TriggerAddAction(gg_trg_Demogorgons_Scepter, function Trig_Demogorgons_Scepter_Actions)
-endfunction
+//! shared item-trigger-demogorgons-scepter/functions.j
 
 function Trig_Chaos_Cloak_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I01S') == true ) ) then
@@ -54174,13 +54228,7 @@ function Trig_Chaos_Cloak_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Chaos_Cloak takes nothing returns nothing
-    set gg_trg_Chaos_Cloak=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Chaos_Cloak, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Chaos_Cloak, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Chaos_Cloak, Condition(function Trig_Chaos_Cloak_Conditions))
-    call TriggerAddAction(gg_trg_Chaos_Cloak, function Trig_Chaos_Cloak_Actions)
-endfunction
+//! shared item-trigger-chaos-cloak/functions.j
 
 function Trig_Amulet_of_the_Wind_Func007C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'cnob') == true ) ) then
@@ -54208,13 +54256,7 @@ function Trig_Amulet_of_the_Wind_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Amulet_of_the_Wind takes nothing returns nothing
-    set gg_trg_Amulet_of_the_Wind=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_the_Wind, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_the_Wind, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Amulet_of_the_Wind, Condition(function Trig_Amulet_of_the_Wind_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_the_Wind, function Trig_Amulet_of_the_Wind_Actions)
-endfunction
+//! shared item-trigger-amulet-of-the-wind/functions.j
 
 function Trig_Forked_Fury_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02U') == true ) ) then
@@ -54246,13 +54288,7 @@ function Trig_Forked_Fury_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Forked_Fury takes nothing returns nothing
-    set gg_trg_Forked_Fury=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Forked_Fury, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Forked_Fury, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Forked_Fury, Condition(function Trig_Forked_Fury_Conditions))
-    call TriggerAddAction(gg_trg_Forked_Fury, function Trig_Forked_Fury_Actions)
-endfunction
+//! shared item-trigger-forked-fury/functions.j
 
 function Trig_Spawn_Unit_Is_Recycled_Actions takes nothing returns nothing
     // This Event runs whenever the Unit Indexer recycles a unit's custom value!
@@ -61477,7 +61513,6 @@ function InitTrig_FF_Runtime takes nothing returns nothing
     set FF_Editor_Phoken=Rect(- 2784.0, - 352.0, - 2592.0, - 160.0)
     set FF_Editor_HEROshowroom=Rect(1952.0, - 704.0, 3392.0, 192.0)
     call FF_Editor_InitGlobals()
-    call PBI_Init()
     call FF_Editor_InitTriggers()
     call FF_Editor_RunInitialization()
     call DPS_Init()

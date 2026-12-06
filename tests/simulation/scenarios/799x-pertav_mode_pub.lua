@@ -3,7 +3,7 @@
 -- and no longer offer it (Single Draft: one of each hero per team); another player's tavern sells nothing to you.
 local M = require("modes")
 M.boot()
-M.pick("pub")
+M.startPub("SD")
 
 M.checkPlayerTaverns("SD", { 1, 2, 4 })
 T.check("a hero bought at the own tavern: the team's other taverns no longer offer it", function()

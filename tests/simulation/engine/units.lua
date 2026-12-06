@@ -211,6 +211,8 @@ function CreateItem(id, x, y) return W.newItem(id, x, y) end
 function BlzCreateItemWithSkin(id, x, y, s) return W.newItem(id, x, y) end
 function RemoveItem(i) if i then drop(i); i.removed = true end end
 function GetItemTypeId(i) return i and i.typeId or 0 end
+function GetItemUserData(i) return i and i.userData or 0 end
+function SetItemUserData(i, value) if i then i.userData = value end end
 function GetItemX(i) return i and i.x or 0.0 end
 function GetItemY(i) return i and i.y or 0.0 end
 function GetItemName(i) return i and id2s(i.typeId) or "" end
@@ -222,6 +224,12 @@ function UnitAddItem(u, i)
         if not u.items[s] then drop(i); u.items[s] = i; i.holder = u; return true end
     end
     return false
+end
+function UnitAddItemById(u, id)
+    if not u then return nil end
+    local item = W.newItem(id, u.x, u.y)
+    UnitAddItem(u, item)
+    return item
 end
 function UnitRemoveItem(u, i) if i and i.holder == u then drop(i) end end
 
