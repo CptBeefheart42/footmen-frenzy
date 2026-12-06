@@ -1,6 +1,6 @@
 // e2e scenario "trade": gold between allies on the main map, each route in its own stats keys, with the client as
 // player 1 (slot 1; slots 2-12 are computers — `slots` file). Waits for the map to allow autopool and resource
-// trading (the pub timer, ~240s), then:
+// trading (Public unlocks at 3:50), then:
 //   pool     -pool, the runner clicks the dialog's first ally (slot 2): slot 1's 1000 gold goes to slot 2; slot 1's
 //            pool is switched off, slot 2 pools 400 back (set by script: a computer can't type -pool)
 //   tribute  the Allies menu is opened (its button is disabled in a single-player game, so by BlzFrameClick), the

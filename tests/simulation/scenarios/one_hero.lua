@@ -1,9 +1,4 @@
--- One hero per player, on both maps: the map gives every player a food cap of 5 and a hero costs 5, so the game
--- sells nobody a second hero (the engine model refuses it the way the client does), not even while the first one
--- lies dead waiting to be revived. On the main map a second hero that reaches the tavern area anyway is not made the
--- player's hero (TP_hero checks the tavern's picked flag, udg_tp_kill); Solo's TP_hero has no such check, so there the
--- food cap is the only guard. Main map control: in admin debug mode a second hero IS sold, so the refusals above come
--- from the limit.
+-- Both maps use food for the army count and enforce one hero with the hero limit.
 local lobby = T.defaultLobby()
 if T.map == "799x" then lobby[1] = { name = "CptBeefheart#21297" } end   -- an admin, for the debug-mode control
 T.lobby(lobby)
@@ -21,7 +16,8 @@ end
 
 T.check("every player starts with room for exactly one hero", function()
     for _, s in ipairs(active) do
-        T.eq(GetPlayerState(T.player(s), PLAYER_STATE_RESOURCE_FOOD_CAP), 5, "food cap of slot " .. s)
+        T.eq(GetPlayerTechMaxAllowed(T.player(s), FourCC("HERO")), 1, "hero limit")
+        T.eq(GetPlayerState(T.player(s), PLAYER_STATE_RESOURCE_FOOD_CAP), 60, "food cap of slot " .. s)
     end
 end)
 

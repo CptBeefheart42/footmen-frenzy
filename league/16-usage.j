@@ -563,7 +563,11 @@ function FF_us_OnModesFinal takes nothing returns nothing
     local string colossal = "0"
     local string s
     if udg_colossal_on then
-        set colossal = I2S(udg_colossal_max_wave)
+        if udg_colossal_max_wave == 0 then
+            set colossal = "-1"
+        else
+            set colossal = I2S(udg_colossal_max_wave)
+        endif
     endif
     set FF_us_modeExtra = ""
     if FF_us_modeHook != null then

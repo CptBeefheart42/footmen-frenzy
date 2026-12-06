@@ -1,0 +1,13 @@
+**Shared balance test — corrections to the overnight post**
+• **NEW in Solo and local FFA** — heroes use the 799X kits, including Witch Doctor and Guardian. All three private map files were checked across 94 registered heroes.
+• **NEW army choices in Solo / FFA** — Ghoul ↔ Burning Archer, Dryad ↔ Mountain Giant, Knight ↔ Marine, Berserker ↔ Grunt, Warlock ↔ Kodo Beast.
+• Warlock gold 50–52 → 43–45. Ghoul 37–39. Grunt 38–40. Ghoul and Grunt pay 2 less than their 799W reference tier.
+• Chain Lightning keeps 275/350/580 damage at ranks 4–6.
+• Breath of Fire · 85/135/190/250/325/570 → 65/125/170/200/250/550. Three-rank version · 125/150/200 → 100/125/175.
+• Breath of Frost · 85/135/200/275/350/575 → 80/125/190/250/325/565. Burn at ranks 5–6 · 21/21 → 0/0 per second.
+• Chaotic Frost · 80/145/220/280/375/550 → 75/140/210/260/320/510.
+• Monsoon · 42/62/75 → 45/70/85 per wave. Tornado Stomp · 400/600/800 → 350/550/750.
+• War Stomp uses each variant’s 799W settings. Main six-rank damage stays 80/100/145/175/225/275.
+• Forked Lightning ranks 1–5 · 110/175/250/300/360 → 90/160/225/290/350. Alternate ranks 1–2 · 100/170 → 90/150.
+• Water Blast ranks 5–6 · 330/600 → 320/570 per target.
+• These are test-map changes. The league release is still waiting on the forge, a live lobby, and the bot result check.

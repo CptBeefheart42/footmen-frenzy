@@ -455,6 +455,10 @@
   "sha256": "76d7bec9026c3c9e7777e46bfcc591dd1a3544627353aaf12dc7fb60ef283893",
   "size": 166226
  },
+ "MarineNew.blp": {
+  "sha256": "513f61a3bc310b0d78bc11715f8eb0a4e09bcb2ecc4b7ae00e2022d43f601884",
+  "size": 76741
+ },
  "MirkwoodSpinner.blp": {
   "sha256": "87696fe0f73d82f1cae945c362966c43e0f18f7fcddffec64d5a59f3e70af860",
   "size": 48884
@@ -1438,6 +1442,10 @@
  "ReplaceableTextures/CommandButtons/BTNRxOriannaShockwave.blp": {
   "sha256": "736fff63d0a57077e1d1733fc95049f19e6baf905b4f7913d81d598c839140ec",
   "size": 6641
+ },
+ "ReplaceableTextures/CommandButtons/BTNSC2-Marine.blp": {
+  "sha256": "1faf0530e868ce5f57766596f38ae728e68dfa0e7abf295f37719b28785b9ed8",
+  "size": 6300
  },
  "ReplaceableTextures/CommandButtons/BTNSanctuary2.blp": {
   "sha256": "2a371411ba86d010e31e9c4759b82acbb1a4452cb0ce7bda72bcedce81591dc1",
@@ -2767,6 +2775,10 @@
   "sha256": "650cf4b9aae783c388705a7c901266f079bb301fac5803930ba80d3311b9d76f",
   "size": 6641
  },
+ "ReplaceableTextures/CommandButtonsDisabled/DISBTNSC2-Marine.blp": {
+  "sha256": "90e05fd83ece9cfef6300cfd850405bf3f8f8bca8e33f5a2541b2a2a1b81a7c7",
+  "size": 6300
+ },
  "ReplaceableTextures/CommandButtonsDisabled/DISBTNSanctuary2.blp": {
   "sha256": "8f92b8304e3197762794ab11c88162dc0340f05ba93ffbe35877cab5b30bb7e5",
   "size": 2472
@@ -4072,8 +4084,8 @@
   "size": 99546
  },
  "war3map.imp": {
-  "sha256": "268ff6b8e3e0cd47349cd209fcc536fc4be353eafa8468aef1addb6571ebd5c2",
-  "size": 66974
+  "sha256": "e8e69fab015e305f06ec2a9bfe23fc38cf260ea7050ea7a21d43d4fe76072077",
+  "size": 67181
  },
  "war3map.mmp": {
   "sha256": "5e1f77f6aebdf03bd107e6fb4c090a55653f1aa09ef6c8a8646b3a1921daa7f9",
@@ -4518,6 +4530,14 @@
  "war3mapImported/Lightnings Long.mdx": {
   "sha256": "5f5bce84763a01dac1656e5115f4c26c5e1a6941ffb4b50d66e9af564a3e1d53",
   "size": 20526
+ },
+ "war3mapImported/Marine-SC2.mdx": {
+  "sha256": "a4deddab626e1d7f0d296720b73dc51141d134648dff227d67aa3802e0e8c1b1",
+  "size": 91058
+ },
+ "war3mapImported/Marine-SC2_Portrait.mdx": {
+  "sha256": "73c10b2788323779bb6d490b559e0bbfb483989501588d0af7de52d934dda95a",
+  "size": 45702
  },
  "war3mapImported/MidnightGlow.blp": {
   "sha256": "db9d87763f9ba35995dd80edcd9d5c6358392d99f4d0bf4a3462be4a9e7c714f",

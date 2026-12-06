@@ -489,16 +489,13 @@ def check_trade(run, bot):
           f"slot 2 {t0['gold2']} -> {t1['gold2']}; {run.rec('frames')}")
     run.eq("Allies menu: the menu opened (its button is off in single player, clicked by script)",
            run.one("frames", when="clicked").get("dvisible"), "1")
-    if run.one("allies").get("locked") == "1":
-        # 799X locks the Allies menu's resource trading for the whole game: gold moves only by -pool, F3, autopool
-        run.eq("Allies menu: trading is locked, three clicks on slot 2's gold icon gave nothing", (given, recv), (0, 0))
-    else:
-        run.eq("Allies menu: three clicks on slot 2's gold icon gave 300 (score screen's gold given)", given, 300)
-        run.eq("Allies menu: slot 2 received what slot 1 gave (no trading tax)", recv, given)
-        # both slots earn income meanwhile; in the 0.05s poll where the trade landed, gold moved by the trade alone
-        tick = run.one("tradetick")
-        run.eq("Allies menu: in the poll the trade landed, slot 1 lost and slot 2 got exactly the trade",
-               (as_int(tick.get("dgold1")), as_int(tick.get("dgold2"))), (-given, recv))
+    run.eq("Public unlock opens the native Allies menu", run.one("allies").get("locked"), "0")
+    run.eq("Allies menu: three clicks on slot 2's gold icon gave 300 (score screen's gold given)", given, 300)
+    run.eq("Allies menu: slot 2 received what slot 1 gave (no trading tax)", recv, given)
+    # both slots earn income meanwhile; in the 0.05s poll where the trade landed, gold moved by the trade alone
+    tick = run.one("tradetick")
+    run.eq("Allies menu: in the poll the trade landed, slot 1 lost and slot 2 got exactly the trade",
+           (as_int(tick.get("dgold1")), as_int(tick.get("dgold2"))), (-given, recv))
     run.eq("Allies menu: no pool counter moved", [t1[k] - t0[k] for k in ("out1", "in1", "out2", "in2")], [0, 0, 0, 0])
     if res:
         run.eq("stats rows carry both routes (given, recv, pool_out, pool_in of slots 1 and 2)",
@@ -841,7 +838,7 @@ def check_kill_credit(run, bot):
 
 def check_afk(run, bot):
     """The AFK kick: the client (slot 1) never picks a hero and does nothing, and is removed by the map's own kick 15 s
-    after the mass began, or when the gold pool opens if that is later (799X Pub: the trading timer; Solo has no pool);
+    after the mass began, or when the gold pool opens if that is later (Public waits for 230 seconds from match start; Solo has no trading timer);
     the result file drops it (an `afk` record, no roster entry, stats or usage rows). On 799X the map's auto-pick has
     given it a hero at the mass, so there the kick is for doing nothing."""
     res = check_files(run, bot, need_end=False)
@@ -860,9 +857,9 @@ def check_afk(run, bot):
     run.eq("the kick removed slot 1", kicked.get("slot"), "1")
     pool_in = as_int(mass.get("poolin")) or 0
     if run.map == "799x":
-        run.check("main (Pub): the pool is still closed at the mass", pool_in > 15, f"poolin {pool_in}")
+        run.check("Public trading timer is still running at mass", pool_in > 15, f"pool in {pool_in}")
     else:
-        run.eq("Solo: no pool to wait for", pool_in, 0)
+        run.eq("Solo has no trading timer", pool_in, 0)
     after = as_int(kicked.get("after"))
     run.check("the kick 15 s after the mass began, or when the pool opens",
               after is not None and abs(after - max(15, pool_in)) <= 1, f"after {after}, pool in {pool_in} at the mass")
