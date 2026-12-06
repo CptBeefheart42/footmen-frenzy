@@ -1,0 +1,10 @@
+local M = require("modes")
+M.boot()
+M.startPub("AP")
+local gold = T.gold(1)
+
+M.checkStart(gold, 100)
+M.checkTaverns("AP")
+T.advance(20)
+T.flush()
+M.checkModes({ sel = 2, pub = 1, inhouse = 0, pro = 0 })

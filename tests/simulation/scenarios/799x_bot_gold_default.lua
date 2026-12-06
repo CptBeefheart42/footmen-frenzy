@@ -1,0 +1,23 @@
+local M = require("modes")
+local lobby = T.defaultLobby()
+lobby[13] = {name="CoralShark#113567", observer=true}
+lobby[14] = {name="MangoThief#115445", observer=true}
+lobby[15] = {name="FakeCoralShark#113567", observer=true}
+T.lobby(lobby, 13)
+T.boot()
+T.advance(2)
+T.pickHeroes()
+T.chat(1, "-nopool")
+T.chat(14, "-nopool")
+T.chat(15, "-nopool")
+T.chat(13, "-nopool extra")
+T.check("players, watchers, suffix matches and malformed messages cannot set No-Pool", function()
+    T.eq(FFPoolBotLock, false, "gold override unchanged")
+end)
+T.advance(231)
+T.chat(13, "-nopool")
+T.check("no override defaults to RC6 and a late request is ignored", function()
+    T.eq(FFPoolBotLock, false, "no mid-game relock")
+    T.eq(FFR4_PoolingAllowed(), true, "pool opened")
+end)
+M.checkOpenPool()

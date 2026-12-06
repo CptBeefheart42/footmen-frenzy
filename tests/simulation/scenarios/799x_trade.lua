@@ -1,12 +1,14 @@
 -- Gold between allies on the main map, each way in its own keys: -pool / autopool in pool_out / pool_in, the Allies
 -- menu (the score screen's gold given / received) in given / recv, a fallen ally's gold in inh_out / inh_in. A round
 -- trip shows up in both directions, so out - in is the gold a player really gave away.
+local M = require("modes")
 T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" },
           [4] = { name = "Delta#4444" } }, 1)
 T.boot()
-T.advance(20)
+T.advance(2)
+M.startPro()
+T.advance(10)
 T.pickHeroes()
-T.advance(222)                                     -- 799X opens the pool 230 s after its start (about 11 s in)
 
 local CANCEL = "TRIGSTR_1684"                      -- the pool dialog's cancel button (map strings stay unresolved)
 

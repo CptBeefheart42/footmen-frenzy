@@ -769,9 +769,9 @@ udef int = 3                            # Defense Base
 
 [osw3]
 end = base
-uhpm int = 750                          # Hit Points Maximum (Base)
+uhpm int = 800                            # Hit Points Maximum (Base)
 uabi string = "ACct,Apiv,A07U"          # Normal
-ua1b int = 32                           # Attack 1 - Damage Base
+ua1b int = 35                             # Attack 1 - Damage Base
 udef int = 7                            # Defense Base
 ubba int = 22                           # Gold Bounty Awarded - Base
 ulev int = 2                            # Level
@@ -785,9 +785,9 @@ end = base
 uabi string = "ACct,A07U"               # Normal
 ua1t string = "magic"                   # Attack 1 - Attack Type
 udef int = 5                            # Defense Base
-uhpm int = 550                          # Hit Points Maximum (Base)
+uhpm int = 600                            # Hit Points Maximum (Base)
 ubba int = 15                           # Gold Bounty Awarded - Base
-ua1b int = 18                           # Attack 1 - Damage Base
+ua1b int = 20                             # Attack 1 - Damage Base
 ulev int = 2                            # Level
 ua1r int = 100                          # Attack 1 - Range
 udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
@@ -1064,21 +1064,27 @@ ulbs int = 285                          # Lumber Bounty Awarded - Sides per Die
 [nlv1]
 end = base
 udef int = 2                            # Defense Base
-uhpm int = 800                          # Hit Points Maximum (Base)
+uhpm int = 700                            # Hit Points Maximum (Base)
 ua1t string = "magic"                   # Attack 1 - Attack Type
 ubdi int = 3                            # Gold Bounty Awarded - Number of Dice
 ubba int = 28                           # Gold Bounty Awarded - Base
 ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
+ua1b int = 10                             # Attack 1 - Damage Base
+ua1d int = 3                              # Attack 1 - Damage Number of Dice
+ua1s int = 8                              # Attack 1 - Damage Sides per Die
 
 [nlv2]
 end = base
-uhpm int = 851                          # Hit Points Maximum (Base)
+uhpm int = 750                            # Hit Points Maximum (Base)
 ubba int = 31                           # Gold Bounty Awarded - Base
 ubdi int = 3                            # Gold Bounty Awarded - Number of Dice
 ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
 udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.5                       # Attack 1 - Animation Backswing Point
 ua1r int = 500                          # Attack 1 - Range
+ua1b int = 19                             # Attack 1 - Damage Base
+ua1d int = 1                              # Attack 1 - Damage Number of Dice
+ua1s int = 24                             # Attack 1 - Damage Sides per Die
 
 [nlv3]
 end = base
@@ -1971,12 +1977,12 @@ ubpy int = 1 @new                       # Button Position (Y)
 
 [o001 : osw3]
 umvs int = 380                          # Speed Base
-uhpm int = 1000                         # Hit Points Maximum (Base)
+uhpm int = 1100                           # Hit Points Maximum (Base)
 ua1t string = "chaos"                   # Attack 1 - Attack Type
 uhpr unreal = 1                         # Hit Points Regeneration Rate
 uabi string = "ACmi,Afbk,ACct,Apiv,ACev" # Normal
 udef int = 8                            # Defense Base
-ua1b int = 45                           # Attack 1 - Damage Base
+ua1b int = 50                             # Attack 1 - Damage Base
 ubba int = 35                           # Gold Bounty Awarded - Base
 ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
 umvr unreal = 0.7                       # Turn Rate
@@ -2243,7 +2249,7 @@ ubpy int = 0 @new                       # Button Position (Y)
 usrg int = 3600                         # Stock Replenish Interval
 ulum int = 0                            # Lumber Cost
 ugol int = 0                            # Gold Cost
-uhab string = "AEer,AEah,A007,AEtq"
+uhab string = "AEer,AEah,Ak5t,AEtq"       # Hero
 ubba int = 250                          # Gold Bounty Awarded - Base
 urqc int = 0
 urq1 string = ""
@@ -2330,10 +2336,10 @@ ua1s int = 5                            # Attack 1 - Damage Sides per Die
 ucbs unreal = 0.75                      # Animation - Cast Backswing
 
 [o007 : osw3]
-uhpm int = 950                          # Hit Points Maximum (Base)
+uhpm int = 1000                           # Hit Points Maximum (Base)
 uhpr unreal = 1                         # Hit Points Regeneration Rate
 uabi string = "Afbk,ACct,Apiv,ACev"     # Normal
-ua1b int = 38                           # Attack 1 - Damage Base
+ua1b int = 42                             # Attack 1 - Damage Base
 udef int = 6                            # Defense Base
 ubba int = 22                           # Gold Bounty Awarded - Base
 ua1c unreal = 1.1                       # Attack 1 - Cooldown Time
@@ -2618,7 +2624,7 @@ udty string = "hero"                    # Defense Type
 udef int = 13                           # Defense Base
 ulev int = 7                            # Level
 umvs int = 350                          # Speed Base
-ua1r int = 200                          # Attack 1 - Range
+ua1r int = 250                            # Attack 1 - Range
 umvr unreal = 0.63                      # Turn Rate
 ucpt unreal = 0.2                       # Animation - Cast Point
 ucbs unreal = 0.2                       # Animation - Cast Backswing
@@ -2633,11 +2639,11 @@ ua1b int = 50                           # Attack 1 - Damage Base
 ubba int = 100                          # Gold Bounty Awarded - Base
 udef int = 8                            # Defense Base
 uhpr unreal = 2                         # Hit Points Regeneration Rate
-uabi string = "ACmi,ACrk,A02V,Advm"     # Normal
+uabi string = "ACmi,ACrk,A02V,Asp4"       # Normal
 ua1t string = "normal"                  # Attack 1 - Attack Type
 udty string = "hero"                    # Defense Type
 ulev int = 5                            # Level
-ua1r int = 550                          # Attack 1 - Range
+ua1r int = 600                            # Attack 1 - Range
 umvs int = 330                          # Speed Base
 umvr unreal = 0.7                       # Turn Rate
 ucpt unreal = 0.2                       # Animation - Cast Point
@@ -2684,7 +2690,7 @@ ustp unreal = 8
 usst int = 0                            # Stock Start Delay
 usrg int = 3600                         # Stock Replenish Interval
 usma int = 3                            # Stock Maximum
-ustr int = 20
+ustr int = 19                             # Starting Strength
 uagi int = 1
 umpi int = 1                            # Mana Initial Amount
 ulum int = 0                            # Lumber Cost
@@ -3253,7 +3259,7 @@ ubpx int = 2 @new                       # Button Position (X)
 ubpy int = 0 @new                       # Button Position (Y)
 
 [O00D : Othr]
-uhab string = "A005,A0IB,ANfb,A00Y"
+uhab string = "A005,A0IB,Ad5f,A00Y"       # Hero
 upra string = "AGI"
 uinp unreal = 2
 uagp unreal = 2
@@ -3637,7 +3643,7 @@ ugol int = 0                            # Gold Cost
 ulum int = 0                            # Lumber Cost
 usrg int = 3600                         # Stock Replenish Interval
 ustp unreal = 1.9
-uhab string = "ANsg,AOhx,AHab,ANtm"
+uhab string = "Af5b,AOhx,AHab,ANtm"       # Hero
 ubba int = 250                          # Gold Bounty Awarded - Base
 upgr string = ""                        # Upgrades Used
 urac string = "other"                   # Race
@@ -4219,7 +4225,7 @@ uabi string = "A0E5,A0DU,A057,A02E,ACrk,A01A,ACmi" # Normal
 ulev int = 10                           # Level
 ua1d int = 3                            # Attack 1 - Damage Number of Dice
 ua1s int = 5                            # Attack 1 - Damage Sides per Die
-ua1r int = 250                          # Attack 1 - Range
+ua1r int = 300                            # Attack 1 - Range
 ua1g string = "ground,structure,debris,item,ward" # Attack 1 - Targets Allowed
 ucpt unreal = 0.2                       # Animation - Cast Point
 ucbs unreal = 0.2                       # Animation - Cast Backswing
@@ -4372,12 +4378,12 @@ urqc int = 0
 urq1 string = ""
 urq2 string = ""
 ustr int = 18
-uagi int = 24
+uagi int = 20                             # Starting Agility
 uagp unreal = 1.75
 ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
 uhab string = "ANso,ANlm,ANic,ANvc"
 uinp unreal = 2.25
-uint int = 16
+uint int = 17                             # Starting Intelligence
 ucpt unreal = 0.3                       # Animation - Cast Point
 ua1s int = 6                            # Attack 1 - Damage Sides per Die
 ucbs unreal = 0.3                       # Animation - Cast Backswing
@@ -6827,7 +6833,7 @@ ucpt unreal = 0.2                       # Animation - Cast Point
 
 [E00U : Emfr]
 end = base
-uhab string = "A019,AHtc,ANca,A0TN"
+uhab string = "A019,AHtc,AChz,A0TN"       # Hero
 utyp string = "sapper"                  # Unit Classification
 umpr unreal = 1                         # Mana Regeneration
 umpi int = 100                          # Mana Initial Amount
@@ -6864,7 +6870,7 @@ ubpy int = 1 @new                       # Button Position (Y)
 
 [H02E : Hlgr]
 end = base
-uhab string = "AEer,A0IJ,ANsq,A039"
+uhab string = "AEer,A0IJ,As5p,A039"       # Hero
 ubba int = 250                          # Gold Bounty Awarded - Base
 ugol int = 0                            # Gold Cost
 ulum int = 0                            # Lumber Cost
@@ -9441,11 +9447,11 @@ urq2 string = ""
 utyp string = ""                        # Unit Classification
 urac string = "other"                   # Race
 uhab string = "A019,A0CT,A0DG,A062"
-uagp unreal = 2.6
-uinp unreal = 1.2
-uagi int = 20
-ustr int = 18
-ustp unreal = 2.2
+uagp unreal = 2.5                         # Agility per Level
+uinp unreal = 1.5                         # Intelligence per Level
+uagi int = 19                             # Starting Agility
+ustr int = 17                             # Starting Strength
+ustp unreal = 2                           # Strength per Level
 upra string = "AGI"
 umvs int = 320                          # Speed Base
 umvr unreal = 0.6                       # Turn Rate
@@ -10160,7 +10166,7 @@ udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
 
 [E00Z : Edem]
-uhab string = "ASHS,A0LH,ALDR,A00Q"
+uhab string = "ASHS,A0LH,ALDR,AkSv"       # Hero
 uagp unreal = 1
 uinp unreal = 3.2
 ustp unreal = 1.8
@@ -10316,7 +10322,7 @@ ugol int = 0                            # Gold Cost
 ulum int = 0                            # Lumber Cost
 usrg int = 3600                         # Stock Replenish Interval
 ustp unreal = 2
-uhab string = "A0GU,ANht,A0H8,A0GL"
+uhab string = "A0GU,Agh4,A0H8,A0GL"       # Hero
 ubba int = 250                          # Gold Bounty Awarded - Base
 upgr string = ""                        # Upgrades Used
 urac string = "other"                   # Race
@@ -11233,7 +11239,7 @@ ua1b int = 100                          # Attack 1 - Damage Base
 ua2c unreal = 1.6                       # Attack 2 - Cooldown Time
 upgr string = ""                        # Upgrades Used
 ua1t string = "normal"                  # Attack 1 - Attack Type
-ua1g string = "debris,ground,item,ward" # Attack 1 - Targets Allowed
+ua1g string = "air,debris,ground,item,ward"  # Attack 1 - Targets Allowed
 ubs2 unreal = 0.4                       # Attack 2 - Animation Backswing Point
 udp2 unreal = 0.4                       # Attack 2 - Animation Damage Point
 ua2w string = "missile"                 # Attack 2 - Weapon Type
@@ -11241,7 +11247,7 @@ udty string = "fort"                    # Defense Type
 uabi string = "Amim,Afrb"               # Normal
 ubba int = 140                          # Gold Bounty Awarded - Base
 ulev int = 15                           # Level
-udef int = 2                            # Defense Base
+udef int = 5                              # Defense Base
 ua1d int = 3                            # Attack 1 - Damage Number of Dice
 ua1q int = 275                          # Attack 1 - Area of Effect (Small Damage)
 utyp string = "ancient,undead"          # Unit Classification
@@ -11290,6 +11296,7 @@ ua1z int = 1000                         # Attack 1 - Projectile Speed
 uhpm int = 1400                         # Hit Points Maximum (Base)
 umvh unreal = 300                       # Height
 umvf unreal = 120                       # Height Minimum
+udef int = 4                              # Defense Base
 
 [u00Q : ufro]
 ubs1 unreal = 0.4                       # Attack 1 - Animation Backswing Point
@@ -12027,10 +12034,10 @@ util string = "L,V,Q,*"                 # Tilesets
 ufoo int = 0                            # Food Cost
 
 [o014 : osw3]
-uhpm int = 975                          # Hit Points Maximum (Base)
+uhpm int = 1050                           # Hit Points Maximum (Base)
 uhpr unreal = 1                         # Hit Points Regeneration Rate
 uabi string = "Afbk,ACct,Apiv,ACev"     # Normal
-ua1b int = 42                           # Attack 1 - Damage Base
+ua1b int = 46                             # Attack 1 - Damage Base
 udef int = 7                            # Defense Base
 ubba int = 25                           # Gold Bounty Awarded - Base
 ua1c unreal = 1.1                       # Attack 1 - Cooldown Time
@@ -12044,9 +12051,9 @@ ucbs unreal = 0.3                       # Animation - Cast Backswing
 ulev int = 3                            # Level
 
 [o015 : osw3]
-uhpm int = 900 @base                    # Hit Points Maximum (Base)
+uhpm int = 950                            # Hit Points Maximum (Base)
 uabi string = "ACct,Apiv,A07U" @base    # Normal
-ua1b int = 35 @base                     # Attack 1 - Damage Base
+ua1b int = 39                             # Attack 1 - Damage Base
 udef int = 5 @base                      # Defense Base
 ubba int = 22 @base                     # Gold Bounty Awarded - Base
 ulev int = 2 @base                      # Level
@@ -12212,7 +12219,7 @@ uagi int = 18
 ustp unreal = 1.75
 uagp unreal = 3.25
 uinp unreal = 1
-uhab string = "A0KE,ADEC,A0BI,A00X"
+uhab string = "A0KE,ADEC,Ar5u,Ar5b"       # Hero
 urac string = "creeps"                  # Race
 ucpt unreal = 0.2                       # Animation - Cast Point
 ua1r int = 675                          # Attack 1 - Range
@@ -12611,10 +12618,10 @@ ustr int = 21
 uabi string = "AInv"                    # Normal
 uint int = 14
 umpi int = 100                          # Mana Initial Amount
-ua1r int = 650                          # Attack 1 - Range
+ua1r int = 600                            # Attack 1 - Range
 udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
-ua1c unreal = 1.8                       # Attack 1 - Cooldown Time
+ua1c unreal = 1.89999998                  # Attack 1 - Cooldown Time
 ucbs unreal = 0.25                      # Animation - Cast Backswing
 urun real = 125                         # Animation - Run Speed
 uwal real = 150                         # Animation - Walk Speed
@@ -12629,7 +12636,7 @@ ugol int = 0                            # Gold Cost
 ugor int = 0                            # Repair Gold Cost
 ulum int = 0                            # Lumber Cost
 ulur int = 0                            # Repair Lumber Cost
-uhab string = "A0LI,A0M2,A0KW,ANtm"
+uhab string = "A0M2,AWsZ,AWsX,ANtm"
 uabi string = "AInv"                    # Normal
 urac string = "other"                   # Race
 uagi int = 24
@@ -12835,7 +12842,7 @@ uabi string = "" @base                  # Normal
 uhpm int = 500 @base                    # Hit Points Maximum (Base)
 udup int = 0 @base                      # Defense Upgrade Bonus
 udaa string = ""                        # Default Active Ability
-ua1b int = 17 @base                     # Attack 1 - Damage Base
+ua1b int = 16                             # Attack 1 - Damage Base
 udp1 unreal = 0.2 @base                 # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.2 @base                 # Attack 1 - Animation Backswing Point
 ua1z int = 700                          # Attack 1 - Projectile Speed
@@ -13357,7 +13364,7 @@ ugol int = 0                            # Gold Cost
 ulum int = 0                            # Lumber Cost
 usrg int = 3600                         # Stock Replenish Interval
 ustp unreal = 1.9
-uhab string = "ANsg,AOhx,AHab,ANst"
+uhab string = "Af5b,AOhx,AHab,ANst"       # Hero
 ubba int = 250                          # Gold Bounty Awarded - Base
 upgr string = ""                        # Upgrades Used
 urac string = "other"                   # Race
@@ -16187,7 +16194,7 @@ ubs1 unreal = 0.4                       # Attack 1 - Animation Backswing Point
 uacq unreal = 600                       # Acquisition Range
 ua1z int = 900                          # Attack 1 - Projectile Speed
 ua1m string = "Abilities\\Weapons\\NecromancerMissile\\NecromancerMissile.mdl" # Attack 1 - Projectile Art
-utub string = "Command an orb to slow enemies, heal allies and pull enemies together." # Tooltip - Extended
+utub string = "|cffffcc00Gul'dan|r|nFelbolt  •  Felfire Pulse  •  Soul Pact|n|cffffcc00Ultimate|r  Nether Vortex|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.7|nAGI  17  +1.6|nINT  22  +2.5  (primary)|n|nAttacks ground and air units."  # Tooltip - Extended
 usnd string = "PitLord"                 # Unit Sound Set
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNGuldan.blp" # Icon - Score Screen
 umdl string = "Models\\OriannaGuldan\\Guldan.mdx" # Model File
@@ -16335,7 +16342,7 @@ ubpx int = 0                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 umvr unreal = 1                         # Turn Rate
 uori int = 0                            # Orientation Interpolation
-utub string = "Roll explosive barrels, fortify yourself and charge ground enemies." # Tooltip - Extended
+utub string = "|cffffcc00Gragas|r|nBarrel Roll  •  Drunken Fortitude  •  Body Slam|n|cffffcc00Ultimate|r  Explosive Cask|n|n|cffffcc00Normal start and growth per level|r|nSTR  22  +2.6  (primary)|nAGI  18  +1.7|nINT  17  +1.8|n|nAttacks ground units."  # Tooltip - Extended
 
 [hgr1 : hfoo]
 end = new
@@ -16403,141 +16410,12 @@ udtm unreal = 0                         # Death Time (seconds)
 
 [htf1 : hfoo]
 end = new
-uabi string = "Aloc"                    # Normal
-uble real = 0                           # Animation - Blend Time (seconds)
-ucbs unreal = 0                         # Animation - Cast Backswing
-ucpt unreal = 0                         # Animation - Cast Point
-uico string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp" # Icon - Game Interface
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-uimz unreal = 0                         # Projectile Impact - Z
-ulpz unreal = 0                         # Projectile Launch - Z
-uprw unreal = 1                         # Propulsion Window (degrees)
-ushh real = 0                           # Shadow Image - Height
-ushw real = 0                           # Shadow Image - Width
-uspa string = ""                        # Special
-uacq unreal = 0                         # Acquisition Range
-uaen int = 0                            # Attacks Enabled
-udup int = 0                            # Defense Upgrade Bonus
-udea int = 2                            # Death Type
-utar string = "none"                    # Targeted as
-umvh unreal = 60                        # Height
-umvf unreal = 60                        # Height Minimum
-umvr unreal = 3                         # Turn Rate
-umvt string = "fly"                     # Type
-ucol unreal = 0                         # Collision Size
-usnd string = ""                        # Unit Sound Set
-ufoo int = 0                            # Food Cost
-ubba int = 0                            # Gold Bounty Awarded - Base
-ubdi int = 0                            # Gold Bounty Awarded - Number of Dice
-ubsi int = 0                            # Gold Bounty Awarded - Sides per Die
-uhpm int = 100                          # Hit Points Maximum (Base)
-uhpr unreal = 0                         # Hit Points Regeneration Rate
-uhrt string = "none"                    # Hit Points Regeneration Type
-upgr string = ""                        # Upgrades Used
-uhot string = ""                        # Hotkey
-unam string = "Card (Dummy)"            # Name
-utip string = ""                        # Tooltip - Basic
-utub string = ""                        # Tooltip - Extended
-ushu string = ""                        # Shadow Image (Unit)
-ushx real = 0                           # Shadow Image - Center X
-ushy real = 0                           # Shadow Image - Center Y
-umdl string = "war3mapImported\\TFPickedCard.mdx" # Model File
-usid int = 0                            # Sight Radius (Day)
-usin int = 0                            # Sight Radius (Night)
-usca real = 1                           # Scaling Value
 
 [htf2 : hfoo]
 end = new
-uabi string = "Aloc"                    # Normal
-uble real = 0                           # Animation - Blend Time (seconds)
-ucbs unreal = 0                         # Animation - Cast Backswing
-ucpt unreal = 0                         # Animation - Cast Point
-uico string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp" # Icon - Game Interface
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-uimz unreal = 0                         # Projectile Impact - Z
-ulpz unreal = 0                         # Projectile Launch - Z
-uprw unreal = 180                       # Propulsion Window (degrees)
-ushh real = 0                           # Shadow Image - Height
-ushw real = 0                           # Shadow Image - Width
-uspa string = ""                        # Special
-uacq unreal = 0                         # Acquisition Range
-uaen int = 0                            # Attacks Enabled
-udup int = 0                            # Defense Upgrade Bonus
-udea int = 2                            # Death Type
-utar string = "none"                    # Targeted as
-umvh unreal = 60                        # Height
-umvf unreal = 60                        # Height Minimum
-umvr unreal = 3                         # Turn Rate
-umvt string = "fly"                     # Type
-ucol unreal = 0                         # Collision Size
-usnd string = ""                        # Unit Sound Set
-ufoo int = 0                            # Food Cost
-ubba int = 0                            # Gold Bounty Awarded - Base
-ubdi int = 0                            # Gold Bounty Awarded - Number of Dice
-ubsi int = 0                            # Gold Bounty Awarded - Sides per Die
-uhpm int = 100                          # Hit Points Maximum (Base)
-uhpr unreal = 0                         # Hit Points Regeneration Rate
-uhrt string = "none"                    # Hit Points Regeneration Type
-usid int = 0                            # Sight Radius (Day)
-usin int = 0                            # Sight Radius (Night)
-upgr string = ""                        # Upgrades Used
-uhot string = ""                        # Hotkey
-unam string = "Caster (Dummy)"          # Name
-utip string = ""                        # Tooltip - Basic
-utub string = ""                        # Tooltip - Extended
-ushu string = ""                        # Shadow Image (Unit)
-ushx real = 0                           # Shadow Image - Center X
-ushy real = 0                           # Shadow Image - Center Y
-umdl string = "none.mdl"                # Model File
-umpm int = 1000                         # Mana Maximum
-umpi int = 1000                         # Mana Initial Amount
 
 [htf3 : hfoo]
 end = new
-uabi string = "Atru,Aloc"               # Normal
-uble real = 0                           # Animation - Blend Time (seconds)
-ucbs unreal = 0                         # Animation - Cast Backswing
-ucpt unreal = 0                         # Animation - Cast Point
-uico string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp" # Icon - Game Interface
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-uimz unreal = 0                         # Projectile Impact - Z
-ulpz unreal = 0                         # Projectile Launch - Z
-uprw unreal = 1                         # Propulsion Window (degrees)
-ushh real = 0                           # Shadow Image - Height
-ushw real = 0                           # Shadow Image - Width
-uspa string = ""                        # Special
-uacq unreal = 0                         # Acquisition Range
-uaen int = 0                            # Attacks Enabled
-udup int = 0                            # Defense Upgrade Bonus
-udea int = 2                            # Death Type
-utar string = "none"                    # Targeted as
-umvh unreal = 150                       # Height
-umvf unreal = 150                       # Height Minimum
-umvr unreal = 3                         # Turn Rate
-umvt string = "fly"                     # Type
-ucol unreal = 0                         # Collision Size
-usnd string = ""                        # Unit Sound Set
-ufoo int = 0                            # Food Cost
-ubba int = 0                            # Gold Bounty Awarded - Base
-ubdi int = 0                            # Gold Bounty Awarded - Number of Dice
-ubsi int = 0                            # Gold Bounty Awarded - Sides per Die
-uhpm int = 100                          # Hit Points Maximum (Base)
-uhpr unreal = 0                         # Hit Points Regeneration Rate
-uhrt string = "none"                    # Hit Points Regeneration Type
-usid int = 900                          # Sight Radius (Day)
-usin int = 900                          # Sight Radius (Night)
-upgr string = ""                        # Upgrades Used
-uhot string = ""                        # Hotkey
-unam string = "Eye (Dummy)"             # Name
-utip string = ""                        # Tooltip - Basic
-utub string = ""                        # Tooltip - Extended
-ushu string = ""                        # Shadow Image (Unit)
-ushx real = 0                           # Shadow Image - Center X
-ushy real = 0                           # Shadow Image - Center Y
-umdl string = "Abilities\\Weapons\\BansheeMissile\\BansheeMissile.mdl" # Model File
 
 [htf4 : hfoo]
 end = new
@@ -16895,3 +16773,421 @@ umvs int = 0                            # Speed Base
 ufoo int = 0                            # Food Cost
 usid int = 400                          # Sight Radius (Day)
 usin int = 400                          # Sight Radius (Night)
+
+[oSw1 : oeye]
+end = new
+usid int = 600                          # Sight Radius (Day)
+usin int = 600                          # Sight Radius (Night)
+uabi string = "Adt1,ATCL"               # Normal
+uhpm int = 50                           # Hit Points Maximum (Base)
+ubba int = 10                           # Gold Bounty Awarded - Base
+ubdi int = 2                            # Gold Bounty Awarded - Number of Dice
+ubsi int = 2                            # Gold Bounty Awarded - Sides per Die
+
+[oSw2 : oeye]
+end = new
+usid int = 600                          # Sight Radius (Day)
+usin int = 600                          # Sight Radius (Night)
+uabi string = "Adt1,ATCL"               # Normal
+uhpm int = 100                          # Hit Points Maximum (Base)
+ubba int = 10                           # Gold Bounty Awarded - Base
+ubdi int = 2                            # Gold Bounty Awarded - Number of Dice
+ubsi int = 2                            # Gold Bounty Awarded - Sides per Die
+
+[oSw3 : oeye]
+end = new
+usid int = 600                          # Sight Radius (Day)
+usin int = 600                          # Sight Radius (Night)
+uabi string = "Adt1,ATCL"               # Normal
+uhpm int = 125                          # Hit Points Maximum (Base)
+ubba int = 10                           # Gold Bounty Awarded - Base
+ubdi int = 2                            # Gold Bounty Awarded - Number of Dice
+ubsi int = 2                            # Gold Bounty Awarded - Sides per Die
+
+[oSw4 : oeye]
+end = new
+usid int = 600                          # Sight Radius (Day)
+usin int = 600                          # Sight Radius (Night)
+uabi string = "Adt1,ATCL"               # Normal
+uhpm int = 175                          # Hit Points Maximum (Base)
+ubba int = 10                           # Gold Bounty Awarded - Base
+ubdi int = 2                            # Gold Bounty Awarded - Number of Dice
+ubsi int = 2                            # Gold Bounty Awarded - Sides per Die
+
+[oSw5 : oeye]
+end = new
+usid int = 600                          # Sight Radius (Day)
+usin int = 600                          # Sight Radius (Night)
+uabi string = "Adt1,ATCL"               # Normal
+uhpm int = 200                          # Hit Points Maximum (Base)
+ubba int = 10                           # Gold Bounty Awarded - Base
+ubdi int = 2                            # Gold Bounty Awarded - Number of Dice
+ubsi int = 2                            # Gold Bounty Awarded - Sides per Die
+
+[oSw6 : oeye]
+end = new
+usid int = 600                          # Sight Radius (Day)
+usin int = 600                          # Sight Radius (Night)
+uabi string = "Adt1,ATCL"               # Normal
+uhpm int = 250                          # Hit Points Maximum (Base)
+ubba int = 10                           # Gold Bounty Awarded - Base
+ubdi int = 2                            # Gold Bounty Awarded - Number of Dice
+ubsi int = 2                            # Gold Bounty Awarded - Sides per Die
+
+[owh1 : ohwd]
+end = base
+upgr string = ""                        # Upgrades Used
+urac string = "creeps"                  # Race
+uhpm int = 50                           # Hit Points Maximum (Base)
+uabi string = "Awh1"                    # Normal
+
+[owh2 : ohwd]
+end = base
+upgr string = ""                        # Upgrades Used
+urac string = "creeps"                  # Race
+uhpm int = 50                           # Hit Points Maximum (Base)
+uabi string = "Awh2"                    # Normal
+
+[owh3 : ohwd]
+end = base
+upgr string = ""                        # Upgrades Used
+urac string = "creeps"                  # Race
+uhpm int = 50                           # Hit Points Maximum (Base)
+uabi string = "Awh3"                    # Normal
+
+[owh4 : ohwd]
+end = base
+upgr string = ""                        # Upgrades Used
+urac string = "creeps"                  # Race
+uhpm int = 50                           # Hit Points Maximum (Base)
+uabi string = "Awh4"                    # Normal
+
+[owh5 : ohwd]
+end = base
+upgr string = ""                        # Upgrades Used
+urac string = "creeps"                  # Race
+uhpm int = 50                           # Hit Points Maximum (Base)
+uabi string = "Awh5"                    # Normal
+
+[owh6 : ohwd]
+end = base
+upgr string = ""                        # Upgrades Used
+urac string = "creeps"                  # Race
+uhpm int = 50                           # Hit Points Maximum (Base)
+uabi string = "Awh6"                    # Normal
+
+[ows2 : osp2]
+end = base
+uhpm int = 150                          # Hit Points Maximum (Base)
+ubdi int = 0 @0                         # Gold Bounty Awarded - Number of Dice
+ubsi int = 0 @0                         # Gold Bounty Awarded - Sides per Die
+ua1b int = 50                           # Attack 1 - Damage Base
+ubba int = 15 @0                        # Gold Bounty Awarded - Base
+ua1s int = 6                            # Attack 1 - Damage Sides per Die
+udef int = 1                            # Defense Base
+ua1r int = 725                          # Attack 1 - Range
+uacq unreal = 725                       # Acquisition Range
+ulev int = 1                            # Level
+uabi string = "A0IF,ACmi"               # Normal
+ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
+ua1g string = "air,debris,ground,item,structure,ward" # Attack 1 - Targets Allowed
+ua1z int = 1000                         # Attack 1 - Projectile Speed
+ua1c unreal = 1.3                       # Attack 1 - Cooldown Time
+ua1d int = 1                            # Attack 1 - Damage Number of Dice
+udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
+
+[ows3 : osp3]
+end = base
+uhpm int = 175                          # Hit Points Maximum (Base)
+ubdi int = 1 @0                         # Gold Bounty Awarded - Number of Dice
+ubsi int = 2 @0                         # Gold Bounty Awarded - Sides per Die
+ua1b int = 60                           # Attack 1 - Damage Base
+udef int = 2                            # Defense Base
+ua1r int = 750                          # Attack 1 - Range
+uacq unreal = 750                       # Acquisition Range
+ulev int = 1                            # Level
+ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
+ubba int = 17                           # Gold Bounty Awarded - Base
+uabi string = "A0IX,ACmi"               # Normal
+ua1g string = "air,debris,ground,item,structure,ward" # Attack 1 - Targets Allowed
+ua1z int = 1000                         # Attack 1 - Projectile Speed
+ua1c unreal = 1.3                       # Attack 1 - Cooldown Time
+ua1d int = 1                            # Attack 1 - Damage Number of Dice
+ua1s int = 5                            # Attack 1 - Damage Sides per Die
+udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
+
+[ows4 : osp4]
+end = base
+ua1b int = 70                           # Attack 1 - Damage Base
+uhpm int = 225                          # Hit Points Maximum (Base)
+ubdi int = 2 @0                         # Gold Bounty Awarded - Number of Dice
+ufor int = 9 @0                         # Formation Rank
+ua1s int = 6                            # Attack 1 - Damage Sides per Die
+udef int = 2                            # Defense Base
+ua1r int = 800                          # Attack 1 - Range
+uacq unreal = 800                       # Acquisition Range
+ulev int = 1                            # Level
+uabi string = "A0IY,ACmi"               # Normal
+ua1g string = "air,debris,ground,item,structure,ward" # Attack 1 - Targets Allowed
+ua1z int = 1000                         # Attack 1 - Projectile Speed
+ua1c unreal = 1.3                       # Attack 1 - Cooldown Time
+ubba int = 25                           # Gold Bounty Awarded - Base
+ua1d int = 1                            # Attack 1 - Damage Number of Dice
+udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
+ubs1 unreal = 0.7                       # Attack 1 - Animation Backswing Point
+[n5b1 : ngz2]
+ua1b int = 33                             # Attack 1 - Damage Base
+ua1c unreal = 1.20000005                  # Attack 1 - Cooldown Time
+ua1r int = 145                            # Attack 1 - Range
+uabi string = "ACce,ANbh"                 # Normal
+ubba int = 34                             # Gold Bounty Awarded - Base
+ubdi int = 1                              # Gold Bounty Awarded - Number of Dice
+ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
+ubsi int = 5                              # Gold Bounty Awarded - Sides per Die
+ucbs unreal = 0.300000012                 # Animation - Cast Backswing
+udef int = 5                              # Defense Base
+udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+uhpm int = 1100                           # Hit Points Maximum (Base)
+ulev int = 2                              # Level
+umvs int = 330                            # Speed Base
+
+[n5b3 : ngz3]
+ua1b int = 43                             # Attack 1 - Damage Base
+ua1c unreal = 1.25                        # Attack 1 - Cooldown Time
+ua1r int = 150                            # Attack 1 - Range
+uabi string = "A0GF,A08Q,ANbh,ANbl"       # Normal
+ubba int = 44                             # Gold Bounty Awarded - Base
+ubdi int = 2                              # Gold Bounty Awarded - Number of Dice
+ubs1 unreal = 0.200000003                 # Attack 1 - Animation Backswing Point
+ucbs unreal = 0.200000003                 # Animation - Cast Backswing
+ucol unreal = 40                          # Collision Size
+ucpt unreal = 0.200000003                 # Animation - Cast Point
+udef int = 5                              # Defense Base
+udp1 unreal = 0.200000003                 # Attack 1 - Animation Damage Point
+uhpm int = 1650                           # Hit Points Maximum (Base)
+ulev int = 4                              # Level
+umvs int = 340                            # Speed Base
+
+[n5b4 : ngz4]
+ua1b int = 50                             # Attack 1 - Damage Base
+ua1c unreal = 1.25                        # Attack 1 - Cooldown Time
+ua1r int = 150                            # Attack 1 - Range
+uabi string = "A0GF,A08Q,ANbh,ANbl"       # Normal
+ubba int = 55                             # Gold Bounty Awarded - Base
+ubdi int = 3                              # Gold Bounty Awarded - Number of Dice
+ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
+udef int = 7                              # Defense Base
+udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+uhpm int = 2475                           # Hit Points Maximum (Base)
+ulev int = 6                              # Level
+umvs int = 310                            # Speed Base
+
+[n5p1 : nqb1]
+ua1b int = 14                             # Attack 1 - Damage Base
+ua1c unreal = 1.20000005                  # Attack 1 - Cooldown Time
+ua1s int = 2                              # Attack 1 - Damage Sides per Die
+ua1t string = "magic"                     # Attack 1 - Attack Type
+uabi string = ""                          # Normal
+ubs1 unreal = 0.400000006                 # Attack 1 - Animation Backswing Point
+udaa string = "Afzy"                      # Default Active Ability
+udef int = 3                              # Defense Base
+udp1 unreal = 0.400000006                 # Attack 1 - Animation Damage Point
+udup int = 0                              # Defense Upgrade Bonus
+uhpm int = 624                            # Hit Points Maximum (Base)
+ulev int = 2                              # Level
+umvs int = 320                            # Speed Base
+
+[n5p2 : nqb2]
+ua1b int = 26                             # Attack 1 - Damage Base
+ua1c unreal = 1.20000005                  # Attack 1 - Cooldown Time
+ua1r int = 625                            # Attack 1 - Range
+ubba int = 25                             # Gold Bounty Awarded - Base
+ubdi int = 4                              # Gold Bounty Awarded - Number of Dice
+ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
+ucbs unreal = 0.200000003                 # Animation - Cast Backswing
+ucpt unreal = 0.200000003                 # Animation - Cast Point
+udef int = 1                              # Defense Base
+udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+udty string = "large"                     # Defense Type
+udup int = 0                              # Defense Upgrade Bonus
+uhpm int = 700                            # Hit Points Maximum (Base)
+ulev int = 2                              # Level
+umvs int = 320                            # Speed Base
+
+[n5p3 : nqb3]
+ua1b int = 42                             # Attack 1 - Damage Base
+ua1c unreal = 1.29999995                  # Attack 1 - Cooldown Time
+ua1r int = 625                            # Attack 1 - Range
+ubba int = 29                             # Gold Bounty Awarded - Base
+ubdi int = 3                              # Gold Bounty Awarded - Number of Dice
+ucbs unreal = 0.200000003                 # Animation - Cast Backswing
+ucol unreal = 32                          # Collision Size
+ucpt unreal = 0.200000003                 # Animation - Cast Point
+udef int = 3                              # Defense Base
+udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+udty string = "large"                     # Defense Type
+udup int = 0                              # Defense Upgrade Bonus
+uhpm int = 810                            # Hit Points Maximum (Base)
+ulev int = 3                              # Level
+umvs int = 320                            # Speed Base
+
+[n5p4 : nqb3]
+ua1b int = 45                             # Attack 1 - Damage Base
+ua1c unreal = 1.29999995                  # Attack 1 - Cooldown Time
+ua1r int = 675                            # Attack 1 - Range
+uacq unreal = 650                         # Acquisition Range
+ubba int = 35                             # Gold Bounty Awarded - Base
+ubdi int = 3                              # Gold Bounty Awarded - Number of Dice
+ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
+ucbs unreal = 0.200000003                 # Animation - Cast Backswing
+ucol unreal = 32                          # Collision Size
+ucpt unreal = 0.200000003                 # Animation - Cast Point
+udef int = 3                              # Defense Base
+udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+udty string = "large"                     # Defense Type
+udup int = 0                              # Defense Upgrade Bonus
+uhpm int = 850                            # Hit Points Maximum (Base)
+ulev int = 3                              # Level
+umvs int = 320                            # Speed Base
+
+[n5p5 : nqb4]
+ua1b int = 58                             # Attack 1 - Damage Base
+ua1r int = 700                            # Attack 1 - Range
+uabi string = "Afbk,Afzy"                 # Normal
+uacq unreal = 700                         # Acquisition Range
+ubba int = 45                             # Gold Bounty Awarded - Base
+ubdi int = 3                              # Gold Bounty Awarded - Number of Dice
+ucbs unreal = 0.200000003                 # Animation - Cast Backswing
+ucol unreal = 32                          # Collision Size
+ucpt unreal = 0.200000003                 # Animation - Cast Point
+udef int = 5                              # Defense Base
+udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+udty string = "large"                     # Defense Type
+udup int = 0                              # Defense Upgrade Bonus
+uhpm int = 900                            # Hit Points Maximum (Base)
+ulev int = 3                              # Level
+umvs int = 320                            # Speed Base
+
+[n5p6 : nqb4]
+ua1b int = 62                             # Attack 1 - Damage Base
+ua1c unreal = 1.29999995                  # Attack 1 - Cooldown Time
+ua1r int = 750                            # Attack 1 - Range
+uabi string = "ACmi,Afbk,Afzy"            # Normal
+uacq unreal = 750                         # Acquisition Range
+ubba int = 48                             # Gold Bounty Awarded - Base
+ubdi int = 5                              # Gold Bounty Awarded - Number of Dice
+ucbs unreal = 0.200000003                 # Animation - Cast Backswing
+ucol unreal = 32                          # Collision Size
+ucpt unreal = 0.200000003                 # Animation - Cast Point
+udef int = 6                              # Defense Base
+udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+udty string = "large"                     # Defense Type
+uhpm int = 1000                           # Hit Points Maximum (Base)
+ulev int = 4                              # Level
+umvs int = 320                            # Speed Base
+
+[n5t1 : efon]
+ua1b int = 24                             # Attack 1 - Damage Base
+ua1c unreal = 1.5                         # Attack 1 - Cooldown Time
+uabi string = ""                          # Normal
+ubba int = 18                             # Gold Bounty Awarded - Base
+ubdi int = 2                              # Gold Bounty Awarded - Number of Dice
+ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
+ubsi int = 2                              # Gold Bounty Awarded - Sides per Die
+udef int = 2                              # Defense Base
+udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+uhpm int = 585                            # Hit Points Maximum (Base)
+umvs int = 340                            # Speed Base
+
+[n5t2 : efon]
+ua1b int = 30                             # Attack 1 - Damage Base
+ua1c unreal = 1.5                         # Attack 1 - Cooldown Time
+uabi string = ""                          # Normal
+ubba int = 19                             # Gold Bounty Awarded - Base
+ubdi int = 2                              # Gold Bounty Awarded - Number of Dice
+ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
+ubsi int = 2                              # Gold Bounty Awarded - Sides per Die
+udef int = 3                              # Defense Base
+udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+uhpm int = 700                            # Hit Points Maximum (Base)
+umvr unreal = 0.600000024                 # Turn Rate
+umvs int = 370                            # Speed Base
+
+[n5t3 : efon]
+ua1b int = 40                             # Attack 1 - Damage Base
+ua1c unreal = 1.29999995                  # Attack 1 - Cooldown Time
+ua1r int = 150                            # Attack 1 - Range
+uabi string = "A0GF"                      # Normal
+ubba int = 25                             # Gold Bounty Awarded - Base
+ubdi int = 2                              # Gold Bounty Awarded - Number of Dice
+ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
+ubsi int = 2                              # Gold Bounty Awarded - Sides per Die
+udef int = 3                              # Defense Base
+udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
+uhpm int = 800                            # Hit Points Maximum (Base)
+uhpr unreal = 2                           # Hit Points Regeneration Rate
+uhrt string = "always"                    # Hit Points Regeneration Type
+umvr unreal = 0.600000024                 # Turn Rate
+umvs int = 395                            # Speed Base
+
+[oh71 : ohwd]
+uabi string = "Ah71"                      # Normal
+uhpm int = 50                             # Hit Points Maximum (Base)
+upgr string = ""                          # Upgrades Used
+urac string = "creeps"                    # Race
+
+[oh72 : ohwd]
+uabi string = "Ah72"                      # Normal
+uhpm int = 50                             # Hit Points Maximum (Base)
+upgr string = ""                          # Upgrades Used
+urac string = "creeps"                    # Race
+
+[oh73 : ohwd]
+uabi string = "Ah73"                      # Normal
+uhpm int = 50                             # Hit Points Maximum (Base)
+upgr string = ""                          # Upgrades Used
+urac string = "creeps"                    # Race
+
+[oh74 : ohwd]
+uabi string = "Ah74"                      # Normal
+uhpm int = 50                             # Hit Points Maximum (Base)
+upgr string = ""                          # Upgrades Used
+urac string = "creeps"                    # Race
+
+[oh75 : ohwd]
+uabi string = "Ah75"                      # Normal
+uhpm int = 50                             # Hit Points Maximum (Base)
+upgr string = ""                          # Upgrades Used
+urac string = "creeps"                    # Race
+
+[oh76 : ohwd]
+uabi string = "Ah76"                      # Normal
+uhpm int = 50                             # Hit Points Maximum (Base)
+upgr string = ""                          # Upgrades Used
+urac string = "creeps"                    # Race
+
+[hkRv : hfoo]
+uabi string = "Aloc,Atru"                 # Normal
+uaen int = 0                              # Attacks Enabled
+ubba int = 0                              # Gold Bounty Awarded - Base
+ubdi int = 0                              # Gold Bounty Awarded - Number of Dice
+ubsi int = 0                              # Gold Bounty Awarded - Sides per Die
+ucbs unreal = 0                           # Animation - Cast Backswing
+ucol unreal = 8                           # Collision Size
+ucpt unreal = 0                           # Animation - Cast Point
+udea int = 0                              # Death Type
+udtm unreal = 0.100000001                 # Death Time (seconds)
+ufle int = 0                              # Can Flee
+ufoo int = 0                              # Food Cost
+ugol int = 50                             # Gold Cost
+uhpm int = 500000                         # Hit Points Maximum (Base)
+uhpr unreal = 0                           # Hit Points Regeneration Rate
+uhrt string = "none"                      # Hit Points Regeneration Type
+umpi int = 100000                         # Mana Initial Amount
+umpm int = 100000                         # Mana Maximum
+umvs int = 0                              # Speed Base
+umvt string = ""                          # Type
+unam string = "Shadow Step Vision"        # Name
+upgr string = ""                          # Upgrades Used
+usid int = 563                            # Sight Radius (Day)
+usin int = 563                            # Sight Radius (Night)

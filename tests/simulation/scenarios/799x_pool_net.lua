@@ -1,16 +1,19 @@
 -- Two allies autopooling to each other: the map's own timer passes the same gold back and forth, so
 -- pool_out / pool_in grow every 2 s while nobody gives anything. The counters stay honest per direction,
 -- which is what lets a reader take the net (out - in) instead of the gross.
+local M = require("modes")
 T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" },
           [4] = { name = "Delta#4444" } }, 1)
 T.boot()
-T.advance(20)
+T.advance(2)
+M.startPro()
+T.advance(10)
 T.pickHeroes()
-T.advance(222)                                     -- 799X opens the pool 230 s after its start (about 11 s in)
 
 T.chat(1, "-pool"); T.click(1, "Bravo")
 T.chat(2, "-pool"); T.click(2, "Alpha")
 T.gold(1, 1000); T.gold(2, 0); T.gold(3, 0)
+T.advance(22) -- allow at least ten two-second payments before sampling the result
 T.flush()
 
 local function net(slot)
