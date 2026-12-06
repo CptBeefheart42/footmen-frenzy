@@ -129,6 +129,17 @@ class RulesTest(unittest.TestCase):
 class RepositoryMapTest(unittest.TestCase):
     """The repository's 9v3 map as committed, without the game's data: its own objects, names and tables."""
 
+    def test_retired_items_are_absent_from_each_wiki_index(self):
+        retired = json.loads((ROOT / 'tests/retired_items.json').read_text(encoding='utf-8'))
+        for family, codes in retired.items():
+            with self.subTest(family=family):
+                files = repository_map(family)
+                catalog = Catalog(files, stock.load(stock.StockPack(None), files.read))
+                objects = catalog.build(ScriptIndex(files.jass()))['objects']
+                self.assertFalse({'items/' + code for code in codes} & objects.keys())
+                self.assertIn('abilities/AHbn', objects)
+                self.assertIn('items/I001', objects)
+
     def test_heroes_and_names_from_the_map(self):
         files = repository_map('799x')
         catalog = Catalog(files, stock.load(stock.StockPack(None), files.read))

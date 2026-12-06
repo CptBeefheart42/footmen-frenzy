@@ -691,13 +691,6 @@ ides string = "+20 strength, +20 agility, and +20% movement speed. Self-only aur
 uhot string = "TRIGSTR_849"             # Hotkey
 ubpy int = 2                            # Button Position (Y)
 
-[I007 : sand]
-unam string = "TRIGSTR_3476"            # Name
-ubpx int = 2                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_1328"            # Hotkey
-utub string = "TRIGSTR_3632"            # Tooltip - Extended
-
 [I008 : sror]
 unam string = "TRIGSTR_3477"            # Name
 ubpx int = 1                            # Button Position (X)
@@ -999,14 +992,6 @@ end = base
 uhot string = ""                        # Hotkey
 unam string = "TRIGSTR_4771" @0         # Name
 
-[I01A : rsps]
-unam string = "TRIGSTR_4774"            # Name
-
-[I01B : shas]
-uhot string = "TRIGSTR_1294" @base      # Hotkey
-unam string = "TRIGSTR_4601"            # Name
-ifil string = "Items\\ScrollOfHealing.mdl" # Model Used
-
 [I01C : sror]
 end = base
 ubpy int = 1                            # Button Position (Y)
@@ -1185,15 +1170,6 @@ end = base
 uhot string = "TRIGSTR_1272"            # Hotkey
 unam string = "TRIGSTR_8674" @0         # Name
 
-[I026 : mort]
-unam string = "TRIGSTR_5910"            # Name
-utip string = "TRIGSTR_5920"            # Tooltip - Basic
-ides string = ""                        # Description
-uhot string = ""                        # Hotkey
-utub string = "TRIGSTR_16902"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\CommandButtons\\BTNWarriorStrength.blp" # Interface Icon
-ubpy int = 1                            # Button Position (Y)
-
 [I00J : hslv]
 end = base
 unam string = "TRIGSTR_10452"           # Name
@@ -1215,36 +1191,6 @@ uhot string = "TRIGSTR_1432" @base      # Hotkey
 unam string = "TRIGSTR_10457"           # Name
 ifil string = "Items\\ScrollOfHealing.mdl" # Model Used
 
-[I029 : will]
-uhot string = "TRIGSTR_1379" @base      # Hotkey
-unam string = "TRIGSTR_10458"           # Name
-ubpx int = 3                            # Button Position (X)
-
-[I02A : pams]
-end = base
-utub string = "TRIGSTR_6913"            # Tooltip - Extended
-ides string = "TRIGSTR_10459" @0        # Description
-ubpy int = 1                            # Button Position (Y)
-ubpx int = 0                            # Button Position (X)
-unam string = "TRIGSTR_10461" @0        # Name
-
-[I02B : whwd]
-uhot string = "TRIGSTR_2595" @base      # Hotkey
-unam string = "TRIGSTR_10462"           # Name
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-
-[I02C : gobm]
-end = base
-uhot string = "TRIGSTR_2780"            # Hotkey
-iico string = "ReplaceableTextures\\CommandButtons\\BTNStasisTrap.blp" # Interface Icon
-ides string = "TRIGSTR_10463"           # Description
-unam string = "TRIGSTR_10464"           # Name
-utip string = "TRIGSTR_10465"           # Tooltip - Basic
-utub string = "TRIGSTR_11246" @0        # Tooltip - Extended
-ubpx int = 2                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-
 [I01J : rhe3]
 unam string = "TRIGSTR_5362"            # Name
 utub string = "TRIGSTR_3472"            # Tooltip - Extended
@@ -1252,30 +1198,12 @@ ides string = "TRIGSTR_3473"            # Description
 uhot string = ""                        # Hotkey
 ifil string = "Illusion.mdl"            # Model Used
 
-[I02D : whwd]
-uhot string = "TRIGSTR_2596" @base      # Hotkey
-unam string = "TRIGSTR_5078"            # Name
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-
-[I02E : shas]
-uhot string = "TRIGSTR_1551" @base      # Hotkey
-unam string = "TRIGSTR_5154"            # Name
-ifil string = "Items\\ScrollOfHealing.mdl" # Model Used
-
 [I02F : will]
 uhot string = "TRIGSTR_2403" @base      # Hotkey
 ubpx int = 3                            # Button Position (X)
 unam string = "TRIGSTR_4229"            # Name
 utub string = "Creates an illusion of an allied target for 60 seconds. The illusion deals no damage and takes twice normal damage; cast range 500.|n1 charge(s).|n|nScripted effects: AIil cast-finish handler checks whether the caster carries rat6 (Forked Fury). If so, kills all nonhero units owned by that player with the caster's unit type.|nThis anti-illusion handler matches AIil, not custom A0PP. It does not expressly test IsUnitIllusion; it kills matching nonheroes." @new # Tooltip - Extended
 ides string = "Creates an illusion of an allied target for 60 seconds. The illusion deals no damage and takes twice normal damage; cast range 500.|n1 charge(s).|n|nScripted effects: AIil cast-finish handler checks whether the caster carries rat6 (Forked Fury). If so, kills all nonhero units owned by that player with the caster's unit type.|nThis anti-illusion handler matches AIil, not custom A0PP. It does not expressly test IsUnitIllusion; it kills matching nonheroes." @new # Description
-
-[I02G : dust]
-end = base
-ubpx int = 0                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_858"             # Hotkey
-unam string = "TRIGSTR_11163" @0        # Name
 
 [nams : pams]
 end = base
@@ -1302,20 +1230,6 @@ utip string = ""                        # Tooltip - Basic
 uhot string = ""                        # Hotkey
 iclg int = 165                          # Tinting Color 2 (Green)
 iclb int = 0                            # Tinting Color 3 (Blue)
-
-[I02H : rre1]
-unam string = "TRIGSTR_12429"           # Name
-iclg int = 215                          # Tinting Color 2 (Green)
-iclb int = 0                            # Tinting Color 3 (Blue)
-utip string = ""                        # Tooltip - Basic
-utub string = "TRIGSTR_12433"           # Tooltip - Extended
-
-[I02I : wswd]
-end = base
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2598"            # Hotkey
-unam string = "TRIGSTR_7292" @0         # Name
 
 [I02J : rde3]
 end = base
@@ -1357,17 +1271,6 @@ ides string = "+250 health, +200 mana, +80 movement speed. Reveals nearby invisi
 utub string = "+250 health, +200 mana, +80 movement speed. Reveals nearby invisible enemies in an 800 radius for 15 seconds; 20-second cooldown, no mana cost. No mana-regeneration bonus." # Tooltip - Extended
 utip string = "TRIGSTR_12607"           # Tooltip - Basic
 
-[I02K : hslv]
-uhot string = "TRIGSTR_3514"            # Hotkey
-ubpx int = 2                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-ides string = "TRIGSTR_12166"           # Description
-unam string = "TRIGSTR_12187"           # Name
-utip string = "TRIGSTR_12443"           # Tooltip - Basic
-utub string = "TRIGSTR_12481"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\CommandButtons\\BTNEnergyPotion.blp" # Interface Icon
-ifil string = "Items\\PotionBlue.mdl"   # Model Used
-
 [I02P : spro]
 unam string = "TRIGSTR_13624" @base     # Name
 utip string = "TRIGSTR_13625"           # Tooltip - Basic
@@ -1378,28 +1281,6 @@ utub string = "Nearby eligible allies within 1000 gain +150% movement speed and 
 ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_1513"            # Hotkey
 iico string = "ReplaceableTextures\\CommandButtons\\BTNBerserkForTrolls.blp" # Interface Icon
-
-[I02Q : pinv]
-end = base
-uhot string = "TRIGSTR_1323"            # Hotkey
-ifil string = "Items\\PotionPurple.mdl" # Model Used
-
-[I02R : pinv]
-uhot string = "TRIGSTR_2600" @base      # Hotkey
-ifil string = "Items\\PotionPurple.mdl" @base # Model Used
-unam string = "TRIGSTR_12886"           # Name
-iico string = "ReplaceableTextures\\CommandButtons\\BTNGreaterInvisibility.blp" # Interface Icon
-utub string = "TRIGSTR_12887"           # Tooltip - Extended
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-utip string = "TRIGSTR_13379"           # Tooltip - Basic
-
-[I02S : infs]
-ides string = "TRIGSTR_14024"           # Description
-utub string = "TRIGSTR_14025"           # Tooltip - Extended
-uhot string = "TRIGSTR_1484"            # Hotkey
-ubpx int = 1                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
 
 [I02T : wneg]
 uhot string = "TRIGSTR_1044" @base      # Hotkey
@@ -1462,30 +1343,10 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNPenguin.blp" # Interface 
 ubpx int = 3                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 
-[I03A : woms]
-unam string = "TRIGSTR_12161"           # Name
-uhot string = "TRIGSTR_885"             # Hotkey
-utip string = "TRIGSTR_17875"           # Tooltip - Basic
-utub string = "TRIGSTR_3276"            # Tooltip - Extended
-ides string = "TRIGSTR_3390"            # Description
-iico string = "ReplaceableTextures\\CommandButtons\\BTNCarrionSwarm1.blp" # Interface Icon
-ubpy int = 2                            # Button Position (Y)
-
 [I03C : gcel]
 uhot string = "TRIGSTR_1412"            # Hotkey
 utub string = "+20% attack speed.|n|nMaximum 1 per hero." # Tooltip - Extended
 ides string = "+20% attack speed.|n|nMaximum 1 per hero." @new # Description
-
-[I03H : shar]
-
-[I03M : wlsd]
-unam string = "TRIGSTR_1132"            # Name
-utip string = "TRIGSTR_4211"            # Tooltip - Basic
-ides string = "TRIGSTR_6977"            # Description
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2601"            # Hotkey
-utub string = "TRIGSTR_13711"           # Tooltip - Extended
 
 [I03N : kpin]
 ides string = "TRIGSTR_16467"           # Description
@@ -1493,48 +1354,6 @@ utub string = "TRIGSTR_16564"           # Tooltip - Extended
 uhot string = "TRIGSTR_8774"            # Hotkey
 ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-
-[I03P : bspd]
-utub string = "TRIGSTR_16732"           # Tooltip - Extended
-ides string = "TRIGSTR_16733"           # Description
-ubpx int = 1                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_1485"            # Hotkey
-
-[I03Q : manh]
-ides string = ""                        # Description
-unam string = "TRIGSTR_3738"            # Name
-utip string = "TRIGSTR_15198"           # Tooltip - Basic
-utub string = "TRIGSTR_15294"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Interface Icon
-ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
-
-[I03S : manh]
-ides string = ""                        # Description
-unam string = "TRIGSTR_14359"           # Name
-utip string = "TRIGSTR_15296"           # Tooltip - Basic
-utub string = "TRIGSTR_15297"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\PassiveButtons\\PASBTNCriticalStrike.blp" # Interface Icon
-ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
-
-[I03T : manh]
-ides string = ""                        # Description
-unam string = "TRIGSTR_14360"           # Name
-utip string = "TRIGSTR_15312"           # Tooltip - Basic
-utub string = "TRIGSTR_15313"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\PassiveButtons\\PASBTNFeedBack.blp" # Interface Icon
-ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
-
-[I03U : manh]
-ides string = ""                        # Description
-unam string = "TRIGSTR_14361"           # Name
-utip string = "TRIGSTR_15854"           # Tooltip - Basic
-utub string = "TRIGSTR_15855"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\CommandButtons\\BTNWarStomp.blp" # Interface Icon
-ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
-
-[I03V : pgin]
-unam string = "TRIGSTR_17140"           # Name
 
 [I03X : gold]
 
@@ -1553,17 +1372,6 @@ unam string = "TRIGSTR_16151"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNMoonAmulet.blp" # Interface Icon
 uhot string = "TRIGSTR_1456"            # Hotkey
 
-[I040 : will]
-uhot string = "TRIGSTR_3530" @base      # Hotkey
-unam string = "TRIGSTR_3405"            # Name
-ides string = "TRIGSTR_4247"            # Description
-utub string = "TRIGSTR_4252"            # Tooltip - Extended
-utip string = "TRIGSTR_4864"            # Tooltip - Basic
-ubpx int = 2                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-
-[I041 : scav]
-
 [I042 : rhth]
 end = base
 ubpx int = 2                            # Button Position (X)
@@ -1571,14 +1379,6 @@ uhot string = "TRIGSTR_3732"            # Hotkey
 ubpy int = 2                            # Button Position (Y)
 ides string = "TRIGSTR_15891"           # Description
 utub string = "TRIGSTR_16507"           # Tooltip - Extended
-
-[I046 : stwp]
-ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_1135"            # Hotkey
-ubpx int = 3                            # Button Position (X)
-
-[I034 : lmbr]
-unam string = "TRIGSTR_17888"           # Name
 
 [I048 : rde3]
 end = base
@@ -1589,11 +1389,6 @@ ides string = "TRIGSTR_17918" @0        # Description
 utip string = "TRIGSTR_17919"           # Tooltip - Basic
 iico string = "ReplaceableTextures\\CommandButtons\\BTNNobleSword.blp" @0 # Interface Icon
 ubpx int = 2 @0                         # Button Position (X)
-
-[I049 : nspi]
-end = base
-ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_886"             # Hotkey
 
 [I04A : dust]
 ubpx int = 0 @base                      # Button Position (X)
@@ -1631,16 +1426,6 @@ ubpx int = 3                            # Button Position (X)
 uhot string = "TRIGSTR_8775"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
 
-[I01K : rnsp]
-unam string = "TRIGSTR_11505"           # Name
-ides string = "|cffffcc00Grants the following Auras:|r|n\n|cffffcc00Unholy|r - 6HP/s & 40% MS\n|cffffcc00Devotion|r - +6 Bonus Armor\n|cffffcc00Vampiric|r - 60% Lifesteal\n|cffffcc00Tichmeh|r - Reduces enemy Armor by 6\n|cffffcc00Trueshot|r - +40% Trueshot Aura\n|cffffcc00Endurance|r - +25% Attack & 15% Movement\n|cffffcc00Command|r - +30% Attack Damage Bonus\n|cffffcc00Slow|r - (-40%) Attack Speed & -25% Movement Speed\n|cffffcc00Thorns|r - 50% Damage returned to Melee attackers|n\n|cffffcc00Required|r\nRing of Superiority\nRing of Domination\nRing of Titans Recipe\n|cffffcc00Recipe:|r |cff80dfff5000 gold|r|n|cffffcc00Total acquisition cost:|r |cff80dfff10000 gold|r" # Description
-utub string = "|cffffcc00Grants the following Auras:|r|n\n|cffffcc00Unholy|r - 6HP/s & 40% MS\n|cffffcc00Devotion|r - +6 Bonus Armor\n|cffffcc00Vampiric|r - 60% Lifesteal\n|cffffcc00Tichmeh|r - Reduces enemy Armor by 6\n|cffffcc00Trueshot|r - +40% Trueshot Aura\n|cffffcc00Endurance|r - +25% Attack & 15% Movement\n|cffffcc00Command|r - +30% Attack Damage Bonus\n|cffffcc00Slow|r - (-40%) Attack Speed & -25% Movement Speed\n|cffffcc00Thorns|r - 50% Damage returned to Melee attackers|n\n|cffffcc00Required|r\nRing of Superiority\nRing of Domination\n|cffffcc00Recipe:|r |cff80dfff5000 gold|r|n|cffffcc00Total acquisition cost:|r |cff80dfff10000 gold|r" # Tooltip - Extended
-utip string = "TRIGSTR_11509"           # Tooltip - Basic
-iico string = "ReplaceableTextures\\CommandButtons\\BTNOneRing.blp" # Interface Icon
-ubpx int = 2                            # Button Position (X)
-uhot string = "TRIGSTR_3758"            # Hotkey
-ubpy int = 2                            # Button Position (Y)
-
 [I024 : wneg]
 unam string = "TRIGSTR_12120"           # Name
 utip string = "TRIGSTR_12137"           # Tooltip - Basic
@@ -1660,678 +1445,6 @@ ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +
 uhot string = "TRIGSTR_2602"            # Hotkey
 ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-
-[Z001 : pgma]
-unam string = "TRIGSTR_219"             # Name
-utip string = "Learn Cold Strike [Z]"   # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNFrostNova.blp" # Model Used
-utub string = "Teaches Cold Strike (AUfn) at level 1 in slot Z. Targets Allowed: ground,enemy,air,neutral,organic; Casting Time: 0; Duration - Normal: 4; Duration - Hero: 1.5; Cooldown: 9.0; Mana Cost: 100; Area of Effect: 0.0; Cast Range: 800; Area of Effect Damage: 0.0; Specific Target Damage: 175.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Cold Strike (AUfn) at level 1 in slot Z. Targets Allowed: ground,enemy,air,neutral,organic; Casting Time: 0; Duration - Normal: 4; Duration - Hero: 1.5; Cooldown: 9.0; Mana Cost: 100; Area of Effect: 0.0; Cast Range: 800; Area of Effect Damage: 0.0; Specific Target Damage: 175.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z002 : pgma]
-unam string = "TRIGSTR_13498"           # Name
-utip string = "Learn Breath of Fire [Z]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNBreathofFire.blp" # Model Used
-utub string = "Teaches Breath of Fire (ANbf) at level 1 in slot Z. Targets Allowed: air,ground; Casting Time: 0; Duration - Normal: 5; Duration - Hero: 5; Cooldown: 10; Mana Cost: 110; Area of Effect: 125; Cast Range: 375; Damage: 85.0; Max Damage: 1200.0; Distance: 400.0; Final Area: 300; Damage Per Second: 10.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Breath of Fire (ANbf) at level 1 in slot Z. Targets Allowed: air,ground; Casting Time: 0; Duration - Normal: 5; Duration - Hero: 5; Cooldown: 10; Mana Cost: 110; Area of Effect: 125; Cast Range: 375; Damage: 85.0; Max Damage: 1200.0; Distance: 400.0; Final Area: 300; Damage Per Second: 10.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z003 : pgma]
-unam string = "TRIGSTR_13503"           # Name
-utip string = "Learn Fan of Knives [Z]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNFanofKnives.blp" # Model Used
-utub string = "Teaches Fan of Knives (AEfk) at level 1 in slot Z. Targets Allowed: air,ground,enemy,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 8.0; Mana Cost: 100; Area of Effect: 500.0; Damage Per Target: 110.0; Maximum Total Damage: 1000.0; Maximum Number of Targets: 0; Maximum Speed Adjustment: 100.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Fan of Knives (AEfk) at level 1 in slot Z. Targets Allowed: air,ground,enemy,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 8.0; Mana Cost: 100; Area of Effect: 500.0; Damage Per Target: 110.0; Maximum Total Damage: 1000.0; Maximum Number of Targets: 0; Maximum Speed Adjustment: 100.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z004 : pgma]
-unam string = "TRIGSTR_13111"           # Name
-utip string = "Learn Thunder Axe [Z]"   # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNThunderAxe.blp" # Model Used
-utub string = "Teaches Thunder Axe (A0L0) at level 1 in slot Z. Targets Allowed: ground,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 9.0; Mana Cost: 90; Area of Effect: 0.0; Cast Range: 99999.0; Damage: 0.0; Max Damage: 0.0; Distance: 0.0; Final Area: 0.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Thunder Axe (A0L0) at level 1 in slot Z. Targets Allowed: ground,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 9.0; Mana Cost: 90; Area of Effect: 0.0; Cast Range: 99999.0; Damage: 0.0; Max Damage: 0.0; Distance: 0.0; Final Area: 0.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z005 : pgma]
-unam string = "TRIGSTR_13513"           # Name
-utip string = "Learn Chain Lightning [Z]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNChainLightning.blp" # Model Used
-utub string = "Teaches Chain Lightning (AOcl) at level 1 in slot Z. Targets Allowed: air,ground,enemy,neutral,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 9; Mana Cost: 100; Area of Effect: 550.0; Cast Range: 700; Damage per Target: 115.0; Number of Targets Hit: 5; Damage Reduction per Target: 0.1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Chain Lightning (AOcl) at level 1 in slot Z. Targets Allowed: air,ground,enemy,neutral,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 9; Mana Cost: 100; Area of Effect: 550.0; Cast Range: 700; Damage per Target: 115.0; Number of Targets Hit: 5; Damage Reduction per Target: 0.1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z006 : pgma]
-unam string = "TRIGSTR_13543"           # Name
-utip string = "Learn Forked Lightning [Z]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNForkedLightning.blp" # Model Used
-utub string = "Teaches Forked Lightning (ANfl) at level 1 in slot Z. Targets Allowed: air,ground,enemy,neutral,organic; Casting Time: 0; Duration - Normal: 0.7; Duration - Hero: 0; Cooldown: 10.0; Mana Cost: 100; Area of Effect: 140.0; Cast Range: 750.0; Distance: 900; Final Area: 300; Damage per Target: 110.0; Number of Targets Hit: 7.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Forked Lightning (ANfl) at level 1 in slot Z. Targets Allowed: air,ground,enemy,neutral,organic; Casting Time: 0; Duration - Normal: 0.7; Duration - Hero: 0; Cooldown: 10.0; Mana Cost: 100; Area of Effect: 140.0; Cast Range: 750.0; Distance: 900; Final Area: 300; Damage per Target: 110.0; Number of Targets Hit: 7.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z007 : pgma]
-unam string = "TRIGSTR_13548"           # Name
-utip string = "Learn Carrion Swarm [Z]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNCarrionSwarm.blp" # Model Used
-utub string = "Teaches Carrion Swarm (AUcs) at level 1 in slot Z. Targets Allowed: ground,air,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 10; Mana Cost: 110; Area of Effect: 100; Cast Range: 700; Damage: 85.0; Max Damage: 900.0; Distance: 800; Final Area: 315.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Carrion Swarm (AUcs) at level 1 in slot Z. Targets Allowed: ground,air,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 10; Mana Cost: 110; Area of Effect: 100; Cast Range: 700; Damage: 85.0; Max Damage: 900.0; Distance: 800; Final Area: 315.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z008 : pgma]
-unam string = "TRIGSTR_13597"           # Name
-utip string = "Learn Shockwave [Z]"     # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNShockwave.blp" # Model Used
-utub string = "Teaches Shockwave (AOsh) at level 1 in slot Z. Targets Allowed: ground; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 9.0; Mana Cost: 130; Area of Effect: 125; Cast Range: 700; Damage: 75; Maximum Damage: 900; Distance: 750.0; Final Area: 125.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Shockwave (AOsh) at level 1 in slot Z. Targets Allowed: ground; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 9.0; Mana Cost: 130; Area of Effect: 125; Cast Range: 700; Damage: 75; Maximum Damage: 900; Distance: 750.0; Final Area: 125.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z009 : pgma]
-unam string = "TRIGSTR_5376"            # Name
-utip string = "Learn Flame Strike [Z]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNFlamestrike.blp" # Model Used
-utub string = "Teaches Flame Strike (AHfs) at level 1 in slot Z. Targets Allowed: enemies,friend,ground,neutral,self,structure,tree; Casting Time: 0.2; Duration - Normal: 4.0; Duration - Hero: 2.0; Cooldown: 10; Mana Cost: 125; Area of Effect: 220.0; Cast Range: 800; Full Damage Dealt: 5.5; Full Damage Interval: 0.1; Half Damage Dealt: 2.2; Half Damage Interval: 0.1; Building Reduction: 0.1; Maximum Damage: 1200.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Flame Strike (AHfs) at level 1 in slot Z. Targets Allowed: enemies,friend,ground,neutral,self,structure,tree; Casting Time: 0.2; Duration - Normal: 4.0; Duration - Hero: 2.0; Cooldown: 10; Mana Cost: 125; Area of Effect: 220.0; Cast Range: 800; Full Damage Dealt: 5.5; Full Damage Interval: 0.1; Half Damage Dealt: 2.2; Half Damage Interval: 0.1; Building Reduction: 0.1; Maximum Damage: 1200.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z010 : pgma]
-unam string = "TRIGSTR_13635"           # Name
-utip string = "Learn Blizzard [Z]"      # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNBlizzard.blp" # Model Used
-utub string = "Teaches Blizzard (AHbz) at level 1 in slot Z. Casting Time: 1; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 8.0; Mana Cost: 125; Area of Effect: 200; Cast Range: 800; Number of Waves: 5; Damage: 33.0; Number of Shards: 5; Building Reduction: 0.1; Damage Per Second: 0; Maximum Damage per Wave: 99999.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Blizzard (AHbz) at level 1 in slot Z. Casting Time: 1; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 8.0; Mana Cost: 125; Area of Effect: 200; Cast Range: 800; Number of Waves: 5; Damage: 33.0; Number of Shards: 5; Building Reduction: 0.1; Damage Per Second: 0; Maximum Damage per Wave: 99999.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z011 : pgma]
-unam string = "TRIGSTR_13663"           # Name
-utip string = "Learn Cluster Rockets [Z]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNClusterRockets.blp" # Model Used
-utub string = "Teaches Cluster Rockets (ANcs) at level 1 in slot Z. Targets Allowed: ground,enemy,neutral,structure; Casting Time: 0; Duration - Normal: 1.01; Duration - Hero: 1.01; Cooldown: 7.0; Mana Cost: 70; Area of Effect: 250.0; Cast Range: 800; Damage Amount: 17.0; Damage Interval: 0.25; Missile Count: 8; Max Damage: 750.0; Building Damage Factor: 0.1; Effect Duration: 1.5.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Cluster Rockets (ANcs) at level 1 in slot Z. Targets Allowed: ground,enemy,neutral,structure; Casting Time: 0; Duration - Normal: 1.01; Duration - Hero: 1.01; Cooldown: 7.0; Mana Cost: 70; Area of Effect: 250.0; Cast Range: 800; Damage Amount: 17.0; Damage Interval: 0.25; Missile Count: 8; Max Damage: 750.0; Building Damage Factor: 0.1; Effect Duration: 1.5.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z012 : pgma]
-unam string = "TRIGSTR_13665"           # Name
-utip string = "Learn Acid Bomb [Z]"     # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNAcidBomb.blp" # Model Used
-utub string = "Teaches Acid Bomb (ANab) at level 1 in slot Z. Targets Allowed: ground,enemy,neutral,organic,air; Casting Time: 0; Duration - Normal: 10.0; Duration - Hero: 10.0; Cooldown: 10.0; Mana Cost: 75; Area of Effect: 200; Cast Range: 700; Movement Speed Reduction (%): 0; Attack Speed Reduction (%): 0; Armor Penalty: 3; Primary Damage: 11.0; Secondary Damage: 8.0; Damage Interval: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Tooltip - Extended
-ides string = "Teaches Acid Bomb (ANab) at level 1 in slot Z. Targets Allowed: ground,enemy,neutral,organic,air; Casting Time: 0; Duration - Normal: 10.0; Duration - Hero: 10.0; Cooldown: 10.0; Mana Cost: 75; Area of Effect: 200; Cast Range: 700; Movement Speed Reduction (%): 0; Attack Speed Reduction (%): 0; Armor Penalty: 3; Primary Damage: 11.0; Secondary Damage: 8.0; Damage Interval: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team. Only one Z AoE per team." @new # Description
-
-[Z013 : pgma]
-unam string = "TRIGSTR_8540"            # Name
-utip string = "Learn Storm Bolt [Z]"    # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNStormBolt.blp" # Model Used
-utub string = "Teaches Storm Bolt (AHtb) at level 1 in slot Z. Targets Allowed: air,ground,debris,enemy,neutral,organic; Casting Time: 0; Duration - Normal: 1.5; Duration - Hero: 1.5; Cooldown: 10.0; Mana Cost: 100; Cast Range: 600; Damage: 125.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Storm Bolt (AHtb) at level 1 in slot Z. Targets Allowed: air,ground,debris,enemy,neutral,organic; Casting Time: 0; Duration - Normal: 1.5; Duration - Hero: 1.5; Cooldown: 10.0; Mana Cost: 100; Cast Range: 600; Damage: 125.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z014 : pgma]
-unam string = "TRIGSTR_13677"           # Name
-utip string = "Learn Impale [Z]"        # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNImpale.blp" # Model Used
-utub string = "Teaches Impale (AUim) at level 1 in slot Z. Targets Allowed: ground,enemy,neutral,organic; Casting Time: 0; Duration - Normal: 0.75; Duration - Hero: 1; Cooldown: 10.0; Mana Cost: 100; Area of Effect: 275.0; Cast Range: 500.0; Wave Distance: 500.0; Wave Time (seconds): 0.3; Damage Dealt: 65.0; Air Time (seconds): 1; Uninterruptible: 0; Airborne Targets Vulnerable: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Impale (AUim) at level 1 in slot Z. Targets Allowed: ground,enemy,neutral,organic; Casting Time: 0; Duration - Normal: 0.75; Duration - Hero: 1; Cooldown: 10.0; Mana Cost: 100; Area of Effect: 275.0; Cast Range: 500.0; Wave Distance: 500.0; Wave Time (seconds): 0.3; Damage Dealt: 65.0; Air Time (seconds): 1; Uninterruptible: 0; Airborne Targets Vulnerable: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z015 : pgma]
-unam string = "TRIGSTR_13681"           # Name
-utip string = "Learn Firebolt [Z]"      # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNFirebolt.blp" # Model Used
-utub string = "Teaches Firebolt (ANfb) at level 1 in slot Z. Targets Allowed: air,ground,organic,enemy,neutral; Casting Time: 0; Duration - Normal: 4.0; Duration - Hero: 2; Cooldown: 9.0; Mana Cost: 75; Cast Range: 750.0; Damage: 100.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Firebolt (ANfb) at level 1 in slot Z. Targets Allowed: air,ground,organic,enemy,neutral; Casting Time: 0; Duration - Normal: 4.0; Duration - Hero: 2; Cooldown: 9.0; Mana Cost: 75; Cast Range: 750.0; Damage: 100.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z016 : pgma]
-unam string = "TRIGSTR_5766"            # Name
-utip string = "Learn Flaming Lasso [Z]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNFlamingLasso.blp" # Model Used
-utub string = "Teaches Flaming Lasso (Amls) at level 1 in slot Z. Targets Allowed: enemies,organic; Casting Time: 0; Duration - Normal: 9.0; Duration - Hero: 3.0; Cooldown: 10.0; Mana Cost: 75; Cast Range: 550; Damage Per Second: 30.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Flaming Lasso (Amls) at level 1 in slot Z. Targets Allowed: enemies,organic; Casting Time: 0; Duration - Normal: 9.0; Duration - Hero: 3.0; Cooldown: 10.0; Mana Cost: 75; Cast Range: 550; Damage Per Second: 30.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z017 : pgma]
-unam string = "TRIGSTR_10911"           # Name
-utip string = "Learn Justice Hook [Z]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNJusticeHook.blp" # Model Used
-utub string = "Teaches Justice Hook (A0GU) at level 1 in slot Z. Targets Allowed: ground,air,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 8.0; Mana Cost: 100; Area of Effect: 0.0; Cast Range: 700; Damage: 0.0; Max Damage: 0.0; Distance: 700.0; Final Area: 0.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Justice Hook (A0GU) at level 1 in slot Z. Targets Allowed: ground,air,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 8.0; Mana Cost: 100; Area of Effect: 0.0; Cast Range: 700; Damage: 0.0; Max Damage: 0.0; Distance: 700.0; Final Area: 0.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z018 : pgma]
-unam string = "TRIGSTR_2230"            # Name
-utip string = "Learn Firestorm [Z]"     # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNFirestorm.blp" # Model Used
-utub string = "Teaches Firestorm (A051) at level 1 in slot Z. Targets Allowed: ground,enemy,neutral,structure; Casting Time: 0; Duration - Normal: 1.01; Duration - Hero: 1.01; Cooldown: 10.0; Mana Cost: 100; Area of Effect: 250.0; Cast Range: 800; Damage Amount: 12.0; Damage Interval: 0.27; Missile Count: 7; Max Damage: 120.0; Building Damage Factor: 0.1; Effect Duration: 1.01.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Firestorm (A051) at level 1 in slot Z. Targets Allowed: ground,enemy,neutral,structure; Casting Time: 0; Duration - Normal: 1.01; Duration - Hero: 1.01; Cooldown: 10.0; Mana Cost: 100; Area of Effect: 250.0; Cast Range: 800; Damage Amount: 12.0; Damage Interval: 0.27; Missile Count: 7; Max Damage: 120.0; Building Damage Factor: 0.1; Effect Duration: 1.01.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z019 : pgma]
-unam string = "TRIGSTR_13690"           # Name
-utip string = "Learn Wind Walk [Z]"     # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNWindWalk.blp" # Model Used
-utub string = "Teaches Wind Walk (AOwk) at level 1 in slot Z. Targets Allowed: air,ground,enemy,neutral; Casting Time: 0; Duration - Normal: 18.0; Duration - Hero: 18.0; Cooldown: 8.0; Mana Cost: 90; Transition Time: 0.6; Movement Speed Increase (%): 0.2; Backstab Damage: 90.0; Backstab Damage: 1; Start Cooldown when Decloak: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Wind Walk (AOwk) at level 1 in slot Z. Targets Allowed: air,ground,enemy,neutral; Casting Time: 0; Duration - Normal: 18.0; Duration - Hero: 18.0; Cooldown: 8.0; Mana Cost: 90; Transition Time: 0.6; Movement Speed Increase (%): 0.2; Backstab Damage: 90.0; Backstab Damage: 1; Start Cooldown when Decloak: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z020 : pgma]
-unam string = "TRIGSTR_10882"           # Name
-utip string = "Learn Death Coil [Z]"    # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNDeathCoil.blp" # Model Used
-utub string = "Teaches Death Coil (AUdc) at level 1 in slot Z. Targets Allowed: air,ancient,ground,invulnerable,nonancient,notself,organic,vulnerable; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 6; Mana Cost: 100; Cast Range: 800; Amount Healed/Damaged: 200.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Death Coil (AUdc) at level 1 in slot Z. Targets Allowed: air,ancient,ground,invulnerable,nonancient,notself,organic,vulnerable; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 6; Mana Cost: 100; Cast Range: 800; Amount Healed/Damaged: 200.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z021 : pgma]
-unam string = "TRIGSTR_13694"           # Name
-utip string = "Learn Shadow Strike [Z]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNShadowStrike.blp" # Model Used
-utub string = "Teaches Shadow Strike (AEsh) at level 1 in slot Z. Targets Allowed: ground,air,enemy,neutral,organic; Casting Time: 3; Duration - Normal: 15.0; Duration - Hero: 7.0; Cooldown: 8; Mana Cost: 75; Cast Range: 400.0; Decaying Damage: 20.0; Movement Speed Factor: 0.75; Attack Speed Factor: 0; Decay Power: 3; Initial Damage: 75.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Shadow Strike (AEsh) at level 1 in slot Z. Targets Allowed: ground,air,enemy,neutral,organic; Casting Time: 3; Duration - Normal: 15.0; Duration - Hero: 7.0; Cooldown: 8; Mana Cost: 75; Cast Range: 400.0; Decaying Damage: 20.0; Movement Speed Factor: 0.75; Attack Speed Factor: 0; Decay Power: 3; Initial Damage: 75.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z022 : pgma]
-unam string = "TRIGSTR_13696"           # Name
-utip string = "Learn Thunder Clap [Z]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNThunderClap.blp" # Model Used
-utub string = "Teaches Thunder Clap (AHtc) at level 1 in slot Z. Targets Allowed: ground,neutral,organic; Casting Time: 0; Duration - Normal: 3.5; Duration - Hero: 3; Cooldown: 8.0; Mana Cost: 75; Area of Effect: 300.0; AOE Damage: 75.0; Specific Target Damage: 0; Movement Speed Reduction (%): 0.2; Attack Speed Reduction (%): 0.15.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Thunder Clap (AHtc) at level 1 in slot Z. Targets Allowed: ground,neutral,organic; Casting Time: 0; Duration - Normal: 3.5; Duration - Hero: 3; Cooldown: 8.0; Mana Cost: 75; Area of Effect: 300.0; AOE Damage: 75.0; Specific Target Damage: 0; Movement Speed Reduction (%): 0.2; Attack Speed Reduction (%): 0.15.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z023 : pgma]
-unam string = "TRIGSTR_15316"           # Name
-utip string = "Learn War Stomp [Z]"     # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNWarStomp.blp" # Model Used
-utub string = "Teaches War Stomp (Awrs) at level 1 in slot Z. Targets Allowed: ground; Casting Time: 0; Duration - Normal: 3; Duration - Hero: 2; Cooldown: 6; Mana Cost: 90; Area of Effect: 300.0; Damage: 75.0; Terrain Deformation Amplitude: -50; Terrain Deformation Duration (ms): 300.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches War Stomp (Awrs) at level 1 in slot Z. Targets Allowed: ground; Casting Time: 0; Duration - Normal: 3; Duration - Hero: 2; Cooldown: 6; Mana Cost: 90; Area of Effect: 300.0; Damage: 75.0; Terrain Deformation Amplitude: -50; Terrain Deformation Duration (ms): 300.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[Z024 : pgma]
-unam string = "TRIGSTR_13700"           # Name
-utip string = "Learn Howl of Terror [Z]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNHowlofTerror.blp" # Model Used
-utub string = "Teaches Howl of Terror (ANht) at level 1 in slot Z. Targets Allowed: air,ground,enemy,neutral; Casting Time: 0; Duration - Normal: 7.0; Duration - Hero: 7.0; Cooldown: 10.0; Mana Cost: 70; Area of Effect: 600.0; Damage Increase (%): 0.15; Defense Increase: 2; Life Regeneration Rate: 0; Mana Regen: 0; Prefer Hostiles: 0; Prefer Friendlies: 0; Max Units: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Howl of Terror (ANht) at level 1 in slot Z. Targets Allowed: air,ground,enemy,neutral; Casting Time: 0; Duration - Normal: 7.0; Duration - Hero: 7.0; Cooldown: 10.0; Mana Cost: 70; Area of Effect: 600.0; Damage Increase (%): 0.15; Defense Increase: 2; Life Regeneration Rate: 0; Mana Regen: 0; Prefer Hostiles: 0; Prefer Friendlies: 0; Max Units: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X025 : pgma]
-unam string = "TRIGSTR_13704"           # Name
-utip string = "Learn Silence [X]"       # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSilence.blp" # Model Used
-utub string = "Teaches Silence (ANsi) at level 1 in slot X. Targets Allowed: air,enemies,ground,neutral,organic,structure; Casting Time: 0; Duration - Normal: 10.0; Duration - Hero: 3.0; Cooldown: 15; Mana Cost: 100; Area of Effect: 200; Cast Range: 900; Attacks Prevented: 8; Chance To Miss (%): 0; Movement Speed Modifier: 0; Attack Speed Modifier: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Silence (ANsi) at level 1 in slot X. Targets Allowed: air,enemies,ground,neutral,organic,structure; Casting Time: 0; Duration - Normal: 10.0; Duration - Hero: 3.0; Cooldown: 15; Mana Cost: 100; Area of Effect: 200; Cast Range: 900; Attacks Prevented: 8; Chance To Miss (%): 0; Movement Speed Modifier: 0; Attack Speed Modifier: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X026 : pgma]
-unam string = "TRIGSTR_13706"           # Name
-utip string = "Learn Hex [X]"           # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNHex.blp" # Model Used
-utub string = "Teaches Hex (AOhx) at level 1 in slot X. Targets Allowed: air,ground,enemy,organic,neutral; Casting Time: 0; Duration - Normal: 4.0; Duration - Hero: 2.0; Cooldown: 8.0; Mana Cost: 70; Cast Range: 700.0; Maximum Creep Level: 99; Morph Units - Ground: npig,nsea,ncrb,nhmc,nrat; Morph Units - Air: nalb,nvul,nsno; Morph Units - Amphibious: nsha,npng; Morph Units - Water: nshw,npnw.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Hex (AOhx) at level 1 in slot X. Targets Allowed: air,ground,enemy,organic,neutral; Casting Time: 0; Duration - Normal: 4.0; Duration - Hero: 2.0; Cooldown: 8.0; Mana Cost: 70; Cast Range: 700.0; Maximum Creep Level: 99; Morph Units - Ground: npig,nsea,ncrb,nhmc,nrat; Morph Units - Air: nalb,nvul,nsno; Morph Units - Amphibious: nsha,npng; Morph Units - Water: nshw,npnw.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X027 : pgma]
-unam string = "TRIGSTR_13713"           # Name
-utip string = "Learn Drunken Haze [X]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNDrunkenHaze.blp" # Model Used
-utub string = "Teaches Drunken Haze (ANdh) at level 1 in slot X. Targets Allowed: air,ground,enemy,organic,neutral; Casting Time: 0; Duration - Normal: 5.0; Duration - Hero: 5; Cooldown: 10.0; Mana Cost: 90; Area of Effect: 250.0; Cast Range: 550; Attacks Prevented: 0; Chance To Miss (%): 0.1; Movement Speed Modifier: 0.1; Attack Speed Modifier: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Drunken Haze (ANdh) at level 1 in slot X. Targets Allowed: air,ground,enemy,organic,neutral; Casting Time: 0; Duration - Normal: 5.0; Duration - Hero: 5; Cooldown: 10.0; Mana Cost: 90; Area of Effect: 250.0; Cast Range: 550; Attacks Prevented: 0; Chance To Miss (%): 0.1; Movement Speed Modifier: 0.1; Attack Speed Modifier: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X028 : pgma]
-unam string = "TRIGSTR_13716"           # Name
-utip string = "Learn Frost Armor [X]"   # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNFrostArmor.blp" # Model Used
-utub string = "Teaches Frost Armor (AUfu) at level 1 in slot X. Targets Allowed: air,ground,friend,self,neutral; Casting Time: 0; Duration - Normal: 3.0; Duration - Hero: 4.0; Cooldown: 3.0; Mana Cost: 40; Cast Range: 800; Armor Duration: 40.0; Armor Bonus: 2.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Frost Armor (AUfu) at level 1 in slot X. Targets Allowed: air,ground,friend,self,neutral; Casting Time: 0; Duration - Normal: 3.0; Duration - Hero: 4.0; Cooldown: 3.0; Mana Cost: 40; Cast Range: 800; Armor Duration: 40.0; Armor Bonus: 2.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X029 : pgma]
-unam string = "TRIGSTR_13763"           # Name
-utip string = "Learn Thunder Clap [X]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNThunderClap.blp" # Model Used
-utub string = "Teaches Thunder Clap (A0FZ) at level 1 in slot X. Targets Allowed: ground,neutral,organic; Casting Time: 0; Duration - Normal: 2.0; Duration - Hero: 2.0; Cooldown: 0.0; Mana Cost: 0; Area of Effect: 140.0; AOE Damage: 0.0; Specific Target Damage: 0; Movement Speed Reduction (%): 0.2; Attack Speed Reduction (%): 0.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Thunder Clap (A0FZ) at level 1 in slot X. Targets Allowed: ground,neutral,organic; Casting Time: 0; Duration - Normal: 2.0; Duration - Hero: 2.0; Cooldown: 0.0; Mana Cost: 0; Area of Effect: 140.0; AOE Damage: 0.0; Specific Target Damage: 0; Movement Speed Reduction (%): 0.2; Attack Speed Reduction (%): 0.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X030 : pgma]
-unam string = "TRIGSTR_13766"           # Name
-utip string = "Learn Howl of Terror [X]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNHowlofTerror.blp" # Model Used
-utub string = "Teaches Howl of Terror (A0G2) at level 1 in slot X. Targets Allowed: air,ground,enemy,neutral; Casting Time: 0; Duration - Normal: 7.0; Duration - Hero: 7.0; Cooldown: 0.0; Mana Cost: 0; Area of Effect: 250.0; Damage Increase (%): 0.0; Defense Increase: 1; Life Regeneration Rate: 0; Mana Regen: 0; Prefer Hostiles: 0; Prefer Friendlies: 0; Max Units: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Howl of Terror (A0G2) at level 1 in slot X. Targets Allowed: air,ground,enemy,neutral; Casting Time: 0; Duration - Normal: 7.0; Duration - Hero: 7.0; Cooldown: 0.0; Mana Cost: 0; Area of Effect: 250.0; Damage Increase (%): 0.0; Defense Increase: 1; Life Regeneration Rate: 0; Mana Regen: 0; Prefer Hostiles: 0; Prefer Friendlies: 0; Max Units: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X031 : pgma]
-unam string = "TRIGSTR_10143"           # Name
-utip string = "Learn Death Ward [X]"    # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNDeathWard.blp" # Model Used
-utub string = "Teaches Death Ward (A0FD) at level 1 in slot X. Casting Time: 0; Duration - Normal: 0.01; Duration - Hero: 0.01; Cooldown: 11.0; Mana Cost: 75; Area of Effect: 450.0; Cast Range: 550.0; Effect Delay: 100.0; Damage per Second to Buildings: 0.0; Units Slowed (%): 0.0; Final Area: 450.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Death Ward (A0FD) at level 1 in slot X. Casting Time: 0; Duration - Normal: 0.01; Duration - Hero: 0.01; Cooldown: 11.0; Mana Cost: 75; Area of Effect: 450.0; Cast Range: 550.0; Effect Delay: 100.0; Damage per Second to Buildings: 0.0; Units Slowed (%): 0.0; Final Area: 450.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X032 : pgma]
-unam string = "TRIGSTR_818"             # Name
-utip string = "Learn Blink [X]"         # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNBlink.blp" # Model Used
-utub string = "Teaches Blink (AEbl) at level 1 in slot X. Casting Time: 0; Duration - Normal: 0.33; Duration - Hero: 0; Cooldown: 10; Mana Cost: 50; Cast Range: 99999; Maximum Range: 900.0; Minimum Range: 200.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Blink (AEbl) at level 1 in slot X. Casting Time: 0; Duration - Normal: 0.33; Duration - Hero: 0; Cooldown: 10; Mana Cost: 50; Cast Range: 99999; Maximum Range: 900.0; Minimum Range: 200.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X033 : pgma]
-unam string = "TRIGSTR_13827"           # Name
-utip string = "Learn Banish [X]"        # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNBanish.blp" # Model Used
-utub string = "Teaches Banish (AHbn) at level 1 in slot X. Targets Allowed: air,ground,nonsapper,notself,organic; Casting Time: 0; Duration - Normal: 12; Duration - Hero: 4; Cooldown: 4.0; Mana Cost: 125; Cast Range: 800; Movement Speed Reduction (%): 0.3; Attack Speed Reduction (%): 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Banish (AHbn) at level 1 in slot X. Targets Allowed: air,ground,nonsapper,notself,organic; Casting Time: 0; Duration - Normal: 12; Duration - Hero: 4; Cooldown: 4.0; Mana Cost: 125; Cast Range: 800; Movement Speed Reduction (%): 0.3; Attack Speed Reduction (%): 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X034 : pgma]
-unam string = "TRIGSTR_13860"           # Name
-utip string = "Learn Healing Spray [X]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNHealingSpray.blp" # Model Used
-utub string = "Teaches Healing Spray (ANhs) at level 1 in slot X. Targets Allowed: ground,air,organic,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 1.0; Mana Cost: 85; Area of Effect: 250; Cast Range: 800; Wave Count: 4; Damage Amount: 40; Damage Interval: 1; Missile Count: 7; Max Damage: 280; Building Damage Factor: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Healing Spray (ANhs) at level 1 in slot X. Targets Allowed: ground,air,organic,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 1.0; Mana Cost: 85; Area of Effect: 250; Cast Range: 800; Wave Count: 4; Damage Amount: 40; Damage Interval: 1; Missile Count: 7; Max Damage: 280; Building Damage Factor: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X035 : pgma]
-unam string = "TRIGSTR_13862"           # Name
-utip string = "Learn Divine Shield [X]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNDivineShield.blp" # Model Used
-utub string = "Teaches Divine Shield (AHds) at level 1 in slot X. Targets Allowed: invu,vuln; Casting Time: 0; Duration - Normal: 10.0; Duration - Hero: 6.0; Cooldown: 60.0; Mana Cost: 75; Can Deactivate: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Divine Shield (AHds) at level 1 in slot X. Targets Allowed: invu,vuln; Casting Time: 0; Duration - Normal: 10.0; Duration - Hero: 6.0; Cooldown: 60.0; Mana Cost: 75; Can Deactivate: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X036 : pgma]
-unam string = "TRIGSTR_6229"            # Name
-utip string = "Learn Sleep [X]"         # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSleep.blp" # Model Used
-utub string = "Teaches Sleep (AUsl) at level 1 in slot X. Targets Allowed: air,ground,enemy,organic,neutral; Casting Time: 0; Duration - Normal: 20; Duration - Hero: 3.0; Cooldown: 10.0; Mana Cost: 100; Cast Range: 600.0; Stun Duration: 0.75.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Sleep (AUsl) at level 1 in slot X. Targets Allowed: air,ground,enemy,organic,neutral; Casting Time: 0; Duration - Normal: 20; Duration - Hero: 3.0; Cooldown: 10.0; Mana Cost: 100; Cast Range: 600.0; Stun Duration: 0.75.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X037 : pgma]
-unam string = "TRIGSTR_13865"           # Name
-utip string = "Learn Thorns Aura [X]"   # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNThornsAura.blp" # Model Used
-utub string = "Teaches Thorns Aura (AEah) at level 1 in slot X. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 900; Damage Dealt to Attackers: 0.18; Damage is Percent Received: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Thorns Aura (AEah) at level 1 in slot X. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 900; Damage Dealt to Attackers: 0.18; Damage is Percent Received: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X038 : pgma]
-unam string = "TRIGSTR_2277"            # Name
-utip string = "Learn Vampiric Aura [X]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNVampiricAura.blp" # Model Used
-utub string = "Teaches Vampiric Aura (AUav) at level 1 in slot X. Targets Allowed: air,ground,friend,self,vuln,invu,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 800.0; Attack Damage Stolen (%): 0.17.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Vampiric Aura (AUav) at level 1 in slot X. Targets Allowed: air,ground,friend,self,vuln,invu,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 800.0; Attack Damage Stolen (%): 0.17.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X039 : pgma]
-unam string = "TRIGSTR_13872"           # Name
-utip string = "Learn Brilliance Aura [X]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNBrillianceAura.blp" # Model Used
-utub string = "Teaches Brilliance Aura (AHab) at level 1 in slot X. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 1100.0; Mana Regeneration Increase: 2.5; Percent Bonus: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Brilliance Aura (AHab) at level 1 in slot X. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 1100.0; Mana Regeneration Increase: 2.5; Percent Bonus: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X040 : pgma]
-unam string = "TRIGSTR_13882"           # Name
-utip string = "Learn Pocket Factory [X]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNPocketFactory.blp" # Model Used
-utub string = "Teaches Pocket Factory (ANs1) at level 1 in slot X. Casting Time: 0; Duration - Normal: 40; Duration - Hero: 42.0; Cooldown: 35; Mana Cost: 125; Cast Range: 500; Spawn Interval: 3.5; Spawn Unit ID: ncgb; Spawn Unit Duration: 15.0; Spawn Unit Offset: 200; Leash Range: 1300.0; Factory Unit ID: nfac.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Pocket Factory (ANs1) at level 1 in slot X. Casting Time: 0; Duration - Normal: 40; Duration - Hero: 42.0; Cooldown: 35; Mana Cost: 125; Cast Range: 500; Spawn Interval: 3.5; Spawn Unit ID: ncgb; Spawn Unit Duration: 15.0; Spawn Unit Offset: 200; Leash Range: 1300.0; Factory Unit ID: nfac.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X041 : pgma]
-unam string = "TRIGSTR_6518"            # Name
-utip string = "Learn Preserve [X]"      # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNResurrect.blp" # Model Used
-utub string = "Teaches Preserve (A09B) at level 1 in slot X. Targets Allowed: air,alive,ground,notself,player,vulnerable; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 11.0; Mana Cost: 85; Cast Range: 750.0; Building Types Allowed: 15.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Preserve (A09B) at level 1 in slot X. Targets Allowed: air,alive,ground,notself,player,vulnerable; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 11.0; Mana Cost: 85; Cast Range: 750.0; Building Types Allowed: 15.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X042 : pgma]
-unam string = "TRIGSTR_795"             # Name
-utip string = "Learn Evasion [X]"       # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNEvasion.blp" # Model Used
-utub string = "Teaches Evasion (AEev) at level 1 in slot X. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Chance to Evade: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Evasion (AEev) at level 1 in slot X. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Chance to Evade: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X043 : pgma]
-unam string = "TRIGSTR_13891"           # Name
-utip string = "Learn Bloodlust [X]"     # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNBloodlust.blp" # Model Used
-utub string = "Teaches Bloodlust (A0ID) at level 1 in slot X. Targets Allowed: air,friend,ground,neutral,organic,self; Casting Time: 0; Duration - Normal: 30.0; Duration - Hero: 30.0; Cooldown: 3.0; Mana Cost: 40; Cast Range: 600; Attack Speed Increase (%): 0.25; Movement Speed Increase (%): 0.25; Scaling Factor: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Bloodlust (A0ID) at level 1 in slot X. Targets Allowed: air,friend,ground,neutral,organic,self; Casting Time: 0; Duration - Normal: 30.0; Duration - Hero: 30.0; Cooldown: 3.0; Mana Cost: 40; Cast Range: 600; Attack Speed Increase (%): 0.25; Movement Speed Increase (%): 0.25; Scaling Factor: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X044 : pgma]
-unam string = "TRIGSTR_14366"           # Name
-utip string = "Learn Bash [X]"          # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNBash.blp" # Model Used
-utub string = "Teaches Bash (ACbh) at level 1 in slot X. Targets Allowed: ground; Casting Time: 0; Duration - Normal: 1.0; Duration - Hero: 1.0; Cooldown: 0; Mana Cost: 0; Area of Effect: 0; Chance to Bash: 35.0; Damage Multiplier: 0; Damage Bonus: 25; Chance to Miss: 0; Never Miss: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Bash (ACbh) at level 1 in slot X. Targets Allowed: ground; Casting Time: 0; Duration - Normal: 1.0; Duration - Hero: 1.0; Cooldown: 0; Mana Cost: 0; Area of Effect: 0; Chance to Bash: 35.0; Damage Multiplier: 0; Damage Bonus: 25; Chance to Miss: 0; Never Miss: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X045 : pgma]
-unam string = "TRIGSTR_10148"           # Name
-utip string = "Learn Spiked Carapace [X]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSpikedCarapace.blp" # Model Used
-utub string = "Teaches Spiked Carapace (AUts) at level 1 in slot X. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Returned Damage Factor: 0.25; Received Damage Factor: 1; Defense Bonus: 3.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Spiked Carapace (AUts) at level 1 in slot X. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Returned Damage Factor: 0.25; Received Damage Factor: 1; Defense Bonus: 3.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X046 : pgma]
-unam string = "TRIGSTR_7711"            # Name
-utip string = "Learn Incinerate [X]"    # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNIncinerate.blp" # Model Used
-utub string = "Teaches Incinerate (ANic) at level 1 in slot X. Targets Allowed: enemy,neutral,organic,nonancient; Casting Time: 0; Duration - Normal: 4.5; Duration - Hero: 4.0; Cooldown: 0; Mana Cost: 0; Area of Effect: 10.0; Bonus Damage Multiplier: 1.5; Death Damage Full Amount: 35.0; Death Damage Full Area: 100.0; Death Damage Half Amount: 20.0; Death Damage Half Area: 200.0; Death Damage Delay: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Incinerate (ANic) at level 1 in slot X. Targets Allowed: enemy,neutral,organic,nonancient; Casting Time: 0; Duration - Normal: 4.5; Duration - Hero: 4.0; Cooldown: 0; Mana Cost: 0; Area of Effect: 10.0; Bonus Damage Multiplier: 1.5; Death Damage Full Amount: 35.0; Death Damage Full Area: 100.0; Death Damage Half Amount: 20.0; Death Damage Half Area: 200.0; Death Damage Delay: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X047 : pgma]
-unam string = "TRIGSTR_13897"           # Name
-utip string = "Learn Wind Walk [X]"     # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNWindWalk.blp" # Model Used
-utub string = "Teaches Wind Walk (ANwk) at level 1 in slot X. Casting Time: 0; Duration - Normal: 20; Duration - Hero: 20; Cooldown: 45.0; Mana Cost: 0; Transition Time: 0.6; Movement Speed Increase (%): 0.1; Backstab Damage: 50; Backstab Damage: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Wind Walk (ANwk) at level 1 in slot X. Casting Time: 0; Duration - Normal: 20; Duration - Hero: 20; Cooldown: 45.0; Mana Cost: 0; Transition Time: 0.6; Movement Speed Increase (%): 0.1; Backstab Damage: 50; Backstab Damage: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[X048 : pgma]
-unam string = "TRIGSTR_13899"           # Name
-utip string = "Learn Polymorph [X]"     # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNPolymorph.blp" # Model Used
-utub string = "Teaches Polymorph (ACpy) at level 1 in slot X. Targets Allowed: air,enemies,ground,neutral,organic; Casting Time: 0; Duration - Normal: 4.0; Duration - Hero: 1.5; Cooldown: 15.0; Mana Cost: 50; Cast Range: 600.0; Maximum Creep Level: 5; Morph Units - Ground: nshe; Morph Units - Air: nshf; Morph Units - Amphibious: nsha; Morph Units - Water: nshw.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Polymorph (ACpy) at level 1 in slot X. Targets Allowed: air,enemies,ground,neutral,organic; Casting Time: 0; Duration - Normal: 4.0; Duration - Hero: 1.5; Cooldown: 15.0; Mana Cost: 50; Cast Range: 600.0; Maximum Creep Level: 5; Morph Units - Ground: nshe; Morph Units - Air: nshf; Morph Units - Amphibious: nsha; Morph Units - Water: nshw.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C049 : pgma]
-unam string = "TRIGSTR_14299"           # Name
-utip string = "Learn Cold Strike [C]"   # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNFrostNova.blp" # Model Used
-utub string = "Teaches Cold Strike (A0PZ) at level 1 in slot C. Targets Allowed: ground,enemy,air,neutral,organic; Casting Time: 0; Duration - Normal: 4; Duration - Hero: 1.5; Cooldown: 9.0; Mana Cost: 125; Area of Effect: 0.0; Cast Range: 800; Area of Effect Damage: 0.0; Specific Target Damage: 175.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Cold Strike (A0PZ) at level 1 in slot C. Targets Allowed: ground,enemy,air,neutral,organic; Casting Time: 0; Duration - Normal: 4; Duration - Hero: 1.5; Cooldown: 9.0; Mana Cost: 125; Area of Effect: 0.0; Cast Range: 800; Area of Effect Damage: 0.0; Specific Target Damage: 175.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C050 : pgma]
-unam string = "TRIGSTR_13903"           # Name
-utip string = "Learn Death Coil [C]"    # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNDeathCoil.blp" # Model Used
-utub string = "Teaches Death Coil (ACdc) at level 1 in slot C. Targets Allowed: air,ground,organic,notself,invu,vuln; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 7.0; Mana Cost: 75; Cast Range: 800; Amount Healed/Damaged: 50.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Death Coil (ACdc) at level 1 in slot C. Targets Allowed: air,ground,organic,notself,invu,vuln; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 7.0; Mana Cost: 75; Cast Range: 800; Amount Healed/Damaged: 50.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C051 : pgma]
-unam string = "TRIGSTR_13910"           # Name
-utip string = "Learn Healing Wave [C]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNHealingWave.blp" # Model Used
-utub string = "Teaches Healing Wave (AOhw) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 8.5; Mana Cost: 100; Area of Effect: 500; Cast Range: 700; Damage per Target: 140.0; Number of Targets Hit: 4; Damage Reduction per Target: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Healing Wave (AOhw) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 8.5; Mana Cost: 100; Area of Effect: 500; Cast Range: 700; Damage per Target: 140.0; Number of Targets Hit: 4; Damage Reduction per Target: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C052 : pgma]
-unam string = "TRIGSTR_14346"           # Name
-utip string = "Learn Endurance Aura [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNEnduranceAura.blp" # Model Used
-utub string = "Teaches Endurance Aura (AOae) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 900; Movement Speed Increase (%): 0.15; Attack Speed Increase (%): 0.05.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Endurance Aura (AOae) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 900; Movement Speed Increase (%): 0.15; Attack Speed Increase (%): 0.05.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C053 : pgma]
-unam string = "TRIGSTR_7129"            # Name
-utip string = "Learn Command Aura [C]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNCommandAura.blp" # Model Used
-utub string = "Teaches Command Aura (ACac) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Mana Cost: 0; Area of Effect: 900; Melee Bonus: 1; Ranged Bonus: 1; Flat Bonus: 0; Attack Damage Increase: 0.15.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Command Aura (ACac) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Mana Cost: 0; Area of Effect: 900; Melee Bonus: 1; Ranged Bonus: 1; Flat Bonus: 0; Attack Damage Increase: 0.15.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C054 : pgma]
-unam string = "TRIGSTR_14347"           # Name
-utip string = "Learn Trueshot Aura [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNTrueshotAura.blp" # Model Used
-utub string = "Teaches Trueshot Aura (AEar) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 900; Damage Bonus (%): 0.25; Melee Bonus: 0; Ranged Bonus: 1; Flat Bonus: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Trueshot Aura (AEar) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 900; Damage Bonus (%): 0.25; Melee Bonus: 0; Ranged Bonus: 1; Flat Bonus: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C055 : pgma]
-unam string = "TRIGSTR_2082"            # Name
-utip string = "Learn Unholy Aura [C]"   # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNUnholyAura.blp" # Model Used
-utub string = "Teaches Unholy Aura (AUau) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 2.0; Duration - Hero: 2.0; Cooldown: 0; Area of Effect: 900; Movement Speed Increase (%): 0.05; Life Regeneration Increase (%): 2.8; Percent Bonus: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Unholy Aura (AUau) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 2.0; Duration - Hero: 2.0; Cooldown: 0; Area of Effect: 900; Movement Speed Increase (%): 0.05; Life Regeneration Increase (%): 2.8; Percent Bonus: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C056 : pgma]
-unam string = "TRIGSTR_14348"           # Name
-utip string = "Learn Devotion Aura [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNDevotionAura.blp" # Model Used
-utub string = "Teaches Devotion Aura (AHad) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 4.0; Duration - Hero: 4.0; Cooldown: 0; Mana Cost: 0; Area of Effect: 1000.0; Armor Bonus: 4.5; Percent Bonus: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Devotion Aura (AHad) at level 1 in slot C. Targets Allowed: air,ground,friend,self,vuln,invu; Casting Time: 0; Duration - Normal: 4.0; Duration - Hero: 4.0; Cooldown: 0; Mana Cost: 0; Area of Effect: 1000.0; Armor Bonus: 4.5; Percent Bonus: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C057 : pgma]
-unam string = "TRIGSTR_1591"            # Name
-utip string = "Learn Tichmeh Armorz Aura [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNGenericSpell.blp" # Model Used
-utub string = "Teaches Tichmeh Armorz Aura (A012) at level 1 in slot C. Targets Allowed: air,enemies,ground,vulnerable; Casting Time: 0; Duration - Normal: 2.0; Duration - Hero: 1.0; Cooldown: 0; Mana Cost: 0; Area of Effect: 575.0; Cast Range: 650.0; Armor Bonus: -3.0; Percent Bonus: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Tichmeh Armorz Aura (A012) at level 1 in slot C. Targets Allowed: air,enemies,ground,vulnerable; Casting Time: 0; Duration - Normal: 2.0; Duration - Hero: 1.0; Cooldown: 0; Mana Cost: 0; Area of Effect: 575.0; Cast Range: 650.0; Armor Bonus: -3.0; Percent Bonus: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C058 : pgma]
-unam string = "TRIGSTR_13930"           # Name
-utip string = "Learn Shadow Strike [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNShadowStrike.blp" # Model Used
-utub string = "Teaches Shadow Strike (A0LH) at level 1 in slot C. Targets Allowed: ground,air,enemy,neutral,organic; Casting Time: 2.5; Duration - Normal: 7.5; Duration - Hero: 7.5; Cooldown: 6.0; Mana Cost: 65; Cast Range: 500.0; Decaying Damage: 20.0; Movement Speed Factor: 0.75; Attack Speed Factor: 0; Decay Power: 3; Initial Damage: 100.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Shadow Strike (A0LH) at level 1 in slot C. Targets Allowed: ground,air,enemy,neutral,organic; Casting Time: 2.5; Duration - Normal: 7.5; Duration - Hero: 7.5; Cooldown: 6.0; Mana Cost: 65; Cast Range: 500.0; Decaying Damage: 20.0; Movement Speed Factor: 0.75; Attack Speed Factor: 0; Decay Power: 3; Initial Damage: 100.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C059 : pgma]
-unam string = "TRIGSTR_13954"           # Name
-utip string = "Learn Devour Magic [C]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNDevourMagic.blp" # Model Used
-utub string = "Teaches Devour Magic (Advm) at level 1 in slot C. Targets Allowed: air,ground,ward,invu,vuln,tree; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 7; Mana Cost: 0; Area of Effect: 200; Cast Range: 900.0; Life Per Unit: 50; Mana Per Unit: 75; Life Per Buff: 25.0; Mana Per Buff: 0; Summoned Unit Damage: 450.0; Ignore Friendly Buffs: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Devour Magic (Advm) at level 1 in slot C. Targets Allowed: air,ground,ward,invu,vuln,tree; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 7; Mana Cost: 0; Area of Effect: 200; Cast Range: 900.0; Life Per Unit: 50; Mana Per Unit: 75; Life Per Buff: 25.0; Mana Per Buff: 0; Summoned Unit Damage: 450.0; Ignore Friendly Buffs: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C060 : pgma]
-unam string = "TRIGSTR_13958"           # Name
-utip string = "Learn Serpent Ward [C]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSerpentWard.blp" # Model Used
-utub string = "Teaches Serpent Ward (AOsw) at level 1 in slot C. Casting Time: 0; Duration - Normal: 20.0; Duration - Hero: 20.0; Cooldown: 9.0; Mana Cost: 40; Cast Range: 500; Summoned Unit Type: osp1; Summoned Unit Count: 2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Serpent Ward (AOsw) at level 1 in slot C. Casting Time: 0; Duration - Normal: 20.0; Duration - Hero: 20.0; Cooldown: 9.0; Mana Cost: 40; Cast Range: 500; Summoned Unit Type: osp1; Summoned Unit Count: 2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C061 : pgma]
-unam string = "TRIGSTR_13960"           # Name
-utip string = "Learn Summon Bear [C]"   # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSummonBear.blp" # Model Used
-utub string = "Teaches Summon Bear (ANsg) at level 1 in slot C. Casting Time: 0; Duration - Normal: 70; Duration - Hero: 70; Cooldown: 30.0; Mana Cost: 125; Area of Effect: 200; Summoned Unit Type: n02Q; Summoned Unit Count: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Summon Bear (ANsg) at level 1 in slot C. Casting Time: 0; Duration - Normal: 70; Duration - Hero: 70; Cooldown: 30.0; Mana Cost: 125; Area of Effect: 200; Summoned Unit Type: n02Q; Summoned Unit Count: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C062 : pgma]
-unam string = "TRIGSTR_13966"           # Name
-utip string = "Learn Summon Quilbeast [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSummonQuilbeast.blp" # Model Used
-utub string = "Teaches Summon Quilbeast (ANsq) at level 1 in slot C. Casting Time: 0; Duration - Normal: 50.0; Duration - Hero: 45.0; Cooldown: 22.0; Mana Cost: 75; Area of Effect: 200; Summoned Unit Type: nqb1; Summoned Unit Count: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Summon Quilbeast (ANsq) at level 1 in slot C. Casting Time: 0; Duration - Normal: 50.0; Duration - Hero: 45.0; Cooldown: 22.0; Mana Cost: 75; Area of Effect: 200; Summoned Unit Type: nqb1; Summoned Unit Count: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C063 : pgma]
-unam string = "TRIGSTR_13989"           # Name
-utip string = "Learn Summon Hawk [C]"   # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSummonHawk.blp" # Model Used
-utub string = "Teaches Summon Hawk (ANsw) at level 1 in slot C. Casting Time: 0; Duration - Normal: 50.0; Duration - Hero: 50.0; Cooldown: 40.0; Mana Cost: 100; Area of Effect: 200; Summoned Unit Type: nwe1; Summoned Unit Count: 2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Summon Hawk (ANsw) at level 1 in slot C. Casting Time: 0; Duration - Normal: 50.0; Duration - Hero: 50.0; Cooldown: 40.0; Mana Cost: 100; Area of Effect: 200; Summoned Unit Type: nwe1; Summoned Unit Count: 2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C064 : pgma]
-unam string = "TRIGSTR_1499"            # Name
-utip string = "Learn Carrion Beetles [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNCarrionBeetles.blp" # Model Used
-utub string = "Teaches Carrion Beetles (A029) at level 1 in slot C. Casting Time: 0; Duration - Normal: 50.0; Duration - Hero: 50.0; Cooldown: 15; Mana Cost: 90; Area of Effect: 200; Cast Range: 800; Summoned Unit: u001; Number of Summoned Units: 3.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Carrion Beetles (A029) at level 1 in slot C. Casting Time: 0; Duration - Normal: 50.0; Duration - Hero: 50.0; Cooldown: 15; Mana Cost: 90; Area of Effect: 200; Cast Range: 800; Summoned Unit: u001; Number of Summoned Units: 3.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C065 : pgma]
-unam string = "TRIGSTR_14004"           # Name
-utip string = "Learn Feral Spirit [C]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNFeralSpirit.blp" # Model Used
-utub string = "Teaches Feral Spirit (AOsf) at level 1 in slot C. Casting Time: 0; Duration - Normal: 60; Duration - Hero: 60; Cooldown: 20.0; Mana Cost: 75; Area of Effect: 200; Cast Range: 800; Summoned Unit: osw2; Number of Summoned Units: 2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Feral Spirit (AOsf) at level 1 in slot C. Casting Time: 0; Duration - Normal: 60; Duration - Hero: 60; Cooldown: 20.0; Mana Cost: 75; Area of Effect: 200; Cast Range: 800; Summoned Unit: osw2; Number of Summoned Units: 2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C066 : pgma]
-unam string = "TRIGSTR_1056"            # Name
-utip string = "Learn Force Of Nature [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNForceOfNature.blp" # Model Used
-utub string = "Teaches Force Of Nature (A007) at level 1 in slot C. Casting Time: 0; Duration - Normal: 60; Duration - Hero: 60; Cooldown: 20.0; Mana Cost: 50; Area of Effect: 200; Cast Range: 800; Summoned Unit: e00R; Number of Summoned Units: 3.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Force Of Nature (A007) at level 1 in slot C. Casting Time: 0; Duration - Normal: 60; Duration - Hero: 60; Cooldown: 20.0; Mana Cost: 50; Area of Effect: 200; Cast Range: 800; Summoned Unit: e00R; Number of Summoned Units: 3.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C067 : pgma]
-unam string = "TRIGSTR_12152"           # Name
-utip string = "Learn Summon Clockwerks [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSummonClockwerks.blp" # Model Used
-utub string = "Teaches Summon Clockwerks (A0AH) at level 1 in slot C. Casting Time: 0; Duration - Normal: 25.0; Duration - Hero: 25.0; Cooldown: 12.0; Mana Cost: 50; Area of Effect: 200; Summoned Unit Type: n037; Summoned Unit Count: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Summon Clockwerks (A0AH) at level 1 in slot C. Casting Time: 0; Duration - Normal: 25.0; Duration - Hero: 25.0; Cooldown: 12.0; Mana Cost: 50; Area of Effect: 200; Summoned Unit Type: n037; Summoned Unit Count: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C068 : pgma]
-unam string = "TRIGSTR_15311"           # Name
-utip string = "Learn Feedback [C]"      # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNFeedback.blp" # Model Used
-utub string = "Teaches Feedback (Afbk) at level 1 in slot C. Targets Allowed: air,ground,enemy,neutral; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Mana Cost: 0; Cast Range: 500.0; Max Mana Drained - Units: 5.0; Damage Ratio - Units (%): 1; Max Mana Drained - Heros: 10.0; Damage Ratio - Heros (%): 1; Summoned Damage: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Feedback (Afbk) at level 1 in slot C. Targets Allowed: air,ground,enemy,neutral; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Mana Cost: 0; Cast Range: 500.0; Max Mana Drained - Units: 5.0; Damage Ratio - Units (%): 1; Max Mana Drained - Heros: 10.0; Damage Ratio - Heros (%): 1; Summoned Damage: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C069 : pgma]
-unam string = "TRIGSTR_15295"           # Name
-utip string = "Learn Critical Strike [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNCriticalStrike.blp" # Model Used
-utub string = "Teaches Critical Strike (AOcr) at level 1 in slot C. Targets Allowed: air,ground,enemy,neutral; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 0; Cast Range: 1500.0; Chance to Critical Strike: 20.0; Damage Multiplier: 2; Damage Bonus: 0; Chance to Evade: 0; Never Miss: 0; Exclude Item Damage: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Critical Strike (AOcr) at level 1 in slot C. Targets Allowed: air,ground,enemy,neutral; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Area of Effect: 0; Cast Range: 1500.0; Chance to Critical Strike: 20.0; Damage Multiplier: 2; Damage Bonus: 0; Chance to Evade: 0; Never Miss: 0; Exclude Item Damage: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C070 : pgma]
-unam string = "TRIGSTR_14028"           # Name
-utip string = "Learn Spell Shield [C]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSpellShield.blp" # Model Used
-utub string = "Teaches Spell Shield (A0QC) at level 1 in slot C. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 60.0; Mana Cost: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Spell Shield (A0QC) at level 1 in slot C. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 60.0; Mana Cost: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C071 : pgma]
-unam string = "TRIGSTR_1721"            # Name
-utip string = "Learn Spell Resistance [C]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSpellShield.blp" # Model Used
-utub string = "Teaches Spell Resistance (A03T) at level 1 in slot C. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Mana Cost: 0; Damage Bonus: 0; Damage Reduction: 0.25.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Spell Resistance (A03T) at level 1 in slot C. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 0; Mana Cost: 0; Damage Bonus: 0; Damage Reduction: 0.25.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[C072 : pgma]
-unam string = "TRIGSTR_14031"           # Name
-utip string = "Learn Slow Poison [C]"   # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSlowPoison.blp" # Model Used
-utub string = "Teaches Slow Poison (Aspo) at level 1 in slot C. Targets Allowed: air,ground,organic; Casting Time: 0; Duration - Normal: 5; Duration - Hero: 1; Cooldown: 0; Mana Cost: 0; Damage Per Second: 4; Movement Speed Factor: 0.3; Attack Speed Factor: 0.25; Stacking Type: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Slow Poison (Aspo) at level 1 in slot C. Targets Allowed: air,ground,organic; Casting Time: 0; Duration - Normal: 5; Duration - Hero: 1; Cooldown: 0; Mana Cost: 0; Damage Per Second: 4; Movement Speed Factor: 0.3; Attack Speed Factor: 0.25; Stacking Type: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V073 : pgma]
-unam string = "TRIGSTR_1729"            # Name
-utip string = "Learn CHIMERA [V]"       # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNChimaera.blp" # Model Used
-utub string = "Teaches CHIMERA (A039) at level 1 in slot V. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 180; Mana Cost: 175; Area of Effect: 200; Summoned Unit Type: h019; Summoned Unit Count: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches CHIMERA (A039) at level 1 in slot V. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 180; Mana Cost: 175; Area of Effect: 200; Summoned Unit Type: h019; Summoned Unit Count: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V074 : pgma]
-unam string = "TRIGSTR_11802"           # Name
-utip string = "Learn Transmute [V]"     # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNTransmute.blp" # Model Used
-utub string = "Teaches Transmute (ANtm) at level 1 in slot V. Targets Allowed: air,enemies,ground,neutral,nonancient,nonhero,vulnerable; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 145.0; Mana Cost: 175; Cast Range: 450.0; Gold Cost Factor: 1.2; Lumber Cost Factor: 0; Max Creep Level: 6; Allow Bounty: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Transmute (ANtm) at level 1 in slot V. Targets Allowed: air,enemies,ground,neutral,nonancient,nonhero,vulnerable; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 145.0; Mana Cost: 175; Cast Range: 450.0; Gold Cost Factor: 1.2; Lumber Cost Factor: 0; Max Creep Level: 6; Allow Bounty: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V075 : pgma]
-unam string = "TRIGSTR_14044"           # Name
-utip string = "Learn Death And Decay [V]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNDeathAndDecay.blp" # Model Used
-utub string = "Teaches Death And Decay (AUdd) at level 1 in slot V. Targets Allowed: air,ground,ward; Casting Time: 0; Duration - Normal: 15.0; Duration - Hero: 15.0; Cooldown: 180.0; Mana Cost: 175; Area of Effect: 500.0; Cast Range: 1300.0; Max Life Drained per Second (%): 0.06; Building Reduction: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Death And Decay (AUdd) at level 1 in slot V. Targets Allowed: air,ground,ward; Casting Time: 0; Duration - Normal: 15.0; Duration - Hero: 15.0; Cooldown: 180.0; Mana Cost: 175; Area of Effect: 500.0; Cast Range: 1300.0; Max Life Drained per Second (%): 0.06; Building Reduction: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V076 : pgma]
-unam string = "TRIGSTR_14058"           # Name
-utip string = "Learn Transmute [V]"     # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNTransmute.blp" # Model Used
-utub string = "Teaches Transmute (A0G0) at level 1 in slot V. Targets Allowed: air,enemies,ground,neutral,nonancient,nonhero,vulnerable; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 80.0; Mana Cost: 175; Cast Range: 450.0; Gold Cost Factor: 1.25; Lumber Cost Factor: 0; Max Creep Level: 6; Allow Bounty: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Transmute (A0G0) at level 1 in slot V. Targets Allowed: air,enemies,ground,neutral,nonancient,nonhero,vulnerable; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 80.0; Mana Cost: 175; Cast Range: 450.0; Gold Cost Factor: 1.25; Lumber Cost Factor: 0; Max Creep Level: 6; Allow Bounty: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V077 : pgma]
-unam string = "TRIGSTR_14060"           # Name
-utip string = "Learn Inferno [V]"       # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNInferno.blp" # Model Used
-utub string = "Teaches Inferno (AUin) at level 1 in slot V. Targets Allowed: ground,structure,debris,enemy,neutral; Casting Time: 0; Duration - Normal: 2.0; Duration - Hero: 1.5; Cooldown: 180; Mana Cost: 175; Area of Effect: 275.0; Cast Range: 900; Damage: 75.0; Duration: 160.0; Impact Delay: 0.3; Summoned Unit: ninf.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Inferno (AUin) at level 1 in slot V. Targets Allowed: ground,structure,debris,enemy,neutral; Casting Time: 0; Duration - Normal: 2.0; Duration - Hero: 1.5; Cooldown: 180; Mana Cost: 175; Area of Effect: 275.0; Cast Range: 900; Damage: 75.0; Duration: 160.0; Impact Delay: 0.3; Summoned Unit: ninf.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V078 : pgma]
-unam string = "TRIGSTR_14063"           # Name
-utip string = "Learn Resurrection [V]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNResurrection.blp" # Model Used
-utub string = "Teaches Resurrection (AHre) at level 1 in slot V. Targets Allowed: air,ground,dead,friend; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 180.0; Mana Cost: 200; Area of Effect: 1000.0; Cast Range: 400; Number of Corpses Raised: 10; Raised Units Are Invulnerable: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Resurrection (AHre) at level 1 in slot V. Targets Allowed: air,ground,dead,friend; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 180.0; Mana Cost: 200; Area of Effect: 1000.0; Cast Range: 400; Number of Corpses Raised: 10; Raised Units Are Invulnerable: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V079 : pgma]
-unam string = "TRIGSTR_14065"           # Name
-utip string = "Learn Tranquility [V]"   # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNTranquility.blp" # Model Used
-utub string = "Teaches Tranquility (AEtq) at level 1 in slot V. Targets Allowed: air,ground,friend,self,vuln,invu,neutral; Casting Time: 0; Duration - Normal: 30; Duration - Hero: 30; Cooldown: 60; Mana Cost: 90; Area of Effect: 1000.0; Life Healed: 3.75; Heal Interval: 0.1; Building Reduction: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Tranquility (AEtq) at level 1 in slot V. Targets Allowed: air,ground,friend,self,vuln,invu,neutral; Casting Time: 0; Duration - Normal: 30; Duration - Hero: 30; Cooldown: 60; Mana Cost: 90; Area of Effect: 1000.0; Life Healed: 3.75; Heal Interval: 0.1; Building Reduction: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V080 : pgma]
-unam string = "TRIGSTR_915"             # Name
-utip string = "Learn Camato Yannon [V]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNGenericSpell.blp" # Model Used
-utub string = "Teaches Camato Yannon (Afod) at level 1 in slot V. Targets Allowed: ground,enemy,air,neutral,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 375.0; Mana Cost: 200; Cast Range: 400.0; Graphic Delay: 0.25; Graphic Duration: 1; Damage: 1000.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Camato Yannon (Afod) at level 1 in slot V. Targets Allowed: ground,enemy,air,neutral,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 375.0; Mana Cost: 200; Cast Range: 400.0; Graphic Delay: 0.25; Graphic Duration: 1; Damage: 1000.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V081 : pgma]
-unam string = "TRIGSTR_2017"            # Name
-utip string = "Learn Torrential Tribute [V]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNGenericSpell.blp" # Model Used
-utub string = "Teaches Torrential Tribute (A044) at level 1 in slot V. Targets Allowed: enemies,hero,notself,vulnerable; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 400.0; Mana Cost: 450; Cast Range: 450.0; Graphic Delay: 0.25; Graphic Duration: 2.0; Damage: 99999.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Torrential Tribute (A044) at level 1 in slot V. Targets Allowed: enemies,hero,notself,vulnerable; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 400.0; Mana Cost: 450; Cast Range: 450.0; Graphic Delay: 0.25; Graphic Duration: 2.0; Damage: 99999.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V082 : pgma]
-unam string = "TRIGSTR_1707"            # Name
-utip string = "Learn Call of the Gods [V]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNGenericSpell.blp" # Model Used
-utub string = "Teaches Call of the Gods (A030) at level 1 in slot V. Targets Allowed: air,enemies,ground,neutral,nonancient; Casting Time: 0; Duration - Normal: 5.0; Duration - Hero: 5.0; Cooldown: 310.0; Mana Cost: 115; Area of Effect: 250.0; Cast Range: 350.0; Damage Dealt: 99999.0; Damage Interval: 0.5; Building Reduction: 0.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Call of the Gods (A030) at level 1 in slot V. Targets Allowed: air,enemies,ground,neutral,nonancient; Casting Time: 0; Duration - Normal: 5.0; Duration - Hero: 5.0; Cooldown: 310.0; Mana Cost: 115; Area of Effect: 250.0; Cast Range: 350.0; Damage Dealt: 99999.0; Damage Interval: 0.5; Building Reduction: 0.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V083 : pgma]
-unam string = "TRIGSTR_13408"           # Name
-utip string = "Learn Monsoon [V]"       # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNMonsoon.blp" # Model Used
-utub string = "Teaches Monsoon (A0U6) at level 1 in slot V. Casting Time: 0.3; Duration - Normal: 3.0; Duration - Hero: 3.0; Cooldown: 220.0; Mana Cost: 200; Area of Effect: 250.0; Cast Range: 850.0; Number of Waves: 12; Damage: 42.0; Number of Shards: 1; Building Reduction: 0.1; Damage Per Second: 10.0; Maximum Damage per Wave: 99999.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Monsoon (A0U6) at level 1 in slot V. Casting Time: 0.3; Duration - Normal: 3.0; Duration - Hero: 3.0; Cooldown: 220.0; Mana Cost: 200; Area of Effect: 250.0; Cast Range: 850.0; Number of Waves: 12; Damage: 42.0; Number of Shards: 1; Building Reduction: 0.1; Damage Per Second: 10.0; Maximum Damage per Wave: 99999.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V084 : pgma]
-unam string = "TRIGSTR_14178"           # Name
-utip string = "Learn Avatar [V]"        # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNAvatar.blp" # Model Used
-utub string = "Teaches Avatar (AHav) at level 1 in slot V. Casting Time: 0; Duration - Normal: 45.0; Duration - Hero: 45.0; Cooldown: 240.0; Mana Cost: 150; Area of Effect: 0.5; Defense Bonus: 5; Hit Point Bonus: 500; Damage Bonus: 30.0; Magic Damage Reduction: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Avatar (AHav) at level 1 in slot V. Casting Time: 0; Duration - Normal: 45.0; Duration - Hero: 45.0; Cooldown: 240.0; Mana Cost: 150; Area of Effect: 0.5; Defense Bonus: 5; Hit Point Bonus: 500; Damage Bonus: 30.0; Magic Damage Reduction: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V085 : pgma]
-unam string = "TRIGSTR_14180"           # Name
-utip string = "Learn Doom [V]"          # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNDoom.blp" # Model Used
-utub string = "Teaches Doom (ANdo) at level 1 in slot V. Targets Allowed: air,ground,nonancient,nonhero,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 180.0; Mana Cost: 150; Cast Range: 700.0; Damage Per Second: 75.0; Number of Summoned Units: 2; Summoned Unit Duration (seconds): 70.0; Maximum Creep Level: 5; Movement Speed Factor: 0; Summoned Unit Type: nba2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Doom (ANdo) at level 1 in slot V. Targets Allowed: air,ground,nonancient,nonhero,organic; Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 180.0; Mana Cost: 150; Cast Range: 700.0; Damage Per Second: 75.0; Number of Summoned Units: 2; Summoned Unit Duration (seconds): 70.0; Maximum Creep Level: 5; Movement Speed Factor: 0; Summoned Unit Type: nba2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V086 : pgma]
-unam string = "TRIGSTR_11095"           # Name
-utip string = "Learn Animate Dead [V]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNAnimateDead.blp" # Model Used
-utub string = "Teaches Animate Dead (AUan) at level 1 in slot V. Targets Allowed: air,ground,dead; Casting Time: 0; Duration - Normal: 30.0; Duration - Hero: 30.0; Cooldown: 140.0; Mana Cost: 175; Area of Effect: 900; Cast Range: 400; Number of Corpses Raised: 8; Inherit Upgrades: 1; Raised Units Are Invulnerable: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Animate Dead (AUan) at level 1 in slot V. Targets Allowed: air,ground,dead; Casting Time: 0; Duration - Normal: 30.0; Duration - Hero: 30.0; Cooldown: 140.0; Mana Cost: 175; Area of Effect: 900; Cast Range: 400; Number of Corpses Raised: 8; Inherit Upgrades: 1; Raised Units Are Invulnerable: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V087 : pgma]
-unam string = "TRIGSTR_9446"            # Name
-utip string = "Learn Absinthe [V]"      # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNGenericSpell.blp" # Model Used
-utub string = "Teaches Absinthe (A0GC) at level 1 in slot V. Targets Allowed: ground; Casting Time: 0; Duration - Normal: 0.01; Duration - Hero: 0.01; Cooldown: 160.0; Mana Cost: 100; Area of Effect: 500.0; Cast Range: 900.0; Attacks Prevented: 0; Chance To Miss (%): 0; Movement Speed Modifier: 0; Attack Speed Modifier: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Absinthe (A0GC) at level 1 in slot V. Targets Allowed: ground; Casting Time: 0; Duration - Normal: 0.01; Duration - Hero: 0.01; Cooldown: 160.0; Mana Cost: 100; Area of Effect: 500.0; Cast Range: 900.0; Attacks Prevented: 0; Chance To Miss (%): 0; Movement Speed Modifier: 0; Attack Speed Modifier: 0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V088 : pgma]
-unam string = "TRIGSTR_14185"           # Name
-utip string = "Learn Stampede [V]"      # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNStampede.blp" # Model Used
-utub string = "Teaches Stampede (ANst) at level 1 in slot V. Targets Allowed: ground,structure,debris,enemy,neutral; Casting Time: 0; Duration - Normal: 15.0; Duration - Hero: 15.0; Cooldown: 180; Mana Cost: 200; Area of Effect: 1000; Cast Range: 500.0; Beasts Per Second: 4; Beast Collision Radius: 56.0; Damage Amount: 65.0; Damage Radius: 250.0; Damage Delay: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Stampede (ANst) at level 1 in slot V. Targets Allowed: ground,structure,debris,enemy,neutral; Casting Time: 0; Duration - Normal: 15.0; Duration - Hero: 15.0; Cooldown: 180; Mana Cost: 200; Area of Effect: 1000; Cast Range: 500.0; Beasts Per Second: 4; Beast Collision Radius: 56.0; Damage Amount: 65.0; Damage Radius: 250.0; Damage Delay: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V089 : pgma]
-unam string = "TRIGSTR_4501"            # Name
-utip string = "Learn No Pool/No Share [V]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNGenericSpell.blp" # Model Used
-utub string = "Teaches No Pool/No Share (A07Q) at level 1 in slot V. Targets Allowed: ground,self; Casting Time: 0; Duration - Normal: 0.0; Duration - Hero: 5.0; Cooldown: 160.0; Mana Cost: 180; Area of Effect: 50.0; Damage: 150.0; Extra Damage To Target: 0; Movement Speed Reduction: 0.5; Attack Speed Reduction: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches No Pool/No Share (A07Q) at level 1 in slot V. Targets Allowed: ground,self; Casting Time: 0; Duration - Normal: 0.0; Duration - Hero: 5.0; Cooldown: 160.0; Mana Cost: 180; Area of Effect: 50.0; Damage: 150.0; Extra Damage To Target: 0; Movement Speed Reduction: 0.5; Attack Speed Reduction: 0.2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V090 : pgma]
-unam string = "TRIGSTR_14209"           # Name
-utip string = "Learn Starfall [V]"      # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNStarfall.blp" # Model Used
-utub string = "Teaches Starfall (AEsf) at level 1 in slot V. Targets Allowed: air,ground,structure,enemy,neutral; Casting Time: 0; Duration - Normal: 15.0; Duration - Hero: 15.0; Cooldown: 220.0; Mana Cost: 200; Area of Effect: 1200.0; Damage Dealt: 175.0; Damage Interval: 1.25; Building Reduction: 0.1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Starfall (AEsf) at level 1 in slot V. Targets Allowed: air,ground,structure,enemy,neutral; Casting Time: 0; Duration - Normal: 15.0; Duration - Hero: 15.0; Cooldown: 220.0; Mana Cost: 200; Area of Effect: 1200.0; Damage Dealt: 175.0; Damage Interval: 1.25; Building Reduction: 0.1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V091 : pgma]
-unam string = "TRIGSTR_14220"           # Name
-utip string = "Learn Big Bad Voodoo [V]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNBigBadVoodoo.blp" # Model Used
-utub string = "Teaches Big Bad Voodoo (AOvd) at level 1 in slot V. Targets Allowed: air,ground,friend,vuln,invu; Casting Time: 0; Duration - Normal: 20.0; Duration - Hero: 20.0; Cooldown: 160.0; Mana Cost: 70; Area of Effect: 800.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Big Bad Voodoo (AOvd) at level 1 in slot V. Targets Allowed: air,ground,friend,vuln,invu; Casting Time: 0; Duration - Normal: 20.0; Duration - Hero: 20.0; Cooldown: 160.0; Mana Cost: 70; Area of Effect: 800.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V092 : pgma]
-unam string = "TRIGSTR_14223"           # Name
-utip string = "Learn Phoenix [V]"       # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNPhoenix.blp" # Model Used
-utub string = "Teaches Phoenix (AHpx) at level 1 in slot V. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 200.0; Mana Cost: 175; Area of Effect: 200; Summoned Unit Type: hphx; Summoned Unit Count: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Phoenix (AHpx) at level 1 in slot V. Casting Time: 0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 200.0; Mana Cost: 175; Area of Effect: 200; Summoned Unit Type: hphx; Summoned Unit Count: 1.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V093 : pgma]
-unam string = "TRIGSTR_1168"            # Name
-utip string = "Learn Summon Druids [V]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSummonDruids.blp" # Model Used
-utub string = "Teaches Summon Druids (A00Y) at level 1 in slot V. Casting Time: 0; Duration - Normal: 20.0; Duration - Hero: 20.0; Cooldown: 180.0; Mana Cost: 150; Area of Effect: 200; Cast Range: 800; Summoned Unit: e00B; Number of Summoned Units: 5.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Summon Druids (A00Y) at level 1 in slot V. Casting Time: 0; Duration - Normal: 20.0; Duration - Hero: 20.0; Cooldown: 180.0; Mana Cost: 150; Area of Effect: 200; Cast Range: 800; Summoned Unit: e00B; Number of Summoned Units: 5.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V094 : pgma]
-unam string = "TRIGSTR_14226"           # Name
-utip string = "Learn Locust Swarm [V]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNLocustSwarm.blp" # Model Used
-utub string = "Teaches Locust Swarm (AUls) at level 1 in slot V. Targets Allowed: air,ground,enemy; Casting Time: 0; Duration - Normal: 25.0; Duration - Hero: 25.0; Cooldown: 180; Mana Cost: 150; Area of Effect: 800; Number of Swarm Units: 32; Unit Release Interval (seconds): 0.01; Max Swarm Units Per Target: 22; Damage Return Factor: 4.0; Damage Return Threshold: 20; Swarm Unit Type: uloc.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Locust Swarm (AUls) at level 1 in slot V. Targets Allowed: air,ground,enemy; Casting Time: 0; Duration - Normal: 25.0; Duration - Hero: 25.0; Cooldown: 180; Mana Cost: 150; Area of Effect: 800; Number of Swarm Units: 32; Unit Release Interval (seconds): 0.01; Max Swarm Units Per Target: 22; Damage Return Factor: 4.0; Damage Return Threshold: 20; Swarm Unit Type: uloc.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V095 : pgma]
-unam string = "TRIGSTR_14228"           # Name
-utip string = "Learn Serpent Ward [V]"  # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNSerpentWard.blp" # Model Used
-utub string = "Teaches Serpent Ward (A0EN) at level 1 in slot V. Casting Time: 0; Duration - Normal: 20.0; Duration - Hero: 20.0; Cooldown: 10.0; Mana Cost: 40; Cast Range: 500; Summoned Unit Type: osp1; Summoned Unit Count: 2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Serpent Ward (A0EN) at level 1 in slot V. Casting Time: 0; Duration - Normal: 20.0; Duration - Hero: 20.0; Cooldown: 10.0; Mana Cost: 40; Cast Range: 500; Summoned Unit Type: osp1; Summoned Unit Count: 2.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
-
-[V096 : pgma]
-unam string = "TRIGSTR_14230"           # Name
-utip string = "Learn Reincarnation [V]" # Tooltip - Basic
-ifil string = "ReplaceableTextures\\CommandButtons\\BTNReincarnation.blp" # Model Used
-utub string = "Teaches Reincarnation (AOre) at level 1 in slot V. Casting Time: 2.0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 400.0; Reincarnation Delay: 6.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Tooltip - Extended
-ides string = "Teaches Reincarnation (AOre) at level 1 in slot V. Casting Time: 2.0; Duration - Normal: 0; Duration - Hero: 0; Cooldown: 400.0; Reincarnation Delay: 6.0.|nCustom Hero mode only. Buy within 45 seconds. One ability per slot; one copy of each ability per team." @new # Description
 
 [I02V : will]
 

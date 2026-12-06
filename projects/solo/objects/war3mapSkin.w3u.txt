@@ -2973,10 +2973,6 @@ utub string = "|cffffcc00Myrmidon Warrior|r  •  Carry  •  Easy|nWater Blast 
 uaap string = ""                        # Required Animation Names - Attachments
 upru int = 1
 
-[n02P : ntor]
-unsf string = "TRIGSTR_4512"            # Name - Editor Suffix
-umdl string = "Doodads\\Terrain\\CliffDoodad\\Waterfall\\Waterfall.mdl" # Model File
-
 [h029 : hfoo]
 utub string = "" @base                  # Tooltip - Extended
 ussc real = 0.1                         # Selection Scale
@@ -3568,37 +3564,6 @@ ussc real = 1.5                         # Selection Scale
 uma2 unreal = 0.15                      # Attack 2 - Projectile Arc
 ua2m string = "Abilities\\Weapons\\Rifle\\RifleImpact.mdl" # Attack 2 - Projectile Art
 upor string = ""                        # Portrait Model File
-
-[o00L : osw1]
-unam string = "TRIGSTR_6152"            # Name
-usca real = 1.4                         # Scaling Value
-ussc real = 2.2                         # Selection Scale
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Score Screen
-uico string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Game Interface
-umdl string = "units\\creeps\\Wendigo\\Wendigo.mdl" # Model File
-uclr int = 150                          # Tinting Color 1 (Red)
-uclg int = 150                          # Tinting Color 2 (Green)
-
-[o00M : osw3]
-unam string = "TRIGSTR_6153"            # Name
-usca real = 1.5                         # Scaling Value
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Score Screen
-unsf string = "TRIGSTR_6154"            # Name - Editor Suffix
-uico string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Game Interface
-umdl string = "units\\creeps\\Wendigo\\Wendigo.mdl" # Model File
-uclr int = 150                          # Tinting Color 1 (Red)
-uclg int = 150                          # Tinting Color 2 (Green)
-ussc real = 2.2                         # Selection Scale
-
-[o00N : osw3]
-unam string = "TRIGSTR_6155"            # Name
-usca real = 1.6                         # Scaling Value
-ussc real = 2.4                         # Selection Scale
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Score Screen
-uico string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Game Interface
-umdl string = "units\\creeps\\Wendigo\\Wendigo.mdl" # Model File
-uclr int = 150                          # Tinting Color 1 (Red)
-uclg int = 150                          # Tinting Color 2 (Green)
 
 [H036 : Hpal]
 ubpx int = 1                            # Button Position (X)
@@ -4726,18 +4691,6 @@ utip string = ""                        # Tooltip - Basic
 uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
 usca real = 4                           # Scaling Value
 
-[h045 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "EnergyShield_Full.mdl"   # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_6129"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 1.5                         # Scaling Value
-
 [n045 : ngme]
 unam string = "TRIGSTR_8172"            # Name
 uubs string = ""
@@ -4781,39 +4734,6 @@ ulpz unreal = 80                        # Projectile Launch - Z
 uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
 uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
 upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model File
-
-[u00H : uskm]
-utub string = "TRIGSTR_6749"            # Tooltip - Extended
-unsf string = "TRIGSTR_6737"            # Name - Editor Suffix
-usca real = 1.1                         # Scaling Value
-ussc real = 1.1                         # Selection Scale
-uclg int = 125                          # Tinting Color 2 (Green)
-uclb int = 235                          # Tinting Color 3 (Blue)
-uclr int = 75                           # Tinting Color 1 (Red)
-
-[h046 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "units\\nightelf\\Wisp\\Wisp.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_7495"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 2                           # Scaling Value
-
-[h047 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "PNZealot.mdl"            # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_7297"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 1.2                         # Scaling Value
 
 [H048 : Hmkg]
 ubpx int = 0                            # Button Position (X)
@@ -4989,18 +4909,6 @@ umdl string = "PestilantPrince.mdl"     # Model File
 ua1m string = "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl" # Attack 1 - Projectile Art
 ubpx int = 3                            # Button Position (X)
 
-[h04A : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "OrbOfCorruption.mdl"     # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_10550"           # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 1.3                         # Scaling Value
-
 [h04B : hfoo]
 utub string = "TRIGSTR_5665" @base      # Tooltip - Extended
 ussc real = 0.1                         # Selection Scale
@@ -5071,18 +4979,6 @@ uhot string = ""                        # Hotkey
 utip string = ""                        # Tooltip - Basic
 uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
 usca real = 2.5                         # Scaling Value
-
-[h04E : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "ChainElement.mdl"        # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_3368"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 4.5                         # Scaling Value
 
 [n04D : nsnp]
 uabs string = "" @base                  # Normal Skin
@@ -5216,21 +5112,6 @@ uclg int = 160                          # Tinting Color 2 (Green)
 usca real = 0.1                         # Scaling Value
 unsf string = "TRIGSTR_8036"            # Name - Editor Suffix
 ubpy int = 1                            # Button Position (Y)
-
-[h04K : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "Psionic Shot Green.mdl"  # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_10909"           # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 4.5                         # Scaling Value
-
-[n04Q : nwe1]
-unsf string = "TRIGSTR_11263"           # Name - Editor Suffix
 
 [n04R : nwe2]
 unsf string = "TRIGSTR_11551"           # Name - Editor Suffix
@@ -5596,14 +5477,6 @@ unsf string = "TRIGSTR_5082"            # Name - Editor Suffix
 end = base
 unsf string = "TRIGSTR_7085"            # Name - Editor Suffix
 
-[n05F : nske]
-end = base
-utip string = ""                        # Tooltip - Basic
-utub string = ""                        # Tooltip - Extended
-unsf string = "TRIGSTR_6719"            # Name - Editor Suffix
-usca real = 1.2                         # Scaling Value
-ussc real = 1.1                         # Selection Scale
-
 [u00N : uabo]
 utub string = "TRIGSTR_10517" @base     # Tooltip - Extended
 ussc real = 1.4 @base                   # Selection Scale
@@ -5616,11 +5489,6 @@ uabs string = "Aap1"                    # Normal Skin
 uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
 uclg int = 125                          # Tinting Color 2 (Green)
 uclr int = 75                           # Tinting Color 1 (Red)
-
-[n05G : nskg]
-unsf string = "TRIGSTR_10585"           # Name - Editor Suffix
-unam string = "TRIGSTR_10586"           # Name
-umdl string = "war3mapImported\\SkeletonKing.mdl" # Model File
 
 [H04T : Hblm]
 unam string = "TRIGSTR_12760"           # Name
@@ -5825,19 +5693,6 @@ uhas string = ""                        # Hero Skin
 ubpx int = 3                            # Button Position (X)
 ubpy int = 0                            # Button Position (Y)
 
-[h04V : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "TimberChainHead.mdl"     # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_12307"           # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 2                           # Scaling Value
-ulpy unreal = -50                       # Projectile Launch - Y
-
 [n05J : nggr]
 end = base
 unam string = "TRIGSTR_11403"           # Name
@@ -5950,18 +5805,6 @@ usca real = 1.3                         # Scaling Value
 ussc real = 1.45                        # Selection Scale
 ubpx int = 1                            # Button Position (X)
 
-[h050 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "war3mapImported\\Scepter of the Tides.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_9364"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 1.8                         # Scaling Value
-
 [h051 : hhou]
 unsf string = "TRIGSTR_13592"           # Name - Editor Suffix
 ubpy int = 2                            # Button Position (Y)
@@ -6019,23 +5862,6 @@ uclr int = 100                          # Tinting Color 1 (Red)
 uclb int = 100                          # Tinting Color 3 (Blue)
 uclg int = 100                          # Tinting Color 2 (Green)
 usca real = 0.7                         # Scaling Value
-
-[n05Q : nglm]
-unsf string = "TRIGSTR_13758"           # Name - Editor Suffix
-usca real = 0.8                         # Scaling Value
-ussc real = 0.85                        # Selection Scale
-
-[e01A : ewsp]
-unam string = "TRIGSTR_14212"           # Name
-unsf string = "TRIGSTR_14213"           # Name - Editor Suffix
-uspa string = ""                        # Special
-umdl string = ".mdl"                    # Model File
-
-[e01B : ewsp]
-unam string = "TRIGSTR_14214"           # Name
-unsf string = "TRIGSTR_14215"           # Name - Editor Suffix
-umdl string = ".mdl"                    # Model File
-uspa string = ""                        # Special
 
 [n05S : nqb1]
 unsf string = "TRIGSTR_14253" @base     # Name - Editor Suffix
@@ -6119,21 +5945,6 @@ uclr int = 200                          # Tinting Color 1 (Red)
 uclg int = 100                          # Tinting Color 2 (Green)
 uclb int = 100                          # Tinting Color 3 (Blue)
 
-[h056 : hfoo]
-unam string = "TRIGSTR_13538"           # Name
-umdl string = "Abilities\\Spells\\Human\\StormBolt\\StormBoltMissile.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-
-[h057 : hpea]
-unam string = "TRIGSTR_13678"           # Name
-usca real = 2                           # Scaling Value
-uclr int = 100                          # Tinting Color 1 (Red)
-uclg int = 100                          # Tinting Color 2 (Green)
-uclb int = 100                          # Tinting Color 3 (Blue)
-
-[h058 : hpea]
-unam string = "TRIGSTR_13679"           # Name
-
 [u015 : uloc]
 unam string = "TRIGSTR_14543"           # Name
 umdl string = "dummy.mdl"               # Model File
@@ -6141,32 +5952,6 @@ ushu string = ""                        # Shadow Image (Unit)
 umxp real = 0                           # Maximum Pitch Angle (degrees)
 umxr real = 0                           # Maximum Roll Angle (degrees)
 ushr int = 0                            # Has Water Shadow
-
-[u016 : uloc]
-unam string = "TRIGSTR_14557"           # Name
-umdl string = "dummy.mdl"               # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usca real = 3                           # Scaling Value
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-
-[h05A : hfoo]
-unam string = "TRIGSTR_14571"           # Name
-umdl string = "war3mapImported\\dummy.mdl" # Model File
-uico string = ""                        # Icon - Game Interface
-uerd real = 0                           # Elevation - Sample Radius
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-uimz unreal = 0                         # Projectile Impact - Z
-ulpz unreal = 0                         # Projectile Launch - Z
-ushu string = "ShadowFlyer"             # Shadow Image (Unit)
-uspa string = ""                        # Special
-ushh real = 160                         # Shadow Image - Height
-ushw real = 160                         # Shadow Image - Width
-ushy real = 80                          # Shadow Image - Center Y
-ushx real = 80                          # Shadow Image - Center X
-unsf string = "TRIGSTR_14572"           # Name - Editor Suffix
-usca real = 1.5                         # Scaling Value
 
 [n060 : nfac]
 umdl string = "war3mapImported\\BlackHoleSpell.mdl" # Model File
@@ -6186,17 +5971,6 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNDarkTroll.blp" # Icon - G
 ua1m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 1 - Projectile Art
 upor string = "_.mdl"                   # Portrait Model File
 
-[h05B : hpea]
-unam string = "TRIGSTR_14702"           # Name
-ushu string = ""                        # Shadow Image (Unit)
-umdl string = ".mdl"                    # Model File
-ulpz unreal = 40                        # Projectile Launch - Z
-utcc int = 1                            # Allow Custom Team Color
-uimz unreal = 25                        # Projectile Impact - Z
-uerd real = 0                           # Elevation - Sample Radius
-uble real = 0                           # Animation - Blend Time (seconds)
-unsf string = "TRIGSTR_14703"           # Name - Editor Suffix
-
 [h05C : hrif]
 
 [o01F : oeye]
@@ -6210,29 +5984,6 @@ ushw real = 100                         # Shadow Image - Width
 usnd string = ""                        # Unit Sound Set
 unam string = "TRIGSTR_14749"           # Name
 uico string = "ReplaceableTextures\\CommandButtons\\BTNBearTrap.blp" # Icon - Game Interface
-
-[h05D : hfoo]
-unam string = "TRIGSTR_14705"           # Name
-usnd string = ""                        # Unit Sound Set
-umdl string = "Abilities\\Spells\\Other\\Tornado\\Tornado_Target.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-utip string = ""                        # Tooltip - Basic
-utub string = ""                        # Tooltip - Extended
-uico string = "UI\\Minimap\\Minimap-Tower" # Icon - Game Interface
-
-[u01A : ushd]
-end = dumy
-uble real = 0                           # Animation - Blend Time (seconds)
-umdl string = "war3mapImported\\instantdummy.mdx" # Model File
-unam string = "TRIGSTR_14706"           # Name
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-ushu string = "None"                    # Shadow Image (Unit)
-
-[e01E : ewsp]
-unam string = "TRIGSTR_14532"           # Name
-umdl string = "war3mapImported\\DUMMY.mdl" # Model File
-umxp real = 0                           # Maximum Pitch Angle (degrees)
 
 [o01E : oeye]
 umdl string = "war3mapImported\\dummy.mdl" # Model File
@@ -6250,23 +6001,6 @@ uerd real = 0                           # Elevation - Sample Radius
 uble real = 0                           # Animation - Blend Time (seconds)
 usnd string = ""                        # Unit Sound Set
 unsf string = "TRIGSTR_14898"           # Name - Editor Suffix
-
-[h059 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "Abilities\\Spells\\Other\\Tornado\\TornadoElemental.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_14918"           # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-
-[e01F : ewsp]
-unam string = "TRIGSTR_14976"           # Name
-utub string = ""                        # Tooltip - Extended
-umdl string = "war3mapImported\\dummy.mdl" # Model File
-uspa string = ""                        # Special
 
 [E01G : Ewar]
 unam string = "TRIGSTR_12745"           # Name
@@ -6713,19 +6447,6 @@ uclg int = 125                          # Tinting Color 2 (Green)
 uclb int = 100                          # Tinting Color 3 (Blue)
 ussc real = 2.7                         # Selection Scale
 
-[h05V : hfoo]
-unam string = "TRIGSTR_15862"           # Name
-umdl string = "DummyCaster.mdl"         # Model File
-ushu string = ""                        # Shadow Image (Unit)
-
-[h05W : hfoo]
-unam string = "TRIGSTR_15863"           # Name
-umdl string = "Abilities\\Weapons\\FrostWyrmMissile\\FrostWyrmMissile.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-uerd real = 0                           # Elevation - Sample Radius
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-
 [h055 : hfoo]
 unam string = "TRIGSTR_13537"           # Name
 umdl string = "none.mdl"                # Model File
@@ -6836,37 +6557,6 @@ uclb int = 150                          # Tinting Color 3 (Blue)
 unam string = "TRIGSTR_6304"            # Name
 uico string = "ReplaceableTextures\\CommandButtons\\BTNLobstrokkRed.blp" # Icon - Game Interface
 uclg int = 150                          # Tinting Color 2 (Green)
-
-[o00J : osp1]
-umdl string = "Units\\Creeps\\ForgottenOne\\ForgottenOneTent.mdl" # Model File
-uico string = "ReplaceableTextures\\CommandButtons\\BTNTentacle.blp" # Icon - Game Interface
-upor string = "Units\\Creeps\\ForgottenOne\\ForgottenOneTent.mdl" # Portrait Model File
-unam string = "TRIGSTR_2996"            # Name
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNTentacle.blp" # Icon - Score Screen
-ua1m string = "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl" # Attack 1 - Projectile Art
-usca real = 1.5                         # Scaling Value
-unsf string = "TRIGSTR_17718"           # Name - Editor Suffix
-ussc real = 2                           # Selection Scale
-uclr int = 150                          # Tinting Color 1 (Red)
-uclg int = 200                          # Tinting Color 2 (Green)
-ua2m string = "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl" # Attack 2 - Projectile Art
-uma2 unreal = 0.15                      # Attack 2 - Projectile Arc
-
-[o017 : osp1]
-umdl string = "Units\\Creeps\\ForgottenOne\\ForgottenOneTent.mdl" # Model File
-uico string = "ReplaceableTextures\\CommandButtons\\BTNTentacle.blp" # Icon - Game Interface
-upor string = "Units\\Creeps\\ForgottenOne\\ForgottenOneTent.mdl" # Portrait Model File
-unam string = "TRIGSTR_11660"           # Name
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNTentacle.blp" # Icon - Score Screen
-ua1m string = "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl" # Attack 1 - Projectile Art
-usca real = 1.7                         # Scaling Value
-unsf string = "TRIGSTR_13081"           # Name - Editor Suffix
-ussc real = 2                           # Selection Scale
-uclb int = 100                          # Tinting Color 3 (Blue)
-uclg int = 100                          # Tinting Color 2 (Green)
-uclr int = 100                          # Tinting Color 1 (Red)
-ua2m string = "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl" # Attack 2 - Projectile Art
-uma2 unreal = 0.15                      # Attack 2 - Projectile Arc
 
 [o018 : osp1]
 umdl string = "Units\\Creeps\\ForgottenOne\\ForgottenOneTent.mdl" # Model File

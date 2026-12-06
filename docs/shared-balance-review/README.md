@@ -35,8 +35,10 @@ The folders link to tab-separated data read from the final map archives. **Heroe
 - **League 799X** · 799X League Tiger Swipe.w3x · [Heroes](wrc6/league-799x/Heroes.tsv) · [Spells](wrc6/league-799x/Spell%20rank%20changes.tsv) · [Troops](wrc6/league-799x/Troop%20setup%20changes.tsv) · [Changed functions](wrc6/league-799x/Changed%20functions.tsv)
 - **League Solo** · Solo Foots League Tiger Swipe.w3x · [Heroes](wrc6/league-solo/Heroes.tsv) · [Spells](wrc6/league-solo/Spell%20rank%20changes.tsv) · [Troops](wrc6/league-solo/Troop%20setup%20changes.tsv) · [Changed functions](wrc6/league-solo/Changed%20functions.tsv)
 
-## Review and release
+## Combined 799X and Solo review
 
-Witch Doctor (#6) is on main. For the balance stack, review [#13](https://github.com/CptBeefheart42/footmen-frenzy/pull/13), [#14](https://github.com/CptBeefheart42/footmen-frenzy/pull/14), and [#15](https://github.com/CptBeefheart42/footmen-frenzy/pull/15). Use the final stacked version for playtesting. The local test builds are private. No league release has been cut.
+This branch includes the balance work in #15, retired items from #16, summon cleanup from #17 and the player wiki from #10. #6 is already on main. #13, #14 and #18 are included in #15. Do not apply the superseded pooling changes from #8 or #9.
 
-Before publishing, run the forge checks on the merged head, test one full Warcraft III lobby on each league map, and verify the deployed bot reads the result. In the client, try all five switches, both race trees, a second hero purchase, both Ghoul attacks, ward ownership, Guardian spells and item transfers. Check gold before and after the Public unlock and after the late bounty trigger.
+The tables above identify earlier private test snapshots. For the combined builds, see [the combined RC6 changelog](../combined-review/README.md).
+
+Land this branch once through the league forge after CI passes. Build both maps and regenerate the production wiki using the pinned game data. Check one full lobby on each map and verify the deployed bot reads the results before release.

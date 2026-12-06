@@ -8,7 +8,6 @@
     <AssemblyName>FFBuild</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DotNetZip" Version="1.16.0" />
     <PackageReference Include="WCSharp.ConstantGenerator" Version="3.1.3" />
     <PackageReference Include="WCSharp.CSharpLua" Version="6.0.2" />
     <PackageReference Include="WCSharp.CSharpLua.CoreSystem" Version="6.0.6" />
