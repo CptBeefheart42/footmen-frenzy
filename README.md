@@ -111,4 +111,4 @@ their owners' rights and permissions still apply.
 
 ### 799X lobby choices
 
-Allies can pass items between heroes and packhorses and share gold from match start through `-pool` or F3. Public votes on SD, AP or AR for up to 10 seconds. Ties default to SD. Public has endless Colossal waves. Bot-hosted games skip straight to Public SD. Pro votes on 5 or 10 waves (ties default to 10). Private chooses Off or 1–10 waves.
+Allies can pass items between heroes and packhorses and share gold through the Allies menu, `-pool` or F3. Public unlocks 230 seconds after the match starts. Pro and Private open immediately. A league hosting bot can request a gold-only lock for Public by sending `-nopool` before the timer expires (see [bot integration](docs/799x-bot-pooling.md)). Public votes on SD, AP or AR for up to 10 seconds. Ties default to SD. Public has endless Colossal waves. Bot-hosted games skip straight to Public SD. Pro votes on 5 or 10 waves (ties default to 10). Private chooses Off or 1–10 waves.
