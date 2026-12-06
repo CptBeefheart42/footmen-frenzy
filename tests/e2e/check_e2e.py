@@ -841,7 +841,7 @@ def check_kill_credit(run, bot):
 
 def check_afk(run, bot):
     """The AFK kick: the client (slot 1) never picks a hero and does nothing, and is removed by the map's own kick 15 s
-    after the mass began, or when the gold pool opens if that is later (799X Pub: the trading timer; Solo has no pool);
+    after the mass began, or when the gold pool opens if that is later (both maps have no trading timer);
     the result file drops it (an `afk` record, no roster entry, stats or usage rows). On 799X the map's auto-pick has
     given it a hero at the mass, so there the kick is for doing nothing."""
     res = check_files(run, bot, need_end=False)
@@ -859,10 +859,7 @@ def check_afk(run, bot):
     kicked = run.one("kicked")
     run.eq("the kick removed slot 1", kicked.get("slot"), "1")
     pool_in = as_int(mass.get("poolin")) or 0
-    if run.map == "799x":
-        run.check("main (Pub): the pool is still closed at the mass", pool_in > 15, f"poolin {pool_in}")
-    else:
-        run.eq("Solo: no pool to wait for", pool_in, 0)
+    run.eq("no trading timer delays the AFK kick", pool_in, 0)
     after = as_int(kicked.get("after"))
     run.check("the kick 15 s after the mass began, or when the pool opens",
               after is not None and abs(after - max(15, pool_in)) <= 1, f"after {after}, pool in {pool_in} at the mass")
