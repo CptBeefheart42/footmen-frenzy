@@ -51,7 +51,7 @@ globals
 
     hashtable GFB_Data = InitHashtable()
 boolean FFR4Pro=false
-boolean FFR4NoPool=true
+boolean FFPoolBotLock=false
     // Generated
 rect gg_rct_ALL_HERO= null
 rect gg_rct_ALL_HERO_NEW= null
@@ -2124,6 +2124,17 @@ integer FFModeStage=0
 boolean FFMode4K=false
 boolean FFModePrivateVote=false
 timer FFModeMenuTimer=null
+integer FFVoteKind=0
+timer FFVoteTimer=null
+trigger FFVoteTrigger=null
+dialog array FFVoteDlg
+button array FFVoteBtnA
+button array FFVoteBtnB
+button array FFVoteBtnC
+integer array FFVoteStep
+integer array FFVoteHeroChoice
+integer array FFVoteColoChoice
+button udg_dlg_btn_colossal_off=null
 integer udg_voting_mode= 0
 timer udg_timer_tech_delay_Captains_4= null
 timer udg_timer_foots_increase= null
@@ -3484,6 +3495,23 @@ group sf_sinkhole_enum_group=null
 real array sf_glaive_x
 real array sf_glaive_y
 integer sf_page_target_type=0
+boolean array AkamaDrainTick
+group udg_Pounce_Group= null
+hashtable AKV_Data=null
+integer udg_Pounce_Count= 0
+real array AkamaDrainPulse
+real array udg_Pounce_Damage
+trigger array AkamaDrainWatch
+unit array AkamaDrainHero
+boolean FF_LateMassBatch=false
+boolean FF_XP13 = false
+boolean FF_XP16 = false
+group FF_FirstSideOgres=null
+group array AXArmy
+hashtable AXState=null
+integer array BACountdown
+integer array GruntCountdown
+integer array MGCountdown
 endglobals
 // The persistent Cloud field supplies native silence; Tornado aura supplies an undispellable marker.
 // The channel guard uses active source timers, never a removable buff, to close dispel/application gaps.
@@ -6145,87 +6173,17 @@ function FF_IsStandardPub takes nothing returns boolean
     return udg_mode_pub and not FFR4Pro and not FFMode4K
 endfunction
 
-// Pooling never opens in this game: standard Pub when its unlock time is set to -1 (project.json settings).
-function FFPool_PubClosed takes nothing returns boolean
-    return FF_IsStandardPub() and FF_CFG_POOLING_PUB_OPEN_S < 0
-endfunction
 
-function PBI_Allowed takes nothing returns boolean
-    local integer owner = GetItemUserData(GetManipulatedItem())
-    return owner == 0 or owner == GetPlayerId(GetOwningPlayer(GetTriggerUnit())) + 1
-endfunction
 
-function PBI_Bind takes unit carrier, item whichItem returns nothing
-    if whichItem != null and GetItemTypeId(whichItem) != 0 and not IsItemPowerup(whichItem) and IsUnitType(carrier, UNIT_TYPE_HERO) and not IsUnitIllusion(carrier) and GetItemUserData(whichItem) == 0 then
-        call SetItemUserData(whichItem, GetPlayerId(GetOwningPlayer(carrier)) + 1)
-    endif
-endfunction
 
-function PBI_OnPickup takes nothing returns nothing
-    local unit carrier = GetTriggerUnit()
-    local item picked = GetManipulatedItem()
-    if not PBI_Allowed() then
-        call UnitRemoveItem(carrier, picked)
-        call DisplayTimedTextToPlayer(GetOwningPlayer(carrier), 0.0, 0.0, 3.0, "|cffffcc00This item is bound to " + GetPlayerName(Player(GetItemUserData(picked) - 1)) + ".|r")
-    else
-        call PBI_Bind(carrier, picked)
-    endif
-    set picked = null
-    set carrier = null
-endfunction
 
-function PBI_OnPurchase takes nothing returns nothing
-    local item purchased = GetSoldItem()
-    local unit buyer = GetBuyingUnit()
-    if FF_IsStandardPub() and buyer != null and purchased != null and not IsItemPowerup(purchased) then
-        call SetItemUserData(purchased, GetPlayerId(GetOwningPlayer(buyer)) + 1)
-    endif
-    set purchased = null
-    set buyer = null
-endfunction
 
-function PBI_OnPawn takes nothing returns nothing
-    call SetItemUserData(GetManipulatedItem(), 0)
-endfunction
 
-function PBI_BindInventory takes nothing returns nothing
-    local unit carrier = GetEnumUnit()
-    local integer slot = 0
-    loop
-        exitwhen slot >= 6
-        call PBI_Bind(carrier, UnitItemInSlot(carrier, slot))
-        set slot = slot + 1
-    endloop
-    set carrier = null
-endfunction
 
-function PBI_Init takes nothing returns nothing
-    local trigger pickup = CreateTrigger()
-    local trigger pawn = CreateTrigger()
-    local trigger purchase = CreateTrigger()
-    local integer index = 0
-    local group existing = CreateGroup()
-    local rect bounds = GetWorldBounds()
-    loop
-        exitwhen index >= bj_MAX_PLAYER_SLOTS
-        call TriggerRegisterPlayerUnitEvent(pickup, Player(index), EVENT_PLAYER_UNIT_PICKUP_ITEM, null)
-        call TriggerRegisterPlayerUnitEvent(purchase, Player(index), EVENT_PLAYER_UNIT_SELL_ITEM, null)
-        call TriggerRegisterPlayerUnitEvent(pawn, Player(index), EVENT_PLAYER_UNIT_PAWN_ITEM, null)
-        set index = index + 1
-    endloop
-    call TriggerAddAction(pickup, function PBI_OnPickup)
-    call TriggerAddAction(purchase, function PBI_OnPurchase)
-    set purchase = null
-    call TriggerAddAction(pawn, function PBI_OnPawn)
-    call GroupEnumUnitsInRect(existing, bounds, null)
-    call ForGroup(existing, function PBI_BindInventory)
-    call DestroyGroup(existing)
-    call RemoveRect(bounds)
-    set existing = null
-    set bounds = null
-    set pickup = null
-    set pawn = null
-endfunction
+
+
+
+
 
 
 
@@ -10269,56 +10227,56 @@ function FFGS_InitSettings takes nothing returns nothing
     set ffgs_spawn_enabled[49]=true
     set ffgs_spawn_enabled[50]=true
     set ffgs_spawn_interval[0]=8.00
-    set ffgs_spawn_interval[1]=6.50
+    set ffgs_spawn_interval[1]=7.00
     set ffgs_spawn_interval[2]=7.00
-    set ffgs_spawn_interval[3]=6.00
-    set ffgs_spawn_interval[4]=6.50
+    set ffgs_spawn_interval[3]=6.25
+    set ffgs_spawn_interval[4]=7.00
     set ffgs_spawn_interval[5]=7.00
-    set ffgs_spawn_interval[6]=6.25
-    set ffgs_spawn_interval[7]=6.50
-    set ffgs_spawn_interval[8]=7.00
-    set ffgs_spawn_interval[9]=6.00
-    set ffgs_spawn_interval[10]=6.25
-    set ffgs_spawn_interval[11]=6.50
+    set ffgs_spawn_interval[6]=6.75
+    set ffgs_spawn_interval[7]=7
+    set ffgs_spawn_interval[8]=7.5
+    set ffgs_spawn_interval[9]=6.25
+    set ffgs_spawn_interval[10]=6.75
+    set ffgs_spawn_interval[11]=7
     set ffgs_spawn_interval[12]=7.00
-    set ffgs_spawn_interval[13]=6.00
+    set ffgs_spawn_interval[13]=6.5
     set ffgs_spawn_interval[14]=6.00
     set ffgs_spawn_interval[15]=6.00
-    set ffgs_spawn_interval[16]=6.00
-    set ffgs_spawn_interval[17]=5.50
+    set ffgs_spawn_interval[16]=6.25
+    set ffgs_spawn_interval[17]=5.75
     set ffgs_spawn_interval[18]=6.00
-    set ffgs_spawn_interval[19]=6.00
-    set ffgs_spawn_interval[20]=6.00
-    set ffgs_spawn_interval[21]=6.25
-    set ffgs_spawn_interval[22]=6.50
-    set ffgs_spawn_interval[23]=5.75
-    set ffgs_spawn_interval[24]=7.00
-    set ffgs_spawn_interval[25]=7.00
-    set ffgs_spawn_interval[26]=6.25
-    set ffgs_spawn_interval[27]=5.75
-    set ffgs_spawn_interval[28]=6.50
-    set ffgs_spawn_interval[29]=7.00
-    set ffgs_spawn_interval[30]=7.00
-    set ffgs_spawn_interval[31]=6.00
-    set ffgs_spawn_interval[32]=6.50
+    set ffgs_spawn_interval[19]=6.25
+    set ffgs_spawn_interval[20]=6.25
+    set ffgs_spawn_interval[21]=6.75
+    set ffgs_spawn_interval[22]=6.75
+    set ffgs_spawn_interval[23]=6.75
+    set ffgs_spawn_interval[24]=8
+    set ffgs_spawn_interval[25]=8.5
+    set ffgs_spawn_interval[26]=6.75
+    set ffgs_spawn_interval[27]=6.75
+    set ffgs_spawn_interval[28]=6.75
+    set ffgs_spawn_interval[29]=8
+    set ffgs_spawn_interval[30]=8.5
+    set ffgs_spawn_interval[31]=6.25
+    set ffgs_spawn_interval[32]=7.00
     set ffgs_spawn_interval[33]=7.00
-    set ffgs_spawn_interval[34]=6.50
+    set ffgs_spawn_interval[34]=7.00
     set ffgs_spawn_interval[35]=7.00
-    set ffgs_spawn_interval[36]=6.00
-    set ffgs_spawn_interval[37]=6.50
-    set ffgs_spawn_interval[38]=7.00
-    set ffgs_spawn_interval[39]=6.00
-    set ffgs_spawn_interval[40]=6.25
-    set ffgs_spawn_interval[41]=6.50
+    set ffgs_spawn_interval[36]=6.5
+    set ffgs_spawn_interval[37]=7
+    set ffgs_spawn_interval[38]=7.5
+    set ffgs_spawn_interval[39]=6.25
+    set ffgs_spawn_interval[40]=6.75
+    set ffgs_spawn_interval[41]=7
     set ffgs_spawn_interval[42]=7.00
-    set ffgs_spawn_interval[43]=6.25
-    set ffgs_spawn_interval[44]=5.50
-    set ffgs_spawn_interval[45]=6.00
+    set ffgs_spawn_interval[43]=6.75
+    set ffgs_spawn_interval[44]=5.75
+    set ffgs_spawn_interval[45]=6.25
     set ffgs_spawn_interval[46]=6.00
-    set ffgs_spawn_interval[47]=6.00
+    set ffgs_spawn_interval[47]=6.25
     set ffgs_spawn_interval[48]=6.00
     set ffgs_spawn_interval[49]=6.00
-    set ffgs_spawn_interval[50]=6.00
+    set ffgs_spawn_interval[50]=6.25
     set ffgs_spawn_unlock_phase[0]=0
     set ffgs_spawn_unlock_phase[1]=0
     set ffgs_spawn_unlock_phase[2]=0
@@ -10493,6 +10451,8 @@ function FFGS_CountLivingOfType takes integer unitId,player whichPlayer returns 
     return n
 endfunction
 
+//! shared balance-ff-racialtier/functions.j
+
 function FFGS_ComputeStats takes integer idx,integer pn returns nothing
     local player p= ConvertedPlayer(pn)
     local integer lvl
@@ -10501,7 +10461,7 @@ function FFGS_ComputeStats takes integer idx,integer pn returns nothing
     set udg_unit_armor_actual[idx]=( udg_unit_armor[idx] + ( I2R(GetPlayerTechCountSimple('Rhar', p)) * 2.00 ) )
     set udg_unit_att_actual[idx]=udg_unit_att_base[idx]
 
-    if ffgs_obs_enabled[idx] and ( GetPlayerTechCountSimple('Robs', p) > 0 ) then
+    if FF_RacialTier(idx) and ffgs_obs_enabled[idx] and ( GetPlayerTechCountSimple('Robs', p) > 0 ) then
         set lvl=GetPlayerTechCountSimple('Robs', p)
         if lvl == 1 then
             set udg_unit_HP_actual[idx]=( udg_unit_HP[idx] + 100 )
@@ -10511,7 +10471,7 @@ function FFGS_ComputeStats takes integer idx,integer pn returns nothing
             set udg_unit_att_actual[idx]=( ( udg_unit_att_actual[idx] + 3 ) + ( 2 * ( lvl - 1 ) ) )
         endif
     else
-        if ffgs_han_enabled[idx] and ( GetPlayerTechCountSimple('Rhan', p) > 0 ) then
+        if FF_RacialTier(idx) and ffgs_han_enabled[idx] and ( GetPlayerTechCountSimple('Rhan', p) > 0 ) then
             set lvl=GetPlayerTechCountSimple('Rhan', p)
             if lvl == 1 then
                 set udg_unit_HP_actual[idx]=( udg_unit_HP[idx] + 100 )
@@ -10523,7 +10483,7 @@ function FFGS_ComputeStats takes integer idx,integer pn returns nothing
         endif
     endif
 
-    if ffgs_r004_enabled[idx] and ( GetPlayerTechCountSimple('R004', p) > 0 ) then
+    if FF_RacialTier(idx) and ffgs_r004_enabled[idx] and ( GetPlayerTechCountSimple('R004', p) > 0 ) then
         set lvl=GetPlayerTechCountSimple('R004', p)
         if lvl == 1 then
             set udg_unit_range_actual[idx]=( udg_unit_range[idx] + 100.00 )
@@ -10567,7 +10527,11 @@ function FFR7_ApplyMassSpeed takes unit u returns nothing
     call SaveUnitHandle(FFR7_MassSpeedHash, key, 0, u)
     call SaveReal(FFR7_MassSpeedHash, key, 1, GetUnitMoveSpeed(u))
     call SetUnitMoveSpeed(u, GetUnitMoveSpeed(u) * 1.30)
-    call TimerStart(t, 6.00, false, function FFR7_MassSpeedExpire)
+    if FF_LateMassBatch then
+        call TimerStart(t, 10.00, false, function FFR7_MassSpeedExpire)
+    else
+        call TimerStart(t, 6.00, false, function FFR7_MassSpeedExpire)
+    endif
     set t=null
 endfunction
 
@@ -10724,6 +10688,30 @@ function F35_ReleaseMass takes nothing returns nothing
     set u=null
 endfunction
 
+//! shared balance-axcount/functions.j
+
+//! shared balance-axslot/functions.j
+
+//! shared balance-axunlockproduction/functions.j
+
+//! shared balance-axswitch/functions.j
+
+//! shared balance-mgapply/functions.j
+
+//! shared balance-mgsync/functions.j
+
+//! shared balance-axfood/functions.j
+
+//! shared balance-axowner/functions.j
+
+//! shared balance-axstimready/functions.j
+
+//! shared balance-axstimend/functions.j
+
+//! shared balance-axstim/functions.j
+
+//! shared balance-axinit/functions.j
+
 function FFGS_SpawnForPlayer takes integer idx, integer pn, integer count returns nothing
     local player p = ConvertedPlayer(pn)
     local real x = GetUnitX(udg_base[pn])
@@ -10732,30 +10720,43 @@ function FFGS_SpawnForPlayer takes integer idx, integer pn, integer count return
     local integer team = (pn - 1) / 3
     local integer sequence
     local integer i = 1
+    local integer stat=AXSlot(idx,pn)
     local boolean stage=idx == 0 and not F35_MassReleased and F35_MassEnabled()
 
+    set count=IMinBJ(count,60-AXCount(pn))
     loop
         exitwhen i > count
-        if idx == 0 then
+        if FF_LateMassBatch and idx == 0 then
+            set heading=Atan2(ffgs_center_y-GetUnitY(udg_base[pn]),ffgs_center_x-GetUnitX(udg_base[pn]))
+            set x=GetUnitX(udg_base[pn])+208.00*Cos(heading)-I2R(i-3)*48.00*Sin(heading)
+            set y=GetUnitY(udg_base[pn])+208.00*Sin(heading)+I2R(i-3)*48.00*Cos(heading)
+            set heading=heading*bj_RADTODEG
+        elseif idx == 0 then
             set sequence=F35_TeamSpawnSlot[team]
             set x=F35_WallX(team,sequence)
             set y=F35_WallY(team,sequence)
             set heading=Atan2(GetRectCenterY(gg_rct_MAP_CENTER)-y,GetRectCenterX(gg_rct_MAP_CENTER)-x)*bj_RADTODEG
             set F35_TeamSpawnSlot[team]=ModuloInteger(sequence+1,210)
         endif
-        set ffgs_new_unit[i]=CreateUnit(p,udg_spawn_unit[idx],x,y,heading)
+        set ffgs_new_unit[i]=CreateUnit(p,udg_spawn_unit[stat],x,y,heading)
         if stage then
             call F35_StageFootman(ffgs_new_unit[i], pn)
         endif
         set i = i + 1
     endloop
 
-    call FFGS_ComputeStats(idx, pn)
+    call FFGS_ComputeStats(stat, pn)
 
     set i = 1
     loop
         exitwhen i > count
-        call FFGS_ApplyUnit(ffgs_new_unit[i], idx, pn)
+        call FFGS_ApplyUnit(ffgs_new_unit[i], stat, pn)
+        call GroupAddUnit(AXArmy[pn],ffgs_new_unit[i])
+        if stat == 52 then
+            call MGApply(ffgs_new_unit[i])
+        elseif stat == 51 then
+            call IssueImmediateOrder(ffgs_new_unit[i],"flamingarrows")
+        endif
         set ffgs_new_unit[i] = null
         set i = i + 1
     endloop
@@ -10780,7 +10781,7 @@ function FFGS_PlayerEligible takes integer idx,integer pn,integer count returns 
         return false
     endif
     // RC5 allows a full wave while existing units of this type are at most 60.
-    if FFGS_CountLivingOfType(udg_spawn_unit[idx] , ConvertedPlayer(pn)) > ffgs_unit_type_limit then
+    if AXCount(pn) >= 60 then
         return false
     endif
     return true
@@ -10790,7 +10791,7 @@ function FFGS_ProcessIndex takes integer idx returns nothing
     local integer pn= 1
     loop
         exitwhen pn > ffgs_player_batch
-        if FFGS_PlayerEligible(idx , pn , udg_number_of_spawned_units[pn]) then
+        if AXSlot(idx,pn)!=52 and AXSlot(idx,pn)!=51 and AXSlot(idx,pn)!=54 and FFGS_PlayerEligible(idx , pn , udg_number_of_spawned_units[pn]) then
             call FFGS_SpawnForPlayer(idx , pn , udg_number_of_spawned_units[pn])
         endif
         set pn=pn + 1
@@ -10799,8 +10800,89 @@ function FFGS_ProcessIndex takes integer idx returns nothing
     set udg_X_playernumber=ffgs_player_batch + 1
 endfunction
 
+function MGTicks takes nothing returns nothing
+    local integer pn=1
+    local integer typ
+    local integer idx
+    loop
+        exitwhen pn>12
+        set typ=GetUnitTypeId(udg_base[pn])
+        set idx=4
+        if typ==udg_base_type[32] then
+            set idx=32
+        endif
+        if typ==udg_base_type[idx] and AXSlot(idx,pn)==52 and not udg_balanced and ffgs_spawn_enabled[idx] and ffgs_spawn_unlocked[idx] then
+            set MGCountdown[pn]=MGCountdown[pn]+1
+            if MGCountdown[pn]>=R2I(12.00/ffgs_tick_seconds+0.5) then
+                set MGCountdown[pn]=0
+                if FFGS_PlayerEligible(idx,pn,1) then
+                    call FFGS_SpawnForPlayer(idx,pn,1)
+                endif
+            endif
+        else
+            set MGCountdown[pn]=0
+        endif
+        set pn=pn+1
+    endloop
+endfunction
+
+function BATicks takes nothing returns nothing
+    local integer pn=1
+    local integer typ
+    local integer idx
+    loop
+        exitwhen pn>12
+        set typ=GetUnitTypeId(udg_base[pn])
+        set idx=17
+        if typ==udg_base_type[44] then
+            set idx=44
+        endif
+        if typ==udg_base_type[idx] and AXSlot(idx,pn)==51 and not udg_balanced and ffgs_spawn_enabled[idx] and ffgs_spawn_unlocked[idx] then
+            set BACountdown[pn]=BACountdown[pn]+1
+            if BACountdown[pn]>=R2I(6.25/ffgs_tick_seconds+0.5) then
+                set BACountdown[pn]=0
+                if FFGS_PlayerEligible(idx,pn,udg_number_of_spawned_units[pn]) then
+                    call FFGS_SpawnForPlayer(idx,pn,udg_number_of_spawned_units[pn])
+                endif
+            endif
+        else
+            set BACountdown[pn]=0
+        endif
+        set pn=pn+1
+    endloop
+endfunction
+
+function GruntTicks takes nothing returns nothing
+    local integer pn=1
+    local integer typ
+    local integer idx
+    loop
+        exitwhen pn>12
+        set typ=GetUnitTypeId(udg_base[pn])
+        set idx=16
+        if typ==udg_base_type[50] then
+            set idx=50
+        endif
+        if typ==udg_base_type[idx] and AXSlot(idx,pn)==54 and not udg_balanced and ffgs_spawn_enabled[idx] and ffgs_spawn_unlocked[idx] then
+            set GruntCountdown[pn]=GruntCountdown[pn]+1
+            if GruntCountdown[pn]>=R2I(6.00/ffgs_tick_seconds+0.5) then
+                set GruntCountdown[pn]=0
+                if FFGS_PlayerEligible(idx,pn,udg_number_of_spawned_units[pn]) then
+                    call FFGS_SpawnForPlayer(idx,pn,udg_number_of_spawned_units[pn])
+                endif
+            endif
+        else
+            set GruntCountdown[pn]=0
+        endif
+        set pn=pn+1
+    endloop
+endfunction
+
 function FFGS_Tick takes nothing returns nothing
     local integer idx= 0
+    call MGTicks()
+    call BATicks()
+    call GruntTicks()
     loop
         exitwhen idx > 50
         if ffgs_spawn_ticks[idx] > 0 then
@@ -10892,7 +10974,7 @@ function FFGS_InitBehaviourTables takes nothing returns nothing
     set ffgs_obs_enabled[42]=true
     set ffgs_obs_enabled[43]=true
 
-    set ffgs_r004_enabled[3]=true
+    set ffgs_r004_enabled[3]=false
     set ffgs_r004_enabled[4]=true
     set ffgs_r004_enabled[5]=true
     set ffgs_r004_enabled[15]=true
@@ -10927,6 +11009,128 @@ function FFGS_SchedulerStart takes nothing returns nothing
     endif
 
     call FFGS_InitBehaviourTables()
+    set udg_spawn_unit[51]='nskf'
+    set udg_unit_bounty_base[51]=37
+    set udg_unit_HP[51]=540
+    set udg_unit_armor_type[51]=1
+    set udg_unit_armor[51]=0
+    set udg_unit_att_base[51]=28
+    set udg_unit_att_num_dice[51]=1
+    set udg_unit_att_dice_sides[51]=3
+    set udg_unit_att_CD[51]=1.1
+    set udg_unit_bounty_num_dice[51]=1
+    set udg_unit_bounty_dice_sides[51]=3
+    set udg_unit_range[51]=640
+    set udg_unit_level[51]=2
+    set ffgs_obs_enabled[51]=ffgs_obs_enabled[17]
+    set ffgs_han_enabled[51]=ffgs_han_enabled[17]
+    set ffgs_han_hp_per_level[51]=ffgs_han_hp_per_level[17]
+    set ffgs_r004_enabled[51]=ffgs_r004_enabled[17]
+    set ffgs_autosend_enabled[51]=ffgs_autosend_enabled[17]
+    set ffgs_xmas_enabled[51]=ffgs_xmas_enabled[17]
+    set udg_spawn_unit[52]='eXMg'
+    set udg_unit_bounty_base[52]=57
+    set udg_unit_HP[52]=2000
+    set udg_unit_armor_type[52]=1
+    set udg_unit_armor[52]=0
+    set udg_unit_att_base[52]=51
+    set udg_unit_att_num_dice[52]=2
+    set udg_unit_att_dice_sides[52]=7
+    set udg_unit_att_CD[52]=1.5
+    set udg_unit_bounty_num_dice[52]=1
+    set udg_unit_bounty_dice_sides[52]=5
+    set udg_unit_range[52]=140
+    set udg_unit_level[52]=4
+    set ffgs_obs_enabled[52]=ffgs_obs_enabled[4]
+    set ffgs_han_enabled[52]=ffgs_han_enabled[4]
+    set ffgs_han_hp_per_level[52]=ffgs_han_hp_per_level[4]
+    set ffgs_r004_enabled[52]=false
+    set ffgs_autosend_enabled[52]=ffgs_autosend_enabled[4]
+    set ffgs_xmas_enabled[52]=ffgs_xmas_enabled[4]
+    set udg_spawn_unit[53]='hXMr'
+    set udg_unit_bounty_base[53]=55
+    set udg_unit_HP[53]=600
+    set udg_unit_armor_type[53]=1
+    set udg_unit_armor[53]=2
+    set udg_unit_att_base[53]=39
+    set udg_unit_att_num_dice[53]=3
+    set udg_unit_att_dice_sides[53]=3
+    set udg_unit_att_CD[53]=1.25
+    set udg_unit_bounty_num_dice[53]=1
+    set udg_unit_bounty_dice_sides[53]=4
+    set udg_unit_range[53]=750
+    set udg_unit_level[53]=4
+    set ffgs_obs_enabled[53]=ffgs_obs_enabled[1]
+    set ffgs_han_enabled[53]=ffgs_han_enabled[1]
+    set ffgs_han_hp_per_level[53]=ffgs_han_hp_per_level[1]
+    set ffgs_r004_enabled[53]=ffgs_r004_enabled[1]
+    set ffgs_autosend_enabled[53]=ffgs_autosend_enabled[1]
+    set ffgs_xmas_enabled[53]=ffgs_xmas_enabled[1]
+    set udg_spawn_unit[54]='ogru'
+    set udg_unit_bounty_base[54]=37
+    set udg_unit_HP[54]=1000
+    set udg_unit_armor_type[54]=2
+    set udg_unit_armor[54]=2
+    set udg_unit_att_base[54]=30
+    set udg_unit_att_num_dice[54]=1
+    set udg_unit_att_dice_sides[54]=4
+    set udg_unit_att_CD[54]=1.1
+    set udg_unit_bounty_num_dice[54]=1
+    set udg_unit_bounty_dice_sides[54]=3
+    set udg_unit_range[54]=115
+    set udg_unit_level[54]=3
+    set ffgs_obs_enabled[54]=ffgs_obs_enabled[16]
+    set ffgs_han_enabled[54]=ffgs_han_enabled[16]
+    set ffgs_han_hp_per_level[54]=ffgs_han_hp_per_level[16]
+    set ffgs_r004_enabled[54]=ffgs_r004_enabled[16]
+    set ffgs_autosend_enabled[54]=ffgs_autosend_enabled[16]
+    set ffgs_xmas_enabled[54]=ffgs_xmas_enabled[16]
+    set udg_spawn_unit[55]='oXKd'
+    set udg_unit_bounty_base[55]=42
+    set udg_unit_HP[55]=775
+    set udg_unit_armor_type[55]=2
+    set udg_unit_armor[55]=1
+    set udg_unit_att_base[55]=34
+    set udg_unit_att_num_dice[55]=1
+    set udg_unit_att_dice_sides[55]=2
+    set udg_unit_att_CD[55]=1.2
+    set udg_unit_bounty_num_dice[55]=1
+    set udg_unit_bounty_dice_sides[55]=3
+    set udg_unit_range[55]=475
+    set udg_unit_level[55]=3
+    set ffgs_obs_enabled[55]=ffgs_obs_enabled[10]
+    set ffgs_han_enabled[55]=ffgs_han_enabled[10]
+    set ffgs_han_hp_per_level[55]=ffgs_han_hp_per_level[10]
+    set ffgs_r004_enabled[55]=ffgs_r004_enabled[10]
+    set ffgs_autosend_enabled[55]=ffgs_autosend_enabled[10]
+    set ffgs_xmas_enabled[55]=ffgs_xmas_enabled[10]
+    set udg_spawn_unit[23]='ohun'
+    set udg_unit_bounty_base[23]=38
+    set udg_unit_HP[23]=540
+    set udg_unit_armor_type[23]=1
+    set udg_unit_armor[23]=1
+    set udg_unit_att_base[23]=24
+    set udg_unit_att_num_dice[23]=2
+    set udg_unit_att_dice_sides[23]=3
+    set udg_unit_att_CD[23]=1.10
+    set udg_unit_bounty_num_dice[23]=1
+    set udg_unit_bounty_dice_sides[23]=3
+    set udg_unit_range[23]=600
+    set udg_unit_level[23]=2
+    set udg_spawn_unit[27]='ohun'
+    set udg_unit_bounty_base[27]=38
+    set udg_unit_HP[27]=540
+    set udg_unit_armor_type[27]=1
+    set udg_unit_armor[27]=1
+    set udg_unit_att_base[27]=24
+    set udg_unit_att_num_dice[27]=2
+    set udg_unit_att_dice_sides[27]=3
+    set udg_unit_att_CD[27]=1.10
+    set udg_unit_bounty_num_dice[27]=1
+    set udg_unit_bounty_dice_sides[27]=3
+    set udg_unit_range[27]=600
+    set udg_unit_level[27]=2
+    call AXInit()
 
     loop
         exitwhen pn > 12
@@ -19754,6 +19958,7 @@ function FF_Editor_InitGlobals takes nothing returns nothing
     set udg_Timer_Minutes=0
     set udg_Timer_Seconds=0
     set udg_Temp_Time_String=""
+    set udg_Pounce_Group=CreateGroup()
 endfunction
 
 function Uncle_ClearTextCommandsCallback takes nothing returns nothing
@@ -20915,7 +21120,7 @@ function Trig_init_Actions takes nothing returns nothing
     loop
         exitwhen udg_X > 12
         if ( Trig_init_Func031Func001C() ) then
-            call SetPlayerMaxHeroesAllowed(2, ConvertedPlayer(udg_X))
+            call SetPlayerMaxHeroesAllowed(1, ConvertedPlayer(udg_X))
             call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_RESOURCE_FOOD_CAP, 5)
             call SetPlayerFlagBJ(PLAYER_STATE_GIVES_BOUNTY, true, ConvertedPlayer(udg_X))
             call ForceAddPlayerSimple(ConvertedPlayer(udg_X), udg_Active_PlayGroup)
@@ -21195,7 +21400,6 @@ function Trig_init_JASS_Actions takes nothing returns nothing
 
 set udg_wmd[3]=( "|cff00ffffNo Transmute:|r |cffff0000Off|r" )
 set udg_wmd[7]=( "|cff00ffff777 Club:|r |cffff0000Off|r" )
-set udg_wmd[10]=( "|cff00ffffNo Pool:|r |cffff0000Off|r" )
 
 set udg_mm_hero_1[0]=9
 set udg_mm_hero_2[0]=11
@@ -21923,7 +22127,7 @@ set udg_hero_turnrate[25]=0.6
 
 //Avalanche
 set udg_hero_category[26]=17
-set udg_hero_STR_base[26]=21
+set udg_hero_STR_base[26]=20
 set udg_hero_STR_inc[26]=2.6
 set udg_hero_AGI_base[26]=18
 set udg_hero_AGI_inc[26]=1.8
@@ -22011,11 +22215,11 @@ set udg_hero_turnrate[33]=0.6
 
 //Firelord
 set udg_hero_category[34]=10
-set udg_hero_STR_base[34]=19
+set udg_hero_STR_base[34]=18
 set udg_hero_STR_inc[34]=1.9
-set udg_hero_AGI_base[34]=21
+set udg_hero_AGI_base[34]=20
 set udg_hero_AGI_inc[34]=2.4
-set udg_hero_INT_base[34]=19
+set udg_hero_INT_base[34]=17
 set udg_hero_INT_inc[34]=1.7
 set udg_hero_move_base[34]=320
 set udg_hero_turnrate[34]=0.7
@@ -22418,12 +22622,12 @@ set udg_hero_turnrate[70]=0.6
 
 //Shere-Khan
 set udg_hero_category[71]=18
-set udg_hero_STR_base[71]=19
-set udg_hero_STR_inc[71]=1.8
-set udg_hero_AGI_base[71]=20
-set udg_hero_AGI_inc[71]=2.4
-set udg_hero_INT_base[71]=17
-set udg_hero_INT_inc[71]=1.7
+set udg_hero_STR_base[71]=17
+set udg_hero_STR_inc[71]=2.0
+set udg_hero_AGI_base[71]=19
+set udg_hero_AGI_inc[71]=2.5
+set udg_hero_INT_base[71]=14
+set udg_hero_INT_inc[71]=1.5
 set udg_hero_move_base[71]=320
 set udg_hero_turnrate[71]=0.6
 
@@ -23319,390 +23523,7 @@ function SpellKeysLabel takes string label, real x, real y, real size returns no
     set f = null
 endfunction
 
-function SpellKeysInit takes framehandle ui returns nothing
-    local trigger click = CreateTrigger()
-    local trigger selection = CreateTrigger()
-    local trigger input = CreateTrigger()
-    local integer i = 0
-    local integer k
-    local trigger items = CreateTrigger()
-    local trigger aim = CreateTrigger()
-    local trigger target = CreateTrigger()
-    set spellKeysNativeKeys = InitHashtable()
-    call SaveStr(spellKeysNativeKeys,'A0DL',0,"Z")
-    call SaveStr(spellKeysNativeKeys,'ADk1',0,"Z")
-    call SaveStr(spellKeysNativeKeys,'ADk3',0,"C")
-    call SaveStr(spellKeysNativeKeys,'ADk4',0,"V")
-    call SaveStr(spellKeysNativeKeys,'ADk5',0,"C")
-    call SaveStr(spellKeysNativeKeys,'AFg1',0,"X")
-    call SaveStr(spellKeysNativeKeys,'AGr1',0,"Z")
-    call SaveStr(spellKeysNativeKeys,'AGr2',0,"X")
-    call SaveStr(spellKeysNativeKeys,'AGr3',0,"C")
-    call SaveStr(spellKeysNativeKeys,'AGr4',0,"V")
-    call SaveStr(spellKeysNativeKeys,'AGr8',0,"Z")
-    call SaveStr(spellKeysNativeKeys,'ALxR',0,"V")
-    call SaveStr(spellKeysNativeKeys,'AMu1',0,"Z")
-    call SaveStr(spellKeysNativeKeys,'AMu2',0,"X")
-    call SaveStr(spellKeysNativeKeys,'AMu3',0,"C")
-    call SaveStr(spellKeysNativeKeys,'AMu4',0,"V")
-    call SaveStr(spellKeysNativeKeys,'AOz1',0,"Z")
-    call SaveStr(spellKeysNativeKeys,'AOz2',0,"X")
-    call SaveStr(spellKeysNativeKeys,'AOz3',0,"C")
-    call SaveStr(spellKeysNativeKeys,'AOz4',0,"V")
-    call SaveStr(spellKeysNativeKeys,'APs1',0,"C")
-    call SaveStr(spellKeysNativeKeys,'AStB',0,"B")
-    call SaveStr(spellKeysNativeKeys,'ATf1',0,"Z")
-    call SaveStr(spellKeysNativeKeys,'ATf2',0,"X")
-    call SaveStr(spellKeysNativeKeys,'ATf3',0,"X")
-    call SaveStr(spellKeysNativeKeys,'ATf4',0,"X")
-    call SaveStr(spellKeysNativeKeys,'ATf5',0,"X")
-    call SaveStr(spellKeysNativeKeys,'ATf6',0,"X")
-    call SaveStr(spellKeysNativeKeys,'ATf7',0,"X")
-    call SaveStr(spellKeysNativeKeys,'ATf8',0,"X")
-    call SaveStr(spellKeysNativeKeys,'ATfb',0,"V")
-    call SaveStr(spellKeysNativeKeys,'ATfc',0,"V")
-    call SaveStr(spellKeysNativeKeys,'ATfd',0,"C")
-    call SaveStr(spellKeysNativeKeys,'ATfg',0,"C")
-    call SaveStr(spellKeysNativeKeys,'AVge',0,"C")
-    call SaveStr(spellKeysNativeKeys,'AVgq',0,"Z")
-    call SaveStr(spellKeysNativeKeys,'AVgr',0,"V")
-    call SaveStr(spellKeysNativeKeys,'AVgw',0,"X")
-    call SaveStr(spellKeysNativeKeys,'AZd1',0,"V")
-    call SaveStr(spellKeysNativeKeys,'mD00',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD01',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD02',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD03',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD04',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD05',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD06',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD07',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD08',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD09',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD0A',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD0B',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD0C',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD0D',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD0E',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD0F',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD10',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD11',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD12',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD13',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD14',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD15',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD16',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD17',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD18',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD19',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD1A',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD1B',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD1C',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD1D',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD1E',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD1F',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD20',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD21',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD22',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD23',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD24',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD25',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD26',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD27',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD28',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD29',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD2A',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD2B',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD2C',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD2D',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD2E',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD2F',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD30',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD31',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD32',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD33',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD34',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD35',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD36',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD37',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD38',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD39',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD3A',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD3B',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD3C',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD3D',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD3E',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD3F',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD40',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD41',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD42',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD43',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD44',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD45',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD46',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD47',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD48',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD49',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD4A',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD4B',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD4C',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD4D',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD4E',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD4F',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD50',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD51',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD52',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD53',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD54',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD55',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD56',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD57',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD58',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD59',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD5A',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD5B',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD5C',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD5D',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD5E',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD5F',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD60',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD61',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD62',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD63',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD64',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD65',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD66',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD67',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD68',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD69',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD6A',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD6B',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD6C',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD6D',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD6E',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD6F',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD70',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD71',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD72',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD73',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD74',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD75',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD76',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD77',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD78',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD79',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD7A',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD7B',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD7C',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD7D',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD7E',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD7F',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD80',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD81',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD82',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD83',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD84',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD85',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD86',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD87',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD88',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD89',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD8A',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD8B',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD8C',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD8D',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD8E',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD8F',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD90',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD91',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD92',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD93',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD94',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD95',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD96',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD97',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD98',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD99',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD9A',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD9B',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD9C',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD9D',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD9E',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mD9F',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDA0',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDA1',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDA2',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDA3',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDA4',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDA5',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDA6',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDA7',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDA8',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDA9',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDAA',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDAB',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDAC',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDAD',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDAE',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDAF',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDB0',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDB1',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDB2',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDB3',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDB4',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDB5',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDB6',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDB7',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDB8',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDB9',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDBA',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDBB',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDBC',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDBD',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDBE',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDBF',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDC0',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDC1',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDC2',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDC3',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDC4',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDC5',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDC6',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDC7',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDC8',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDC9',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDCA',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDCB',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDCC',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDCD',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDCE',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDCF',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDD0',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDD1',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDD2',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDD3',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDD4',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDD5',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDD6',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDD7',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDD8',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDD9',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDDA',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDDB',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDDC',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDDD',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDDE',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDDF',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDE0',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDE1',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDE2',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDE3',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDE4',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDE5',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDE6',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDE7',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDE8',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDE9',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDEA',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDEB',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDEC',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDED',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDEE',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDEF',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDF0',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDF1',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDF2',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDF3',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDF4',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDF5',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDF6',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDF7',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDF8',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDF9',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDFA',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDFB',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDFC',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDFD',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDFE',0,"D")
-    call SaveStr(spellKeysNativeKeys,'mDFF',0,"D")
-    set spellKeysToggle = BlzCreateFrame("ScriptDialogButton", ui, 0, 0)
-    call BlzFrameSetPoint(spellKeysToggle, FRAMEPOINT_BOTTOM, BlzGetOriginFrame(ORIGIN_FRAME_MINIMAP, 0), FRAMEPOINT_TOP, 0.039, 0.004)
-    call BlzFrameSetSize(spellKeysToggle, 0.073, 0.028)
-    call BlzFrameSetText(spellKeysToggle, "Hotkeys")
-    call BlzFrameSetLevel(spellKeysToggle, 20)
-    set spellKeysPanel = BlzCreateFrame("EscMenuBackdrop", ui, 0, 0)
-    call BlzFrameSetSize(spellKeysPanel, 0.414, 0.240)
-    call BlzFrameSetAbsPoint(spellKeysPanel, FRAMEPOINT_CENTER, 0.400, 0.348)
-    call BlzFrameSetLevel(spellKeysPanel, 21)
-    call SpellKeysLabel("Hotkeys", 0.020, 0.018, 0.016)
-    call SpellKeysLabel("Hero spells", 0.020, 0.061, 0.011)
-    call SpellKeysLabel("Inventory", 0.161, 0.061, 0.011)
-    call SpellKeysLabel("Select a slot, then press A-Z or a numpad key.", 0.020, 0.198, 0.0095)
-    call SpellKeysLabel("Alt combinations are supported. Backspace restores the default.", 0.020, 0.212, 0.0095)
-    set spellKeysClose = BlzCreateFrame("ScriptDialogButton", spellKeysPanel, 0, 0)
-    call BlzFrameSetSize(spellKeysClose, 0.061, 0.025)
-    call BlzFrameSetPoint(spellKeysClose, FRAMEPOINT_TOPRIGHT, spellKeysPanel, FRAMEPOINT_TOPRIGHT, -0.018, -0.013)
-    call BlzFrameSetText(spellKeysClose, "Close")
-    call BlzTriggerRegisterFrameEvent(click, spellKeysClose, FRAMEEVENT_CONTROL_CLICK)
-    call BlzTriggerRegisterFrameEvent(click, spellKeysToggle, FRAMEEVENT_CONTROL_CLICK)
-    loop
-        exitwhen i == 10
-        if i < 4 then
-            set spellKeysCommands[i] = BlzGetOriginFrame(ORIGIN_FRAME_COMMAND_BUTTON, 8 + i)
-        else
-            set spellKeysCommands[i] = BlzGetOriginFrame(ORIGIN_FRAME_ITEM_BUTTON, i-4)
-        endif
-        set spellKeysBadges[i] = BlzCreateFrameByType("TEXT","FFSlotKey",ui,"",i)
-        call BlzFrameSetPoint(spellKeysBadges[i],FRAMEPOINT_BOTTOMRIGHT,spellKeysCommands[i],FRAMEPOINT_BOTTOMRIGHT,0,0)
-        call BlzFrameSetScale(spellKeysBadges[i],0.8)
-        call BlzFrameSetEnable(spellKeysBadges[i],false)
-        set spellKeysRows[i] = BlzCreateFrame("ScriptDialogButton", spellKeysPanel, 0, i + 1)
-        if i < 4 then
-            call BlzFrameSetPoint(spellKeysRows[i], FRAMEPOINT_TOPLEFT, spellKeysPanel, FRAMEPOINT_TOPLEFT, 0.020, -0.078-i*0.028)
-        else
-            call BlzFrameSetPoint(spellKeysRows[i], FRAMEPOINT_TOPLEFT, spellKeysPanel, FRAMEPOINT_TOPLEFT, 0.161+ModuloInteger(i-4,2)*0.120, -0.078-((i-4)/2)*0.028)
-        endif
-        call BlzFrameSetSize(spellKeysRows[i], 0.114, 0.025)
-        call BlzTriggerRegisterFrameEvent(click, spellKeysRows[i], FRAMEEVENT_CONTROL_CLICK)
-        set i = i + 1
-    endloop
-    call SpellKeysRestore()
-    call SpellKeysRefresh()
-    set i = 0
-    loop
-        exitwhen i == 12
-        if GetPlayerController(Player(i)) == MAP_CONTROL_USER and GetPlayerSlotState(Player(i)) == PLAYER_SLOT_STATE_PLAYING then
-            call TriggerRegisterPlayerUnitEvent(selection, Player(i), EVENT_PLAYER_UNIT_SELECTED, null)
-            call TriggerRegisterPlayerUnitEvent(selection, Player(i), EVENT_PLAYER_UNIT_DESELECTED, null)
-            set spellKeysTapWindow[i] = CreateTimer()
-            call BlzTriggerRegisterPlayerSyncEvent(items, Player(i), "FFItemKey", false)
-            call BlzTriggerRegisterPlayerSyncEvent(target, Player(i), "FFItemAim", false)
-            call TriggerRegisterPlayerEvent(aim, Player(i), EVENT_PLAYER_MOUSE_DOWN)
-            call BlzTriggerRegisterPlayerKeyEvent(input, Player(i), OSKEY_BACKSPACE, 0, false)
-            set k = 65
-            loop
-                exitwhen k > 105
-                if k <= 90 or k >= 96 then
-                    call BlzTriggerRegisterPlayerKeyEvent(input, Player(i), ConvertOsKeyType(k), 0, false)
-                    call BlzTriggerRegisterPlayerKeyEvent(input, Player(i), ConvertOsKeyType(k), 4, false)
-                endif
-                set k = k + 1
-            endloop
-        endif
-        set i = i + 1
-    endloop
-    call TriggerAddAction(selection, function SpellKeysSelection)
-    set selection = null
-    call TriggerAddAction(input, function SpellKeysInput)
-    call TriggerAddAction(click, function SpellKeysClick)
-    call TriggerAddAction(items,function SpellKeysUseItem)
-    call TriggerAddAction(aim,function SpellKeysAim)
-    call TriggerAddAction(target,function SpellKeysTarget)
-    set items = null
-    set aim = null
-    set target = null
-    set click = null
-    set input = null
-endfunction
+//! shared overnight-hero-spells/SpellKeysInit.j
 
 function zoom__CreateSlider takes nothing returns nothing
     local framehandle gameUI= BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI, 0)
@@ -23837,24 +23658,17 @@ function InitTrig_Camera_Zoom takes nothing returns nothing
     call zoom_Init()
 endfunction
 
-function FFR4_PoolingAllowed takes nothing returns boolean
-    return not FFPool_PubClosed() and not FFR4NoPool and not udg_mode_promode and udg_autopoool_allowed
+function FFPool_ClosedMessage takes nothing returns string
+    if FFPoolBotLock then
+        return "The league bot disabled gold sharing for this Public game."
+    endif
+    return "Public gold sharing opens 3:50 after match start."
 endfunction
 
-function FFR4_LockPooling takes nothing returns nothing
-    local integer i=1
-    set udg_autopoool_allowed=false
-    call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
-    call PauseTimer(udg_timer_trading)
-    if udg_timer_window_trading != null then
-        call TimerDialogDisplayBJ(false, udg_timer_window_trading)
-    endif
-    loop
-        exitwhen i > 12
-        set udg_autopoolto[i]=0
-        set i=i+1
-    endloop
+function FFR4_PoolingAllowed takes nothing returns boolean
+    return udg_autopoool_allowed
 endfunction
+
 
 function FFStart_RemoveSelector takes nothing returns nothing
     call RemoveUnit(GetEnumUnit())
@@ -23917,12 +23731,238 @@ function FFStart_ShowSelection takes nothing returns nothing
     call DialogDisplay(udg_Host,FFStartDialog,true)
 endfunction
 
+function FFMode_IsActiveHuman takes player p returns boolean
+    return p != null and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(p) == MAP_CONTROL_USER
+endfunction
+
+function FFMode_PickHost takes nothing returns player
+    local integer i=0
+    local player p=Player(2)
+    if FFMode_IsActiveHuman(p) then
+        return p
+    endif
+    loop
+        exitwhen i >= 12
+        set p=Player(i)
+        if FFMode_IsActiveHuman(p) then
+            return p
+        endif
+        set i=i + 1
+    endloop
+    set p=null
+    return Player(0)
+endfunction
+
+function FFColo_TimerTitle takes nothing returns string
+    if udg_colossal_max_wave <= 0 then
+        return "Colossal #" + I2S(udg_colossal_wave)
+    endif
+    return "Colossal #" + I2S(udg_colossal_wave) + " / " + I2S(udg_colossal_max_wave)
+endfunction
+
+function FFVote_HideAll takes nothing returns nothing
+    local integer i=1
+    loop
+        exitwhen i > 12
+        if FFVoteDlg[i] != null then
+            call DialogDisplay(ConvertedPlayer(i), FFVoteDlg[i], false)
+        endif
+        set i=i + 1
+    endloop
+endfunction
+
+function FFVote_AllDone takes nothing returns boolean
+    local integer i=1
+    loop
+        exitwhen i > 12
+        if FFVoteStep[i] > 0 and FFVoteStep[i] < 2 and FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+            return false
+        endif
+        set i=i + 1
+    endloop
+    return true
+endfunction
+
+
+function FFVote_ShowPubHero takes integer pn returns nothing
+    call DialogClear(FFVoteDlg[pn])
+    call DialogSetMessage(FFVoteDlg[pn], "Choose Hero Mode (tie = SD)")
+    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "Single Draft (SD)", 0)
+    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "All Pick (AP)", 0)
+    set FFVoteBtnC[pn]=DialogAddButton(FFVoteDlg[pn], "All Random (AR)", 0)
+    call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
+endfunction
+
+function FFVote_ShowProColo takes integer pn returns nothing
+    call DialogClear(FFVoteDlg[pn])
+    call DialogSetMessage(FFVoteDlg[pn], "Colossal Waves? (10s, tie = 10)")
+    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "10 Waves (Default)", 0)
+    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "5 Waves", 0)
+    set FFVoteBtnC[pn]=null
+    call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
+endfunction
+
+function OD_ApplyBonusTavernGate takes nothing returns nothing
+    local integer i = 1
+    loop
+        exitwhen i > 12
+        call SetPlayerUnitAvailableBJ('hhou', false, ConvertedPlayer(i))
+        set i = i + 1
+    endloop
+endfunction
+
+function FFVote_Finish takes nothing returns nothing
+    local integer kind=FFVoteKind
+    local integer i=1
+    local integer sdVotes=0
+    local integer apVotes=0
+    local integer arVotes=0
+    local integer votes5=0
+    local integer votes10=0
+    if kind == 0 then
+        return
+    endif
+    set FFVoteKind=0
+    if FFVoteTimer != null then
+        call PauseTimer(FFVoteTimer)
+    endif
+    call FFVote_HideAll()
+    set udg_Host_Picked_A_Game_Mode=true
+    set FFMode4K=false
+    set FFModePrivateVote=false
+    set udg_FFCH_Mode=false
+    set udg_mode_overdrive=false
+    set udg_mode_promode=false
+    set udg_mode_inhouse=false
+    set udg_mode_pub=true
+    set udg_mode_koth=true
+    set udg_colossal_on=true
+    if kind == 1 then
+        loop
+            exitwhen i > 12
+            if FFVoteHeroChoice[i] == 1 then
+                set sdVotes=sdVotes + 1
+            elseif FFVoteHeroChoice[i] == 2 then
+                set apVotes=apVotes + 1
+            elseif FFVoteHeroChoice[i] == 3 then
+                set arVotes=arVotes + 1
+            endif
+            set i=i + 1
+        endloop
+        set FFR4Pro=false
+        set udg_colossal_max_wave=0
+        set udg_game_mode_display[1]=" Pub Mode"
+        if apVotes > sdVotes and apVotes > arVotes then
+            call EnableTrigger(gg_trg_Start_AP)
+            call ConditionalTriggerExecute(gg_trg_Start_AP)
+        elseif arVotes > sdVotes and arVotes > apVotes then
+            call EnableTrigger(gg_trg_Start_AR)
+            call ConditionalTriggerExecute(gg_trg_Start_AR)
+        else
+            call EnableTrigger(gg_trg_Start_SD)
+            call ConditionalTriggerExecute(gg_trg_Start_SD)
+        endif
+        call ConditionalTriggerExecute(gg_trg_Start_game)
+        call OD_ApplyBonusTavernGate()
+    elseif kind == 2 then
+        loop
+            exitwhen i > 12
+            if FFVoteColoChoice[i] == 5 then
+                set votes5=votes5 + 1
+            elseif FFVoteColoChoice[i] == 10 then
+                set votes10=votes10 + 1
+            endif
+            set i=i + 1
+        endloop
+        set FFR4Pro=true
+        if votes5 > votes10 then
+            set udg_colossal_max_wave=5
+        else
+            set udg_colossal_max_wave=10
+        endif
+        set udg_game_mode_display[1]=" Pro Mode"
+        call DisplayTextToForce(udg_all_players, "|cff32cd32Pro Mode: " + I2S(udg_colossal_max_wave) + " colossal waves (" + I2S(votes5) + " for 5, " + I2S(votes10) + " for 10).|r")
+        call EnableTrigger(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_game)
+        call OD_ApplyBonusTavernGate()
+    endif
+endfunction
+
+function FFVote_OnClick takes nothing returns nothing
+    local player p=GetTriggerPlayer()
+    local integer pn=GetConvertedPlayerId(p)
+    local button b=GetClickedButton()
+    if FFVoteKind == 0 or pn < 1 or pn > 12 then
+        set p=null
+        set b=null
+        return
+    endif
+    if FFVoteKind == 1 then
+        if FFVoteStep[pn] == 1 then
+            if b == FFVoteBtnA[pn] then
+                set FFVoteHeroChoice[pn]=1
+            elseif b == FFVoteBtnB[pn] then
+                set FFVoteHeroChoice[pn]=2
+            elseif b == FFVoteBtnC[pn] then
+                set FFVoteHeroChoice[pn]=3
+            else
+                set p=null
+                set b=null
+                return
+            endif
+            set FFVoteStep[pn]=2
+            call DialogDisplay(p, FFVoteDlg[pn], false)
+            if FFVote_AllDone() then
+                call FFVote_Finish()
+            endif
+        endif
+    elseif FFVoteKind == 2 then
+        if FFVoteStep[pn] == 1 then
+            if b == FFVoteBtnA[pn] then
+                set FFVoteColoChoice[pn]=10
+            elseif b == FFVoteBtnB[pn] then
+                set FFVoteColoChoice[pn]=5
+            else
+                set p=null
+                set b=null
+                return
+            endif
+            set FFVoteStep[pn]=2
+            call DialogDisplay(p, FFVoteDlg[pn], false)
+            if FFVote_AllDone() then
+                call FFVote_Finish()
+            endif
+        endif
+    endif
+    set p=null
+    set b=null
+endfunction
+
+function FFVote_EnsureInit takes nothing returns nothing
+    local integer i=1
+    if FFVoteTimer == null then
+        set FFVoteTimer=CreateTimer()
+    endif
+    if FFVoteTrigger == null then
+        set FFVoteTrigger=CreateTrigger()
+        call TriggerAddAction(FFVoteTrigger, function FFVote_OnClick)
+        loop
+            exitwhen i > 12
+            set FFVoteDlg[i]=DialogCreate()
+            call TriggerRegisterDialogEvent(FFVoteTrigger, FFVoteDlg[i])
+            set i=i + 1
+        endloop
+    endif
+endfunction
+
 function FFMode_HideMenus takes nothing returns nothing
     local player p=udg_Host
     local integer pn=GetConvertedPlayerId(p)
     call DialogDisplay(p, udg_dlg_mode[pn], false)
     call DialogDisplay(p, udg_dlg_colossal, false)
     call DialogDisplay(p, udg_dlg_colossal_amount, false)
+    call FFVote_HideAll()
     set p=null
 endfunction
 
@@ -23938,13 +23978,43 @@ function FFMode_Resolve takes nothing returns nothing
     call PauseTimer(udg_Host_AFK_Timer)
 endfunction
 
+function FFVote_Start takes integer kind returns nothing
+    local integer i=1
+    call FFVote_EnsureInit()
+    call FFMode_Resolve()
+    set FFVoteKind=kind
+    loop
+        exitwhen i > 12
+        set FFVoteStep[i]=0
+        set FFVoteHeroChoice[i]=0
+        set FFVoteColoChoice[i]=0
+        if FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+            set FFVoteStep[i]=1
+            if kind == 1 then
+                call FFVote_ShowPubHero(i)
+            else
+                call FFVote_ShowProColo(i)
+            endif
+        endif
+        set i=i + 1
+    endloop
+    if FFVote_AllDone() then
+        call FFVote_Finish()
+    else
+        call TimerStart(FFVoteTimer, 10.00, false, function FFVote_Finish)
+    endif
+endfunction
+
 function FFMode_ForcePub takes nothing returns nothing
     call FFMode_HideMenus()
     call PauseTimer(udg_Host_AFK_Timer)
     call PauseTimer(udg_timer_voting)
+    if FFVoteTimer != null then
+        call PauseTimer(FFVoteTimer)
+    endif
+    set FFVoteKind=0
     set FFModeStage=0
     set FFR4Pro=false
-    set FFR4NoPool=FF_CFG_POOLING_PUB_OPEN_S < 0
     set FFMode4K=false
     set FFModePrivateVote=false
     set udg_FFCH_Mode=false
@@ -23981,7 +24051,8 @@ endfunction
 function FFMode_ShowPrivateColoAmount takes nothing returns nothing
     local integer i=1
     call DialogClear(udg_dlg_colossal_amount)
-    call DialogSetMessage(udg_dlg_colossal_amount, "How Many Colossals? (1-10)")
+    call DialogSetMessage(udg_dlg_colossal_amount, "How Many Colossals? (10 seconds)")
+    set udg_dlg_btn_colossal_off=DialogAddButton(udg_dlg_colossal_amount, "Colossals Off", 0)
     loop
         exitwhen i > 10
         set udg_colossal_wave_steps[i]=i
@@ -24106,13 +24177,11 @@ function Trig_MODE_GUI_show_Func008C takes nothing returns boolean
 endfunction
 
 function Trig_MODE_GUI_show_Actions takes nothing returns nothing
-    local player p=Player(0)
-    local integer pn=1
+    local player p=FFMode_PickHost()
+    local integer pn=GetConvertedPlayerId(p)
     set udg_Host=p
     call FFStart_ClearSelectors()
-    call FFR4_LockPooling()
     set FFR4Pro=false
-    set FFR4NoPool=FF_CFG_POOLING_PUB_OPEN_S < 0
     // RC6BOT HOST BEGIN
     if FF_hostBotGame then
         call PauseTimer(udg_Host_AFK_Timer)
@@ -24125,10 +24194,10 @@ function Trig_MODE_GUI_show_Actions takes nothing returns nothing
     // RC6BOT HOST END
     call DialogClear(udg_dlg_mode[pn])
     call DialogSetMessage(udg_dlg_mode[pn], "Choose Game Type (10 seconds)")
-    set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn], "Pub Mode", 0)
-    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Pro Mode", 0)
-    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Custom Mode", 0)
-    set udg_dlg_btn_mode_04[pn]=DialogAddButton(udg_dlg_mode[pn], "Debug Mode", 0)
+    set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn], "Public", 0)
+    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Pro", 0)
+    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Private / Tournament", 0)
+    set udg_dlg_btn_mode_04[pn]=null
     call DialogDisplay(p, udg_dlg_mode[pn], true)
     call FFMode_BeginCountdown(1)
     set p=null
@@ -24178,9 +24247,9 @@ endfunction
 
 function Trig_MODE_GUI_execute_Actions takes nothing returns nothing
     local player p=GetTriggerPlayer()
-    local integer pn=1
+    local integer pn=GetConvertedPlayerId(p)
     local button clicked=GetClickedButton()
-    if p != Player(0) then
+    if p != udg_Host then
         set clicked=null
         set p=null
         return
@@ -24189,21 +24258,13 @@ function Trig_MODE_GUI_execute_Actions takes nothing returns nothing
     set udg_mode_set_by_host=true
     set udg_game_mode_display[2]=" Host"
     if FFModeStage == 1 then
-        if clicked == udg_dlg_btn_mode_01[pn] or clicked == udg_dlg_btn_mode_02[pn] then
-            set FFR4Pro=clicked == udg_dlg_btn_mode_02[pn]
-            set FFR4NoPool=not FFR4Pro and FF_CFG_POOLING_PUB_OPEN_S < 0
-            call FFMode_Resolve()
-            call ConditionalTriggerExecute(gg_trg_MODE_set_pub_game_default)
-        elseif clicked == udg_dlg_btn_mode_04[pn] then
-            call FFMode_Resolve()
-            set FFR4Pro=false
-            set FFR4NoPool=true
-            call EnableTrigger(gg_trg_debugmode)
-            call ConditionalTriggerExecute(gg_trg_debugmode)
+        if clicked == udg_dlg_btn_mode_01[pn] then
+            call FFVote_Start(1)
+        elseif clicked == udg_dlg_btn_mode_02[pn] then
+            call FFVote_Start(2)
         elseif clicked == udg_dlg_btn_mode_03[pn] then
-            call PauseTimer(udg_Host_AFK_Timer)
-            set FFModeStage=0
-            call TimerStart(FFModeMenuTimer, 0.01, false, function FFMode_ShowCustomMenu)
+            call FFMode_Resolve()
+            call ConditionalTriggerExecute(gg_trg_MODE_set_inhouse)
         endif
     elseif FFModeStage == 2 then
         if clicked == udg_dlg_btn_mode_01[pn] then
@@ -24235,15 +24296,6 @@ function InitTrig_MODE_GUI_execute takes nothing returns nothing
     call TriggerAddAction(gg_trg_MODE_GUI_execute, function Trig_MODE_GUI_execute_Actions)
 endfunction
 
-function OD_ApplyBonusTavernGate takes nothing returns nothing
-    local integer i = 1
-    loop
-        exitwhen i > 12
-        call SetPlayerUnitAvailableBJ('hhou', false, ConvertedPlayer(i))
-        set i = i + 1
-    endloop
-endfunction
-
 function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
     set udg_Host_Picked_A_Game_Mode=true
     //                                                                                                                                     
@@ -24257,7 +24309,6 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
         set udg_game_mode_display[1]=" Pro Mode"
     else
         set udg_game_mode_display[1]=" Pub Mode"
-        set udg_wmd[10]="|cff00ffffNo Pool:|r |cff00ff00On|r"
     endif
     set udg_mode_inhouse=false
     set udg_mode_pub=true
@@ -24266,7 +24317,11 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
     //   
     // ENABLE DEFAULT PUB MODES & COLOSSAL
     set udg_colossal_on=true
-    set udg_colossal_max_wave=10
+    if FFR4Pro then
+        set udg_colossal_max_wave=10
+    else
+        set udg_colossal_max_wave=0
+    endif
     //   
     call EnableTrigger(gg_trg_Start_SD)
     call ConditionalTriggerExecute(gg_trg_Start_SD)
@@ -24281,7 +24336,6 @@ endfunction
 
 function Trig_MODE_set_pub_game_custom_Actions takes nothing returns nothing
     set FFR4Pro=false
-    set FFR4NoPool=FF_CFG_POOLING_PUB_OPEN_S < 0
     call FFMode_Resolve()
     call ConditionalTriggerExecute(gg_trg_MODE_set_pub_game_default)
 endfunction
@@ -24294,7 +24348,6 @@ endfunction
 function Trig_MODE_set_pro_mode_Actions takes nothing returns nothing
     call FFMode_Resolve()
     set FFR4Pro=false
-    set FFR4NoPool=false
     set udg_mode_promode=false
     set FFMode4K=true
     set FFModePrivateVote=false
@@ -24328,7 +24381,6 @@ endfunction
 function Trig_MODE_set_inhouse_Actions takes nothing returns nothing
     call FFMode_Resolve()
     set FFR4Pro=false
-    set FFR4NoPool=false
     set udg_mode_promode=false
     set FFMode4K=false
     set FFModePrivateVote=false
@@ -24415,17 +24467,30 @@ function Trig_MODE_colossal_amount_GUI_execute_Actions takes nothing returns not
         set clicked=null
         return
     endif
-    loop
-        exitwhen i > 10
-        if clicked == udg_dlg_btn_colossal_amount[i] then
-            set udg_colossal_max_wave=i
-            set chosen=true
-            call DisplayTextToForce(udg_all_players, I2S(udg_colossal_max_wave) + " colossals selected.")
-        endif
-        set i=i + 1
-    endloop
+    if clicked == udg_dlg_btn_colossal_off then
+        set udg_colossal_on=false
+        set udg_colossal_max_wave=0
+        set udg_wmd[2]="|cff00ffffColossals:|r |cffff0000Off|r"
+        set chosen=true
+        call DisplayTextToForce(udg_all_players, "Colossals turned off.")
+    else
+        loop
+            exitwhen i > 10
+            if clicked == udg_dlg_btn_colossal_amount[i] then
+                set udg_colossal_on=true
+                set udg_colossal_max_wave=i
+                set udg_wmd[2]="|cff00ffffColossals:|r |cff00ff00On|r"
+                set chosen=true
+                call DisplayTextToForce(udg_all_players, I2S(udg_colossal_max_wave) + " colossals selected.")
+            endif
+            set i=i + 1
+        endloop
+    endif
     if chosen then
-        call FFMode_StartPrivateVote()
+        call FFMode_Resolve()
+        call EnableTrigger(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_SD)
+        call ConditionalTriggerExecute(gg_trg_Start_game)
     endif
     set clicked=null
 endfunction
@@ -24551,14 +24616,6 @@ function Trig_MODE_new_Actions takes nothing returns nothing
     else
         call DoNothing()
     endif
-    if ( Trig_MODE_new_Func017C() ) then
-        set udg_wmd[10]=( "|cff00ffffNo TP:|r |cff00ff00On|r" )
-        call DisplayTextToForce(udg_all_players, "TRIGSTR_13547")
-        call DisplayTextToForce(udg_all_players, ( ( "|cff32cd32" + GetPlayerName(GetTriggerPlayer()) ) + " has selected to play without Pooling.|r" ))
-        set udg_mode_promode=true
-    else
-        call DoNothing()
-    endif
 endfunction
 
 function InitTrig_MODE_new takes nothing returns nothing
@@ -24589,36 +24646,7 @@ function InitTrig_MODE_set_standard_units takes nothing returns nothing
     call TriggerAddAction(gg_trg_MODE_set_standard_units, function Trig_MODE_set_standard_units_Actions)
 endfunction
 
-function Trig_MODE_set_bounties_Actions takes nothing returns nothing
-
-set udg_unit_bounty_base[0]=25
-set udg_unit_bounty_base[1]=55
-set udg_unit_bounty_base[2]=102
-set udg_unit_bounty_base[3]=31
-set udg_unit_bounty_base[4]=63
-set udg_unit_bounty_base[5]=125
-set udg_unit_bounty_base[6]=51
-set udg_unit_bounty_base[7]=54
-set udg_unit_bounty_base[8]=105
-set udg_unit_bounty_base[9]=35
-set udg_unit_bounty_base[10]=49
-set udg_unit_bounty_base[11]=63
-set udg_unit_bounty_base[12]=125
-set udg_unit_bounty_base[13]=42
-set udg_unit_bounty_base[14]=49
-set udg_unit_bounty_base[15]=53
-set udg_unit_bounty_base[16]=39
-set udg_unit_bounty_base[17]=20
-set udg_unit_bounty_base[18]=39
-set udg_unit_bounty_base[19]=51
-set udg_unit_bounty_base[20]=39
-set udg_unit_bounty_base[21]=38
-set udg_unit_bounty_base[22]=44
-set udg_unit_bounty_base[23]=35
-set udg_unit_bounty_base[24]=58
-set udg_unit_bounty_base[25]=105
-
-endfunction
+//! shared balance-trig-mode-set-bounties-actions/functions.j
 
 function InitTrig_MODE_set_bounties takes nothing returns nothing
     set gg_trg_MODE_set_bounties=CreateTrigger()
@@ -25307,7 +25335,7 @@ function SoloSub_TryReplace takes player lostPlayer,integer observerId returns b
     // v60: let the substitute buy a hero. Only slots 1-12 get a food cap and
     // a hero limit at init, so an observer sits at cap 0 and the tavern
     // refuses the purchase before any trigger can run.
-    call SetPlayerMaxHeroesAllowed(2, observer)
+    call SetPlayerMaxHeroesAllowed(1, observer)
     call SetPlayerState(observer, PLAYER_STATE_RESOURCE_FOOD_CAP, 5)
     // v60: open the resource proxy at the slot's true balance.
     set SoloSub_goldShadow[observerId]=GetPlayerState(lostPlayer, PLAYER_STATE_RESOURCE_GOLD)
@@ -27445,83 +27473,34 @@ endfunction
 // The dialog startup removes h01G/h03Y selectors. Neutral taverns still need
 // a nearby owned unit, so supply inert buyers without restoring the old menu.
 // Pub early progression. All rewards still originate from kills.
-function P67_Enabled takes nothing returns boolean
-    return udg_mode_pub and not FFR4Pro and not udg_mode_promode and not FFMode4K and not FFModePrivateVote and not udg_mode_inhouse and not udg_mode_overdrive and not udg_FFCH_Mode and not udg_mode_no_mass and udg_colossal_on
-endfunction
+//! shared overnight-hero-spells/P67_Enabled.j
 
-function P67_ValidHero takes unit u returns boolean
-    local integer pn
-    if u == null or GetUnitTypeId(u) == 0 or not IsUnitType(u, UNIT_TYPE_HERO) or IsUnitIllusion(u) then
-        return false
-    endif
-    set pn = GetPlayerId(GetOwningPlayer(u)) + 1
-    if pn < 1 or pn > 12 then
-        return false
-    endif
-    return udg_player_active[pn] and udg_herO[pn] == u
-endfunction
+//! shared overnight-hero-spells/P67_ValidHero.j
 
 // Percent, not a multiplier. Kept pure for boundary tests and tuning.
-function P67_Rate takes integer level, boolean reached4, boolean reached6, boolean massEnded, boolean firstColo returns real
-    if level >= 7 then
-        return P67_POST7_RATE
+//! shared overnight-hero-spells/P67_Rate.j
+
+// Percentage points added to the existing 70% rate. No XP is granted here.
+//! shared overnight-hero-spells/P78_Rate.j
+
+function P67_HeroRate takes unit u returns real
+    local integer level = GetHeroLevel(u)
+    if udg_maphack[GetPlayerId(GetOwningPlayer(u)) + 1] then
+        return 25.00
     endif
-    if firstColo or (level < 4 and reached4) then
-        return P67_CATCHUP_RATE
+    if (P67_Reached4 and level < 4) or (P67_Reached6 and level < 5) or (P67_FirstColo and level < 7) or (FF_XP13 and level < 10) or (FF_XP16 and level < 13) then
+        return 200.00
     endif
-    if level < 6 and (massEnded or reached6) then
-        return P67_APPROACH6_RATE
+    if level == 5 and not P67_FirstColo then
+        return 150.00
     endif
     return 100.00
 endfunction
 
-// Percentage points added to the existing 70% rate. No XP is granted here.
-function P78_Rate takes integer level, integer xp, boolean unlocked, real baseRate returns real
-    local integer lower
-    local integer upper
-    local real progress
-    if not unlocked or level < 7 or level >= 10 then
-        return baseRate
-    endif
-    if level == 7 then
-        set lower = P78_XP_LEVEL7
-        set upper = P78_XP_LEVEL8
-    else
-        if level == 8 then
-            set lower = P78_XP_LEVEL8
-            set upper = P78_XP_LEVEL9
-        else
-            set lower = P78_XP_LEVEL9
-            set upper = P78_XP_LEVEL10
-        endif
-    endif
-    set progress = RMaxBJ(0.00, RMinBJ(1.00, I2R(xp - lower) / I2R(upper - lower)))
-    return baseRate + P78_BONUS_PER_LEVEL * (10.00 - I2R(level) - progress)
-endfunction
-
-function P67_HeroRate takes unit u returns real
-    local integer pn = GetPlayerId(GetOwningPlayer(u)) + 1
-    // Keep the existing anti-cheat XP penalty authoritative.
-    if udg_maphack[pn] then
-        return 25.00
-    endif
-    return P78_Rate(GetHeroLevel(u), GetHeroXP(u), P78_Reached10, P67_Rate(GetHeroLevel(u), P67_Reached4, P67_Reached6, P67_MassEnded, P67_FirstColo))
-endfunction
-
 // Stock cumulative XP thresholds, verified against this map's gameplay constants.
-function P79_LevelXP takes integer level returns integer
-    if level <= 1 then
-        return 0
-    endif
-    return 50 * level * (level + 1) - 100
-endfunction
+//! shared overnight-hero-spells/P79_LevelXP.j
 
-function P79_FractionalLevel takes unit u returns real
-    local integer level = GetHeroLevel(u)
-    local integer lower = P79_LevelXP(level)
-    local integer upper = P79_LevelXP(level + 1)
-    return I2R(level) + RMaxBJ(0.00, RMinBJ(1.00, I2R(GetHeroXP(u) - lower) / I2R(upper - lower)))
-endfunction
+//! shared overnight-hero-spells/P79_FractionalLevel.j
 
 function P79_NextTarget takes integer level returns integer
     if level < 10 then
@@ -27653,54 +27632,11 @@ endfunction
 
 
 // Multiplicative reward factor. Fractional levels make the transition smooth.
-function P80_Curve takes real ownLevel, real opposingLevel returns real
-    if ownLevel < I2R(P80_MIN_LEVEL) or opposingLevel <= 0.00 then
-        return 1.00
-    endif
-    return 1.00 - RMinBJ(P80_MAX_REDUCTION, RMaxBJ(0.00, ownLevel - opposingLevel - P80_FREE_LEAD) * P80_REDUCTION_PER_LEVEL)
-endfunction
+//! shared overnight-hero-spells/P80_Curve.j
 
-function P80_TeamLevel takes integer team returns real
-    local integer pn = 1
-    local integer count = 0
-    local real total = 0.00
-    if team < 1 or team > 4 then
-        return 0.00
-    endif
-    loop
-        exitwhen pn > 12
-        // Dead heroes count: dying must not lower the team's protection baseline.
-        if udg_teamnumber[pn] == team and P67_ValidHero(udg_herO[pn]) then
-            set total = total + P79_FractionalLevel(udg_herO[pn])
-            set count = count + 1
-        endif
-        set pn = pn + 1
-    endloop
-    if count == 0 then
-        return 0.00
-    endif
-    return total / I2R(count)
-endfunction
+//! shared overnight-hero-spells/P80_TeamLevel.j
 
-function P80_Factor takes unit hero, unit victim returns real
-    local integer pn
-    local real baseline
-    if not P67_Enabled() or not P67_ValidHero(hero) or victim == null then
-        return 1.00
-    endif
-    set pn = GetPlayerId(GetOwningPlayer(victim)) + 1
-    if pn < 1 or pn > 12 or not IsUnitEnemy(victim, GetOwningPlayer(hero)) or IsUnitType(victim, UNIT_TYPE_STRUCTURE) then
-        return 1.00
-    endif
-    set baseline = P80_TeamLevel(udg_teamnumber[pn])
-    if baseline <= 0.00 then
-        return 1.00
-    endif
-    if IsUnitType(victim, UNIT_TYPE_HERO) then
-        set baseline = RMaxBJ(baseline, P79_FractionalLevel(victim))
-    endif
-    return P80_Curve(P79_FractionalLevel(hero), baseline)
-endfunction
+//! shared overnight-hero-spells/P80_Factor.j
 
 function P80_Gold takes player recipient, unit victim, integer amount returns integer
     local integer pn = GetPlayerId(recipient) + 1
@@ -27717,7 +27653,7 @@ endfunction
 
 // Map's GrantHeroXP table and native GrantNormalXP recurrence.
 function FF_IsTierOne takes integer id returns boolean
-    return id == 'hrif' or id == 'ogru' or id == 'ugho' or id == 'earc' or id == 'uban'
+    return id == 'hrif' or id == 'ohun' or id == 'nskf' or id == 'ugho' or id == 'earc' or id == 'uban'
 endfunction
 
 function P80_BaseXP takes integer level, boolean hero returns integer
@@ -27839,9 +27775,17 @@ function P80_OnDeath takes nothing returns nothing
             set tag = null
         endif
     endif
-    set baseXP = FF_ColoBaseXP(victim, I2R(P80_BaseXP(GetUnitLevel(victim), IsUnitType(victim, UNIT_TYPE_HERO))))
-    if FF_IsTierOne(GetUnitTypeId(victim)) then
-        set baseXP = baseXP - 10.00
+    set baseXP = I2R(P80_BaseXP(GetUnitLevel(victim), IsUnitType(victim, UNIT_TYPE_HERO)))
+    if GetUnitTypeId(victim)=='ugho' then
+        set baseXP=baseXP-1.00
+    elseif GetUnitTypeId(victim)=='eXMg' then
+        set baseXP=baseXP+5.00
+    endif
+    if IsUnitInGroup(victim, FF_FirstSideOgres) then
+        set baseXP=baseXP+7.00
+    endif
+    if GetUnitTypeId(victim) == 'h060' or GetUnitTypeId(victim) == 'hfoo' then
+        set baseXP = baseXP - 1.00
     endif
     if IsUnitType(killer, UNIT_TYPE_STRUCTURE) or (IsUnitType(victim, UNIT_TYPE_STRUCTURE) and not BlzGetUnitWeaponBooleanField(victim, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0) and not BlzGetUnitWeaponBooleanField(victim, UNIT_WEAPON_BF_ATTACKS_ENABLED, 1)) or GetUnitAbilityLevel(victim, 'Aloc') > 0 then
         set baseXP = 0.00
@@ -27863,7 +27807,7 @@ function P80_OnDeath takes nothing returns nothing
                 set nearby = nearby + 1
             endif
             call SaveUnitHandle(P80_Rewards, id, pn, hero)
-            call SaveReal(P80_Rewards, id, pn + 12, baseXP * P67_HeroRate(hero) * 0.01 * P80_Factor(hero, victim))
+            call SaveReal(P80_Rewards, id, pn + 12, baseXP * P67_HeroRate(hero) * 0.01)
             set count = count + 1
         endif
         set pn = pn + 1
@@ -27901,7 +27845,8 @@ function P80_Init takes nothing returns nothing
     if not P80_Initialized then
         set P80_Initialized = true
         set P80_Rewards = InitHashtable()
-        set P79_Table = InitHashtable()
+        set FF_FirstSideOgres=CreateGroup()
+        // No separate wave XP payouts.
     endif
 endfunction
 
@@ -27955,15 +27900,17 @@ function P67_Refresh takes nothing returns nothing
         exitwhen pn > 12
         set u = udg_herO[pn]
         if P67_ValidHero(u) then
-            if GetHeroLevel(u) >= 4 then
+            if udg_mass_active and GetHeroLevel(u) >= 4 then
                 set P67_Reached4 = true
             endif
-            if GetHeroLevel(u) >= 6 then
+            if udg_mass_active and GetHeroLevel(u) >= 6 then
                 set P67_Reached6 = true
             endif
-            if GetHeroLevel(u) >= 10 and not P78_Reached10 then
-                set P78_Reached10 = true
-                call DisplayTextToForce(GetPlayersAll(), "|cff00ffffPub XP:|r Level 10 reached. Heroes below 10 now earn catch-up XP based on their own level progress.")
+            if GetHeroLevel(u) >= 13 then
+                set FF_XP13 = true
+            endif
+            if GetHeroLevel(u) >= 16 then
+                set FF_XP16 = true
             endif
         endif
         set pn = pn + 1
@@ -27977,7 +27924,6 @@ function P67_Refresh takes nothing returns nothing
         endif
         set pn = pn + 1
     endloop
-    call P79_Refresh()
     set u = null
 endfunction
 
@@ -28001,7 +27947,13 @@ function P67_AddSupplement takes unit u, real amount, unit victim returns nothin
     endif
     // These scripted supplements use SetHeroXP, so native handicap alone
     // cannot slow them. Preserve fractional XP from sharing and scaling.
-    set total = P67_Remainder[pn] + amount * P67_HeroRate(u) * 0.01 * P80_Factor(u, victim)
+    if not IsUnitAliveBJ(u) or GetHeroLevel(u) >= 18 or IsSuspendedXP(u) then
+        return
+    endif
+    if udg_maphack[pn] then
+        set amount = amount * 0.25
+    endif
+    set total = P67_Remainder[pn] + amount
     set earned = R2I(total)
     set P67_Remainder[pn] = total - I2R(earned)
     if earned > 0 then
@@ -28034,7 +27986,7 @@ function P67_Start takes nothing returns nothing
     // Covers hiring, repicks, substitutions and revives. This only sets the
     // rate: no timer, milestone or wave event awards any experience.
     call TimerStart(CreateTimer(), 1.00, true, function P67_Refresh)
-    call DisplayTextToForce(GetPlayersAll(), "|cff00ffffPub XP:|r Earn boosted kill XP while catching up to level 7. Level 7+ kill XP is 70%; once a hero reaches 10, heroes at levels 7-9 gain proportional catch-up until 10.")
+    call DisplayTextToForce(GetPlayersAll(), "|cff00ffffPub XP:|r Double kill XP below 4 when Mass reaches 4, below 5 when Mass reaches 6, below 7 from wave one, below 10 when anyone reaches 13, and below 13 when anyone reaches 16. Level 5 earns 150% before wave one. Bonuses never stack.")
 endfunction
 
 // Run after normal death XP; only the extra grant is clamped to the milestone.
@@ -28270,7 +28222,7 @@ function Trig_Start_game_Actions takes nothing returns nothing
         call ConditionalTriggerExecute(gg_trg_colossal_variables)
         set udg_wmd[2]=( "|cff00ffffColossals:|r |cff00ff00On|r" )
         call StartTimerBJ(udg_timer_colossal, false, udg_t_colossal_initial)
-        call CreateTimerDialogBJ(udg_timer_colossal, ( "Colossal #" + ( I2S(udg_colossal_wave) + ( " / " + I2S(udg_colossal_max_wave) ) ) ))
+        call CreateTimerDialogBJ(udg_timer_colossal, FFColo_TimerTitle())
         set udg_timer_window_colossal=GetLastCreatedTimerDialogBJ()
     else
         call DoNothing()
@@ -28310,9 +28262,6 @@ function Trig_Start_game_Actions takes nothing returns nothing
     call EnableTrigger(gg_trg_autopool_execute)
     if ( Trig_Start_game_Func016C() ) then
         // MODE = PRIV
-        call StartTimerBJ(udg_timer_trading, false, 0.00)
-        set udg_autopoool_allowed=true
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
         set udg_startgold=275
         // Remove towers
         set udg_X=1
@@ -28342,23 +28291,8 @@ function Trig_Start_game_Actions takes nothing returns nothing
         endif
     else
         // MODE = PUB
-        set udg_autopoool_allowed=false
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
         set udg_startgold=100
         set udg_mode_pub=true
-        // TRADE TIMER
-        if ( Trig_Start_game_Func016Func010C() ) then
-            set udg_t_trading=3.00
-        elseif FFR4Pro then
-            set udg_t_trading=I2R(FF_CFG_POOLING_PRO_OPEN_S)
-        else
-            set udg_t_trading=I2R(FF_CFG_POOLING_PUB_OPEN_S)
-        endif
-        if not FFPool_PubClosed() and not FFR4NoPool then
-            call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
-            call CreateTimerDialogBJ(udg_timer_trading, "Pooling unlock")
-            set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
-        endif
         call DestroyTrigger(GetTriggeringTrigger())
         set udg_X=1
         loop
@@ -28374,10 +28308,7 @@ function Trig_Start_game_Actions takes nothing returns nothing
     // MODE: DEBUGMODE
     // MODE: WONKY MODES
     if ( Trig_Start_game_Func022C() ) then
-        set udg_autopoool_allowed=true
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
         set udg_startgold=140
-        set udg_t_trading=5.00
     else
         call DoNothing()
     endif
@@ -28421,8 +28352,20 @@ function Trig_Start_game_Actions takes nothing returns nothing
     if udg_FFCH_Mode then
         call FFCH_Start()
     endif
-    if FFPool_PubClosed() or (FFR4NoPool and not udg_mode_pub) then
-        call FFR4_LockPooling()
+    call SetMapFlag(MAP_RESOURCE_TRADING_ALLIES_ONLY, true)
+    if udg_mode_pub and not FFR4Pro and not udg_mode_promode and not udg_mode_inhouse and not udg_mode_debugmode then
+        set udg_autopoool_allowed=false
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
+        set udg_t_trading=230.00
+        call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
+        if not FFPoolBotLock then
+            call CreateTimerDialogBJ(udg_timer_trading, "Ally gold unlock")
+            set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+        endif
+    else
+        set FFPoolBotLock=false
+        set udg_autopoool_allowed=true
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
     endif
     // START TIMERS
     call ConditionalTriggerExecute(gg_trg_start_timers)
@@ -30343,9 +30286,7 @@ endfunction
 
 function Trig_Footy_Bounty_Increase_Delay_Actions takes nothing returns nothing
     // Pub recovery follows individual levels instead of map-load time.
-    if not P67_Enabled() then
-        call DisableTrigger(gg_trg_Foot_Exp_system)
-    endif
+    call DisableTrigger(gg_trg_Foot_Exp_system)
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
@@ -30444,7 +30385,7 @@ function Trig_Unit_Experience_System_Func005Func014C takes nothing returns boole
     if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'orai' ) ) then
         return true
     endif
-    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'n04X' ) ) then
+    if ( ( (GetUnitTypeId(udg_ExpDeadUnit) == 'n04X' or GetUnitTypeId(udg_ExpDeadUnit) == 'oXKd') ) ) then
         return true
     endif
     if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'uskm' ) ) then
@@ -30500,13 +30441,13 @@ function Trig_Unit_Experience_System_Func006Func012A takes nothing returns nothi
 endfunction
 
 function Trig_Unit_Experience_System_Func006Func014C takes nothing returns boolean
-    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'esen' ) ) then
+    if ( ( (GetUnitTypeId(udg_ExpDeadUnit_T2) == 'esen') ) ) then
         return true
     endif
     if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'u014' ) ) then
         return true
     endif
-    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'otbk' ) ) then
+    if ( ( (GetUnitTypeId(udg_ExpDeadUnit_T2) == 'otbk' or GetUnitTypeId(udg_ExpDeadUnit_T2) == 'ogru') ) ) then
         return true
     endif
     if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'ngh2' ) ) then
@@ -30655,9 +30596,7 @@ function Trig_Foot_Exp_system_Actions takes nothing returns nothing
             set udg_exp_sys_low_Foot=26
         endif
         set udg_exp_sys_level_Foot=6
-        if P67_Enabled() and P67_FirstColo then
-            set udg_exp_sys_level_Foot=7
-        endif
+
         set udg_ExpPoint_Foot=GetUnitLoc(udg_ExpDeadUnit_Foot)
         set udg_ExpGroup_Foot=GetUnitsInRangeOfLocMatching(1500.00, udg_ExpPoint_Foot, Condition(function Trig_Foot_Exp_system_Func002Func008002003))
         call RemoveLocation(udg_ExpPoint_Foot)
@@ -31083,6 +31022,23 @@ function F35_MassPoint takes integer pn returns location
     return Location(F35_WallX(team,position), F35_WallY(team,position))
 endfunction
 
+function FF_LateMassSpawn takes nothing returns nothing
+    local integer pn=1
+    call DestroyTimer(GetExpiredTimer())
+    if not udg_mass_active or not P67_Enabled() then
+        return
+    endif
+    set FF_LateMassBatch=true
+    loop
+        exitwhen pn > 12
+        if udg_player_active[pn] and FFGS_PlayerEligible(0,pn,5) then
+            call FFGS_SpawnForPlayer(0,pn,5)
+        endif
+        set pn=pn+1
+    endloop
+    set FF_LateMassBatch=false
+endfunction
+
 function Trig_Mass_START_Actions takes nothing returns nothing
     local group massFootmen
     call TimerDialogDisplayBJ(false, udg_timer_window_premass)
@@ -31117,6 +31073,10 @@ function Trig_Mass_START_Actions takes nothing returns nothing
         call DestroyTextTagBJ(udg_game_mode_floating_text)
         call DestroyTextTagBJ(udg_wonky_mode_floating_text)
         set udg_t_mass=ffgs_mass_duration_normal
+        if P67_Enabled() then
+            set udg_t_mass=udg_t_mass+30.00
+            call TimerStart(CreateTimer(), udg_t_mass-45.00, false, function FF_LateMassSpawn)
+        endif
         call StartTimerBJ(udg_timer_mass, false, udg_t_mass)
         call CreateTimerDialogBJ(udg_timer_mass, "TRIGSTR_10294")
         set udg_timer_window_mass=GetLastCreatedTimerDialogBJ()
@@ -31179,7 +31139,6 @@ function InitTrig_Mass_START takes nothing returns nothing
 endfunction
 
 function Trig_Mass_END_Actions takes nothing returns nothing
-    call P67_MassFinished()
     call TimerDialogDisplayBJ(false, udg_timer_window_mass)
     call EnableTrigger(gg_trg_move_unit_hero_showroom)
     set udg_mass_active=false
@@ -31884,57 +31843,7 @@ function InitTrig_MH_unhide_fake_shop_rat takes nothing returns nothing
     call TriggerAddAction(gg_trg_MH_unhide_fake_shop_rat, function Trig_MH_unhide_fake_shop_rat_Actions)
 endfunction
 
-function Trig_MH_truesight_add_units_Func001C takes nothing returns boolean
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n001' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'nwe1' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'nwe2' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'nwe3' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n00F' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n00G' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n01K' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n00W' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n00X' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n00B' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e00R' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e00M' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e00N' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e00C' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e006' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e00S' ) ) then
-        return true
-    endif
-    return false
-endfunction
+//! shared overnight-hero-spells/Trig_MH_truesight_add_units_Func001C.j
 
 function Trig_MH_truesight_add_units_Conditions takes nothing returns boolean
     if ( not Trig_MH_truesight_add_units_Func001C() ) then
@@ -31956,57 +31865,7 @@ function InitTrig_MH_truesight_add_units takes nothing returns nothing
     call TriggerAddAction(gg_trg_MH_truesight_add_units, function Trig_MH_truesight_add_units_Actions)
 endfunction
 
-function Trig_MH_truesight_remove_units_Func001C takes nothing returns boolean
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n001' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'nwe1' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'nwe2' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'nwe3' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n00F' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n00G' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n01K' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n00W' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n00X' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'n00B' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e00R' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e00M' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e00N' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e00C' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e006' ) ) then
-        return true
-    endif
-    if ( ( GetUnitTypeId(GetTriggerUnit()) == 'e00S' ) ) then
-        return true
-    endif
-    return false
-endfunction
+//! shared overnight-hero-spells/Trig_MH_truesight_remove_units_Func001C.j
 
 function Trig_MH_truesight_remove_units_Conditions takes nothing returns boolean
     if ( not Trig_MH_truesight_remove_units_Func001C() ) then
@@ -32700,29 +32559,49 @@ function Trig_turn_trading_ON_Func002C takes nothing returns boolean
 endfunction
 
 function Trig_turn_trading_ON_Actions takes nothing returns nothing
-    if FFPool_PubClosed() or FFR4NoPool then
-        call FFR4_LockPooling()
-        return
-    endif
     if udg_timer_window_trading != null then
         call TimerDialogDisplayBJ(false, udg_timer_window_trading)
     endif
-    if ( Trig_turn_trading_ON_Func002C() ) then
-        call DoNothing()
-    else
+    if not FFPoolBotLock then
         set udg_autopoool_allowed=true
-        call SetMapFlag(MAP_RESOURCE_TRADING_ALLIES_ONLY, true)
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
-        if FFR4Pro or FF_CFG_POOLING_PAIR_LIMIT <= 0 then
-            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool or F3.")
-        else
-            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool or F3. Limit: " + I2S(FF_CFG_POOLING_PAIR_LIMIT) + " gold per teammate.")
-        endif
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
+        call DisplayTextToForce(udg_all_players, "Allied gold sharing is now open.")
     endif
-    call DestroyTrigger(GetTriggeringTrigger())
+endfunction
+
+// Capture the original host account slots at initialization, before display names change.
+function FFPool_BotCommand takes nothing returns nothing
+    if not FFPoolBotLock and not udg_autopoool_allowed then
+        set FFPoolBotLock=true
+        if udg_timer_window_trading != null then
+            call TimerDialogDisplayBJ(false, udg_timer_window_trading)
+        endif
+        call DisplayTextToForce(GetPlayersAll(), "League bot: gold sharing is off for this Public game. Items remain shareable.")
+    endif
 endfunction
 
 function InitTrig_turn_trading_ON takes nothing returns nothing
+    local trigger cmd=CreateTrigger()
+    local integer i=0
+    local player p
+    local string tag
+    call SetMapFlag(MAP_RESOURCE_TRADING_ALLIES_ONLY, true)
+    call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
+    loop
+        exitwhen i >= bj_MAX_PLAYER_SLOTS
+        set p=Player(i)
+        set tag=GetPlayerName(p)
+        if SubString(tag, 0, 5) == "(EFL)" then
+            set tag=SubString(tag, 5, StringLength(tag))
+        endif
+        if GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(p) == MAP_CONTROL_USER and (tag == "CoralShark#113567" or tag == "OhNaahs#1537" or tag == "LustyPuppy#1929") then
+            call TriggerRegisterPlayerChatEvent(cmd, p, "-nopool", true)
+        endif
+        set i=i+1
+    endloop
+    call TriggerAddAction(cmd, function FFPool_BotCommand)
+    set cmd=null
+    set p=null
     set gg_trg_turn_trading_ON=CreateTrigger()
     call TriggerRegisterTimerExpireEventBJ(gg_trg_turn_trading_ON, udg_timer_trading)
     call TriggerAddAction(gg_trg_turn_trading_ON, function Trig_turn_trading_ON_Actions)
@@ -32731,27 +32610,27 @@ endfunction
 function Trig_Bounty_Timer_1_Actions takes nothing returns nothing
     call PlaySoundBJ(gg_snd_ArrangedTeamInvitation)
     call DisplayTextToForce(GetPlayersAll(), "TRIGSTR_3460")
-    set udg_unit_bounty_base[0]=30
+    set udg_unit_bounty_base[0]=19
     set udg_unit_bounty_base[1]=55
-    set udg_unit_bounty_base[3]=37
-    set udg_unit_bounty_base[4]=58
-    set udg_unit_bounty_base[6]=45
-    set udg_unit_bounty_base[7]=55
-    set udg_unit_bounty_base[9]=37
-    set udg_unit_bounty_base[10]=46
-    set udg_unit_bounty_base[11]=57
-    set udg_unit_bounty_base[13]=42
-    set udg_unit_bounty_base[14]=45
-    set udg_unit_bounty_base[15]=46
-    set udg_unit_bounty_base[16]=42
-    set udg_unit_bounty_base[17]=35
+    set udg_unit_bounty_base[3]=38
+    set udg_unit_bounty_base[4]=57
+    set udg_unit_bounty_base[6]=42
+    set udg_unit_bounty_base[7]=53
+    set udg_unit_bounty_base[9]=38
+    set udg_unit_bounty_base[10]=42
+    set udg_unit_bounty_base[11]=55
+    set udg_unit_bounty_base[13]=40
+    set udg_unit_bounty_base[14]=42
+    set udg_unit_bounty_base[15]=42
+    set udg_unit_bounty_base[16]=39
+    set udg_unit_bounty_base[17]=36
     set udg_unit_bounty_base[18]=40
-    set udg_unit_bounty_base[19]=46
-    set udg_unit_bounty_base[20]=42
-    set udg_unit_bounty_base[21]=37
-    set udg_unit_bounty_base[22]=42
-    set udg_unit_bounty_base[23]=37
-    set udg_unit_bounty_base[24]=58
+    set udg_unit_bounty_base[19]=42
+    set udg_unit_bounty_base[20]=39
+    set udg_unit_bounty_base[21]=39
+    set udg_unit_bounty_base[22]=40
+    set udg_unit_bounty_base[23]=38
+    set udg_unit_bounty_base[24]=56
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
@@ -32936,6 +32815,9 @@ function Trig_colossal_variables_Actions takes nothing returns nothing
     set udg_colossal_wave=1
     set udg_colossal_wave_id=1
     set udg_t_colossal_initial=290.00
+    if P67_Enabled() then
+        set udg_t_colossal_initial=udg_t_colossal_initial+30.00
+    endif
     set udg_t_colossal_reoccuring=330.00
     //                                                                                                   
     // Colossal Timers (Spawn 10 seconds after expiring)
@@ -33415,10 +33297,7 @@ function Trig_colossal_spawn_Func028Func005C takes nothing returns boolean
 endfunction
 
 function Trig_colossal_spawn_Func028C takes nothing returns boolean
-    if ( not ( udg_colossal_wave < udg_colossal_max_wave ) ) then
-        return false
-    endif
-    return true
+    return udg_colossal_max_wave <= 0 or udg_colossal_wave < udg_colossal_max_wave
 endfunction
 
 // Per-spawn XP levels; base-pack targets exclude the separate center boss.
@@ -33647,8 +33526,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
     call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
     call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
     call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[udg_colossal_unit_id[udg_X_colo]])
-    call C77_ApplyColoLevel(udg_spawned_colo, udg_X_colo)
-    call P79_Tag(udg_spawned_colo, udg_colossal_wave, true)
     call RemoveLocation(udg_temp_point)
     // SPAWN BASES
     set udg_colossal_aggro_range=250.00
@@ -33666,6 +33543,9 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
                         exitwhen udg_X > udg_colossal_number_of_units[udg_X_colo]
                         call CreateNUnitsAtLoc(1, udg_colossal_unit_type[udg_colossal_unit_id[udg_X_colo]], Player(PLAYER_NEUTRAL_AGGRESSIVE), udg_colossal_point[udg_temp_int], bj_UNIT_FACING)
                         set udg_spawned_colo=GetLastCreatedUnit()
+                        if udg_colossal_wave == 1 and udg_X_colo == 3 and P67_Enabled() then
+                            call GroupAddUnit(FF_FirstSideOgres, udg_spawned_colo)
+                        endif
                         // calculate actual
                         set udg_colossal_unit_hp_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_hp_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_hp_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
                         set udg_colossal_unit_dmg_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_dmg_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_dmg_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
@@ -33680,8 +33560,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
                         call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
                         call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
                         call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[udg_colossal_unit_id[udg_X_colo]])
-    call C77_ApplyColoLevel(udg_spawned_colo, udg_X_colo)
-    call P79_Tag(udg_spawned_colo, udg_colossal_wave, false)
                         set udg_X=udg_X + 1
                     endloop
                 else
@@ -33711,8 +33589,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
                         call BlzSetUnitArmor(udg_spawned_colo, udg_colossal_unit_armor[udg_colossal_unit_id[udg_X_colo]])
                         call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
                         call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
-    call C77_ApplyColoLevel(udg_spawned_colo, udg_X_colo)
-    call P79_Tag(udg_spawned_colo, udg_colossal_wave, false)
                         set udg_X=udg_X + 1
                     endloop
                 else
@@ -35236,7 +35112,7 @@ function Trig_autopool_command_Actions takes nothing returns nothing
         set udg_dlg_btn_pool_cancel[udg_temp_playernumber]=GetLastCreatedButtonBJ()
         call DialogDisplayBJ(true, udg_dlg_pool[udg_temp_playernumber], GetTriggerPlayer())
     else
-        call DisplayTextToForce(udg_temp_playergroup, "Pooling is disabled in this mode.")
+        call DisplayTextToForce(udg_temp_playergroup, FFPool_ClosedMessage())
     endif
     call DestroyForce(udg_temp_playergroup)
 endfunction
@@ -35690,7 +35566,7 @@ function F3_SendAllGold_Callback takes nothing returns nothing
     local integer requested = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD) - udg_pool_threshold[senderId]
     local integer amount
     if not FFR4_PoolingAllowed() then
-        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "Pooling is disabled in this mode.")
+        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, FFPool_ClosedMessage())
     elseif targetId < 1 or targetId > 12 or targetId == senderId or not SoloSub_CanReceiveGold(targetId) or not IsPlayerAlly(ConvertedPlayer(targetId), sender) then
         call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffff0000F3: choose an available teammate with -pool first.|r")
     elseif requested <= 0 then
@@ -38078,26 +37954,7 @@ function Trig_HERO_Queen_Spiderling_Swarm_Func016A takes nothing returns nothing
     endif
 endfunction
 
-function Trig_HERO_Queen_Spiderling_Swarm_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
-    set udg_temp_AoE=( 200.00 + ( 25.00 * I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())) ) )
-    set udg_temp_point=GetSpellTargetLoc()
-    set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(udg_temp_AoE, udg_temp_point, Condition(function Trig_HERO_Queen_Spiderling_Swarm_Func006002003))
-    call PlaySoundOnUnitBJ(gg_snd_PossessionMissileLaunch1, 100, udg_temp_unit)
-    call CreateNUnitsAtLoc(1, 'dmmy', udg_temp_player, udg_temp_point, bj_UNIT_FACING)
-    set udg_dummy=GetLastCreatedUnit()
-    call UnitApplyTimedLifeBJ(0.50, 'BTLF', udg_dummy)
-    call UnitAddAbilityBJ('A0MQ', udg_dummy)
-    call SetUnitAbilityLevelSwapped('A0MQ', udg_dummy, udg_abilitylevel)
-    call IssueImmediateOrderBJ(udg_dummy, "summonquillbeast")
-    call UnitAddAbilityBJ('A0NI', udg_dummy)
-    call SetUnitAbilityLevelSwapped('A0NI', udg_dummy, udg_abilitylevel)
-    call ForGroupBJ(udg_temp_unitgroup, function Trig_HERO_Queen_Spiderling_Swarm_Func016A)
-    call RemoveLocation(udg_temp_point)
-    call DestroyGroup(udg_temp_unitgroup)
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Queen_Spiderling_Swarm_Actions.j
 
 function InitTrig_HERO_Queen_Spiderling_Swarm takes nothing returns nothing
     set gg_trg_HERO_Queen_Spiderling_Swarm=CreateTrigger()
@@ -38264,47 +38121,7 @@ function Trig_HERO_Shattering_Strike_Action_Func032A takes nothing returns nothi
     call UnitDamageTargetBJ(udg_Wrath_Caster, GetEnumUnit(), udg_Wrath_Damage[0], ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
 endfunction
 
-function Trig_HERO_Shattering_Strike_Action_Actions takes nothing returns nothing
-    local integer i= 0
-    loop
-    exitwhen i > 24
-    set i=i + 1
-    if GetExpiredTimer() == udg_timer_wrath[i] then
-    set udg_X=i
-    set i=100
-    endif
-    endloop
-    //                                                                                            
-    set udg_Wrath_Caster=udg_herO[udg_X]
-    set udg_Wrath_Level=GetUnitAbilityLevelSwapped('A0NB', udg_Wrath_Caster)
-    // 145 base AoE + 32 to account for the average collision size
-    set udg_temp_AoE=300.00
-    set udg_Wrath_Group=GetUnitsInRangeOfLocMatching(udg_temp_AoE, udg_wrath_point[udg_X], Condition(function Trig_HERO_Shattering_Strike_Action_Func015002003))
-    call ForGroupBJ(udg_Wrath_Group, function Trig_HERO_Shattering_Strike_Action_Func016A)
-    //                                                                                            
-    // SLOW ALL UNITS
-    set udg_Wrath_Damage[1]=250.00
-    set udg_Wrath_Damage[2]=350.00
-    set udg_Wrath_Damage[3]=500.00
-    call CreateNUnitsAtLoc(1, 'dmmy', GetOwningPlayer(udg_Wrath_Caster), udg_wrath_point[udg_X], bj_UNIT_FACING)
-    set udg_dummy=GetLastCreatedUnit()
-    call UnitAddAbilityBJ('A0LT', udg_dummy)
-    call SetUnitAbilityLevelSwapped('A0LT', udg_dummy, udg_Wrath_Level)
-    call IssueImmediateOrderBJ(udg_dummy, "stomp")
-    call UnitApplyTimedLifeBJ(0.20, 'BTLF', udg_dummy)
-    //                                                                                            
-    // Double damage on single target:
-    if ( Trig_HERO_Shattering_Strike_Action_Func030C() ) then
-        set udg_Wrath_Damage[0]=( udg_Wrath_Damage[udg_Wrath_Level] * 2.00 )
-    else
-        set udg_Wrath_Damage[0]=( udg_Wrath_Damage[udg_Wrath_Level] + 0.00 )
-    endif
-    //                                                                                            
-    call ForGroupBJ(udg_Wrath_Group, function Trig_HERO_Shattering_Strike_Action_Func032A)
-    //                                                                                            
-    call RemoveLocation(udg_wrath_point[udg_X])
-    call DestroyGroup(udg_Wrath_Group)
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Shattering_Strike_Action_Actions.j
 
 function InitTrig_HERO_Shattering_Strike_Action takes nothing returns nothing
     set gg_trg_HERO_Shattering_Strike_Action=CreateTrigger()
@@ -38337,45 +38154,7 @@ function Trig_Cripple_Wave_Func002C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Cripple_Wave_Actions takes nothing returns nothing
-    // DEFINE SEARING BULLET DAMAGE PER LEVEL:
-    if ( Trig_Cripple_Wave_Func002C() ) then
-        set udg_QS_Damage_Copy[1]=80.00
-        set udg_QS_Damage_Copy[2]=175.00
-        set udg_QS_Damage_Copy[3]=275.00
-        set udg_QS_Damage_Copy[4]=325.00
-        set udg_QS_Damage_Copy[5]=425.00
-        set udg_QS_Damage_Copy[6]=525.00
-    else
-    endif
-    //                                                                                                     
-    set udg_QS_Point_Copy[0]=GetUnitLoc(GetTriggerUnit())
-    set udg_QS_Point_Copy[1]=GetSpellTargetLoc()
-    set udg_QS_Angle_Copy=AngleBetweenPoints(udg_QS_Point_Copy[0], udg_QS_Point_Copy[1])
-    //                                                                                                     
-    // Missile Properties:
-    set udg_MissileSource=GetTriggerUnit()
-    set udg_MissileStart=GetUnitLoc(udg_MissileSource)
-    set udg_MissileFinish=PolarProjectionBJ(udg_QS_Point_Copy[0], 1300.00, udg_QS_Angle_Copy)
-    set udg_MissileOwner=GetOwningPlayer(udg_MissileSource)
-    set udg_MissileModel="war3mapImported\\ArcaneMissileComplete.mdx"
-    set udg_MissileScale=1.00
-    set udg_MissileCollision=100.00
-    set udg_MissileStartZ=90.00
-    set udg_MissileFinishZ=90.00
-    set udg_MissileSpeed=2200.00
-    set udg_MissileVision=300.00
-    set udg_MissileData=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_MissileSource)
-    //                                                                                                     
-    // Missile Events:
-    set udg_Missile_onHit=gg_trg_Cripple_Wave_OnHit
-    //                                                                                                     
-    // Launch Missile:
-    call TriggerExecute(gg_trg_MissileCreate)
-    //                                                                                                     
-    call RemoveLocation(udg_QS_Point_Copy[0])
-    call RemoveLocation(udg_QS_Point_Copy[1])
-endfunction
+//! shared overnight-hero-spells/Trig_Cripple_Wave_Actions.j
 
 function InitTrig_Cripple_Wave takes nothing returns nothing
     set gg_trg_Cripple_Wave=CreateTrigger()
@@ -38526,12 +38305,7 @@ function Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001Func006C takes 
     return true
 endfunction
 
-function Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001Func007C takes nothing returns boolean
-    if ( not ( DistanceBetweenPoints(udg_StaffJungle_start_location[udg_X], udg_StaffJungle_location[udg_X]) >= 950.00 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001Func007C.j
 
 function Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001C takes nothing returns boolean
     if ( not Trig_HERO_Monkey_Staff_of_the_Jungle_Loop_Func001Func001Func001C() ) then
@@ -38941,81 +38715,9 @@ function Trig_Pounce_Cast_Func013C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Pounce_Cast_Func046C takes nothing returns boolean
-    if ( not ( udg_HCr_Caster_Count == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_Pounce_Cast_Func046C.j
 
-function Trig_Pounce_Cast_Actions takes nothing returns nothing
-    set udg_HCr_Caster=GetTriggerUnit()
-    set udg_HCr_CV=GetUnitUserData(udg_HCr_Caster)
-    set udg_HCr_Point[0]=GetUnitLoc(udg_HCr_Caster)
-    set udg_HCr_Point[1]=GetSpellTargetLoc()
-    set udg_HCr_Distance[udg_HCr_CV]=DistanceBetweenPoints(udg_HCr_Point[0], udg_HCr_Point[1])
-    set udg_HCr_Level[udg_HCr_CV]=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_HCr_Caster)
-    if ( Trig_Pounce_Cast_Func008C() ) then
-        set udg_HCr_Setup_Damage[1]=75.00
-    else
-    endif
-    if ( Trig_Pounce_Cast_Func009C() ) then
-        set udg_HCr_Setup_Damage[1]=100.00
-    else
-    endif
-    if ( Trig_Pounce_Cast_Func010C() ) then
-        set udg_HCr_Setup_Damage[1]=175.00
-    else
-    endif
-    //                                                                                                                    
-    // Enforce a minimum distance:
-    if ( Trig_Pounce_Cast_Func013C() ) then
-        // This is a fix for if you target yourself with the ability:
-        if ( Trig_Pounce_Cast_Func013Func002C() ) then
-            call RemoveLocation(udg_HCr_Point[1])
-            set udg_HCr_Point[1]=PolarProjectionBJ(udg_HCr_Point[0], udg_HCr_Setup_Min_Distance, GetUnitFacing(udg_HCr_Caster))
-        else
-        endif
-        set udg_HCr_Distance[udg_HCr_CV]=udg_HCr_Setup_Min_Distance
-    else
-    endif
-    //                                                                                                                    
-    //                                                                                                                    
-    // ==============================================================
-    // DEFINE the duration and max height (if it's confusing just change the very first number in each):
-    set udg_HCr_Duration[udg_HCr_CV]=( 0.30 + ( udg_HCr_Distance[udg_HCr_CV] / 1200.00 ) )
-    set udg_HCr_Height[udg_HCr_CV]=( 250.00 + ( udg_HCr_Distance[udg_HCr_CV] / 8.00 ) )
-    // ==============================================================
-    //                                                                                                                    
-    //                                                                                                                    
-    // Calculate angle, speed and height adjustment math:
-    set udg_HCr_Angle[udg_HCr_CV]=AngleBetweenPoints(udg_HCr_Point[0], udg_HCr_Point[1])
-    set udg_HCr_Speed[0]=( udg_HCr_Distance[udg_HCr_CV] / udg_HCr_Duration[udg_HCr_CV] )
-    set udg_HCr_Speed[udg_HCr_CV]=( udg_HCr_Speed[0] * 0.02 )
-    set udg_HCr_Elapsed_Time[udg_HCr_CV]=0.00
-    set udg_HCr_Height_Rate[udg_HCr_CV]=( 2.00 * udg_HCr_Height[udg_HCr_CV] )
-    set udg_HCr_Height_Factor[udg_HCr_CV]=( 1.00 / udg_HCr_Duration[udg_HCr_CV] )
-    //                                                                                                                    
-    // For some reason Collision no longer turns off/on (1.35/1.36 bug):
-    call SetUnitPathing(udg_HCr_Caster, false)
-    //                                                                                                                    
-    // This allows a non-Flying unit to have it's Flying Height adjusted:
-    call UnitAddAbilityBJ('Arav', udg_HCr_Caster)
-    call UnitRemoveAbilityBJ('Arav', udg_HCr_Caster)
-    //                                                                                                                    
-    call GroupAddUnitSimple(udg_HCr_Caster, udg_HCr_Caster_Group)
-    set udg_HCr_Caster_Count=( udg_HCr_Caster_Count + 1 )
-    call SetUnitInvulnerable(udg_HCr_Caster, true)
-    //                                                                                                                    
-    call RemoveLocation(udg_HCr_Point[0])
-    call RemoveLocation(udg_HCr_Point[1])
-    //                                                                                                                    
-    // Turn on the Loop trigger which moves the caster:
-    if ( Trig_Pounce_Cast_Func046C() ) then
-        call EnableTrigger(gg_trg_Pounce_Loop)
-    else
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_Pounce_Cast_Actions.j
 
 function InitTrig_Pounce_Cast takes nothing returns nothing
     set gg_trg_Pounce_Cast=CreateTrigger()
@@ -39041,12 +38743,7 @@ function Trig_Pounce_Loop_Func002Func025Func001C takes nothing returns boolean
     return false
 endfunction
 
-function Trig_Pounce_Loop_Func002Func025Func004C takes nothing returns boolean
-    if ( not ( udg_HCr_Caster_Count == 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_Pounce_Loop_Func002Func025Func004C.j
 
 function Trig_Pounce_Loop_Func002Func025Func015Func008Func002Func002C takes nothing returns boolean
     if ( not ( IsUnitEnemy(udg_HCr_Target[0], GetOwningPlayer(udg_HCr_Caster)) == true ) ) then
@@ -39071,26 +38768,7 @@ function Trig_Pounce_Loop_Func002Func025Func015Func008Func002C takes nothing ret
     return true
 endfunction
 
-function Trig_Pounce_Loop_Func002Func025Func015Func008A takes nothing returns nothing
-    set udg_HCr_Target[0]=GetEnumUnit()
-    if ( Trig_Pounce_Loop_Func002Func025Func015Func008Func002C() ) then
-        // DAMAGE
-        if ( Trig_Pounce_Loop_Func002Func025Func015Func008Func002Func002C() ) then
-            call UnitDamageTargetBJ(udg_HCr_Caster, udg_HCr_Target[0], udg_HCr_Setup_Damage[udg_HCr_Level[udg_HCr_CV]], ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL)
-            call AddSpecialEffectTargetUnitBJ("origin", udg_HCr_Target[0], "Abilities\\Weapons\\GryphonRiderMissile\\GryphonRiderMissile.mdl")
-            call DestroyEffectBJ(GetLastCreatedEffectBJ())
-            //                                                                                                                    
-            // APPLY KNOCK-UP EFFECT - (Note: Height is not perfect so use a higher value than normal):
-            set udg_KnockUp_Target=udg_HCr_Target[0]
-            set udg_KnockUp_Height=250.00
-            set udg_KnockUp_Duration=1.00
-            call TriggerExecute(gg_trg_KnockUp_Apply)
-        else
-            // HEAL
-        endif
-    else
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_Pounce_Loop_Func002Func025Func015Func008A.j
 
 function Trig_Pounce_Loop_Func002Func025Func015C takes nothing returns boolean
     if ( not ( IsUnitAliveBJ(udg_HCr_Caster) == true ) ) then
@@ -39106,81 +38784,9 @@ function Trig_Pounce_Loop_Func002Func025C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Pounce_Loop_Func002A takes nothing returns nothing
-    set udg_HCr_Caster=GetEnumUnit()
-    set udg_HCr_CV=GetUnitUserData(udg_HCr_Caster)
-    if ( Trig_Pounce_Loop_Func002Func003C() ) then
-        // This is a triggered Stun (It uses a counter system +1, -1 for tracking stun state):
-        call BlzPauseUnitEx(udg_HCr_Caster, true)
-        set udg_HCr_Elapsed_Time[udg_HCr_CV]=0.01
-        //                                                                                                                    
-        // Optional animation to be played while in the air:
-        call SetUnitAnimation(udg_HCr_Caster, "attack")
-        call QueueUnitAnimationBJ(udg_HCr_Caster, "stand")
-        call AddSpecialEffectTargetUnitBJ("weapon", udg_HCr_Caster, "Abilities\\Spells\\Other\\HealingSpray\\HealBottleMissile.mdl")
-        call DestroyEffectBJ(GetLastCreatedEffectBJ())
-    else
-    endif
-    //                                                                                                                    
-    // Time_Elapsed should increase by the Periodic Interval amount (0.02 by default):
-    set udg_HCr_Elapsed_Time[udg_HCr_CV]=( udg_HCr_Elapsed_Time[udg_HCr_CV] + 0.02 )
-    //                                                                                                                    
-    set udg_HCr_Point[0]=GetUnitLoc(udg_HCr_Caster)
-    //                                                                                                                    
-    // Get the destination:
-    set udg_HCr_Point[1]=PolarProjectionBJ(udg_HCr_Point[0], udg_HCr_Speed[udg_HCr_CV], udg_HCr_Angle[udg_HCr_CV])
-    //                                                                                                                    
-    call SetUnitPositionLoc(udg_HCr_Caster, udg_HCr_Point[1])
-    call SetUnitX(udg_HCr_Caster, GetLocationX(udg_HCr_Point[1]))
-    call SetUnitY(udg_HCr_Caster, GetLocationY(udg_HCr_Point[1]))
-    //                                                                                                                    
-    call RemoveLocation(udg_HCr_Point[0])
-    call RemoveLocation(udg_HCr_Point[1])
-    //                                                                                                                    
-    // Adjust flying height of the unit:
-    set udg_HCr_Height[0]=( ( udg_HCr_Height_Rate[udg_HCr_CV] * udg_HCr_Elapsed_Time[udg_HCr_CV] ) - ( udg_HCr_Height_Factor[udg_HCr_CV] * ( udg_HCr_Height_Rate[udg_HCr_CV] * ( udg_HCr_Elapsed_Time[udg_HCr_CV] * udg_HCr_Elapsed_Time[udg_HCr_CV] ) ) ) )
-    call SetUnitFlyHeightBJ(udg_HCr_Caster, ( GetUnitDefaultFlyHeight(udg_HCr_Caster) + udg_HCr_Height[0] ), 0.00)
-    //                                                                                                                    
-    // Check if the duration is finished or if the caster died:
-    if ( Trig_Pounce_Loop_Func002Func025C() ) then
-        call GroupRemoveUnitSimple(udg_HCr_Caster, udg_HCr_Caster_Group)
-        set udg_HCr_Caster_Count=( udg_HCr_Caster_Count - 1 )
-        if ( Trig_Pounce_Loop_Func002Func025Func004C() ) then
-            call DisableTrigger(gg_trg_Pounce_Loop)
-        else
-        endif
-        //                                                                                                                    
-        // For some reason Collision no longer turns off/on (1.35/1.36 bug):
-        call SetUnitPathing(udg_HCr_Caster, true)
-        //                                                                                                                    
-        // This removes a triggered Stun from the unit (It uses a counter system +1, -1 for tracking stun state):
-        call BlzPauseUnitEx(udg_HCr_Caster, false)
-        //                                                                                                                    
-        call SetUnitFlyHeightBJ(udg_HCr_Caster, GetUnitDefaultFlyHeight(udg_HCr_Caster), 0.00)
-        //                                                                                                                    
-        // Damage and slow if the caster unit is still alive:
-        if ( Trig_Pounce_Loop_Func002Func025Func015C() ) then
-            set udg_HCr_Point[0]=GetUnitLoc(udg_HCr_Caster)
-            call SetUnitPositionLoc(udg_HCr_Caster, udg_HCr_Point[0])
-            call SetUnitInvulnerable(udg_HCr_Caster, false)
-            //                                                                                                                    
-            //                                                                                                                    
-            // Damage nearby enemy units and heal nearby allied units:
-            set udg_HCr_Nearby_Group=GetUnitsInRangeOfLocAll(225.00, udg_HCr_Point[0])
-            call ForGroupBJ(udg_HCr_Nearby_Group, function Trig_Pounce_Loop_Func002Func025Func015Func008A)
-            //                                                                                                                    
-            call RemoveLocation(udg_HCr_Point[0])
-            call DestroyGroup(udg_HCr_Nearby_Group)
-        else
-        endif
-    else
-    endif
-    //                                                                                                                    
-endfunction
+//! shared overnight-hero-spells/Trig_Pounce_Loop_Func002A.j
 
-function Trig_Pounce_Loop_Actions takes nothing returns nothing
-    call ForGroupBJ(udg_HCr_Caster_Group, function Trig_Pounce_Loop_Func002A)
-endfunction
+//! shared overnight-hero-spells/Trig_Pounce_Loop_Actions.j
 
 function InitTrig_Pounce_Loop takes nothing returns nothing
     set gg_trg_Pounce_Loop=CreateTrigger()
@@ -39196,47 +38802,7 @@ function Trig_Staff_of_the_River_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Staff_of_the_River_Actions takes nothing returns nothing
-    local location jungleCastOrigin
-    set udg_MonkeyKing=GetTriggerUnit()
-    // DEFINE HEALING PER LEVEL:
-    set udg_Jungle_Heal[1]=85.00
-    set udg_Jungle_Heal[2]=125.00
-    set udg_Jungle_Heal[3]=180.00
-    set udg_Jungle_Heal[4]=225.00
-    set udg_Jungle_Heal[5]=275.00
-    set udg_Jungle_Heal[6]=375.00
-    //                                                                                                     
-    set udg_Jungle_Point[0]=GetUnitLoc(GetTriggerUnit())
-    set udg_Jungle_Point[1]=GetSpellTargetLoc()
-    set udg_Jungle_Angle=AngleBetweenPoints(udg_Jungle_Point[0], udg_Jungle_Point[1])
-    //                                                                                                     
-    // Missile Properties:
-    set udg_MissileSource=GetTriggerUnit()
-    set jungleCastOrigin=GetUnitLoc(GetTriggerUnit())
-    set udg_MissileStart=PolarProjectionBJ(jungleCastOrigin, 150.00, udg_Jungle_Angle)
-    call RemoveLocation(jungleCastOrigin)
-    set jungleCastOrigin=null
-    set udg_MissileFinish=PolarProjectionBJ(udg_Jungle_Point[0], 1000.00, udg_Jungle_Angle)
-    set udg_MissileOwner=GetOwningPlayer(udg_MissileSource)
-    set udg_MissileModel="war3mapImported\\Scepter of the Tides.mdx"
-    set udg_MissileScale=3.00
-    set udg_MissileCollision=90.00
-    set udg_MissileStartZ=90.00
-    set udg_MissileFinishZ=90.00
-    set udg_MissileSpeed=1300.00
-    set udg_MissileVision=300.00
-    set udg_MissileData=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_MissileSource)
-    //                                                                                                     
-    // Missile Events:
-    set udg_Missile_onHit=gg_trg_Staff_of_the_River_OnHit
-    //                                                                                                     
-    // Launch Missile:
-    call TriggerExecute(gg_trg_MissileCreate)
-    //                                                                                                     
-    call RemoveLocation(udg_Jungle_Point[0])
-    call RemoveLocation(udg_Jungle_Point[1])
-endfunction
+//! shared overnight-hero-spells/Trig_Staff_of_the_River_Actions.j
 
 function InitTrig_Staff_of_the_River takes nothing returns nothing
     set gg_trg_Staff_of_the_River=CreateTrigger()
@@ -39767,6 +39333,28 @@ function InitTrig_Akama_Shadow_Clone_Destroy_Clone takes nothing returns nothing
     call TriggerAddAction(gg_trg_Akama_Shadow_Clone_Destroy_Clone, function Trig_Akama_Shadow_Clone_Destroy_Clone_Actions)
 endfunction
 
+//! shared overnight-hero-spells/AKV_EndTimer.j
+
+//! shared overnight-hero-spells/AKV_FogEnd.j
+
+//! shared overnight-hero-spells/AKV_Landed.j
+
+//! shared overnight-hero-spells/AKV_Pulse.j
+
+//! shared overnight-hero-spells/AKV_Tick.j
+
+//! shared overnight-hero-spells/AKV_Cast.j
+
+//! shared overnight-hero-spells/AKV_Init.j
+
+//! shared overnight-hero-spells/AkamaDrainClear.j
+
+//! shared overnight-hero-spells/AkamaDrainDamage.j
+
+//! shared overnight-hero-spells/AkamaDrainCast.j
+
+//! shared overnight-hero-spells/InitAkamaDrain.j
+
 function Trig_Akama_Learn_Blink_Conditions takes nothing returns boolean
     if ( not ( GetLearnedSkillBJ() == 'ASHS' ) ) then
         return false
@@ -39891,19 +39479,7 @@ function InitTrig_Akama_Blink_Return takes nothing returns nothing
     call TriggerAddAction(gg_trg_Akama_Blink_Return, function Trig_Akama_Blink_Return_Actions)
 endfunction
 
-function Trig_Avalanche_Toss_Setup_Actions takes nothing returns nothing
-    // Define the interval for Toss (shorter = more precise and smoother animation but less efficient):
-    set udg_Avalanche_TS_Interval=0.02
-    call TriggerRegisterTimerEventPeriodic(gg_trg_Avalanche_Toss_Loop, udg_Avalanche_TS_Interval)
-    //                                                                                                                    
-    // Define the amount of damage Toss deals to nearby enemy units [Put the level in the brackets]:
-    set udg_Avalanche_TS_Damage[1]=90.00
-    set udg_Avalanche_TS_Damage[2]=140.00
-    set udg_Avalanche_TS_Damage[3]=200.00
-    set udg_Avalanche_TS_Damage[4]=250.00
-    set udg_Avalanche_TS_Damage[5]=330.00
-    set udg_Avalanche_TS_Damage[6]=500.00
-endfunction
+//! shared overnight-hero-spells/Trig_Avalanche_Toss_Setup_Actions.j
 
 function InitTrig_Avalanche_Toss_Setup takes nothing returns nothing
     set gg_trg_Avalanche_Toss_Setup=CreateTrigger()
@@ -40077,68 +39653,7 @@ function Trig_Avalanche_Toss_Start_Cast_Func046C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Avalanche_Toss_Start_Cast_Actions takes nothing returns nothing
-    set udg_Avalanche_TS_Source[0]=GetTriggerUnit()
-    set udg_Avalanche_TS_Point[0]=GetUnitLoc(udg_Avalanche_TS_Source[0])
-    //                                                                                                                    
-    // Display the total number of Seismic Fury stacks:
-    set udg_Avalanche=GetTriggerUnit()
-    call ConditionalTriggerExecute(gg_trg_Avalanche_Seismic_Fury_Floating_Text)
-    //                                                                                                                    
-    // Filter out unwanted units:
-    set udg_Avalanche_TS_Nearby_Group=GetUnitsInRangeOfLocAll(350.00, udg_Avalanche_TS_Point[0])
-    call ForGroupBJ(udg_Avalanche_TS_Nearby_Group, function Trig_Avalanche_Toss_Start_Cast_Func010A)
-    //                                                                                                                    
-    // Get the closest unit:
-    set udg_Avalanche_TS_Distance_Check[0]=999999.00
-    set udg_Avalanche_TS_Closest_Unit=null
-    call ForGroupBJ(udg_Avalanche_TS_Nearby_Group, function Trig_Avalanche_Toss_Start_Cast_Func015A)
-    //                                                                                                                    
-    call RemoveLocation(udg_Avalanche_TS_Point[0])
-    call DestroyGroup(udg_Avalanche_TS_Nearby_Group)
-    //                                                                                                                    
-    // If no unit was found then abort:
-    if ( Trig_Avalanche_Toss_Start_Cast_Func021C() ) then
-        return
-    else
-    endif
-    //                                                                                                                    
-    // Attach data to the unit being tossed:
-    set udg_Avalanche_TS_CV=GetUnitUserData(udg_Avalanche_TS_Closest_Unit)
-    //                                                                                                                    
-    // ===============================
-    // DEFINE THE HEIGHT AND DURATION (note that Height isn't precise so set it higher than intended):
-    set udg_Avalanche_TS_Height[udg_Avalanche_TS_CV]=375.00
-    set udg_Avalanche_TS_Duration[udg_Avalanche_TS_CV]=0.65
-    // ===============================
-    //                                                                                                                    
-    set udg_Avalanche_TS_Source[udg_Avalanche_TS_CV]=udg_Avalanche_TS_Source[0]
-    set udg_Avalanche_TS_Target[udg_Avalanche_TS_CV]=GetSpellTargetUnit()
-    set udg_Avalanche_TS_Current_Time[udg_Avalanche_TS_CV]=0.00
-    set udg_Avalanche_TS_Height_Rate[udg_Avalanche_TS_CV]=( 2.00 * udg_Avalanche_TS_Height[udg_Avalanche_TS_CV] )
-    set udg_Avalanche_TS_Height_Factor[udg_Avalanche_TS_CV]=( 1.00 / udg_Avalanche_TS_Duration[udg_Avalanche_TS_CV] )
-    //                                                                                                                    
-    // For some reason Collision no longer turns off/on (1.35/1.36 bug):
-    // Turn Collision Off (placeholder)
-    //                                                                                                                    
-    // The Storm Crow Form ability allows a non-Flying unit to have it's Flying Height adjusted:
-    call UnitAddAbilityBJ('Arav', udg_Avalanche_TS_Closest_Unit)
-    call UnitRemoveAbilityBJ('Arav', udg_Avalanche_TS_Closest_Unit)
-    //                                                                                                                    
-    // Turn on the Loop trigger which moves the Tossed units:
-    if ( Trig_Avalanche_Toss_Start_Cast_Func046C() ) then
-        // This is a triggered Stun (It uses a counter system +1, -1 for tracking stun state):
-        call BlzPauseUnitEx(udg_Avalanche_TS_Closest_Unit, true)
-        //                                                                                                                    
-        call GroupAddUnitSimple(udg_Avalanche_TS_Closest_Unit, udg_Avalanche_TS_Target_Group)
-        set udg_Avalanche_TS_Target_Count=( udg_Avalanche_TS_Target_Count + 1 )
-        if ( Trig_Avalanche_Toss_Start_Cast_Func046Func006C() ) then
-            call EnableTrigger(gg_trg_Avalanche_Toss_Loop)
-        else
-        endif
-    else
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_Avalanche_Toss_Start_Cast_Actions.j
 
 function InitTrig_Avalanche_Toss_Start_Cast takes nothing returns nothing
     set gg_trg_Avalanche_Toss_Start_Cast=CreateTrigger()
@@ -40396,27 +39911,7 @@ function Trig_Avalanche_Trample_Loop_Func001Func021Func007Func002Func007C takes 
     return true
 endfunction
 
-function Trig_Avalanche_Trample_Loop_Func001Func021Func007Func002C takes nothing returns boolean
-    if ( not ( IsUnitAliveBJ(udg_Avalanche_TR_Caster[0]) == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitEnemy(udg_Avalanche_TR_Caster[0], GetOwningPlayer(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop])) == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitInGroup(udg_Avalanche_TR_Caster[0], udg_Avalanche_TR_Group_Limit[udg_Avalanche_TR_Loop]) == false ) ) then
-        return false
-    endif
-    if ( not ( IsUnitType(udg_Avalanche_TR_Caster[0], UNIT_TYPE_STRUCTURE) == false ) ) then
-        return false
-    endif
-    if ( not ( BlzIsUnitInvulnerable(udg_Avalanche_TR_Caster[0]) == false ) ) then
-        return false
-    endif
-    if ( not ( IsUnitType(udg_Avalanche_TR_Caster[0], UNIT_TYPE_MAGIC_IMMUNE) == false ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_Avalanche_Trample_Loop_Func001Func021Func007Func002C.j
 
 function Trig_Avalanche_Trample_Loop_Func001Func021Func007A takes nothing returns nothing
     set udg_Avalanche_TR_Caster[0]=GetEnumUnit()
@@ -40508,113 +40003,7 @@ function Trig_Avalanche_Trample_Loop_Func001Func031C takes nothing returns boole
     return true
 endfunction
 
-function Trig_Avalanche_Trample_Loop_Actions takes nothing returns nothing
-    set udg_Avalanche_TR_Loop=1
-    loop
-        exitwhen udg_Avalanche_TR_Loop > udg_Avalanche_TR_Index
-        // Get the current and next position:
-        set udg_Avalanche_TR_Point[0]=GetUnitLoc(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop])
-        set udg_Avalanche_TR_Point[1]=PolarProjectionBJ(udg_Avalanche_TR_Point[0], udg_Avalanche_TR_Speed[udg_Avalanche_TR_Loop], udg_Avalanche_TR_Angle[udg_Avalanche_TR_Loop])
-        //                                                                                                          
-        if ( Trig_Avalanche_Trample_Loop_Func001Func005C() ) then
-            call BlzPauseUnitEx(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], true)
-            call SetUnitAnimationByIndex(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], udg_Avalanche_TR_Animation[udg_Avalanche_TR_Loop])
-        else
-        endif
-        //                                                                                                          
-        // Test the next position for cliffs/obstacles:
-        call SetItemVisibleBJ(true, udg_CPP_Pathing_Checker)
-        call SetItemPositionLoc(udg_CPP_Pathing_Checker, udg_Avalanche_TR_Point[1])
-        set udg_Avalanche_TR_Point[2]=GetItemLoc(udg_CPP_Pathing_Checker)
-        call SetItemVisibleBJ(false, udg_CPP_Pathing_Checker)
-        //                                                                                                          
-        // Move our caster to the next position:
-        if ( Trig_Avalanche_Trample_Loop_Func001Func014C() ) then
-            call SetUnitPositionLoc(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], udg_Avalanche_TR_Point[1])
-            call SetUnitX(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], GetLocationX(udg_Avalanche_TR_Point[1]))
-            call SetUnitY(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], GetLocationY(udg_Avalanche_TR_Point[1]))
-        else
-        endif
-        call RemoveLocation(udg_Avalanche_TR_Point[2])
-        //                                                                                                          
-        // Calculate the total distance traveled in order to determine when the spell should end:
-        set udg_Avalanche_TR_Duration[udg_Avalanche_TR_Loop]=( udg_Avalanche_TR_Duration[udg_Avalanche_TR_Loop] + 1 )
-        //                                                                                                          
-        // If Interval is setup correctly then this spell will periodically damage and stun nearby enemy units:
-        if ( Trig_Avalanche_Trample_Loop_Func001Func021C() ) then
-            set udg_Avalanche_TR_Point[2]=GetUnitLoc(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop])
-            //                                                                                                          
-            call SetUnitPositionLoc(udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Loop], udg_Avalanche_TR_Point[2])
-            call IssueImmediateOrderBJ(udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Loop], "stomp")
-            //                                                                                                          
-            set udg_Avalanche_TR_Group=GetUnitsInRangeOfLocAll(185.00, udg_Avalanche_TR_Point[2])
-            call ForGroupBJ(udg_Avalanche_TR_Group, function Trig_Avalanche_Trample_Loop_Func001Func021Func007A)
-            //                                                                                                          
-            call AddSpecialEffectLocBJ(udg_Avalanche_TR_Point[2], "Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl")
-            call DestroyEffectBJ(GetLastCreatedEffectBJ())
-            //                                                                                                          
-            // Clean up your memory leaks:
-            call RemoveLocation(udg_Avalanche_TR_Point[2])
-            call DestroyGroup(udg_Avalanche_TR_Group)
-        else
-        endif
-        //                                                                                                          
-        // Clean up your memory leaks:
-        call RemoveLocation(udg_Avalanche_TR_Point[0])
-        call RemoveLocation(udg_Avalanche_TR_Point[1])
-        //                                                                                                          
-        // Wooj dash ends early if he's disabled:
-        if ( Trig_Avalanche_Trample_Loop_Func001Func028C() ) then
-            set udg_Avalanche_TR_Duration[udg_Avalanche_TR_Loop]=45
-        else
-        endif
-        //                                                                                                          
-        // Check if the spell should end:
-        if ( Trig_Avalanche_Trample_Loop_Func001Func031C() ) then
-            // Height fix for w-a-r-l-o-c-k:
-            if ( Trig_Avalanche_Trample_Loop_Func001Func031Func002C() ) then
-                call AddSpecialEffectTargetUnitBJ("origin", udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], "Abilities\\Spells\\Orc\\FeralSpirit\\feralspirittarget.mdl")
-                call DestroyEffectBJ(GetLastCreatedEffectBJ())
-                //                                                                                                          
-                call SetUnitFlyHeightBJ(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], 0.00, 0.00)
-            else
-            endif
-            //                                                                                                          
-            call RemoveUnit(udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Loop])
-            if ( Trig_Avalanche_Trample_Loop_Func001Func031Func006C() ) then
-                call ResetUnitAnimation(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop])
-            else
-            endif
-            call BlzPauseUnitEx(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], false)
-            call DestroyGroup(udg_Avalanche_TR_Group_Limit[udg_Avalanche_TR_Loop])
-            //                                                                                                          
-            // NEW - Invulnerable:
-            call SetUnitInvulnerable(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop], false)
-            //                                                                                                          
-            // We swap the last index with the current one and then set the loop back a cycle in order to keep things running smoothly for our other instances:
-            set udg_Avalanche_TR_Angle[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Angle[udg_Avalanche_TR_Index]
-            set udg_Avalanche_TR_Caster[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index]
-            set udg_Avalanche_TR_Duration[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Duration[udg_Avalanche_TR_Index]
-            set udg_Avalanche_TR_Damage[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Damage[udg_Avalanche_TR_Index]
-            set udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Index]
-            set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Speed[udg_Avalanche_TR_Index]
-            set udg_Avalanche_TR_Max_Duration[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Max_Duration[udg_Avalanche_TR_Index]
-            set udg_Avalanche_TR_Interval[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Interval[udg_Avalanche_TR_Index]
-            set udg_Avalanche_TR_Group_Limit[udg_Avalanche_TR_Loop]=udg_Avalanche_TR_Group_Limit[udg_Avalanche_TR_Index]
-            //                                                                                                          
-            set udg_Avalanche_TR_Index=( udg_Avalanche_TR_Index - 1 )
-            set udg_Avalanche_TR_Loop=( udg_Avalanche_TR_Loop - 1 )
-            //                                                                                                          
-            // Once Index hits 0 we know that there are no Dash instances left and can disable this trigger for now:
-            if ( Trig_Avalanche_Trample_Loop_Func001Func031Func028C() ) then
-                call DisableTrigger(GetTriggeringTrigger())
-            else
-            endif
-        else
-        endif
-        set udg_Avalanche_TR_Loop=udg_Avalanche_TR_Loop + 1
-    endloop
-endfunction
+//! shared overnight-hero-spells/Trig_Avalanche_Trample_Loop_Actions.j
 
 function InitTrig_Avalanche_Trample_Loop takes nothing returns nothing
     set gg_trg_Avalanche_Trample_Loop=CreateTrigger()
@@ -40694,75 +40083,7 @@ function Trig_Avalanche_Craggy_Exterior_Stun_Func001C takes nothing returns bool
     return true
 endfunction
 
-function Trig_Avalanche_Craggy_Exterior_Stun_Actions takes nothing returns nothing
-    if ( Trig_Avalanche_Craggy_Exterior_Stun_Func001C() ) then
-        set udg_Avalanche=GetTriggerUnit()
-        set udg_Avalanche_CE_Attacker=GetAttacker()
-        //                                                                                                                    
-        // Display the total number of Seismic Fury stacks:
-        if ( Trig_Avalanche_Craggy_Exterior_Stun_Func001Func005C() ) then
-            call ConditionalTriggerExecute(gg_trg_Avalanche_Seismic_Fury_Floating_Text)
-        else
-        endif
-        //                                                                                                          
-        if ( Trig_Avalanche_Craggy_Exterior_Stun_Func001Func007C() ) then
-            // [MELEE ATTACKER] - No need for a distance check (more efficient):
-            set udg_Avalanche_CE_Point[1]=GetUnitLoc(udg_Avalanche)
-            set udg_Avalanche_CE_Level=GetUnitAbilityLevelSwapped('ACRA', udg_Avalanche)
-            //                                                                                                          
-            call UnitDamageTargetBJ(udg_Avalanche, udg_Avalanche_CE_Attacker, ( 30.00 * I2R(udg_Avalanche_CE_Level) ), ATTACK_TYPE_NORMAL, DAMAGE_TYPE_ENHANCED)
-            //                                                                                                          
-            // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-            // SEISMIC FURY (ULTIMATE):
-            set udg_Avalanche_CV=GetUnitUserData(udg_Avalanche)
-            if ( Trig_Avalanche_Craggy_Exterior_Stun_Func001Func007Func011C() ) then
-                set udg_Avalanche_SF_Stacks[udg_Avalanche_CV]=( udg_Avalanche_SF_Stacks[udg_Avalanche_CV] + 1 )
-                call SetUnitVertexColorBJ(udg_Avalanche, 100, ( 100.00 - ( I2R(udg_Avalanche_SF_Stacks[udg_Avalanche_CV]) * 0.50 ) ), ( 100.00 - ( I2R(udg_Avalanche_SF_Stacks[udg_Avalanche_CV]) * 0.50 ) ), 0)
-                //                                                                                                          
-                if ( Trig_Avalanche_Craggy_Exterior_Stun_Func001Func007Func011Func004C() ) then
-                    call TriggerExecute(gg_trg_Avalanche_Seismic_Fury_Enable)
-                else
-                endif
-            else
-            endif
-            // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-            //                                                                                                          
-            // Stun Dummy:
-            call CreateNUnitsAtLoc(1, 'dmmy', GetOwningPlayer(udg_Avalanche), udg_Avalanche_CE_Point[1], bj_UNIT_FACING)
-            set udg_Avalanche_CE_Dummy=GetLastCreatedUnit()
-            call UnitApplyTimedLifeBJ(0.20, 'BTLF', udg_Avalanche_CE_Dummy)
-            call UnitAddAbilityBJ('ACRE', udg_Avalanche_CE_Dummy)
-            call SetUnitAbilityLevelSwapped('ACRE', udg_Avalanche_CE_Dummy, udg_Avalanche_CE_Level)
-            //                                                                                                          
-            call IssueTargetOrderBJ(udg_Avalanche_CE_Dummy, "thunderbolt", udg_Avalanche_CE_Attacker)
-            //                                                                                                          
-            call RemoveLocation(udg_Avalanche_CE_Point[1])
-        else
-            // [RANGED ATTACKER] - Check distance!
-            set udg_Avalanche_CE_Point[0]=GetUnitLoc(udg_Avalanche)
-            set udg_Avalanche_CE_Point[1]=GetUnitLoc(udg_Avalanche_CE_Attacker)
-            //                                                                                                          
-            if ( Trig_Avalanche_Craggy_Exterior_Stun_Func001Func007Func027C() ) then
-            else
-                set udg_Avalanche_CE_Level=GetUnitAbilityLevelSwapped('ACRA', udg_Avalanche)
-                //                                                                                                          
-                call UnitDamageTargetBJ(udg_Avalanche, udg_Avalanche_CE_Attacker, ( 15.00 * I2R(udg_Avalanche_CE_Level) ), ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL)
-                //                                                                                                          
-                call CreateNUnitsAtLoc(1, 'dmmy', GetOwningPlayer(udg_Avalanche), udg_Avalanche_CE_Point[1], bj_UNIT_FACING)
-                set udg_Avalanche_CE_Dummy=GetLastCreatedUnit()
-                call UnitApplyTimedLifeBJ(0.20, 'BTLF', udg_Avalanche_CE_Dummy)
-                call UnitAddAbilityBJ('ACRE', udg_Avalanche_CE_Dummy)
-                call SetUnitAbilityLevelSwapped('ACRE', udg_Avalanche_CE_Dummy, udg_Avalanche_CE_Level)
-                //                                                                                                          
-                call IssueTargetOrderBJ(udg_Avalanche_CE_Dummy, "thunderbolt", udg_Avalanche_CE_Attacker)
-            endif
-            //                                                                                                          
-            call RemoveLocation(udg_Avalanche_CE_Point[0])
-            call RemoveLocation(udg_Avalanche_CE_Point[1])
-        endif
-    else
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_Avalanche_Craggy_Exterior_Stun_Actions.j
 
 function InitTrig_Avalanche_Craggy_Exterior_Stun takes nothing returns nothing
     set gg_trg_Avalanche_Craggy_Exterior_Stun=CreateTrigger()
@@ -41201,80 +40522,7 @@ function InitTrig_Avalanche_Seismic_Fury_Floating_Text takes nothing returns not
     call TriggerAddAction(gg_trg_Avalanche_Seismic_Fury_Floating_Text, function Trig_Avalanche_Seismic_Fury_Floating_Text_Actions)
 endfunction
 
-function Trig_Helios_Collision_Configuration_Actions takes nothing returns nothing
-    // --------
-    // Condition Configuration
-    // Unit is a ground unit
-    set udg_HC_ConditionConfig[0]=true
-    // Unit is a structure
-    set udg_HC_ConditionConfig[1]=false
-    // Unit is magic immune
-    set udg_HC_ConditionConfig[2]=false
-    // Unit belongs to an enemy player
-    set udg_HC_ConditionConfig[3]=true
-    // Unit is alive
-    set udg_HC_ConditionConfig[4]=true
-    // Determines the area that will be effected by Magnetism
-    set udg_HC_ExplosionAOE=500.00
-    set udg_HC_AoeBase=400.00
-    set udg_HC_AoePerLevel=75.00
-    // Determines the strength of the magnetism
-    set udg_HC_MagnetismStrengthBase=575.00
-    set udg_HC_MagnetismStrengthPerLevel=75.00
-    set udg_HC_MagnetismDistanceMultiplyer=1.00
-    set udg_HC_MagnetismCap=20.00
-    // Determines the damage done by the blast
-    set udg_HC_ExplosionDamageBase=300.00
-    set udg_HC_ExplosionDamagePerLevel=150.00
-    // Determines the strength of the blast
-    set udg_HC_BlastDistanceBase=5.00
-    set udg_HC_BlastDistanceMultiplyer=0.01
-    set udg_HC_HeightMultiplyer=0.20
-    set udg_HC_BlastSpeed=16.00
-    set udg_HC_BlastCap=550.00
-    // Determines the speed of the Sun travelling
-    set udg_HC_SunSpeed=9.50
-    // Determines the amount of Orbs surround the Sun
-    set udg_HC_OrbCountBase=3
-    set udg_HC_OrbCountPerLevel=0
-    // Determines the amount of Wind that surrounds the Sun
-    set udg_HC_WindCountBase=5
-    set udg_HC_WindCountPerLevel=2
-    // Determines how fast the Orbs Spin around
-    set udg_HC_FireOrbSpinSpeed=9.00
-    // Determines how fast the Wind Spins around
-    set udg_HC_WindSpinSpeed=7.00
-    // Determines how far the orbs are from the sun
-    set udg_HC_OrbDistance=150.00
-    // Determines how far the wind is from the sun
-    set udg_HC_WindDistance=150.00
-    // Determines how long the dummies will remain after their usefulness has ended
-    set udg_HC_DummyExpirationTimers=2.00
-    // Determines the scaling of the Sun and its SFX
-    set udg_HC_EffectScalingOrbs=90.00
-    set udg_HC_EffectScalingWind=90.00
-    set udg_HC_EffectScalingSun=80.00
-    set udg_HC_EffectScalingBlast=120.00
-    // Determines the Height given to the sun and its effects
-    set udg_HC_EffectZOrbs=100.00
-    set udg_HC_EffectZSun=0.00
-    set udg_HC_EffectZWind=0.00
-    set udg_HC_EffectZBlast=0.00
-    // Determines the unit model used as the Sun
-    set udg_HC_SunSFX="war3mapImported\\SuperLightningBall.mdx"
-    // Determines the model used for the revolving fire orbs
-    set udg_HC_FireOrbSFX="Abilities\\Weapons\\PhoenixMissile\\Phoenix_Missile.mdl"
-    // Determines the unit model used for the burning of the targets
-    set udg_HC_BurnSFX="war3mapImported\\Void Rain Missile.mdx"
-    // Determines the unit model used as the rotatingwind
-    set udg_HC_WindSFX="Abilities\\Spells\\Other\\Tornado\\Tornado_Target.mdl"
-    // Determines the SFX used upon explosion
-    set udg_HC_ExplosionSFX="war3mapImported\\EMPBomb.mdx"
-    // Determines the spell used to act as the activation spell
-    set udg_HC_Spell='A0OA'
-    // Determines the Dummy used to attach all the effects to
-    set udg_HC_DummyType='u015'
-endfunction
+//! shared overnight-hero-spells/Trig_Helios_Collision_Configuration_Actions.j
 
 function InitTrig_Helios_Collision_Configuration takes nothing returns nothing
     set gg_trg_Helios_Collision_Configuration=CreateTrigger()
@@ -41787,15 +41035,7 @@ function InitTrig_Helios_Collision_Dummy_Removal takes nothing returns nothing
     call TriggerAddAction(gg_trg_Helios_Collision_Dummy_Removal, function Trig_Helios_Collision_Dummy_Removal_Actions)
 endfunction
 
-function Trig_Guardian_Force_Field_Learn_Conditions takes nothing returns boolean
-    if ( not ( GetLearnedSkillBJ() == 'AFg1' ) ) then
-        return false
-    endif
-    if ( not ( GetLearnedSkillLevel() == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_Guardian_Force_Field_Learn_Conditions.j
 
 function Trig_Guardian_Force_Field_Learn_Actions takes nothing returns nothing
     if udg_Guardian_FF_Hash == null then
@@ -41845,12 +41085,7 @@ function InitTrig_Guardian_Force_Field_Detonate takes nothing returns nothing
     call TriggerAddAction(gg_trg_Guardian_Force_Field_Detonate, function Trig_Guardian_Force_Field_Detonate_Actions)
 endfunction
 
-function Trig_Guardian_Force_Field_Cast_Conditions takes nothing returns boolean
-    if ( not ( GetSpellAbilityId() == 'AFg1' ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_Guardian_Force_Field_Cast_Conditions.j
 
 function Trig_Guardian_Force_Field_Cast_Func005C takes nothing returns boolean
     if ( not ( udg_Guardian_FF_Duration_Per_Lvl[1] <= 0.00 ) ) then
@@ -41909,31 +41144,7 @@ function GFB_Ready takes nothing returns nothing
     set t = null
 endfunction
 
-function GFB_Cast takes unit u returns nothing
-    local integer k = GetHandleId(u)
-    local integer n = LoadInteger(GFB_Data, k, 0)
-    local timer t
-    if n == 0 then
-        set n = 4
-        set t = CreateTimer()
-        call SaveTimerHandle(GFB_Data, k, 1, t)
-        call SaveUnitHandle(GFB_Data, GetHandleId(t), 0, u)
-        call TimerStart(t, 4.0, false, function GFB_End)
-    endif
-    set n = n - 1
-    call SaveInteger(GFB_Data, k, 0, n)
-    if n == 0 then
-        set t = LoadTimerHandle(GFB_Data, k, 1)
-        call FlushChildHashtable(GFB_Data, GetHandleId(t))
-        call PauseTimer(t)
-        call DestroyTimer(t)
-        call FlushChildHashtable(GFB_Data, k)
-    endif
-    set t = CreateTimer()
-    call SaveUnitHandle(GFB_Data, GetHandleId(t), 0, u)
-    call TimerStart(t, 0.0, false, function GFB_Ready)
-    set t = null
-endfunction
+//! shared overnight-hero-spells/GFB_Cast.j
 
 function GFW_Count takes integer rank returns integer
     return 1
@@ -42044,68 +41255,7 @@ function Trig_Guardian_Force_Field_Loop_Func001Func003C takes nothing returns bo
     return true
 endfunction
 
-function Trig_Guardian_Force_Field_Loop_Actions takes nothing returns nothing
-    set udg_Guardian_FF_Loop=1
-    loop
-        exitwhen udg_Guardian_FF_Loop > udg_Guardian_FF_Index
-        set udg_Guardian_FF_Duration[udg_Guardian_FF_Loop]=( udg_Guardian_FF_Duration[udg_Guardian_FF_Loop] - 0.02 )
-        //                                                                                                                    
-        if ( Trig_Guardian_Force_Field_Loop_Func001Func003C() ) then
-            // Disable Detonate:
-            set udg_Guardian_FF_Count[GetUnitUserData(udg_Guardian_FF_Caster[udg_Guardian_FF_Loop])]=( udg_Guardian_FF_Count[GetUnitUserData(udg_Guardian_FF_Caster[udg_Guardian_FF_Loop])] - 1 )
-            //                                                                                                                    
-            set udg_Guardian_Integer[0] = 0
-            loop
-                exitwhen udg_Guardian_Integer[0] >= GFW_Count(udg_Guardian_FF_Level[udg_Guardian_FF_Loop])
-                set udg_Guardian_Point[udg_Guardian_Integer[0]] = GFW_Point(udg_Guardian_FF_Loop, udg_Guardian_Integer[0])
-                call CPP_Remove_Pathing(udg_Guardian_Point[udg_Guardian_Integer[0]], 56.7, PATHING_TYPE_ANY)
-                call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\NightElf\\Blink\\BlinkCaster.mdl", udg_Guardian_Point[udg_Guardian_Integer[0]]))
-                set udg_Guardian_Integer[0] = udg_Guardian_Integer[0] + 1
-            endloop
-            set udg_Guardian_Integer[0] = 0
-            loop
-                exitwhen udg_Guardian_Integer[0] >= GFW_Count(udg_Guardian_FF_Level[udg_Guardian_FF_Loop])
-                call RemoveLocation(udg_Guardian_Point[udg_Guardian_Integer[0]])
-                set udg_Guardian_Point[udg_Guardian_Integer[0]] = null
-                set udg_Guardian_Integer[0] = udg_Guardian_Integer[0] + 1
-            endloop
-            // Transfer data:
-            call RemoveLocation(udg_Guardian_FF_Point[udg_Guardian_FF_Loop])
-            set udg_Guardian_FF_Point[udg_Guardian_FF_Loop]=udg_Guardian_FF_Point[udg_Guardian_FF_Index]
-            set udg_Guardian_FF_Duration[udg_Guardian_FF_Loop]=udg_Guardian_FF_Duration[udg_Guardian_FF_Index]
-            set udg_Guardian_FF_Angle[udg_Guardian_FF_Loop]=udg_Guardian_FF_Angle[udg_Guardian_FF_Index]
-            set udg_Guardian_FF_Level[udg_Guardian_FF_Loop]=udg_Guardian_FF_Level[udg_Guardian_FF_Index]
-            set udg_Guardian_FF_Caster[udg_Guardian_FF_Loop]=udg_Guardian_FF_Caster[udg_Guardian_FF_Index]
-            //                                                                                                                    
-            // HASHTABLE:
-            set udg_Guardian_Integer[0]=0
-            loop
-                exitwhen udg_Guardian_Integer[0] > 4
-                set udg_DDE_Effect=LoadEffectHandleBJ(udg_Guardian_Integer[0], udg_Guardian_FF_Loop, udg_Guardian_FF_Hash)
-                set udg_DDE_Duration=0.00
-                set udg_DDE_Hide_Death_Animation=true
-                call TriggerExecute(gg_trg_DDE_Destroy_Effect)
-                //                                                                                                                    
-                set udg_DDE_Effect=LoadEffectHandleBJ(udg_Guardian_Integer[0], udg_Guardian_FF_Index, udg_Guardian_FF_Hash)
-                if udg_DDE_Effect != null then
-                call SaveEffectHandleBJ(udg_DDE_Effect, udg_Guardian_Integer[0], udg_Guardian_FF_Loop, udg_Guardian_FF_Hash)
-                endif
-                set udg_Guardian_Integer[0]=udg_Guardian_Integer[0] + 1
-            endloop
-            //                                                                                                                    
-            // Remove this instance from the loop:
-            set udg_Guardian_FF_Index=( udg_Guardian_FF_Index - 1 )
-            set udg_Guardian_FF_Loop=( udg_Guardian_FF_Loop - 1 )
-            //                                                                                                                    
-            if ( Trig_Guardian_Force_Field_Loop_Func001Func003Func030C() ) then
-                call DisableTrigger(GetTriggeringTrigger())
-            else
-            endif
-        else
-        endif
-        set udg_Guardian_FF_Loop=udg_Guardian_FF_Loop + 1
-    endloop
-endfunction
+//! shared overnight-hero-spells/Trig_Guardian_Force_Field_Loop_Actions.j
 
 function InitTrig_Guardian_Force_Field_Loop takes nothing returns nothing
     set gg_trg_Guardian_Force_Field_Loop=CreateTrigger()
@@ -42179,9 +41329,7 @@ function Trig_Guardian_Force_Field_Damage_Func013Func018A takes nothing returns 
     endif
 endfunction
 
-function Trig_Guardian_Force_Field_Damage_Func013C takes nothing returns boolean
-    return false
-endfunction
+//! shared overnight-hero-spells/Trig_Guardian_Force_Field_Damage_Func013C.j
 
 function Trig_Guardian_Force_Field_Damage_Actions takes nothing returns nothing
     // Get damage dealt based on ability level:
@@ -42389,45 +41537,7 @@ function Trig_Searing_Bullet_Func002C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Searing_Bullet_Actions takes nothing returns nothing
-    // DEFINE SEARING BULLET DAMAGE PER LEVEL:
-    if ( Trig_Searing_Bullet_Func002C() ) then
-        set udg_QS_Damage[1]=150.00
-        set udg_QS_Damage[2]=250.00
-        set udg_QS_Damage[3]=325.00
-        set udg_QS_Damage[4]=400.00
-        set udg_QS_Damage[5]=500.00
-        set udg_QS_Damage[6]=700.00
-    else
-    endif
-    //                                                                                                     
-    set udg_QS_Point[0]=GetUnitLoc(GetTriggerUnit())
-    set udg_QS_Point[1]=GetSpellTargetLoc()
-    set udg_QS_Angle=AngleBetweenPoints(udg_QS_Point[0], udg_QS_Point[1])
-    //                                                                                                     
-    // Missile Properties:
-    set udg_MissileSource=GetTriggerUnit()
-    set udg_MissileStart=GetUnitLoc(udg_MissileSource)
-    set udg_MissileFinish=PolarProjectionBJ(udg_QS_Point[0], 1350.00, udg_QS_Angle)
-    set udg_MissileOwner=GetOwningPlayer(udg_MissileSource)
-    set udg_MissileModel="war3mapImported\\Deadly Plumage HD Gold.mdx"
-    set udg_MissileScale=0.60
-    set udg_MissileCollision=60.00
-    set udg_MissileStartZ=90.00
-    set udg_MissileFinishZ=90.00
-    set udg_MissileSpeed=1800.00
-    set udg_MissileVision=300.00
-    set udg_MissileData=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_MissileSource)
-    //                                                                                                     
-    // Missile Events:
-    set udg_Missile_onHit=gg_trg_Searing_Bullet_OnHit
-    //                                                                                                     
-    // Launch Missile:
-    call TriggerExecute(gg_trg_MissileCreate)
-    //                                                                                                     
-    call RemoveLocation(udg_QS_Point[0])
-    call RemoveLocation(udg_QS_Point[1])
-endfunction
+//! shared overnight-hero-spells/Trig_Searing_Bullet_Actions.j
 
 function InitTrig_Searing_Bullet takes nothing returns nothing
     set gg_trg_Searing_Bullet=CreateTrigger()
@@ -42691,42 +41801,7 @@ function Trig_SovietSniper_Decoy_Bomb_Cast_Func006C takes nothing returns boolea
     return true
 endfunction
 
-function Trig_SovietSniper_Decoy_Bomb_Cast_Actions takes nothing returns nothing
-    set udg_SovietSniper=GetTriggerUnit()
-    set udg_SovietSniper_CV=GetUnitUserData(udg_SovietSniper)
-    //                                                                                                          
-    // Define damage scaling per level (once):
-    if ( Trig_SovietSniper_Decoy_Bomb_Cast_Func006C() ) then
-        set udg_SovietSniper_DB_Damage_Per_Lvl[1]=75.00
-        set udg_SovietSniper_DB_Damage_Per_Lvl[2]=125.00
-        set udg_SovietSniper_DB_Damage_Per_Lvl[3]=175.00
-        set udg_SovietSniper_DB_Damage_Per_Lvl[4]=200.00
-        set udg_SovietSniper_DB_Damage_Per_Lvl[5]=275.00
-        set udg_SovietSniper_DB_Damage_Per_Lvl[6]=400.00
-    else
-    endif
-    //                                                                                                          
-    // Missile Properties:
-    set udg_MissileData=udg_SovietSniper_CV
-    set udg_MissileSource=udg_SovietSniper
-    set udg_MissileStart=GetUnitLoc(udg_SovietSniper)
-    set udg_MissileFinish=GetSpellTargetLoc()
-    set udg_MissileOwner=GetOwningPlayer(udg_MissileSource)
-    set udg_MissileModel="Units\\Creeps\\HeroTinkerFactory\\HeroTinkerFactoryMissle.mdl"
-    set udg_MissileScale=1.20
-    set udg_MissileStartZ=90.00
-    set udg_MissileFinishZ=25.00
-    set udg_MissileSpeed=700.00
-    //                                                                                                     
-    // Arc should be between 0.00 and 80.00:
-    set udg_MissileArc=40.00
-    //                                                                                                     
-    // Missile Events:
-    set udg_Missile_onFinish=gg_trg_SovietSniper_Decoy_Bomb_Create_Bomb
-    //                                                                                                     
-    // Launch Missile:
-    call TriggerExecute(gg_trg_MissileCreate)
-endfunction
+//! shared overnight-hero-spells/Trig_SovietSniper_Decoy_Bomb_Cast_Actions.j
 
 function InitTrig_SovietSniper_Decoy_Bomb_Cast takes nothing returns nothing
     set gg_trg_SovietSniper_Decoy_Bomb_Cast=CreateTrigger()
@@ -42849,15 +41924,7 @@ function Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func005Func003Func012A takes n
     endif
 endfunction
 
-function Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func005Func003C takes nothing returns boolean
-    if ( not ( ModuloInteger(udg_SovietSniper_DB_Duration[udg_SovietSniper_CV], 75) == 0 ) ) then
-        return false
-    endif
-    if ( not ( udg_SovietSniper_DB_Duration[udg_SovietSniper_CV] != 75 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func005Func003C.j
 
 function Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func005C takes nothing returns boolean
     if ( not ( GetUnitAbilityLevelSwapped('ADEC', udg_SovietSniper_DB_Hero[udg_SovietSniper_CV]) > 1 ) ) then
@@ -42866,24 +41933,7 @@ function Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func005C takes nothing returns
     return true
 endfunction
 
-function Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func009Func021Func002C takes nothing returns boolean
-    if ( not ( IsUnitAliveBJ(udg_SovietSniper_Unit[1]) == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitEnemy(udg_SovietSniper_Unit[1], GetOwningPlayer(udg_SovietSniper_Unit[0])) == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitType(udg_SovietSniper_Unit[1], UNIT_TYPE_STRUCTURE) == false ) ) then
-        return false
-    endif
-    if ( not ( BlzIsUnitInvulnerable(udg_SovietSniper_Unit[1]) == false ) ) then
-        return false
-    endif
-    if ( not ( IsUnitType(udg_SovietSniper_Unit[1], UNIT_TYPE_MAGIC_IMMUNE) == false ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func009Func021Func002C.j
 
 function Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func009Func021A takes nothing returns nothing
     set udg_SovietSniper_Unit[1]=GetEnumUnit()
@@ -42900,12 +41950,7 @@ function Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func009Func027C takes nothing 
     return true
 endfunction
 
-function Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func009C takes nothing returns boolean
-    if ( not ( udg_SovietSniper_DB_Duration[udg_SovietSniper_CV] == 100 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_SovietSniper_Decoy_Bomb_Loop_Func002Func009C.j
 
 function Trig_SovietSniper_Decoy_Bomb_Loop_Func002A takes nothing returns nothing
     set udg_SovietSniper_Unit[0]=GetEnumUnit()
@@ -43018,27 +42063,7 @@ function Trig_SovietSniper_Golovu_Shot_Start_Cast_Func005C takes nothing returns
     return true
 endfunction
 
-function Trig_SovietSniper_Golovu_Shot_Start_Cast_Actions takes nothing returns nothing
-    set udg_SovietSniper=GetTriggerUnit()
-    set udg_SovietSniper_CV=GetUnitUserData(udg_SovietSniper)
-    //                                                                                                          
-    // Define damage scaling per level (once):
-    if ( Trig_SovietSniper_Golovu_Shot_Start_Cast_Func005C() ) then
-        set udg_SovietSniper_GS_Damage_Per_Lvl[1]=450.00
-        set udg_SovietSniper_GS_Damage_Per_Lvl[2]=600.00
-        set udg_SovietSniper_GS_Damage_Per_Lvl[3]=900.00
-    else
-    endif
-    //                                                                                                          
-    set udg_SovietSniper_GS_Duration[udg_SovietSniper_CV]=0
-    set udg_SovietSniper_GS_Is_Casting[udg_SovietSniper_CV]=false
-    set udg_SovietSniper_GS_Point[udg_SovietSniper_CV]=GetSpellTargetLoc()
-    //                                                                                                          
-    call GroupAddUnitSimple(udg_SovietSniper, udg_SovietSniper_GS_Caster_Group)
-    call EnableTrigger(gg_trg_SovietSniper_Golovu_Shot_Loop)
-    //                                                                                                          
-    call BlzPauseUnitEx(udg_SovietSniper, true)
-endfunction
+//! shared overnight-hero-spells/Trig_SovietSniper_Golovu_Shot_Start_Cast_Actions.j
 
 function InitTrig_SovietSniper_Golovu_Shot_Start_Cast takes nothing returns nothing
     set gg_trg_SovietSniper_Golovu_Shot_Start_Cast=CreateTrigger()
@@ -43201,131 +42226,7 @@ function Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004C takes nothing return
     return true
 endfunction
 
-function Trig_SovietSniper_Golovu_Shot_Loop_Func002A takes nothing returns nothing
-    set udg_SovietSniper=GetEnumUnit()
-    set udg_SovietSniper_CV=GetUnitUserData(udg_SovietSniper)
-    //                                                                                                          
-    if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004C() ) then
-        // Wind-up animation:
-        if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func003C() ) then
-            set udg_SovietSniper_GS_Duration[udg_SovietSniper_CV]=( udg_SovietSniper_GS_Duration[udg_SovietSniper_CV] + 1 )
-            //                                                                                                          
-            if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func003Func005C() ) then
-                call SetUnitAnimation(udg_SovietSniper, "stand ready")
-            else
-            endif
-        else
-            call GroupRemoveUnitSimple(udg_SovietSniper, udg_SovietSniper_GS_Caster_Group)
-            if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func003Func004C() ) then
-                call DisableTrigger(gg_trg_SovietSniper_Golovu_Shot_Loop)
-            else
-            endif
-        endif
-        //                                                                                                          
-    else
-        // Unleash animation:
-        if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func005C() ) then
-            set udg_SovietSniper_GS_Duration[udg_SovietSniper_CV]=( udg_SovietSniper_GS_Duration[udg_SovietSniper_CV] + 1 )
-            //                                                                                                          
-            if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func005Func008C() ) then
-                call SetUnitAnimation(udg_SovietSniper, "spell")
-                call QueueUnitAnimationBJ(udg_SovietSniper, "stand")
-            else
-                //                                                                                                          
-                if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func005Func008Func002C() ) then
-                    set udg_SovietSniper_Point[0]=GetUnitLoc(udg_SovietSniper)
-                    set udg_SovietSniper_Real[0]=AngleBetweenPoints(udg_SovietSniper_Point[0], udg_SovietSniper_GS_Point[udg_SovietSniper_CV])
-                    set udg_SovietSniper_Point[1]=PolarProjectionBJ(udg_SovietSniper_Point[0], 128.00, udg_SovietSniper_Real[0])
-                    call AddSpecialEffectLocBJ(udg_SovietSniper_Point[1], "Abilities\\Weapons\\RocketMissile\\RocketMissile.mdl")
-                    call BlzSetSpecialEffectHeight(GetLastCreatedEffectBJ(), 60.00)
-                    call DestroyEffectBJ(GetLastCreatedEffectBJ())
-                    call RemoveLocation(udg_SovietSniper_Point[0])
-                    call RemoveLocation(udg_SovietSniper_Point[1])
-                else
-                endif
-                //                                                                                                          
-                if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func005Func008Func005C() ) then
-                    set udg_SovietSniper_Point[0]=GetUnitLoc(udg_SovietSniper)
-                    set udg_SovietSniper_Real[0]=AngleBetweenPoints(udg_SovietSniper_Point[0], udg_SovietSniper_GS_Point[udg_SovietSniper_CV])
-                    set udg_SovietSniper_Group[0]=CreateGroup()
-                    set udg_SovietSniper_Integer[0]=GetUnitAbilityLevelSwapped('A08W', udg_SovietSniper)
-                    //                                                                                                          
-                    // Missile Properties:
-                    set udg_MissileSource=udg_SovietSniper
-                    set udg_MissileStart=GetUnitLoc(udg_SovietSniper)
-                    set udg_MissileFinish=PolarProjectionBJ(udg_SovietSniper_Point[0], 2000.00, udg_SovietSniper_Real[0])
-                    set udg_MissileOwner=GetOwningPlayer(udg_MissileSource)
-                    set udg_MissileModel="Konstrukt_SniperMissile01.mdl"
-                    set udg_MissileScale=1.10
-                    set udg_MissileStartZ=90.00
-                    set udg_MissileFinishZ=90.00
-                    set udg_MissileSpeed=3000.00
-                    set udg_MissileArc=0.00
-                    call TriggerExecute(gg_trg_MissileCreate)
-                    //                                                                                                          
-                    // Slow Dummy:
-                    call CreateNUnitsAtLoc(1, 'dmmy', GetOwningPlayer(udg_SovietSniper), udg_SovietSniper_Point[0], bj_UNIT_FACING)
-                    set udg_SovietSniper_Unit[1]=GetLastCreatedUnit()
-                    call UnitApplyTimedLifeBJ(0.20, 'BTLF', udg_SovietSniper_Unit[1])
-                    call UnitAddAbilityBJ('AGSS', udg_SovietSniper_Unit[1])
-                    //                                                                                                          
-                    // Get points offset in a line for railgun effect (special effects here):
-                    //                                                                                                          
-                    // GET DISTANCE:
-                    // Note: This Integer[2] variable determines distance. The Distance is increased by 50 per 1, so a value of 10 = 500 distance, 20 = 1000 distance, 30 = 1500 distance, etc...
-                    set udg_SovietSniper_Integer[1]=( 60 + ( 5 * udg_SovietSniper_Integer[0] ) )
-                    //                                                                                                          
-                    set udg_SovietSniper_Integer[2]=1
-                    loop
-                        exitwhen udg_SovietSniper_Integer[2] > udg_SovietSniper_Integer[1]
-                        // Get targets:
-                        set udg_SovietSniper_Point[1]=PolarProjectionBJ(udg_SovietSniper_Point[0], ( 50.00 * I2R(udg_SovietSniper_Integer[2]) ), udg_SovietSniper_Real[0])
-                        set udg_SovietSniper_Group[1]=GetUnitsInRangeOfLocAll(110.00, udg_SovietSniper_Point[1])
-                        call GroupAddGroup(udg_SovietSniper_Group[1], udg_SovietSniper_Group[0])
-                        //                                                                                                          
-                        // Trail effect:
-                        call AddSpecialEffectLocBJ(udg_SovietSniper_Point[1], "Abilities\\Weapons\\Rifle\\RifleImpact.mdl")
-                        call DestroyEffectBJ(GetLastCreatedEffectBJ())
-                        //                                                                                                          
-                        call RemoveLocation(udg_SovietSniper_Point[1])
-                        call DestroyGroup(udg_SovietSniper_Group[1])
-                        set udg_SovietSniper_Integer[2]=udg_SovietSniper_Integer[2] + 1
-                    endloop
-                    //                                                                                                          
-                    call RemoveLocation(udg_SovietSniper_Point[0])
-                    //                                                                                                          
-                    // Deal damage and slow:
-                    set udg_SovietSniper_Real[1]=udg_SovietSniper_GS_Damage_Per_Lvl[udg_SovietSniper_Integer[0]]
-                    call ForGroupBJ(udg_SovietSniper_Group[0], function Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func005Func008Func005Func037A)
-                    //                                                                                                          
-                    call DestroyGroup(udg_SovietSniper_Group[0])
-                else
-                    // Linger for another 0.40 seconds to allow the animation to complete fully:
-                    if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func005Func008Func005Func042C() ) then
-                        call RemoveLocation(udg_SovietSniper_GS_Point[udg_SovietSniper_CV])
-                        call BlzPauseUnitEx(udg_SovietSniper, false)
-                        //                                                                                                          
-                        call GroupRemoveUnitSimple(udg_SovietSniper, udg_SovietSniper_GS_Caster_Group)
-                        if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func005Func008Func005Func042Func006C() ) then
-                            call DisableTrigger(GetTriggeringTrigger())
-                        else
-                        endif
-                    else
-                    endif
-                endif
-            endif
-        else
-            call RemoveLocation(udg_SovietSniper_GS_Point[udg_SovietSniper_CV])
-            call BlzPauseUnitEx(udg_SovietSniper, false)
-            //                                                                                                          
-            call GroupRemoveUnitSimple(udg_SovietSniper, udg_SovietSniper_GS_Caster_Group)
-            if ( Trig_SovietSniper_Golovu_Shot_Loop_Func002Func004Func005Func006C() ) then
-                call DisableTrigger(GetTriggeringTrigger())
-            else
-            endif
-        endif
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_SovietSniper_Golovu_Shot_Loop_Func002A.j
 
 function Trig_SovietSniper_Golovu_Shot_Loop_Actions takes nothing returns nothing
     call ForGroupBJ(udg_SovietSniper_GS_Caster_Group, function Trig_SovietSniper_Golovu_Shot_Loop_Func002A)
@@ -43618,38 +42519,7 @@ function Trig_TheNook_Reap_Cast_Func026A takes nothing returns nothing
     endif
 endfunction
 
-function Trig_TheNook_Reap_Cast_Actions takes nothing returns nothing
-    set udg_TheNook=GetTriggerUnit()
-    //                                                                                                                    
-    set udg_TheNook_Points[0]=GetUnitLoc(udg_TheNook)
-    //                                                                                                                    
-    // DEFINE THE DAMAGE DEALT PER [LEVEL]:
-    if ( Trig_TheNook_Reap_Cast_Func006C() ) then
-        set udg_TheNook_R_Damage_Per_Lvl[1]=80.00
-        set udg_TheNook_R_Damage_Per_Lvl[2]=110.00
-        set udg_TheNook_R_Damage_Per_Lvl[3]=180.00
-        set udg_TheNook_R_Damage_Per_Lvl[4]=245.00
-        set udg_TheNook_R_Damage_Per_Lvl[5]=285.00
-        set udg_TheNook_R_Damage_Per_Lvl[6]=460.00
-    else
-    endif
-    //                                                                                                                    
-    // Get ability level for scaling stats:
-    set udg_TheNook_Integer[0]=GetUnitAbilityLevelSwapped('AREA', udg_TheNook)
-    //                                                                                                                    
-    // Create the dummy:
-    //                                                                                                                    
-    // AoE damage:
-    set udg_TheNook_Real[0]=udg_TheNook_R_Damage_Per_Lvl[udg_TheNook_Integer[0]]
-    set udg_TheNook_Real[1]=( udg_TheNook_Real[0] * ( 1.00 + ( I2R(udg_TheNook_Integer[0]) * 0.05 ) ) )
-    //                                                                                                                    
-    set udg_TheNook_Temp_Group=GetUnitsInRangeOfLocAll(340.00, udg_TheNook_Points[0])
-    call RemoveLocation(udg_TheNook_Points[0])
-    //                                                                                                                    
-    call ForGroupBJ(udg_TheNook_Temp_Group, function Trig_TheNook_Reap_Cast_Func026A)
-    //                                                                                                                    
-    call DestroyGroup(udg_TheNook_Temp_Group)
-endfunction
+//! shared overnight-hero-spells/Trig_TheNook_Reap_Cast_Actions.j
 
 function InitTrig_TheNook_Reap_Cast takes nothing returns nothing
     set gg_trg_TheNook_Reap_Cast=CreateTrigger()
@@ -43672,45 +42542,7 @@ function Trig_Thunder_Axe_Func002C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Thunder_Axe_Actions takes nothing returns nothing
-    // DEFINE HAMMER DAMAGE PER LEVEL:
-    if ( Trig_Thunder_Axe_Func002C() ) then
-        set udg_NS_Damage_Copy[1]=70.00
-        set udg_NS_Damage_Copy[2]=110.00
-        set udg_NS_Damage_Copy[3]=135.00
-        set udg_NS_Damage_Copy[4]=215.00
-        set udg_NS_Damage_Copy[5]=270.00
-        set udg_NS_Damage_Copy[6]=370.00
-    else
-    endif
-    //                                                                                                     
-    set udg_NS_Point_Copy[0]=GetUnitLoc(GetTriggerUnit())
-    set udg_NS_Point_Copy[1]=GetSpellTargetLoc()
-    set udg_NS_Angle_Copy=AngleBetweenPoints(udg_NS_Point_Copy[0], udg_NS_Point_Copy[1])
-    //                                                                                                     
-    // Missile Properties:
-    set udg_MissileSource=GetTriggerUnit()
-    set udg_MissileStart=GetUnitLoc(udg_MissileSource)
-    set udg_MissileFinish=PolarProjectionBJ(udg_NS_Point_Copy[0], 1100.00, udg_NS_Angle_Copy)
-    set udg_MissileOwner=GetOwningPlayer(udg_MissileSource)
-    set udg_MissileModel="war3mapImported\\Axe Missile-Small.mdx"
-    set udg_MissileScale=2.00
-    set udg_MissileCollision=75.00
-    set udg_MissileStartZ=90.00
-    set udg_MissileFinishZ=90.00
-    set udg_MissileSpeed=1100.00
-    set udg_MissileVision=300.00
-    set udg_MissileData=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_MissileSource)
-    //                                                                                                     
-    // Missile Events:
-    set udg_Missile_onHit=gg_trg_Axe_OnHit
-    //                                                                                                     
-    // Launch Missile:
-    call TriggerExecute(gg_trg_MissileCreate)
-    //                                                                                                     
-    call RemoveLocation(udg_NS_Point_Copy[0])
-    call RemoveLocation(udg_NS_Point_Copy[1])
-endfunction
+//! shared overnight-hero-spells/Trig_Thunder_Axe_Actions.j
 
 function InitTrig_Thunder_Axe takes nothing returns nothing
     set gg_trg_Thunder_Axe=CreateTrigger()
@@ -43796,38 +42628,7 @@ function Trig_Axe_OnHit_Func017A takes nothing returns nothing
     endif
 endfunction
 
-function Trig_Axe_OnHit_Actions takes nothing returns nothing
-    set udg_MissileDestroy=true
-    //                                                                                                     
-    call AddSpecialEffectLocBJ(udg_MissilePosition, "Abilities\\Spells\\Other\\Incinerate\\FireLordDeathExplode.mdl")
-    call DestroyEffectBJ(GetLastCreatedEffectBJ())
-    //                                                                                                     
-    call CreateNUnitsAtLoc(1, 'dmmy', udg_MissileOwner, udg_MissilePosition, bj_UNIT_FACING)
-    set udg_NS_Dummy_Copy=GetLastCreatedUnit()
-    call UnitAddAbilityBJ('A0UF', udg_NS_Dummy_Copy)
-    call UnitApplyTimedLifeBJ(0.20, 'BTLF', udg_NS_Dummy_Copy)
-    call SetUnitAbilityLevelSwapped('A0UF', udg_NS_Dummy_Copy, GetUnitAbilityLevelSwapped('A0L0', udg_MissileSource))
-    //                                                                                                     
-    if ( Trig_Axe_OnHit_Func012C() ) then
-        // MissileData when empowered by Ulti is equal to Hammer Level + 6 (so at least 7)
-        set udg_NS_Damage_Copy[0]=udg_NS_Damage_Copy[( udg_MissileData - 6 )]
-        if ( Trig_Axe_OnHit_Func012Func004C() ) then
-            set udg_NS_Damage_Copy[0]=( udg_NS_Damage_Copy[0] * ( 1 + ( udg_MissileTravelled / 1100.00 ) ) )
-        else
-        endif
-        set udg_NS_Damage_Copy[0]=( udg_NS_Damage_Copy[0] + ( udg_HU_Damage_Per_Lvl[GetUnitAbilityLevelSwapped('AHAM', udg_MissileSource)] + 0.00 ) )
-    else
-        set udg_NS_Damage_Copy[0]=udg_NS_Damage_Copy[udg_MissileData]
-    endif
-    if ( Trig_Axe_OnHit_Func013C() ) then
-        set udg_NS_Damage_Copy[0]=( udg_NS_Damage_Copy[0] * ( 1 + ( udg_MissileTravelled / 1100.00 ) ) )
-    else
-    endif
-    // Check if the ulti has empowered this hammer:
-    //                                                                                                     
-    set bj_wantDestroyGroup=true
-    call ForGroupBJ(GetUnitsInRangeOfLocAll(180.00, udg_MissilePosition), function Trig_Axe_OnHit_Func017A)
-endfunction
+//! shared overnight-hero-spells/Trig_Axe_OnHit_Actions.j
 
 function InitTrig_Axe_OnHit takes nothing returns nothing
     set gg_trg_Axe_OnHit=CreateTrigger()
@@ -43863,58 +42664,7 @@ function Trig_Hammer_Cast_Func020C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Hammer_Cast_Actions takes nothing returns nothing
-    // DEFINE HAMMER DAMAGE PER LEVEL:
-    if ( Trig_Hammer_Cast_Func002C() ) then
-        set udg_NS_Damage[1]=100.00
-        set udg_NS_Damage[2]=175.00
-        set udg_NS_Damage[3]=225.00
-        set udg_NS_Damage[4]=275.00
-        set udg_NS_Damage[5]=400.00
-        set udg_NS_Damage[6]=550.00
-    else
-    endif
-    //                                                                                                     
-    set udg_NS_Point[0]=GetUnitLoc(GetTriggerUnit())
-    set udg_NS_Point[1]=GetSpellTargetLoc()
-    set udg_NS_Angle=AngleBetweenPoints(udg_NS_Point[0], udg_NS_Point[1])
-    //                                                                                                     
-    // Missile Properties:
-    set udg_MissileSource=GetTriggerUnit()
-    set udg_MissileStart=GetUnitLoc(udg_MissileSource)
-    set udg_MissileFinish=PolarProjectionBJ(udg_NS_Point[0], 1150.00, udg_NS_Angle)
-    set udg_MissileOwner=GetOwningPlayer(udg_MissileSource)
-    set udg_MissileModel="Storm Bolt.mdx"
-    set udg_MissileScale=1.25
-    set udg_MissileCollision=70.00
-    set udg_MissileStartZ=90.00
-    set udg_MissileFinishZ=90.00
-    set udg_MissileSpeed=1200.00
-    set udg_MissileVision=300.00
-    if ( Trig_Hammer_Cast_Func020C() ) then
-        // A unique number to let us know that it's been empowered by the ulti:
-        set udg_MissileData=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_MissileSource)
-        set udg_MissileData=( udg_MissileData + ( 100 * GetUnitAbilityLevelSwapped('AHAM', udg_MissileSource) ) )
-        call GroupRemoveUnitSimple(udg_MissileSource, udg_HU_Group)
-        call UnitRemoveAbilityBJ('AHUL', udg_MissileSource)
-        call UnitRemoveBuffBJ('B01J', udg_MissileSource)
-        if ( Trig_Hammer_Cast_Func020Func008C() ) then
-            call DisableTrigger(gg_trg_Hammer_Ulti_Loop)
-        else
-        endif
-    else
-        set udg_MissileData=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_MissileSource)
-    endif
-    //                                                                                                     
-    // Missile Events:
-    set udg_Missile_onHit=gg_trg_Hammer_OnHit
-    //                                                                                                     
-    // Launch Missile:
-    call TriggerExecute(gg_trg_MissileCreate)
-    //                                                                                                     
-    call RemoveLocation(udg_NS_Point[0])
-    call RemoveLocation(udg_NS_Point[1])
-endfunction
+//! shared overnight-hero-spells/Trig_Hammer_Cast_Actions.j
 
 function InitTrig_Hammer_Cast takes nothing returns nothing
     set gg_trg_Hammer_Cast=CreateTrigger()
@@ -44000,40 +42750,7 @@ function Trig_Hammer_OnHit_Func018A takes nothing returns nothing
     endif
 endfunction
 
-function Trig_Hammer_OnHit_Actions takes nothing returns nothing
-    set udg_MissileDestroy=true
-    //                                                                                                     
-    call AddSpecialEffectLocBJ(udg_MissilePosition, "Abilities\\Spells\\Other\\Incinerate\\FireLordDeathExplode.mdl")
-    call DestroyEffectBJ(GetLastCreatedEffectBJ())
-    //                                                                                                     
-    call CreateNUnitsAtLoc(1, 'dmmy', udg_MissileOwner, udg_MissilePosition, bj_UNIT_FACING)
-    set udg_NS_Dummy=GetLastCreatedUnit()
-    call UnitAddAbilityBJ('AHAS', udg_NS_Dummy)
-    call UnitApplyTimedLifeBJ(0.20, 'BTLF', udg_NS_Dummy)
-    call SetUnitAbilityLevelSwapped('AHAS', udg_NS_Dummy, GetUnitAbilityLevelSwapped('ANSP', udg_MissileSource))
-    //                                                                                                     
-    // Deals base damage + (0% to 150%) bonus damage based on distance traveled:
-    //                                                                                                     
-    // Check if the ulti has empowered this hammer:
-    if ( Trig_Hammer_OnHit_Func015C() ) then
-        // MissileData when empowered by Ulti is equal to Hammer Level + 6 (so at least 7)
-        set udg_NS_Damage[0]=udg_NS_Damage[( udg_MissileData - 6 )]
-        if ( Trig_Hammer_OnHit_Func015Func005C() ) then
-            set udg_NS_Damage[0]=( udg_NS_Damage[0] * ( 1 + ( udg_MissileTravelled / 1150.00 ) ) )
-        else
-        endif
-        set udg_NS_Damage[0]=( udg_NS_Damage[0] + ( udg_HU_Damage_Per_Lvl[GetUnitAbilityLevelSwapped('AHAM', udg_MissileSource)] + 0.00 ) )
-    else
-        set udg_NS_Damage[0]=udg_NS_Damage[udg_MissileData]
-        if ( Trig_Hammer_OnHit_Func015Func003C() ) then
-            set udg_NS_Damage[0]=( udg_NS_Damage[0] * ( 1 + ( udg_MissileTravelled / 1150.00 ) ) )
-        else
-        endif
-    endif
-    //                                                                                                     
-    set bj_wantDestroyGroup=true
-    call ForGroupBJ(GetUnitsInRangeOfLocAll(110.00, udg_MissilePosition), function Trig_Hammer_OnHit_Func018A)
-endfunction
+//! shared overnight-hero-spells/Trig_Hammer_OnHit_Actions.j
 
 function InitTrig_Hammer_OnHit takes nothing returns nothing
     set gg_trg_Hammer_OnHit=CreateTrigger()
@@ -44213,55 +42930,7 @@ function Trig_Summon_Dragons_Func002C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Summon_Dragons_Actions takes nothing returns nothing
-    // DEFINE THE DIFFERENT DRAGON VARIABLES:
-    if ( Trig_Summon_Dragons_Func002C() ) then
-        set udg_Summon_Dragons_Duration[1]=40.00
-        set udg_Summon_Dragons_Duration[2]=40.00
-        set udg_Summon_Dragons_Duration[3]=40.00
-        set udg_Summon_Dragons_Duration[4]=40.00
-        set udg_Summon_Dragons_Duration[5]=40.00
-        set udg_Summon_Dragons_Duration[6]=40.00
-        //                                                                                                                    
-        // Dragon #1:
-        set udg_Summon_Dragons_Type_1[1]='n059'
-        set udg_Summon_Dragons_Type_1[2]='n05A'
-        set udg_Summon_Dragons_Type_1[3]='n05B'
-        set udg_Summon_Dragons_Type_1[4]='n05C'
-        set udg_Summon_Dragons_Type_1[5]='n05E'
-        set udg_Summon_Dragons_Type_1[6]='n05D'
-        //                                                                                                                    
-        // Dragon #2:
-        set udg_Summon_Dragons_Type_2[1]='n053'
-        set udg_Summon_Dragons_Type_2[2]='n054'
-        set udg_Summon_Dragons_Type_2[3]='n055'
-        set udg_Summon_Dragons_Type_2[4]='n056'
-        set udg_Summon_Dragons_Type_2[5]='n057'
-        set udg_Summon_Dragons_Type_2[6]='n058'
-    else
-    endif
-    // ===============================================
-    //                                                                                                                    
-    set udg_Summon_Dragons_Level=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())
-    //                                                                                                                    
-    set udg_Summon_Dragons_Point[0]=GetUnitLoc(GetTriggerUnit())
-    set udg_Summon_Dragons_Point[1]=PolarProjectionBJ(udg_Summon_Dragons_Point[0], 128.00, ( GetUnitFacing(GetTriggerUnit()) + 90.00 ))
-    set udg_Summon_Dragons_Point[2]=PolarProjectionBJ(udg_Summon_Dragons_Point[0], 128.00, ( GetUnitFacing(GetTriggerUnit()) - 90.00 ))
-    //                                                                                                                    
-    // Dragon #1:
-    call CreateNUnitsAtLoc(1, udg_Summon_Dragons_Type_1[udg_Summon_Dragons_Level], GetOwningPlayer(GetTriggerUnit()), udg_Summon_Dragons_Point[1], GetUnitFacing(GetTriggerUnit()))
-    call UnitApplyTimedLifeBJ(udg_Summon_Dragons_Duration[udg_Summon_Dragons_Level], 'BTLF', GetLastCreatedUnit())
-    call UnitAddTypeBJ(UNIT_TYPE_SUMMONED, GetLastCreatedUnit())
-    //                                                                                                                    
-    // Dragon #2:
-    call CreateNUnitsAtLoc(1, udg_Summon_Dragons_Type_2[udg_Summon_Dragons_Level], GetOwningPlayer(GetTriggerUnit()), udg_Summon_Dragons_Point[2], GetUnitFacing(GetTriggerUnit()))
-    call UnitApplyTimedLifeBJ(udg_Summon_Dragons_Duration[udg_Summon_Dragons_Level], 'BTLF', GetLastCreatedUnit())
-    call UnitAddTypeBJ(UNIT_TYPE_SUMMONED, GetLastCreatedUnit())
-    //                                                                                                                    
-    call RemoveLocation(udg_Summon_Dragons_Point[0])
-    call RemoveLocation(udg_Summon_Dragons_Point[1])
-    call RemoveLocation(udg_Summon_Dragons_Point[2])
-endfunction
+//! shared overnight-hero-spells/Trig_Summon_Dragons_Actions.j
 
 function InitTrig_Summon_Dragons takes nothing returns nothing
     set gg_trg_Summon_Dragons=CreateTrigger()
@@ -44446,65 +43115,7 @@ function Trig_Charge_Pos_2_and_Pos_3_Func034C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Charge_Pos_2_and_Pos_3_Actions takes nothing returns nothing
-    // Create a new instance of Trample:
-    set udg_Avalanche_TR_Index=( udg_Avalanche_TR_Index + 1 )
-    //                                                                                                                    
-    // DEFINE THE ANIMATION PLAYED WHILE CHARGING:
-    // Note: Each animation has it's own integer index. It starts at 0 and works it's way up.
-    if ( Trig_Charge_Pos_2_and_Pos_3_Func008C() ) then
-        set udg_Avalanche_TR_Animation[udg_Avalanche_TR_Index]=9
-    else
-        if ( Trig_Charge_Pos_2_and_Pos_3_Func008Func001C() ) then
-            set udg_Avalanche_TR_Animation[udg_Avalanche_TR_Index]=5
-            //                                                                                                                    
-            call AddSpecialEffectTargetUnitBJ("origin", GetTriggerUnit(), "Abilities\\Spells\\Orc\\FeralSpirit\\feralspirittarget.mdl")
-            call DestroyEffectBJ(GetLastCreatedEffectBJ())
-            //                                                                                                                    
-            // The Storm Crow Form ability allows a non-Flying unit to have it's Flying Height adjusted:
-            call UnitAddAbilityBJ('Arav', GetTriggerUnit())
-            call UnitRemoveAbilityBJ('Arav', GetTriggerUnit())
-            call SetUnitFlyHeightBJ(GetTriggerUnit(), 100.00, 0.00)
-        else
-        endif
-    endif
-    //                                                                                                          
-    // Store data about Trample which we will reference in the For Loop:
-    set udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index]=GetTriggerUnit()
-    set udg_Avalanche_TR_Duration[udg_Avalanche_TR_Index]=0
-    set udg_Avalanche_TR_Damage[udg_Avalanche_TR_Index]=( 40.00 + ( 45.00 * I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())) ) )
-    set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Index]=40.00
-    set udg_Avalanche_TR_Max_Duration[udg_Avalanche_TR_Index]=22
-    set udg_Avalanche_TR_Interval[udg_Avalanche_TR_Index]=5
-    if ( Trig_Charge_Pos_2_and_Pos_3_Func017C() ) then
-        set udg_Avalanche_TR_Damage[udg_Avalanche_TR_Index]=( 50.00 + ( 55.00 * I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())) ) )
-        set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Index]=40.00
-        set udg_Avalanche_TR_Max_Duration[udg_Avalanche_TR_Index]=22
-        set udg_Avalanche_TR_Interval[udg_Avalanche_TR_Index]=9
-    else
-        call DoNothing()
-    endif
-    set udg_Avalanche_TR_Group_Limit[udg_Avalanche_TR_Index]=CreateGroup()
-    //                                                                                                          
-    set udg_Avalanche_TR_Point[0]=GetUnitLoc(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index])
-    set udg_Avalanche_TR_Point[1]=GetSpellTargetLoc()
-    set udg_Avalanche_TR_Angle[udg_Avalanche_TR_Index]=AngleBetweenPoints(udg_Avalanche_TR_Point[0], udg_Avalanche_TR_Point[1])
-    //                                                                                                          
-    // Create the Dummy unit that will Stun (cast War Stomp):
-    call CreateNUnitsAtLoc(1, 'dmmy', GetOwningPlayer(udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index]), udg_Avalanche_TR_Point[0], bj_UNIT_FACING)
-    set udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Index]=GetLastCreatedUnit()
-    call UnitAddAbilityBJ('ATRS', udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Index])
-    call SetUnitAbilityLevelSwapped('ATRS', udg_Avalanche_TR_Dummy[udg_Avalanche_TR_Index], GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_Avalanche_TR_Caster[udg_Avalanche_TR_Index]))
-    //                                                                                                          
-    call RemoveLocation(udg_Avalanche_TR_Point[0])
-    call RemoveLocation(udg_Avalanche_TR_Point[1])
-    //                                                                                                          
-    // Start the Trample loop:
-    if ( Trig_Charge_Pos_2_and_Pos_3_Func034C() ) then
-        call EnableTrigger(gg_trg_Avalanche_Trample_Loop)
-    else
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_Charge_Pos_2_and_Pos_3_Actions.j
 
 function InitTrig_Charge_Pos_2_and_Pos_3 takes nothing returns nothing
     set gg_trg_Charge_Pos_2_and_Pos_3=CreateTrigger()
@@ -44551,13 +43162,7 @@ function Trig_Rune_of_AMS_Actions takes nothing returns nothing
     call RemoveLocation(udg_Rune_AMS_Point)
 endfunction
 
-function InitTrig_Rune_of_AMS takes nothing returns nothing
-    set gg_trg_Rune_of_AMS=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Rune_of_AMS, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Rune_of_AMS, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Rune_of_AMS, Condition(function Trig_Rune_of_AMS_Conditions))
-    call TriggerAddAction(gg_trg_Rune_of_AMS, function Trig_Rune_of_AMS_Actions)
-endfunction
+//! shared item-trigger-rune-of-ams/functions.j
 
 function Trig_Reptile_Acid_Armor_Cast_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A09E' ) ) then
@@ -44779,23 +43384,11 @@ function Trig_HERO_Dark_Ranger_Mass_Charm_Func002C takes nothing returns boolean
     return false
 endfunction
 
-function Trig_HERO_Dark_Ranger_Mass_Charm_Conditions takes nothing returns boolean
-    if ( not ( udg_b1ik[GetConvertedPlayerId(GetTriggerPlayer())] == false ) ) then
-        return false
-    endif
-    if ( not Trig_HERO_Dark_Ranger_Mass_Charm_Func002C() ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Dark_Ranger_Mass_Charm_Conditions.j
 
-function Trig_HERO_Dark_Ranger_Mass_Charm_Func008002003 takes nothing returns boolean
-    return ( IsUnitEnemy(GetFilterUnit(), udg_temp_player) == true )
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Dark_Ranger_Mass_Charm_Func008002003.j
 
-function Trig_HERO_Dark_Ranger_Mass_Charm_Func014A takes nothing returns nothing
-    call IssueTargetOrderBJ(udg_DummyNew, "charm", GetEnumUnit())
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Dark_Ranger_Mass_Charm_Func014A.j
 
 function Trig_HERO_Dark_Ranger_Mass_Charm_Actions takes nothing returns nothing
     set udg_temp_unit=GetTriggerUnit()
@@ -44814,13 +43407,7 @@ function Trig_HERO_Dark_Ranger_Mass_Charm_Actions takes nothing returns nothing
     call DestroyGroup(udg_temp_unitgroup)
 endfunction
 
-function InitTrig_HERO_Dark_Ranger_Mass_Charm takes nothing returns nothing
-    set gg_trg_HERO_Dark_Ranger_Mass_Charm=CreateTrigger()
-    call DisableTrigger(gg_trg_HERO_Dark_Ranger_Mass_Charm)
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Dark_Ranger_Mass_Charm, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Dark_Ranger_Mass_Charm, Condition(function Trig_HERO_Dark_Ranger_Mass_Charm_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Dark_Ranger_Mass_Charm, function Trig_HERO_Dark_Ranger_Mass_Charm_Actions)
-endfunction
+//! shared overnight-hero-spells/InitTrig_HERO_Dark_Ranger_Mass_Charm.j
 
 function Trig_HERO_Sylvanus_Dark_Binding_Func002C takes nothing returns boolean
     if ( ( GetSpellAbilityId() == 'A03B' ) ) then
@@ -44907,64 +43494,7 @@ function Trig_Medivh_Gust_Cast_Func022C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Medivh_Gust_Cast_Actions takes nothing returns nothing
-    // Shockwave System variables:
-    set udg_SW_Max=( udg_SW_Max + 1 )
-    set udg_SW_Caster[udg_SW_Max]=GetTriggerUnit()
-    set udg_SW_Point[0]=GetUnitLoc(GetTriggerUnit())
-    set udg_SW_Point[1]=GetSpellTargetLoc()
-    set udg_SW_Lvl[udg_SW_Max]=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())
-    set udg_SW_WaveEffect[udg_SW_Max]="Abilities\\Spells\\Other\\Tornado\\TornadoElementalSmall.mdl"
-    set udg_SW_WaveEffectEnd[udg_SW_Max]=""
-    set udg_SW_LoopingSfx[udg_SW_Max]=false
-    set udg_SW_ExtraEffectTargetCheck[udg_SW_Max]=true
-    set udg_SW_ExtraEffectTarget[udg_SW_Max]=gg_trg_Medivh_Gust_Stun
-    set udg_SW_AffectAlly[udg_SW_Max]=false
-    set udg_SW_AffectEnemy[udg_SW_Max]=true
-    set udg_SW_AffectAir[udg_SW_Max]=true
-    set udg_SW_AffectGround[udg_SW_Max]=true
-    set udg_SW_AffectStructure[udg_SW_Max]=false
-    set udg_SW_OneInstance[udg_SW_Max]=true
-    set udg_SW_AttackType[udg_SW_Max]=ATTACK_TYPE_NORMAL
-    set udg_SW_DamageType[udg_SW_Max]=DAMAGE_TYPE_MAGIC
-    set udg_SW_Attachment="origin"
-    if ( Trig_Medivh_Gust_Cast_Func022C() ) then
-        set udg_SW_WaveEffect[udg_SW_Max]="units\\human\\WaterElemental\\WaterElemental"
-    else
-    endif
-    //                                                                                                                         
-    // ====================================================
-    // STATS PER LEVEL:
-    set udg_SW_Damage[1]=70.00
-    set udg_SW_Damage[2]=120.00
-    set udg_SW_Damage[3]=155.00
-    set udg_SW_Damage[4]=210.00
-    set udg_SW_Damage[5]=275.00
-    set udg_SW_Damage[6]=425.00
-    set udg_SW_Distance[1]=700.00
-    set udg_SW_Distance[2]=800.00
-    set udg_SW_Distance[3]=850.00
-    set udg_SW_Distance[4]=900.00
-    set udg_SW_Distance[5]=950.00
-    set udg_SW_Distance[6]=1000.00
-    // Define any constant values here (values that don't change per level):
-    set bj_forLoopAIndex=1
-    set bj_forLoopAIndexEnd=6
-    loop
-        exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        set udg_SW_AreaInitial[GetForLoopIndexA()]=150.00
-        set udg_SW_AreaFinal[GetForLoopIndexA()]=165.00
-        set udg_SW_Speed[GetForLoopIndexA()]=1025.00
-        set bj_forLoopAIndex=bj_forLoopAIndex + 1
-    endloop
-    // ====================================================
-    //                                                                                                                         
-    call TriggerExecute(gg_trg_Shockwave_Cast)
-    //                                                                                                                         
-    // Note: The Dummy is created after running Shockwave Cast up above.
-    // Change the Dummy unit's size to scale the Missile art:
-    call SetUnitScalePercent(udg_SW_Dummy[udg_SW_Max], 400.00, 400.00, 400.00)
-endfunction
+//! shared overnight-hero-spells/Trig_Medivh_Gust_Cast_Actions.j
 
 function InitTrig_Medivh_Gust_Cast takes nothing returns nothing
     set gg_trg_Medivh_Gust_Cast=CreateTrigger()
@@ -45610,34 +44140,15 @@ function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Conditions takes nothing retur
     return true
 endfunction
 
-function FFR9_ApplyAlchemistBounty takes unit u returns nothing
-    if u == null or not IsUnitType(u, UNIT_TYPE_HERO) or GetUnitAbilityLevel(u, 'ANcr') == 0 then
-        return
-    endif
-    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_hero_bounty_base[GetHeroLevel(u)])
-    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
-    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
-endfunction
+//! shared overnight-hero-spells/FFR9_ApplyAlchemistBounty.j
 
-function FFR9_AlchemistBeforeDamage takes nothing returns nothing
-    // Refresh before damage can kill the hero, including after morph/reversion.
-    call FFR9_ApplyAlchemistBounty(GetTriggerUnit())
-endfunction
+//! shared overnight-hero-spells/FFR9_AlchemistBeforeDamage.j
 
 function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Actions takes nothing returns nothing
     call FFR9_ApplyAlchemistBounty(GetTriggerUnit())
 endfunction
 
-function InitTrig_HERO_Alchemist_Chemical_Rage_Bounty takes nothing returns nothing
-    local trigger damageTrigger=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(damageTrigger, EVENT_PLAYER_UNIT_DAMAGING)
-    call TriggerAddAction(damageTrigger, function FFR9_AlchemistBeforeDamage)
-    set damageTrigger=null
-    set gg_trg_HERO_Alchemist_Chemical_Rage_Bounty=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Alchemist_Chemical_Rage_Bounty, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Alchemist_Chemical_Rage_Bounty, Condition(function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Alchemist_Chemical_Rage_Bounty, function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Actions)
-endfunction
+//! shared overnight-hero-spells/InitTrig_HERO_Alchemist_Chemical_Rage_Bounty.j
 
 function Trig_HERO_Archangel_Smite_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0EE' ) ) then
@@ -45747,15 +44258,7 @@ function Trig_HERO_Architect_Recruit_Func014Func001Func013Func001Func005C takes 
     return true
 endfunction
 
-function Trig_HERO_Architect_Recruit_Func014Func001Func013Func001C takes player casterPlayer returns boolean
-    if ( not ( GetPlayerTechCountSimple('Rhan', casterPlayer) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_HERO_Architect_Recruit_Func014Func001Func013Func001Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared balance-trig-hero-architect-recruit-func014func001func013func001c/functions.j
 
 function Trig_HERO_Architect_Recruit_Func014Func001Func013Func003C takes nothing returns boolean
     if ( ( udg_X_base == 6 ) ) then
@@ -45792,15 +44295,7 @@ function Trig_HERO_Architect_Recruit_Func014Func001Func013Func005C takes nothing
     return true
 endfunction
 
-function Trig_HERO_Architect_Recruit_Func014Func001Func013C takes player casterPlayer returns boolean
-    if ( not ( GetPlayerTechCountSimple('Robs', casterPlayer) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_HERO_Architect_Recruit_Func014Func001Func013Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared balance-trig-hero-architect-recruit-func014func001func013c/functions.j
 
 function Trig_HERO_Architect_Recruit_Func014Func001C takes nothing returns boolean
     if ( not ( GetUnitTypeId(udg_targeted_unit) == udg_spawn_unit[udg_X_base] ) ) then
@@ -46041,11 +44536,7 @@ function Trig_HERO_Architect_tower_countdown_Actions takes nothing returns nothi
     endif
 endfunction
 
-function InitTrig_HERO_Architect_tower_countdown takes nothing returns nothing
-    set gg_trg_HERO_Architect_tower_countdown=CreateTrigger()
-    call TriggerRegisterTimerEventPeriodic(gg_trg_HERO_Architect_tower_countdown, 1.00)
-    call TriggerAddAction(gg_trg_HERO_Architect_tower_countdown, function Trig_HERO_Architect_tower_countdown_Actions)
-endfunction
+//! shared overnight-hero-spells/InitTrig_HERO_Architect_tower_countdown.j
 
 function Trig_HERO_Architect_raise_morale_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0HB' ) ) then
@@ -46075,44 +44566,7 @@ function Trig_HERO_Architect_raise_morale_Func019C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_HERO_Architect_raise_morale_Actions takes nothing returns nothing
-    // set variables
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    set udg_temp_playernumber=GetConvertedPlayerId(udg_temp_player)
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
-    set udg_temp_point=GetSpellTargetLoc()
-    // CR8 flag
-    call CreateNUnitsAtLoc(1, 'o00U', udg_temp_player, udg_temp_point, bj_UNIT_FACING)
-    set udg_dummy_flag[udg_temp_playernumber]=GetLastCreatedUnit()
-    call UnitApplyTimedLifeBJ(60.00, 'Bhwd', udg_dummy_flag[udg_temp_playernumber])
-    call SetUnitAbilityLevelSwapped('A0AJ', udg_dummy_flag[udg_temp_playernumber], udg_abilitylevel)
-    call SetUnitAbilityLevelSwapped('AOr2', udg_dummy_flag[udg_temp_playernumber], udg_abilitylevel)
-    call SetUnitAbilityLevelSwapped('ACac', udg_dummy_flag[udg_temp_playernumber], udg_abilitylevel)
-    call SetUnitAbilityLevelSwapped('A0AK', udg_dummy_flag[udg_temp_playernumber], udg_abilitylevel)
-    if ( Trig_HERO_Architect_raise_morale_Func017C() ) then
-        call BlzSetUnitMaxHP(udg_dummy_flag[udg_temp_playernumber], 750)
-        call BlzSetUnitRealFieldBJ(udg_dummy_flag[udg_temp_playernumber], UNIT_RF_HP, 750.00)
-        call BlzSetUnitArmor(udg_dummy_flag[udg_temp_playernumber], 5.00)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_HERO_Architect_raise_morale_Func018C() ) then
-        call BlzSetUnitMaxHP(udg_dummy_flag[udg_temp_playernumber], 1000)
-        call BlzSetUnitRealFieldBJ(udg_dummy_flag[udg_temp_playernumber], UNIT_RF_HP, 1000.00)
-        call BlzSetUnitArmor(udg_dummy_flag[udg_temp_playernumber], 10.00)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_HERO_Architect_raise_morale_Func019C() ) then
-        call BlzSetUnitMaxHP(udg_dummy_flag[udg_temp_playernumber], 1500)
-        call BlzSetUnitRealFieldBJ(udg_dummy_flag[udg_temp_playernumber], UNIT_RF_HP, 1500.00)
-        call BlzSetUnitArmor(udg_dummy_flag[udg_temp_playernumber], 15.00)
-    else
-        call DoNothing()
-    endif
-    call RemoveLocation(udg_temp_point)
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Architect_raise_morale_Actions.j
 
 function InitTrig_HERO_Architect_raise_morale takes nothing returns nothing
     set gg_trg_HERO_Architect_raise_morale=CreateTrigger()
@@ -46275,85 +44729,21 @@ function Trig_HERO_Blooddancer_Ancient_Ritual_Conditions takes nothing returns b
     return true
 endfunction
 
-function Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002Func002Func002C takes nothing returns boolean
-    if ( not ( udg_abilitylevel == 6 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002Func002Func002C.j
 
-function Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002Func002C takes nothing returns boolean
-    if ( not ( udg_abilitylevel == 5 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002Func002C.j
 
-function Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002C takes nothing returns boolean
-    if ( not ( udg_abilitylevel == 4 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002C.j
 
-function Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002C takes nothing returns boolean
-    if ( not ( udg_abilitylevel == 3 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002C.j
 
-function Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002C takes nothing returns boolean
-    if ( not ( udg_abilitylevel == 2 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002C.j
 
-function Trig_HERO_Blooddancer_Ancient_Ritual_Func004C takes nothing returns boolean
-    if ( not ( udg_abilitylevel == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Func004C.j
 
-function Trig_HERO_Blooddancer_Ancient_Ritual_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
-    set udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())]=GetTriggerUnit()
-    if ( Trig_HERO_Blooddancer_Ancient_Ritual_Func004C() ) then
-        call SetUnitLifeBJ(udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())], ( GetUnitStateSwap(UNIT_STATE_LIFE, udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())]) - 100.00 ))
-    else
-        if ( Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002C() ) then
-            call SetUnitLifeBJ(udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())], ( GetUnitStateSwap(UNIT_STATE_LIFE, udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())]) - 200.00 ))
-        else
-            if ( Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002C() ) then
-                call SetUnitLifeBJ(udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())], ( GetUnitStateSwap(UNIT_STATE_LIFE, udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())]) - 250.00 ))
-            else
-                if ( Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002C() ) then
-                    call SetUnitLifeBJ(udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())], ( GetUnitStateSwap(UNIT_STATE_LIFE, udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())]) - 300.00 ))
-                else
-                    if ( Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002Func002C() ) then
-                        call SetUnitLifeBJ(udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())], ( GetUnitStateSwap(UNIT_STATE_LIFE, udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())]) - 350.00 ))
-                    else
-                        if ( Trig_HERO_Blooddancer_Ancient_Ritual_Func004Func002Func002Func002Func002Func002C() ) then
-                            call SetUnitLifeBJ(udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())], ( GetUnitStateSwap(UNIT_STATE_LIFE, udg_casting_hero[GetConvertedPlayerId(GetTriggerPlayer())]) - 400.00 ))
-                        else
-                            call DoNothing()
-                        endif
-                    endif
-                endif
-            endif
-        endif
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Blooddancer_Ancient_Ritual_Actions.j
 
-function InitTrig_HERO_Blooddancer_Ancient_Ritual takes nothing returns nothing
-    set gg_trg_HERO_Blooddancer_Ancient_Ritual=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Blooddancer_Ancient_Ritual, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Blooddancer_Ancient_Ritual, Condition(function Trig_HERO_Blooddancer_Ancient_Ritual_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Blooddancer_Ancient_Ritual, function Trig_HERO_Blooddancer_Ancient_Ritual_Actions)
-endfunction
+//! shared overnight-hero-spells/InitTrig_HERO_Blooddancer_Ancient_Ritual.j
 
 function Trig_HERO_Blooddancer_Rejuvination_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0EK' ) ) then
@@ -46443,11 +44833,7 @@ function Trig_HERO_Blooddancer_Bloodrush_periodic_Actions takes nothing returns 
     set hero=null
 endfunction
 
-function InitTrig_HERO_Blooddancer_Bloodrush_periodic takes nothing returns nothing
-    set gg_trg_HERO_Blooddancer_Bloodrush_periodic=CreateTrigger()
-    call TriggerRegisterTimerEventPeriodic(gg_trg_HERO_Blooddancer_Bloodrush_periodic, 1.00)
-    call TriggerAddAction(gg_trg_HERO_Blooddancer_Bloodrush_periodic, function Trig_HERO_Blooddancer_Bloodrush_periodic_Actions)
-endfunction
+//! shared overnight-hero-spells/InitTrig_HERO_Blooddancer_Bloodrush_periodic.j
 
 function Trig_HERO_Blooddancer_Illusions_summon_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A078' ) ) then
@@ -46789,17 +45175,7 @@ function Trig_HERO_BM_Illusion_Bounty_adjust_Func007Func001C takes nothing retur
     return true
 endfunction
 
-function Trig_HERO_BM_Illusion_Bounty_adjust_Func007A takes nothing returns nothing
-    if ( Trig_HERO_BM_Illusion_Bounty_adjust_Func007Func001C() ) then
-        // bounty
-        set udg_temp_level=GetUnitLevel(udg_herO[udg_temp_playernumber])
-        set udg_temp_int=( 1 + ( 2 * udg_temp_level ) )
-        call BlzSetUnitIntegerFieldBJ(GetEnumUnit(), UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_temp_int)
-        call BlzSetUnitIntegerFieldBJ(GetEnumUnit(), UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
-        call BlzSetUnitIntegerFieldBJ(GetEnumUnit(), UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
-    else
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_BM_Illusion_Bounty_adjust_Func007A.j
 
 function Trig_HERO_BM_Illusion_Bounty_adjust_Actions takes nothing returns nothing
     local integer pn= GetConvertedPlayerId(GetOwningPlayer(GetSpellAbilityUnit()))
@@ -46853,21 +45229,7 @@ function Trig_HERO_Blademaster_Illusions_Func001C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_HERO_Blademaster_Illusions_Actions takes nothing returns nothing
-    if ( Trig_HERO_Blademaster_Illusions_Func001C() ) then
-        set udg_temp_playernumber=GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))
-        set udg_temp_level=GetUnitLevel(udg_herO[GetConvertedPlayerId(GetOwningPlayer(GetDyingUnit()))])
-        set udg_abilitylevel=GetUnitAbilityLevelSwapped('A041', udg_herO[GetConvertedPlayerId(GetOwningPlayer(GetDyingUnit()))])
-        set udg_temp_int=( 15 + ( 1 * udg_temp_level ) )
-        if P67_Enabled() then
-            call P67_AddSupplement(udg_herO[udg_temp_playernumber], I2R(udg_temp_int), GetDyingUnit())
-        else
-            call AddHeroXPSwapped(udg_temp_int, udg_herO[udg_temp_playernumber], true)
-        endif
-    else
-        call DoNothing()
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Blademaster_Illusions_Actions.j
 
 function InitTrig_HERO_Blademaster_Illusions takes nothing returns nothing
     set gg_trg_HERO_Blademaster_Illusions=CreateTrigger()
@@ -47002,58 +45364,7 @@ function Trig_HERO_Corruptor_Defile_Action_Func043A takes nothing returns nothin
     call UnitDamageTargetBJ(udg_Defile_Caster, GetEnumUnit(), udg_Defile_Damage[0], ATTACK_TYPE_NORMAL, DAMAGE_TYPE_ENHANCED)
 endfunction
 
-function Trig_HERO_Corruptor_Defile_Action_Actions takes nothing returns nothing
-    local integer i= 0
-    loop
-    exitwhen i > 24
-    set i=i + 1
-    if GetExpiredTimer() == udg_timer_defile[i] then
-    set udg_X=i
-    set i=100
-    endif
-    endloop
-    //                                                                                            
-    // ==================================================
-    // DEFINE THE DAMAGE PER LVL:
-    set udg_Defile_Damage[1]=45.00
-    set udg_Defile_Damage[2]=85.00
-    set udg_Defile_Damage[3]=160.00
-    set udg_Defile_Damage[4]=225.00
-    set udg_Defile_Damage[5]=275.00
-    set udg_Defile_Damage[6]=350.00
-    // ==================================================
-    //                                                                                            
-    set udg_Defile_Caster=udg_herO[udg_X]
-    set udg_Defile_Level=GetUnitAbilityLevelSwapped('A0G8', udg_Defile_Caster)
-    // 145 base AoE + 32 to account for the average collision size
-    set udg_temp_AoE=165.00
-    set udg_Defile_Group=GetUnitsInRangeOfLocMatching(udg_temp_AoE, udg_defile_point[udg_X], Condition(function Trig_HERO_Corruptor_Defile_Action_Func025002003))
-    call ForGroupBJ(udg_Defile_Group, function Trig_HERO_Corruptor_Defile_Action_Func026A)
-    //                                                                                            
-    call AddSpecialEffectLocBJ(udg_defile_point[udg_X], "Void Disc.mdx")
-    call BlzSetSpecialEffectScale(GetLastCreatedEffectBJ(), 0.50)
-    call DestroyEffectBJ(GetLastCreatedEffectBJ())
-    //                                                                                            
-    // SLOW ALL UNITS
-    call CreateNUnitsAtLoc(1, 'dmmy', GetOwningPlayer(udg_Defile_Caster), udg_defile_point[udg_X], bj_UNIT_FACING)
-    set udg_dummy=GetLastCreatedUnit()
-    call UnitAddAbilityBJ('A0FZ', udg_dummy)
-    call SetUnitAbilityLevelSwapped('A0FZ', udg_dummy, udg_Defile_Level)
-    call IssueImmediateOrderBJ(udg_dummy, "thunderclap")
-    call UnitApplyTimedLifeBJ(0.20, 'BTLF', udg_dummy)
-    //                                                                                            
-    // Double damage on single target:
-    if ( Trig_HERO_Corruptor_Defile_Action_Func041C() ) then
-        set udg_Defile_Damage[0]=( udg_Defile_Damage[udg_Defile_Level] * 2.00 )
-    else
-        set udg_Defile_Damage[0]=( udg_Defile_Damage[udg_Defile_Level] + 0.00 )
-    endif
-    //                                                                                            
-    call ForGroupBJ(udg_Defile_Group, function Trig_HERO_Corruptor_Defile_Action_Func043A)
-    //                                                                                            
-    call RemoveLocation(udg_defile_point[udg_X])
-    call DestroyGroup(udg_Defile_Group)
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Corruptor_Defile_Action_Actions.j
 
 function InitTrig_HERO_Corruptor_Defile_Action takes nothing returns nothing
     set gg_trg_HERO_Corruptor_Defile_Action=CreateTrigger()
@@ -47181,44 +45492,7 @@ function Trig_HERO_Death_Wards_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_HERO_Death_Wards_Actions takes nothing returns nothing
-    // SET BASE VARIABLE
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    set udg_temp_playernumber=GetConvertedPlayerId(udg_temp_player)
-    set udg_temp_point=GetSpellTargetLoc()
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
-    set udg_ward_hp[1]=50
-    set udg_ward_hp[2]=100
-    set udg_ward_hp[3]=125
-    set udg_ward_hp[4]=175
-    set udg_ward_hp[5]=200
-    set udg_ward_hp[6]=250
-    set udg_death_ward_bounty[1]=5
-    set udg_death_ward_bounty[2]=8
-    set udg_death_ward_bounty[3]=12
-    set udg_death_ward_bounty[4]=15
-    set udg_death_ward_bounty[5]=17
-    set udg_death_ward_bounty[6]=20
-    // CREATE WARD
-    call CreateNUnitsAtLocFacingLocBJ(1, 'o011', udg_temp_player, udg_temp_point, udg_temp_point)
-    call PlaySoundAtPointBJ(gg_snd_PlaceAncestralGuardian, 100, udg_temp_point, 0)
-    set udg_deathward[udg_temp_playernumber]=GetLastCreatedUnit()
-    call SetUnitAbilityLevelSwapped('A0IP', udg_deathward[udg_temp_playernumber], udg_abilitylevel)
-    call SetUnitAbilityLevelSwapped('A0F6', udg_deathward[udg_temp_playernumber], udg_abilitylevel)
-    call SetUnitAbilityLevelSwapped('A0F0', udg_deathward[udg_temp_playernumber], udg_abilitylevel)
-    call BlzSetUnitMaxHP(udg_deathward[udg_temp_playernumber], udg_ward_hp[udg_abilitylevel])
-    call BlzSetUnitRealFieldBJ(udg_deathward[udg_temp_playernumber], UNIT_RF_HP, I2R(BlzGetUnitMaxHP(udg_deathward[udg_temp_playernumber])))
-    call BlzSetUnitIntegerFieldBJ(udg_deathward[udg_temp_playernumber], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_death_ward_bounty[udg_abilitylevel])
-    call UnitApplyTimedLifeBJ(8.50, 'Bhwd', udg_deathward[udg_temp_playernumber])
-    call CreateNUnitsAtLocFacingLocBJ(1, 'dmmy', udg_temp_player, udg_temp_point, udg_temp_point)
-    set udg_deathward_clap[udg_temp_playernumber]=GetLastCreatedUnit()
-    call UnitAddAbilityBJ('A0F6', udg_deathward_clap[udg_temp_playernumber])
-    call SetUnitAbilityLevelSwapped('A0F6', udg_deathward_clap[udg_temp_playernumber], udg_abilitylevel)
-    call IssueImmediateOrderBJ(udg_deathward_clap[udg_temp_playernumber], "thunderclap")
-    call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_deathward_clap[udg_temp_playernumber])
-    call RemoveLocation(udg_temp_point)
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Death_Wards_Actions.j
 
 function InitTrig_HERO_Death_Wards takes nothing returns nothing
     set gg_trg_HERO_Death_Wards=CreateTrigger()
@@ -47380,102 +45654,7 @@ function Trig_HERO_Summon_Brewer_Stats_Func040C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_HERO_Summon_Brewer_Stats_Actions takes nothing returns nothing
-    local unit summoner= GetSummoningUnit()
-    local unit summoned= GetSummonedUnit()
-    // Event responses are not reliable after a wait: if this trigger fires again while this
-    // thread sleeps, the natives below return the NEWER event. Locals are per-thread, so the
-    // values are captured up front and the shared globals rebuilt from them after the wait.
-    call TriggerSleepAction(0.50)
-    set udg_temp_unit=summoner
-    set udg_spawned_unit[1]=summoned
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    set udg_temp_playernumber=GetConvertedPlayerId(udg_temp_player)
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped('A0F2', udg_herO[udg_temp_playernumber])
-    set udg_temp_int=1
-    set udg_summon_hp[1]=700
-    set udg_summon_hp[2]=950
-    set udg_summon_hp[3]=1500
-    set udg_summon_hp[4]=2000
-    set udg_summon_hp[5]=2400
-    set udg_summon_hp[6]=3000
-    set udg_summon_att_base[1]=15
-    set udg_summon_att_base[2]=25
-    set udg_summon_att_base[3]=40
-    set udg_summon_att_base[4]=50
-    set udg_summon_att_base[5]=65
-    set udg_summon_att_base[6]=95
-    set udg_summon_bounty[1]=20
-    set udg_summon_bounty[2]=25
-    set udg_summon_bounty[3]=30
-    set udg_summon_bounty[4]=40
-    set udg_summon_bounty[5]=50
-    set udg_summon_bounty[6]=60
-    set udg_summon_armor[1]=3.00
-    set udg_summon_armor[2]=5.00
-    set udg_summon_armor[3]=6.00
-    set udg_summon_armor[4]=9.00
-    set udg_summon_armor[5]=10.00
-    set udg_summon_armor[6]=13.00
-    // ability levels
-    if ( Trig_HERO_Summon_Brewer_Stats_Func035C() ) then
-        call UnitAddAbilityBJ('A0BU', udg_spawned_unit[1])
-        call BlzSetUnitAttackCooldown(udg_spawned_unit[udg_temp_int], 1.25, 1)
-        call BlzSetUnitWeaponIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_IF_ATTACK_ATTACK_TYPE, 0, 4)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_HERO_Summon_Brewer_Stats_Func036C() ) then
-        call UnitAddAbilityBJ('ACce', udg_spawned_unit[1])
-        call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_SCALING_VALUE, 1.40)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_HERO_Summon_Brewer_Stats_Func037C() ) then
-        call UnitAddAbilityBJ('A0FW', udg_spawned_unit[1])
-        call UnitAddAbilityBJ('A0F4', udg_spawned_unit[1])
-        call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_SCALING_VALUE, 1.70)
-        call UnitAddAbilityBJ('A0GF', udg_spawned_unit[1])
-    else
-        call DoNothing()
-    endif
-    if ( Trig_HERO_Summon_Brewer_Stats_Func038C() ) then
-        call UnitAddAbilityBJ('A08R', udg_spawned_unit[1])
-        call UnitAddAbilityBJ('A0F4', udg_spawned_unit[1])
-        call UnitAddAbilityBJ('ANta', udg_spawned_unit[1])
-        call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_SCALING_VALUE, 1.85)
-        call UnitAddAbilityBJ('A0GF', udg_spawned_unit[1])
-    else
-        call DoNothing()
-    endif
-    if ( Trig_HERO_Summon_Brewer_Stats_Func039C() ) then
-        call UnitAddAbilityBJ('A08Q', udg_spawned_unit[1])
-        call UnitAddAbilityBJ('A0F4', udg_spawned_unit[1])
-        call UnitAddAbilityBJ('ANta', udg_spawned_unit[1])
-        call UnitAddAbilityBJ('A0GF', udg_spawned_unit[1])
-        call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_SCALING_VALUE, 2.00)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_HERO_Summon_Brewer_Stats_Func040C() ) then
-        call UnitAddAbilityBJ('A02E', udg_spawned_unit[1])
-        call UnitAddAbilityBJ('A0F4', udg_spawned_unit[1])
-        call UnitAddAbilityBJ('ANta', udg_spawned_unit[1])
-        call UnitAddAbilityBJ('ACmi', udg_spawned_unit[1])
-        call UnitAddAbilityBJ('A0GF', udg_spawned_unit[1])
-        call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_SCALING_VALUE, 2.25)
-    else
-        call DoNothing()
-    endif
-    // unit stats
-    call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], udg_summon_hp[udg_abilitylevel])
-    call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, I2R(BlzGetUnitMaxHP(udg_spawned_unit[udg_temp_int])))
-    call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_summon_armor[udg_abilitylevel])
-    call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_summon_att_base[udg_abilitylevel], 0)
-    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_summon_bounty[udg_abilitylevel])
-    set summoner=null
-    set summoned=null
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Summon_Brewer_Stats_Actions.j
 
 function InitTrig_HERO_Summon_Brewer_Stats takes nothing returns nothing
     set gg_trg_HERO_Summon_Brewer_Stats=CreateTrigger()
@@ -47504,18 +45683,7 @@ function Trig_HERO_Absinthe_Func009A takes nothing returns nothing
     call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy)
 endfunction
 
-function Trig_HERO_Absinthe_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_point=GetSpellTargetLoc()
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
-    set udg_temp_AoE_array[1]=350.00
-    set udg_temp_AoE_array[2]=400.00
-    set udg_temp_AoE_array[3]=500.00
-    set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(udg_temp_AoE_array[udg_abilitylevel], udg_temp_point, Condition(function Trig_HERO_Absinthe_Func008002003))
-    call ForGroupBJ(udg_temp_unitgroup, function Trig_HERO_Absinthe_Func009A)
-    call RemoveLocation(udg_temp_point)
-    call DestroyGroup(udg_temp_unitgroup)
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Absinthe_Actions.j
 
 function InitTrig_HERO_Absinthe takes nothing returns nothing
     set gg_trg_HERO_Absinthe=CreateTrigger()
@@ -47524,12 +45692,7 @@ function InitTrig_HERO_Absinthe takes nothing returns nothing
     call TriggerAddAction(gg_trg_HERO_Absinthe, function Trig_HERO_Absinthe_Actions)
 endfunction
 
-function Trig_HERO_Chaos_Bark_Conditions takes nothing returns boolean
-    if ( not ( GetSpellAbilityId() == 'A0C9' ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Chaos_Bark_Conditions.j
 
 function Trig_HERO_Chaos_Bark_Actions takes nothing returns nothing
     set udg_temp_unit=GetTriggerUnit()
@@ -47545,12 +45708,7 @@ function Trig_HERO_Chaos_Bark_Actions takes nothing returns nothing
     call DestroyGroup(udg_temp_unitgroup)
 endfunction
 
-function InitTrig_HERO_Chaos_Bark takes nothing returns nothing
-    set gg_trg_HERO_Chaos_Bark=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Chaos_Bark, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Chaos_Bark, Condition(function Trig_HERO_Chaos_Bark_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Chaos_Bark, function Trig_HERO_Chaos_Bark_Actions)
-endfunction
+//! shared overnight-hero-spells/InitTrig_HERO_Chaos_Bark.j
 
 function Trig_HERO_Elemental_Hellfire_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0CC' ) ) then
@@ -47634,67 +45792,9 @@ function Trig_HERO_Exophate_summon_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_HERO_Exophate_summon_Func013C takes nothing returns boolean
-    if ( not ( udg_abilitylevel == 3 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Exophate_summon_Func013C.j
 
-function Trig_HERO_Exophate_summon_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    set udg_temp_playernumber=GetConvertedPlayerId(GetOwningPlayer(udg_temp_unit))
-    set udg_temp_point_caster=GetUnitLoc(GetTriggerUnit())
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())
-    call CreateNUnitsAtLoc(1, 'h01K', udg_temp_player, udg_temp_point_caster, bj_UNIT_FACING)
-    set udg_dummy=GetLastCreatedUnit()
-    call UnitAddAbilityBJ('Acri', udg_dummy)
-    call SetUnitAbilityLevelSwapped('Acri', udg_dummy, udg_abilitylevel)
-    call IssueTargetOrderBJ(udg_dummy, "cripple", udg_temp_unit)
-    call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy)
-    if ( Trig_HERO_Exophate_summon_Func013C() ) then
-        set udg_temp_int=GetRandomInt(0, 29)
-        set udg_temp_int=GetRandomInt(0, 29)
-    else
-        set udg_temp_int=GetRandomInt(0, 28)
-        set udg_temp_int=GetRandomInt(0, 28)
-    endif
-    set udg_random_creep[22]='h000'
-    set udg_random_creep[21]='h000'
-    set udg_random_creep[1]='h000'
-    set udg_random_creep[2]='h00R'
-    set udg_random_creep[25]='h00R'
-    set udg_random_creep[24]='uobs'
-    set udg_random_creep[18]='uobs'
-    set udg_random_creep[29]='n005'
-    set udg_random_creep[20]='n011'
-    set udg_random_creep[6]='n00S'
-    set udg_random_creep[0]='n00A'
-    set udg_random_creep[30]='o00K'
-    set udg_random_creep[11]='n00Q'
-    set udg_random_creep[27]='n052'
-    set udg_random_creep[3]='n033'
-    set udg_random_creep[17]='n033'
-    set udg_random_creep[4]='o00H'
-    set udg_random_creep[5]='n006'
-    set udg_random_creep[7]='n001'
-    set udg_random_creep[8]='o00H'
-    set udg_random_creep[9]='n011'
-    set udg_random_creep[10]='n005'
-    set udg_random_creep[12]='n052'
-    set udg_random_creep[13]='ushd'
-    set udg_random_creep[14]='nws1'
-    set udg_random_creep[15]='hrdh'
-    set udg_random_creep[16]='uobs'
-    set udg_random_creep[19]='n00T'
-    set udg_random_creep[23]='n006'
-    set udg_random_creep[26]='n001'
-    set udg_random_creep[28]='n00S'
-    set udg_random_creep[29]='n00U'
-    call CreateNUnitsAtLoc(1, udg_random_creep[udg_temp_int], udg_temp_player, udg_temp_point_caster, bj_UNIT_FACING)
-    call RemoveLocation(udg_temp_point_caster)
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Exophate_summon_Actions.j
 
 function InitTrig_HERO_Exophate_summon takes nothing returns nothing
     set gg_trg_HERO_Exophate_summon=CreateTrigger()
@@ -47767,33 +45867,7 @@ function Trig_HERO_Grim_Ulti_Func002C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_HERO_Grim_Ulti_Actions takes nothing returns nothing
-    // GetTriggerPlayer() was re-read after every wait, so a second cast in that window sent the
-    // heal to the other caster. The slot is resolved once, up front, into a per-thread local.
-    local integer pn= GetConvertedPlayerId(GetTriggerPlayer())
-    local unit hero= GetTriggerUnit()
-    local location pt
-    set udg_casting_hero[pn]=hero
-    if ( Trig_HERO_Grim_Ulti_Func002C() ) then
-        call TriggerSleepAction(0.01)
-        set pt=GetUnitLoc(hero)
-        set udg_temp_point=pt
-        call CreateNUnitsAtLoc(1, 'h01K', Player(PLAYER_NEUTRAL_AGGRESSIVE), pt, bj_UNIT_FACING)
-        set udg_dummy=GetLastCreatedUnit()
-        call UnitAddAbilityBJ('ANhx', udg_dummy)
-        call SetUnitAbilityLevelSwapped('ANhx', udg_dummy, 1)
-        call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy)
-        call IssueTargetOrderBJ(udg_dummy, "hex", hero)
-        call TriggerSleepAction(GetRandomReal(0.20, 0.30))
-        call SetUnitLifePercentBJ(hero, 1.00)
-        call RemoveLocation(pt)
-    else
-        call TriggerSleepAction(GetRandomReal(0.20, 0.50))
-        call SetUnitLifePercentBJ(hero, 1.00)
-    endif
-    set hero=null
-    set pt=null
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Grim_Ulti_Actions.j
 
 function InitTrig_HERO_Grim_Ulti takes nothing returns nothing
     set gg_trg_HERO_Grim_Ulti=CreateTrigger()
@@ -47809,9 +45883,7 @@ function Trig_HERO_Guardian_Purification_Nova_Conditions takes nothing returns b
     return true
 endfunction
 
-function Trig_HERO_Guardian_Purification_Nova_Actions takes nothing returns nothing
-    // Replaced by GTW travelling disruption orb.
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Guardian_Purification_Nova_Actions.j
 
 function InitTrig_HERO_Guardian_Purification_Nova takes nothing returns nothing
     set gg_trg_HERO_Guardian_Purification_Nova=CreateTrigger()
@@ -47831,9 +45903,7 @@ function Trig_HERO_Guardian_Purification_Nova_Explode_Func001Func001C takes noth
     return true
 endfunction
 
-function Trig_HERO_Guardian_Purification_Nova_Explode_Actions takes nothing returns nothing
-    // Replaced by GTW travelling disruption orb.
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Guardian_Purification_Nova_Explode_Actions.j
 
 function InitTrig_HERO_Guardian_Purification_Nova_Explode takes nothing returns nothing
     set gg_trg_HERO_Guardian_Purification_Nova_Explode=CreateTrigger()
@@ -48582,14 +46652,7 @@ function Trig_HERO_Myrmidon_Sinkhole_suck_Func001Func001Func006001003 takes noth
     return ( IsUnitDeadBJ(GetFilterUnit()) == true )
 endfunction
 
-function Trig_HERO_Myrmidon_Sinkhole_suck_Func001Func001Func007A takes nothing returns nothing
-    local unit suckedUnit= GetEnumUnit()
-    local real unitX= GetUnitX(suckedUnit)
-    local real unitY= GetUnitY(suckedUnit)
-    set udg_temp_degree=bj_RADTODEG * Atan2(GetLocationY(udg_waterfall_mid[udg_X]) - unitY, GetLocationX(udg_waterfall_mid[udg_X]) - unitX)
-    call SetUnitPosition(suckedUnit, unitX + 1.00 * Cos(udg_temp_degree * bj_DEGTORAD), unitY + 1.00 * Sin(udg_temp_degree * bj_DEGTORAD))
-    set suckedUnit=null
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Myrmidon_Sinkhole_suck_Func001Func001Func007A.j
 
 function Trig_HERO_Myrmidon_Sinkhole_suck_Func001Func001Func009Func001001002 takes nothing returns boolean
     return ( GetUnitTypeId(GetFilterUnit()) == 'h02A' )
@@ -49209,45 +47272,7 @@ function Trig_HERO_Thor_Mjolnir_Loop_Func001Func001C takes nothing returns boole
     return true
 endfunction
 
-function Trig_HERO_Thor_Mjolnir_Loop_Actions takes nothing returns nothing
-    set udg_X=1
-    loop
-        exitwhen udg_X > 12
-        if ( Trig_HERO_Thor_Mjolnir_Loop_Func001Func001C() ) then
-            set udg_mjolnir_start_location[udg_X]=GetUnitLoc(udg_herO[udg_X])
-            if ( Trig_HERO_Thor_Mjolnir_Loop_Func001Func001Func003C() ) then
-                set udg_mjolnir_location[udg_X]=GetUnitLoc(udg_herO[udg_X])
-                set udg_mjolnir_active[udg_X]=false
-            else
-                set udg_mjolnir_location[udg_X]=PolarProjectionBJ(udg_mjolnir_location[udg_X], 20.00, udg_mjolnir_degree[udg_X])
-            endif
-            call SetUnitPositionLocFacingBJ(udg_dummy_mjolnir[udg_X], udg_mjolnir_location[udg_X], udg_mjolnir_degree[udg_X])
-            set udg_mjolnir_target[udg_X]=GetUnitsInRangeOfLocMatching(120.00, udg_mjolnir_location[udg_X], Condition(function Trig_HERO_Thor_Mjolnir_Loop_Func001Func001Func005002003))
-            if ( Trig_HERO_Thor_Mjolnir_Loop_Func001Func001Func006C() ) then
-                call ForGroupBJ(GetRandomSubGroup(1, udg_mjolnir_target[udg_X]), function Trig_HERO_Thor_Mjolnir_Loop_Func001Func001Func006Func001A)
-                call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy_mjolnir[udg_X])
-                call SetUnitPositionLocFacingBJ(udg_herO[udg_X], udg_mjolnir_location[udg_X], udg_mjolnir_degree[udg_X])
-                call RemoveLocation(udg_mjolnir_location[udg_X])
-                call RemoveLocation(udg_mjolnir_start_location[udg_X])
-                set udg_mjolnir_active[udg_X]=false
-                call DisableTrigger(GetTriggeringTrigger())
-            else
-            endif
-            if ( Trig_HERO_Thor_Mjolnir_Loop_Func001Func001Func007C() ) then
-                call RemoveUnit(udg_dummy_mjolnir[udg_X])
-                call RemoveLocation(udg_mjolnir_location[udg_X])
-                set udg_mjolnir_active[udg_X]=false
-                call RemoveLocation(udg_mjolnir_start_location[udg_X])
-                call DisableTrigger(GetTriggeringTrigger())
-            else
-            endif
-            call DestroyGroup(udg_mjolnir_target[udg_X])
-        else
-            call DoNothing()
-        endif
-        set udg_X=udg_X + 1
-    endloop
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Thor_Mjolnir_Loop_Actions.j
 
 function InitTrig_HERO_Thor_Mjolnir_Loop takes nothing returns nothing
     set gg_trg_HERO_Thor_Mjolnir_Loop=CreateTrigger()
@@ -49588,11 +47613,7 @@ function Trig_HERO_Prison_Wall_countdown_Actions takes nothing returns nothing
     endif
 endfunction
 
-function InitTrig_HERO_Prison_Wall_countdown takes nothing returns nothing
-    set gg_trg_HERO_Prison_Wall_countdown=CreateTrigger()
-    call TriggerRegisterTimerEventPeriodic(gg_trg_HERO_Prison_Wall_countdown, 1.00)
-    call TriggerAddAction(gg_trg_HERO_Prison_Wall_countdown, function Trig_HERO_Prison_Wall_countdown_Actions)
-endfunction
+//! shared overnight-hero-spells/InitTrig_HERO_Prison_Wall_countdown.j
 
 function Trig_HERO_Hook_Throw_Conditions takes nothing returns boolean
     if ( GetSpellAbilityId() == 'A0GU' ) then
@@ -49709,9 +47730,7 @@ function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func004A takes nothing 
     endif
 endfunction
 
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func005Func005A takes nothing returns nothing
-    set udg_hook_target[udg_X]=GetEnumUnit()
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func005Func005A.j
 
 function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func005C takes nothing returns boolean
     if ( not ( CountUnitsInGroup(udg_hook_target_group[udg_X]) > 0 ) ) then
@@ -49809,89 +47828,7 @@ function Trig_HERO_Hook_Loop_Func001Func001C takes nothing returns boolean
     return false
 endfunction
 
-function Trig_HERO_Hook_Loop_Actions takes nothing returns nothing
-    set udg_X=1
-    loop
-        exitwhen udg_X > 12
-        if ( Trig_HERO_Hook_Loop_Func001Func001C() ) then
-            set udg_abilitylevel=udg_hook_level[GetUnitUserData(udg_dummy_hook[udg_X])]
-            call RemoveLocation(udg_hook_start_location[udg_X])
-            set udg_hook_start_location[udg_X]=GetUnitLoc(udg_hook_caster[udg_X])
-            if ( Trig_HERO_Hook_Loop_Func001Func001Func003C() ) then
-                // SEND HOOK
-                if ( Trig_HERO_Hook_Loop_Func001Func001Func003Func002C() ) then
-                    set udg_hook_first[udg_X]=false
-                    call RemoveLocation(udg_hook_location[udg_X])
-                    set udg_hook_location[udg_X]=PolarProjectionBJ(udg_hook_start_location[udg_X], 65.00, udg_hook_degree[udg_X])
-                    call AddLightningLoc("LEAS", udg_hook_start_location[udg_X], udg_hook_location[udg_X])
-                    set udg_hook_lightning[udg_X]=GetLastCreatedLightningBJ()
-                else
-                    // Project first, then release the old handle: these used to leak
-                    // one location per slot per tick.
-                    set udg_temp_point=PolarProjectionBJ(udg_hook_location[udg_X], 65.00, udg_hook_degree[udg_X])
-                    call RemoveLocation(udg_hook_location[udg_X])
-                    set udg_hook_location[udg_X]=udg_temp_point
-                endif
-                call SetUnitPositionLocFacingBJ(udg_dummy_hook[udg_X], udg_hook_location[udg_X], udg_hook_degree[udg_X])
-                call MoveLightningLoc(udg_hook_lightning[udg_X], udg_hook_start_location[udg_X], udg_hook_location[udg_X])
-                if ( Trig_HERO_Hook_Loop_Func001Func001Func003Func005C() ) then
-                    // NO TARGET, ACTIVATE RETURN
-                    set udg_hook_send_active[udg_X]=false
-                    set udg_hook_return_active[udg_X]=true
-                    set udg_hook_target_aquired[udg_X]=false
-                else
-                    // TARGET FOUND , ACTIVATE RETURN
-                    set udg_hook_target_group[udg_X]=GetUnitsInRangeOfLocMatching(120.00, udg_hook_location[udg_X], Condition(function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func003002003))
-                    call ForGroupBJ(udg_hook_target_group[udg_X], function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func004A)
-                    if ( Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func005C() ) then
-                        set udg_hook_send_active[udg_X]=false
-                        set udg_hook_return_active[udg_X]=true
-                        set udg_hook_target_aquired[udg_X]=true
-                        set udg_hook_target[udg_X]=GroupPickRandomUnit(udg_hook_target_group[udg_X])
-                    else
-                        call DoNothing()
-                    endif
-                    call DestroyGroup(udg_hook_target_group[udg_X])
-                    set udg_hook_target_group[udg_X]=null
-                endif
-            else
-                call DoNothing()
-            endif
-            if ( Trig_HERO_Hook_Loop_Func001Func001Func004C() ) then
-                // RETURN HOOK
-                set udg_hook_degree[udg_X]=AngleBetweenPoints(udg_hook_start_location[udg_X], udg_hook_location[udg_X])
-                set udg_temp_point=PolarProjectionBJ(udg_hook_location[udg_X], - 40.00, udg_hook_degree[udg_X])
-                call RemoveLocation(udg_hook_location[udg_X])
-                set udg_hook_location[udg_X]=udg_temp_point
-                call SetUnitPositionLocFacingBJ(udg_dummy_hook[udg_X], udg_hook_location[udg_X], udg_hook_degree[udg_X])
-                call SetUnitPositionLocFacingBJ(udg_hook_target[udg_X], udg_hook_location[udg_X], udg_hook_degree[udg_X])
-                call MoveLightningLoc(udg_hook_lightning[udg_X], udg_hook_start_location[udg_X], udg_hook_location[udg_X])
-                if ( Trig_HERO_Hook_Loop_Func001Func001Func004Func007C() ) then
-                    // HOOK RETURNED
-                    if ( Trig_HERO_Hook_Loop_Func001Func001Func004Func007Func004C() ) then
-                        call UnitAddAbilityBJ('A0GX', udg_dummy_hook[udg_X])
-                        call SetUnitAbilityLevelSwapped('A0GX', udg_dummy_hook[udg_X], udg_abilitylevel)
-                        call IssueTargetOrderBJ(udg_dummy_hook[udg_X], "firebolt", udg_hook_target[udg_X])
-                    else
-                        call DoNothing()
-                    endif
-                    call Trig_HERO_Hook_Loop_Finish()
-                else
-                    call DoNothing()
-                endif
-            else
-                call DoNothing()
-            endif
-        else
-            call DoNothing()
-        endif
-        set udg_X=udg_X + 1
-    endloop
-    // Only park the loop once every slot is clear.
-    if ( not Trig_HERO_Hook_Loop_AnyActive() ) then
-        call DisableTrigger(GetTriggeringTrigger())
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_HERO_Hook_Loop_Actions.j
 
 function InitTrig_HERO_Hook_Loop takes nothing returns nothing
     set gg_trg_HERO_Hook_Loop=CreateTrigger()
@@ -49977,33 +47914,7 @@ function Trig_Warlock_Vengeance_Expire_Func022C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Warlock_Vengeance_Expire_Actions takes nothing returns nothing
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped('A080', udg_GST_Unit1)
-    set udg_vengaence_point[99]=GetUnitLoc(udg_GST_Unit1)
-    //                                                                              
-    set udg_vengaence_point[100]=GetRandomLocInRect(RectFromCenterSizeBJ(udg_vengaence_point[99], 500.00, 500.00))
-    call TerrainDeformationRippleBJ(1.25, false, udg_vengaence_point[100], 200.00, 300.00, 64, 0.50, 50.00)
-    //                                                                              
-    call AddSpecialEffectLocBJ(udg_vengaence_point[100], "Doodads\\Cinematic\\Lightningbolt\\Lightningbolt.mdl")
-    set udg_DDE_Duration=0.75
-    call TriggerExecute(gg_trg_DDE_Destroy_Last_Created_Effect)
-    //                                                                              
-    call CreateNUnitsAtLoc(1, 'dmmy', GetOwningPlayer(udg_GST_Unit1), udg_vengaence_point[100], bj_UNIT_FACING)
-    set udg_DummyNew=GetLastCreatedUnit()
-    call UnitApplyTimedLifeBJ(0.20, 'BTLF', udg_DummyNew)
-    call UnitAddAbilityBJ('A08F', udg_DummyNew)
-    call SetUnitAbilityLevelSwapped('A08F', udg_DummyNew, udg_abilitylevel)
-    call IssueImmediateOrderBJ(udg_DummyNew, "stomp")
-    //                                                                              
-    call RemoveLocation(udg_vengaence_point[99])
-    call RemoveLocation(udg_vengaence_point[100])
-    //                                                                              
-    set udg_Vengeance_Counter[GetUnitUserData(udg_GST_Unit1)]=( udg_Vengeance_Counter[GetUnitUserData(udg_GST_Unit1)] + 1 )
-    if ( Trig_Warlock_Vengeance_Expire_Func022C() ) then
-        call GST_DestroyTimer()
-    else
-    endif
-endfunction
+//! shared overnight-hero-spells/Trig_Warlock_Vengeance_Expire_Actions.j
 
 function InitTrig_Warlock_Vengeance_Expire takes nothing returns nothing
     set gg_trg_Warlock_Vengeance_Expire=CreateTrigger()
@@ -50108,15 +48019,7 @@ function Trig_Shock_Wooj_Damage_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Shock_Wooj_Damage_Actions takes nothing returns nothing
-    set udg_WooJ_Shock_Damage[1]=100.00
-    set udg_WooJ_Shock_Damage[2]=210.00
-    set udg_WooJ_Shock_Damage[3]=300.00
-    set udg_WooJ_Shock_Damage[4]=350.00
-    set udg_WooJ_Shock_Damage[5]=450.00
-    set udg_WooJ_Shock_Damage[6]=550.00
-    call UnitDamageTargetBJ(GetTriggerUnit(), GetSpellTargetUnit(), udg_WooJ_Shock_Damage[GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())], ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL)
-endfunction
+//! shared overnight-hero-spells/Trig_Shock_Wooj_Damage_Actions.j
 
 function InitTrig_Shock_Wooj_Damage takes nothing returns nothing
     set gg_trg_Shock_Wooj_Damage=CreateTrigger()
@@ -50983,12 +48886,7 @@ function Trig_ITEM_limits_Actions takes nothing returns nothing
     set owner=null
 endfunction
 
-function InitTrig_ITEM_limits takes nothing returns nothing
-    set gg_trg_ITEM_limits=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_limits, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_limits, Condition(function PBI_Allowed))
-    call TriggerAddAction(gg_trg_ITEM_limits, function Trig_ITEM_limits_Actions)
-endfunction
+//! shared item-trigger-item-limits/functions.j
 
 function Trig_ITEM_combo_limits_Func007Func003Func001Func003C takes nothing returns boolean
     if ( ( GetItemTypeId(UnitItemInSlotBJ(udg_temp_unit, udg_X)) == 'hval' ) ) then
@@ -51091,12 +48989,7 @@ function Trig_ITEM_combo_limits_Actions takes nothing returns nothing
     endif
 endfunction
 
-function InitTrig_ITEM_combo_limits takes nothing returns nothing
-    set gg_trg_ITEM_combo_limits=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_combo_limits, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_combo_limits, Condition(function PBI_Allowed))
-    call TriggerAddAction(gg_trg_ITEM_combo_limits, function Trig_ITEM_combo_limits_Actions)
-endfunction
+//! shared item-trigger-item-combo-limits/functions.j
 
 function Trig_ITEM_packhorse_pickup_Conditions takes nothing returns boolean
     if ( not ( GetUnitTypeId(GetTriggerUnit()) == 'hrdh' ) ) then
@@ -51263,13 +49156,7 @@ function Trig_ITEM_tomes_on_lv18_Actions takes nothing returns nothing
     endif
 endfunction
 
-function InitTrig_ITEM_tomes_on_lv18 takes nothing returns nothing
-    set gg_trg_ITEM_tomes_on_lv18=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_tomes_on_lv18, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_tomes_on_lv18, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_ITEM_tomes_on_lv18, Condition(function Trig_ITEM_tomes_on_lv18_Conditions))
-    call TriggerAddAction(gg_trg_ITEM_tomes_on_lv18, function Trig_ITEM_tomes_on_lv18_Actions)
-endfunction
+//! shared item-trigger-item-tomes-on-lv18/functions.j
 
 function Trig_ITEM_Null_Rod_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0I8' ) ) then
@@ -51733,13 +49620,7 @@ function Trig_ITEM_Rune_of_Inner_Fire_Actions takes nothing returns nothing
     call DestroyGroup(udg_temp_unitgroup)
 endfunction
 
-function InitTrig_ITEM_Rune_of_Inner_Fire takes nothing returns nothing
-    set gg_trg_ITEM_Rune_of_Inner_Fire=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_Rune_of_Inner_Fire, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_Rune_of_Inner_Fire, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_ITEM_Rune_of_Inner_Fire, Condition(function Trig_ITEM_Rune_of_Inner_Fire_Conditions))
-    call TriggerAddAction(gg_trg_ITEM_Rune_of_Inner_Fire, function Trig_ITEM_Rune_of_Inner_Fire_Actions)
-endfunction
+//! shared item-trigger-item-rune-of-inner-fire/functions.j
 
 function Trig_ITEM_Scroll_of_Illusion_Conditions takes nothing returns boolean
     if ( not ( GetSpellAbilityId() == 'A0D8' ) ) then
@@ -51875,13 +49756,7 @@ function Trig_ITEM_Interchange_pickup_Actions takes nothing returns nothing
     call BlzStartUnitAbilityCooldown(udg_casting_hero[udg_temp_playernumber], 'A0DA', TimerGetRemaining(udg_timer_interchange[udg_temp_playernumber]))
 endfunction
 
-function InitTrig_ITEM_Interchange_pickup takes nothing returns nothing
-    set gg_trg_ITEM_Interchange_pickup=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_ITEM_Interchange_pickup, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_ITEM_Interchange_pickup, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_ITEM_Interchange_pickup, Condition(function Trig_ITEM_Interchange_pickup_Conditions))
-    call TriggerAddAction(gg_trg_ITEM_Interchange_pickup, function Trig_ITEM_Interchange_pickup_Actions)
-endfunction
+//! shared item-trigger-item-interchange-pickup/functions.j
 
 function Trig_ITEM_Forked_Fury_NEW_Conditions takes nothing returns boolean
     if ( not ( IsUnitType(GetAttacker(), UNIT_TYPE_HERO) == true ) ) then
@@ -53526,13 +51401,7 @@ function Trig_miRaculix_Amulett_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_miRaculix_Amulett takes nothing returns nothing
-    set gg_trg_miRaculix_Amulett=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_miRaculix_Amulett, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_miRaculix_Amulett, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_miRaculix_Amulett, Condition(function Trig_miRaculix_Amulett_Conditions))
-    call TriggerAddAction(gg_trg_miRaculix_Amulett, function Trig_miRaculix_Amulett_Actions)
-endfunction
+//! shared item-trigger-miraculix-amulett/functions.j
 
 function Trig_Druids_Amulet_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02O') == true ) ) then
@@ -53568,13 +51437,7 @@ function Trig_Druids_Amulet_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Druids_Amulet takes nothing returns nothing
-    set gg_trg_Druids_Amulet=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Druids_Amulet, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Druids_Amulet, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Druids_Amulet, Condition(function Trig_Druids_Amulet_Conditions))
-    call TriggerAddAction(gg_trg_Druids_Amulet, function Trig_Druids_Amulet_Actions)
-endfunction
+//! shared item-trigger-druids-amulet/functions.j
 
 function Trig_Amulet_of_Clarity_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02X') == true ) ) then
@@ -53606,13 +51469,7 @@ function Trig_Amulet_of_Clarity_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Amulet_of_Clarity takes nothing returns nothing
-    set gg_trg_Amulet_of_Clarity=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_Clarity, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_Clarity, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Amulet_of_Clarity, Condition(function Trig_Amulet_of_Clarity_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_Clarity, function Trig_Amulet_of_Clarity_Actions)
-endfunction
+//! shared item-trigger-amulet-of-clarity/functions.j
 
 function Trig_Amulet_of_Vigor_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I03Z') == true ) ) then
@@ -53644,13 +51501,7 @@ function Trig_Amulet_of_Vigor_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Amulet_of_Vigor takes nothing returns nothing
-    set gg_trg_Amulet_of_Vigor=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_Vigor, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_Vigor, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Amulet_of_Vigor, Condition(function Trig_Amulet_of_Vigor_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_Vigor, function Trig_Amulet_of_Vigor_Actions)
-endfunction
+//! shared item-trigger-amulet-of-vigor/functions.j
 
 function Trig_Guardian_Shield_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02W') == true ) ) then
@@ -53682,13 +51533,7 @@ function Trig_Guardian_Shield_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Guardian_Shield takes nothing returns nothing
-    set gg_trg_Guardian_Shield=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Guardian_Shield, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Guardian_Shield, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Guardian_Shield, Condition(function Trig_Guardian_Shield_Conditions))
-    call TriggerAddAction(gg_trg_Guardian_Shield, function Trig_Guardian_Shield_Actions)
-endfunction
+//! shared item-trigger-guardian-shield/functions.j
 
 function Trig_Fist_of_the_Titans_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00B') == true ) ) then
@@ -53724,13 +51569,7 @@ function Trig_Fist_of_the_Titans_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Fist_of_the_Titans takes nothing returns nothing
-    set gg_trg_Fist_of_the_Titans=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Fist_of_the_Titans, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Fist_of_the_Titans, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Fist_of_the_Titans, Condition(function Trig_Fist_of_the_Titans_Conditions))
-    call TriggerAddAction(gg_trg_Fist_of_the_Titans, function Trig_Fist_of_the_Titans_Actions)
-endfunction
+//! shared item-trigger-fist-of-the-titans/functions.j
 
 function Trig_Natures_Blessing_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02L') == true ) ) then
@@ -53762,13 +51601,7 @@ function Trig_Natures_Blessing_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Natures_Blessing takes nothing returns nothing
-    set gg_trg_Natures_Blessing=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Natures_Blessing, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Natures_Blessing, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Natures_Blessing, Condition(function Trig_Natures_Blessing_Conditions))
-    call TriggerAddAction(gg_trg_Natures_Blessing, function Trig_Natures_Blessing_Actions)
-endfunction
+//! shared item-trigger-natures-blessing/functions.j
 
 function Trig_Ice_Claws_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00K') == true ) ) then
@@ -53804,13 +51637,7 @@ function Trig_Ice_Claws_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Ice_Claws takes nothing returns nothing
-    set gg_trg_Ice_Claws=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ice_Claws, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ice_Claws, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Ice_Claws, Condition(function Trig_Ice_Claws_Conditions))
-    call TriggerAddAction(gg_trg_Ice_Claws, function Trig_Ice_Claws_Actions)
-endfunction
+//! shared item-trigger-ice-claws/functions.j
 
 function Trig_Holy_Maiden_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00L') == true ) ) then
@@ -53846,13 +51673,7 @@ function Trig_Holy_Maiden_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Holy_Maiden takes nothing returns nothing
-    set gg_trg_Holy_Maiden=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Holy_Maiden, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Holy_Maiden, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Holy_Maiden, Condition(function Trig_Holy_Maiden_Conditions))
-    call TriggerAddAction(gg_trg_Holy_Maiden, function Trig_Holy_Maiden_Actions)
-endfunction
+//! shared item-trigger-holy-maiden/functions.j
 
 function Trig_LightSpeed_Shoes_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00M') == true ) ) then
@@ -53888,13 +51709,7 @@ function Trig_LightSpeed_Shoes_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_LightSpeed_Shoes takes nothing returns nothing
-    set gg_trg_LightSpeed_Shoes=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_LightSpeed_Shoes, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_LightSpeed_Shoes, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_LightSpeed_Shoes, Condition(function Trig_LightSpeed_Shoes_Conditions))
-    call TriggerAddAction(gg_trg_LightSpeed_Shoes, function Trig_LightSpeed_Shoes_Actions)
-endfunction
+//! shared item-trigger-lightspeed-shoes/functions.j
 
 function Trig_Night_Terror_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00Q') == true ) ) then
@@ -53930,13 +51745,7 @@ function Trig_Night_Terror_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Night_Terror takes nothing returns nothing
-    set gg_trg_Night_Terror=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Night_Terror, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Night_Terror, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Night_Terror, Condition(function Trig_Night_Terror_Conditions))
-    call TriggerAddAction(gg_trg_Night_Terror, function Trig_Night_Terror_Actions)
-endfunction
+//! shared item-trigger-night-terror/functions.j
 
 function Trig_Ninja_Cloak_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00P') == true ) ) then
@@ -53972,13 +51781,7 @@ function Trig_Ninja_Cloak_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Ninja_Cloak takes nothing returns nothing
-    set gg_trg_Ninja_Cloak=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ninja_Cloak, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ninja_Cloak, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Ninja_Cloak, Condition(function Trig_Ninja_Cloak_Conditions))
-    call TriggerAddAction(gg_trg_Ninja_Cloak, function Trig_Ninja_Cloak_Actions)
-endfunction
+//! shared item-trigger-ninja-cloak/functions.j
 
 function Trig_Ring_of_Superiority_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00O') == true ) ) then
@@ -54014,13 +51817,7 @@ function Trig_Ring_of_Superiority_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Ring_of_Superiority takes nothing returns nothing
-    set gg_trg_Ring_of_Superiority=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ring_of_Superiority, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ring_of_Superiority, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Ring_of_Superiority, Condition(function Trig_Ring_of_Superiority_Conditions))
-    call TriggerAddAction(gg_trg_Ring_of_Superiority, function Trig_Ring_of_Superiority_Actions)
-endfunction
+//! shared item-trigger-ring-of-superiority/functions.j
 
 function Trig_Scepter_of_the_Archmage_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00N') == true ) ) then
@@ -54056,13 +51853,7 @@ function Trig_Scepter_of_the_Archmage_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Scepter_of_the_Archmage takes nothing returns nothing
-    set gg_trg_Scepter_of_the_Archmage=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Scepter_of_the_Archmage, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Scepter_of_the_Archmage, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Scepter_of_the_Archmage, Condition(function Trig_Scepter_of_the_Archmage_Conditions))
-    call TriggerAddAction(gg_trg_Scepter_of_the_Archmage, function Trig_Scepter_of_the_Archmage_Actions)
-endfunction
+//! shared item-trigger-scepter-of-the-archmage/functions.j
 
 function Trig_Staff_of_Sanctuary_Func009C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00S') == true ) ) then
@@ -54098,13 +51889,7 @@ function Trig_Staff_of_Sanctuary_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Staff_of_Sanctuary takes nothing returns nothing
-    set gg_trg_Staff_of_Sanctuary=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Staff_of_Sanctuary, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Staff_of_Sanctuary, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Staff_of_Sanctuary, Condition(function Trig_Staff_of_Sanctuary_Conditions))
-    call TriggerAddAction(gg_trg_Staff_of_Sanctuary, function Trig_Staff_of_Sanctuary_Actions)
-endfunction
+//! shared item-trigger-staff-of-sanctuary/functions.j
 
 function Trig_Demogorgons_Scepter_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I01I') == true ) ) then
@@ -54136,13 +51921,7 @@ function Trig_Demogorgons_Scepter_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Demogorgons_Scepter takes nothing returns nothing
-    set gg_trg_Demogorgons_Scepter=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Demogorgons_Scepter, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Demogorgons_Scepter, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Demogorgons_Scepter, Condition(function Trig_Demogorgons_Scepter_Conditions))
-    call TriggerAddAction(gg_trg_Demogorgons_Scepter, function Trig_Demogorgons_Scepter_Actions)
-endfunction
+//! shared item-trigger-demogorgons-scepter/functions.j
 
 function Trig_Chaos_Cloak_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I01S') == true ) ) then
@@ -54174,13 +51953,7 @@ function Trig_Chaos_Cloak_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Chaos_Cloak takes nothing returns nothing
-    set gg_trg_Chaos_Cloak=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Chaos_Cloak, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Chaos_Cloak, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Chaos_Cloak, Condition(function Trig_Chaos_Cloak_Conditions))
-    call TriggerAddAction(gg_trg_Chaos_Cloak, function Trig_Chaos_Cloak_Actions)
-endfunction
+//! shared item-trigger-chaos-cloak/functions.j
 
 function Trig_Amulet_of_the_Wind_Func007C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'cnob') == true ) ) then
@@ -54208,13 +51981,7 @@ function Trig_Amulet_of_the_Wind_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Amulet_of_the_Wind takes nothing returns nothing
-    set gg_trg_Amulet_of_the_Wind=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_the_Wind, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_the_Wind, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Amulet_of_the_Wind, Condition(function Trig_Amulet_of_the_Wind_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_the_Wind, function Trig_Amulet_of_the_Wind_Actions)
-endfunction
+//! shared item-trigger-amulet-of-the-wind/functions.j
 
 function Trig_Forked_Fury_Func008C takes nothing returns boolean
     if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02U') == true ) ) then
@@ -54246,13 +52013,7 @@ function Trig_Forked_Fury_Actions takes nothing returns nothing
     call DestroyForce(udg_temp_playergroup)
 endfunction
 
-function InitTrig_Forked_Fury takes nothing returns nothing
-    set gg_trg_Forked_Fury=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Forked_Fury, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Forked_Fury, Condition(function PBI_Allowed))
-    call TriggerAddCondition(gg_trg_Forked_Fury, Condition(function Trig_Forked_Fury_Conditions))
-    call TriggerAddAction(gg_trg_Forked_Fury, function Trig_Forked_Fury_Actions)
-endfunction
+//! shared item-trigger-forked-fury/functions.j
 
 function Trig_Spawn_Unit_Is_Recycled_Actions takes nothing returns nothing
     // This Event runs whenever the Unit Indexer recycles a unit's custom value!
@@ -54329,7 +52090,7 @@ set udg_unit_att_base[3]=35
 set udg_unit_att_num_dice[3]=1
 set udg_unit_att_dice_sides[3]=4
 set udg_unit_att_CD[3]=1.2
-set udg_unit_bounty_base[3]=35
+set udg_unit_bounty_base[3]=38
 set udg_unit_bounty_num_dice[3]=1
 set udg_unit_bounty_dice_sides[3]=3
 set udg_unit_range[3]=655
@@ -54420,7 +52181,7 @@ set udg_unit_att_base[9]=34
 set udg_unit_att_num_dice[9]=1
 set udg_unit_att_dice_sides[9]=4
 set udg_unit_att_CD[9]=1.2
-set udg_unit_bounty_base[9]=35
+set udg_unit_bounty_base[9]=38
 set udg_unit_bounty_num_dice[9]=1
 set udg_unit_bounty_dice_sides[9]=3
 set udg_unit_range[9]=640
@@ -54536,14 +52297,14 @@ set udg_spawn_unit[17]='ugho'
 set udg_unit_HP[17]=750
 set udg_unit_armor_type[17]=2
 set udg_unit_armor[17]=2
-set udg_unit_att_base[17]=16
+set udg_unit_att_base[17]=18
 set udg_unit_att_num_dice[17]=2
 set udg_unit_att_dice_sides[17]=3
-set udg_unit_att_CD[17]=1.047619048
-set udg_unit_bounty_base[17]=34
+set udg_unit_att_CD[17]=0.9
+set udg_unit_bounty_base[17]=36
 set udg_unit_bounty_num_dice[17]=1
 set udg_unit_bounty_dice_sides[17]=3
-set udg_unit_range[17]=120
+set udg_unit_range[17]=125
 set udg_unit_level[17]=2
 
 // Milita
@@ -54554,7 +52315,7 @@ set udg_unit_armor[18]=0
 set udg_unit_att_base[18]=34
 set udg_unit_att_num_dice[18]=1
 set udg_unit_att_dice_sides[18]=3
-set udg_unit_att_CD[18]=1.222222222
+set udg_unit_att_CD[18]=1.1
 set udg_unit_bounty_base[18]=40
 set udg_unit_bounty_num_dice[18]=1
 set udg_unit_bounty_dice_sides[18]=2
@@ -54600,7 +52361,7 @@ set udg_unit_att_base[21]=23
 set udg_unit_att_num_dice[21]=3
 set udg_unit_att_dice_sides[21]=3
 set udg_unit_att_CD[21]=1.2
-set udg_unit_bounty_base[21]=36
+set udg_unit_bounty_base[21]=39
 set udg_unit_bounty_num_dice[21]=1
 set udg_unit_bounty_dice_sides[21]=3
 set udg_unit_range[21]=590
@@ -54630,7 +52391,7 @@ set udg_unit_att_base[23]=27
 set udg_unit_att_num_dice[23]=1
 set udg_unit_att_dice_sides[23]=4
 set udg_unit_att_CD[23]=1.2
-set udg_unit_bounty_base[23]=35
+set udg_unit_bounty_base[23]=38
 set udg_unit_bounty_num_dice[23]=1
 set udg_unit_bounty_dice_sides[23]=3
 set udg_unit_range[23]=110
@@ -54676,7 +52437,7 @@ set udg_unit_att_base[26]=23
 set udg_unit_att_num_dice[26]=3
 set udg_unit_att_dice_sides[26]=3
 set udg_unit_att_CD[26]=1.2
-set udg_unit_bounty_base[26]=36
+set udg_unit_bounty_base[26]=39
 set udg_unit_bounty_num_dice[26]=1
 set udg_unit_bounty_dice_sides[26]=3
 set udg_unit_range[26]=590
@@ -54691,7 +52452,7 @@ set udg_unit_att_base[27]=27
 set udg_unit_att_num_dice[27]=1
 set udg_unit_att_dice_sides[27]=4
 set udg_unit_att_CD[27]=1.2
-set udg_unit_bounty_base[27]=35
+set udg_unit_bounty_base[27]=38
 set udg_unit_bounty_num_dice[27]=1
 set udg_unit_bounty_dice_sides[27]=3
 set udg_unit_range[27]=110
@@ -54751,7 +52512,7 @@ set udg_unit_att_base[31]=35
 set udg_unit_att_num_dice[31]=1
 set udg_unit_att_dice_sides[31]=4
 set udg_unit_att_CD[31]=1.2
-set udg_unit_bounty_base[31]=35
+set udg_unit_bounty_base[31]=38
 set udg_unit_bounty_num_dice[31]=1
 set udg_unit_bounty_dice_sides[31]=3
 set udg_unit_range[31]=655
@@ -54781,7 +52542,7 @@ set udg_unit_att_base[33]=101
 set udg_unit_att_num_dice[33]=1
 set udg_unit_att_dice_sides[33]=2
 set udg_unit_att_CD[33]=1
-set udg_unit_bounty_base[33]=105
+set udg_unit_bounty_base[33]=108
 set udg_unit_bounty_num_dice[33]=2
 set udg_unit_bounty_dice_sides[33]=6
 set udg_unit_range[33]=500
@@ -54871,7 +52632,7 @@ set udg_unit_att_base[39]=34
 set udg_unit_att_num_dice[39]=1
 set udg_unit_att_dice_sides[39]=4
 set udg_unit_att_CD[39]=1.2
-set udg_unit_bounty_base[39]=35
+set udg_unit_bounty_base[39]=38
 set udg_unit_bounty_num_dice[39]=1
 set udg_unit_bounty_dice_sides[39]=3
 set udg_unit_range[39]=640
@@ -54942,14 +52703,14 @@ set udg_spawn_unit[44]='ugho'
 set udg_unit_HP[44]=750
 set udg_unit_armor_type[44]=2
 set udg_unit_armor[44]=2
-set udg_unit_att_base[44]=16
+set udg_unit_att_base[44]=18
 set udg_unit_att_num_dice[44]=2
 set udg_unit_att_dice_sides[44]=3
-set udg_unit_att_CD[44]=1.047619048
-set udg_unit_bounty_base[44]=34
+set udg_unit_att_CD[44]=0.9
+set udg_unit_bounty_base[44]=36
 set udg_unit_bounty_num_dice[44]=1
 set udg_unit_bounty_dice_sides[44]=3
-set udg_unit_range[44]=120
+set udg_unit_range[44]=125
 set udg_unit_level[44]=2
 
 // [45] Skeletal Mage (from 19)
@@ -55005,7 +52766,7 @@ set udg_unit_armor[48]=0
 set udg_unit_att_base[48]=34
 set udg_unit_att_num_dice[48]=1
 set udg_unit_att_dice_sides[48]=3
-set udg_unit_att_CD[48]=1.222222222
+set udg_unit_att_CD[48]=1.1
 set udg_unit_bounty_base[48]=40
 set udg_unit_bounty_num_dice[48]=1
 set udg_unit_bounty_dice_sides[48]=2
@@ -55280,6 +53041,9 @@ function Trig_eight_Func001Func001Func001Func019Func001Func005C takes nothing re
 endfunction
 
 function Trig_eight_Func001Func001Func001Func019Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -55319,6 +53083,9 @@ function Trig_eight_Func001Func001Func001Func019Func005C takes nothing returns b
 endfunction
 
 function Trig_eight_Func001Func001Func001Func019C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -55352,6 +53119,9 @@ function Trig_eight_Func001Func001Func001Func020Func005C takes nothing returns b
 endfunction
 
 function Trig_eight_Func001Func001Func001Func020C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -55454,6 +53224,9 @@ function Trig_eight_Func001Func002Func001Func018Func001Func005C takes nothing re
 endfunction
 
 function Trig_eight_Func001Func002Func001Func018Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -55505,6 +53278,9 @@ function Trig_eight_Func001Func002Func001Func018Func005C takes nothing returns b
 endfunction
 
 function Trig_eight_Func001Func002Func001Func018C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -55544,6 +53320,9 @@ function Trig_eight_Func001Func002Func001Func019Func005C takes nothing returns b
 endfunction
 
 function Trig_eight_Func001Func002Func001Func019C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -55890,6 +53669,9 @@ function Trig_eight_mass_bonus_Func007Func003Func010Func001Func005C takes nothin
 endfunction
 
 function Trig_eight_mass_bonus_Func007Func003Func010Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -55929,6 +53711,9 @@ function Trig_eight_mass_bonus_Func007Func003Func010Func005C takes nothing retur
 endfunction
 
 function Trig_eight_mass_bonus_Func007Func003Func010C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -55962,6 +53747,9 @@ function Trig_eight_mass_bonus_Func007Func003Func019Func005C takes nothing retur
 endfunction
 
 function Trig_eight_mass_bonus_Func007Func003Func019C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56067,6 +53855,9 @@ function Trig_eight_mass_bonus_Func008Func001Func018Func001Func005C takes nothin
 endfunction
 
 function Trig_eight_mass_bonus_Func008Func001Func018Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56118,6 +53909,9 @@ function Trig_eight_mass_bonus_Func008Func001Func018Func005C takes nothing retur
 endfunction
 
 function Trig_eight_mass_bonus_Func008Func001Func018C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56157,6 +53951,9 @@ function Trig_eight_mass_bonus_Func008Func001Func019Func005C takes nothing retur
 endfunction
 
 function Trig_eight_mass_bonus_Func008Func001Func019C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56291,6 +54088,9 @@ function Trig_five_Func001Func001Func001Func020Func001Func005C takes nothing ret
 endfunction
 
 function Trig_five_Func001Func001Func001Func020Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56330,6 +54130,9 @@ function Trig_five_Func001Func001Func001Func020Func005C takes nothing returns bo
 endfunction
 
 function Trig_five_Func001Func001Func001Func020C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56363,6 +54166,9 @@ function Trig_five_Func001Func001Func001Func021Func005C takes nothing returns bo
 endfunction
 
 function Trig_five_Func001Func001Func001Func021C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56426,6 +54232,9 @@ function Trig_five_Func001Func002Func001Func020Func001Func005C takes nothing ret
 endfunction
 
 function Trig_five_Func001Func002Func001Func020Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56465,6 +54274,9 @@ function Trig_five_Func001Func002Func001Func020Func005C takes nothing returns bo
 endfunction
 
 function Trig_five_Func001Func002Func001Func020C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56501,6 +54313,9 @@ function Trig_five_Func001Func002Func001Func021Func005C takes nothing returns bo
 endfunction
 
 function Trig_five_Func001Func002Func001Func021C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56758,6 +54573,9 @@ function Trig_ten_Func001Func001Func001Func019Func001Func005C takes nothing retu
 endfunction
 
 function Trig_ten_Func001Func001Func001Func019Func001C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56803,6 +54621,9 @@ function Trig_ten_Func001Func001Func001Func019Func005C takes nothing returns boo
 endfunction
 
 function Trig_ten_Func001Func001Func001Func019C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56836,6 +54657,9 @@ function Trig_ten_Func001Func001Func001Func020Func005C takes nothing returns boo
 endfunction
 
 function Trig_ten_Func001Func001Func001Func020C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -56853,6 +54677,9 @@ function Trig_ten_Func001Func001Func001Func021Func003C takes nothing returns boo
 endfunction
 
 function Trig_ten_Func001Func001Func001Func021C takes nothing returns boolean
+    if not FF_RacialTier(udg_X_base) then
+        return false
+    endif
     if ( not ( GetPlayerTechCountSimple('R00O', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
         return false
     endif
@@ -58938,12 +56765,6 @@ function FF_Editor_InitTriggers takes nothing returns nothing
     call InitTrig_Pounce_Loop()
     call InitTrig_Staff_of_the_River()
     call InitTrig_Staff_of_the_River_OnHit()
-    call InitTrig_Akama_Shadow_Clone_Cast()
-    call InitTrig_Akama_Shadow_Clone_Loop()
-    call InitTrig_Akama_Shadow_Clone_Mimic_Start()
-    call InitTrig_Akama_Shadow_Clone_Mimic_Stop()
-    call InitTrig_Akama_Shadow_Clone_Akama_Dies()
-    call InitTrig_Akama_Shadow_Clone_Destroy_Clone()
     call InitTrig_Akama_Learn_Blink()
     call InitTrig_Akama_Blink_Start()
     call InitTrig_Akama_Blink_Return()
@@ -59183,6 +57004,8 @@ function FF_Editor_InitTriggers takes nothing returns nothing
     call InitTrig_player_destroyed()
     call InitTrig_Visibility()
     call InitTrig_END()
+    call InitAkamaDrain()
+    call AKV_Init()
 endfunction
 
 function FF_Editor_RunInitialization takes nothing returns nothing
@@ -60242,436 +58065,7 @@ function DPS_Init takes nothing returns nothing
     set t = null
 endfunction
 
-function FF_CompactHeroTooltips_Init takes nothing returns nothing
-    call BlzSetAbilityTooltip('A0DL', "Time Warp [|cffffcc00Z|r] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('A0DL', "Mark enemies in the orb's path. On arrival, it deals |cffff897985|r damage and stuns marked enemies for 0.5s.", 0)
-    call BlzSetAbilityResearchTooltip('A0DL', "Learn Time Warp [|cffffcc00Q|r] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('A0DL', "Requires hero level 1|nMark enemies in the orb's path. On arrival, it deals |cffff897985|r damage and stuns marked enemies for 0.5s.", 0)
-    call BlzSetAbilityTooltip('A0DL', "Time Warp [|cffffcc00Z|r] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('A0DL', "Mark enemies in the orb's path. On arrival, it deals |cffff8979120|r damage and stuns marked enemies for 0.75s.", 1)
-    call BlzSetAbilityResearchTooltip('A0DL', "Learn Time Warp [|cffffcc00Q|r] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('A0DL', "Requires hero level 4|nMark enemies in the orb's path. On arrival, it deals |cffff8979120|r damage and stuns marked enemies for 0.75s.", 1)
-    call BlzSetAbilityTooltip('A0DL', "Time Warp [|cffffcc00Z|r] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('A0DL', "Mark enemies in the orb's path. On arrival, it deals |cffff8979190|r damage and stuns marked enemies for 1s.", 2)
-    call BlzSetAbilityResearchTooltip('A0DL', "Learn Time Warp [|cffffcc00Q|r] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('A0DL', "Requires hero level 7|nMark enemies in the orb's path. On arrival, it deals |cffff8979190|r damage and stuns marked enemies for 1s.", 2)
-    call BlzSetAbilityTooltip('A0DL', "Time Warp [|cffffcc00Z|r] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('A0DL', "Mark enemies in the orb's path. On arrival, it deals |cffff8979285|r damage and stuns marked enemies for 1.25s.", 3)
-    call BlzSetAbilityResearchTooltip('A0DL', "Learn Time Warp [|cffffcc00Q|r] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('A0DL', "Requires hero level 10|nMark enemies in the orb's path. On arrival, it deals |cffff8979285|r damage and stuns marked enemies for 1.25s.", 3)
-    call BlzSetAbilityTooltip('A0DL', "Time Warp [|cffffcc00Z|r] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('A0DL', "Mark enemies in the orb's path. On arrival, it deals |cffff8979375|r damage and stuns marked enemies for 1.5s.", 4)
-    call BlzSetAbilityResearchTooltip('A0DL', "Learn Time Warp [|cffffcc00Q|r] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('A0DL', "Requires hero level 13|nMark enemies in the orb's path. On arrival, it deals |cffff8979375|r damage and stuns marked enemies for 1.5s.", 4)
-    call BlzSetAbilityTooltip('A0DL', "Time Warp [|cffffcc00Z|r] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('A0DL', "Mark enemies in the orb's path. On arrival, it deals |cffff8979575|r damage and stuns marked enemies for 1.75s.", 5)
-    call BlzSetAbilityResearchTooltip('A0DL', "Learn Time Warp [|cffffcc00Q|r] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('A0DL', "Requires hero level 16|nMark enemies in the orb's path. On arrival, it deals |cffff8979575|r damage and stuns marked enemies for 1.75s.", 5)
-    call BlzSetAbilityTooltip('AOz1', "Felbolt [Z] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AOz1', "Send the orb through enemies, dealing |cffff897960|r damage and slowing them by 25% for 2s.", 0)
-    call BlzSetAbilityResearchTooltip('AOz1', "Learn Felbolt [Q] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AOz1', "Requires hero level 1|nSend the orb through enemies, dealing |cffff897960|r damage and slowing them by 25% for 2s.", 0)
-    call BlzSetAbilityTooltip('AOz1', "Felbolt [Z] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('AOz1', "Send the orb through enemies, dealing |cffff897990|r damage and slowing them by 25% for 2s.", 1)
-    call BlzSetAbilityResearchTooltip('AOz1', "Learn Felbolt [Q] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AOz1', "Requires hero level 4|nSend the orb through enemies, dealing |cffff897990|r damage and slowing them by 25% for 2s.", 1)
-    call BlzSetAbilityTooltip('AOz1', "Felbolt [Z] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('AOz1', "Send the orb through enemies, dealing |cffff8979120|r damage and slowing them by 25% for 2s.", 2)
-    call BlzSetAbilityResearchTooltip('AOz1', "Learn Felbolt [Q] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AOz1', "Requires hero level 7|nSend the orb through enemies, dealing |cffff8979120|r damage and slowing them by 25% for 2s.", 2)
-    call BlzSetAbilityTooltip('AOz1', "Felbolt [Z] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('AOz1', "Send the orb through enemies, dealing |cffff8979160|r damage and slowing them by 25% for 2s.", 3)
-    call BlzSetAbilityResearchTooltip('AOz1', "Learn Felbolt [Q] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('AOz1', "Requires hero level 10|nSend the orb through enemies, dealing |cffff8979160|r damage and slowing them by 25% for 2s.", 3)
-    call BlzSetAbilityTooltip('AOz1', "Felbolt [Z] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('AOz1', "Send the orb through enemies, dealing |cffff8979200|r damage and slowing them by 25% for 2s.", 4)
-    call BlzSetAbilityResearchTooltip('AOz1', "Learn Felbolt [Q] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('AOz1', "Requires hero level 13|nSend the orb through enemies, dealing |cffff8979200|r damage and slowing them by 25% for 2s.", 4)
-    call BlzSetAbilityTooltip('AOz1', "Felbolt [Z] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('AOz1', "Send the orb through enemies, dealing |cffff8979225|r damage and slowing them by 25% for 2s.", 5)
-    call BlzSetAbilityResearchTooltip('AOz1', "Learn Felbolt [Q] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('AOz1', "Requires hero level 16|nSend the orb through enemies, dealing |cffff8979225|r damage and slowing them by 25% for 2s.", 5)
-    call BlzSetAbilityTooltip('AOz2', "Felfire Pulse [X] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AOz2', "Pulse from the orb, dealing |cffff897975|r damage and slowing nearby enemies by 25% for 2s.", 0)
-    call BlzSetAbilityResearchTooltip('AOz2', "Learn Felfire Pulse [W] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AOz2', "Requires hero level 1|nPulse from the orb, dealing |cffff897975|r damage and slowing nearby enemies by 25% for 2s.", 0)
-    call BlzSetAbilityTooltip('AOz2', "Felfire Pulse [X] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('AOz2', "Pulse from the orb, dealing |cffff8979100|r damage and slowing nearby enemies by 25% for 2s.", 1)
-    call BlzSetAbilityResearchTooltip('AOz2', "Learn Felfire Pulse [W] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AOz2', "Requires hero level 4|nPulse from the orb, dealing |cffff8979100|r damage and slowing nearby enemies by 25% for 2s.", 1)
-    call BlzSetAbilityTooltip('AOz2', "Felfire Pulse [X] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('AOz2', "Pulse from the orb, dealing |cffff8979125|r damage and slowing nearby enemies by 25% for 2s.", 2)
-    call BlzSetAbilityResearchTooltip('AOz2', "Learn Felfire Pulse [W] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AOz2', "Requires hero level 7|nPulse from the orb, dealing |cffff8979125|r damage and slowing nearby enemies by 25% for 2s.", 2)
-    call BlzSetAbilityTooltip('AOz2', "Felfire Pulse [X] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('AOz2', "Pulse from the orb, dealing |cffff8979185|r damage and slowing nearby enemies by 25% for 2s.", 3)
-    call BlzSetAbilityResearchTooltip('AOz2', "Learn Felfire Pulse [W] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('AOz2', "Requires hero level 10|nPulse from the orb, dealing |cffff8979185|r damage and slowing nearby enemies by 25% for 2s.", 3)
-    call BlzSetAbilityTooltip('AOz2', "Felfire Pulse [X] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('AOz2', "Pulse from the orb, dealing |cffff8979225|r damage and slowing nearby enemies by 25% for 2s.", 4)
-    call BlzSetAbilityResearchTooltip('AOz2', "Learn Felfire Pulse [W] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('AOz2', "Requires hero level 13|nPulse from the orb, dealing |cffff8979225|r damage and slowing nearby enemies by 25% for 2s.", 4)
-    call BlzSetAbilityTooltip('AOz2', "Felfire Pulse [X] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('AOz2', "Pulse from the orb, dealing |cffff8979500|r damage and slowing nearby enemies by 25% for 2s.", 5)
-    call BlzSetAbilityResearchTooltip('AOz2', "Learn Felfire Pulse [W] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('AOz2', "Requires hero level 16|nPulse from the orb, dealing |cffff8979500|r damage and slowing nearby enemies by 25% for 2s.", 5)
-    call BlzSetAbilityTooltip('AOz3', "Soul Pact [C] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AOz3', "Send the orb to an ally. It deals |cffff897930|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d100|r and grants movement speed.", 0)
-    call BlzSetAbilityResearchTooltip('AOz3', "Learn Soul Pact [E] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AOz3', "Requires hero level 1|nSend the orb to an ally. It deals |cffff897930|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d100|r and grants movement speed.", 0)
-    call BlzSetAbilityTooltip('AOz3', "Soul Pact [C] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('AOz3', "Send the orb to an ally. It deals |cffff897950|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d150|r and grants movement speed.", 1)
-    call BlzSetAbilityResearchTooltip('AOz3', "Learn Soul Pact [E] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AOz3', "Requires hero level 4|nSend the orb to an ally. It deals |cffff897950|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d150|r and grants movement speed.", 1)
-    call BlzSetAbilityTooltip('AOz3', "Soul Pact [C] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('AOz3', "Send the orb to an ally. It deals |cffff897975|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d200|r and grants movement speed.", 2)
-    call BlzSetAbilityResearchTooltip('AOz3', "Learn Soul Pact [E] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AOz3', "Requires hero level 7|nSend the orb to an ally. It deals |cffff897975|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d200|r and grants movement speed.", 2)
-    call BlzSetAbilityTooltip('AOz3', "Soul Pact [C] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('AOz3', "Send the orb to an ally. It deals |cffff8979100|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d250|r and grants movement speed.", 3)
-    call BlzSetAbilityResearchTooltip('AOz3', "Learn Soul Pact [E] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('AOz3', "Requires hero level 10|nSend the orb to an ally. It deals |cffff8979100|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d250|r and grants movement speed.", 3)
-    call BlzSetAbilityTooltip('AOz3', "Soul Pact [C] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('AOz3', "Send the orb to an ally. It deals |cffff8979125|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d300|r and grants movement speed.", 4)
-    call BlzSetAbilityResearchTooltip('AOz3', "Learn Soul Pact [E] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('AOz3', "Requires hero level 13|nSend the orb to an ally. It deals |cffff8979125|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d300|r and grants movement speed.", 4)
-    call BlzSetAbilityTooltip('AOz3', "Soul Pact [C] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('AOz3', "Send the orb to an ally. It deals |cffff8979150|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d400|r and grants movement speed.", 5)
-    call BlzSetAbilityResearchTooltip('AOz3', "Learn Soul Pact [E] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('AOz3', "Requires hero level 16|nSend the orb to an ally. It deals |cffff8979150|r damage and slows enemies it crosses, then heals nearby allies for |cff86e99d400|r and grants movement speed.", 5)
-    call BlzSetAbilityTooltip('AOz4', "Nether Vortex [V] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AOz4', "After 0.5s, pull nearby ground enemies toward the orb for |cffff8979200|r damage. Excludes buildings and immune enemies.", 0)
-    call BlzSetAbilityResearchTooltip('AOz4', "Learn Nether Vortex [R] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AOz4', "Requires hero level 6|nAfter 0.5s, pull nearby ground enemies toward the orb for |cffff8979200|r damage. Excludes buildings and immune enemies.", 0)
-    call BlzSetAbilityTooltip('AOz4', "Nether Vortex [V] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('AOz4', "After 0.5s, pull nearby ground enemies toward the orb for |cffff8979275|r damage. Excludes buildings and immune enemies.", 1)
-    call BlzSetAbilityResearchTooltip('AOz4', "Learn Nether Vortex [R] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AOz4', "Requires hero level 11|nAfter 0.5s, pull nearby ground enemies toward the orb for |cffff8979275|r damage. Excludes buildings and immune enemies.", 1)
-    call BlzSetAbilityTooltip('AOz4', "Nether Vortex [V] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('AOz4', "After 0.5s, pull nearby ground enemies toward the orb for |cffff8979400|r damage. Excludes buildings and immune enemies.", 2)
-    call BlzSetAbilityResearchTooltip('AOz4', "Learn Nether Vortex [R] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AOz4', "Requires hero level 16|nAfter 0.5s, pull nearby ground enemies toward the orb for |cffff8979400|r damage. Excludes buildings and immune enemies.", 2)
-    call BlzSetAbilityTooltip('AGr1', "Barrel Roll [|cffffcc00Z|r] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AGr1', "Roll a barrel that explodes for |cffff897980|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 0)
-    call BlzSetAbilityResearchTooltip('AGr1', "Learn Barrel Roll [|cffffcc00Q|r] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AGr1', "Requires hero level 1|nRoll a barrel that explodes for |cffff897980|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 0)
-    call BlzSetAbilityTooltip('AGr1', "Barrel Roll [|cffffcc00Z|r] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('AGr1', "Roll a barrel that explodes for |cffff8979120|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 1)
-    call BlzSetAbilityResearchTooltip('AGr1', "Learn Barrel Roll [|cffffcc00Q|r] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AGr1', "Requires hero level 4|nRoll a barrel that explodes for |cffff8979120|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 1)
-    call BlzSetAbilityTooltip('AGr1', "Barrel Roll [|cffffcc00Z|r] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('AGr1', "Roll a barrel that explodes for |cffff8979180|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 2)
-    call BlzSetAbilityResearchTooltip('AGr1', "Learn Barrel Roll [|cffffcc00Q|r] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AGr1', "Requires hero level 7|nRoll a barrel that explodes for |cffff8979180|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 2)
-    call BlzSetAbilityTooltip('AGr1', "Barrel Roll [|cffffcc00Z|r] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('AGr1', "Roll a barrel that explodes for |cffff8979240|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 3)
-    call BlzSetAbilityResearchTooltip('AGr1', "Learn Barrel Roll [|cffffcc00Q|r] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('AGr1', "Requires hero level 10|nRoll a barrel that explodes for |cffff8979240|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 3)
-    call BlzSetAbilityTooltip('AGr1', "Barrel Roll [|cffffcc00Z|r] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('AGr1', "Roll a barrel that explodes for |cffff8979300|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 4)
-    call BlzSetAbilityResearchTooltip('AGr1', "Learn Barrel Roll [|cffffcc00Q|r] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('AGr1', "Requires hero level 13|nRoll a barrel that explodes for |cffff8979300|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 4)
-    call BlzSetAbilityTooltip('AGr1', "Barrel Roll [|cffffcc00Z|r] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('AGr1', "Roll a barrel that explodes for |cffff8979550|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 5)
-    call BlzSetAbilityResearchTooltip('AGr1', "Learn Barrel Roll [|cffffcc00Q|r] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('AGr1', "Requires hero level 16|nRoll a barrel that explodes for |cffff8979550|r damage, slowing enemies by 25% for 2s. Recast after landing to detonate early.", 5)
-    call BlzSetAbilityTooltip('AGr2', "Drunken Fortitude [|cffffcc00X|r] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AGr2', "For 5s, gain 5 armor, reduce incoming spell damage by 10% and recover |cff86e99d20|r HP per second.", 0)
-    call BlzSetAbilityResearchTooltip('AGr2', "Learn Drunken Fortitude [|cffffcc00W|r] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AGr2', "Requires hero level 1|nFor 5s, gain 5 armor, reduce incoming spell damage by 10% and recover |cff86e99d20|r HP per second.", 0)
-    call BlzSetAbilityTooltip('AGr2', "Drunken Fortitude [|cffffcc00X|r] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('AGr2', "For 5s, gain 7 armor, reduce incoming spell damage by 15% and recover |cff86e99d30|r HP per second.", 1)
-    call BlzSetAbilityResearchTooltip('AGr2', "Learn Drunken Fortitude [|cffffcc00W|r] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AGr2', "Requires hero level 4|nFor 5s, gain 7 armor, reduce incoming spell damage by 15% and recover |cff86e99d30|r HP per second.", 1)
-    call BlzSetAbilityTooltip('AGr2', "Drunken Fortitude [|cffffcc00X|r] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('AGr2', "For 5s, gain 9 armor, reduce incoming spell damage by 20% and recover |cff86e99d40|r HP per second.", 2)
-    call BlzSetAbilityResearchTooltip('AGr2', "Learn Drunken Fortitude [|cffffcc00W|r] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AGr2', "Requires hero level 7|nFor 5s, gain 9 armor, reduce incoming spell damage by 20% and recover |cff86e99d40|r HP per second.", 2)
-    call BlzSetAbilityTooltip('AGr2', "Drunken Fortitude [|cffffcc00X|r] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('AGr2', "For 5s, gain 11 armor, reduce incoming spell damage by 25% and recover |cff86e99d50|r HP per second.", 3)
-    call BlzSetAbilityResearchTooltip('AGr2', "Learn Drunken Fortitude [|cffffcc00W|r] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('AGr2', "Requires hero level 10|nFor 5s, gain 11 armor, reduce incoming spell damage by 25% and recover |cff86e99d50|r HP per second.", 3)
-    call BlzSetAbilityTooltip('AGr2', "Drunken Fortitude [|cffffcc00X|r] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('AGr2', "For 5s, gain 13 armor, reduce incoming spell damage by 30% and recover |cff86e99d60|r HP per second.", 4)
-    call BlzSetAbilityResearchTooltip('AGr2', "Learn Drunken Fortitude [|cffffcc00W|r] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('AGr2', "Requires hero level 13|nFor 5s, gain 13 armor, reduce incoming spell damage by 30% and recover |cff86e99d60|r HP per second.", 4)
-    call BlzSetAbilityTooltip('AGr2', "Drunken Fortitude [|cffffcc00X|r] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('AGr2', "For 5s, gain 15 armor, reduce incoming spell damage by 35% and recover |cff86e99d70|r HP per second.", 5)
-    call BlzSetAbilityResearchTooltip('AGr2', "Learn Drunken Fortitude [|cffffcc00W|r] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('AGr2', "Requires hero level 16|nFor 5s, gain 15 armor, reduce incoming spell damage by 35% and recover |cff86e99d70|r HP per second.", 5)
-    call BlzSetAbilityTooltip('AGr3', "Body Slam [|cffffcc00C|r] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AGr3', "Charge forward. On impact, deal |cffff897975|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 0)
-    call BlzSetAbilityResearchTooltip('AGr3', "Learn Body Slam [|cffffcc00E|r] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AGr3', "Requires hero level 1|nCharge forward. On impact, deal |cffff897975|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 0)
-    call BlzSetAbilityTooltip('AGr3', "Body Slam [|cffffcc00C|r] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('AGr3', "Charge forward. On impact, deal |cffff8979100|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 1)
-    call BlzSetAbilityResearchTooltip('AGr3', "Learn Body Slam [|cffffcc00E|r] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AGr3', "Requires hero level 4|nCharge forward. On impact, deal |cffff8979100|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 1)
-    call BlzSetAbilityTooltip('AGr3', "Body Slam [|cffffcc00C|r] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('AGr3', "Charge forward. On impact, deal |cffff8979125|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 2)
-    call BlzSetAbilityResearchTooltip('AGr3', "Learn Body Slam [|cffffcc00E|r] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AGr3', "Requires hero level 7|nCharge forward. On impact, deal |cffff8979125|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 2)
-    call BlzSetAbilityTooltip('AGr3', "Body Slam [|cffffcc00C|r] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('AGr3', "Charge forward. On impact, deal |cffff8979175|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 3)
-    call BlzSetAbilityResearchTooltip('AGr3', "Learn Body Slam [|cffffcc00E|r] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('AGr3', "Requires hero level 10|nCharge forward. On impact, deal |cffff8979175|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 3)
-    call BlzSetAbilityTooltip('AGr3', "Body Slam [|cffffcc00C|r] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('AGr3', "Charge forward. On impact, deal |cffff8979200|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 4)
-    call BlzSetAbilityResearchTooltip('AGr3', "Learn Body Slam [|cffffcc00E|r] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('AGr3', "Requires hero level 13|nCharge forward. On impact, deal |cffff8979200|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 4)
-    call BlzSetAbilityTooltip('AGr3', "Body Slam [|cffffcc00C|r] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('AGr3', "Charge forward. On impact, deal |cffff8979225|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 5)
-    call BlzSetAbilityResearchTooltip('AGr3', "Learn Body Slam [|cffffcc00E|r] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('AGr3', "Requires hero level 16|nCharge forward. On impact, deal |cffff8979225|r damage and stun ground enemies for 0.6s. Blocked terrain stops the charge.", 5)
-    call BlzSetAbilityTooltip('AGr4', "Explosive Cask [|cffffcc00V|r] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AGr4', "Throw a cask that knocks ground enemies back, deals |cffff8979200|r damage and stuns for 0.6s.", 0)
-    call BlzSetAbilityResearchTooltip('AGr4', "Learn Explosive Cask [|cffffcc00R|r] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AGr4', "Requires hero level 6|nThrow a cask that knocks ground enemies back, deals |cffff8979200|r damage and stuns for 0.6s.", 0)
-    call BlzSetAbilityTooltip('AGr4', "Explosive Cask [|cffffcc00V|r] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('AGr4', "Throw a cask that knocks ground enemies back, deals |cffff8979300|r damage and stuns for 0.6s.", 1)
-    call BlzSetAbilityResearchTooltip('AGr4', "Learn Explosive Cask [|cffffcc00R|r] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AGr4', "Requires hero level 11|nThrow a cask that knocks ground enemies back, deals |cffff8979300|r damage and stuns for 0.6s.", 1)
-    call BlzSetAbilityTooltip('AGr4', "Explosive Cask [|cffffcc00V|r] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('AGr4', "Throw a cask that knocks ground enemies back, deals |cffff8979400|r damage and stuns for 0.6s.", 2)
-    call BlzSetAbilityResearchTooltip('AGr4', "Learn Explosive Cask [|cffffcc00R|r] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AGr4', "Requires hero level 16|nThrow a cask that knocks ground enemies back, deals |cffff8979400|r damage and stuns for 0.6s.", 2)
-    call BlzSetAbilityTooltip('AGr8', "Detonate Barrel [|cffffcc00Z|r] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AGr8', "Detonate your landed barrel now.", 0)
-    call BlzSetAbilityResearchTooltip('AGr8', "Learn Detonate Barrel - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AGr8', "Detonate your landed barrel now.", 0)
-    call BlzSetAbilityTooltip('AZd1', "Guardian Shield [|cffffcc00V|r] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AZd1', "For 10s, nearby allies gain |cff86e99d50|r HP and 15 mana each second. Enemies are slowed, lose mana and take |cffff897950|r damage. Pulses have a 25% chance to double.", 0)
-    call BlzSetAbilityResearchTooltip('AZd1', "Learn Guardian Shield [|cffffcc00R|r] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AZd1', "Requires hero level 6|nFor 10s, nearby allies gain |cff86e99d50|r HP and 15 mana each second. Enemies are slowed, lose mana and take |cffff897950|r damage. Pulses have a 25% chance to double.", 0)
-    call BlzSetAbilityTooltip('AZd1', "Guardian Shield [|cffffcc00V|r] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('AZd1', "For 12s, nearby allies gain |cff86e99d75|r HP and 15 mana each second. Enemies are slowed, lose mana and take |cffff897975|r damage. Pulses have a 25% chance to double.", 1)
-    call BlzSetAbilityResearchTooltip('AZd1', "Learn Guardian Shield [|cffffcc00R|r] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AZd1', "Requires hero level 11|nFor 12s, nearby allies gain |cff86e99d75|r HP and 15 mana each second. Enemies are slowed, lose mana and take |cffff897975|r damage. Pulses have a 25% chance to double.", 1)
-    call BlzSetAbilityTooltip('AZd1', "Guardian Shield [|cffffcc00V|r] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('AZd1', "For 15s, nearby allies gain |cff86e99d100|r HP and 15 mana each second. Enemies are slowed, lose mana and take |cffff8979100|r damage. Pulses have a 25% chance to double.", 2)
-    call BlzSetAbilityResearchTooltip('AZd1', "Learn Guardian Shield [|cffffcc00R|r] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AZd1', "Requires hero level 16|nFor 15s, nearby allies gain |cff86e99d100|r HP and 15 mana each second. Enemies are slowed, lose mana and take |cffff8979100|r damage. Pulses have a 25% chance to double.", 2)
-    call BlzSetAbilityTooltip('ATf1', "Wild Cards [Z] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATf1', "Throw three piercing cards. Each enemy takes |cffff897990|r damage once per cast.|nCooldown: 10 sec", 0)
-    call BlzSetAbilityResearchTooltip('ATf1', "Learn Wild Cards [Q] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATf1', "Requires hero level 1|nThrow three piercing cards. Each enemy takes |cffff897990|r damage once per cast.|nCooldown: 10 sec", 0)
-    call BlzSetAbilityTooltip('ATf1', "Wild Cards [Z] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('ATf1', "Throw three piercing cards. Each enemy takes |cffff8979175|r damage once per cast.|nCooldown: 10 sec", 1)
-    call BlzSetAbilityResearchTooltip('ATf1', "Learn Wild Cards [Q] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('ATf1', "Requires hero level 4|nThrow three piercing cards. Each enemy takes |cffff8979175|r damage once per cast.|nCooldown: 10 sec", 1)
-    call BlzSetAbilityTooltip('ATf1', "Wild Cards [Z] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('ATf1', "Throw three piercing cards. Each enemy takes |cffff8979225|r damage once per cast.|nCooldown: 10 sec", 2)
-    call BlzSetAbilityResearchTooltip('ATf1', "Learn Wild Cards [Q] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('ATf1', "Requires hero level 7|nThrow three piercing cards. Each enemy takes |cffff8979225|r damage once per cast.|nCooldown: 10 sec", 2)
-    call BlzSetAbilityTooltip('ATf1', "Wild Cards [Z] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('ATf1', "Throw three piercing cards. Each enemy takes |cffff8979300|r damage once per cast.|nCooldown: 10 sec", 3)
-    call BlzSetAbilityResearchTooltip('ATf1', "Learn Wild Cards [Q] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('ATf1', "Requires hero level 10|nThrow three piercing cards. Each enemy takes |cffff8979300|r damage once per cast.|nCooldown: 10 sec", 3)
-    call BlzSetAbilityTooltip('ATf1', "Wild Cards [Z] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('ATf1', "Throw three piercing cards. Each enemy takes |cffff8979400|r damage once per cast.|nCooldown: 10 sec", 4)
-    call BlzSetAbilityResearchTooltip('ATf1', "Learn Wild Cards [Q] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('ATf1', "Requires hero level 13|nThrow three piercing cards. Each enemy takes |cffff8979400|r damage once per cast.|nCooldown: 10 sec", 4)
-    call BlzSetAbilityTooltip('ATf1', "Wild Cards [Z] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('ATf1', "Throw three piercing cards. Each enemy takes |cffff8979550|r damage once per cast.|nCooldown: 10 sec", 5)
-    call BlzSetAbilityResearchTooltip('ATf1', "Learn Wild Cards [Q] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('ATf1', "Requires hero level 16|nThrow three piercing cards. Each enemy takes |cffff8979550|r damage once per cast.|nCooldown: 10 sec", 5)
-    call BlzSetAbilityTooltip('ATf2', "Pick a Card [X] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATf2', "Press X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979150|r damage; |cffff897975|r splash to other enemies within 250|nGold: |cffff8979125|r damage; 1 sec stun|nBlue: |cffff897980|r damage; heal |cff86e99d50|r HP to allied heroes / |cff86e99d25|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 700|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 60 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityResearchTooltip('ATf2', "Learn Pick a Card [W] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATf2', "Requires hero level 1|n|nPress X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979150|r damage; |cffff897975|r splash to other enemies within 250|nGold: |cffff8979125|r damage; 1 sec stun|nBlue: |cffff897980|r damage; heal |cff86e99d50|r HP to allied heroes / |cff86e99d25|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 700|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 60 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityTooltip('ATf2', "Pick a Card [X] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('ATf2', "Press X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979210|r damage; |cffff8979105|r splash to other enemies within 250|nGold: |cffff8979175|r damage; 1.2 sec stun|nBlue: |cffff8979120|r damage; heal |cff86e99d70|r HP to allied heroes / |cff86e99d35|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 750|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 70 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 1)
-    call BlzSetAbilityResearchTooltip('ATf2', "Learn Pick a Card [W] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('ATf2', "Requires hero level 4|n|nPress X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979210|r damage; |cffff8979105|r splash to other enemies within 250|nGold: |cffff8979175|r damage; 1.2 sec stun|nBlue: |cffff8979120|r damage; heal |cff86e99d70|r HP to allied heroes / |cff86e99d35|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 750|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 70 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 1)
-    call BlzSetAbilityTooltip('ATf2', "Pick a Card [X] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('ATf2', "Press X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979270|r damage; |cffff8979135|r splash to other enemies within 250|nGold: |cffff8979225|r damage; 1.4 sec stun|nBlue: |cffff8979160|r damage; heal |cff86e99d90|r HP to allied heroes / |cff86e99d45|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 800|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 80 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 2)
-    call BlzSetAbilityResearchTooltip('ATf2', "Learn Pick a Card [W] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('ATf2', "Requires hero level 7|n|nPress X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979270|r damage; |cffff8979135|r splash to other enemies within 250|nGold: |cffff8979225|r damage; 1.4 sec stun|nBlue: |cffff8979160|r damage; heal |cff86e99d90|r HP to allied heroes / |cff86e99d45|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 800|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 80 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 2)
-    call BlzSetAbilityTooltip('ATf2', "Pick a Card [X] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('ATf2', "Press X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979330|r damage; |cffff8979165|r splash to other enemies within 250|nGold: |cffff8979275|r damage; 1.6 sec stun|nBlue: |cffff8979200|r damage; heal |cff86e99d110|r HP to allied heroes / |cff86e99d55|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 850|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 90 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 3)
-    call BlzSetAbilityResearchTooltip('ATf2', "Learn Pick a Card [W] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('ATf2', "Requires hero level 10|n|nPress X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979330|r damage; |cffff8979165|r splash to other enemies within 250|nGold: |cffff8979275|r damage; 1.6 sec stun|nBlue: |cffff8979200|r damage; heal |cff86e99d110|r HP to allied heroes / |cff86e99d55|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 850|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 90 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 3)
-    call BlzSetAbilityTooltip('ATf2', "Pick a Card [X] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('ATf2', "Press X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979390|r damage; |cffff8979195|r splash to other enemies within 250|nGold: |cffff8979325|r damage; 1.8 sec stun|nBlue: |cffff8979240|r damage; heal |cff86e99d130|r HP to allied heroes / |cff86e99d65|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 900|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 100 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 4)
-    call BlzSetAbilityResearchTooltip('ATf2', "Learn Pick a Card [W] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('ATf2', "Requires hero level 13|n|nPress X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979390|r damage; |cffff8979195|r splash to other enemies within 250|nGold: |cffff8979325|r damage; 1.8 sec stun|nBlue: |cffff8979240|r damage; heal |cff86e99d130|r HP to allied heroes / |cff86e99d65|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 900|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 100 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 4)
-    call BlzSetAbilityTooltip('ATf2', "Pick a Card [X] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('ATf2', "Press X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979450|r damage; |cffff8979225|r splash to other enemies within 250|nGold: |cffff8979375|r damage; 2 sec stun|nBlue: |cffff8979280|r damage; heal |cff86e99d150|r HP to allied heroes / |cff86e99d75|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 950|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 110 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 5)
-    call BlzSetAbilityResearchTooltip('ATf2', "Learn Pick a Card [W] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('ATf2', "Requires hero level 16|n|nPress X to cycle Red > Gold > Blue, again to lock, then attack an enemy or target one with X to throw. Excludes structures and magic-immune enemies.|n|nRed: |cffff8979450|r damage; |cffff8979225|r splash to other enemies within 250|nGold: |cffff8979375|r damage; 2 sec stun|nBlue: |cffff8979280|r damage; heal |cff86e99d150|r HP to allied heroes / |cff86e99d75|r to organic nonheroes within 300 of caster|nSelection: 3 rotations at 0.5 sec per color; 4.5 sec to lock|nThrow window: 10 sec|nRange: 950|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nMana: 110 on activation|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 5)
-    call BlzSetAbilityTooltip('ATf3', "Lock Blue Card [X] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATf3', "Press X to lock Blue, then attack an enemy or target one with X to throw.|n|nUses your current Pick a Card rank and its displayed damage/healing values.|nSelection: 4.5 sec total; 0.5 sec per color|nThrow window: 10 sec|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityResearchTooltip('ATf3', "Learn Lock Blue Card [W] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATf3', "Press X to lock Blue, then attack an enemy or target one with X to throw.|n|nUses your current Pick a Card rank and its displayed damage/healing values.|nSelection: 4.5 sec total; 0.5 sec per color|nThrow window: 10 sec|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityTooltip('ATf4', "Lock Red Card [X] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATf4', "Press X to lock Red, then attack an enemy or target one with X to throw.|n|nUses your current Pick a Card rank and its displayed damage/healing values.|nSelection: 4.5 sec total; 0.5 sec per color|nThrow window: 10 sec|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityResearchTooltip('ATf4', "Learn Lock Red Card [W] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATf4', "Press X to lock Red, then attack an enemy or target one with X to throw.|n|nUses your current Pick a Card rank and its displayed damage/healing values.|nSelection: 4.5 sec total; 0.5 sec per color|nThrow window: 10 sec|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityTooltip('ATf5', "Lock Gold Card [X] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATf5', "Press X to lock Gold, then attack an enemy or target one with X to throw.|n|nUses your current Pick a Card rank and its displayed damage/healing values.|nSelection: 4.5 sec total; 0.5 sec per color|nThrow window: 10 sec|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityResearchTooltip('ATf5', "Learn Lock Gold Card [W] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATf5', "Press X to lock Gold, then attack an enemy or target one with X to throw.|n|nUses your current Pick a Card rank and its displayed damage/healing values.|nSelection: 4.5 sec total; 0.5 sec per color|nThrow window: 10 sec|nActivation spends mana and starts a 10 sec cooldown. Throwing starts a fresh 6 sec cooldown.|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityTooltip('ATf6', "Throw Blue Card [X] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff897980|r damage; heal |cff86e99d50|r HP to allied heroes / |cff86e99d25|r to organic nonheroes within 300 of caster|nRange: 700|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityResearchTooltip('ATf6', "Learn Throw Blue Card [W] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff897980|r damage; heal |cff86e99d50|r HP to allied heroes / |cff86e99d25|r to organic nonheroes within 300 of caster|nRange: 700|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityTooltip('ATf6', "Throw Blue Card [X] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff8979120|r damage; heal |cff86e99d70|r HP to allied heroes / |cff86e99d35|r to organic nonheroes within 300 of caster|nRange: 750|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 1)
-    call BlzSetAbilityResearchTooltip('ATf6', "Learn Throw Blue Card [W] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff8979120|r damage; heal |cff86e99d70|r HP to allied heroes / |cff86e99d35|r to organic nonheroes within 300 of caster|nRange: 750|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 1)
-    call BlzSetAbilityTooltip('ATf6', "Throw Blue Card [X] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff8979160|r damage; heal |cff86e99d90|r HP to allied heroes / |cff86e99d45|r to organic nonheroes within 300 of caster|nRange: 800|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 2)
-    call BlzSetAbilityResearchTooltip('ATf6', "Learn Throw Blue Card [W] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff8979160|r damage; heal |cff86e99d90|r HP to allied heroes / |cff86e99d45|r to organic nonheroes within 300 of caster|nRange: 800|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 2)
-    call BlzSetAbilityTooltip('ATf6', "Throw Blue Card [X] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff8979200|r damage; heal |cff86e99d110|r HP to allied heroes / |cff86e99d55|r to organic nonheroes within 300 of caster|nRange: 850|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 3)
-    call BlzSetAbilityResearchTooltip('ATf6', "Learn Throw Blue Card [W] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff8979200|r damage; heal |cff86e99d110|r HP to allied heroes / |cff86e99d55|r to organic nonheroes within 300 of caster|nRange: 850|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 3)
-    call BlzSetAbilityTooltip('ATf6', "Throw Blue Card [X] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff8979240|r damage; heal |cff86e99d130|r HP to allied heroes / |cff86e99d65|r to organic nonheroes within 300 of caster|nRange: 900|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 4)
-    call BlzSetAbilityResearchTooltip('ATf6', "Learn Throw Blue Card [W] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff8979240|r damage; heal |cff86e99d130|r HP to allied heroes / |cff86e99d65|r to organic nonheroes within 300 of caster|nRange: 900|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 4)
-    call BlzSetAbilityTooltip('ATf6', "Throw Blue Card [X] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff8979280|r damage; heal |cff86e99d150|r HP to allied heroes / |cff86e99d75|r to organic nonheroes within 300 of caster|nRange: 950|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 5)
-    call BlzSetAbilityResearchTooltip('ATf6', "Learn Throw Blue Card [W] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('ATf6', "Throw the locked Blue card at an enemy. Effects apply on impact.|n|nBlue: |cffff8979280|r damage; heal |cff86e99d150|r HP to allied heroes / |cff86e99d75|r to organic nonheroes within 300 of caster|nRange: 950|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 5)
-    call BlzSetAbilityTooltip('ATf7', "Throw Red Card [X] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979150|r damage; |cffff897975|r splash to other enemies within 250|nRange: 700|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityResearchTooltip('ATf7', "Learn Throw Red Card [W] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979150|r damage; |cffff897975|r splash to other enemies within 250|nRange: 700|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityTooltip('ATf7', "Throw Red Card [X] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979210|r damage; |cffff8979105|r splash to other enemies within 250|nRange: 750|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 1)
-    call BlzSetAbilityResearchTooltip('ATf7', "Learn Throw Red Card [W] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979210|r damage; |cffff8979105|r splash to other enemies within 250|nRange: 750|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 1)
-    call BlzSetAbilityTooltip('ATf7', "Throw Red Card [X] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979270|r damage; |cffff8979135|r splash to other enemies within 250|nRange: 800|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 2)
-    call BlzSetAbilityResearchTooltip('ATf7', "Learn Throw Red Card [W] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979270|r damage; |cffff8979135|r splash to other enemies within 250|nRange: 800|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 2)
-    call BlzSetAbilityTooltip('ATf7', "Throw Red Card [X] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979330|r damage; |cffff8979165|r splash to other enemies within 250|nRange: 850|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 3)
-    call BlzSetAbilityResearchTooltip('ATf7', "Learn Throw Red Card [W] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979330|r damage; |cffff8979165|r splash to other enemies within 250|nRange: 850|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 3)
-    call BlzSetAbilityTooltip('ATf7', "Throw Red Card [X] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979390|r damage; |cffff8979195|r splash to other enemies within 250|nRange: 900|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 4)
-    call BlzSetAbilityResearchTooltip('ATf7', "Learn Throw Red Card [W] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979390|r damage; |cffff8979195|r splash to other enemies within 250|nRange: 900|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 4)
-    call BlzSetAbilityTooltip('ATf7', "Throw Red Card [X] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979450|r damage; |cffff8979225|r splash to other enemies within 250|nRange: 950|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 5)
-    call BlzSetAbilityResearchTooltip('ATf7', "Learn Throw Red Card [W] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('ATf7', "Throw the locked Red card at an enemy. Effects apply on impact.|n|nRed: |cffff8979450|r damage; |cffff8979225|r splash to other enemies within 250|nRange: 950|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 5)
-    call BlzSetAbilityTooltip('ATf8', "Throw Gold Card [X] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979125|r damage; 1 sec stun|nRange: 700|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityResearchTooltip('ATf8', "Learn Throw Gold Card [W] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979125|r damage; 1 sec stun|nRange: 700|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 0)
-    call BlzSetAbilityTooltip('ATf8', "Throw Gold Card [X] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979175|r damage; 1.2 sec stun|nRange: 750|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 1)
-    call BlzSetAbilityResearchTooltip('ATf8', "Learn Throw Gold Card [W] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979175|r damage; 1.2 sec stun|nRange: 750|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 1)
-    call BlzSetAbilityTooltip('ATf8', "Throw Gold Card [X] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979225|r damage; 1.4 sec stun|nRange: 800|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 2)
-    call BlzSetAbilityResearchTooltip('ATf8', "Learn Throw Gold Card [W] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979225|r damage; 1.4 sec stun|nRange: 800|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 2)
-    call BlzSetAbilityTooltip('ATf8', "Throw Gold Card [X] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979275|r damage; 1.6 sec stun|nRange: 850|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 3)
-    call BlzSetAbilityResearchTooltip('ATf8', "Learn Throw Gold Card [W] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979275|r damage; 1.6 sec stun|nRange: 850|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 3)
-    call BlzSetAbilityTooltip('ATf8', "Throw Gold Card [X] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979325|r damage; 1.8 sec stun|nRange: 900|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 4)
-    call BlzSetAbilityResearchTooltip('ATf8', "Learn Throw Gold Card [W] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979325|r damage; 1.8 sec stun|nRange: 900|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 4)
-    call BlzSetAbilityTooltip('ATf8', "Throw Gold Card [X] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979375|r damage; 2 sec stun|nRange: 950|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 5)
-    call BlzSetAbilityResearchTooltip('ATf8', "Learn Throw Gold Card [W] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('ATf8', "Throw the locked Gold card at an enemy. Effects apply on impact.|n|nGold: |cffff8979375|r damage; 2 sec stun|nRange: 950|nThrow window: 10 sec|nNo structures or magic-immune targets.|n|nThrow: no additional mana. Cooldown: 6 sec|n|nA locked card delivered by a basic attack gains 20% at every Pick a Card rank to its damage, healing and stun duration.", 5)
-    call BlzSetAbilityTooltip('ATfb', "Destiny [V] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATfb', "Reveal the entire map and invisible units. Press V again, then click walkable ground to Gate once; teleporting does not end the reveal.|n|nReveal: 5 sec|nGate channel: 0.67 sec|nGate range: 5500|n|nMana: 150   Cooldown: 200 sec", 0)
-    call BlzSetAbilityResearchTooltip('ATfb', "Learn Destiny [R] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATfb', "Requires hero level 6|n|nReveal the entire map and invisible units. Press V again, then click walkable ground to Gate once; teleporting does not end the reveal.|n|nReveal: 5 sec|nGate channel: 0.67 sec|nGate range: 5500|n|nMana: 150   Cooldown: 200 sec", 0)
-    call BlzSetAbilityTooltip('ATfb', "Destiny [V] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('ATfb', "Reveal the entire map and invisible units. Press V again, then click walkable ground to Gate once; teleporting does not end the reveal.|n|nReveal: 5 sec|nGate channel: 0.67 sec|nGate range: 5500|n|nMana: 175   Cooldown: 190 sec", 1)
-    call BlzSetAbilityResearchTooltip('ATfb', "Learn Destiny [R] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('ATfb', "Requires hero level 11|n|nReveal the entire map and invisible units. Press V again, then click walkable ground to Gate once; teleporting does not end the reveal.|n|nReveal: 5 sec|nGate channel: 0.67 sec|nGate range: 5500|n|nMana: 175   Cooldown: 190 sec", 1)
-    call BlzSetAbilityTooltip('ATfb', "Destiny [V] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('ATfb', "Reveal the entire map and invisible units. Press V again, then click walkable ground to Gate once; teleporting does not end the reveal.|n|nReveal: 5 sec|nGate channel: 0.67 sec|nGate range: 5500|n|nMana: 200   Cooldown: 180 sec", 2)
-    call BlzSetAbilityResearchTooltip('ATfb', "Learn Destiny [R] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('ATfb', "Requires hero level 16|n|nReveal the entire map and invisible units. Press V again, then click walkable ground to Gate once; teleporting does not end the reveal.|n|nReveal: 5 sec|nGate channel: 0.67 sec|nGate range: 5500|n|nMana: 200   Cooldown: 180 sec", 2)
-    call BlzSetAbilityTooltip('ATfc', "Gate [V] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATfc', "Press V, then click walkable ground to channel and teleport there once while Destiny is active.|n|nChannel: 0.67 sec|nRange: 5500|nDestiny reveal continues for its remaining duration. No additional mana cost; Destiny keeps its cooldown.", 0)
-    call BlzSetAbilityResearchTooltip('ATfc', "Learn Gate - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATfc', "Press V, then click walkable ground to channel and teleport there once while Destiny is active.|n|nChannel: 0.67 sec|nRange: 5500|nDestiny reveal continues for its remaining duration. No additional mana cost; Destiny keeps its cooldown.", 0)
-    call BlzSetAbilityTooltip('ATfd', "Psionic Recall [|cffffcc00C|r] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATfd', "On landing, the pylon deals |cffff897940|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 100 and pull one allied hero to you. The tether heals allies and slows enemies.", 0)
-    call BlzSetAbilityResearchTooltip('ATfd', "Learn Psionic Recall [|cffffcc00E|r] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATfd', "Requires hero level 1|nOn landing, the pylon deals |cffff897940|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 100 and pull one allied hero to you. The tether heals allies and slows enemies.", 0)
-    call BlzSetAbilityTooltip('ATfd', "Psionic Recall [|cffffcc00C|r] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('ATfd', "On landing, the pylon deals |cffff897970|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 140 and pull one allied hero to you. The tether heals allies and slows enemies.", 1)
-    call BlzSetAbilityResearchTooltip('ATfd', "Learn Psionic Recall [|cffffcc00E|r] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('ATfd', "Requires hero level 4|nOn landing, the pylon deals |cffff897970|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 140 and pull one allied hero to you. The tether heals allies and slows enemies.", 1)
-    call BlzSetAbilityTooltip('ATfd', "Psionic Recall [|cffffcc00C|r] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('ATfd', "On landing, the pylon deals |cffff897990|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 180 and pull one allied hero to you. The tether heals allies and slows enemies.", 2)
-    call BlzSetAbilityResearchTooltip('ATfd', "Learn Psionic Recall [|cffffcc00E|r] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('ATfd', "Requires hero level 7|nOn landing, the pylon deals |cffff897990|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 180 and pull one allied hero to you. The tether heals allies and slows enemies.", 2)
-    call BlzSetAbilityTooltip('ATfd', "Psionic Recall [|cffffcc00C|r] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('ATfd', "On landing, the pylon deals |cffff8979120|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 220 and pull one allied hero to you. The tether heals allies and slows enemies.", 3)
-    call BlzSetAbilityResearchTooltip('ATfd', "Learn Psionic Recall [|cffffcc00E|r] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('ATfd', "Requires hero level 10|nOn landing, the pylon deals |cffff8979120|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 220 and pull one allied hero to you. The tether heals allies and slows enemies.", 3)
-    call BlzSetAbilityTooltip('ATfd', "Psionic Recall [|cffffcc00C|r] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('ATfd', "On landing, the pylon deals |cffff8979140|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 260 and pull one allied hero to you. The tether heals allies and slows enemies.", 4)
-    call BlzSetAbilityResearchTooltip('ATfd', "Learn Psionic Recall [|cffffcc00E|r] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('ATfd', "Requires hero level 13|nOn landing, the pylon deals |cffff8979140|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 260 and pull one allied hero to you. The tether heals allies and slows enemies.", 4)
-    call BlzSetAbilityTooltip('ATfd', "Psionic Recall [|cffffcc00C|r] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('ATfd', "On landing, the pylon deals |cffff8979200|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 300 and pull one allied hero to you. The tether heals allies and slows enemies.", 5)
-    call BlzSetAbilityResearchTooltip('ATfd', "Learn Psionic Recall [|cffffcc00E|r] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('ATfd', "Requires hero level 16|nOn landing, the pylon deals |cffff8979200|r damage to nearby enemies within 162.5 range. Place a pylon to shield nearby allied heroes for 300 and pull one allied hero to you. The tether heals allies and slows enemies.", 5)
-    call BlzSetAbilityTooltip('AFg1', "Force Field [|cffffcc00X|r] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('AFg1', "Place up to 4 barriers within 4s for 25 mana each. Each blocks movement for 3s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 0)
-    call BlzSetAbilityResearchTooltip('AFg1', "Learn Force Field [|cffffcc00W|r] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('AFg1', "Requires hero level 1|nPlace up to 4 barriers within 4s for 25 mana each. Each blocks movement for 3s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 0)
-    call BlzSetAbilityTooltip('AFg1', "Force Field [|cffffcc00X|r] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('AFg1', "Place up to 4 barriers within 4s for 25 mana each. Each blocks movement for 3s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 1)
-    call BlzSetAbilityResearchTooltip('AFg1', "Learn Force Field [|cffffcc00W|r] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('AFg1', "Requires hero level 4|nPlace up to 4 barriers within 4s for 25 mana each. Each blocks movement for 3s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 1)
-    call BlzSetAbilityTooltip('AFg1', "Force Field [|cffffcc00X|r] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('AFg1', "Place up to 4 barriers within 4s for 25 mana each. Each blocks movement for 3.5s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 2)
-    call BlzSetAbilityResearchTooltip('AFg1', "Learn Force Field [|cffffcc00W|r] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('AFg1', "Requires hero level 7|nPlace up to 4 barriers within 4s for 25 mana each. Each blocks movement for 3.5s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 2)
-    call BlzSetAbilityTooltip('AFg1', "Force Field [|cffffcc00X|r] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('AFg1', "Place up to 4 barriers within 4s for 25 mana each. Each blocks movement for 4s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 3)
-    call BlzSetAbilityResearchTooltip('AFg1', "Learn Force Field [|cffffcc00W|r] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('AFg1', "Requires hero level 10|nPlace up to 4 barriers within 4s for 25 mana each. Each blocks movement for 4s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 3)
-    call BlzSetAbilityTooltip('AFg1', "Force Field [|cffffcc00X|r] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('AFg1', "Place up to 4 barriers within 4s for 25 mana each. Each blocks movement for 5s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 4)
-    call BlzSetAbilityResearchTooltip('AFg1', "Learn Force Field [|cffffcc00W|r] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('AFg1', "Requires hero level 13|nPlace up to 4 barriers within 4s for 25 mana each. Each blocks movement for 5s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 4)
-    call BlzSetAbilityTooltip('AFg1', "Force Field [|cffffcc00X|r] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('AFg1', "Place up to 4 barriers within 4s for 25 mana each. Each blocks movement for 5s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 5)
-    call BlzSetAbilityResearchTooltip('AFg1', "Learn Force Field [|cffffcc00W|r] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('AFg1', "Requires hero level 16|nPlace up to 4 barriers within 4s for 25 mana each. Each blocks movement for 5s. The 30s cooldown begins after the fourth cast or when the casting window ends.", 5)
-    call BlzSetAbilityTooltip('ATfg', "Loaded Dice [C] - Level 1", 0)
-    call BlzSetAbilityExtendedTooltip('ATfg', "Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 0)
-    call BlzSetAbilityResearchTooltip('ATfg', "Learn Loaded Dice [E] - Level 1", 0)
-    call BlzSetAbilityResearchExtendedTooltip('ATfg', "Requires hero level 1|n|nRoll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 0)
-    call BlzSetAbilityTooltip('ATfg', "Loaded Dice [C] - Level 2", 1)
-    call BlzSetAbilityExtendedTooltip('ATfg', "Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 1)
-    call BlzSetAbilityResearchTooltip('ATfg', "Learn Loaded Dice [E] - Level 2", 1)
-    call BlzSetAbilityResearchExtendedTooltip('ATfg', "Requires hero level 4|n|nRoll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 1)
-    call BlzSetAbilityTooltip('ATfg', "Loaded Dice [C] - Level 3", 2)
-    call BlzSetAbilityExtendedTooltip('ATfg', "Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 2)
-    call BlzSetAbilityResearchTooltip('ATfg', "Learn Loaded Dice [E] - Level 3", 2)
-    call BlzSetAbilityResearchExtendedTooltip('ATfg', "Requires hero level 7|n|nRoll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 2)
-    call BlzSetAbilityTooltip('ATfg', "Loaded Dice [C] - Level 4", 3)
-    call BlzSetAbilityExtendedTooltip('ATfg', "Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 3)
-    call BlzSetAbilityResearchTooltip('ATfg', "Learn Loaded Dice [E] - Level 4", 3)
-    call BlzSetAbilityResearchExtendedTooltip('ATfg', "Requires hero level 10|n|nRoll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 3)
-    call BlzSetAbilityTooltip('ATfg', "Loaded Dice [C] - Level 5", 4)
-    call BlzSetAbilityExtendedTooltip('ATfg', "Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 4)
-    call BlzSetAbilityResearchTooltip('ATfg', "Learn Loaded Dice [E] - Level 5", 4)
-    call BlzSetAbilityResearchExtendedTooltip('ATfg', "Requires hero level 13|n|nRoll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 4)
-    call BlzSetAbilityTooltip('ATfg', "Loaded Dice [C] - Level 6", 5)
-    call BlzSetAbilityExtendedTooltip('ATfg', "Roll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 5)
-    call BlzSetAbilityResearchTooltip('ATfg', "Learn Loaded Dice [E] - Level 6", 5)
-    call BlzSetAbilityResearchExtendedTooltip('ATfg', "Requires hero level 16|n|nRoll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 5)
-endfunction
+//! shared overnight-hero-spells/FF_CompactHeroTooltips_Init.j
 
 // Timer slots: caster 0, owner 1, x/y 2/3, direction 4/5, age 6,
 // damage 7, length 8, fired 9, pause held 10, charge sound 11.
@@ -61462,7 +58856,9 @@ endfunction
 
 function FF_RewardDeath takes nothing returns nothing
     call P80_OnDeath()
-    call P79_OnDeath()
+    if IsUnitInGroup(GetTriggerUnit(), FF_FirstSideOgres) then
+        call GroupRemoveUnit(FF_FirstSideOgres, GetTriggerUnit())
+    endif
 endfunction
 
 function InitTrig_FF_Runtime takes nothing returns nothing
@@ -61477,7 +58873,6 @@ function InitTrig_FF_Runtime takes nothing returns nothing
     set FF_Editor_Phoken=Rect(- 2784.0, - 352.0, - 2592.0, - 160.0)
     set FF_Editor_HEROshowroom=Rect(1952.0, - 704.0, 3392.0, 192.0)
     call FF_Editor_InitGlobals()
-    call PBI_Init()
     call FF_Editor_InitTriggers()
     call FF_Editor_RunInitialization()
     call DPS_Init()

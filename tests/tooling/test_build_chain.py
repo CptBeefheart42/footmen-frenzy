@@ -199,7 +199,11 @@ class AnchorTest(unittest.TestCase):
 
     def test_every_hook_applies_to_its_map(self):
         for name, addons in ADDONS.items():
-            result = runner('check-anchors', str(addons.parent / 'src' / 'war3map.j'), str(addons / 'anchors.txt'))
+            from shared_code import assemble
+            with tempfile.TemporaryDirectory() as work:
+                script = Path(work) / 'war3map.j'
+                script.write_bytes(assemble((addons.parent / 'src' / 'war3map.j').read_bytes()))
+                result = runner('check-anchors', str(script), str(addons / 'anchors.txt'))
             hooks = sum(1 for line in (addons / 'anchors.txt').read_text().splitlines() if line.startswith('anchor '))
             self.assertIn(f'ANCHORS OK: {hooks} hook', result.stdout, name)
 

@@ -1,9 +1,7 @@
--- The AFK kick in a Pro game: the gold pool is open from the first second, so a player who has done nothing is removed
--- 15 s after the mass began, as on Solo (afk_kick: the Pub game waits for the pool). Slot 2 never picks a hero (the
--- auto hero gives it one at the mass) and never does anything.
 local M = require("modes")
 M.boot()
-M.pick("pro")
+M.pick("inhouse")
+M.pickPrivateColos("off")
 T.advance(5)
 T.pickHero(1)
 T.pickHero(4)

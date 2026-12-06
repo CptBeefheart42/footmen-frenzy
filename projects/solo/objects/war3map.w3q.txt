@@ -11,8 +11,6 @@ gglm.0.0 int = 50                       # Gold Increment
 gtib.0.0 int = 4                        # Time Base
 gtim.0.0 int = 1                        # Time Increment
 glvl.0.0 int = 20                       # Levels
-greq.1.0 string = "R00E"                # Requirements
-grqc.1.0 string = "1"                   # Requirements - Levels
 
 [Rhar]
 end = base
@@ -24,8 +22,6 @@ greq.3.0 string = ""                    # Requirements
 gtib.0.0 int = 4                        # Time Base
 gtim.0.0 int = 1                        # Time Increment
 glvl.0.0 int = 20                       # Levels
-greq.1.0 string = "R00E"                # Requirements
-grqc.1.0 string = "1"                   # Requirements - Levels
 
 [Robs]
 end = base
@@ -973,3 +969,12 @@ glvl.0.0 int = 1                        # Levels
 gtim.0.0 int = 3 @0                     # Time Increment
 gba1.0.0 unreal = 100 @0                # Effect 1 - %s
 gcls.0.0 string = "TRIGSTR_14458" @0    # Class
+
+[RXMg : Rers]
+gcls.0.0 string = "caster"              # Class
+gef1.0.0 string = "_"                   # Effect 1
+gef2.0.0 string = "_"                   # Effect 2
+gef3.0.0 string = "_"                   # Effect 3
+gef4.0.0 string = "_"                   # Effect 4
+glvl.0.0 int = 6                        # Levels
+grac.0.0 string = "nightelf"            # Race

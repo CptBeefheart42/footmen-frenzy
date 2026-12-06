@@ -87,12 +87,13 @@ usca real = 0.8                         # Scaling Value
 [ucry]
 end = base
 utub string = "TRIGSTR_1518"            # Tooltip - Extended
-usca real = 0.8                         # Scaling Value
+usca real = 0.85                        # Scaling Value
 ussc real = 1.12                        # Selection Scale
 ushh real = 150                         # Shadow Image - Height
 ushw real = 150                         # Shadow Image - Width
 ushx real = 50                          # Shadow Image - Center X
 ushy real = 50                          # Shadow Image - Center Y
+uble real = 0.1                         # Animation - Blend Time (seconds)
 
 [otbk]
 end = base
@@ -100,6 +101,7 @@ utub string = "TRIGSTR_9265"            # Tooltip - Extended
 unsf string = "TRIGSTR_6859"            # Name - Editor Suffix
 uble real = 0.25                        # Animation - Blend Time (seconds)
 ua1m string = "gormissile.mdl"          # Attack 1 - Projectile Art
+usca real = 1.2                         # Scaling Value
 
 [ngz4]
 
@@ -133,7 +135,7 @@ ussc real = 2.05                        # Selection Scale
 
 [hkni]
 end = base
-utub string = "TRIGSTR_9270"            # Tooltip - Extended
+utub string = "Powerful mounted warrior with the Charge & Bash ability.|n|n|cffffcc00Attacks land units.|r" # Tooltip - Extended
 usca real = 0.95                        # Scaling Value
 ucun string = "TRIGSTR_7805"            # Caster Upgrade Names
 ucua string = "ReplaceableTextures\\CommandButtons\\UPGAnimalWarTraining.blp" # Caster Upgrade Art
@@ -705,7 +707,7 @@ ubpy int = 0                            # Button Position (Y)
 uhot string = "TRIGSTR_114"             # Hotkey
 utip string = "TRIGSTR_2074"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroPaladin.blp" # Icon - Score Screen
-utub string = "TRIGSTR_12277"           # Tooltip - Extended
+utub string = "|cffffcc00Paladin|r  •  Lead  •  Easy|nHoly Light  •  Divine Shield  •  Devotion Aura|n|cffffcc00Ultimate|r  Resurrection|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.5  (primary)|nAGI  13  +1.5|nINT  15  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Devotion Aura" # Tooltip - Extended
 upru int = 1
 upro string = "TRIGSTR_11130"
 ussc real = 1.4                         # Selection Scale
@@ -717,7 +719,7 @@ utip string = "TRIGSTR_7508"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroMountainKing.blp" # Icon - Score Screen
 upru int = 1
 upro string = "TRIGSTR_13907"
-utub string = "TRIGSTR_6520"            # Tooltip - Extended
+utub string = "|cffffcc00Mountain King|r  •  Carry  •  Medium|nThunder Clap  •  Storm Bolt  •  Bash|n|cffffcc00Ultimate|r  Avatar|n|n|cffffcc00Normal start and growth per level|r|nSTR  22  +2.7  (primary)|nAGI  18  +2|nINT  17  +1.6|n|nAttacks ground units.|nSuggested first skill  •  Thunder Clap" # Tooltip - Extended
 ussc real = 1.4                         # Selection Scale
 usca real = 1.1                         # Scaling Value
 
@@ -756,7 +758,7 @@ ua2m string = "Abilities\\Weapons\\DemonHunterMissile\\DemonHunterMissile.mdl" #
 uhot string = "TRIGSTR_420"             # Hotkey
 utip string = "TRIGSTR_9319"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroArchMage.blp" # Icon - Score Screen
-utub string = "TRIGSTR_12613"           # Tooltip - Extended
+utub string = "|cffffcc00Archmage|r  •  Carry  •  Medium|nBlizzard  •  Brilliance Aura  •  Summon Water Elemental|n|cffffcc00Ultimate|r  Mass Teleport|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.7|nAGI  17  +1.7|nINT  19  +2.5  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Blizzard" # Tooltip - Extended
 upro string = "TRIGSTR_049"
 ubpx int = 2                            # Button Position (X)
 
@@ -765,7 +767,7 @@ uhot string = "TRIGSTR_531"             # Hotkey
 utip string = "TRIGSTR_9320"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroBloodElfPrince.blp" # Icon - Score Screen
 usca real = 1.3                         # Scaling Value
-utub string = "TRIGSTR_5724"            # Tooltip - Extended
+utub string = "|cffffcc00Blood Mage|r  •  Carry  •  Medium|nFlame Strike  •  Banish  •  Siphon Mana|n|cffffcc00Ultimate|r  Phoenix|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.1|nAGI  18  +2.1  (primary)|nINT  18  +2.1|n|nAttacks ground and air units.|nSuggested first skill  •  Flame Strike" # Tooltip - Extended
 ubpx int = 2                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 
@@ -776,13 +778,13 @@ uhot string = "TRIGSTR_2377"            # Hotkey
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroBlademaster.blp" # Icon - Score Screen
 upro string = "TRIGSTR_13752"
 upru int = 1
-utub string = "TRIGSTR_10377"           # Tooltip - Extended
+utub string = "|cffffcc00Blademaster|r  •  Hero Killer  •  Hard|nWind Walk  •  Critical Strike  •  Mirror Image|n|cffffcc00Ultimate|r  Bladestorm|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2|nAGI  22  +2.5  (primary)|nINT  17  +1.6|n|nAttacks ground units.|nSuggested first skill  •  Wind Walk" # Tooltip - Extended
 ussc real = 1.3                         # Selection Scale
 
 [O004 : Ofar]
 utip string = "TRIGSTR_9322"            # Tooltip - Basic
 uhot string = "TRIGSTR_100"             # Hotkey
-utub string = "TRIGSTR_9495"            # Tooltip - Extended
+utub string = "|cffffcc00Far Seer|r  •  Carry  •  Easy|nSilence  •  Feral Spirit  •  Chain Lightning|n|cffffcc00Ultimate|r  Earthquake|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +1.8|nAGI  18  +1.7|nINT  20  +2.4  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Chain Lightning" # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroFarseer.blp" # Icon - Score Screen
 ubpx int = 0                            # Button Position (X)
 upro string = "TRIGSTR_956"
@@ -792,7 +794,7 @@ upru int = 3
 uhot string = "TRIGSTR_113"             # Hotkey
 utip string = "TRIGSTR_700"             # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroTaurenChieftain.blp" # Icon - Score Screen
-utub string = "TRIGSTR_1067"            # Tooltip - Extended
+utub string = "|cffffcc00Tauren Chieftain|r  •  Carry  •  Easy|nShockwave  •  Endurance Aura  •  War Stomp|n|cffffcc00Ultimate|r  Reincarnation|n|n|cffffcc00Normal start and growth per level|r|nSTR  22  +2.6  (primary)|nAGI  18  +1.7|nINT  17  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Shockwave" # Tooltip - Extended
 upro string = "TRIGSTR_1068"
 upru int = 2
 uimz unreal = 80                        # Projectile Impact - Z
@@ -803,7 +805,7 @@ ubpy int = 0                            # Button Position (Y)
 uhot string = "TRIGSTR_126"             # Hotkey
 utip string = "TRIGSTR_9325"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroDeathKnight.blp" # Icon - Score Screen
-utub string = "TRIGSTR_11573"           # Tooltip - Extended
+utub string = "|cffffcc00Death Knight|r  •  Lead  •  Easy|nDeath Coil  •  Death Pact  •  Unholy Aura|n|cffffcc00Ultimate|r  Animate Dead|n|n|cffffcc00Normal start and growth per level|r|nSTR  20  +2.7  (primary)|nAGI  16  +1.5|nINT  17  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Unholy Aura" # Tooltip - Extended
 uimz unreal = 80                        # Projectile Impact - Z
 upro string = "TRIGSTR_11586"
 upru int = 2
@@ -814,8 +816,9 @@ utip string = "TRIGSTR_1076"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNLichVersion2.blp" # Icon - Score Screen
 upro string = "TRIGSTR_1077"
 upru int = 1
-utub string = "TRIGSTR_1086"            # Tooltip - Extended
+utub string = "|cffffcc00Lich|r  •  Carry  •  Easy|nFrost Nova  •  Dark Ritual  •  Frost Armor|n|cffffcc00Ultimate|r  Death And Decay|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.7|nAGI  17  +1.6|nINT  22  +2.5  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Frost Nova" # Tooltip - Extended
 ubpx int = 0                            # Button Position (X)
+umdl string = "units\\undead\\HeroLich\\HeroLich_V1.mdl" # Model File
 
 [U004 : Udre]
 unam string = "TRIGSTR_1088"            # Name
@@ -825,7 +828,7 @@ utip string = "TRIGSTR_1089"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroDreadLord.blp" # Icon - Score Screen
 upro string = "TRIGSTR_729"
 upru int = 1
-utub string = "TRIGSTR_3314"            # Tooltip - Extended
+utub string = "|cffffcc00Dread Lord|r  •  Carry  •  Easy|nVampiric Aura  •  Sleep  •  Carrion Swarm|n|cffffcc00Ultimate|r  Inferno|n|n|cffffcc00Normal start and growth per level|r|nSTR  19  +2.4  (primary)|nAGI  17  +1.8|nINT  17  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Vampiric Aura" # Tooltip - Extended
 uimz unreal = 80                        # Projectile Impact - Z
 
 [U005 : Ucrl]
@@ -834,7 +837,7 @@ utip string = "TRIGSTR_9329"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroCryptLord.blp" # Icon - Score Screen
 usca real = 1.1                         # Scaling Value
 ussc real = 1.95                        # Selection Scale
-utub string = "TRIGSTR_10378"           # Tooltip - Extended
+utub string = "|cffffcc00Crypt Lord|r  •  Carry  •  Medium|nImpale  •  Spiked Carapace  •  Carrion Beetles|n|cffffcc00Ultimate|r  Locust Swarm|n|n|cffffcc00Normal start and growth per level|r|nSTR  21  +2.5  (primary)|nAGI  16  +1.6|nINT  17  +1.7|n|nAttacks ground units.|nSuggested first skill  •  Impale" # Tooltip - Extended
 uimz unreal = 80                        # Projectile Impact - Z
 ubpy int = 2                            # Button Position (Y)
 
@@ -844,7 +847,7 @@ uhot string = "TRIGSTR_056"             # Hotkey
 utip string = "TRIGSTR_9330"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNKeeperOfTheGrove.blp" # Icon - Score Screen
 uabs string = "AInv"                    # Normal Skin
-utub string = "TRIGSTR_10411"           # Tooltip - Extended
+utub string = "|cffffcc00Keeper of the Grove|r  •  Lead 3  •  Hard|nEntangling Roots  •  Thorns Aura  •  Force Of Nature|n|cffffcc00Ultimate|r  Tranquility|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  18  +1.8|nINT  21  +2.3  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Thorns Aura" # Tooltip - Extended
 upro string = "TRIGSTR_10587"
 upru int = 2
 ussc real = 2                           # Selection Scale
@@ -854,7 +857,7 @@ ubpy int = 0                            # Button Position (Y)
 ubpx int = 3                            # Button Position (X)
 uhot string = "TRIGSTR_162"             # Hotkey
 utip string = "TRIGSTR_9331"            # Tooltip - Basic
-utub string = "TRIGSTR_2207"            # Tooltip - Extended
+utub string = "|cffffcc00Priestess of the Moon|r  •  Lead 3  •  Hard|nScout  •  Stun Arrow  •  Trueshot Aura|n|cffffcc00Ultimate|r  Starfall|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  20  +2.4  (primary)|nINT  17  +1.8|n|nAttacks ground and air units.|nSuggested first skill  •  Trueshot Aura" # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPriestessOfTheMoon.blp" # Icon - Score Screen
 ubpy int = 0                            # Button Position (Y)
 usca real = 0.9                         # Scaling Value
@@ -871,7 +874,7 @@ usca real = 1.1                         # Scaling Value
 uabs string = "Ashm,AInv"               # Normal Skin
 upru int = 1
 upro string = "TRIGSTR_8647"
-utub string = "TRIGSTR_1286"            # Tooltip - Extended
+utub string = "|cffffcc00Warden|r  •  Carry  •  Medium|nFan of Knives  •  Blink  •  Shadow Strike|n|cffffcc00Ultimate|r  Vengeance|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +1.8|nAGI  18  +2.2  (primary)|nINT  17  +2|n|nAttacks ground units.|nSuggested first skill  •  Fan of Knives" # Tooltip - Extended
 uhot string = "TRIGSTR_196"             # Hotkey
 ubpy int = 2                            # Button Position (Y)
 
@@ -879,7 +882,7 @@ ubpy int = 2                            # Button Position (Y)
 uhot string = "TRIGSTR_185"             # Hotkey
 utip string = "TRIGSTR_680"             # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNShadowHunter.blp" # Icon - Score Screen
-utub string = "TRIGSTR_730"             # Tooltip - Extended
+utub string = "|cffffcc00Shadow Hunter|r  •  Support  •  Hard|nHealing Wave  •  Hex  •  Serpent Ward|n|cffffcc00Ultimate|r  Big Bad Voodoo|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.9|nAGI  20  +2.1  (primary)|nINT  20  +2|n|nAttacks ground and air units.|nSuggested first skill  •  Serpent Ward" # Tooltip - Extended
 upru int = 2
 upro string = "TRIGSTR_741"
 ussc real = 1.4                         # Selection Scale
@@ -929,7 +932,7 @@ upor string = "_.mdl" @0                # Portrait Model File
 [N00C : Nngs]
 uhot string = "TRIGSTR_275"             # Hotkey
 utip string = "TRIGSTR_9343"            # Tooltip - Basic
-utub string = "TRIGSTR_11858"           # Tooltip - Extended
+utub string = "|cffffcc00Sea Witch|r  •  Carry  •  Hard|nForked Lightning  •  Evasion  •  Frost Arrows|n|cffffcc00Ultimate|r  Tornado of Fire|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.7|nAGI  20  +2|nINT  21  +2.4  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Forked Lightning" # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNNagaSeaWitch.blp" # Icon - Score Screen
 unsf string = "TRIGSTR_2099"            # Name - Editor Suffix
 upro string = "TRIGSTR_11863"
@@ -940,10 +943,11 @@ ubpy int = 2                            # Button Position (Y)
 [n00A : nzep]
 ubpx int = 2                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_539"             # Hotkey
+uhot string = "TRIGSTR_531"             # Hotkey
 utip string = "TRIGSTR_793"             # Tooltip - Basic
 unsf string = "TRIGSTR_5750"            # Name - Editor Suffix
 utub string = "TRIGSTR_10481"           # Tooltip - Extended
+uble real = 0.1                         # Animation - Blend Time (seconds)
 
 [N00D : Nbst]
 ubpx int = 2                            # Button Position (X)
@@ -953,7 +957,7 @@ utip string = "TRIGSTR_9347"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNBeastMaster.blp" # Icon - Score Screen
 upru int = 1
 upro string = "TRIGSTR_13691"
-utub string = "TRIGSTR_12516"           # Tooltip - Extended
+utub string = "|cffffcc00Beastmaster|r  •  Summoner  •  Hard|nSummon Bear  •  Summon Quilbeast  •  Summon Hawk|n|cffffcc00Ultimate|r  Stampede|n|n|cffffcc00Normal start and growth per level|r|nSTR  20  +2.4  (primary)|nAGI  15  +1.6|nINT  17  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Summon Bear" # Tooltip - Extended
 uimz unreal = 75                        # Projectile Impact - Z
 
 [n00E : ngz4]
@@ -984,13 +988,17 @@ uhot string = "TRIGSTR_362"             # Hotkey
 utip string = "TRIGSTR_3608"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPandarenBrewmaster.blp" # Icon - Score Screen
 ubpx int = 1                            # Button Position (X)
-utub string = "TRIGSTR_4206"            # Tooltip - Extended
+utub string = "|cffffcc00Brewmaster|r  •  Carry  •  Easy|nBreath of Fire  •  Drunken Haze  •  Drunken Brawler|n|cffffcc00Ultimate|r  Storm, Earth, And Fire|n|n|cffffcc00Normal start and growth per level|r|nSTR  22  +2.5  (primary)|nAGI  18  +1.7|nINT  18  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Drunken Haze" # Tooltip - Extended
 ubpy int = 2                            # Button Position (Y)
+upro string = "|c00FF9696Winglessbird|r"
+upru int = 1
 
 [n00J : npn3]
 ussc real = 1.6                         # Selection Scale
 usca real = 1.2                         # Scaling Value
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPandarenBrewmaster.blp" # Icon - Score Screen
+ua1m string = "Abilities\\Weapons\\LordofFlameMissile\\LordofFlameMissile.mdl" # Attack 1 - Projectile Art
+uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
 
 [n00L : npn2]
 ussc real = 1.6                         # Selection Scale
@@ -1006,7 +1014,7 @@ uspa string = "units\\demon\\Warlock\\Warlock.mdl" # Special
 uhot string = "TRIGSTR_2378"            # Hotkey
 upro string = "TRIGSTR_4954"
 usnd string = "Tichondrius"             # Unit Sound Set
-utub string = "TRIGSTR_4961"            # Tooltip - Extended
+utub string = "|cffffcc00CattleBruiser|r  •  Hero Killer  •  Easy|nDeath Coil  •  Cold Strike  •  Contract of Death|n|cffffcc00Ultimate|r  Camato Yannon|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.3  (primary)|nAGI  16  +2|nINT  17  +1.5|n|nAttacks ground and air units.|nSuggested first skill  •  Cold Strike" # Tooltip - Extended
 uawt string = "TRIGSTR_4966"
 utip string = "TRIGSTR_5319"            # Tooltip - Basic
 utpr string = "TRIGSTR_5547"
@@ -1022,7 +1030,7 @@ unam string = "TRIGSTR_9359"            # Name
 uhot string = "TRIGSTR_608"             # Hotkey
 uawt string = "TRIGSTR_9360"
 utip string = "TRIGSTR_9361"            # Tooltip - Basic
-utub string = "TRIGSTR_4951"            # Tooltip - Extended
+utub string = "|cffffcc00Avalanche|r  •  Carry  •  Hard|nCraggy Exterior  •  Toss  •  Trample|n|cffffcc00Ultimate|r  Fury Dive|n|n|cffffcc00Normal start and growth per level|r|nSTR  20  +2.6  (primary)|nAGI  18  +1.8|nINT  18  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Trample" # Tooltip - Extended
 utpr string = "TRIGSTR_9363"
 usnd string = "MountainGiant"           # Unit Sound Set
 uspa string = "units\\nightelf\\MountainGiant\\MountainGiant.mdl" # Special
@@ -1041,7 +1049,7 @@ unam string = "TRIGSTR_9365"            # Name
 upro string = "TRIGSTR_16079"
 uawt string = "TRIGSTR_9367"
 utip string = "TRIGSTR_9368"            # Tooltip - Basic
-utub string = "TRIGSTR_4695"            # Tooltip - Extended
+utub string = "|cffffcc00Fox|r  •  Caster  •  Hard|nWar Stomp  •  Thunder Clap  •  Lion Skin|n|cffffcc00Ultimate|r  Demonic Transformation|n|n|cffffcc00Normal start and growth per level|r|nSTR  21  +2.5  (primary)|nAGI  18  +1.9|nINT  17  +1.7|n|nAttacks ground units.|nSuggested first skill  •  War Stomp" # Tooltip - Extended
 utpr string = "TRIGSTR_9370"
 uhot string = "TRIGSTR_781"             # Hotkey
 uico string = "ReplaceableTextures\\CommandButtons\\BTNDoomGuard.blp" # Icon - Game Interface
@@ -1058,7 +1066,7 @@ ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_808"             # Hotkey
 utip string = "TRIGSTR_9371"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPitLord.blp" # Icon - Score Screen
-utub string = "TRIGSTR_10385"           # Tooltip - Extended
+utub string = "|cffffcc00Pit Lord|r  •  Tank  •  Hard|nRain of Fire  •  Howl of Terror  •  Cleaving Attack|n|cffffcc00Ultimate|r  Doom|n|n|cffffcc00Normal start and growth per level|r|nSTR  22  +2.6  (primary)|nAGI  20  +1.8|nINT  18  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Rain of Fire" # Tooltip - Extended
 uimz unreal = 80                        # Projectile Impact - Z
 upro string = "TRIGSTR_8718"
 ubpx int = 2                            # Button Position (X)
@@ -1155,12 +1163,13 @@ ubpx int = 1                            # Button Position (X)
 
 [n00U : nggr]
 utub string = "TRIGSTR_9397"            # Tooltip - Extended
-uhot string = "TRIGSTR_243"             # Hotkey
+uhot string = "X"                       # Hotkey
 usca real = 1.7                         # Scaling Value
 ubpy int = 2                            # Button Position (Y)
 uclr int = 225                          # Tinting Color 1 (Red)
 uclb int = 200                          # Tinting Color 3 (Blue)
 upor string = ""                        # Portrait Model File
+ubpx int = 1                            # Button Position (X)
 
 [h004 : hpea]
 unam string = "TRIGSTR_9400"            # Name
@@ -1230,7 +1239,7 @@ unam string = "TRIGSTR_9414"            # Name
 upro string = "TRIGSTR_11630"
 uawt string = "TRIGSTR_9416"
 utpr string = "TRIGSTR_9417"
-utub string = "TRIGSTR_8622"            # Tooltip - Extended
+utub string = "|cffffcc00Edge|r  •  Carry  •  Medium|nElectric Backstab  •  Banish  •  Blink|n|cffffcc00Ultimate|r  Phoenix|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.6|nAGI  16  +2|nINT  18  +2  (primary)|n|nAttacks ground and air units." # Tooltip - Extended
 utip string = "TRIGSTR_9419"            # Tooltip - Basic
 uhot string = "TRIGSTR_317"             # Hotkey
 upru int = 5
@@ -1242,7 +1251,7 @@ ubpy int = 2                            # Button Position (Y)
 unam string = "TRIGSTR_9420"            # Name
 upro string = "TRIGSTR_14268"
 uawt string = "TRIGSTR_9422"
-utub string = "TRIGSTR_9851"            # Tooltip - Extended
+utub string = "|cffffcc00Dino Din|r  •  Lead  •  Hard|nUnholy Aura  •  Summon Hawk  •  Firebolt|n|cffffcc00Ultimate|r  Summon Druids|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2|nAGI  20  +2  (primary)|nINT  18  +2|n|nAttacks ground and air units.|nSuggested first skill  •  Unholy Aura" # Tooltip - Extended
 utpr string = "TRIGSTR_9424"
 utip string = "TRIGSTR_9425"            # Tooltip - Basic
 uhot string = "TRIGSTR_153"             # Hotkey
@@ -1260,7 +1269,7 @@ upro string = "TRIGSTR_964"
 uawt string = "TRIGSTR_9428"
 utip string = "TRIGSTR_9429"            # Tooltip - Basic
 utpr string = "TRIGSTR_9430"
-utub string = "TRIGSTR_10671"           # Tooltip - Extended
+utub string = "|cffffcc00Jaood|r  •  Caster  •  Hard|nWind Walk  •  Shadow Strike  •  Bloodlust|n|cffffcc00Ultimate|r  Powerhit|n|n|cffffcc00Normal start and growth per level|r|nSTR  20  +1.8|nAGI  21  +2.4  (primary)|nINT  17  +1.7|n|nAttacks ground units.|nSuggested first skill  •  Bloodlust" # Tooltip - Extended
 uhot string = "TRIGSTR_2380"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
 upru int = 1
@@ -1385,7 +1394,7 @@ utcc int = 1                            # Allow Custom Team Color
 upro string = "TRIGSTR_16068"
 uawt string = "TRIGSTR_9464"
 utip string = "TRIGSTR_9465"            # Tooltip - Basic
-utub string = "TRIGSTR_9909"            # Tooltip - Extended
+utub string = "|cffffcc00HatoUP|r  •  Lead  •  Hard|nFrost Arrows  •  Flaming Lasso  •  Unholy Aura|n|cffffcc00Ultimate|r  Stampede|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +1.9|nAGI  20  +2.2  (primary)|nINT  17  +1.8|n|nAttacks ground and air units.|nSuggested first skill  •  Unholy Aura" # Tooltip - Extended
 utpr string = "TRIGSTR_9467"
 ubpx int = 0                            # Button Position (X)
 uhot string = "TRIGSTR_197"             # Hotkey
@@ -1402,6 +1411,7 @@ ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_2574"            # Hotkey
 utip string = "TRIGSTR_9471"            # Tooltip - Basic
 unsf string = "TRIGSTR_5757"            # Name - Editor Suffix
+umdl string = "units\\human\\Priest\\Priest_V1.mdl" # Model File
 
 [E00E : Ewar]
 unam string = "TRIGSTR_9472"            # Name
@@ -1412,7 +1422,7 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNHellScream.blp" # Icon - 
 upro string = "TRIGSTR_9895"
 uawt string = "TRIGSTR_9474"
 utip string = "TRIGSTR_9475"            # Tooltip - Basic
-utub string = "TRIGSTR_5293"            # Tooltip - Extended
+utub string = "|cffffcc00Falcon|r  •  Transmute  •  Hard|nSummon Bear  •  Hex  •  Brilliance Aura|n|cffffcc00Ultimate|r  Transmute|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.2  (primary)|nAGI  18  +1.9|nINT  17  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Summon Bear" # Tooltip - Extended
 utpr string = "TRIGSTR_9477"
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHellScream.blp" # Icon - Score Screen
 upru int = 1
@@ -1430,7 +1440,7 @@ usnd string = "ChaosWarlord"            # Unit Sound Set
 upro string = "TRIGSTR_965"
 uawt string = "TRIGSTR_9480"
 utip string = "TRIGSTR_9481"            # Tooltip - Basic
-utub string = "TRIGSTR_1143"            # Tooltip - Extended
+utub string = "|cffffcc00Ravage|r  •  Lead 2  •  Hard|nEntangling Roots  •  Trueshot Aura  •  Hop|n|cffffcc00Ultimate|r  Resurrection|n|n|cffffcc00Normal start and growth per level|r|nSTR  16  +1.8|nAGI  16  +2|nINT  20  +2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Trueshot Aura" # Tooltip - Extended
 utpr string = "TRIGSTR_9483"
 ubpy int = 0                            # Button Position (Y)
 uhot string = "TRIGSTR_225"             # Hotkey
@@ -1440,7 +1450,7 @@ upru int = 1
 utip string = "TRIGSTR_9484"            # Tooltip - Basic
 upro string = "TRIGSTR_11626"
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroTinker.blp" # Icon - Score Screen
-utub string = "TRIGSTR_6525"            # Tooltip - Extended
+utub string = "|cffffcc00Tinker|r  •  Carry  •  Easy|nPocket Factory  •  Cluster Rockets  •  Engineering Upgrade|n|cffffcc00Ultimate|r  Avatar|n|n|cffffcc00Normal start and growth per level|r|nSTR  21  +2|nAGI  17  +1.8|nINT  19  +2.2  (primary)|n|nAttacks ground units.|nSuggested first skill  •  Pocket Factory" # Tooltip - Extended
 ubpx int = 0                            # Button Position (X)
 
 [n013 : nfa2]
@@ -1669,6 +1679,8 @@ unsf string = "TRIGSTR_1482"            # Name - Editor Suffix
 usca real = 1.4                         # Scaling Value
 ussc real = 2.1                         # Selection Scale
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPandarenBrewmaster.blp" # Icon - Score Screen
+ua1m string = "Abilities\\Weapons\\LordofFlameMissile\\LordofFlameMissile.mdl" # Attack 1 - Projectile Art
+uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
 
 [n010 : nvde]
 unam string = "TRIGSTR_9559"            # Name
@@ -1719,7 +1731,7 @@ ubpy int = 1                            # Button Position (Y)
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroAlchemist.blp" # Icon - Score Screen
 upro string = "TRIGSTR_5550"
 upru int = 1
-utub string = "TRIGSTR_10388"           # Tooltip - Extended
+utub string = "|cffffcc00Alchemist|r  •  Transmute  •  Easy|nHealing Spray  •  Chemical Rage  •  Acid Bomb|n|cffffcc00Ultimate|r  Transmute|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.2  (primary)|nAGI  17  +1.8|nINT  17  +2|n|nAttacks ground and air units.|nSuggested first skill  •  Acid Bomb" # Tooltip - Extended
 
 [N01D : Nfir]
 ubpx int = 2                            # Button Position (X)
@@ -1728,7 +1740,7 @@ utip string = "TRIGSTR_9572"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroAvatarOfFlame.blp" # Icon - Score Screen
 upru int = 1
 upro string = "TRIGSTR_9056"
-utub string = "TRIGSTR_10389"           # Tooltip - Extended
+utub string = "|cffffcc00Firelord|r  •  Summoner  •  Hard|nSoul Burn  •  Summon Lava Spawn  •  Incinerate|n|cffffcc00Ultimate|r  Volcano|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +1.9|nAGI  20  +2.4  (primary)|nINT  17  +1.7|n|nAttacks ground and air units." # Tooltip - Extended
 uimz unreal = 80                        # Projectile Impact - Z
 
 [n01E : nlv3]
@@ -1811,7 +1823,7 @@ utpr string = "TRIGSTR_9583"
 ides string = "TRIGSTR_9584"            # Description
 utcc int = 1                            # Allow Custom Team Color
 utip string = "TRIGSTR_9585"            # Tooltip - Basic
-utub string = "TRIGSTR_3462"            # Tooltip - Extended
+utub string = "|cffffcc00Shadow Shifter|r  •  Caster  •  Medium|nMana Burn  •  Thunder Clap  •  Blink|n|cffffcc00Ultimate|r  Swift Strike|n|n|cffffcc00Normal start and growth per level|r|nSTR  21  +2.1  (primary)|nAGI  22  +2.1|nINT  17  +1.9|n|nAttacks ground units.|nSuggested first skill  •  Thunder Clap" # Tooltip - Extended
 uhot string = "TRIGSTR_1047"            # Hotkey
 upru int = 1
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSatyrTrickster.blp" # Icon - Game Interface
@@ -1828,7 +1840,7 @@ ubpx int = 2                            # Button Position (X)
 unam string = "TRIGSTR_9587"            # Name
 upro string = "TRIGSTR_734"
 uawt string = "TRIGSTR_9589"
-utub string = "TRIGSTR_12157"           # Tooltip - Extended
+utub string = "|cffffcc00Strongest Man Ever|r  •  Lead  •  Hard|nVigor Aura  •  Vampiric Aura  •  Command Aura|n|cffffcc00Ultimate|r  Call of the Gods|n|n|cffffcc00Normal start and growth per level|r|nSTR  20  +2.5  (primary)|nAGI  20  +2.5|nINT  1  +0|n|nAttacks ground units.|nSuggested first skill  •  Vampiric Aura" # Tooltip - Extended
 utpr string = "TRIGSTR_9591"
 ussc real = 1.5                         # Selection Scale
 utip string = "TRIGSTR_9592"            # Tooltip - Basic
@@ -1865,7 +1877,7 @@ ussc real = 1.3                         # Selection Scale
 uhot string = "TRIGSTR_2575"            # Hotkey
 utip string = "TRIGSTR_9599"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroDemonHunter.blp" # Icon - Score Screen
-utub string = "TRIGSTR_7188"            # Tooltip - Extended
+utub string = "|cffffcc00Demon Hunter|r  •  Caster  •  Hard|nMana Burn  •  Immolation  •  Evasion|n|cffffcc00Ultimate|r  Metamorphosis|n|n|cffffcc00Normal start and growth per level|r|nSTR  19  +1.9|nAGI  21  +2.5  (primary)|nINT  18  +1.7|n|nAttacks ground units.|nSuggested first skill  •  Immolation" # Tooltip - Extended
 ubpy int = 1                            # Button Position (Y)
 uabs string = "AInv"                    # Normal Skin
 usca real = 1.1                         # Scaling Value
@@ -1968,7 +1980,7 @@ ucun string = "TRIGSTR_7810"            # Caster Upgrade Names
 ucua string = "ReplaceableTextures\\CommandButtons\\UPGBerserk.blp" # Caster Upgrade Art
 
 [u009 : uabo]
-utub string = "TRIGSTR_15915" @base     # Tooltip - Extended
+utub string = "|cff808080Spawned Units:|r Dark Abomination (|cffffcc00Melee|r Normal / |cffffcc00Heavy|r)|n|cff808080Health:|r 2150\n|cff808080Spawn Interval:|r 8s \n|cff808080Abilities:|r Unholy Frenzy, Cannabilize & Disease Cloud\n" @base # Tooltip - Extended
 unam string = "TRIGSTR_9624"            # Name
 utip string = "TRIGSTR_9625"            # Tooltip - Basic
 usca real = 0.7                         # Scaling Value
@@ -2164,6 +2176,7 @@ uclg int = 40                           # Tinting Color 2 (Green)
 uclb int = 40                           # Tinting Color 3 (Blue)
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNEvilIllidan.blp" # Icon - Score Screen
 unsf string = "TRIGSTR_5315"            # Name - Editor Suffix
+ussc real = 1.8                         # Selection Scale
 
 [o00E : osw3]
 unam string = "TRIGSTR_2363"            # Name
@@ -2223,7 +2236,7 @@ upro string = "TRIGSTR_14972"
 uawt string = "TRIGSTR_2508"
 utip string = "TRIGSTR_2509"            # Tooltip - Basic
 utpr string = "TRIGSTR_2697"
-utub string = "TRIGSTR_10391"           # Tooltip - Extended
+utub string = "|cffffcc00Shadow|r  •  Hero Killer  •  Medium|nMoon Walk  •  Firebolt  •  ICE Blast|n|cffffcc00Ultimate|r  Torrential Tribute|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  19  +2.5  (primary)|nINT  17  +1.7|n|nAttacks ground units." # Tooltip - Extended
 uhot string = "TRIGSTR_2385"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
 upru int = 1
@@ -2239,7 +2252,7 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNRevenant.blp" # Icon - Ga
 umdl string = "units\\creeps\\RevenantOfTheWaves\\RevenantOfTheWaves.mdl" # Model File
 usnd string = "Revenant"                # Unit Sound Set
 upro string = "TRIGSTR_12059"
-utub string = "TRIGSTR_9288"            # Tooltip - Extended
+utub string = "|cffffcc00Warrior Mage|r  •  Carry  •  Easy|nFirestorm  •  Dark Flame  •  Acid Bomb|n|cffffcc00Ultimate|r  Sea of Flames|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.2  (primary)|nAGI  17  +1.6|nINT  18  +2|n|nAttacks ground units.|nSuggested first skill  •  Acid Bomb" # Tooltip - Extended
 utpr string = "TRIGSTR_9690"
 uawt string = "TRIGSTR_9691"
 utip string = "TRIGSTR_9692"            # Tooltip - Basic
@@ -2261,7 +2274,7 @@ uspa string = ""                        # Special
 usnd string = "IllidanMorphed"          # Unit Sound Set
 uawt string = "TRIGSTR_9695"
 utpr string = "TRIGSTR_9696"
-utub string = "TRIGSTR_386"             # Tooltip - Extended
+utub string = "|cffffcc00Elemental Spirit|r  •  Carry  •  Hard|nChaotic Frost  •  Static Screen  •  Cyclone|n|cffffcc00Ultimate|r  Hellfire|n|n|cffffcc00Normal start and growth per level|r|nSTR  21  +2  (primary)|nAGI  20  +2|nINT  19  +2|n|nAttacks ground units." # Tooltip - Extended
 ussc real = 1.65                        # Selection Scale
 usca real = 0.7                         # Scaling Value
 upro string = "TRIGSTR_16080"
@@ -2545,7 +2558,7 @@ usnd string = "Hydralisk"               # Unit Sound Set
 uawt string = "TRIGSTR_4598"
 utpr string = "TRIGSTR_4603"
 uhot string = "TRIGSTR_715"             # Hotkey
-utub string = "TRIGSTR_10393"           # Tooltip - Extended
+utub string = "|cffffcc00Hydralisk|r  •  Carry  •  Easy|nImpale  •  Summon Zerglings  •  Poison Arrows|n|cffffcc00Ultimate|r  Avatar|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.9|nAGI  18  +2.4  (primary)|nINT  17  +1.7|n|nAttacks ground and air units.|nSuggested first skill  •  Impale" # Tooltip - Extended
 utip string = "TRIGSTR_4605"            # Tooltip - Basic
 uabs string = "AInv"                    # Normal Skin
 ubpy int = 2                            # Button Position (Y)
@@ -2575,7 +2588,7 @@ uclr int = 110                          # Tinting Color 1 (Red)
 unam string = "TRIGSTR_3776"            # Name
 uhot string = "TRIGSTR_642"             # Hotkey
 utip string = "TRIGSTR_1715"            # Tooltip - Basic
-utub string = "TRIGSTR_4820"            # Tooltip - Extended
+utub string = "|cffffcc00Jaina|r  •  Carry  •  Easy|nBreath of Frost  •  Blink  •  Brilliance Aura|n|cffffcc00Ultimate|r  Triple Orb Explosion|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.7|nAGI  17  +1.7|nINT  19  +2.3  (primary)|n|nAttacks ground and air units." # Tooltip - Extended
 uawt string = "TRIGSTR_1716"
 utpr string = "TRIGSTR_1717"
 upro string = "TRIGSTR_3563"
@@ -2620,7 +2633,7 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNOrbOfFire.blp" # Icon - G
 [N027 : Nngs]
 uhot string = "TRIGSTR_264"             # Hotkey
 utip string = "TRIGSTR_3793"            # Tooltip - Basic
-utub string = "TRIGSTR_11620"           # Tooltip - Extended
+utub string = "|cffffcc00Mad Wizard|r  •  Support  •  Medium|nHealing Wave  •  Mass Hex  •  Forked Bolt|n|cffffcc00Ultimate|r  Not Guilty|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +1.8|nAGI  15  +1.5|nINT  22  +2.5  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Forked Bolt" # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNGhostMage.blp" # Icon - Score Screen
 unam string = "TRIGSTR_3791"            # Name
 upro string = "TRIGSTR_1091"
@@ -2763,7 +2776,7 @@ ua1m string = "Abilities\\Weapons\\NecromancerMissile\\NecromancerMissile.mdl" #
 utip string = "TRIGSTR_2998"            # Tooltip - Basic
 uawt string = "TRIGSTR_2999"
 utpr string = "TRIGSTR_3000"
-utub string = "TRIGSTR_12521"           # Tooltip - Extended
+utub string = "|cffffcc00Dark Necromancer|r  •  Summoner  •  Medium|nSummon Skeleton Archers  •  Corrupted Attack  •  Summon Skeleton Guards|n|cffffcc00Ultimate|r  Summon Frost Wyrm|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.1  (primary)|nAGI  17  +1.7|nINT  19  +2.1|n|nAttacks ground and air units." # Tooltip - Extended
 usnd string = "KelThuzadNecro"          # Unit Sound Set
 upru int = 1
 uhot string = "TRIGSTR_922"             # Hotkey
@@ -2956,7 +2969,7 @@ uhot string = "TRIGSTR_720"             # Hotkey
 utip string = "TRIGSTR_4450"            # Tooltip - Basic
 uawt string = "TRIGSTR_4451"
 utpr string = "TRIGSTR_4452"
-utub string = "TRIGSTR_9871"            # Tooltip - Extended
+utub string = "|cffffcc00Myrmidon Warrior|r  •  Carry  •  Easy|nWater Blast  •  Summon Water Elemental  •  Cleaving Attack|n|cffffcc00Ultimate|r  Sinkhole|n|n|cffffcc00Normal start and growth per level|r|nSTR  19  +2.5  (primary)|nAGI  16  +1.7|nINT  17  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Water Blast" # Tooltip - Extended
 uaap string = ""                        # Required Animation Names - Attachments
 upru int = 1
 
@@ -3015,7 +3028,7 @@ upro string = "TRIGSTR_5587"
 uawt string = "TRIGSTR_4518"
 utip string = "TRIGSTR_4519"            # Tooltip - Basic
 utpr string = "TRIGSTR_4521"
-utub string = "TRIGSTR_10359"           # Tooltip - Extended
+utub string = "|cffffcc00Thrall|r  •  Lead 3  •  Medium|nCommand Aura  •  Storm Bolt  •  Feral Spirit|n|cffffcc00Ultimate|r  Stasis Trap|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.5  (primary)|nAGI  17  +1.5|nINT  19  +1.8|n|nAttacks ground and air units.|nSuggested first skill  •  Command Aura" # Tooltip - Extended
 usca real = 1.15                        # Scaling Value
 ussc real = 1.5                         # Selection Scale
 ua1m string = "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl" # Attack 1 - Projectile Art
@@ -3068,7 +3081,7 @@ ubpx int = 1                            # Button Position (X)
 
 [E00T : Efur]
 unam string = "TRIGSTR_9285" @base      # Name
-utub string = "TRIGSTR_9866" @base      # Tooltip - Extended
+utub string = "|cffffcc00Heavenly Death Healer|r  •  Support  •  Easy|nHoly Light  •  Death Coil  •  Healing Wave|n|cffffcc00Ultimate|r  AoE Invisibility|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  16  +1.8|nINT  18  +2.2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Healing Wave" # Tooltip - Extended
 utip string = "TRIGSTR_9287" @base      # Tooltip - Basic
 upro string = "TRIGSTR_4230" @base
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNBanditMage.blp" # Icon - Score Screen
@@ -3084,7 +3097,7 @@ ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 
 [H02D : Hvwd]
-utub string = "TRIGSTR_4863" @base      # Tooltip - Extended
+utub string = "|cffffcc00Ranger|r  •  Lead 2  •  Hard|nSummon Hawk  •  Stun Arrow  •  Trueshot Aura|n|cffffcc00Ultimate|r  Multiple Arrows|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.9|nAGI  21  +2.3  (primary)|nINT  16  +1.6|n|nAttacks ground and air units.|nSuggested first skill  •  Trueshot Aura" # Tooltip - Extended
 utip string = "TRIGSTR_9277" @base      # Tooltip - Basic
 upro string = "TRIGSTR_12239" @base
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNSylvanusWindrunner.blp" # Icon - Score Screen
@@ -3097,7 +3110,7 @@ ubpx int = 2                            # Button Position (X)
 [E00U : Emfr]
 end = base
 uawt string = "TRIGSTR_9295"
-utub string = "TRIGSTR_10095"           # Tooltip - Extended
+utub string = "|cffffcc00The Craziest Cat Ever|r  •  Carry  •  Hard|nMoon Walk  •  Thunder Clap  •  Drunken Haze|n|cffffcc00Ultimate|r  Reincarnation|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  17  +1.8|nINT  16  +2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Thunder Clap" # Tooltip - Extended
 utpr string = "TRIGSTR_9297"
 utip string = "TRIGSTR_9298"            # Tooltip - Basic
 unam string = "TRIGSTR_9299"            # Name
@@ -3112,7 +3125,7 @@ ubpx int = 2 @0                         # Button Position (X)
 [H02E : Hlgr]
 end = base
 unam string = "TRIGSTR_7247"            # Name
-utub string = "TRIGSTR_5725"            # Tooltip - Extended
+utub string = "|cffffcc00The Summoner|r  •  Lead  •  Medium|nEntangling Roots  •  Endurance Aura  •  Summon Quilbeast|n|cffffcc00Ultimate|r  CHIMERA|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.3  (primary)|nAGI  16  +1.8|nINT  16  +1.7|n|nAttacks ground units." # Tooltip - Extended
 utip string = "TRIGSTR_8092"            # Tooltip - Basic
 upro string = "TRIGSTR_4929"
 utpr string = "TRIGSTR_9905"
@@ -3122,7 +3135,7 @@ uhot string = "TRIGSTR_318"             # Hotkey
 
 [E00V : Eevi]
 end = base
-utub string = "TRIGSTR_10397"           # Tooltip - Extended
+utub string = "|cffffcc00Angel of Doom|r  •  Lead 2  •  Medium|nTichmeh Armorz Aura  •  Awe Aura  •  Slow Aura|n|cffffcc00Ultimate|r  Terror Wolf|n|n|cffffcc00Normal start and growth per level|r|nSTR  20  +2.5|nAGI  20  +2.5  (primary)|nINT  1  +1|n|nAttacks ground units." # Tooltip - Extended
 unam string = "TRIGSTR_9290"            # Name
 uawt string = "TRIGSTR_9291"
 utpr string = "TRIGSTR_9292"
@@ -3160,7 +3173,7 @@ upro string = "TRIGSTR_8664"
 utip string = "TRIGSTR_6005"            # Tooltip - Basic
 uawt string = "TRIGSTR_6006"
 utpr string = "TRIGSTR_6007"
-utub string = "TRIGSTR_9900"            # Tooltip - Extended
+utub string = "|cffffcc00Pirate|r  •  Transmute  •  Easy|nCripple  •  Send Pirate Ship  •  Blink|n|cffffcc00Ultimate|r  Transmute|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.7|nAGI  17  +2|nINT  17  +1.8  (primary)|n|nAttacks ground units." # Tooltip - Extended
 usnd string = "Proudmoore"              # Unit Sound Set
 umdl string = "units\\other\\Proudmoore\\Proudmoore.mdl" # Model File
 ua1m string = "Abilities\\Weapons\\Rifle\\RifleImpact.mdl" # Attack 1 - Projectile Art
@@ -3180,7 +3193,7 @@ upro string = "TRIGSTR_14479"
 utip string = "TRIGSTR_6115"            # Tooltip - Basic
 uawt string = "TRIGSTR_6116"
 utpr string = "TRIGSTR_6117"
-utub string = "TRIGSTR_12641"           # Tooltip - Extended
+utub string = "|cffffcc00YETI|r  •  Carry  •  Medium|nHibernate  •  Chaotic Frost  •  Cleaving Attack|n|cffffcc00Ultimate|r  Transformation|n|n|cffffcc00Normal start and growth per level|r|nSTR  22  +2.3  (primary)|nAGI  19  +2.2|nINT  17  +1.6|n|nAttacks ground units." # Tooltip - Extended
 usnd string = "Wendigo"                 # Unit Sound Set
 umdl string = "units\\creeps\\Wendigo\\Wendigo.mdl" # Model File
 ua1m string = "_.mdl"                   # Attack 1 - Projectile Art
@@ -3202,7 +3215,7 @@ upro string = "TRIGSTR_7311"
 utip string = "TRIGSTR_5493"            # Tooltip - Basic
 uawt string = "TRIGSTR_5494"
 utpr string = "TRIGSTR_5495"
-utub string = "TRIGSTR_5432"            # Tooltip - Extended
+utub string = "|cffffcc00Pander Prospero|r  •  Transmute  •  Easy|nBloodlust  •  Preserve  •  Devour Magic|n|cffffcc00Ultimate|r  Transmute|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.7|nAGI  17  +2.1  (primary)|nINT  17  +1.9|n|nAttacks ground and air units.|nSuggested first skill  •  Bloodlust" # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNFelGuard.blp" # Icon - Score Screen
 uico string = "ReplaceableTextures\\CommandButtons\\BTNFelGuard.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
@@ -3280,7 +3293,7 @@ upor string = ""                        # Portrait Model File
 unam string = "TRIGSTR_5229"            # Name
 uhot string = "TRIGSTR_2578"            # Hotkey
 utip string = "TRIGSTR_5230"            # Tooltip - Basic
-utub string = "TRIGSTR_9948"            # Tooltip - Extended
+utub string = "|cffffcc00Expohate|r  •  Carry  •  Medium|nLeave if you don’t get Myrmidon  •  Slow Aura  •  Oh no, I forgot to mass|n|cffffcc00Ultimate|r  No Pool/No Share|n|n|cffffcc00Normal start and growth per level|r|nSTR  20  +2.3  (primary)|nAGI  16  +1.7|nINT  18  +2|n|nAttacks ground and air units." # Tooltip - Extended
 uawt string = "TRIGSTR_5237"
 utpr string = "TRIGSTR_5238"
 upro string = "TRIGSTR_8091"
@@ -3299,7 +3312,7 @@ upro string = "TRIGSTR_5200"
 utip string = "TRIGSTR_5273"            # Tooltip - Basic
 uawt string = "TRIGSTR_5274"
 utpr string = "TRIGSTR_5275"
-utub string = "TRIGSTR_10276"           # Tooltip - Extended
+utub string = "|cffffcc00W-a-r-l-o-c-k|r  •  Carry  •  Medium|nForked Lightning  •  Charge  •  Brilliance Aura|n|cffffcc00Ultimate|r  Vengeance of the Gods|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +1.9|nAGI  17  +1.9|nINT  20  +2.2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Forked Lightning" # Tooltip - Extended
 umdl string = "war3mapImported\\BloodelfWizard.mdl" # Model File
 ua1m string = "Abilities\\Weapons\\NecromancerMissile\\NecromancerMissile.mdl" # Attack 1 - Projectile Art
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNCloak.blp" # Icon - Score Screen
@@ -3347,7 +3360,7 @@ uclr int = 75                           # Tinting Color 1 (Red)
 
 [o00K : oshm]
 ucut string = "TRIGSTR_9306" @base      # Caster Upgrade Tips
-utub string = "TRIGSTR_8445" @base      # Tooltip - Extended
+utub string = "Versatile spellcaster, Can cast Windwalk, Polymorph, Abolish Magic and Illusion. Also has evasion and spell resistance. |n|n|cffffcc00Attacks land and air units.|r" # Tooltip - Extended
 unsf string = "TRIGSTR_6933"            # Name - Editor Suffix
 unam string = "TRIGSTR_5722"            # Name
 umdl string = "units\\human\\Sorceress\\Sorceress_V1.mdl" # Model File
@@ -3480,7 +3493,7 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNMarine.blp" # Icon - Game
 upro string = "TRIGSTR_6198"
 upru int = 1
 usnd string = "HeroMountainKing"        # Unit Sound Set
-utub string = "TRIGSTR_7504"            # Tooltip - Extended
+utub string = "|cffffcc00Tactician|r  •  Support  •  Easy|nHealing Wave  •  Command Aura  •  Reinforcements|n|cffffcc00Ultimate|r  Summon Mauroder|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  16  +1.7|nINT  20  +2.2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Command Aura" # Tooltip - Extended
 uawt string = "TRIGSTR_6076"
 utpr string = "TRIGSTR_6077"
 usca real = 1.35                        # Scaling Value
@@ -3601,7 +3614,7 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNRifleman Lordaeron.blp" #
 upro string = "TRIGSTR_8096"
 upru int = 3
 usnd string = "Bandit"                  # Unit Sound Set
-utub string = "TRIGSTR_1939"            # Tooltip - Extended
+utub string = "|cffffcc00Soviet Sniper|r  •  Caster  •  Hard|nReposition  •  Searing Shot  •  Faerie Fire|n|cffffcc00Ultimate|r  Golovu Shot|n|n|cffffcc00Normal start and growth per level|r|nSTR  16  +1.7|nAGI  19  +2.5  (primary)|nINT  16  +1.8|n|nAttacks ground and air units.|nSuggested first skill  •  Reposition" # Tooltip - Extended
 uawt string = "TRIGSTR_4892"
 utpr string = "TRIGSTR_4893"
 usca real = 1.5                         # Scaling Value
@@ -3620,7 +3633,7 @@ upro string = "TRIGSTR_6253"
 upru int = 3
 uawt string = "TRIGSTR_6254"
 utpr string = "TRIGSTR_6255"
-utub string = "TRIGSTR_3463"            # Tooltip - Extended
+utub string = "|cffffcc00Lawyer|r  •  Caster  •  Medium|nStudent Debt  •  Objection!  •  Legal Research|n|cffffcc00Ultimate|r  Not Guilty|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2|nAGI  18  +1.5|nINT  21  +2.5  (primary)|n|nAttacks ground and air units." # Tooltip - Extended
 uhas string = ""                        # Hero Skin
 uico string = "ReplaceableTextures\\CommandButtons\\BTNBaldie.blp" # Icon - Game Interface
 ua1m string = "Abilities\\Weapons\\FireBallMissile\\FireBallMissile.mdl" # Attack 1 - Projectile Art
@@ -3700,7 +3713,7 @@ upru int = 1
 uawt string = "TRIGSTR_5945"
 utpr string = "TRIGSTR_5998"
 uhas string = ""                        # Hero Skin
-utub string = "TRIGSTR_13140"           # Tooltip - Extended
+utub string = "|cffffcc00Reptile|r  •  Carry  •  Medium|nAcid Bomb  •  Acid Armor  •  Decapitate|n|cffffcc00Ultimate|r  Swift Strike|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +1.9|nAGI  20  +2.5  (primary)|nINT  18  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Acid Bomb" # Tooltip - Extended
 usnd string = "Grunt"                   # Unit Sound Set
 ussc real = 1.6                         # Selection Scale
 ubpx int = 2                            # Button Position (X)
@@ -3711,7 +3724,7 @@ upro string = "TRIGSTR_13118"
 utip string = "TRIGSTR_6433"            # Tooltip - Basic
 uawt string = "TRIGSTR_6441"
 utpr string = "TRIGSTR_6445"
-utub string = "TRIGSTR_12642"           # Tooltip - Extended
+utub string = "|cffffcc00Footgirl|r  •  Carry  •  Hard|nInterchange  •  Mass Entangling Roots  •  Anti-magic Shell|n|cffffcc00Ultimate|r  Mystical Bomb|n|n|cffffcc00Normal start and growth per level|r|nSTR  19  +2.1|nAGI  18  +1.8|nINT  19  +1.9  (primary)|n|nAttacks ground and air units." # Tooltip - Extended
 ua1m string = ".mdl"                    # Attack 1 - Projectile Art
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNFemaleCaptain.blp" # Icon - Score Screen
 uico string = "ReplaceableTextures\\CommandButtons\\BTNFemaleCaptain.blp" # Icon - Game Interface
@@ -3851,7 +3864,7 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNShips_Doctor_Kul-Tiras_HD
 upro string = "TRIGSTR_735"
 uawt string = "TRIGSTR_1033"
 utip string = "TRIGSTR_1737"            # Tooltip - Basic
-utub string = "TRIGSTR_12540"           # Tooltip - Extended
+utub string = "|cffffcc00Ship's Doctor|r  •  Lead 3  •  Easy|nHealing Ward  •  Ensnare  •  Endurance Aura|n|cffffcc00Ultimate|r  Cannon Ball Rain|n|n|cffffcc00Normal start and growth per level|r|nSTR  19  +2.1|nAGI  15  +1.5  (primary)|nINT  19  +2|n|nAttacks ground units.|nSuggested first skill  •  Healing Ward" # Tooltip - Extended
 utpr string = "TRIGSTR_1739"
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNShips_Doctor_Kul-Tiras_HD.blp" # Icon - Score Screen
 upru int = 1
@@ -3873,7 +3886,7 @@ uawt string = "TRIGSTR_7037"
 utpr string = "TRIGSTR_7038"
 uhas string = ""                        # Hero Skin
 umdl string = "Lo-Gosh.mdl"             # Model File
-utub string = "TRIGSTR_11998"           # Tooltip - Extended
+utub string = "|cffffcc00Architect|r  •  Summoner  •  Hard|nRecruit  •  Tower Defense  •  Summon Clockwerks|n|cffffcc00Ultimate|r  Raise Morale|n|n|cffffcc00Normal start and growth per level|r|nSTR  19  +2|nAGI  18  +1.6|nINT  20  +2.4  (primary)|n|nAttacks ground units.|nSuggested first skill  •  Tower Defense" # Tooltip - Extended
 uico string = "ReplaceableTextures\\CommandButtons\\BTNwarrior.blp" # Icon - Game Interface
 usca real = 1.2                         # Scaling Value
 uimz unreal = 80                        # Projectile Impact - Z
@@ -3991,7 +4004,7 @@ uspa string = "units\\demon\\Warlock\\Warlock.mdl" # Special
 uhot string = "TRIGSTR_2387"            # Hotkey
 upro string = "TRIGSTR_4743"
 usnd string = "HeroArchMage"            # Unit Sound Set
-utub string = "TRIGSTR_5529"            # Tooltip - Extended
+utub string = "|cffffcc00Wheelchair Warlock|r  •  Hero Killer  •  Medium|nEnergy Ball  •  Charge  •  Decapitate|n|cffffcc00Ultimate|r  Duplicate|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +2|nAGI  17  +1.9|nINT  18  +2.2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Charge" # Tooltip - Extended
 uawt string = "TRIGSTR_4822"
 utip string = "TRIGSTR_5439"            # Tooltip - Basic
 utpr string = "TRIGSTR_5441"
@@ -4028,7 +4041,7 @@ upru int = 1
 uhas string = ""                        # Hero Skin
 usnd string = "Draenei"                 # Unit Sound Set
 umsl string = ""                        # Movement
-utub string = "TRIGSTR_2186"            # Tooltip - Extended
+utub string = "|cffffcc00Dragon Tamer|r  •  Carry  •  Medium|nSwift Aura  •  Dragon Flare  •  Summon Elemental Dragons|n|cffffcc00Ultimate|r  Summon Deathwing|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2|nAGI  18  +2|nINT  18  +2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Dragon Flare" # Tooltip - Extended
 ubpx int = 2                            # Button Position (X)
 
 [e00W : edtm]
@@ -4220,7 +4233,7 @@ upro string = "TRIGSTR_16627"
 uawt string = "TRIGSTR_6353"
 utip string = "TRIGSTR_8018"            # Tooltip - Basic
 utpr string = "TRIGSTR_8019"
-utub string = "TRIGSTR_12096"           # Tooltip - Extended
+utub string = "|cffffcc00WooJ|r  •  Hero Killer  •  Medium|nShock  •  Dash  •  Hammer|n|cffffcc00Ultimate|r  God Hammer|n|n|cffffcc00Normal start and growth per level|r|nSTR  19  +1.8|nAGI  17  +1.7|nINT  18  +2.3  (primary)|n|nAttacks ground units.|nSuggested first skill  •  Hammer" # Tooltip - Extended
 usca real = 1.3                         # Scaling Value
 uhas string = ""                        # Hero Skin
 ussc real = 1.4                         # Selection Scale
@@ -4396,7 +4409,7 @@ umsl string = ""                        # Movement
 usnd string = "Wolf"                    # Unit Sound Set
 uawt string = "TRIGSTR_8255"
 utip string = "TRIGSTR_8256"            # Tooltip - Basic
-utub string = "TRIGSTR_6009"            # Tooltip - Extended
+utub string = "|cffffcc00Man's Best Friend|r  •  Lead 2  •  Medium|nHoly Dog Aura  •  Unholy Dog Aura  •  Trueshot Dog Aura|n|cffffcc00Ultimate|r  Stampede|n|n|cffffcc00Normal start and growth per level|r|nSTR  14  +2|nAGI  13  +2  (primary)|nINT  1  +1|n|nAttacks ground units." # Tooltip - Extended
 utpr string = "TRIGSTR_8258"
 upro string = "TRIGSTR_8423"
 upru int = 1
@@ -4547,7 +4560,7 @@ upro string = "TRIGSTR_12396"
 upru int = 1
 uawt string = "TRIGSTR_6420"
 utpr string = "TRIGSTR_6421"
-utub string = "TRIGSTR_10403"           # Tooltip - Extended
+utub string = "|cffffcc00Shere-Khan|r  •  Hero Killer  •  Hard|nMoon Walk  •  Tiger Strike  •  Tiger Swipe|n|cffffcc00Ultimate|r  Stasis Trap|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +2|nAGI  19  +2.5  (primary)|nINT  14  +1.5|n|nAttacks ground units." # Tooltip - Extended
 umdl string = "HeroTigerianSlicer.mdl"  # Model File
 uico string = "ReplaceableTextures\\CommandButtons\\BTNTigerLook.blp" # Icon - Game Interface
 uhas string = ""                        # Hero Skin
@@ -4565,7 +4578,7 @@ upro string = "TRIGSTR_7565"
 upru int = 1
 uawt string = "TRIGSTR_5922"
 utpr string = "TRIGSTR_5923"
-utub string = "TRIGSTR_8506"            # Tooltip - Extended
+utub string = "|cffffcc00Archangel|r  •  Carry  •  Medium|nDivine Smite  •  Holy Light  •  Vampiric Aura|n|cffffcc00Ultimate|r  Reincarnation|n|n|cffffcc00Normal start and growth per level|r|nSTR  19  +2.2  (primary)|nAGI  17  +2|nINT  17  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Divine Smite" # Tooltip - Extended
 uhas string = ""                        # Hero Skin
 ussc real = 1.5                         # Selection Scale
 usca real = 1.5                         # Scaling Value
@@ -4688,7 +4701,7 @@ upro string = "TRIGSTR_15878"
 utip string = "TRIGSTR_5868"            # Tooltip - Basic
 uawt string = "TRIGSTR_5869"
 utpr string = "TRIGSTR_5891"
-utub string = "Shield allied heroes and control enemy movement." # Tooltip - Extended
+utub string = "|cffffcc00Guardian|r|nTime Warp  •  Force Field  •  Psionic Recall|n|cffffcc00Ultimate|r  Guardian Shield|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2|nAGI  18  +1.5|nINT  21  +2.5  (primary)|n|nAttacks ground and air units." # Tooltip - Extended
 usnd string = "Proudmoore"              # Unit Sound Set
 ussi string = ""                        # Icon - Score Screen
 uico string = "ReplaceableTextures\\CommandButtons\\BTNGenericProtoss.blp" # Icon - Game Interface
@@ -4747,27 +4760,27 @@ upor string = ""                        # Portrait Model File
 
 [u00G : ucry]
 utub string = "TRIGSTR_6736" @base      # Tooltip - Extended
-ussc real = 1.5 @base                   # Selection Scale
+ussc real = 1.1 @base                   # Selection Scale
 ushh real = 150 @base                   # Shadow Image - Height
 ushw real = 150 @base                   # Shadow Image - Width
 ushx real = 50 @base                    # Shadow Image - Center X
 ushy real = 50 @base                    # Shadow Image - Center Y
-unsf string = "TRIGSTR_12691"           # Name - Editor Suffix
+unsf string = "TRIGSTR_12901"           # Name - Editor Suffix
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
 umdl string = "war3mapImported\\SkeletonJuggernaut.mdl" # Model File
-ua1m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 1 - Projectile Art
-usca real = 1.05                        # Scaling Value
-uclr int = 150                          # Tinting Color 1 (Red)
-uclg int = 150                          # Tinting Color 2 (Green)
-uclb int = 150                          # Tinting Color 3 (Blue)
+ua1m string = ".mdl"                    # Attack 1 - Projectile Art
+usca real = 1.1                         # Scaling Value
+uclr int = 125                          # Tinting Color 1 (Red)
+uclg int = 125                          # Tinting Color 2 (Green)
+uclb int = 125                          # Tinting Color 3 (Blue)
 usnd string = "SkeletonArcher"          # Unit Sound Set
-unam string = "TRIGSTR_12902"           # Name
+unam string = "Skeleton Warrior"        # Name
 ulpx unreal = 20                        # Projectile Launch - X
 ulpy unreal = 30                        # Projectile Launch - Y
 ulpz unreal = 80                        # Projectile Launch - Z
 uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
-ua2m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 2 - Projectile Art
 uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
+upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model File
 
 [u00H : uskm]
 utub string = "TRIGSTR_6749"            # Tooltip - Extended
@@ -4816,7 +4829,7 @@ utpr string = "TRIGSTR_8020"
 umdl string = "Thor.mdl"                # Model File
 usca real = 0.95                        # Scaling Value
 uico string = "ReplaceableTextures\\CommandButtons\\BTNMountainKing.blp" # Icon - Game Interface
-utub string = "TRIGSTR_10404"           # Tooltip - Extended
+utub string = "|cffffcc00Thor|r  •  Hero Killer  •  Hard|nThrow Mjölnir  •  Thunder Clap  •  Bash|n|cffffcc00Ultimate|r  Powerhit|n|n|cffffcc00Normal start and growth per level|r|nSTR  21  +2.5  (primary)|nAGI  17  +1.6|nINT  18  +1.6|n|nAttacks ground units.|nSuggested first skill  •  Thunder Clap" # Tooltip - Extended
 ussc real = 1.7                         # Selection Scale
 
 [h049 : hfoo]
@@ -4872,7 +4885,7 @@ upro string = "TRIGSTR_10429"
 upru int = 1
 uawt string = "TRIGSTR_5123"
 utpr string = "TRIGSTR_5141"
-utub string = "TRIGSTR_10193"           # Tooltip - Extended
+utub string = "|cffffcc00Dark Sorceress|r  •  Support  •  Easy|nHealing Wave  •  Howl of Terror  •  Death Ward|n|cffffcc00Ultimate|r  Inferno|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  16  +1.7|nINT  19  +2.2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Death Ward" # Tooltip - Extended
 uhas string = ""                        # Hero Skin
 uico string = "ReplaceableTextures\\CommandButtons\\BTNHeroFemaleNecromancer.blp" # Icon - Game Interface
 usca real = 1.3                         # Scaling Value
@@ -4886,13 +4899,13 @@ unam string = "TRIGSTR_10119"           # Name
 uabs string = ""                        # Normal Skin
 uico string = "ReplaceableTextures\\CommandButtons\\BTNDeadProphetStaff.blp" # Icon - Game Interface
 umdl string = "GreaterShadowWard.mdl"   # Model File
-usca real = 0.8                         # Scaling Value
+usca real = 1                           # Scaling Value
 upor string = ""                        # Portrait Model File
 
 [E00Y : Efur]
 end = base
 unam string = "TRIGSTR_10121"           # Name
-utub string = "TRIGSTR_10607"           # Tooltip - Extended
+utub string = "|cffffcc00Drunken Templar|r  •  Support  •  Easy|nHealing Wave  •  Drunken Haze  •  Summon Brewers|n|cffffcc00Ultimate|r  Absinthe|n|n|cffffcc00Normal start and growth per level|r|nSTR  19  +1.9|nAGI  17  +1.6|nINT  21  +2.3  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Summon Brewers" # Tooltip - Extended
 utip string = "TRIGSTR_10123"           # Tooltip - Basic
 upro string = "TRIGSTR_9924"
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNStormforgerIcon.blp" @0 # Icon - Score Screen
@@ -4927,7 +4940,7 @@ upro string = "TRIGSTR_4419"
 uawt string = "TRIGSTR_1527"
 utip string = "TRIGSTR_10356"           # Tooltip - Basic
 utpr string = "TRIGSTR_1528"
-utub string = "TRIGSTR_8246"            # Tooltip - Extended
+utub string = "|cffffcc00Akama|r  -  Ranged hero killer  -  Hard|nShadow Step, Shadow Strike and Life Drain.|n|n|cffffcc00Veil of Silence|r follows Akama for 15 seconds, silencing and slowing nearby enemies.|n|nStart with Life Drain to heal while fighting enemy heroes.|n|cffffcc00Attacks ground and air units.|r" # Tooltip - Extended
 uhot string = "TRIGSTR_2390"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
 upru int = 1
@@ -4966,7 +4979,7 @@ upro string = "TRIGSTR_12335"
 utip string = "TRIGSTR_10508"           # Tooltip - Basic
 uawt string = "TRIGSTR_10509"
 utpr string = "TRIGSTR_10510"
-utub string = "TRIGSTR_3464"            # Tooltip - Extended
+utub string = "|cffffcc00Corruptor|r  •  Transmute|nDefile  •  Corruption  •  Corrupted Attack|n|cffffcc00Ultimate|r  Transmute|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2|nAGI  18  +2|nINT  18  +2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Corruption" # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPestilantPrince.blp" # Icon - Score Screen
 uico string = "ReplaceableTextures\\CommandButtons\\BTNPestilantPrince.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
@@ -5013,7 +5026,7 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNBlackTemplar.blp" # Icon 
 upro string = "TRIGSTR_5492"
 uawt string = "TRIGSTR_1839"
 utip string = "TRIGSTR_1840"            # Tooltip - Basic
-utub string = "TRIGSTR_7694"            # Tooltip - Extended
+utub string = "|cffffcc00The Guard|r  •  Lead Caster  •  Hard|nJustice Hook  •  Howl of Terror  •  Invisibility|n|cffffcc00Ultimate|r  Prison Cell|n|n|cffffcc00Normal start and growth per level|r|nSTR  20  +2.4  (primary)|nAGI  17  +1.6|nINT  19  +1.8|n|nAttacks ground units.|nSuggested first skill  •  Justice Hook" # Tooltip - Extended
 utpr string = "TRIGSTR_4348"
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNBlackTemplar.blp" # Icon - Score Screen
 upru int = 1
@@ -5615,7 +5628,7 @@ upro string = "TRIGSTR_736"
 utip string = "TRIGSTR_3914"            # Tooltip - Basic
 uawt string = "TRIGSTR_13418"
 utpr string = "TRIGSTR_13419"
-utub string = "TRIGSTR_17053"           # Tooltip - Extended
+utub string = "|cffffcc00Zeus|r  •  Carry  •  Medium|nBrilliance Aura  •  Chain Lightning  •  Shock|n|cffffcc00Ultimate|r  Monsoon|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  16  +1.6|nINT  19  +2.4  (primary)|n|nAttacks ground and air units." # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroKingTerenas.blp" # Icon - Score Screen
 uico string = "ReplaceableTextures\\CommandButtons\\BTNHeroKingTerenas.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
@@ -5636,7 +5649,7 @@ utip string = "TRIGSTR_9351"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNBansheeRanger.blp" # Icon - Score Screen
 usca real = 1.3                         # Scaling Value
 uhas string = "ANsi,ANba,A06H,ANch"     # Hero Skin
-utub string = "TRIGSTR_6015"            # Tooltip - Extended
+utub string = "|cffffcc00Dark Ranger|r  •  Lead 2  •  Hard|nSilence  •  Black Arrow  •  Unholy Aura|n|cffffcc00Ultimate|r  Charm|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +1.8|nAGI  22  +2.4  (primary)|nINT  19  +1.9|n|nAttacks ground and air units.|nSuggested first skill  •  Black Arrow" # Tooltip - Extended
 unsf string = "TRIGSTR_12775"           # Name - Editor Suffix
 ubpy int = 0                            # Button Position (Y)
 
@@ -5646,7 +5659,7 @@ utip string = "TRIGSTR_9857"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\SSCWight.blp" # Icon - Score Screen
 upro string = "TRIGSTR_16481"
 upru int = 1
-utub string = "TRIGSTR_13308"           # Tooltip - Extended
+utub string = "|cffffcc00Reaper|r  •  Carry  •  Medium|nScythe  •  Dark Ritual  •  Summon Ghouls|n|cffffcc00Ultimate|r  Murder|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +2|nAGI  17  +1.8|nINT  19  +2.2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Scythe" # Tooltip - Extended
 unam string = "TRIGSTR_13198"           # Name
 uawt string = "TRIGSTR_13232"
 usnd string = "Varimathras"             # Unit Sound Set
@@ -5666,7 +5679,7 @@ ubpx int = 1                            # Button Position (X)
 ubpx int = 1                            # Button Position (X)
 uhot string = "TRIGSTR_2581"            # Hotkey
 utip string = "TRIGSTR_6194"            # Tooltip - Basic
-utub string = "TRIGSTR_16265"           # Tooltip - Extended
+utub string = "|cffffcc00Ratling Gunner|r  •  Caster  •  Medium|nSpirit Link  •  Decoy Bomb  •  Bloodlust|n|cffffcc00Ultimate|r  Cannon Ball Rain|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  21  +2.4  (primary)|nINT  18  +1.8|n|nAttacks ground and air units.|nSuggested first skill  •  Decoy Bomb" # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNratling.blp" # Icon - Score Screen
 uabs string = "AInv"                    # Normal Skin
 unam string = "TRIGSTR_12783"           # Name
@@ -5690,7 +5703,7 @@ uhot string = "TRIGSTR_609"             # Hotkey
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNTrollConjurer.blp" # Icon - Score Screen
 upro string = "TRIGSTR_12094"
 upru int = 1
-utub string = "TRIGSTR_7695"            # Tooltip - Extended
+utub string = "|cffffcc00Troll|r  •  Lead Caster  •  Hard|nThunder Axe  •  Hex  •  Bloodlust|n|cffffcc00Ultimate|r  Portal|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +2|nAGI  19  +2.4  (primary)|nINT  17  +1.6|n|nAttacks ground and air units.|nSuggested first skill  •  Thunder Axe" # Tooltip - Extended
 umdl string = "war3mapImported\\HeroTrollGodslayer.mdl" # Model File
 uico string = "ReplaceableTextures\\CommandButtons\\BTNTrollConjurer.blp" # Icon - Game Interface
 unam string = "TRIGSTR_13184"           # Name
@@ -5798,7 +5811,7 @@ upro string = "TRIGSTR_5172"
 utip string = "TRIGSTR_10366"           # Tooltip - Basic
 uawt string = "TRIGSTR_10367"
 utpr string = "TRIGSTR_10370"
-utub string = "TRIGSTR_1285"            # Tooltip - Extended
+utub string = "|cffffcc00Medivh|r  •  Healing Wave  •  Easy|nGust  •  Banish  •  Healing Wave|n|cffffcc00Ultimate|r  Tornado of Fire|n|n|cffffcc00Normal start and growth per level|r|nSTR  16  +1.9|nAGI  17  +1.5|nINT  22  +2.4  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Gust" # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNMedivh.blp" # Icon - Score Screen
 uico string = "ReplaceableTextures\\CommandButtons\\BTNMedivh.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
@@ -5836,7 +5849,7 @@ uabs string = "ACmi,ACtc" @0            # Normal Skin
 upor string = "ObsidianGolem.mdl" @0    # Portrait Model File
 
 [H04W : Hvwd]
-utub string = "TRIGSTR_3518" @base      # Tooltip - Extended
+utub string = "|cffffcc00Deadeye|r  •  Caster  •  Hard|nCrippling Wave  •  Deadshot  •  Corrupted Attack|n|cffffcc00Ultimate|r  Shattering Strike|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.9|nAGI  21  +2.5  (primary)|nINT  17  +1.5|n|nAttacks ground and air units.|nSuggested first skill  •  Crippling Wave" # Tooltip - Extended
 utip string = "TRIGSTR_9742" @base      # Tooltip - Basic
 upro string = "TRIGSTR_9057" @base
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNDeadeye.BLP" # Icon - Score Screen
@@ -5856,7 +5869,7 @@ ubpy int = 1                            # Button Position (Y)
 ubpx int = 1                            # Button Position (X)
 
 [H04X : Hvwd]
-utub string = "TRIGSTR_12101" @base     # Tooltip - Extended
+utub string = "|cffffcc00Nerubian Queen|r  •  Lead 3  •  Medium|nWeb  •  Summon Nightmares  •  Unholy Aura|n|cffffcc00Ultimate|r  Spiderling Swarm|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +1.8|nAGI  20  +2  (primary)|nINT  18  +2|n|nAttacks ground and air units.|nSuggested first skill  •  Unholy Aura" # Tooltip - Extended
 utip string = "TRIGSTR_12253" @base     # Tooltip - Basic
 upro string = "TRIGSTR_4417" @base
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNNerubianQueen.blp" # Icon - Score Screen
@@ -5890,7 +5903,7 @@ usnd string = "WitchDoctor"             # Unit Sound Set
 ubpx int = 3                            # Button Position (X)
 
 [E018 : Eevi]
-utub string = "TRIGSTR_3565" @base      # Tooltip - Extended
+utub string = "|cffffcc00Shredder|r  •  Summoner  •  Easy|nForce Of Nature  •  Boomerang Blade  •  Summon Clockwerks|n|cffffcc00Ultimate|r  Stasis Trap|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.2  (primary)|nAGI  18  +2|nINT  18  +2|n|nAttacks ground units.|nSuggested first skill  •  Boomerang Blade" # Tooltip - Extended
 unam string = "TRIGSTR_13345" @base     # Name
 uawt string = "TRIGSTR_13346" @base
 utpr string = "TRIGSTR_13435" @base
@@ -5930,7 +5943,7 @@ uspa string = "Objects\\Spawnmodels\\Undead\\UndeadLargeDeathExplode\\UndeadLarg
 umdl string = "war3mapImported\\SunWukong.mdl" # Model File
 uawt string = "TRIGSTR_4766"
 utpr string = "TRIGSTR_8635"
-utub string = "TRIGSTR_16464"           # Tooltip - Extended
+utub string = "|cffffcc00Monkey King|r  •  Caster  •  Hard|nStaff of the Jungle  •  Staff of the River  •  Jungle Brawler|n|cffffcc00Ultimate|r  Fury Dive|n|n|cffffcc00Normal start and growth per level|r|nSTR  19  +2  (primary)|nAGI  17  +2.1|nINT  16  +2|n|nAttacks ground units.|nSuggested first skill  •  Staff of the Jungle" # Tooltip - Extended
 usnd string = "HeroGoblinAlchemist"     # Unit Sound Set
 upru int = 1
 usca real = 1.3                         # Scaling Value
@@ -6611,7 +6624,7 @@ umsl string = ""                        # Movement
 usnd string = "Wolf"                    # Unit Sound Set
 uawt string = "TRIGSTR_17181"
 utip string = "TRIGSTR_17182"           # Tooltip - Basic
-utub string = "TRIGSTR_7696"            # Tooltip - Extended
+utub string = "|cffffcc00Chieftan's Companion|r  •  Lead Caster  •  Medium|nFeral Spirit  •  Fetch  •  Vampiric Aura|n|cffffcc00Ultimate|r  Ancestral Spirit|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +2|nAGI  20  +2.2  (primary)|nINT  16  +1.6|n|nAttacks ground and air units.|nSuggested first skill  •  Vampiric Aura" # Tooltip - Extended
 utpr string = "TRIGSTR_17189"
 uhot string = "TRIGSTR_654"             # Hotkey
 upro string = "TRIGSTR_17197"
@@ -6763,7 +6776,7 @@ uhot string = "TRIGSTR_2584"            # Hotkey
 utip string = "TRIGSTR_2194"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNSeaGiant.blp" # Icon - Score Screen
 ubpx int = 1                            # Button Position (X)
-utub string = "TRIGSTR_6750"            # Tooltip - Extended
+utub string = "|cffffcc00Sea Giant|r  •  Caster  •  Hard|nUnholy Frenzy  •  Elemental Wave  •  Tidal Smash|n|cffffcc00Ultimate|r  Tentacles|n|n|cffffcc00Normal start and growth per level|r|nSTR  18  +2.5  (primary)|nAGI  17  +1.8|nINT  15  +1.7|n|nAttacks ground units.|nSuggested first skill  •  Elemental Wave" # Tooltip - Extended
 upro string = "TRIGSTR_1208"
 upru int = 1
 uimz unreal = 80                        # Projectile Impact - Z
@@ -6882,102 +6895,106 @@ ucua string = "ReplaceableTextures\\CommandButtons\\UPGBerserk.blp" @0 # Caster 
 
 [u00I : ucry]
 utub string = "TRIGSTR_12896" @base     # Tooltip - Extended
-ussc real = 1.2 @base                   # Selection Scale
+ussc real = 1                           # Selection Scale
 ushh real = 150 @base                   # Shadow Image - Height
 ushw real = 150 @base                   # Shadow Image - Width
 ushx real = 50 @base                    # Shadow Image - Center X
 ushy real = 50 @base                    # Shadow Image - Center Y
 unsf string = "TRIGSTR_12879"           # Name - Editor Suffix
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
-umdl string = "war3mapImported\\SkeletonJuggernaut.mdl" # Model File
-ua1m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 1 - Projectile Art
+umdl string = "units\\undead\\Skeleton\\Skeleton.mdl" # Model File
+ua1m string = ".mdl"                    # Attack 1 - Projectile Art
 usnd string = "SkeletonArcher"          # Unit Sound Set
-unam string = "TRIGSTR_12903"           # Name
+unam string = "Skeleton Warrior"        # Name
 ulpx unreal = 20                        # Projectile Launch - X
 ulpy unreal = 30                        # Projectile Launch - Y
 ulpz unreal = 80                        # Projectile Launch - Z
 uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
+upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model File
+usca real = 1                           # Scaling Value
 
 [u00K : ucry]
-utub string = "TRIGSTR_12898" @base     # Tooltip - Extended
-ussc real = 1.35 @base                  # Selection Scale
+utub string = "TRIGSTR_12896" @base     # Tooltip - Extended
+ussc real = 1.3 @base                   # Selection Scale
 ushh real = 150 @base                   # Shadow Image - Height
 ushw real = 150 @base                   # Shadow Image - Width
 ushx real = 50 @base                    # Shadow Image - Center X
 ushy real = 50 @base                    # Shadow Image - Center Y
-unsf string = "TRIGSTR_12897"           # Name - Editor Suffix
+unsf string = "TRIGSTR_12691"           # Name - Editor Suffix
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
-umdl string = "war3mapImported\\SkeletonJuggernaut.mdl" # Model File
-ua1m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 1 - Projectile Art
+umdl string = "units\\undead\\Skeleton\\Skeleton.mdl" # Model File
+ua1m string = ".mdl"                    # Attack 1 - Projectile Art
 usnd string = "SkeletonArcher"          # Unit Sound Set
-unam string = "TRIGSTR_12904"           # Name
-usca real = 0.95                        # Scaling Value
+unam string = "Skeleton Warrior"        # Name
+usca real = 1.3                         # Scaling Value
 ulpx unreal = 20                        # Projectile Launch - X
 ulpy unreal = 30                        # Projectile Launch - Y
 ulpz unreal = 80                        # Projectile Launch - Z
 uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
-ua2m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 2 - Projectile Art
 uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
+upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model File
+uclb int = 150                          # Tinting Color 3 (Blue)
+uclg int = 110                          # Tinting Color 2 (Green)
+uclr int = 125                          # Tinting Color 1 (Red)
 
 [u00L : ucry]
-utub string = "TRIGSTR_12900" @base     # Tooltip - Extended
-ussc real = 1.45 @base                  # Selection Scale
-ushh real = 150 @base                   # Shadow Image - Height
-ushw real = 150 @base                   # Shadow Image - Width
-ushx real = 50 @base                    # Shadow Image - Center X
-ushy real = 50 @base                    # Shadow Image - Center Y
-unsf string = "TRIGSTR_12899"           # Name - Editor Suffix
-uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
-umdl string = "war3mapImported\\SkeletonJuggernaut.mdl" # Model File
-usca real = 1.25                        # Scaling Value
-ua1m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 1 - Projectile Art
-uclr int = 100                          # Tinting Color 1 (Red)
-uclg int = 100                          # Tinting Color 2 (Green)
-uclb int = 100                          # Tinting Color 3 (Blue)
-usnd string = "SkeletonArcher"          # Unit Sound Set
-unam string = "TRIGSTR_12905"           # Name
-ulpx unreal = 20                        # Projectile Launch - X
-ulpy unreal = 30                        # Projectile Launch - Y
-ulpz unreal = 80                        # Projectile Launch - Z
-uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
-uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
-ua2m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 2 - Projectile Art
-
-[abom : ucry]
-utub string = "TRIGSTR_13281" @base     # Tooltip - Extended
+utub string = "TRIGSTR_12898" @base     # Tooltip - Extended
 ussc real = 1.4 @base                   # Selection Scale
 ushh real = 150 @base                   # Shadow Image - Height
 ushw real = 150 @base                   # Shadow Image - Width
 ushx real = 50 @base                    # Shadow Image - Center X
 ushy real = 50 @base                    # Shadow Image - Center Y
-unsf string = "TRIGSTR_12901"           # Name - Editor Suffix
+unsf string = "(DR Summon 6)"           # Name - Editor Suffix
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
 umdl string = "war3mapImported\\SkeletonJuggernaut.mdl" # Model File
-ua1m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 1 - Projectile Art
-usca real = 1.15                        # Scaling Value
-uclb int = 150                          # Tinting Color 3 (Blue)
-uclg int = 150                          # Tinting Color 2 (Green)
-uclr int = 150                          # Tinting Color 1 (Red)
+usca real = 1.4                         # Scaling Value
+ua1m string = ".mdl"                    # Attack 1 - Projectile Art
+uclr int = 75                           # Tinting Color 1 (Red)
+uclb int = 100                          # Tinting Color 3 (Blue)
 usnd string = "SkeletonArcher"          # Unit Sound Set
-unam string = "TRIGSTR_12926"           # Name
+unam string = "Skeleton Warrior"        # Name
 ulpx unreal = 20                        # Projectile Launch - X
 ulpy unreal = 30                        # Projectile Launch - Y
 ulpz unreal = 80                        # Projectile Launch - Z
 uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
-ua2m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 2 - Projectile Art
+uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
+uclg int = 200                          # Tinting Color 2 (Green)
+
+[abom : ucry]
+utub string = "TRIGSTR_13281" @base     # Tooltip - Extended
+ussc real = 1.25                        # Selection Scale
+ushh real = 150 @base                   # Shadow Image - Height
+ushw real = 150 @base                   # Shadow Image - Width
+ushx real = 50 @base                    # Shadow Image - Center X
+ushy real = 50 @base                    # Shadow Image - Center Y
+unsf string = "(DR Summon 5)"           # Name - Editor Suffix
+uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
+umdl string = "war3mapImported\\SkeletonJuggernaut.mdl" # Model File
+ua1m string = ".mdl"                    # Attack 1 - Projectile Art
+usca real = 1.25                        # Scaling Value
+uclb int = 175                          # Tinting Color 3 (Blue)
+uclg int = 100                          # Tinting Color 2 (Green)
+uclr int = 100                          # Tinting Color 1 (Red)
+usnd string = "SkeletonArcher"          # Unit Sound Set
+unam string = "Skeleton Warrior"        # Name
+ulpx unreal = 20                        # Projectile Launch - X
+ulpy unreal = 30                        # Projectile Launch - Y
+ulpz unreal = 80                        # Projectile Launch - Z
+uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
 uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
 
 [h01P : hkni]
 
 [n038 : nfac]
 unsf string = "TRIGSTR_7214"            # Name - Editor Suffix
+utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light." # Tooltip - Extended
 
 [N00H : Nbrn]
 uhot string = "TRIGSTR_643"             # Hotkey
 utip string = "TRIGSTR_588"             # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNSylvanasWindrunner.blp" # Icon - Score Screen
 uhas string = ""                        # Hero Skin
-utub string = "TRIGSTR_5968"            # Tooltip - Extended
+utub string = "|cffffcc00Sylvanus|r  •  Lead 2  •  Medium|nDark Binding  •  Corruption  •  Trueshot Aura|n|cffffcc00Ultimate|r  Summon Nether Dragons|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  20  +2.2  (primary)|nINT  17  +1.9|n|nAttacks ground and air units.|nSuggested first skill  •  Dark Binding" # Tooltip - Extended
 umdl string = "war3mapImported\\DarkRanger.mdl" # Model File
 upor string = "war3mapImported\\DarkRanger.mdl" # Portrait Model File
 ua1m string = "war3mapImported\\Void Arrow.mdl" # Attack 1 - Projectile Art
@@ -7043,7 +7060,7 @@ usnd string = "Chimaera"                # Unit Sound Set
 unam string = "TRIGSTR_10064"           # Name
 ussc real = 2                           # Selection Scale
 unsf string = "TRIGSTR_10068"           # Name - Editor Suffix
-usca real = 1.4                         # Scaling Value
+usca real = 1.5                         # Scaling Value
 uclg int = 50                           # Tinting Color 2 (Green)
 uclr int = 175                          # Tinting Color 1 (Red)
 uclb int = 25                           # Tinting Color 3 (Blue)
@@ -7055,7 +7072,7 @@ usnd string = "Chimaera"                # Unit Sound Set
 unam string = "TRIGSTR_10232"           # Name
 ussc real = 2                           # Selection Scale
 unsf string = "TRIGSTR_10189"           # Name - Editor Suffix
-usca real = 1.7                         # Scaling Value
+usca real = 1.8                         # Scaling Value
 uclb int = 40                           # Tinting Color 3 (Blue)
 
 [h020 : hfoo]
@@ -7980,9 +7997,9 @@ ubpy int = 0                            # Button Position (Y)
 unsf string = "TRIGSTR_12781"           # Name - Editor Suffix
 
 [h060 : hfoo]
-unam string = "TRIGSTR_13215"           # Name
-utip string = "TRIGSTR_13217"           # Tooltip - Basic
-utub string = "TRIGSTR_13223"           # Tooltip - Extended
+unam string = ""                        # Name
+utip string = ""                        # Tooltip - Basic
+utub string = ""                        # Tooltip - Extended
 
 [oSw1 : oeye]
 uabs string = "Adt1,ATCL"               # Normal Skin
@@ -8033,3 +8050,146 @@ uabs string = "A0IX,ACmi"               # Normal Skin
 end = base
 unsf string = " (Level 5&6)"            # Name - Editor Suffix
 uabs string = "A0IY,ACmi"               # Normal Skin
+
+[n5b1 : ngz2]
+unsf string = " (Bear #1 #2)"           # Name - Editor Suffix
+usca real = 1                           # Scaling Value
+ussc real = 2                           # Selection Scale
+
+[n5b3 : ngz3]
+unsf string = " (Bear #3)"              # Name - Editor Suffix
+usca real = 1.05                        # Scaling Value
+ussc real = 2.3                         # Selection Scale
+
+[n5b4 : ngz4]
+unsf string = " (Bear #4 #5)"           # Name - Editor Suffix
+usca real = 1.2                         # Scaling Value
+ussc real = 2.6                         # Selection Scale
+
+[n5p1 : nqb1]
+unsf string = " (PIG #1)"               # Name - Editor Suffix
+usca real = 0.9                         # Scaling Value
+
+[n5p2 : nqb2]
+unsf string = " (PIG #2)"               # Name - Editor Suffix
+usca real = 0.9                         # Scaling Value
+
+[n5p3 : nqb3]
+unsf string = " (PIG #3)"               # Name - Editor Suffix
+upor string = ""                        # Portrait Model File
+usca real = 1.25                        # Scaling Value
+ussc real = 1.7                         # Selection Scale
+
+[n5p4 : nqb3]
+unsf string = " (PIG #4)"               # Name - Editor Suffix
+usca real = 1.25                        # Scaling Value
+ussc real = 1.7                         # Selection Scale
+
+[n5p5 : nqb4]
+uclb int = 100                          # Tinting Color 3 (Blue)
+unsf string = " (PIG #5)"               # Name - Editor Suffix
+usca real = 1.1                         # Scaling Value
+
+[n5p6 : nqb4]
+uclr int = 0                            # Tinting Color 1 (Red)
+unsf string = " (PIG #6)"               # Name - Editor Suffix
+upor string = ""                        # Portrait Model File
+usca real = 1.25                        # Scaling Value
+ussc real = 2.2                         # Selection Scale
+
+[n5t1 : efon]
+unsf string = "(Lv1)"                   # Name - Editor Suffix
+ussc real = 1.3                         # Selection Scale
+
+[n5t2 : efon]
+unsf string = "(Lv2)"                   # Name - Editor Suffix
+usca real = 1.1                         # Scaling Value
+ussc real = 1.3                         # Selection Scale
+
+[n5t3 : efon]
+unsf string = "(Lv3)"                   # Name - Editor Suffix
+usca real = 1.2                         # Scaling Value
+ussc real = 1.3                         # Selection Scale
+
+[n02F : nfa2]
+unsf string = "(Lawyer-Level 4)"        # Name - Editor Suffix
+utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light, Abolish Magic and Brilliance Aura." # Tooltip - Extended
+
+[n030 : nfa2]
+unsf string = " (lawyer - Level 5)"     # Name - Editor Suffix
+utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light, Abolish Magic, Brilliance Aura and Flaming Lasso." # Tooltip - Extended
+
+[n031 : nfa1]
+unsf string = "(level 2 lawyer factory)" # Name - Editor Suffix
+utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light and Abolish Magic." # Tooltip - Extended
+
+[n032 : nfa2]
+unsf string = " (lawyer -Level 3)"      # Name - Editor Suffix
+utub string = "Produces explosive Moneybags. Treasury abilities include Holy Light, Abolish Magic and Brilliance Aura." # Tooltip - Extended
+
+[u012 : ucry]
+utub string = "TRIGSTR_13281" @base     # Tooltip - Extended
+ussc real = 1.2 @base                   # Selection Scale
+ushh real = 150 @base                   # Shadow Image - Height
+ushw real = 150 @base                   # Shadow Image - Width
+ushx real = 50 @base                    # Shadow Image - Center X
+ushy real = 50 @base                    # Shadow Image - Center Y
+unsf string = "TRIGSTR_12897"           # Name - Editor Suffix
+uico string = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp" # Icon - Game Interface
+umdl string = "units\\undead\\Skeleton\\Skeleton.mdl" # Model File
+ua1m string = ".mdl"                    # Attack 1 - Projectile Art
+usnd string = "SkeletonArcher"          # Unit Sound Set
+unam string = "Skeleton Warrior"        # Name
+ulpx unreal = 20                        # Projectile Launch - X
+ulpy unreal = 30                        # Projectile Launch - Y
+ulpz unreal = 80                        # Projectile Launch - Z
+uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
+usca real = 1.2                         # Scaling Value
+upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model File
+uclr int = 125                          # Tinting Color 1 (Red)
+uclg int = 125                          # Tinting Color 2 (Green)
+uclb int = 125                          # Tinting Color 3 (Blue)
+
+[oh71 : ohwd]
+uabs string = "Ah71"                    # Normal Skin
+
+[oh72 : ohwd]
+uabs string = "Ah72"                    # Normal Skin
+
+[oh73 : ohwd]
+uabs string = "Ah73"                    # Normal Skin
+
+[oh74 : ohwd]
+uabs string = "Ah74"                    # Normal Skin
+
+[oh75 : ohwd]
+uabs string = "Ah75"                    # Normal Skin
+
+[oh76 : ohwd]
+uabs string = "Ah76"                    # Normal Skin
+
+[oXKd : okod]
+ucua string = "ReplaceableTextures\\CommandButtons\\UPGBerserk.blp" # Caster Upgrade Art
+ucun string = "Berserker|n Strength,Berserker|n Strength,Berserker|n Strength,Berserker|n Strength,Berserker|n Strength,Berserker|n Strength,Berserker|n Strength" # Caster Upgrade Names
+ucut string = ""                        # Caster Upgrade Tips
+uico string = "ReplaceableTextures\\CommandButtons\\BTNKotoBeast.blp" # Icon - Game Interface
+unam string = "Kodo Beast"              # Name
+usca real = 0.68                        # Scaling Value
+ussc real = 1.6                         # Selection Scale
+utip string = "Kodo Beast"              # Tooltip - Basic
+utub string = "Ranged Elintian unit with Frenzy, Blink, and 15% spell resistance." # Tooltip - Extended
+
+[hXMr : hrif]
+uico string = "ReplaceableTextures\\CommandButtons\\BTNSC2-Marine.blp" # Icon - Game Interface
+umdl string = "war3mapImported\\Marine-SC2.mdl" # Model File
+unam string = "Marine"                  # Name
+utip string = "Marine"                  # Tooltip - Basic
+utub string = "600 HP, 750 range. Stim activates on attack above 100 HP: costs 100 life, grants maximum movement and 50% attack speed for 10 seconds. 30-second cooldown." # Tooltip - Extended
+
+[eXMg : emtg]
+ucua string = "ReplaceableTextures\\CommandButtons\\BTNHardenedSkin.blp" # Caster Upgrade Art
+ucun string = "Stone Skin 0/6,Stone Skin 1/6,Stone Skin 2/6,Stone Skin 3/6,Stone Skin 4/6,Stone Skin 5/6,Stone Skin 6/6" # Caster Upgrade Names
+ucut string = "Blocks 8 damage per attack (minimum 3 damage taken). 0% bonus magic resistance.,Blocks 10 damage per attack (minimum 3 damage taken). 5% bonus magic resistance.,Blocks 12 damage per attack (minimum 3 damage taken). 10% bonus magic resistance.,Blocks 14 damage per attack (minimum 3 damage taken). 15% bonus magic resistance.,Blocks 16 damage per attack (minimum 3 damage taken). 20% bonus magic resistance.,Blocks 18 damage per attack (minimum 3 damage taken). 25% bonus magic resistance.,Blocks 20 damage per attack (minimum 3 damage taken). 30% bonus magic resistance." # Caster Upgrade Tips
+unam string = "Mountain Giant"          # Name
+utip string = "Mountain Giant"          # Tooltip - Basic
+utub string = "2000 HP. Medium armor. Normal melee attack. Taunt, Hardened Skin and Resistant Skin. Night Elf research improves Stone Skin." # Tooltip - Extended

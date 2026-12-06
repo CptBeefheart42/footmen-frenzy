@@ -2016,6 +2016,12 @@ A,ACff,ahky,C
 A,ACff,aubx,2
 A,ACff,auhk,C
 A,ACfn,ahky,Z
+A,AChz,abpx,2
+A,AChz,abpy,2
+A,AChz,ahky,C
+A,AChz,arhk,E
+A,AChz,arpx,2
+A,AChz,arpy,0
 A,ACim,ahky,X
 A,ACim,auhk,X
 A,ACls,ahky,X
@@ -2212,6 +2218,12 @@ A,AJTD,arhk,Q
 A,AKOH,abpx,0
 A,AKOH,abpy,-11
 A,AKOH,arhk,E
+A,AKfz,abpx,0
+A,AKfz,abpy,0
+A,AKfz,ahky,Z
+A,AKfz,aubx,0
+A,AKfz,auby,0
+A,AKfz,auhk,Z
 A,ALDR,ahky,C
 A,ALDR,arhk,E
 A,ALxR,abpx,3
@@ -2608,6 +2620,8 @@ A,Acpf,aubx,2
 A,Acpf,auby,1
 A,Acpf,auhk,D
 A,Acyc,ahky,X
+A,Ad5f,ahky,Z
+A,Ad5f,arhk,Q
 A,Adis,abpx,2
 A,Adis,ahky,C
 A,Adro,ahky,X
@@ -2616,6 +2630,8 @@ A,Adsm,ahky,X
 A,Adtg,abpx,2
 A,Adts,abpy,0
 A,Advm,ahky,Z
+A,Af5b,ahky,Z
+A,Af5b,arhk,Q
 A,Afae,abpx,1
 A,Afae,ahky,X
 A,Afae,arhk,W
@@ -2635,6 +2651,8 @@ A,Afr2,abpy,0
 A,Afra,abpx,1
 A,Afzy,ahky,Z
 A,Afzy,auhk,Z
+A,Agh4,ahky,X
+A,Agh4,arhk,W
 A,Ahea,abpx,3
 A,Ahea,ahky,V
 A,Ahea,aubx,3
@@ -2653,6 +2671,12 @@ A,Ainf,ahky,C
 A,Ainf,auhk,C
 A,Aivs,abpx,0
 A,Aivs,ahky,Z
+A,Ak5t,ahky,X
+A,Ak5t,arhk,W
+A,AkSv,abpx,3
+A,AkSv,ahky,V
+A,AkSv,arhk,R
+A,AkSv,arpx,3
 A,Aloa,ahky,Z
 A,Ambb,ahky,Z
 A,Ambd,ahky,Z
@@ -2687,6 +2711,14 @@ A,Apoi,abpy,2
 A,Apoi,ahky,Z
 A,Apsh,ahky,Z
 A,Apsh,auhk,Z
+A,Ar5b,ahky,C
+A,Ar5b,arhk,E
+A,Ar5b,arpx,2
+A,Ar5b,auhk,C
+A,Ar5u,abpx,3
+A,Ar5u,ahky,V
+A,Ar5u,arhk,R
+A,Ar5u,arpx,3
 A,Arav,ahky,V
 A,Arav,auhk,V
 A,Arej,ahky,X
@@ -2694,6 +2726,8 @@ A,Arep,abpy,2
 A,Arep,ahky,X
 A,Arep,auby,2
 A,Arep,auhk,X
+A,As5p,ahky,X
+A,As5p,arhk,W
 A,Asd2,ahky,Z
 A,Asd2,auhk,Z
 A,Asd3,ahky,Z
@@ -2706,6 +2740,7 @@ A,Asid,abpx,3
 A,Asid,abpy,2
 A,Aslo,ahky,Z
 A,Aslo,auhk,Z
+A,Asp4,ahky,Z
 A,Aspl,abpx,3
 A,Aspl,ahky,V
 A,Aspl,aubx,3
@@ -4222,9 +4257,6 @@ U,hor2,uhot,
 U,hor3,uhot,
 U,hrdh,uhot,Q
 U,ht46,uhot,
-U,htf1,uhot,
-U,htf2,uhot,
-U,htf3,uhot,
 U,htf4,uhot,
 U,htz1,uhot,
 U,hwtw,uhot,

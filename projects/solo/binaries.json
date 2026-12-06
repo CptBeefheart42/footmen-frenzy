@@ -483,6 +483,10 @@
   "sha256": "76d7bec9026c3c9e7777e46bfcc591dd1a3544627353aaf12dc7fb60ef283893",
   "size": 166226
  },
+ "MarineNew.blp": {
+  "sha256": "513f61a3bc310b0d78bc11715f8eb0a4e09bcb2ecc4b7ae00e2022d43f601884",
+  "size": 76741
+ },
  "MirkwoodSpinner.blp": {
   "sha256": "87696fe0f73d82f1cae945c362966c43e0f18f7fcddffec64d5a59f3e70af860",
   "size": 48884
@@ -1532,8 +1536,8 @@
   "size": 6641
  },
  "ReplaceableTextures/CommandButtons/BTNRxOriannaAttackRed.blp": {
-  "sha256": "2946c999b1db147143d6b8bf108c79c95268c3c67d6d8e9ddc96447d2aae8d21",
-  "size": 12102
+  "sha256": "2fca226f7802d54f7caea3de8cedda80b7e3ddff02b0f0b4fc7c38cbe497bc34",
+  "size": 6641
  },
  "ReplaceableTextures/CommandButtons/BTNRxOriannaMove.blp": {
   "sha256": "6b11813ddad3a1b432a9d0536e9e61444471a66eca757e3795ce742ada89a386",
@@ -1544,8 +1548,12 @@
   "size": 12102
  },
  "ReplaceableTextures/CommandButtons/BTNRxOriannaShockwave.blp": {
-  "sha256": "15522468fa76f9c33f22543fd8f651245b54a216d5e6750951022ab7aeb49ea1",
-  "size": 12102
+  "sha256": "736fff63d0a57077e1d1733fc95049f19e6baf905b4f7913d81d598c839140ec",
+  "size": 6641
+ },
+ "ReplaceableTextures/CommandButtons/BTNSC2-Marine.blp": {
+  "sha256": "1faf0530e868ce5f57766596f38ae728e68dfa0e7abf295f37719b28785b9ed8",
+  "size": 6300
  },
  "ReplaceableTextures/CommandButtons/BTNSanctuary2.blp": {
   "sha256": "2a371411ba86d010e31e9c4759b82acbb1a4452cb0ce7bda72bcedce81591dc1",
@@ -2964,8 +2972,8 @@
   "size": 6641
  },
  "ReplaceableTextures/CommandButtonsDisabled/DISBTNRxOriannaAttackRed.blp": {
-  "sha256": "0a5f3e9ad9868605865e017a30ad685d9d3d2f973f91a9c1cf99090f158f3967",
-  "size": 12102
+  "sha256": "feb1b99b31abf74c67df2bc7edac92386dc74b5c08cc2db3f0eb7cbb179e7fc7",
+  "size": 6641
  },
  "ReplaceableTextures/CommandButtonsDisabled/DISBTNRxOriannaMove.blp": {
   "sha256": "e8f70614e2cf93ab9b076b9ae9e95492670f4be00fc1caecf20fb3618e101b5f",
@@ -2976,8 +2984,12 @@
   "size": 12102
  },
  "ReplaceableTextures/CommandButtonsDisabled/DISBTNRxOriannaShockwave.blp": {
-  "sha256": "3360895e25110aed3bc07ce1a0be1f10754abfe243963614a9478a1646db8b16",
-  "size": 12102
+  "sha256": "650cf4b9aae783c388705a7c901266f079bb301fac5803930ba80d3311b9d76f",
+  "size": 6641
+ },
+ "ReplaceableTextures/CommandButtonsDisabled/DISBTNSC2-Marine.blp": {
+  "sha256": "90e05fd83ece9cfef6300cfd850405bf3f8f8bca8e33f5a2541b2a2a1b81a7c7",
+  "size": 6300
  },
  "ReplaceableTextures/CommandButtonsDisabled/DISBTNSanctuary2.blp": {
   "sha256": "8f92b8304e3197762794ab11c88162dc0340f05ba93ffbe35877cab5b30bb7e5",
@@ -4472,8 +4484,8 @@
   "size": 92256
  },
  "war3map.imp": {
-  "sha256": "fbef118d8c7365a98a5728ef62d3b51fe5b94a11ffd4f674aaef233dee290c09",
-  "size": 67416
+  "sha256": "076214ccc5b39ad232189944e4ed13aff618e76e07deeb02ce4a2d914cfe400a",
+  "size": 67623
  },
  "war3map.mmp": {
   "sha256": "96e164c97e11563609ae02090827c94e4d930ca049fa016787cb9e5b713a14a9",
@@ -4938,6 +4950,14 @@
  "war3mapImported/Lightnings Long.mdx": {
   "sha256": "5f5bce84763a01dac1656e5115f4c26c5e1a6941ffb4b50d66e9af564a3e1d53",
   "size": 20526
+ },
+ "war3mapImported/Marine-SC2.mdx": {
+  "sha256": "a4deddab626e1d7f0d296720b73dc51141d134648dff227d67aa3802e0e8c1b1",
+  "size": 91058
+ },
+ "war3mapImported/Marine-SC2_Portrait.mdx": {
+  "sha256": "73c10b2788323779bb6d490b559e0bbfb483989501588d0af7de52d934dda95a",
+  "size": 45702
  },
  "war3mapImported/MidnightGlow.blp": {
   "sha256": "db9d87763f9ba35995dd80edcd9d5c6358392d99f4d0bf4a3462be4a9e7c714f",

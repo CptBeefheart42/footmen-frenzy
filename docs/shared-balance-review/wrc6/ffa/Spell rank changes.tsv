@@ -1,0 +1,4049 @@
+Ability	ID	Field	Label	Rank	799W-RC6	Current
+Tidal Smash	A006	Ocl1	Damage per Target	5	0	180
+Tidal Smash	A006	Ocl1	Damage per Target	6	0	180
+Tidal Smash	A006	Ocl3	Damage Reduction per Target	5	0	0.15
+Tidal Smash	A006	Ocl3	Damage Reduction per Target	6	0	0.15
+Frost Nova	A00P	aare	Area of Effect	1	0	200
+A00Z	A00Z	ahdu	Duration - Hero	5	2	4
+A00Z	A00Z	ahdu	Duration - Hero	6	2	4
+Moon Walk	A019	Owk3	Backstab Damage	6	500	450
+Moon Walk	A019	adur	Duration - Normal	1	16	15
+Moon Walk	A019	adur	Duration - Normal	2	20	16
+Moon Walk	A019	adur	Duration - Normal	3	22	17
+Moon Walk	A019	adur	Duration - Normal	4	25	18
+Moon Walk	A019	adur	Duration - Normal	5	27	19
+Moon Walk	A019	adur	Duration - Normal	6	30	20
+Moon Walk	A019	ahdu	Duration - Hero	1	16	15
+Moon Walk	A019	ahdu	Duration - Hero	2	20	16
+Moon Walk	A019	ahdu	Duration - Hero	3	23	17
+Moon Walk	A019	ahdu	Duration - Hero	4	25	18
+Moon Walk	A019	ahdu	Duration - Hero	5	27	19
+Moon Walk	A019	ahdu	Duration - Hero	6	30	20
+A01W	A01W	amcs	Mana Cost	5	7	5
+A01W	A01W	amcs	Mana Cost	6	7	5
+A01W	A01W	aran	Cast Range	5	600	650
+A01W	A01W	aran	Cast Range	6	600	650
+A02A	A02A	Eer1	Damage per Second	1	55	57
+A02A	A02A	Eer1	Damage per Second	2	70	73
+A02A	A02A	Eer1	Damage per Second	3	85	87
+A02A	A02A	Eer1	Damage per Second	4	110	115
+A02A	A02A	Eer1	Damage per Second	5	125	130
+A02A	A02A	Eer1	Damage per Second	6	130	135
+A02A	A02A	aare	Area of Effect	1	125	130
+A02A	A02A	aare	Area of Effect	2	125	130
+A02A	A02A	aare	Area of Effect	3	125	130
+A02A	A02A	aare	Area of Effect	4	125	130
+A02A	A02A	aare	Area of Effect	5	125	130
+A02A	A02A	aare	Area of Effect	6	125	130
+A02A	A02A	acdn	Cooldown	5	0	8
+A02A	A02A	acdn	Cooldown	6	0	8
+A02A	A02A	amcs	Mana Cost	5	0	75
+A02A	A02A	amcs	Mana Cost	6	0	75
+A034	A034	aare	Area of Effect	1	1200	900
+Dark Binding	A03B	Oeq1	Effect Delay	5	0	0.5
+Dark Binding	A03B	Oeq1	Effect Delay	6	0	0.5
+Dark Binding	A03B	Oeq2	Damage per Second to Buildings	5	0	40
+Dark Binding	A03B	Oeq2	Damage per Second to Buildings	6	0	40
+Dark Binding	A03B	Oeq3	Units Slowed (%)	5	0	0.75
+Dark Binding	A03B	Oeq3	Units Slowed (%)	6	0	0.75
+Dark Binding	A03B	acdn	Cooldown	1	11	12
+Dark Binding	A03B	acdn	Cooldown	2	11	12
+Dark Binding	A03B	acdn	Cooldown	3	11	12
+Dark Binding	A03B	acdn	Cooldown	4	11	12
+Dark Binding	A03B	acdn	Cooldown	5	11	12
+Dark Binding	A03B	acdn	Cooldown	6	11	12
+Dark Binding	A03B	aran	Cast Range	2	800	850
+Dark Binding	A03B	aran	Cast Range	3	825	875
+Dark Binding	A03B	aran	Cast Range	4	850	900
+Dark Binding	A03B	aran	Cast Range	5	875	925
+Dark Binding	A03B	aran	Cast Range	6	900	950
+Breath of Frost	A046	Ucs1	Damage	2	135	125
+Breath of Frost	A046	Ucs1	Damage	6	570	565
+Breath of Frost	A046	Ucs3	Distance	1	500	525
+Breath of Frost	A046	Ucs4	Final Area	1	150	200
+Breath of Frost	A046	aran	Cast Range	1	500	525
+Breath of Frost	A046	aran	Cast Range	2	525	540
+Breath of Frost	A046	aran	Cast Range	3	550	590
+Breath of Frost	A046	aran	Cast Range	4	575	640
+Breath of Frost	A046	aran	Cast Range	5	600	740
+Breath of Frost	A046	aran	Cast Range	6	650	780
+Chaotic Frost	A04A	Wrs1	Damage	1	80	75
+Chaotic Frost	A04A	Wrs1	Damage	2	145	140
+Chaotic Frost	A04A	Wrs1	Damage	3	220	210
+Chaotic Frost	A04A	Wrs1	Damage	4	280	260
+Chaotic Frost	A04A	Wrs1	Damage	5	375	320
+Chaotic Frost	A04A	Wrs1	Damage	6	550	510
+A04E	A04E	acdn	Cooldown	5	0	8
+A04E	A04E	acdn	Cooldown	6	0	8
+A04E	A04E	amcs	Mana Cost	5	0	75
+A04E	A04E	amcs	Mana Cost	6	0	75
+A04H	A04H	acdn	Cooldown	5	0	7
+A04H	A04H	acdn	Cooldown	6	0	7
+A04H	A04H	amcs	Mana Cost	5	0	70
+A04H	A04H	amcs	Mana Cost	6	0	70
+A04I	A04I	aare	Area of Effect	1	1100	900
+Mass Hex	A04S	Oeq2	Damage per Second to Buildings	5	0	40
+Mass Hex	A04S	Oeq2	Damage per Second to Buildings	6	0	40
+Mass Hex	A04S	Oeq3	Units Slowed (%)	5	0	0.75
+Mass Hex	A04S	Oeq3	Units Slowed (%)	6	0	0.75
+A04V	A04V	aran	Cast Range	1	850	600
+ICE Blast	A050	Ufn1	Area of Effect Damage	5	0	150
+ICE Blast	A050	Ufn1	Area of Effect Damage	6	0	150
+Cleaving Attack	A05W	aare	Area of Effect	1	275	250
+Cleaving Attack	A05W	aare	Area of Effect	2	225	260
+Cleaving Attack	A05W	aare	Area of Effect	3	300	270
+Cleaving Attack	A05W	aare	Area of Effect	4	275	280
+Cleaving Attack	A05W	aare	Area of Effect	5	300	290
+Cleaving Attack	A05W	aare	Area of Effect	6	350	300
+Cleaving Attack	A05W	nca1	Distributed Damage Factor	2	0.6	0.4
+Cleaving Attack	A05W	nca1	Distributed Damage Factor	3	0.9	0.5
+Cleaving Attack	A05W	nca1	Distributed Damage Factor	4	1.2	0.55
+Cleaving Attack	A05W	nca1	Distributed Damage Factor	5	1.5	0.7
+Cleaving Attack	A05W	nca1	Distributed Damage Factor	6	1.9	0.75
+Water Blast	A05X	Ucs1	Damage	5	330	320
+Water Blast	A05X	Ucs1	Damage	6	600	570
+Water Blast	A05X	Ucs3	Distance	4	825	800
+Water Blast	A05X	Ucs3	Distance	5	850	800
+Tornado Stomp	A05Z	Wrs1	Damage	1	400	350
+Tornado Stomp	A05Z	Wrs1	Damage	2	600	550
+Tornado Stomp	A05Z	Wrs1	Damage	3	800	750
+A060	A060	amcs	Mana Cost	5	75	110
+A060	A060	amcs	Mana Cost	6	75	115
+A060	A060	aran	Cast Range	2	850	600
+A060	A060	aran	Cast Range	3	900	600
+A060	A060	aran	Cast Range	4	950	600
+A060	A060	aran	Cast Range	5	950	600
+A060	A060	aran	Cast Range	6	950	600
+A061	A061	adur	Duration - Normal	5	1	0.1
+A061	A061	adur	Duration - Normal	6	1	0.1
+A061	A061	ahdu	Duration - Hero	5	1	0.1
+A061	A061	ahdu	Duration - Hero	6	1	0.1
+A06O	A06O	Oeq2	Damage per Second to Buildings	5	0	40
+A06O	A06O	Oeq2	Damage per Second to Buildings	6	0	40
+A06O	A06O	Oeq3	Units Slowed (%)	5	0	0.75
+A06O	A06O	Oeq3	Units Slowed (%)	6	0	0.75
+A06P	A06P	acdn	Cooldown	5	0	8
+A06P	A06P	acdn	Cooldown	6	0	8
+A06P	A06P	amcs	Mana Cost	5	0	75
+A06P	A06P	amcs	Mana Cost	6	0	75
+Send Pirate Ship	A06T	Oeq2	Damage per Second to Buildings	5	0	40
+Send Pirate Ship	A06T	Oeq2	Damage per Second to Buildings	6	0	40
+Send Pirate Ship	A06T	Oeq3	Units Slowed (%)	5	0	0.75
+Send Pirate Ship	A06T	Oeq3	Units Slowed (%)	6	0	0.75
+Send Pirate Ship	A06T	adur	Duration - Normal	5	0	20
+Send Pirate Ship	A06T	adur	Duration - Normal	6	0	20
+Send Pirate Ship	A06T	ahdu	Duration - Hero	5	0	20
+Send Pirate Ship	A06T	ahdu	Duration - Hero	6	0	20
+A076	A076	acdn	Cooldown	1	14	45
+A07C	A07C	Roa1	Damage Increase (%)	5	0	0.45
+A07C	A07C	Roa1	Damage Increase (%)	6	0	0.5
+A07C	A07C	aare	Area of Effect	5	0	950
+A07C	A07C	aare	Area of Effect	6	0	1000
+A07C	A07C	adur	Duration - Normal	5	0	7
+A07C	A07C	adur	Duration - Normal	6	0	7
+A07C	A07C	ahdu	Duration - Hero	5	0	7
+A07C	A07C	ahdu	Duration - Hero	6	0	7
+A07O	A07O	acdn	Cooldown	5	0	2
+A07O	A07O	acdn	Cooldown	6	0	2
+A07O	A07O	amcs	Mana Cost	5	0	40
+A07O	A07O	amcs	Mana Cost	6	0	40
+A07S	A07S	ahdu	Duration - Hero	6	3	3.5
+A07X	A07X	Eim2	Mana Drained per Second	5	0	7
+A07X	A07X	Eim2	Mana Drained per Second	6	0	7
+A07X	A07X	Eim3	Buffer Mana Required	5	0	10
+A07X	A07X	Eim3	Buffer Mana Required	6	0	10
+A07Y	A07Y	adur	Duration - Normal	5	1	0.1
+A07Y	A07Y	adur	Duration - Normal	6	1	0.1
+A07Y	A07Y	ahdu	Duration - Hero	5	1	0.1
+A07Y	A07Y	ahdu	Duration - Hero	6	1	0.1
+Forked Lightning (alternate)	A07Z	Ocl1	Damage per Target	1	100	90
+Forked Lightning (alternate)	A07Z	Ocl1	Damage per Target	2	170	150
+A087	A087	aran	Cast Range	1	1200	600
+A087	A087	aran	Cast Range	2	1200	600
+A087	A087	aran	Cast Range	3	1200	600
+A087	A087	aran	Cast Range	4	1200	600
+A087	A087	aran	Cast Range	5	1200	600
+A087	A087	aran	Cast Range	6	1200	600
+Charge	A08G	Osh1	Damage	5	0	200
+Charge	A08G	Osh1	Damage	6	0	200
+Charge	A08G	Osh2	Maximum Damage	5	0	2400
+Charge	A08G	Osh2	Maximum Damage	6	0	2400
+Charge	A08G	Osh3	Distance	5	0	800
+Charge	A08G	Osh3	Distance	6	0	800
+Charge	A08G	Osh4	Final Area	5	0	125
+Charge	A08G	Osh4	Final Area	6	0	125
+Charge	A08G	aare	Area of Effect	5	0	125
+Charge	A08G	aare	Area of Effect	6	0	125
+Charge	A08G	aran	Cast Range	1	1100	1000
+Charge	A08G	aran	Cast Range	2	1100	1000
+Charge	A08G	aran	Cast Range	3	1100	1000
+Charge	A08G	aran	Cast Range	4	1200	1100
+Charge	A08G	aran	Cast Range	5	1200	1100
+Charge	A08G	aran	Cast Range	6	1200	1100
+A08L	A08L	Nst1	Beasts Per Second	2	5	4
+A08L	A08L	Nst1	Beasts Per Second	3	6	5
+A08L	A08L	Nst2	Beast Collision Radius	1	56	54
+A08L	A08L	Nst2	Beast Collision Radius	2	58	56
+A08L	A08L	Nst2	Beast Collision Radius	3	60	58
+A08L	A08L	Nst3	Damage Amount	2	90	85
+A08L	A08L	Nst3	Damage Amount	3	120	115
+A08L	A08L	Nst4	Damage Radius	1	270	250
+A08L	A08L	Nst4	Damage Radius	2	285	275
+A08L	A08L	Nst4	Damage Radius	3	295	290
+A08L	A08L	aare	Area of Effect	2	1100	1050
+A08L	A08L	aare	Area of Effect	3	1200	1100
+A08L	A08L	acdn	Cooldown	1	180	220
+A08L	A08L	acdn	Cooldown	2	180	230
+A08L	A08L	acdn	Cooldown	3	180	240
+A08L	A08L	adur	Duration - Normal	1	20	15
+A08L	A08L	ahdu	Duration - Hero	1	20	15
+A08L	A08L	amcs	Mana Cost	2	225	250
+A08L	A08L	amcs	Mana Cost	3	250	300
+A08M	A08M	adur	Duration - Normal	5	0	1.01
+A08M	A08M	adur	Duration - Normal	6	0	1.01
+A08M	A08M	ahdu	Duration - Hero	5	0	1.01
+A08M	A08M	ahdu	Duration - Hero	6	0	1.01
+A08M	A08M	amcs	Mana Cost	5	0	70
+A08M	A08M	amcs	Mana Cost	6	0	70
+Cleaving Attack	A08O	aare	Area of Effect	1	275	250
+Cleaving Attack	A08O	aare	Area of Effect	2	300	260
+Cleaving Attack	A08O	aare	Area of Effect	3	325	270
+Cleaving Attack	A08O	aare	Area of Effect	4	375	280
+Cleaving Attack	A08O	aare	Area of Effect	5	400	290
+Cleaving Attack	A08O	aare	Area of Effect	6	400	300
+Cleaving Attack	A08O	nca1	Distributed Damage Factor	4	0.6	0.55
+Cleaving Attack	A08O	nca1	Distributed Damage Factor	6	0.8	0.75
+Hibernate	A08S	adur	Duration - Normal	5	0	60
+Hibernate	A08S	adur	Duration - Normal	6	0	60
+Golovu Shot	A08W	acdn	Cooldown	1	220	300
+Golovu Shot	A08W	acdn	Cooldown	2	210	300
+Golovu Shot	A08W	acdn	Cooldown	3	200	300
+Golovu Shot	A08W	amcs	Mana Cost	1	150	200
+Golovu Shot	A08W	amcs	Mana Cost	2	175	225
+Golovu Shot	A08W	amcs	Mana Cost	3	200	250
+A08X	A08X	Nso2	Damage Period	5	1	0.1
+A08X	A08X	Nso2	Damage Period	6	1	0.1
+A08X	A08X	acdn	Cooldown	5	12	9
+A08X	A08X	acdn	Cooldown	6	12	9
+Legal Research	A08Y	acdn	Cooldown	5	5	6
+Legal Research	A08Y	acdn	Cooldown	6	5	6
+A098	A098	Nab3	Armor Penalty	5	0	4
+A098	A098	Nab3	Armor Penalty	6	0	4
+A098	A098	amcs	Mana Cost	5	0	75
+A098	A098	amcs	Mana Cost	6	0	75
+A09C	A09C	Ufn2	Specific Target Damage	5	0	100
+A09C	A09C	Ufn2	Specific Target Damage	6	0	100
+Summon Elemental Dragons	A09D	Roa1	Damage Increase (%)	5	0	0.45
+Summon Elemental Dragons	A09D	Roa1	Damage Increase (%)	6	0	0.45
+Summon Elemental Dragons	A09D	aare	Area of Effect	5	0	500
+Summon Elemental Dragons	A09D	aare	Area of Effect	6	0	500
+A09K	A09K	Oeq2	Damage per Second to Buildings	5	0	40
+A09K	A09K	Oeq2	Damage per Second to Buildings	6	0	40
+A09K	A09K	Oeq3	Units Slowed (%)	5	0	0.75
+A09K	A09K	Oeq3	Units Slowed (%)	6	0	0.75
+A0AP	A0AP	Osh1	Damage	5	0	200
+A0AP	A0AP	Osh1	Damage	6	0	200
+A0AP	A0AP	Osh2	Maximum Damage	5	0	2400
+A0AP	A0AP	Osh2	Maximum Damage	6	0	2400
+A0AP	A0AP	Osh3	Distance	5	0	800
+A0AP	A0AP	Osh3	Distance	6	0	800
+A0AP	A0AP	Osh4	Final Area	5	0	125
+A0AP	A0AP	Osh4	Final Area	6	0	125
+A0AP	A0AP	aare	Area of Effect	5	0	125
+A0AP	A0AP	aare	Area of Effect	6	0	125
+A0AP	A0AP	aran	Cast Range	1	1100	1000
+A0AP	A0AP	aran	Cast Range	2	1100	1000
+A0AP	A0AP	aran	Cast Range	3	1100	1000
+A0AP	A0AP	aran	Cast Range	4	1200	1100
+A0AP	A0AP	aran	Cast Range	5	1200	1100
+A0AP	A0AP	aran	Cast Range	6	1200	1100
+A0AU	A0AU	Oae2	Attack Speed Increase (%)	5	-0.35	-0.25
+A0AU	A0AU	Oae2	Attack Speed Increase (%)	6	-0.4	-0.35
+Mass Entangling Roots	A0B1	Oeq2	Damage per Second to Buildings	5	0	40
+Mass Entangling Roots	A0B1	Oeq2	Damage per Second to Buildings	6	0	40
+Mass Entangling Roots	A0B1	Oeq3	Units Slowed (%)	5	0	0.75
+Mass Entangling Roots	A0B1	Oeq3	Units Slowed (%)	6	0	0.75
+A0BG	A0BG	adur	Duration - Normal	1	6	5
+Holy Dog Aura	A0CA	Had1	Armor Bonus	2	3.5	6
+Holy Dog Aura	A0CA	Had1	Armor Bonus	3	5.5	5
+Holy Dog Aura	A0CA	Had1	Armor Bonus	4	7.5	7
+Holy Dog Aura	A0CA	Had1	Armor Bonus	5	9	8
+Holy Dog Aura	A0CA	Had1	Armor Bonus	6	11	10
+Holy Dog Aura	A0CA	adur	Duration - Normal	2	4	2
+Holy Dog Aura	A0CA	adur	Duration - Normal	3	4	2
+Holy Dog Aura	A0CA	adur	Duration - Normal	4	4	3
+Holy Dog Aura	A0CA	adur	Duration - Normal	5	4	3
+Holy Dog Aura	A0CA	adur	Duration - Normal	6	4	3
+Hellfire	A0CC	acdn	Cooldown	1	200	220
+Hellfire	A0CC	acdn	Cooldown	2	190	210
+Hellfire	A0CC	acdn	Cooldown	3	180	200
+A0CD	A0CD	Hfs6	Maximum Damage	5	0	5000
+A0CD	A0CD	Hfs6	Maximum Damage	6	0	8000
+A0CD	A0CD	aare	Area of Effect	1	225	202.5
+A0CD	A0CD	aare	Area of Effect	2	250	225
+A0CD	A0CD	aare	Area of Effect	3	275	247.5
+A0CD	A0CD	amcs	Mana Cost	5	0	125
+A0CD	A0CD	amcs	Mana Cost	6	0	125
+A0CG	A0CG	amcs	Mana Cost	5	0	50
+A0CG	A0CG	amcs	Mana Cost	6	0	50
+Throw Snowball	A0CK	Oeq2	Damage per Second to Buildings	5	0	40
+Throw Snowball	A0CK	Oeq2	Damage per Second to Buildings	6	0	40
+Throw Snowball	A0CK	Oeq3	Units Slowed (%)	5	0	0.75
+Throw Snowball	A0CK	Oeq3	Units Slowed (%)	6	0	0.75
+Throw Snowball	A0CK	adur	Duration - Normal	5	0	20
+Throw Snowball	A0CK	adur	Duration - Normal	6	0	20
+Throw Snowball	A0CK	ahdu	Duration - Hero	5	0	20
+Throw Snowball	A0CK	ahdu	Duration - Hero	6	0	20
+Tiger Strike	A0CT	Ocr2	Damage Multiplier	2	3	2.5
+Tiger Strike	A0CT	Ocr2	Damage Multiplier	3	4	3
+Tiger Strike	A0CT	Ocr2	Damage Multiplier	4	5.5	4
+Tiger Strike	A0CT	Ocr2	Damage Multiplier	5	6	5
+Tiger Strike	A0CT	Ocr2	Damage Multiplier	6	6.5	6
+Tiger Strike	A0CT	Ocr4	Chance to Evade	3	0.3	0.25
+Tiger Strike	A0CT	Ocr4	Chance to Evade	4	0.4	0.3
+Tiger Strike	A0CT	Ocr4	Chance to Evade	5	0.5	0.4
+Tiger Strike	A0CT	Ocr4	Chance to Evade	6	0.6	0.5
+A0CU	A0CU	amcs	Mana Cost	5	75	90
+A0CU	A0CU	amcs	Mana Cost	6	75	90
+A0D3	A0D3	Osh1	Damage	5	0	200
+A0D3	A0D3	Osh1	Damage	6	0	200
+A0D3	A0D3	Osh2	Maximum Damage	5	0	2400
+A0D3	A0D3	Osh2	Maximum Damage	6	0	2400
+A0D3	A0D3	Osh3	Distance	5	0	800
+A0D3	A0D3	Osh3	Distance	6	0	800
+A0D3	A0D3	Osh4	Final Area	5	0	125
+A0D3	A0D3	Osh4	Final Area	6	0	125
+A0D3	A0D3	aare	Area of Effect	5	0	125
+A0D3	A0D3	aare	Area of Effect	6	0	125
+Blink	A0D5	Ebl2	Minimum Range	6	0	200
+A0D6	A0D6	acdn	Cooldown	5	12	13
+A0D6	A0D6	acdn	Cooldown	6	12	13
+Tiger Swipe	A0DG	amcs	Mana Cost	2	100	110
+Tiger Swipe	A0DG	amcs	Mana Cost	3	100	125
+Tiger Swipe	A0DG	amcs	Mana Cost	4	100	135
+Tiger Swipe	A0DG	amcs	Mana Cost	5	100	150
+Tiger Swipe	A0DG	amcs	Mana Cost	6	100	150
+A0DI	A0DI	adur	Duration - Normal	5	2	6.5
+A0DI	A0DI	adur	Duration - Normal	6	2	7
+A0DI	A0DI	ahdu	Duration - Hero	5	2	5.5
+A0DI	A0DI	ahdu	Duration - Hero	6	2	6
+Time Warp	A0DL	Hbz1	Number of Waves	1	1	180
+Time Warp	A0DL	Hbz1	Number of Waves	2	1	180
+Time Warp	A0DL	Hbz1	Number of Waves	3	1	180
+Time Warp	A0DL	Hbz1	Number of Waves	4	1	180
+Time Warp	A0DL	Hbz1	Number of Waves	5	1	180
+Time Warp	A0DL	Hbz1	Number of Waves	6	1	180
+Time Warp	A0DL	Hbz2	Damage	1	1	0
+Time Warp	A0DL	Hbz2	Damage	2	1	0
+Time Warp	A0DL	Hbz2	Damage	3	1	0
+Time Warp	A0DL	Hbz2	Damage	4	1	0
+Time Warp	A0DL	Hbz2	Damage	5	1	0
+Time Warp	A0DL	Hbz2	Damage	6	1	0
+Time Warp	A0DL	Hbz3	Number of Shards	1	1	0
+Time Warp	A0DL	Hbz3	Number of Shards	2	1	0
+Time Warp	A0DL	Hbz3	Number of Shards	3	1	0
+Time Warp	A0DL	Hbz3	Number of Shards	4	1	0
+Time Warp	A0DL	Hbz3	Number of Shards	5	1	0
+Time Warp	A0DL	Hbz3	Number of Shards	6	1	0
+Time Warp	A0DL	Hbz4	Building Reduction	1	0	0.98
+Time Warp	A0DL	Hbz4	Building Reduction	2	0	0.98
+Time Warp	A0DL	Hbz4	Building Reduction	3	0	0.98
+Time Warp	A0DL	Hbz4	Building Reduction	4	0	0.98
+Time Warp	A0DL	Hbz4	Building Reduction	5	0	0.98
+Time Warp	A0DL	Hbz4	Building Reduction	6	0	0.98
+Time Warp	A0DL	Hbz5	Damage Per Second	1	0	1
+Time Warp	A0DL	Hbz5	Damage Per Second	2	0	1
+Time Warp	A0DL	Hbz5	Damage Per Second	3	0	1
+Time Warp	A0DL	Hbz5	Damage Per Second	4	0	1
+Time Warp	A0DL	Hbz5	Damage Per Second	5	0	1
+Time Warp	A0DL	Hbz5	Damage Per Second	6	0	1
+Time Warp	A0DL	Hbz6	Maximum Damage per Wave	1	0	channel
+Time Warp	A0DL	Hbz6	Maximum Damage per Wave	2	0	channel
+Time Warp	A0DL	Hbz6	Maximum Damage per Wave	3	0	channel
+Time Warp	A0DL	Ncl1	Follow Through Time	1	6	0
+Time Warp	A0DL	Ncl1	Follow Through Time	2	8	0
+Time Warp	A0DL	Ncl1	Follow Through Time	3	10	0
+Time Warp	A0DL	Ncl1	Follow Through Time	4	10	0
+Time Warp	A0DL	Ncl1	Follow Through Time	5	10	0
+Time Warp	A0DL	Ncl1	Follow Through Time	6	10	0
+Time Warp	A0DL	Ncl2	Target Type	1	25	2
+Time Warp	A0DL	Ncl2	Target Type	2	30	2
+Time Warp	A0DL	Ncl2	Target Type	3	35	2
+Time Warp	A0DL	Ncl2	Target Type	4	35	2
+Time Warp	A0DL	Ncl2	Target Type	5	35	2
+Time Warp	A0DL	Ncl2	Target Type	6	35	2
+Time Warp	A0DL	Ncl3	Options	1	6	1
+Time Warp	A0DL	Ncl3	Options	2	7	1
+Time Warp	A0DL	Ncl3	Options	3	10	1
+Time Warp	A0DL	Ncl3	Options	4	10	1
+Time Warp	A0DL	Ncl3	Options	5	10	1
+Time Warp	A0DL	Ncl3	Options	6	10	1
+Time Warp	A0DL	Ncl4	Art Duration	1	0.5	0
+Time Warp	A0DL	Ncl4	Art Duration	2	0.5	0
+Time Warp	A0DL	Ncl4	Art Duration	3	0.5	0
+Time Warp	A0DL	Ncl4	Art Duration	4	0.5	0
+Time Warp	A0DL	Ncl4	Art Duration	5	0.5	0
+Time Warp	A0DL	Ncl4	Art Duration	6	0.5	0
+Time Warp	A0DL	Ncl5	Disable Other Abilities	1	5	0
+Time Warp	A0DL	Ncl5	Disable Other Abilities	2	10	0
+Time Warp	A0DL	Ncl5	Disable Other Abilities	3	15	0
+Time Warp	A0DL	Ncl5	Disable Other Abilities	4	15	0
+Time Warp	A0DL	Ncl5	Disable Other Abilities	5	15	0
+Time Warp	A0DL	Ncl5	Disable Other Abilities	6	15	0
+Time Warp	A0DL	Ncl6	Base Order ID	1	125	channel
+Time Warp	A0DL	Ncl6	Base Order ID	2	150	channel
+Time Warp	A0DL	Ncl6	Base Order ID	3	175	channel
+Time Warp	A0DL	Ncl6	Base Order ID	4	175	channel
+Time Warp	A0DL	Ncl6	Base Order ID	5	175	channel
+Time Warp	A0DL	Ncl6	Base Order ID	6	175	channel
+Time Warp	A0DL	aare	Area of Effect	1	250	280
+Time Warp	A0DL	aare	Area of Effect	2	275	280
+Time Warp	A0DL	aare	Area of Effect	3	300	280
+Time Warp	A0DL	aare	Area of Effect	4	325	280
+Time Warp	A0DL	aare	Area of Effect	5	335	280
+Time Warp	A0DL	aare	Area of Effect	6	350	280
+Time Warp	A0DL	aran	Cast Range	1	900	700
+Time Warp	A0DL	aran	Cast Range	2	900	800
+Time Warp	A0DL	aran	Cast Range	4	900	1000
+Time Warp	A0DL	aran	Cast Range	5	900	1100
+Time Warp	A0DL	aran	Cast Range	6	900	1200
+A0DO	A0DO	aare	Area of Effect	5	900	1400
+A0DO	A0DO	aare	Area of Effect	6	900	1500
+A0DO	A0DO	ahdu	Duration - Hero	5	2	4
+A0DO	A0DO	ahdu	Duration - Hero	6	2	4
+A0DS	A0DS	acdn	Cooldown	5	12	11
+A0DS	A0DS	acdn	Cooldown	6	12	11
+A0DS	A0DS	amcs	Mana Cost	5	75	110
+A0DS	A0DS	amcs	Mana Cost	6	75	125
+A0DT	A0DT	Ihpg	Hit Points Gained	1	50	0
+A0DT	A0DT	aare	Area of Effect	1	250	not stored
+A0DT	A0DT	acdn	Cooldown	1	7	9
+A0DT	A0DT	aran	Cast Range	1	800	100
+A0DT	A0DT	dvm1	Life Per Unit	1	60	250
+A0DT	A0DT	dvm2	Mana Per Unit	1	100	not stored
+A0DT	A0DT	dvm3	Life Per Buff	1	20	not stored
+A0DT	A0DT	dvm5	Summoned Unit Damage	1	500	not stored
+A0DU	A0DU	Iatt	Attack Bonus	1	50	150
+A0DU	A0DU	aare	Area of Effect	1	275	not stored
+A0DU	A0DU	aran	Cast Range	1	800	not stored
+A0DU	A0DU	dvm1	Life Per Unit	1	65	20
+A0DU	A0DU	dvm2	Mana Per Unit	1	100	not stored
+A0DU	A0DU	dvm3	Life Per Buff	1	20	not stored
+A0DU	A0DU	dvm5	Summoned Unit Damage	1	650	not stored
+A0E5	A0E5	Hwe2	Summoned Unit Count	1	10	2
+A0E5	A0E5	Hwe2	Summoned Unit Count	2	10	3
+A0E5	A0E5	Hwe2	Summoned Unit Count	3	not stored	2
+A0E5	A0E5	Hwe2	Summoned Unit Count	4	not stored	3
+A0E5	A0E5	Hwe2	Summoned Unit Count	5	not stored	3
+A0E5	A0E5	Hwe2	Summoned Unit Count	6	not stored	4
+A0E5	A0E5	Tau1	Prefer Hostiles	2	10	1
+A0E5	A0E5	aare	Area of Effect	1	500	not stored
+A0E5	A0E5	aare	Area of Effect	2	600	not stored
+A0E5	A0E5	acdn	Cooldown	1	12	11
+A0E5	A0E5	acdn	Cooldown	3	not stored	9
+A0E5	A0E5	acdn	Cooldown	4	not stored	8
+A0E5	A0E5	acdn	Cooldown	5	not stored	7
+A0E5	A0E5	acdn	Cooldown	6	not stored	6
+A0E5	A0E5	adur	Duration - Normal	1	0	20
+A0E5	A0E5	adur	Duration - Normal	2	0	22.5
+A0E5	A0E5	adur	Duration - Normal	3	not stored	25
+A0E5	A0E5	adur	Duration - Normal	4	not stored	25
+A0E5	A0E5	adur	Duration - Normal	5	not stored	25
+A0E5	A0E5	adur	Duration - Normal	6	not stored	30
+A0E5	A0E5	ahdu	Duration - Hero	1	0	20
+A0E5	A0E5	ahdu	Duration - Hero	2	0	22.5
+A0E5	A0E5	ahdu	Duration - Hero	3	not stored	25
+A0E5	A0E5	ahdu	Duration - Hero	4	not stored	25
+A0E5	A0E5	ahdu	Duration - Hero	5	not stored	25
+A0E5	A0E5	ahdu	Duration - Hero	6	not stored	30
+A0E5	A0E5	amcs	Mana Cost	1	0	75
+A0E5	A0E5	amcs	Mana Cost	2	0	75
+A0E5	A0E5	amcs	Mana Cost	3	not stored	75
+A0E5	A0E5	amcs	Mana Cost	4	not stored	75
+A0E5	A0E5	amcs	Mana Cost	5	not stored	75
+A0E5	A0E5	amcs	Mana Cost	6	not stored	75
+A0E5	A0E5	aran	Cast Range	2	not stored	525
+A0E5	A0E5	aran	Cast Range	3	not stored	550
+A0E5	A0E5	aran	Cast Range	4	not stored	575
+A0E5	A0E5	aran	Cast Range	5	not stored	600
+A0E5	A0E5	aran	Cast Range	6	not stored	650
+A0EB	A0EB	amcs	Mana Cost	5	0	75
+A0EB	A0EB	amcs	Mana Cost	6	0	75
+Throw Mjölnir	A0EC	Ucs1	Damage	5	0	200
+Throw Mjölnir	A0EC	Ucs1	Damage	6	0	200
+Throw Mjölnir	A0EC	Ucs2	Max Damage	5	0	1000
+Throw Mjölnir	A0EC	Ucs2	Max Damage	6	0	1000
+Throw Mjölnir	A0EC	Ucs4	Final Area	5	0	300
+Throw Mjölnir	A0EC	Ucs4	Final Area	6	0	300
+Throw Mjölnir	A0EC	aare	Area of Effect	5	0	100
+Throw Mjölnir	A0EC	aare	Area of Effect	6	0	100
+A0EG	A0EG	Def1	Damage Taken (%)	1	20	0
+A0EG	A0EG	Def2	Damage Dealt (%)	1	1	0
+A0EG	A0EG	Def3	Movement Speed Factor	1	1	0
+A0EG	A0EG	Def5	Magic Damage Reduction	1	not stored	0
+A0EG	A0EG	Def6	Chance to Deflect	1	not stored	0
+A0EG	A0EG	Def8	Deflect Damage Taken (Spells)	1	not stored	0
+A0EG	A0EG	Etq1	Life Healed	1	-3.5	0.5
+A0EG	A0EG	Etq1	Life Healed	2	-6.5	not stored
+A0EG	A0EG	Etq1	Life Healed	3	-9	not stored
+A0EG	A0EG	Etq2	Heal Interval	1	0.1	1
+A0EG	A0EG	Etq2	Heal Interval	2	0.1	not stored
+A0EG	A0EG	Etq2	Heal Interval	3	0.1	not stored
+A0EG	A0EG	Etq3	Building Reduction	2	1	not stored
+A0EG	A0EG	Etq3	Building Reduction	3	1	not stored
+A0EG	A0EG	aare	Area of Effect	1	1400	not stored
+A0EG	A0EG	aare	Area of Effect	2	1500	not stored
+A0EG	A0EG	aare	Area of Effect	3	1600	not stored
+A0EG	A0EG	acdn	Cooldown	1	140	0
+A0EG	A0EG	acdn	Cooldown	2	140	not stored
+A0EG	A0EG	acdn	Cooldown	3	140	not stored
+A0EG	A0EG	adur	Duration - Normal	1	15	0
+A0EG	A0EG	adur	Duration - Normal	2	18	not stored
+A0EG	A0EG	adur	Duration - Normal	3	20	not stored
+A0EG	A0EG	ahdu	Duration - Hero	1	15	0
+A0EG	A0EG	ahdu	Duration - Hero	2	18	not stored
+A0EG	A0EG	ahdu	Duration - Hero	3	20	not stored
+A0EG	A0EG	amcs	Mana Cost	1	90	0
+A0EG	A0EG	amcs	Mana Cost	2	80	not stored
+A0EG	A0EG	amcs	Mana Cost	3	70	not stored
+A0EH	A0EH	adur	Duration - Normal	1	90	120
+A0EH	A0EH	ahdu	Duration - Hero	1	90	120
+A0EZ	A0EZ	ahdu	Duration - Hero	5	4	3
+A0F1	A0F1	Oar1	Amount of Hit Points Regenerated	6	-50	-40
+A0F6	A0F6	Htc3	Movement Speed Reduction (%)	5	0	0.5
+A0F6	A0F6	Htc3	Movement Speed Reduction (%)	6	0	0.5
+A0F6	A0F6	Htc4	Attack Speed Reduction (%)	5	0	0.5
+A0F6	A0F6	Htc4	Attack Speed Reduction (%)	6	0	0.5
+A0F6	A0F6	acdn	Cooldown	5	0	6
+A0F6	A0F6	acdn	Cooldown	6	0	6
+A0F6	A0F6	amcs	Mana Cost	5	0	90
+A0F6	A0F6	amcs	Mana Cost	6	0	90
+Death Ward	A0FD	Oeq2	Damage per Second to Buildings	5	0	40
+Death Ward	A0FD	Oeq2	Damage per Second to Buildings	6	0	40
+Death Ward	A0FD	Oeq3	Units Slowed (%)	5	0	0.75
+Death Ward	A0FD	Oeq3	Units Slowed (%)	6	0	0.75
+A0FJ	A0FJ	Osh1	Damage	1	0	not stored
+A0FJ	A0FJ	Osh1	Damage	2	0	not stored
+A0FJ	A0FJ	Osh1	Damage	3	0	not stored
+A0FJ	A0FJ	Osh1	Damage	4	0	not stored
+A0FJ	A0FJ	Osh1	Damage	5	0	not stored
+A0FJ	A0FJ	Osh1	Damage	6	0	not stored
+A0FJ	A0FJ	Osh2	Maximum Damage	1	0	not stored
+A0FJ	A0FJ	Osh2	Maximum Damage	2	0	not stored
+A0FJ	A0FJ	Osh2	Maximum Damage	3	0	not stored
+A0FJ	A0FJ	Osh2	Maximum Damage	4	0	not stored
+A0FJ	A0FJ	Osh2	Maximum Damage	5	0	not stored
+A0FJ	A0FJ	Osh2	Maximum Damage	6	0	not stored
+A0FJ	A0FJ	Osh3	Distance	1	0	not stored
+A0FJ	A0FJ	Osh3	Distance	2	0	not stored
+A0FJ	A0FJ	Osh3	Distance	3	0	not stored
+A0FJ	A0FJ	Osh3	Distance	4	0	not stored
+A0FJ	A0FJ	Osh3	Distance	5	0	not stored
+A0FJ	A0FJ	Osh3	Distance	6	0	not stored
+A0FJ	A0FJ	Osh4	Final Area	1	0	not stored
+A0FJ	A0FJ	Osh4	Final Area	2	0	not stored
+A0FJ	A0FJ	Osh4	Final Area	3	0	not stored
+A0FJ	A0FJ	Osh4	Final Area	4	0	not stored
+A0FJ	A0FJ	Osh4	Final Area	5	0	not stored
+A0FJ	A0FJ	Osh4	Final Area	6	0	not stored
+A0FJ	A0FJ	aare	Area of Effect	1	0	not stored
+A0FJ	A0FJ	aare	Area of Effect	2	0	not stored
+A0FJ	A0FJ	aare	Area of Effect	3	0	not stored
+A0FJ	A0FJ	aare	Area of Effect	4	0	not stored
+A0FJ	A0FJ	aare	Area of Effect	5	0	not stored
+A0FJ	A0FJ	aare	Area of Effect	6	0	not stored
+A0FJ	A0FJ	acdn	Cooldown	1	12	not stored
+A0FJ	A0FJ	acdn	Cooldown	2	13	not stored
+A0FJ	A0FJ	acdn	Cooldown	3	13	not stored
+A0FJ	A0FJ	acdn	Cooldown	4	13	not stored
+A0FJ	A0FJ	acdn	Cooldown	5	13	not stored
+A0FJ	A0FJ	acdn	Cooldown	6	13	not stored
+A0FJ	A0FJ	amcs	Mana Cost	5	100	not stored
+A0FJ	A0FJ	amcs	Mana Cost	6	100	not stored
+A0FJ	A0FJ	aran	Cast Range	2	725	not stored
+A0FJ	A0FJ	aran	Cast Range	3	750	not stored
+A0FJ	A0FJ	aran	Cast Range	4	750	not stored
+A0FJ	A0FJ	aran	Cast Range	5	775	not stored
+A0FJ	A0FJ	aran	Cast Range	6	800	not stored
+A0FN	A0FN	adur	Duration - Normal	1	5	4
+A0FN	A0FN	adur	Duration - Normal	2	5	4
+A0FN	A0FN	adur	Duration - Normal	3	5	4
+A0FN	A0FN	adur	Duration - Normal	4	5	4
+A0FN	A0FN	adur	Duration - Normal	5	5	4
+A0FN	A0FN	adur	Duration - Normal	6	5	4
+A0FN	A0FN	ahdu	Duration - Hero	1	3	4
+A0FN	A0FN	ahdu	Duration - Hero	2	3	4.5
+A0FN	A0FN	ahdu	Duration - Hero	3	3	4.5
+A0FN	A0FN	ahdu	Duration - Hero	4	3	5
+A0FN	A0FN	ahdu	Duration - Hero	5	3	5.5
+A0FN	A0FN	ahdu	Duration - Hero	6	3	6
+A0FY	A0FY	Htc3	Movement Speed Reduction (%)	6	0.5	0.45
+A0FY	A0FY	aare	Area of Effect	5	350	475
+A0FZ	A0FZ	Htc1	AOE Damage	5	0	150
+A0FZ	A0FZ	Htc1	AOE Damage	6	0	150
+A0FZ	A0FZ	Htc4	Attack Speed Reduction (%)	5	0	0.5
+A0FZ	A0FZ	Htc4	Attack Speed Reduction (%)	6	0	0.5
+A0FZ	A0FZ	acdn	Cooldown	5	0	6
+A0FZ	A0FZ	acdn	Cooldown	6	0	6
+A0FZ	A0FZ	amcs	Mana Cost	5	0	90
+A0FZ	A0FZ	amcs	Mana Cost	6	0	90
+A0G2	A0G2	Roa1	Damage Increase (%)	5	0	0.45
+A0G2	A0G2	Roa1	Damage Increase (%)	6	0	0.45
+A0G2	A0G2	acdn	Cooldown	5	0	12
+A0G2	A0G2	acdn	Cooldown	6	0	12
+A0G2	A0G2	amcs	Mana Cost	5	0	75
+A0G2	A0G2	amcs	Mana Cost	6	0	75
+Defile	A0G8	Oeq2	Damage per Second to Buildings	5	0	40
+Defile	A0G8	Oeq2	Damage per Second to Buildings	6	0	40
+Defile	A0G8	Oeq3	Units Slowed (%)	5	0	0.75
+Defile	A0G8	Oeq3	Units Slowed (%)	6	0	0.75
+A0GE	A0GE	Usl1	Stun Duration	1	90	0.2
+A0GE	A0GE	acdn	Cooldown	1	60	0
+A0GE	A0GE	adur	Duration - Normal	1	90	0
+A0GE	A0GE	ahdu	Duration - Hero	1	90	0
+A0GE	A0GE	aran	Cast Range	1	99999	not stored
+A0GE	A0GE	bsk1	Movement Speed Increase	1	2	0
+A0GE	A0GE	bsk2	Attack Speed Increase	1	not stored	0
+A0GE	A0GE	bsk3	Damage Taken Increase	1	not stored	0
+Time Spiral	A0GG	Ebl1	Maximum Range	5	0	1300
+Prison Cell	A0GL	amcs	Mana Cost	1	200	150
+Prison Cell	A0GL	amcs	Mana Cost	2	200	150
+Prison Cell	A0GL	amcs	Mana Cost	3	200	150
+A0GM	A0GM	Hfa1	Damage Bonus	1	5	10
+Justice Hook	A0GU	Ucs1	Damage	5	0	200
+Justice Hook	A0GU	Ucs1	Damage	6	0	200
+Justice Hook	A0GU	Ucs2	Max Damage	5	0	1000
+Justice Hook	A0GU	Ucs2	Max Damage	6	0	1000
+Justice Hook	A0GU	Ucs4	Final Area	5	0	300
+Justice Hook	A0GU	Ucs4	Final Area	6	0	300
+Justice Hook	A0GU	aare	Area of Effect	5	0	100
+Justice Hook	A0GU	aare	Area of Effect	6	0	100
+Justice Hook	A0GU	amcs	Mana Cost	1	100	75
+Justice Hook	A0GU	amcs	Mana Cost	2	100	75
+Justice Hook	A0GU	amcs	Mana Cost	3	100	75
+Justice Hook	A0GU	amcs	Mana Cost	4	100	75
+Justice Hook	A0GU	amcs	Mana Cost	5	100	75
+Justice Hook	A0GU	amcs	Mana Cost	6	100	75
+Breath of Fire (alternate)	A0H4	Ucs1	Damage	1	125	100
+Breath of Fire (alternate)	A0H4	Ucs1	Damage	2	150	125
+Breath of Fire (alternate)	A0H4	Ucs1	Damage	3	200	175
+A0H5	A0H5	adur	Duration - Normal	1	60	120
+A0H5	A0H5	ahdu	Duration - Hero	1	60	120
+A0H7	A0H7	Ctc1	Damage	1	5	0
+A0H7	A0H7	Ctc3	Movement Speed Reduction	1	not stored	0
+A0H7	A0H7	Ctc4	Attack Speed Reduction	1	not stored	0
+A0H7	A0H7	aare	Area of Effect	1	not stored	0
+A0H7	A0H7	acdn	Cooldown	1	9	0
+Invisibility	A0H8	amcs	Mana Cost	1	75	55
+Invisibility	A0H8	amcs	Mana Cost	2	75	55
+Invisibility	A0H8	amcs	Mana Cost	3	75	55
+Invisibility	A0H8	amcs	Mana Cost	4	75	55
+Invisibility	A0H8	amcs	Mana Cost	5	75	55
+Invisibility	A0H8	amcs	Mana Cost	6	75	55
+Raise Morale	A0HB	Osh1	Damage	5	0	340
+Raise Morale	A0HB	Osh1	Damage	6	0	570
+Raise Morale	A0HB	Osh2	Maximum Damage	5	0	4080
+Raise Morale	A0HB	Osh2	Maximum Damage	6	0	7200
+Raise Morale	A0HB	Osh3	Distance	5	0	950
+Raise Morale	A0HB	Osh3	Distance	6	0	975
+Raise Morale	A0HB	Osh4	Final Area	5	0	165
+Raise Morale	A0HB	Osh4	Final Area	6	0	175
+Raise Morale	A0HB	aare	Area of Effect	5	0	165
+Raise Morale	A0HB	aare	Area of Effect	6	0	175
+Hop	A0HF	Ebl2	Minimum Range	6	0	200
+A0HH	A0HH	Itpm	Maximum Number of Units	1	24	20
+A0HH	A0HH	aare	Area of Effect	1	800	650
+A0HH	A0HH	acas	Casting Time	1	1.25	2
+A0HU	A0HU	Nsi1	Attacks Prevented	6	8	11
+A0HU	A0HU	acdn	Cooldown	5	15	19
+A0HU	A0HU	acdn	Cooldown	6	15	20
+A0HU	A0HU	aran	Cast Range	5	900	975
+A0HU	A0HU	aran	Cast Range	6	900	1000
+A0HZ	A0HZ	Ihpg	Hit Points Gained	1	0	not stored
+A0HZ	A0HZ	acdn	Cooldown	1	9	not stored
+A0I1	A0I1	Ncl1	Follow Through Time	1	0	not stored
+A0I1	A0I1	Ncl2	Target Type	1	1	not stored
+A0I1	A0I1	adur	Duration - Normal	1	90	not stored
+A0I1	A0I1	aran	Cast Range	1	800	not stored
+A0I6	A0I6	ahdu	Duration - Hero	6	4	3.5
+A0I6	A0I6	aran	Cast Range	5	800	825
+A0I6	A0I6	aran	Cast Range	6	800	850
+A0I8	A0I8	Ncl1	Follow Through Time	1	0.1	not stored
+A0I8	A0I8	Ncl2	Target Type	1	1	not stored
+A0I8	A0I8	Ncl3	Options	1	9	not stored
+A0I8	A0I8	Ncl4	Art Duration	1	0	not stored
+A0I8	A0I8	Ncl5	Disable Other Abilities	1	0	not stored
+A0I8	A0I8	aran	Cast Range	1	800	not stored
+A0IE	A0IE	aran	Cast Range	6	800	725
+A0IP	A0IP	Eim2	Mana Drained per Second	5	0	7
+A0IP	A0IP	Eim2	Mana Drained per Second	6	0	7
+A0IP	A0IP	Eim3	Buffer Mana Required	5	0	10
+A0IP	A0IP	Eim3	Buffer Mana Required	6	0	10
+A0IP	A0IP	amcs	Mana Cost	5	0	25
+A0IP	A0IP	amcs	Mana Cost	6	0	25
+A0IS	A0IS	Wrs1	Damage	5	0	75
+A0IS	A0IS	Wrs1	Damage	6	0	75
+A0IS	A0IS	acdn	Cooldown	5	0	6
+A0IS	A0IS	acdn	Cooldown	6	0	6
+A0IS	A0IS	amcs	Mana Cost	5	0	90
+A0IS	A0IS	amcs	Mana Cost	6	0	90
+A0IU	A0IU	Ncl1	Follow Through Time	1	0	not stored
+A0IU	A0IU	Ncl1	Follow Through Time	2	0	not stored
+A0IU	A0IU	Ncl1	Follow Through Time	3	0	not stored
+A0IU	A0IU	Ncl1	Follow Through Time	4	0	not stored
+A0IU	A0IU	Ncl1	Follow Through Time	5	0	not stored
+A0IU	A0IU	Ncl1	Follow Through Time	6	0	not stored
+A0IU	A0IU	Ncl3	Options	1	1	not stored
+A0IU	A0IU	Ncl3	Options	2	1	not stored
+A0IU	A0IU	Ncl3	Options	3	1	not stored
+A0IU	A0IU	Ncl3	Options	4	1	not stored
+A0IU	A0IU	Ncl3	Options	5	1	not stored
+A0IU	A0IU	Ncl3	Options	6	1	not stored
+A0IU	A0IU	Ncl4	Art Duration	5	0.98	not stored
+A0IU	A0IU	Ncl4	Art Duration	6	0.98	not stored
+A0IU	A0IU	Ncl5	Disable Other Abilities	1	0	not stored
+A0IU	A0IU	Ncl5	Disable Other Abilities	2	0	not stored
+A0IU	A0IU	Ncl5	Disable Other Abilities	3	0	not stored
+A0IU	A0IU	Ncl5	Disable Other Abilities	4	0	not stored
+A0IU	A0IU	Ncl5	Disable Other Abilities	5	0	not stored
+A0IU	A0IU	Ncl5	Disable Other Abilities	6	0	not stored
+A0IU	A0IU	amcs	Mana Cost	1	100	not stored
+A0IU	A0IU	amcs	Mana Cost	2	100	not stored
+A0IU	A0IU	amcs	Mana Cost	3	100	not stored
+A0IU	A0IU	amcs	Mana Cost	4	100	not stored
+A0IU	A0IU	amcs	Mana Cost	5	100	not stored
+A0IU	A0IU	amcs	Mana Cost	6	100	not stored
+A0IU	A0IU	aran	Cast Range	5	500	not stored
+A0IU	A0IU	aran	Cast Range	6	500	not stored
+A0IV	A0IV	Ssk2	Minimum Damage	1	0	not stored
+A0IV	A0IV	Ssk3	Ignored Damage	1	9999	not stored
+A0IZ	A0IZ	acdn	Cooldown	5	10	12
+A0IZ	A0IZ	acdn	Cooldown	6	10	12
+Swift Aura	A0JK	Uau2	Life Regeneration Increase (%)	5	0	1.5
+Swift Aura	A0JK	Uau2	Life Regeneration Increase (%)	6	0	1.5
+A0JM	A0JM	Ncl1	Follow Through Time	5	180	not stored
+A0JM	A0JM	Ncl1	Follow Through Time	6	180	not stored
+A0JM	A0JM	Ncl3	Options	1	1	not stored
+A0JM	A0JM	Ncl4	Art Duration	5	0.98	not stored
+A0JM	A0JM	Ncl4	Art Duration	6	0.98	not stored
+A0JM	A0JM	Ncl5	Disable Other Abilities	5	1	not stored
+A0JM	A0JM	Ncl5	Disable Other Abilities	6	1	not stored
+A0JM	A0JM	aran	Cast Range	1	0	not stored
+A0JM	A0JM	aran	Cast Range	5	500	not stored
+A0JM	A0JM	aran	Cast Range	6	500	not stored
+Dash	A0JO	Osh1	Damage	5	0	200
+Dash	A0JO	Osh1	Damage	6	0	200
+Dash	A0JO	Osh2	Maximum Damage	5	0	2400
+Dash	A0JO	Osh2	Maximum Damage	6	0	2400
+Dash	A0JO	Osh3	Distance	5	0	800
+Dash	A0JO	Osh3	Distance	6	0	800
+Dash	A0JO	Osh4	Final Area	5	0	125
+Dash	A0JO	Osh4	Final Area	6	0	125
+Dash	A0JO	aare	Area of Effect	5	0	125
+Dash	A0JO	aare	Area of Effect	6	0	125
+A0K3	A0K3	Hbz1	Number of Waves	1	0	not stored
+A0K3	A0K3	Hbz2	Damage	1	0	not stored
+A0K3	A0K3	Hbz3	Number of Shards	1	0	not stored
+A0K3	A0K3	Hbz4	Building Reduction	1	0	not stored
+A0K3	A0K3	Hbz6	Maximum Damage per Wave	1	0	not stored
+A0K3	A0K3	aare	Area of Effect	1	700	not stored
+A0K3	A0K3	acas	Casting Time	1	0	not stored
+A0K3	A0K3	acdn	Cooldown	1	180	not stored
+A0K3	A0K3	adur	Duration - Normal	1	0.01	not stored
+A0K3	A0K3	ahdu	Duration - Hero	1	0.01	not stored
+A0K3	A0K3	amcs	Mana Cost	1	0	not stored
+A0K3	A0K3	aran	Cast Range	1	1600	not stored
+A0K5	A0K5	acdn	Cooldown	6	6	5
+Blood Mark	A0K6	Esh1	Decaying Damage	5	0	45
+Blood Mark	A0K6	Esh1	Decaying Damage	6	0	45
+Blood Mark	A0K6	Esh4	Decay Power	5	0	3
+Blood Mark	A0K6	Esh4	Decay Power	6	0	3
+A0K7	A0K7	acdn	Cooldown	1	15	not stored
+A0KD	A0KD	acdn	Cooldown	3	12	11
+A0KD	A0KD	acdn	Cooldown	4	12	11
+Spirit Link	A0KE	adur	Duration - Normal	1	30	120
+Spirit Link	A0KE	adur	Duration - Normal	2	30	120
+Spirit Link	A0KE	adur	Duration - Normal	3	30	120
+Spirit Link	A0KE	adur	Duration - Normal	4	30	120
+Spirit Link	A0KE	adur	Duration - Normal	5	30	120
+Spirit Link	A0KE	adur	Duration - Normal	6	30	120
+Spirit Link	A0KE	ahdu	Duration - Hero	1	30	120
+Spirit Link	A0KE	ahdu	Duration - Hero	2	30	120
+Spirit Link	A0KE	ahdu	Duration - Hero	3	30	120
+Spirit Link	A0KE	ahdu	Duration - Hero	4	30	120
+Spirit Link	A0KE	ahdu	Duration - Hero	5	30	120
+Spirit Link	A0KE	ahdu	Duration - Hero	6	30	120
+Spirit Link	A0KE	amcs	Mana Cost	1	50	10
+Spirit Link	A0KE	amcs	Mana Cost	2	75	10
+Spirit Link	A0KE	amcs	Mana Cost	3	75	10
+Spirit Link	A0KE	amcs	Mana Cost	4	75	10
+Spirit Link	A0KE	amcs	Mana Cost	5	75	10
+Spirit Link	A0KE	amcs	Mana Cost	6	75	10
+Spirit Link	A0KE	spl1	Distributed Damage Factor	1	0.4	0.3
+Spirit Link	A0KE	spl1	Distributed Damage Factor	2	0.55	0.3
+Spirit Link	A0KE	spl1	Distributed Damage Factor	3	0.6	0.3
+Spirit Link	A0KE	spl1	Distributed Damage Factor	4	0.6	0.3
+Spirit Link	A0KE	spl1	Distributed Damage Factor	5	0.6	0.3
+Spirit Link	A0KE	spl1	Distributed Damage Factor	6	0.6	0.3
+Spirit Link	A0KE	spl2	Maximum Number of Targets	1	8	4
+Spirit Link	A0KE	spl2	Maximum Number of Targets	2	10	5
+Spirit Link	A0KE	spl2	Maximum Number of Targets	3	12	6
+Spirit Link	A0KE	spl2	Maximum Number of Targets	4	14	7
+Spirit Link	A0KE	spl2	Maximum Number of Targets	5	16	8
+Spirit Link	A0KE	spl2	Maximum Number of Targets	6	20	8
+A0KG	A0KG	acdn	Cooldown	1	not stored	35
+A0KG	A0KG	adur	Duration - Normal	1	not stored	5
+A0KG	A0KG	ahdu	Duration - Hero	1	not stored	2
+A0KG	A0KG	amcs	Mana Cost	1	not stored	100
+A0KG	A0KG	aran	Cast Range	1	not stored	600
+A0KG	A0KG	mls1	Damage Per Second	1	not stored	20
+A0KH	A0KH	Owk1	Transition Time	1	not stored	1
+A0KH	A0KH	Owk2	Movement Speed Increase (%)	1	not stored	0.3
+A0KH	A0KH	Owk3	Backstab Damage	1	not stored	125
+A0KH	A0KH	acdn	Cooldown	1	not stored	30
+A0KH	A0KH	adur	Duration - Normal	1	not stored	35
+A0KH	A0KH	amcs	Mana Cost	1	not stored	50
+Thunder Axe	A0L0	Ucs1	Damage	5	0	200
+Thunder Axe	A0L0	Ucs1	Damage	6	0	200
+Thunder Axe	A0L0	Ucs2	Max Damage	5	0	1000
+Thunder Axe	A0L0	Ucs2	Max Damage	6	0	1000
+Thunder Axe	A0L0	Ucs3	Distance	5	0	800
+Thunder Axe	A0L0	Ucs3	Distance	6	0	800
+Thunder Axe	A0L0	Ucs4	Final Area	5	0	300
+Thunder Axe	A0L0	Ucs4	Final Area	6	0	300
+Thunder Axe	A0L0	aare	Area of Effect	5	0	100
+Thunder Axe	A0L0	aare	Area of Effect	6	0	100
+A0L2	A0L2	Wrs1	Damage	1	1	0
+A0L2	A0L2	Wrs1	Damage	2	1	0
+A0L2	A0L2	Wrs1	Damage	3	1	0
+A0L2	A0L2	Wrs1	Damage	4	1	0
+A0L2	A0L2	Wrs1	Damage	5	1	0
+A0L2	A0L2	Wrs1	Damage	6	1	0
+Fetch	A0L3	Ucs1	Damage	5	0	200
+Fetch	A0L3	Ucs1	Damage	6	0	200
+Fetch	A0L3	Ucs2	Max Damage	5	0	1000
+Fetch	A0L3	Ucs2	Max Damage	6	0	1000
+Fetch	A0L3	Ucs4	Final Area	5	0	300
+Fetch	A0L3	Ucs4	Final Area	6	0	300
+Fetch	A0L3	aare	Area of Effect	5	0	100
+Fetch	A0L3	aare	Area of Effect	6	0	100
+Web	A0LB	aran	Cast Range	1	700	650
+Web	A0LB	aran	Cast Range	2	800	750
+Web	A0LB	aran	Cast Range	3	800	750
+Web	A0LB	aran	Cast Range	4	825	775
+Web	A0LB	aran	Cast Range	5	850	800
+Web	A0LB	aran	Cast Range	6	900	850
+A0LF	A0LF	adur	Duration - Normal	1	8	10
+A0LF	A0LF	ahdu	Duration - Hero	1	8	10
+A0LF	A0LF	amcs	Mana Cost	1	50	75
+A0LF	A0LF	amcs	Mana Cost	2	40	75
+A0LF	A0LF	amcs	Mana Cost	3	30	60
+A0LF	A0LF	amcs	Mana Cost	4	20	60
+A0LF	A0LF	amcs	Mana Cost	5	20	50
+A0LF	A0LF	amcs	Mana Cost	6	20	45
+Staff of the Jungle	A0LO	Ucs1	Damage	5	0	200
+Staff of the Jungle	A0LO	Ucs1	Damage	6	0	200
+Staff of the Jungle	A0LO	Ucs2	Max Damage	5	0	1000
+Staff of the Jungle	A0LO	Ucs2	Max Damage	6	0	1000
+Staff of the Jungle	A0LO	Ucs4	Final Area	5	0	300
+Staff of the Jungle	A0LO	Ucs4	Final Area	6	0	300
+Staff of the Jungle	A0LO	aare	Area of Effect	5	0	100
+Staff of the Jungle	A0LO	aare	Area of Effect	6	0	100
+Staff of the Jungle	A0LO	aran	Cast Range	1	1100	1050
+Staff of the Jungle	A0LO	aran	Cast Range	2	1100	1050
+Staff of the Jungle	A0LO	aran	Cast Range	3	1100	1050
+Staff of the Jungle	A0LO	aran	Cast Range	4	1100	1050
+Staff of the Jungle	A0LO	aran	Cast Range	5	1100	1050
+Staff of the Jungle	A0LO	aran	Cast Range	6	1100	1050
+Blink	A0LZ	Ebl2	Minimum Range	6	0	200
+Objection!	A0M1	acdn	Cooldown	1	10	12
+Objection!	A0M1	acdn	Cooldown	2	10	11
+Boomerang Blade	A0M9	Ucs1	Damage	5	0	200
+Boomerang Blade	A0M9	Ucs1	Damage	6	0	200
+Boomerang Blade	A0M9	Ucs2	Max Damage	5	0	1000
+Boomerang Blade	A0M9	Ucs2	Max Damage	6	0	1000
+Boomerang Blade	A0M9	Ucs4	Final Area	5	0	300
+Boomerang Blade	A0M9	Ucs4	Final Area	6	0	300
+Boomerang Blade	A0M9	aare	Area of Effect	5	0	100
+Boomerang Blade	A0M9	aare	Area of Effect	6	0	100
+Spiderling Swarm	A0NF	aare	Area of Effect	1	250	200
+Spiderling Swarm	A0NF	aare	Area of Effect	2	300	225
+Spiderling Swarm	A0NF	aare	Area of Effect	3	350	250
+Spiderling Swarm	A0NF	acdn	Cooldown	1	200	220
+Spiderling Swarm	A0NF	acdn	Cooldown	2	190	210
+Spiderling Swarm	A0NF	acdn	Cooldown	3	180	200
+A0NL	A0NL	acdn	Cooldown	1	1.25	1.5
+A0NL	A0NL	amcs	Mana Cost	1	15	20
+A0NL	A0NL	aran	Cast Range	1	800	650
+Elemental Wave	A0NN	Ucs1	Damage	5	0	200
+Elemental Wave	A0NN	Ucs1	Damage	6	0	200
+Elemental Wave	A0NN	Ucs2	Max Damage	5	0	1000
+Elemental Wave	A0NN	Ucs2	Max Damage	6	0	1000
+Elemental Wave	A0NN	Ucs4	Final Area	5	0	300
+Elemental Wave	A0NN	Ucs4	Final Area	6	0	300
+Elemental Wave	A0NN	aare	Area of Effect	5	0	100
+Elemental Wave	A0NN	aare	Area of Effect	6	0	100
+A0O2	A0O2	aran	Cast Range	3	925	600
+A0O2	A0O2	aran	Cast Range	4	950	600
+A0O2	A0O2	aran	Cast Range	5	950	600
+A0O2	A0O2	aran	Cast Range	6	950	600
+A0O3	A0O3	aran	Cast Range	3	900	600
+A0O3	A0O3	aran	Cast Range	4	925	600
+A0O3	A0O3	aran	Cast Range	5	925	600
+A0O3	A0O3	aran	Cast Range	6	950	600
+A0O6	A0O6	acdn	Cooldown	1	20	17
+A0O6	A0O6	acdn	Cooldown	2	20	17
+A0O6	A0O6	acdn	Cooldown	3	20	17
+A0O6	A0O6	acdn	Cooldown	4	20	17
+A0O6	A0O6	acdn	Cooldown	5	20	17
+A0O6	A0O6	acdn	Cooldown	6	25	20
+A0O6	A0O6	amcs	Mana Cost	3	80	75
+A0O6	A0O6	amcs	Mana Cost	4	90	75
+A0O6	A0O6	amcs	Mana Cost	5	100	75
+A0O6	A0O6	amcs	Mana Cost	6	150	100
+A0O8	A0O8	aran	Cast Range	2	900	600
+A0O8	A0O8	aran	Cast Range	3	950	600
+Searing Shot	A0OE	Ucs1	Damage	5	0	200
+Searing Shot	A0OE	Ucs1	Damage	6	0	200
+Searing Shot	A0OE	Ucs2	Max Damage	5	0	1000
+Searing Shot	A0OE	Ucs2	Max Damage	6	0	1000
+Searing Shot	A0OE	Ucs3	Distance	5	0	800
+Searing Shot	A0OE	Ucs3	Distance	6	0	800
+Searing Shot	A0OE	Ucs4	Final Area	5	0	300
+Searing Shot	A0OE	Ucs4	Final Area	6	0	300
+Searing Shot	A0OE	aare	Area of Effect	5	0	100
+Searing Shot	A0OE	aare	Area of Effect	6	0	100
+A0OF	A0OF	Htb1	Damage	5	0	300
+A0OF	A0OF	Htb1	Damage	6	0	300
+A0OF	A0OF	acdn	Cooldown	5	0	9
+A0OF	A0OF	acdn	Cooldown	6	0	9
+A0OF	A0OF	amcs	Mana Cost	5	0	75
+A0OF	A0OF	amcs	Mana Cost	6	0	75
+A0PB	A0PB	Udc1	Amount Healed/Damaged	1	600	1000
+A0PB	A0PB	aran	Cast Range	1	1000	1100
+A0PZ	A0PZ	amcs	Mana Cost	3	135	110
+A0PZ	A0PZ	amcs	Mana Cost	4	140	110
+A0PZ	A0PZ	amcs	Mana Cost	5	145	110
+A0PZ	A0PZ	aran	Cast Range	5	800	875
+A0PZ	A0PZ	aran	Cast Range	6	800	900
+Crippling Wave	A0Q4	Ucs1	Damage	5	0	200
+Crippling Wave	A0Q4	Ucs1	Damage	6	0	200
+Crippling Wave	A0Q4	Ucs2	Max Damage	5	0	1000
+Crippling Wave	A0Q4	Ucs2	Max Damage	6	0	1000
+Crippling Wave	A0Q4	Ucs3	Distance	5	0	800
+Crippling Wave	A0Q4	Ucs3	Distance	6	0	800
+Crippling Wave	A0Q4	Ucs4	Final Area	5	0	300
+Crippling Wave	A0Q4	Ucs4	Final Area	6	0	300
+Crippling Wave	A0Q4	aare	Area of Effect	5	0	100
+Crippling Wave	A0Q4	aare	Area of Effect	6	0	100
+Staff of the River	A0R7	Osh1	Damage	5	0	200
+Staff of the River	A0R7	Osh1	Damage	6	0	200
+Staff of the River	A0R7	Osh2	Maximum Damage	5	0	2400
+Staff of the River	A0R7	Osh2	Maximum Damage	6	0	2400
+Staff of the River	A0R7	Osh3	Distance	5	0	800
+Staff of the River	A0R7	Osh3	Distance	6	0	800
+A0RB	A0RB	acdn	Cooldown	1	1.25	1.5
+A0RB	A0RB	amcs	Mana Cost	1	15	20
+A0RB	A0RB	aran	Cast Range	1	750	650
+A0RE	A0RE	Htc3	Movement Speed Reduction (%)	6	0.5	0.45
+A0RE	A0RE	adur	Duration - Normal	5	5	4.5
+Jungle Brawler	A0RG	Ocr4	Chance to Evade	4	0.4	0.35
+Jungle Brawler	A0RG	Ocr4	Chance to Evade	5	0.45	0.4
+Jungle Brawler	A0RG	Ocr4	Chance to Evade	6	0.5	0.45
+A0RR	A0RR	aare	Area of Effect	1	1200	1250
+Forked Bolt	A0SA	amcs	Mana Cost	1	100	50
+Forked Bolt	A0SA	amcs	Mana Cost	2	100	50
+Forked Bolt	A0SA	amcs	Mana Cost	3	100	50
+Forked Bolt	A0SA	amcs	Mana Cost	4	100	50
+Forked Bolt	A0SA	amcs	Mana Cost	5	100	50
+Forked Bolt	A0SA	amcs	Mana Cost	6	100	50
+A0SP	A0SP	Htc4	Attack Speed Reduction (%)	5	0.5	0.4
+A0SP	A0SP	adur	Duration - Normal	5	5	4.5
+Trample	A0ST	Osh1	Damage	5	0	200
+Trample	A0ST	Osh1	Damage	6	0	200
+Trample	A0ST	Osh2	Maximum Damage	5	0	2400
+Trample	A0ST	Osh2	Maximum Damage	6	0	2400
+Trample	A0ST	Osh3	Distance	5	0	800
+Trample	A0ST	Osh3	Distance	6	0	800
+Trample	A0ST	Osh4	Final Area	5	0	125
+Trample	A0ST	Osh4	Final Area	6	0	125
+Trample	A0ST	aare	Area of Effect	5	0	125
+Trample	A0ST	aare	Area of Effect	6	0	125
+Trample	A0ST	aran	Cast Range	1	1100	1000
+Trample	A0ST	aran	Cast Range	2	1100	1000
+Trample	A0ST	aran	Cast Range	3	1100	1000
+Trample	A0ST	aran	Cast Range	4	1200	1100
+Trample	A0ST	aran	Cast Range	5	1200	1100
+Trample	A0ST	aran	Cast Range	6	1200	1100
+A0SW	A0SW	aare	Area of Effect	1	1200	900
+A0TG	A0TG	Hea1	Hit Points Gained	1	not stored	300
+A0TG	A0TG	acdn	Cooldown	1	not stored	1.5
+A0TG	A0TG	amcs	Mana Cost	1	not stored	25
+A0TG	A0TG	aran	Cast Range	1	not stored	700
+A0TH	A0TH	Hea1	Hit Points Gained	1	not stored	150
+A0TH	A0TH	acdn	Cooldown	1	not stored	1.5
+A0TH	A0TH	amcs	Mana Cost	1	not stored	25
+A0TH	A0TH	aran	Cast Range	1	not stored	500
+A0TI	A0TI	Hea1	Hit Points Gained	1	not stored	250
+A0TI	A0TI	acdn	Cooldown	1	not stored	1.5
+A0TI	A0TI	amcs	Mana Cost	1	not stored	25
+A0TI	A0TI	aran	Cast Range	1	not stored	600
+A0TO	A0TO	Ocl1	Damage per Target	6	571	565
+A0TU	A0TU	acdn	Cooldown	3	12	11
+Monsoon	A0U6	Hbz2	Damage	1	42	45
+Monsoon	A0U6	Hbz2	Damage	2	62	70
+Monsoon	A0U6	Hbz2	Damage	3	75	85
+A0UF	A0UF	Htb1	Damage	5	0	300
+A0UF	A0UF	Htb1	Damage	6	0	300
+A0UF	A0UF	acdn	Cooldown	5	0	9
+A0UF	A0UF	acdn	Cooldown	6	0	9
+A0UF	A0UF	amcs	Mana Cost	5	0	75
+A0UF	A0UF	amcs	Mana Cost	6	0	75
+A0V6	A0V6	aran	Cast Range	1	800	600
+A0V6	A0V6	aran	Cast Range	2	850	600
+A0V6	A0V6	aran	Cast Range	3	900	600
+A1A0	A1A0	Ens3	Melee Attack Range	1	not stored	123
+A1A0	A1A0	adur	Duration - Normal	1	not stored	3
+A1A0	A1A0	ahdu	Duration - Hero	1	not stored	0.01
+A1A0	A1A0	aran	Cast Range	1	not stored	600
+A1A1	A1A1	Ens3	Melee Attack Range	1	not stored	123
+A1A1	A1A1	adur	Duration - Normal	1	not stored	3
+A1A1	A1A1	ahdu	Duration - Hero	1	not stored	0.01
+A1A1	A1A1	aran	Cast Range	1	not stored	600
+A1A2	A1A2	Ens3	Melee Attack Range	1	not stored	123
+A1A2	A1A2	adur	Duration - Normal	1	not stored	3
+A1A2	A1A2	ahdu	Duration - Hero	1	not stored	0.01
+A1A2	A1A2	aran	Cast Range	1	not stored	600
+A1A3	A1A3	Ens3	Melee Attack Range	1	not stored	123
+A1A3	A1A3	adur	Duration - Normal	1	not stored	3
+A1A3	A1A3	ahdu	Duration - Hero	1	not stored	0.01
+A1A3	A1A3	aran	Cast Range	1	not stored	600
+A1A4	A1A4	Ens3	Melee Attack Range	1	not stored	123
+A1A4	A1A4	adur	Duration - Normal	1	not stored	3
+A1A4	A1A4	ahdu	Duration - Hero	1	not stored	0.01
+A1A4	A1A4	aran	Cast Range	1	not stored	600
+A1A5	A1A5	Ens3	Melee Attack Range	1	not stored	123
+A1A5	A1A5	adur	Duration - Normal	1	not stored	3
+A1A5	A1A5	ahdu	Duration - Hero	1	not stored	0.01
+A1A5	A1A5	aran	Cast Range	1	not stored	600
+A1A6	A1A6	Ens3	Melee Attack Range	1	not stored	123
+A1A6	A1A6	adur	Duration - Normal	1	not stored	3
+A1A6	A1A6	ahdu	Duration - Hero	1	not stored	0.01
+A1A6	A1A6	aran	Cast Range	1	not stored	600
+A1A7	A1A7	Ens3	Melee Attack Range	1	not stored	123
+A1A7	A1A7	adur	Duration - Normal	1	not stored	3
+A1A7	A1A7	ahdu	Duration - Hero	1	not stored	0.01
+A1A7	A1A7	aran	Cast Range	1	not stored	600
+A1A8	A1A8	Ens3	Melee Attack Range	1	not stored	123
+A1A8	A1A8	adur	Duration - Normal	1	not stored	3
+A1A8	A1A8	ahdu	Duration - Hero	1	not stored	0.01
+A1A8	A1A8	aran	Cast Range	1	not stored	600
+A1A9	A1A9	Ens3	Melee Attack Range	1	not stored	123
+A1A9	A1A9	adur	Duration - Normal	1	not stored	3
+A1A9	A1A9	ahdu	Duration - Hero	1	not stored	0.01
+A1A9	A1A9	aran	Cast Range	1	not stored	600
+A1AA	A1AA	Ens3	Melee Attack Range	1	not stored	123
+A1AA	A1AA	adur	Duration - Normal	1	not stored	3
+A1AA	A1AA	ahdu	Duration - Hero	1	not stored	0.01
+A1AA	A1AA	aran	Cast Range	1	not stored	600
+A1AB	A1AB	Ens3	Melee Attack Range	1	not stored	123
+A1AB	A1AB	adur	Duration - Normal	1	not stored	3
+A1AB	A1AB	ahdu	Duration - Hero	1	not stored	0.01
+A1AB	A1AB	aran	Cast Range	1	not stored	600
+A1AC	A1AC	Ens3	Melee Attack Range	1	not stored	123
+A1AC	A1AC	adur	Duration - Normal	1	not stored	3
+A1AC	A1AC	ahdu	Duration - Hero	1	not stored	0.01
+A1AC	A1AC	aran	Cast Range	1	not stored	600
+A1AD	A1AD	Ens3	Melee Attack Range	1	not stored	123
+A1AD	A1AD	adur	Duration - Normal	1	not stored	3
+A1AD	A1AD	ahdu	Duration - Hero	1	not stored	0.01
+A1AD	A1AD	aran	Cast Range	1	not stored	600
+A1AE	A1AE	Ens3	Melee Attack Range	1	not stored	123
+A1AE	A1AE	adur	Duration - Normal	1	not stored	3
+A1AE	A1AE	ahdu	Duration - Hero	1	not stored	0.01
+A1AE	A1AE	aran	Cast Range	1	not stored	600
+A1AF	A1AF	Ens3	Melee Attack Range	1	not stored	123
+A1AF	A1AF	adur	Duration - Normal	1	not stored	3
+A1AF	A1AF	ahdu	Duration - Hero	1	not stored	0.01
+A1AF	A1AF	aran	Cast Range	1	not stored	600
+A1AG	A1AG	Ens3	Melee Attack Range	1	not stored	123
+A1AG	A1AG	adur	Duration - Normal	1	not stored	3
+A1AG	A1AG	ahdu	Duration - Hero	1	not stored	0.01
+A1AG	A1AG	aran	Cast Range	1	not stored	600
+A1AH	A1AH	Ens3	Melee Attack Range	1	not stored	123
+A1AH	A1AH	adur	Duration - Normal	1	not stored	3
+A1AH	A1AH	ahdu	Duration - Hero	1	not stored	0.01
+A1AH	A1AH	aran	Cast Range	1	not stored	600
+A1AI	A1AI	Ens3	Melee Attack Range	1	not stored	123
+A1AI	A1AI	adur	Duration - Normal	1	not stored	3
+A1AI	A1AI	ahdu	Duration - Hero	1	not stored	0.01
+A1AI	A1AI	aran	Cast Range	1	not stored	600
+A1AJ	A1AJ	Ens3	Melee Attack Range	1	not stored	123
+A1AJ	A1AJ	adur	Duration - Normal	1	not stored	3
+A1AJ	A1AJ	ahdu	Duration - Hero	1	not stored	0.01
+A1AJ	A1AJ	aran	Cast Range	1	not stored	600
+A1AK	A1AK	Ens3	Melee Attack Range	1	not stored	123
+A1AK	A1AK	adur	Duration - Normal	1	not stored	3
+A1AK	A1AK	ahdu	Duration - Hero	1	not stored	0.01
+A1AK	A1AK	aran	Cast Range	1	not stored	600
+A1AL	A1AL	Ens3	Melee Attack Range	1	not stored	123
+A1AL	A1AL	adur	Duration - Normal	1	not stored	3
+A1AL	A1AL	ahdu	Duration - Hero	1	not stored	0.01
+A1AL	A1AL	aran	Cast Range	1	not stored	600
+A1AM	A1AM	Ens3	Melee Attack Range	1	not stored	123
+A1AM	A1AM	adur	Duration - Normal	1	not stored	3
+A1AM	A1AM	ahdu	Duration - Hero	1	not stored	0.01
+A1AM	A1AM	aran	Cast Range	1	not stored	600
+A1AN	A1AN	Ens3	Melee Attack Range	1	not stored	123
+A1AN	A1AN	adur	Duration - Normal	1	not stored	3
+A1AN	A1AN	ahdu	Duration - Hero	1	not stored	0.01
+A1AN	A1AN	aran	Cast Range	1	not stored	600
+A1AO	A1AO	Ens3	Melee Attack Range	1	not stored	123
+A1AO	A1AO	adur	Duration - Normal	1	not stored	3
+A1AO	A1AO	ahdu	Duration - Hero	1	not stored	0.01
+A1AO	A1AO	aran	Cast Range	1	not stored	600
+A1AP	A1AP	Ens3	Melee Attack Range	1	not stored	123
+A1AP	A1AP	adur	Duration - Normal	1	not stored	3
+A1AP	A1AP	ahdu	Duration - Hero	1	not stored	0.01
+A1AP	A1AP	aran	Cast Range	1	not stored	600
+A1AQ	A1AQ	Ens3	Melee Attack Range	1	not stored	123
+A1AQ	A1AQ	adur	Duration - Normal	1	not stored	3
+A1AQ	A1AQ	ahdu	Duration - Hero	1	not stored	0.01
+A1AQ	A1AQ	aran	Cast Range	1	not stored	600
+A1AR	A1AR	Ens3	Melee Attack Range	1	not stored	123
+A1AR	A1AR	adur	Duration - Normal	1	not stored	3
+A1AR	A1AR	ahdu	Duration - Hero	1	not stored	0.01
+A1AR	A1AR	aran	Cast Range	1	not stored	600
+AB14	AB14	Ebl1	Maximum Range	1	not stored	1350
+AB14	AB14	Ebl2	Minimum Range	1	not stored	100
+AB14	AB14	acdn	Cooldown	1	not stored	14
+AB14	AB14	adur	Duration - Normal	1	not stored	0.3
+Craggy Exterior	ACRA	aare	Area of Effect	5	0	900
+Craggy Exterior	ACRA	aare	Area of Effect	6	0	900
+ACRE	ACRE	acdn	Cooldown	5	0	9
+ACRE	ACRE	acdn	Cooldown	6	0	9
+ACRE	ACRE	amcs	Mana Cost	5	0	75
+ACRE	ACRE	amcs	Mana Cost	6	0	75
+ACfl	ACfl	Ocl1	Damage per Target	1	250	300
+ACfl	ACfl	acdn	Cooldown	1	10	0
+ACfl	ACfl	adur	Duration - Normal	1	1	0.7
+ACfl	ACfl	ahdu	Duration - Hero	1	1	0
+Drunken Haze	AChz	Nsi2	Chance To Miss (%)	1	not stored	0.1
+Drunken Haze	AChz	Nsi2	Chance To Miss (%)	2	not stored	0.2
+Drunken Haze	AChz	Nsi2	Chance To Miss (%)	3	not stored	0.3
+Drunken Haze	AChz	Nsi2	Chance To Miss (%)	4	not stored	0.4
+Drunken Haze	AChz	Nsi2	Chance To Miss (%)	5	not stored	0.5
+Drunken Haze	AChz	Nsi2	Chance To Miss (%)	6	not stored	0.6
+Drunken Haze	AChz	Nsi3	Movement Speed Modifier	1	not stored	0.1
+Drunken Haze	AChz	Nsi3	Movement Speed Modifier	2	not stored	0.2
+Drunken Haze	AChz	Nsi3	Movement Speed Modifier	3	not stored	0.3
+Drunken Haze	AChz	Nsi3	Movement Speed Modifier	4	not stored	0.4
+Drunken Haze	AChz	Nsi3	Movement Speed Modifier	5	not stored	0.5
+Drunken Haze	AChz	Nsi3	Movement Speed Modifier	6	not stored	0.6
+Drunken Haze	AChz	aare	Area of Effect	1	not stored	250
+Drunken Haze	AChz	aare	Area of Effect	2	not stored	350
+Drunken Haze	AChz	aare	Area of Effect	3	not stored	400
+Drunken Haze	AChz	aare	Area of Effect	4	not stored	450
+Drunken Haze	AChz	aare	Area of Effect	5	not stored	500
+Drunken Haze	AChz	aare	Area of Effect	6	not stored	550
+Drunken Haze	AChz	acdn	Cooldown	1	not stored	10
+Drunken Haze	AChz	acdn	Cooldown	2	not stored	11
+Drunken Haze	AChz	acdn	Cooldown	5	not stored	12
+Drunken Haze	AChz	acdn	Cooldown	6	not stored	12
+Drunken Haze	AChz	adur	Duration - Normal	1	not stored	7
+Drunken Haze	AChz	adur	Duration - Normal	2	not stored	8
+Drunken Haze	AChz	adur	Duration - Normal	3	not stored	9
+Drunken Haze	AChz	adur	Duration - Normal	4	not stored	9
+Drunken Haze	AChz	adur	Duration - Normal	5	not stored	9
+Drunken Haze	AChz	adur	Duration - Normal	6	not stored	9
+Drunken Haze	AChz	ahdu	Duration - Hero	2	not stored	5.5
+Drunken Haze	AChz	ahdu	Duration - Hero	3	not stored	6
+Drunken Haze	AChz	ahdu	Duration - Hero	4	not stored	6.5
+Drunken Haze	AChz	ahdu	Duration - Hero	5	not stored	7
+Drunken Haze	AChz	ahdu	Duration - Hero	6	not stored	7.5
+Drunken Haze	AChz	amcs	Mana Cost	1	not stored	90
+Drunken Haze	AChz	amcs	Mana Cost	2	not stored	90
+Drunken Haze	AChz	amcs	Mana Cost	3	not stored	90
+Drunken Haze	AChz	amcs	Mana Cost	4	not stored	90
+Drunken Haze	AChz	amcs	Mana Cost	5	not stored	100
+Drunken Haze	AChz	amcs	Mana Cost	6	not stored	100
+Drunken Haze	AChz	aran	Cast Range	1	not stored	600
+Drunken Haze	AChz	aran	Cast Range	2	not stored	750
+Drunken Haze	AChz	aran	Cast Range	3	not stored	800
+Drunken Haze	AChz	aran	Cast Range	4	not stored	825
+Drunken Haze	AChz	aran	Cast Range	5	not stored	850
+Drunken Haze	AChz	aran	Cast Range	6	not stored	900
+Decoy Bomb	ADEC	Ncs1	Damage Amount	5	0	25
+Decoy Bomb	ADEC	Ncs1	Damage Amount	6	0	25
+Decoy Bomb	ADEC	Ncs4	Max Damage	5	0	300
+Decoy Bomb	ADEC	Ncs4	Max Damage	6	0	300
+Decoy Bomb	ADEC	amcs	Mana Cost	1	80	10
+Decoy Bomb	ADEC	amcs	Mana Cost	2	80	10
+Decoy Bomb	ADEC	amcs	Mana Cost	3	80	10
+Decoy Bomb	ADEC	amcs	Mana Cost	4	90	10
+Decoy Bomb	ADEC	amcs	Mana Cost	5	90	10
+Decoy Bomb	ADEC	amcs	Mana Cost	6	90	10
+ADk1	ADk1	Ncl1	Follow Through Time	1	not stored	0.001
+ADk1	ADk1	Ncl1	Follow Through Time	2	not stored	0.001
+ADk1	ADk1	Ncl1	Follow Through Time	3	not stored	0.001
+ADk1	ADk1	Ncl1	Follow Through Time	4	not stored	0.001
+ADk1	ADk1	Ncl1	Follow Through Time	5	not stored	0.001
+ADk1	ADk1	Ncl1	Follow Through Time	6	not stored	0.001
+ADk1	ADk1	Ncl2	Target Type	1	not stored	2
+ADk1	ADk1	Ncl2	Target Type	2	not stored	2
+ADk1	ADk1	Ncl2	Target Type	3	not stored	2
+ADk1	ADk1	Ncl2	Target Type	4	not stored	2
+ADk1	ADk1	Ncl2	Target Type	5	not stored	2
+ADk1	ADk1	Ncl2	Target Type	6	not stored	2
+ADk1	ADk1	Ncl3	Options	1	not stored	17
+ADk1	ADk1	Ncl3	Options	2	not stored	17
+ADk1	ADk1	Ncl3	Options	3	not stored	17
+ADk1	ADk1	Ncl3	Options	4	not stored	17
+ADk1	ADk1	Ncl3	Options	5	not stored	17
+ADk1	ADk1	Ncl3	Options	6	not stored	17
+ADk1	ADk1	Ncl4	Art Duration	1	not stored	0
+ADk1	ADk1	Ncl4	Art Duration	2	not stored	0
+ADk1	ADk1	Ncl4	Art Duration	3	not stored	0
+ADk1	ADk1	Ncl4	Art Duration	4	not stored	0
+ADk1	ADk1	Ncl4	Art Duration	5	not stored	0
+ADk1	ADk1	Ncl4	Art Duration	6	not stored	0
+ADk1	ADk1	Ncl5	Disable Other Abilities	1	not stored	0
+ADk1	ADk1	Ncl5	Disable Other Abilities	2	not stored	0
+ADk1	ADk1	Ncl5	Disable Other Abilities	3	not stored	0
+ADk1	ADk1	Ncl5	Disable Other Abilities	4	not stored	0
+ADk1	ADk1	Ncl5	Disable Other Abilities	5	not stored	0
+ADk1	ADk1	Ncl5	Disable Other Abilities	6	not stored	0
+ADk1	ADk1	aare	Area of Effect	1	not stored	0
+ADk1	ADk1	aare	Area of Effect	2	not stored	0
+ADk1	ADk1	aare	Area of Effect	3	not stored	0
+ADk1	ADk1	aare	Area of Effect	4	not stored	0
+ADk1	ADk1	aare	Area of Effect	5	not stored	0
+ADk1	ADk1	aare	Area of Effect	6	not stored	0
+ADk1	ADk1	acas	Casting Time	1	not stored	0
+ADk1	ADk1	acas	Casting Time	2	not stored	0
+ADk1	ADk1	acas	Casting Time	3	not stored	0
+ADk1	ADk1	acas	Casting Time	4	not stored	0
+ADk1	ADk1	acas	Casting Time	5	not stored	0
+ADk1	ADk1	acas	Casting Time	6	not stored	0
+ADk1	ADk1	acdn	Cooldown	1	not stored	10
+ADk1	ADk1	acdn	Cooldown	2	not stored	10
+ADk1	ADk1	acdn	Cooldown	3	not stored	10
+ADk1	ADk1	acdn	Cooldown	4	not stored	10
+ADk1	ADk1	acdn	Cooldown	5	not stored	10
+ADk1	ADk1	acdn	Cooldown	6	not stored	10
+ADk1	ADk1	adur	Duration - Normal	1	not stored	0
+ADk1	ADk1	adur	Duration - Normal	2	not stored	0
+ADk1	ADk1	adur	Duration - Normal	3	not stored	0
+ADk1	ADk1	adur	Duration - Normal	4	not stored	0
+ADk1	ADk1	adur	Duration - Normal	5	not stored	0
+ADk1	ADk1	adur	Duration - Normal	6	not stored	0
+ADk1	ADk1	ahdu	Duration - Hero	1	not stored	0
+ADk1	ADk1	ahdu	Duration - Hero	2	not stored	0
+ADk1	ADk1	ahdu	Duration - Hero	3	not stored	0
+ADk1	ADk1	ahdu	Duration - Hero	4	not stored	0
+ADk1	ADk1	ahdu	Duration - Hero	5	not stored	0
+ADk1	ADk1	ahdu	Duration - Hero	6	not stored	0
+ADk1	ADk1	amcs	Mana Cost	1	not stored	70
+ADk1	ADk1	amcs	Mana Cost	2	not stored	75
+ADk1	ADk1	amcs	Mana Cost	3	not stored	80
+ADk1	ADk1	amcs	Mana Cost	4	not stored	85
+ADk1	ADk1	amcs	Mana Cost	5	not stored	90
+ADk1	ADk1	amcs	Mana Cost	6	not stored	95
+ADk1	ADk1	aran	Cast Range	1	not stored	1600
+ADk1	ADk1	aran	Cast Range	2	not stored	1600
+ADk1	ADk1	aran	Cast Range	3	not stored	1600
+ADk1	ADk1	aran	Cast Range	4	not stored	1600
+ADk1	ADk1	aran	Cast Range	5	not stored	1600
+ADk1	ADk1	aran	Cast Range	6	not stored	1600
+ADk2	ADk2	Ncl1	Follow Through Time	1	not stored	0
+ADk2	ADk2	Ncl1	Follow Through Time	2	not stored	0
+ADk2	ADk2	Ncl1	Follow Through Time	3	not stored	0
+ADk2	ADk2	Ncl1	Follow Through Time	4	not stored	0
+ADk2	ADk2	Ncl1	Follow Through Time	5	not stored	0
+ADk2	ADk2	Ncl1	Follow Through Time	6	not stored	0
+ADk2	ADk2	Ncl2	Target Type	1	not stored	0
+ADk2	ADk2	Ncl2	Target Type	2	not stored	0
+ADk2	ADk2	Ncl2	Target Type	3	not stored	0
+ADk2	ADk2	Ncl2	Target Type	4	not stored	0
+ADk2	ADk2	Ncl2	Target Type	5	not stored	0
+ADk2	ADk2	Ncl2	Target Type	6	not stored	0
+ADk2	ADk2	Ncl3	Options	1	not stored	1
+ADk2	ADk2	Ncl3	Options	2	not stored	1
+ADk2	ADk2	Ncl3	Options	3	not stored	1
+ADk2	ADk2	Ncl3	Options	4	not stored	1
+ADk2	ADk2	Ncl3	Options	5	not stored	1
+ADk2	ADk2	Ncl3	Options	6	not stored	1
+ADk2	ADk2	Ncl4	Art Duration	1	not stored	0
+ADk2	ADk2	Ncl4	Art Duration	2	not stored	0
+ADk2	ADk2	Ncl4	Art Duration	3	not stored	0
+ADk2	ADk2	Ncl4	Art Duration	4	not stored	0
+ADk2	ADk2	Ncl4	Art Duration	5	not stored	0
+ADk2	ADk2	Ncl4	Art Duration	6	not stored	0
+ADk2	ADk2	Ncl5	Disable Other Abilities	1	not stored	0
+ADk2	ADk2	Ncl5	Disable Other Abilities	2	not stored	0
+ADk2	ADk2	Ncl5	Disable Other Abilities	3	not stored	0
+ADk2	ADk2	Ncl5	Disable Other Abilities	4	not stored	0
+ADk2	ADk2	Ncl5	Disable Other Abilities	5	not stored	0
+ADk2	ADk2	Ncl5	Disable Other Abilities	6	not stored	0
+ADk2	ADk2	aare	Area of Effect	1	not stored	500
+ADk2	ADk2	aare	Area of Effect	2	not stored	500
+ADk2	ADk2	aare	Area of Effect	3	not stored	500
+ADk2	ADk2	aare	Area of Effect	4	not stored	500
+ADk2	ADk2	aare	Area of Effect	5	not stored	500
+ADk2	ADk2	aare	Area of Effect	6	not stored	500
+ADk2	ADk2	acdn	Cooldown	1	not stored	8
+ADk2	ADk2	acdn	Cooldown	2	not stored	8
+ADk2	ADk2	acdn	Cooldown	3	not stored	8
+ADk2	ADk2	acdn	Cooldown	4	not stored	8
+ADk2	ADk2	acdn	Cooldown	5	not stored	8
+ADk2	ADk2	acdn	Cooldown	6	not stored	8
+ADk2	ADk2	adur	Duration - Normal	1	not stored	0
+ADk2	ADk2	adur	Duration - Normal	2	not stored	0
+ADk2	ADk2	adur	Duration - Normal	3	not stored	0
+ADk2	ADk2	adur	Duration - Normal	4	not stored	0
+ADk2	ADk2	adur	Duration - Normal	5	not stored	0
+ADk2	ADk2	adur	Duration - Normal	6	not stored	0
+ADk2	ADk2	ahdu	Duration - Hero	1	not stored	0
+ADk2	ADk2	ahdu	Duration - Hero	2	not stored	0
+ADk2	ADk2	ahdu	Duration - Hero	3	not stored	0
+ADk2	ADk2	ahdu	Duration - Hero	4	not stored	0
+ADk2	ADk2	ahdu	Duration - Hero	5	not stored	0
+ADk2	ADk2	ahdu	Duration - Hero	6	not stored	0
+ADk2	ADk2	amcs	Mana Cost	1	not stored	60
+ADk2	ADk2	amcs	Mana Cost	2	not stored	65
+ADk2	ADk2	amcs	Mana Cost	3	not stored	70
+ADk2	ADk2	amcs	Mana Cost	4	not stored	75
+ADk2	ADk2	amcs	Mana Cost	5	not stored	80
+ADk2	ADk2	amcs	Mana Cost	6	not stored	85
+ADk2	ADk2	aran	Cast Range	1	not stored	0
+ADk2	ADk2	aran	Cast Range	2	not stored	0
+ADk2	ADk2	aran	Cast Range	3	not stored	0
+ADk2	ADk2	aran	Cast Range	4	not stored	0
+ADk2	ADk2	aran	Cast Range	5	not stored	0
+ADk2	ADk2	aran	Cast Range	6	not stored	0
+ADk3	ADk3	Ncl1	Follow Through Time	1	not stored	0.1
+ADk3	ADk3	Ncl1	Follow Through Time	2	not stored	0.1
+ADk3	ADk3	Ncl1	Follow Through Time	3	not stored	0.1
+ADk3	ADk3	Ncl1	Follow Through Time	4	not stored	0.1
+ADk3	ADk3	Ncl1	Follow Through Time	5	not stored	0.1
+ADk3	ADk3	Ncl1	Follow Through Time	6	not stored	0.1
+ADk3	ADk3	Ncl2	Target Type	1	not stored	0
+ADk3	ADk3	Ncl2	Target Type	2	not stored	0
+ADk3	ADk3	Ncl2	Target Type	3	not stored	0
+ADk3	ADk3	Ncl2	Target Type	4	not stored	0
+ADk3	ADk3	Ncl2	Target Type	5	not stored	0
+ADk3	ADk3	Ncl2	Target Type	6	not stored	0
+ADk3	ADk3	Ncl3	Options	1	not stored	1
+ADk3	ADk3	Ncl3	Options	2	not stored	1
+ADk3	ADk3	Ncl3	Options	3	not stored	1
+ADk3	ADk3	Ncl3	Options	4	not stored	1
+ADk3	ADk3	Ncl3	Options	5	not stored	1
+ADk3	ADk3	Ncl3	Options	6	not stored	1
+ADk3	ADk3	Ncl4	Art Duration	1	not stored	0
+ADk3	ADk3	Ncl4	Art Duration	2	not stored	0
+ADk3	ADk3	Ncl4	Art Duration	3	not stored	0
+ADk3	ADk3	Ncl4	Art Duration	4	not stored	0
+ADk3	ADk3	Ncl4	Art Duration	5	not stored	0
+ADk3	ADk3	Ncl4	Art Duration	6	not stored	0
+ADk3	ADk3	Ncl5	Disable Other Abilities	1	not stored	0
+ADk3	ADk3	Ncl5	Disable Other Abilities	2	not stored	0
+ADk3	ADk3	Ncl5	Disable Other Abilities	3	not stored	0
+ADk3	ADk3	Ncl5	Disable Other Abilities	4	not stored	0
+ADk3	ADk3	Ncl5	Disable Other Abilities	5	not stored	0
+ADk3	ADk3	Ncl5	Disable Other Abilities	6	not stored	0
+ADk3	ADk3	aare	Area of Effect	1	not stored	0
+ADk3	ADk3	aare	Area of Effect	2	not stored	0
+ADk3	ADk3	aare	Area of Effect	3	not stored	0
+ADk3	ADk3	aare	Area of Effect	4	not stored	0
+ADk3	ADk3	aare	Area of Effect	5	not stored	0
+ADk3	ADk3	aare	Area of Effect	6	not stored	0
+ADk3	ADk3	acdn	Cooldown	1	not stored	12
+ADk3	ADk3	acdn	Cooldown	2	not stored	12
+ADk3	ADk3	acdn	Cooldown	3	not stored	12
+ADk3	ADk3	acdn	Cooldown	4	not stored	12
+ADk3	ADk3	acdn	Cooldown	5	not stored	12
+ADk3	ADk3	acdn	Cooldown	6	not stored	12
+ADk3	ADk3	adur	Duration - Normal	1	not stored	0
+ADk3	ADk3	adur	Duration - Normal	2	not stored	0
+ADk3	ADk3	adur	Duration - Normal	3	not stored	0
+ADk3	ADk3	adur	Duration - Normal	4	not stored	0
+ADk3	ADk3	adur	Duration - Normal	5	not stored	0
+ADk3	ADk3	adur	Duration - Normal	6	not stored	0
+ADk3	ADk3	ahdu	Duration - Hero	1	not stored	0
+ADk3	ADk3	ahdu	Duration - Hero	2	not stored	0
+ADk3	ADk3	ahdu	Duration - Hero	3	not stored	0
+ADk3	ADk3	ahdu	Duration - Hero	4	not stored	0
+ADk3	ADk3	ahdu	Duration - Hero	5	not stored	0
+ADk3	ADk3	ahdu	Duration - Hero	6	not stored	0
+ADk3	ADk3	amcs	Mana Cost	1	not stored	60
+ADk3	ADk3	amcs	Mana Cost	2	not stored	70
+ADk3	ADk3	amcs	Mana Cost	3	not stored	80
+ADk3	ADk3	amcs	Mana Cost	4	not stored	90
+ADk3	ADk3	amcs	Mana Cost	5	not stored	100
+ADk3	ADk3	amcs	Mana Cost	6	not stored	110
+ADk3	ADk3	aran	Cast Range	1	not stored	0
+ADk3	ADk3	aran	Cast Range	2	not stored	0
+ADk3	ADk3	aran	Cast Range	3	not stored	0
+ADk3	ADk3	aran	Cast Range	4	not stored	0
+ADk3	ADk3	aran	Cast Range	5	not stored	0
+ADk3	ADk3	aran	Cast Range	6	not stored	0
+ADk4	ADk4	Ncl1	Follow Through Time	1	not stored	0
+ADk4	ADk4	Ncl1	Follow Through Time	2	not stored	0
+ADk4	ADk4	Ncl1	Follow Through Time	3	not stored	0
+ADk4	ADk4	Ncl2	Target Type	1	not stored	0
+ADk4	ADk4	Ncl2	Target Type	2	not stored	0
+ADk4	ADk4	Ncl2	Target Type	3	not stored	0
+ADk4	ADk4	Ncl3	Options	1	not stored	1
+ADk4	ADk4	Ncl3	Options	2	not stored	1
+ADk4	ADk4	Ncl3	Options	3	not stored	1
+ADk4	ADk4	Ncl4	Art Duration	1	not stored	0
+ADk4	ADk4	Ncl4	Art Duration	2	not stored	0
+ADk4	ADk4	Ncl4	Art Duration	3	not stored	0
+ADk4	ADk4	Ncl5	Disable Other Abilities	1	not stored	0
+ADk4	ADk4	Ncl5	Disable Other Abilities	2	not stored	0
+ADk4	ADk4	Ncl5	Disable Other Abilities	3	not stored	0
+ADk4	ADk4	aare	Area of Effect	1	not stored	0
+ADk4	ADk4	aare	Area of Effect	2	not stored	0
+ADk4	ADk4	aare	Area of Effect	3	not stored	0
+ADk4	ADk4	acas	Casting Time	1	not stored	0
+ADk4	ADk4	acas	Casting Time	2	not stored	0
+ADk4	ADk4	acas	Casting Time	3	not stored	0
+ADk4	ADk4	acdn	Cooldown	1	not stored	180
+ADk4	ADk4	acdn	Cooldown	2	not stored	150
+ADk4	ADk4	acdn	Cooldown	3	not stored	120
+ADk4	ADk4	adur	Duration - Normal	1	not stored	0
+ADk4	ADk4	adur	Duration - Normal	2	not stored	0
+ADk4	ADk4	adur	Duration - Normal	3	not stored	0
+ADk4	ADk4	ahdu	Duration - Hero	1	not stored	0
+ADk4	ADk4	ahdu	Duration - Hero	2	not stored	0
+ADk4	ADk4	ahdu	Duration - Hero	3	not stored	0
+ADk4	ADk4	amcs	Mana Cost	1	not stored	150
+ADk4	ADk4	amcs	Mana Cost	2	not stored	175
+ADk4	ADk4	amcs	Mana Cost	3	not stored	200
+ADk4	ADk4	aran	Cast Range	1	not stored	0
+ADk4	ADk4	aran	Cast Range	2	not stored	0
+ADk4	ADk4	aran	Cast Range	3	not stored	0
+ADk5	ADk5	Iagi	Agility Bonus	1	not stored	0
+ADk5	ADk5	Iagi	Agility Bonus	2	not stored	0
+ADk5	ADk5	Iagi	Agility Bonus	3	not stored	0
+ADk5	ADk5	Iagi	Agility Bonus	4	not stored	0
+ADk5	ADk5	Iagi	Agility Bonus	5	not stored	0
+ADk5	ADk5	Iagi	Agility Bonus	6	not stored	0
+ADk5	ADk5	Ihid	Hide Button	1	not stored	0
+ADk5	ADk5	Ihid	Hide Button	2	not stored	0
+ADk5	ADk5	Ihid	Hide Button	3	not stored	0
+ADk5	ADk5	Ihid	Hide Button	4	not stored	0
+ADk5	ADk5	Ihid	Hide Button	5	not stored	0
+ADk5	ADk5	Ihid	Hide Button	6	not stored	0
+ADk5	ADk5	Iint	Intelligence Bonus	1	not stored	0
+ADk5	ADk5	Iint	Intelligence Bonus	2	not stored	0
+ADk5	ADk5	Iint	Intelligence Bonus	3	not stored	0
+ADk5	ADk5	Iint	Intelligence Bonus	4	not stored	0
+ADk5	ADk5	Iint	Intelligence Bonus	5	not stored	0
+ADk5	ADk5	Iint	Intelligence Bonus	6	not stored	0
+ADk5	ADk5	Istr	Strength Bonus	1	not stored	0
+ADk5	ADk5	Istr	Strength Bonus	2	not stored	0
+ADk5	ADk5	Istr	Strength Bonus	3	not stored	0
+ADk5	ADk5	Istr	Strength Bonus	4	not stored	0
+ADk5	ADk5	Istr	Strength Bonus	5	not stored	0
+ADk5	ADk5	Istr	Strength Bonus	6	not stored	0
+ADk5	ADk5	aare	Area of Effect	1	not stored	0
+ADk5	ADk5	aare	Area of Effect	2	not stored	0
+ADk5	ADk5	aare	Area of Effect	3	not stored	0
+ADk5	ADk5	aare	Area of Effect	4	not stored	0
+ADk5	ADk5	aare	Area of Effect	5	not stored	0
+ADk5	ADk5	aare	Area of Effect	6	not stored	0
+ADk5	ADk5	acdn	Cooldown	1	not stored	2
+ADk5	ADk5	acdn	Cooldown	2	not stored	2
+ADk5	ADk5	acdn	Cooldown	3	not stored	2
+ADk5	ADk5	acdn	Cooldown	4	not stored	2
+ADk5	ADk5	acdn	Cooldown	5	not stored	2
+ADk5	ADk5	acdn	Cooldown	6	not stored	2
+ADk5	ADk5	adur	Duration - Normal	1	not stored	0
+ADk5	ADk5	adur	Duration - Normal	2	not stored	0
+ADk5	ADk5	adur	Duration - Normal	3	not stored	0
+ADk5	ADk5	adur	Duration - Normal	4	not stored	0
+ADk5	ADk5	adur	Duration - Normal	5	not stored	0
+ADk5	ADk5	adur	Duration - Normal	6	not stored	0
+ADk5	ADk5	ahdu	Duration - Hero	1	not stored	0
+ADk5	ADk5	ahdu	Duration - Hero	2	not stored	0
+ADk5	ADk5	ahdu	Duration - Hero	3	not stored	0
+ADk5	ADk5	ahdu	Duration - Hero	4	not stored	0
+ADk5	ADk5	ahdu	Duration - Hero	5	not stored	0
+ADk5	ADk5	ahdu	Duration - Hero	6	not stored	0
+ADk5	ADk5	amcs	Mana Cost	1	not stored	0
+ADk5	ADk5	amcs	Mana Cost	2	not stored	0
+ADk5	ADk5	amcs	Mana Cost	3	not stored	0
+ADk5	ADk5	amcs	Mana Cost	4	not stored	0
+ADk5	ADk5	amcs	Mana Cost	5	not stored	0
+ADk5	ADk5	amcs	Mana Cost	6	not stored	0
+ADk5	ADk5	aran	Cast Range	1	not stored	0
+ADk5	ADk5	aran	Cast Range	2	not stored	0
+ADk5	ADk5	aran	Cast Range	3	not stored	0
+ADk5	ADk5	aran	Cast Range	4	not stored	0
+ADk5	ADk5	aran	Cast Range	5	not stored	0
+ADk5	ADk5	aran	Cast Range	6	not stored	0
+ADk6	ADk6	Htb1	Damage	1	not stored	0
+ADk6	ADk6	Htb1	Damage	2	not stored	0
+ADk6	ADk6	Htb1	Damage	3	not stored	0
+ADk6	ADk6	Htb1	Damage	4	not stored	0
+ADk6	ADk6	Htb1	Damage	5	not stored	0
+ADk6	ADk6	Htb1	Damage	6	not stored	0
+ADk6	ADk6	acdn	Cooldown	1	not stored	0
+ADk6	ADk6	acdn	Cooldown	2	not stored	0
+ADk6	ADk6	acdn	Cooldown	3	not stored	0
+ADk6	ADk6	acdn	Cooldown	4	not stored	0
+ADk6	ADk6	acdn	Cooldown	5	not stored	0
+ADk6	ADk6	acdn	Cooldown	6	not stored	0
+ADk6	ADk6	adur	Duration - Normal	1	not stored	0.5
+ADk6	ADk6	adur	Duration - Normal	2	not stored	0.6
+ADk6	ADk6	adur	Duration - Normal	3	not stored	0.7
+ADk6	ADk6	adur	Duration - Normal	4	not stored	0.8
+ADk6	ADk6	adur	Duration - Normal	5	not stored	0.9
+ADk6	ADk6	adur	Duration - Normal	6	not stored	1
+ADk6	ADk6	ahdu	Duration - Hero	1	not stored	0.5
+ADk6	ADk6	ahdu	Duration - Hero	2	not stored	0.6
+ADk6	ADk6	ahdu	Duration - Hero	3	not stored	0.7
+ADk6	ADk6	ahdu	Duration - Hero	4	not stored	0.8
+ADk6	ADk6	ahdu	Duration - Hero	5	not stored	0.9
+ADk6	ADk6	ahdu	Duration - Hero	6	not stored	1
+ADk6	ADk6	amcs	Mana Cost	1	not stored	0
+ADk6	ADk6	amcs	Mana Cost	2	not stored	0
+ADk6	ADk6	amcs	Mana Cost	3	not stored	0
+ADk6	ADk6	amcs	Mana Cost	4	not stored	0
+ADk6	ADk6	amcs	Mana Cost	5	not stored	0
+ADk6	ADk6	amcs	Mana Cost	6	not stored	0
+ADk6	ADk6	aran	Cast Range	1	not stored	1200
+ADk6	ADk6	aran	Cast Range	2	not stored	1200
+ADk6	ADk6	aran	Cast Range	3	not stored	1200
+ADk6	ADk6	aran	Cast Range	4	not stored	1200
+ADk6	ADk6	aran	Cast Range	5	not stored	1200
+ADk6	ADk6	aran	Cast Range	6	not stored	1200
+ADkE	ADkE	Ens4	Ens4	1	not stored	0
+ADkE	ADkE	Ens5	Ens5	1	not stored	0
+ADkE	ADkE	Ens6	Ens6	1	not stored	0
+ADkE	ADkE	Ens7	Ens7	1	not stored	1
+ADkE	ADkE	acdn	Cooldown	1	not stored	0
+ADkE	ADkE	adur	Duration - Normal	1	not stored	5
+ADkE	ADkE	ahdu	Duration - Hero	1	not stored	5
+ADkE	ADkE	amcs	Mana Cost	1	not stored	0
+ADkE	ADkE	aran	Cast Range	1	not stored	1200
+ADkZ	ADkZ	Slo1	Movement Speed Factor	1	not stored	0.3
+ADkZ	ADkZ	Slo2	Attack Speed Factor	1	not stored	0
+ADkZ	ADkZ	Slo3	Always Autocast	1	not stored	0
+ADkZ	ADkZ	acdn	Cooldown	1	not stored	6
+ADkZ	ADkZ	adur	Duration - Normal	1	not stored	5
+ADkZ	ADkZ	ahdu	Duration - Hero	1	not stored	5
+ADkZ	ADkZ	amcs	Mana Cost	1	not stored	0
+ADkZ	ADkZ	aran	Cast Range	1	not stored	128
+ADrc	ADrc	Nca1	Nca1	1	not stored	0.4
+ADrc	ADrc	Nca1	Nca1	2	not stored	0.5
+ADrc	ADrc	Nca1	Nca1	3	not stored	0.6
+ADrc	ADrc	aare	Area of Effect	1	not stored	250
+ADrc	ADrc	aare	Area of Effect	2	not stored	250
+ADrc	ADrc	aare	Area of Effect	3	not stored	250
+ADrd	ADrd	Idef	Defense Bonus	1	not stored	0
+ADrh	ADrh	Oae1	Movement Speed Increase (%)	1	not stored	0.25
+ADrh	ADrh	Oae1	Movement Speed Increase (%)	2	not stored	0.3
+ADrh	ADrh	Oae1	Movement Speed Increase (%)	3	not stored	0.35
+ADrh	ADrh	Oae2	Attack Speed Increase (%)	1	not stored	0.6
+ADrh	ADrh	Oae2	Attack Speed Increase (%)	2	not stored	0.8
+ADrh	ADrh	Oae2	Attack Speed Increase (%)	3	not stored	1
+ADrh	ADrh	aare	Area of Effect	1	not stored	100
+ADrh	ADrh	aare	Area of Effect	2	not stored	100
+ADrh	ADrh	aare	Area of Effect	3	not stored	100
+ADrh	ADrh	adur	Duration - Normal	1	not stored	0.1
+ADrh	ADrh	adur	Duration - Normal	2	not stored	0.1
+ADrh	ADrh	adur	Duration - Normal	3	not stored	0.1
+ADrh	ADrh	ahdu	Duration - Hero	1	not stored	0.1
+ADrh	ADrh	ahdu	Duration - Hero	2	not stored	0.1
+ADrh	ADrh	ahdu	Duration - Hero	3	not stored	0.1
+Blink	AEbl	Ebl2	Minimum Range	6	0	200
+Entangling Roots	AEer	acdn	Cooldown	4	9.5	9
+Entangling Roots	AEer	acdn	Cooldown	5	9.5	8
+Entangling Roots	AEer	acdn	Cooldown	6	9.5	8
+Entangling Roots	AEer	aran	Cast Range	1	600	650
+Entangling Roots	AEer	aran	Cast Range	2	625	700
+Entangling Roots	AEer	aran	Cast Range	3	650	750
+Entangling Roots	AEer	aran	Cast Range	4	700	800
+Entangling Roots	AEer	aran	Cast Range	5	750	850
+Entangling Roots	AEer	aran	Cast Range	6	800	875
+Immolation	AEim	aare	Area of Effect	1	210	235
+Immolation	AEim	aare	Area of Effect	2	215	240
+Immolation	AEim	aare	Area of Effect	3	225	250
+Scout	AEst	acdn	Cooldown	5	20	18
+Scout	AEst	acdn	Cooldown	6	20	18
+Scout	AEst	adur	Duration - Normal	1	30	33
+Scout	AEst	adur	Duration - Normal	2	30	33
+Scout	AEst	adur	Duration - Normal	3	30	33
+Scout	AEst	adur	Duration - Normal	4	30	33
+Scout	AEst	adur	Duration - Normal	5	30	33
+Scout	AEst	adur	Duration - Normal	6	30	33
+Scout	AEst	ahdu	Duration - Hero	1	30	33
+Scout	AEst	ahdu	Duration - Hero	2	30	33
+Scout	AEst	ahdu	Duration - Hero	3	30	33
+Scout	AEst	ahdu	Duration - Hero	4	30	33
+Scout	AEst	ahdu	Duration - Hero	5	30	33
+Scout	AEst	ahdu	Duration - Hero	6	30	33
+Scout	AEst	amcs	Mana Cost	3	100	125
+Scout	AEst	amcs	Mana Cost	4	100	125
+AFFS	AFFS	aare	Area of Effect	1	175	131.25
+AFFS	AFFS	aare	Area of Effect	2	175	131.25
+AFFS	AFFS	aare	Area of Effect	3	175	131.25
+AFFS	AFFS	aare	Area of Effect	4	175	131.25
+AFFS	AFFS	aare	Area of Effect	5	175	131.25
+AFFS	AFFS	aare	Area of Effect	6	175	131.25
+AFFS	AFFS	acdn	Cooldown	5	0	6
+AFFS	AFFS	acdn	Cooldown	6	0	6
+Force Field	AFOR	acdn	Cooldown	1	1	13
+Force Field	AFOR	acdn	Cooldown	2	1	13
+Force Field	AFOR	acdn	Cooldown	3	1	14
+Force Field	AFOR	acdn	Cooldown	4	1	14
+Force Field	AFOR	acdn	Cooldown	5	1	14
+Force Field	AFOR	acdn	Cooldown	6	1	14
+Force Field	AFg1	Ncl1	Follow Through Time	1	not stored	0
+Force Field	AFg1	Ncl1	Follow Through Time	2	not stored	0
+Force Field	AFg1	Ncl1	Follow Through Time	3	not stored	0
+Force Field	AFg1	Ncl1	Follow Through Time	4	not stored	0
+Force Field	AFg1	Ncl1	Follow Through Time	5	not stored	0
+Force Field	AFg1	Ncl1	Follow Through Time	6	not stored	0
+Force Field	AFg1	Ncl2	Target Type	1	not stored	2
+Force Field	AFg1	Ncl2	Target Type	2	not stored	2
+Force Field	AFg1	Ncl2	Target Type	3	not stored	2
+Force Field	AFg1	Ncl2	Target Type	4	not stored	2
+Force Field	AFg1	Ncl2	Target Type	5	not stored	2
+Force Field	AFg1	Ncl2	Target Type	6	not stored	2
+Force Field	AFg1	Ncl3	Options	1	not stored	1
+Force Field	AFg1	Ncl3	Options	2	not stored	1
+Force Field	AFg1	Ncl3	Options	3	not stored	1
+Force Field	AFg1	Ncl3	Options	4	not stored	1
+Force Field	AFg1	Ncl3	Options	5	not stored	1
+Force Field	AFg1	Ncl3	Options	6	not stored	1
+Force Field	AFg1	Ncl4	Art Duration	1	not stored	0
+Force Field	AFg1	Ncl4	Art Duration	2	not stored	0
+Force Field	AFg1	Ncl4	Art Duration	3	not stored	0
+Force Field	AFg1	Ncl4	Art Duration	4	not stored	0
+Force Field	AFg1	Ncl4	Art Duration	5	not stored	0
+Force Field	AFg1	Ncl4	Art Duration	6	not stored	0
+Force Field	AFg1	Ncl5	Disable Other Abilities	1	not stored	0
+Force Field	AFg1	Ncl5	Disable Other Abilities	2	not stored	0
+Force Field	AFg1	Ncl5	Disable Other Abilities	3	not stored	0
+Force Field	AFg1	Ncl5	Disable Other Abilities	4	not stored	0
+Force Field	AFg1	Ncl5	Disable Other Abilities	5	not stored	0
+Force Field	AFg1	Ncl5	Disable Other Abilities	6	not stored	0
+Force Field	AFg1	aare	Area of Effect	1	not stored	210
+Force Field	AFg1	aare	Area of Effect	2	not stored	210
+Force Field	AFg1	aare	Area of Effect	3	not stored	210
+Force Field	AFg1	aare	Area of Effect	4	not stored	210
+Force Field	AFg1	aare	Area of Effect	5	not stored	210
+Force Field	AFg1	aare	Area of Effect	6	not stored	210
+Force Field	AFg1	acdn	Cooldown	1	not stored	30
+Force Field	AFg1	acdn	Cooldown	2	not stored	30
+Force Field	AFg1	acdn	Cooldown	3	not stored	30
+Force Field	AFg1	acdn	Cooldown	4	not stored	30
+Force Field	AFg1	acdn	Cooldown	5	not stored	30
+Force Field	AFg1	acdn	Cooldown	6	not stored	30
+Force Field	AFg1	amcs	Mana Cost	1	not stored	25
+Force Field	AFg1	amcs	Mana Cost	2	not stored	25
+Force Field	AFg1	amcs	Mana Cost	3	not stored	25
+Force Field	AFg1	amcs	Mana Cost	4	not stored	25
+Force Field	AFg1	amcs	Mana Cost	5	not stored	25
+Force Field	AFg1	amcs	Mana Cost	6	not stored	25
+Force Field	AFg1	aran	Cast Range	1	not stored	900
+Force Field	AFg1	aran	Cast Range	2	not stored	900
+Force Field	AFg1	aran	Cast Range	3	not stored	900
+Force Field	AFg1	aran	Cast Range	4	not stored	900
+Force Field	AFg1	aran	Cast Range	5	not stored	900
+Force Field	AFg1	aran	Cast Range	6	not stored	900
+AFv1	AFv1	Uav1	Attack Damage Stolen (%)	1	not stored	0.5
+AFv1	AFv1	aare	Area of Effect	1	not stored	0
+AGbn	AGbn	Slo1	Movement Speed Factor	1	not stored	0.15
+AGbn	AGbn	Slo2	Attack Speed Factor	1	not stored	0
+AGbn	AGbn	Slo3	Always Autocast	1	not stored	0
+AGbn	AGbn	acdn	Cooldown	1	not stored	0
+AGbn	AGbn	adur	Duration - Normal	1	not stored	1.5
+AGbn	AGbn	ahdu	Duration - Hero	1	not stored	1.5
+AGbn	AGbn	amcs	Mana Cost	1	not stored	0
+AGbn	AGbn	aran	Cast Range	1	not stored	99999
+AGbs	AGbs	Blo1	Attack Speed Increase (%)	1	not stored	0
+AGbs	AGbs	Blo2	Movement Speed Increase (%)	1	not stored	0.1
+AGbs	AGbs	Blo3	Scaling Factor	1	not stored	0
+AGbs	AGbs	acdn	Cooldown	1	not stored	0
+AGbs	AGbs	adur	Duration - Normal	1	not stored	1.5
+AGbs	AGbs	ahdu	Duration - Hero	1	not stored	1.5
+AGbs	AGbs	amcs	Mana Cost	1	not stored	0
+AGbs	AGbs	aran	Cast Range	1	not stored	99999
+AGf1	AGf1	Had1	Armor Bonus	1	not stored	5
+AGf1	AGf1	Had1	Armor Bonus	2	not stored	7
+AGf1	AGf1	Had1	Armor Bonus	3	not stored	9
+AGf1	AGf1	Had1	Armor Bonus	4	not stored	11
+AGf1	AGf1	Had1	Armor Bonus	5	not stored	13
+AGf1	AGf1	Had1	Armor Bonus	6	not stored	15
+AGf1	AGf1	Had2	Percent Bonus	1	not stored	0
+AGf1	AGf1	Had2	Percent Bonus	2	not stored	0
+AGf1	AGf1	Had2	Percent Bonus	3	not stored	0
+AGf1	AGf1	Had2	Percent Bonus	4	not stored	0
+AGf1	AGf1	Had2	Percent Bonus	5	not stored	0
+AGf1	AGf1	Had2	Percent Bonus	6	not stored	0
+AGf1	AGf1	aare	Area of Effect	1	not stored	100
+AGf1	AGf1	aare	Area of Effect	2	not stored	100
+AGf1	AGf1	aare	Area of Effect	3	not stored	100
+AGf1	AGf1	aare	Area of Effect	4	not stored	100
+AGf1	AGf1	aare	Area of Effect	5	not stored	100
+AGf1	AGf1	aare	Area of Effect	6	not stored	100
+AGf1	AGf1	adur	Duration - Normal	1	not stored	0.2
+AGf1	AGf1	adur	Duration - Normal	2	not stored	0.2
+AGf1	AGf1	adur	Duration - Normal	3	not stored	0.2
+AGf1	AGf1	adur	Duration - Normal	4	not stored	0.2
+AGf1	AGf1	adur	Duration - Normal	5	not stored	0.2
+AGf1	AGf1	adur	Duration - Normal	6	not stored	0.2
+AGf1	AGf1	ahdu	Duration - Hero	1	not stored	0.2
+AGf1	AGf1	ahdu	Duration - Hero	2	not stored	0.2
+AGf1	AGf1	ahdu	Duration - Hero	3	not stored	0.2
+AGf1	AGf1	ahdu	Duration - Hero	4	not stored	0.2
+AGf1	AGf1	ahdu	Duration - Hero	5	not stored	0.2
+AGf1	AGf1	ahdu	Duration - Hero	6	not stored	0.2
+AGf1	AGf1	amcs	Mana Cost	1	not stored	0
+AGf1	AGf1	amcs	Mana Cost	2	not stored	0
+AGf1	AGf1	amcs	Mana Cost	3	not stored	0
+AGf1	AGf1	amcs	Mana Cost	4	not stored	0
+AGf1	AGf1	amcs	Mana Cost	5	not stored	0
+AGf1	AGf1	amcs	Mana Cost	6	not stored	0
+Barrel Roll	AGr1	Ncl1	Follow Through Time	1	not stored	0
+Barrel Roll	AGr1	Ncl1	Follow Through Time	2	not stored	0
+Barrel Roll	AGr1	Ncl1	Follow Through Time	3	not stored	0
+Barrel Roll	AGr1	Ncl1	Follow Through Time	4	not stored	0
+Barrel Roll	AGr1	Ncl1	Follow Through Time	5	not stored	0
+Barrel Roll	AGr1	Ncl1	Follow Through Time	6	not stored	0
+Barrel Roll	AGr1	Ncl2	Target Type	1	not stored	2
+Barrel Roll	AGr1	Ncl2	Target Type	2	not stored	2
+Barrel Roll	AGr1	Ncl2	Target Type	3	not stored	2
+Barrel Roll	AGr1	Ncl2	Target Type	4	not stored	2
+Barrel Roll	AGr1	Ncl2	Target Type	5	not stored	2
+Barrel Roll	AGr1	Ncl2	Target Type	6	not stored	2
+Barrel Roll	AGr1	Ncl3	Options	1	not stored	3
+Barrel Roll	AGr1	Ncl3	Options	2	not stored	3
+Barrel Roll	AGr1	Ncl3	Options	3	not stored	3
+Barrel Roll	AGr1	Ncl3	Options	4	not stored	3
+Barrel Roll	AGr1	Ncl3	Options	5	not stored	3
+Barrel Roll	AGr1	Ncl3	Options	6	not stored	3
+Barrel Roll	AGr1	Ncl4	Art Duration	1	not stored	0
+Barrel Roll	AGr1	Ncl4	Art Duration	2	not stored	0
+Barrel Roll	AGr1	Ncl4	Art Duration	3	not stored	0
+Barrel Roll	AGr1	Ncl4	Art Duration	4	not stored	0
+Barrel Roll	AGr1	Ncl4	Art Duration	5	not stored	0
+Barrel Roll	AGr1	Ncl4	Art Duration	6	not stored	0
+Barrel Roll	AGr1	Ncl5	Disable Other Abilities	1	not stored	0
+Barrel Roll	AGr1	Ncl5	Disable Other Abilities	2	not stored	0
+Barrel Roll	AGr1	Ncl5	Disable Other Abilities	3	not stored	0
+Barrel Roll	AGr1	Ncl5	Disable Other Abilities	4	not stored	0
+Barrel Roll	AGr1	Ncl5	Disable Other Abilities	5	not stored	0
+Barrel Roll	AGr1	Ncl5	Disable Other Abilities	6	not stored	0
+Barrel Roll	AGr1	aare	Area of Effect	1	not stored	260
+Barrel Roll	AGr1	aare	Area of Effect	2	not stored	260
+Barrel Roll	AGr1	aare	Area of Effect	3	not stored	260
+Barrel Roll	AGr1	aare	Area of Effect	4	not stored	260
+Barrel Roll	AGr1	aare	Area of Effect	5	not stored	260
+Barrel Roll	AGr1	aare	Area of Effect	6	not stored	260
+Barrel Roll	AGr1	acdn	Cooldown	1	not stored	10
+Barrel Roll	AGr1	acdn	Cooldown	2	not stored	10
+Barrel Roll	AGr1	acdn	Cooldown	3	not stored	12
+Barrel Roll	AGr1	acdn	Cooldown	4	not stored	12
+Barrel Roll	AGr1	acdn	Cooldown	5	not stored	12
+Barrel Roll	AGr1	acdn	Cooldown	6	not stored	13
+Barrel Roll	AGr1	adur	Duration - Normal	1	not stored	0
+Barrel Roll	AGr1	adur	Duration - Normal	2	not stored	0
+Barrel Roll	AGr1	adur	Duration - Normal	3	not stored	0
+Barrel Roll	AGr1	adur	Duration - Normal	4	not stored	0
+Barrel Roll	AGr1	adur	Duration - Normal	5	not stored	0
+Barrel Roll	AGr1	adur	Duration - Normal	6	not stored	0
+Barrel Roll	AGr1	ahdu	Duration - Hero	1	not stored	0
+Barrel Roll	AGr1	ahdu	Duration - Hero	2	not stored	0
+Barrel Roll	AGr1	ahdu	Duration - Hero	3	not stored	0
+Barrel Roll	AGr1	ahdu	Duration - Hero	4	not stored	0
+Barrel Roll	AGr1	ahdu	Duration - Hero	5	not stored	0
+Barrel Roll	AGr1	ahdu	Duration - Hero	6	not stored	0
+Barrel Roll	AGr1	amcs	Mana Cost	1	not stored	75
+Barrel Roll	AGr1	amcs	Mana Cost	2	not stored	85
+Barrel Roll	AGr1	amcs	Mana Cost	3	not stored	95
+Barrel Roll	AGr1	amcs	Mana Cost	4	not stored	110
+Barrel Roll	AGr1	amcs	Mana Cost	5	not stored	130
+Barrel Roll	AGr1	amcs	Mana Cost	6	not stored	150
+Barrel Roll	AGr1	aran	Cast Range	1	not stored	1000
+Barrel Roll	AGr1	aran	Cast Range	2	not stored	1000
+Barrel Roll	AGr1	aran	Cast Range	3	not stored	1000
+Barrel Roll	AGr1	aran	Cast Range	4	not stored	1000
+Barrel Roll	AGr1	aran	Cast Range	5	not stored	1000
+Barrel Roll	AGr1	aran	Cast Range	6	not stored	1000
+Drunken Fortitude	AGr2	Ncl1	Follow Through Time	1	not stored	0
+Drunken Fortitude	AGr2	Ncl1	Follow Through Time	2	not stored	0
+Drunken Fortitude	AGr2	Ncl1	Follow Through Time	3	not stored	0
+Drunken Fortitude	AGr2	Ncl1	Follow Through Time	4	not stored	0
+Drunken Fortitude	AGr2	Ncl1	Follow Through Time	5	not stored	0
+Drunken Fortitude	AGr2	Ncl1	Follow Through Time	6	not stored	0
+Drunken Fortitude	AGr2	Ncl2	Target Type	1	not stored	0
+Drunken Fortitude	AGr2	Ncl2	Target Type	2	not stored	0
+Drunken Fortitude	AGr2	Ncl2	Target Type	3	not stored	0
+Drunken Fortitude	AGr2	Ncl2	Target Type	4	not stored	0
+Drunken Fortitude	AGr2	Ncl2	Target Type	5	not stored	0
+Drunken Fortitude	AGr2	Ncl2	Target Type	6	not stored	0
+Drunken Fortitude	AGr2	Ncl3	Options	1	not stored	1
+Drunken Fortitude	AGr2	Ncl3	Options	2	not stored	1
+Drunken Fortitude	AGr2	Ncl3	Options	3	not stored	1
+Drunken Fortitude	AGr2	Ncl3	Options	4	not stored	1
+Drunken Fortitude	AGr2	Ncl3	Options	5	not stored	1
+Drunken Fortitude	AGr2	Ncl3	Options	6	not stored	1
+Drunken Fortitude	AGr2	Ncl4	Art Duration	1	not stored	0
+Drunken Fortitude	AGr2	Ncl4	Art Duration	2	not stored	0
+Drunken Fortitude	AGr2	Ncl4	Art Duration	3	not stored	0
+Drunken Fortitude	AGr2	Ncl4	Art Duration	4	not stored	0
+Drunken Fortitude	AGr2	Ncl4	Art Duration	5	not stored	0
+Drunken Fortitude	AGr2	Ncl4	Art Duration	6	not stored	0
+Drunken Fortitude	AGr2	Ncl5	Disable Other Abilities	1	not stored	0
+Drunken Fortitude	AGr2	Ncl5	Disable Other Abilities	2	not stored	0
+Drunken Fortitude	AGr2	Ncl5	Disable Other Abilities	3	not stored	0
+Drunken Fortitude	AGr2	Ncl5	Disable Other Abilities	4	not stored	0
+Drunken Fortitude	AGr2	Ncl5	Disable Other Abilities	5	not stored	0
+Drunken Fortitude	AGr2	Ncl5	Disable Other Abilities	6	not stored	0
+Drunken Fortitude	AGr2	aare	Area of Effect	1	not stored	0
+Drunken Fortitude	AGr2	aare	Area of Effect	2	not stored	0
+Drunken Fortitude	AGr2	aare	Area of Effect	3	not stored	0
+Drunken Fortitude	AGr2	aare	Area of Effect	4	not stored	0
+Drunken Fortitude	AGr2	aare	Area of Effect	5	not stored	0
+Drunken Fortitude	AGr2	aare	Area of Effect	6	not stored	0
+Drunken Fortitude	AGr2	acdn	Cooldown	1	not stored	12
+Drunken Fortitude	AGr2	acdn	Cooldown	2	not stored	12
+Drunken Fortitude	AGr2	acdn	Cooldown	3	not stored	12
+Drunken Fortitude	AGr2	acdn	Cooldown	4	not stored	12
+Drunken Fortitude	AGr2	acdn	Cooldown	5	not stored	12
+Drunken Fortitude	AGr2	acdn	Cooldown	6	not stored	12
+Drunken Fortitude	AGr2	adur	Duration - Normal	1	not stored	0
+Drunken Fortitude	AGr2	adur	Duration - Normal	2	not stored	0
+Drunken Fortitude	AGr2	adur	Duration - Normal	3	not stored	0
+Drunken Fortitude	AGr2	adur	Duration - Normal	4	not stored	0
+Drunken Fortitude	AGr2	adur	Duration - Normal	5	not stored	0
+Drunken Fortitude	AGr2	adur	Duration - Normal	6	not stored	0
+Drunken Fortitude	AGr2	ahdu	Duration - Hero	1	not stored	0
+Drunken Fortitude	AGr2	ahdu	Duration - Hero	2	not stored	0
+Drunken Fortitude	AGr2	ahdu	Duration - Hero	3	not stored	0
+Drunken Fortitude	AGr2	ahdu	Duration - Hero	4	not stored	0
+Drunken Fortitude	AGr2	ahdu	Duration - Hero	5	not stored	0
+Drunken Fortitude	AGr2	ahdu	Duration - Hero	6	not stored	0
+Drunken Fortitude	AGr2	amcs	Mana Cost	1	not stored	50
+Drunken Fortitude	AGr2	amcs	Mana Cost	2	not stored	60
+Drunken Fortitude	AGr2	amcs	Mana Cost	3	not stored	70
+Drunken Fortitude	AGr2	amcs	Mana Cost	4	not stored	80
+Drunken Fortitude	AGr2	amcs	Mana Cost	5	not stored	90
+Drunken Fortitude	AGr2	amcs	Mana Cost	6	not stored	100
+Drunken Fortitude	AGr2	aran	Cast Range	1	not stored	0
+Drunken Fortitude	AGr2	aran	Cast Range	2	not stored	0
+Drunken Fortitude	AGr2	aran	Cast Range	3	not stored	0
+Drunken Fortitude	AGr2	aran	Cast Range	4	not stored	0
+Drunken Fortitude	AGr2	aran	Cast Range	5	not stored	0
+Drunken Fortitude	AGr2	aran	Cast Range	6	not stored	0
+Body Slam	AGr3	Ncl1	Follow Through Time	1	not stored	0
+Body Slam	AGr3	Ncl1	Follow Through Time	2	not stored	0
+Body Slam	AGr3	Ncl1	Follow Through Time	3	not stored	0
+Body Slam	AGr3	Ncl1	Follow Through Time	4	not stored	0
+Body Slam	AGr3	Ncl1	Follow Through Time	5	not stored	0
+Body Slam	AGr3	Ncl1	Follow Through Time	6	not stored	0
+Body Slam	AGr3	Ncl2	Target Type	1	not stored	2
+Body Slam	AGr3	Ncl2	Target Type	2	not stored	2
+Body Slam	AGr3	Ncl2	Target Type	3	not stored	2
+Body Slam	AGr3	Ncl2	Target Type	4	not stored	2
+Body Slam	AGr3	Ncl2	Target Type	5	not stored	2
+Body Slam	AGr3	Ncl2	Target Type	6	not stored	2
+Body Slam	AGr3	Ncl3	Options	1	not stored	1
+Body Slam	AGr3	Ncl3	Options	2	not stored	1
+Body Slam	AGr3	Ncl3	Options	3	not stored	1
+Body Slam	AGr3	Ncl3	Options	4	not stored	1
+Body Slam	AGr3	Ncl3	Options	5	not stored	1
+Body Slam	AGr3	Ncl3	Options	6	not stored	1
+Body Slam	AGr3	Ncl4	Art Duration	1	not stored	0
+Body Slam	AGr3	Ncl4	Art Duration	2	not stored	0
+Body Slam	AGr3	Ncl4	Art Duration	3	not stored	0
+Body Slam	AGr3	Ncl4	Art Duration	4	not stored	0
+Body Slam	AGr3	Ncl4	Art Duration	5	not stored	0
+Body Slam	AGr3	Ncl4	Art Duration	6	not stored	0
+Body Slam	AGr3	Ncl5	Disable Other Abilities	1	not stored	0
+Body Slam	AGr3	Ncl5	Disable Other Abilities	2	not stored	0
+Body Slam	AGr3	Ncl5	Disable Other Abilities	3	not stored	0
+Body Slam	AGr3	Ncl5	Disable Other Abilities	4	not stored	0
+Body Slam	AGr3	Ncl5	Disable Other Abilities	5	not stored	0
+Body Slam	AGr3	Ncl5	Disable Other Abilities	6	not stored	0
+Body Slam	AGr3	aare	Area of Effect	1	not stored	0
+Body Slam	AGr3	aare	Area of Effect	2	not stored	0
+Body Slam	AGr3	aare	Area of Effect	3	not stored	0
+Body Slam	AGr3	aare	Area of Effect	4	not stored	0
+Body Slam	AGr3	aare	Area of Effect	5	not stored	0
+Body Slam	AGr3	aare	Area of Effect	6	not stored	0
+Body Slam	AGr3	acdn	Cooldown	1	not stored	15
+Body Slam	AGr3	acdn	Cooldown	2	not stored	15
+Body Slam	AGr3	acdn	Cooldown	3	not stored	15
+Body Slam	AGr3	acdn	Cooldown	4	not stored	15
+Body Slam	AGr3	acdn	Cooldown	5	not stored	15
+Body Slam	AGr3	acdn	Cooldown	6	not stored	15
+Body Slam	AGr3	adur	Duration - Normal	1	not stored	0
+Body Slam	AGr3	adur	Duration - Normal	2	not stored	0
+Body Slam	AGr3	adur	Duration - Normal	3	not stored	0
+Body Slam	AGr3	adur	Duration - Normal	4	not stored	0
+Body Slam	AGr3	adur	Duration - Normal	5	not stored	0
+Body Slam	AGr3	adur	Duration - Normal	6	not stored	0
+Body Slam	AGr3	ahdu	Duration - Hero	1	not stored	0
+Body Slam	AGr3	ahdu	Duration - Hero	2	not stored	0
+Body Slam	AGr3	ahdu	Duration - Hero	3	not stored	0
+Body Slam	AGr3	ahdu	Duration - Hero	4	not stored	0
+Body Slam	AGr3	ahdu	Duration - Hero	5	not stored	0
+Body Slam	AGr3	ahdu	Duration - Hero	6	not stored	0
+Body Slam	AGr3	amcs	Mana Cost	1	not stored	75
+Body Slam	AGr3	amcs	Mana Cost	2	not stored	85
+Body Slam	AGr3	amcs	Mana Cost	3	not stored	95
+Body Slam	AGr3	amcs	Mana Cost	4	not stored	110
+Body Slam	AGr3	amcs	Mana Cost	5	not stored	130
+Body Slam	AGr3	amcs	Mana Cost	6	not stored	150
+Body Slam	AGr3	aran	Cast Range	1	not stored	600
+Body Slam	AGr3	aran	Cast Range	2	not stored	600
+Body Slam	AGr3	aran	Cast Range	3	not stored	600
+Body Slam	AGr3	aran	Cast Range	4	not stored	600
+Body Slam	AGr3	aran	Cast Range	5	not stored	600
+Body Slam	AGr3	aran	Cast Range	6	not stored	600
+Explosive Cask	AGr4	Ncl1	Follow Through Time	1	not stored	0
+Explosive Cask	AGr4	Ncl1	Follow Through Time	2	not stored	0
+Explosive Cask	AGr4	Ncl1	Follow Through Time	3	not stored	0
+Explosive Cask	AGr4	Ncl2	Target Type	1	not stored	2
+Explosive Cask	AGr4	Ncl2	Target Type	2	not stored	2
+Explosive Cask	AGr4	Ncl2	Target Type	3	not stored	2
+Explosive Cask	AGr4	Ncl3	Options	1	not stored	1
+Explosive Cask	AGr4	Ncl3	Options	2	not stored	1
+Explosive Cask	AGr4	Ncl3	Options	3	not stored	1
+Explosive Cask	AGr4	Ncl4	Art Duration	1	not stored	0
+Explosive Cask	AGr4	Ncl4	Art Duration	2	not stored	0
+Explosive Cask	AGr4	Ncl4	Art Duration	3	not stored	0
+Explosive Cask	AGr4	Ncl5	Disable Other Abilities	1	not stored	0
+Explosive Cask	AGr4	Ncl5	Disable Other Abilities	2	not stored	0
+Explosive Cask	AGr4	Ncl5	Disable Other Abilities	3	not stored	0
+Explosive Cask	AGr4	aare	Area of Effect	1	not stored	0
+Explosive Cask	AGr4	aare	Area of Effect	2	not stored	0
+Explosive Cask	AGr4	aare	Area of Effect	3	not stored	0
+Explosive Cask	AGr4	acdn	Cooldown	1	not stored	200
+Explosive Cask	AGr4	acdn	Cooldown	2	not stored	200
+Explosive Cask	AGr4	acdn	Cooldown	3	not stored	200
+Explosive Cask	AGr4	adur	Duration - Normal	1	not stored	0
+Explosive Cask	AGr4	adur	Duration - Normal	2	not stored	0
+Explosive Cask	AGr4	adur	Duration - Normal	3	not stored	0
+Explosive Cask	AGr4	ahdu	Duration - Hero	1	not stored	0
+Explosive Cask	AGr4	ahdu	Duration - Hero	2	not stored	0
+Explosive Cask	AGr4	ahdu	Duration - Hero	3	not stored	0
+Explosive Cask	AGr4	amcs	Mana Cost	1	not stored	150
+Explosive Cask	AGr4	amcs	Mana Cost	2	not stored	175
+Explosive Cask	AGr4	amcs	Mana Cost	3	not stored	200
+Explosive Cask	AGr4	aran	Cast Range	1	not stored	1000
+Explosive Cask	AGr4	aran	Cast Range	2	not stored	1000
+Explosive Cask	AGr4	aran	Cast Range	3	not stored	1000
+AGr5	AGr5	Slo1	Movement Speed Factor	1	not stored	0.25
+AGr5	AGr5	Slo2	Attack Speed Factor	1	not stored	0
+AGr5	AGr5	acdn	Cooldown	1	not stored	0
+AGr5	AGr5	adur	Duration - Normal	1	not stored	2
+AGr5	AGr5	ahdu	Duration - Hero	1	not stored	2
+AGr5	AGr5	amcs	Mana Cost	1	not stored	0
+AGr5	AGr5	aran	Cast Range	1	not stored	1200
+AGr6	AGr6	Htb1	Damage	1	not stored	0
+AGr6	AGr6	acdn	Cooldown	1	not stored	0
+AGr6	AGr6	adur	Duration - Normal	1	not stored	0.6
+AGr6	AGr6	ahdu	Duration - Hero	1	not stored	0.6
+AGr6	AGr6	amcs	Mana Cost	1	not stored	0
+AGr6	AGr6	aran	Cast Range	1	not stored	1200
+AGr7	AGr7	Isx1	Attack Speed Increase	1	not stored	0.4
+AGr7	AGr7	acdn	Cooldown	1	not stored	0
+AGr7	AGr7	adur	Duration - Normal	1	not stored	0.6
+AGr7	AGr7	ahdu	Duration - Hero	1	not stored	0.6
+AGr7	AGr7	amcs	Mana Cost	1	not stored	0
+AGr7	AGr7	aran	Cast Range	1	not stored	1200
+AGr8	AGr8	Ncl1	Follow Through Time	1	not stored	0
+AGr8	AGr8	Ncl2	Target Type	1	not stored	0
+AGr8	AGr8	Ncl3	Options	1	not stored	1
+AGr8	AGr8	Ncl4	Art Duration	1	not stored	0
+AGr8	AGr8	Ncl5	Disable Other Abilities	1	not stored	0
+AGr8	AGr8	aare	Area of Effect	1	not stored	0
+AGr8	AGr8	acdn	Cooldown	1	not stored	0
+AGr8	AGr8	adur	Duration - Normal	1	not stored	0
+AGr8	AGr8	ahdu	Duration - Hero	1	not stored	0
+AGr8	AGr8	amcs	Mana Cost	1	not stored	0
+AGr8	AGr8	aran	Cast Range	1	not stored	0
+AGs1	AGs1	Roa1	Damage Increase (%)	1	not stored	0
+AGs1	AGs1	Roa2	Defense Increase	1	not stored	0
+AGs1	AGs1	Roa3	Life Regeneration Rate	1	not stored	0
+AGs1	AGs1	Roa4	Mana Regen	1	not stored	0
+AGs1	AGs1	Roa5	Prefer Hostiles	1	not stored	0
+AGs1	AGs1	Roa6	Prefer Friendlies	1	not stored	0
+AGs1	AGs1	aare	Area of Effect	1	not stored	0
+AGs1	AGs1	acas	Casting Time	1	not stored	0
+AGs1	AGs1	acdn	Cooldown	1	not stored	0
+AGs1	AGs1	adur	Duration - Normal	1	not stored	0.001
+AGs1	AGs1	ahdu	Duration - Hero	1	not stored	0.001
+AGs1	AGs1	amcs	Mana Cost	1	not stored	0
+AGs2	AGs2	Nsi1	Attacks Prevented	1	not stored	8
+AGs2	AGs2	Nsi2	Chance To Miss (%)	1	not stored	0
+AGs2	AGs2	Nsi3	Movement Speed Modifier	1	not stored	0
+AGs2	AGs2	Nsi4	Attack Speed Modifier	1	not stored	0
+AGs2	AGs2	aare	Area of Effect	1	not stored	99999
+AGs2	AGs2	acas	Casting Time	1	not stored	0
+AGs2	AGs2	acdn	Cooldown	1	not stored	0
+AGs2	AGs2	adur	Duration - Normal	1	not stored	0.6
+AGs2	AGs2	ahdu	Duration - Hero	1	not stored	0.6
+AGs2	AGs2	amcs	Mana Cost	1	not stored	0
+AGs2	AGs2	aran	Cast Range	1	not stored	99999
+AGs3	AGs3	Slo1	Movement Speed Factor	1	not stored	0
+AGs3	AGs3	Slo2	Attack Speed Factor	1	not stored	0
+AGs3	AGs3	aare	Area of Effect	1	not stored	99999
+AGs3	AGs3	adur	Duration - Normal	1	not stored	0.01
+AGs3	AGs3	ahdu	Duration - Hero	1	not stored	0.01
+AGtz	AGtz	Htb1	Damage	1	not stored	0
+AGtz	AGtz	Htb1	Damage	2	not stored	0
+AGtz	AGtz	Htb1	Damage	3	not stored	0
+AGtz	AGtz	Htb1	Damage	4	not stored	0
+AGtz	AGtz	Htb1	Damage	5	not stored	0
+AGtz	AGtz	Htb1	Damage	6	not stored	0
+AGtz	AGtz	acdn	Cooldown	1	not stored	0
+AGtz	AGtz	acdn	Cooldown	2	not stored	0
+AGtz	AGtz	acdn	Cooldown	3	not stored	0
+AGtz	AGtz	acdn	Cooldown	4	not stored	0
+AGtz	AGtz	acdn	Cooldown	5	not stored	0
+AGtz	AGtz	acdn	Cooldown	6	not stored	0
+AGtz	AGtz	adur	Duration - Normal	1	not stored	0.5
+AGtz	AGtz	adur	Duration - Normal	2	not stored	0.75
+AGtz	AGtz	adur	Duration - Normal	3	not stored	1
+AGtz	AGtz	adur	Duration - Normal	4	not stored	1.25
+AGtz	AGtz	adur	Duration - Normal	5	not stored	1.5
+AGtz	AGtz	adur	Duration - Normal	6	not stored	1.75
+AGtz	AGtz	ahdu	Duration - Hero	1	not stored	0.5
+AGtz	AGtz	ahdu	Duration - Hero	2	not stored	0.75
+AGtz	AGtz	ahdu	Duration - Hero	3	not stored	1
+AGtz	AGtz	ahdu	Duration - Hero	4	not stored	1.25
+AGtz	AGtz	ahdu	Duration - Hero	5	not stored	1.5
+AGtz	AGtz	ahdu	Duration - Hero	6	not stored	1.75
+AGtz	AGtz	amcs	Mana Cost	1	not stored	0
+AGtz	AGtz	amcs	Mana Cost	2	not stored	0
+AGtz	AGtz	amcs	Mana Cost	3	not stored	0
+AGtz	AGtz	amcs	Mana Cost	4	not stored	0
+AGtz	AGtz	amcs	Mana Cost	5	not stored	0
+AGtz	AGtz	amcs	Mana Cost	6	not stored	0
+AGtz	AGtz	aran	Cast Range	1	not stored	1200
+AGtz	AGtz	aran	Cast Range	2	not stored	1200
+AGtz	AGtz	aran	Cast Range	3	not stored	1200
+AGtz	AGtz	aran	Cast Range	4	not stored	1200
+AGtz	AGtz	aran	Cast Range	5	not stored	1200
+AGtz	AGtz	aran	Cast Range	6	not stored	1200
+AHAS	AHAS	Htb1	Damage	5	0	300
+AHAS	AHAS	Htb1	Damage	6	0	300
+AHAS	AHAS	acdn	Cooldown	5	0	9
+AHAS	AHAS	acdn	Cooldown	6	0	9
+AHAS	AHAS	amcs	Mana Cost	5	0	75
+AHAS	AHAS	amcs	Mana Cost	6	0	75
+Fury Dive	AHCR	aare	Area of Effect	1	400	375
+Fury Dive	AHCR	aare	Area of Effect	2	500	450
+Fury Dive	AHCR	aare	Area of Effect	3	600	550
+Fury Dive	AHCR	acdn	Cooldown	1	260	270
+Fury Dive	AHCR	acdn	Cooldown	2	240	250
+Fury Dive	AHCR	acdn	Cooldown	3	220	230
+Hellseeker	AHES	Ncl1	Follow Through Time	5	0	180
+Hellseeker	AHES	Ncl1	Follow Through Time	6	0	180
+Hellseeker	AHES	Ncl5	Disable Other Abilities	5	0	1
+Hellseeker	AHES	Ncl5	Disable Other Abilities	6	0	1
+AHKS	AHKS	Htc1	AOE Damage	5	0	150
+AHKS	AHKS	Htc1	AOE Damage	6	0	150
+AHKS	AHKS	acdn	Cooldown	5	0	6
+AHKS	AHKS	acdn	Cooldown	6	0	6
+AHKS	AHKS	amcs	Mana Cost	5	0	90
+AHKS	AHKS	amcs	Mana Cost	6	0	90
+AHSS	AHSS	Htb1	Damage	5	0	300
+AHSS	AHSS	Htb1	Damage	6	0	300
+AHSS	AHSS	acdn	Cooldown	5	0	9
+AHSS	AHSS	acdn	Cooldown	6	0	9
+AHSS	AHSS	amcs	Mana Cost	5	0	75
+AHSS	AHSS	amcs	Mana Cost	6	0	75
+AIar	AIar	aare	Area of Effect	1	1200	900
+AIsl	AIsl	aare	Area of Effect	1	1200	1000
+AIsl	AIsl	acdn	Cooldown	1	8	0
+AIsl	AIsl	adur	Duration - Normal	1	12	20
+AIsl	AIsl	ahdu	Duration - Hero	1	12	20
+AIsl	AIsl	irl1	Life Regenerated	1	600	750
+AIts	AIts	Ntm1	Gold Cost Factor	1	0.75	1.6
+AIts	AIts	acdn	Cooldown	1	0	140
+AIts	AIts	aran	Cast Range	1	600	450
+AJTD	AJTD	Htb1	Damage	5	0	300
+AJTD	AJTD	Htb1	Damage	6	0	300
+AJTD	AJTD	acdn	Cooldown	5	0	9
+AJTD	AJTD	acdn	Cooldown	6	0	9
+AJTD	AJTD	amcs	Mana Cost	5	0	75
+AJTD	AJTD	amcs	Mana Cost	6	0	75
+AKfz	AKfz	Blo1	Attack Speed Increase (%)	1	not stored	0.5
+AKfz	AKfz	adur	Duration - Normal	1	not stored	30
+AKfz	AKfz	ahdu	Duration - Hero	1	not stored	30
+AKfz	AKfz	amcs	Mana Cost	1	not stored	0
+ALfV	ALfV	acdn	Cooldown	1	not stored	35
+ALfV	ALfV	adur	Duration - Normal	1	not stored	5
+ALfV	ALfV	ahdu	Duration - Hero	1	not stored	2
+ALfV	ALfV	amcs	Mana Cost	1	not stored	100
+ALfV	ALfV	aran	Cast Range	1	not stored	600
+ALfV	ALfV	mls1	Damage Per Second	1	not stored	20
+ALfZ	ALfZ	Hhb1	Amount Healed/Damaged	1	not stored	700
+ALfZ	ALfZ	amcs	Mana Cost	1	not stored	80
+ALfZ	ALfZ	aran	Cast Range	1	not stored	900
+AMdv	AMdv	Dev1	Max Creep Level	1	not stored	100
+AMdv	AMdv	Dev1	Max Creep Level	2	not stored	100
+AMdv	AMdv	Dev1	Max Creep Level	3	not stored	100
+AMdv	AMdv	Dev1	Max Creep Level	4	not stored	100
+AMdv	AMdv	Dev1	Max Creep Level	5	not stored	100
+AMdv	AMdv	Dev1	Max Creep Level	6	not stored	100
+AMdv	AMdv	aare	Area of Effect	1	not stored	0
+AMdv	AMdv	aare	Area of Effect	2	not stored	0
+AMdv	AMdv	aare	Area of Effect	3	not stored	0
+AMdv	AMdv	aare	Area of Effect	4	not stored	0
+AMdv	AMdv	aare	Area of Effect	5	not stored	0
+AMdv	AMdv	aare	Area of Effect	6	not stored	0
+AMdv	AMdv	acdn	Cooldown	1	not stored	0
+AMdv	AMdv	acdn	Cooldown	2	not stored	0
+AMdv	AMdv	acdn	Cooldown	3	not stored	0
+AMdv	AMdv	acdn	Cooldown	4	not stored	0
+AMdv	AMdv	acdn	Cooldown	5	not stored	0
+AMdv	AMdv	acdn	Cooldown	6	not stored	0
+AMdv	AMdv	adur	Duration - Normal	1	not stored	0
+AMdv	AMdv	adur	Duration - Normal	2	not stored	0
+AMdv	AMdv	adur	Duration - Normal	3	not stored	0
+AMdv	AMdv	adur	Duration - Normal	4	not stored	0
+AMdv	AMdv	adur	Duration - Normal	5	not stored	0
+AMdv	AMdv	adur	Duration - Normal	6	not stored	0
+AMdv	AMdv	ahdu	Duration - Hero	1	not stored	0
+AMdv	AMdv	ahdu	Duration - Hero	2	not stored	0
+AMdv	AMdv	ahdu	Duration - Hero	3	not stored	0
+AMdv	AMdv	ahdu	Duration - Hero	4	not stored	0
+AMdv	AMdv	ahdu	Duration - Hero	5	not stored	0
+AMdv	AMdv	ahdu	Duration - Hero	6	not stored	0
+AMdv	AMdv	amcs	Mana Cost	1	not stored	0
+AMdv	AMdv	amcs	Mana Cost	2	not stored	0
+AMdv	AMdv	amcs	Mana Cost	3	not stored	0
+AMdv	AMdv	amcs	Mana Cost	4	not stored	0
+AMdv	AMdv	amcs	Mana Cost	5	not stored	0
+AMdv	AMdv	amcs	Mana Cost	6	not stored	0
+AMdv	AMdv	aran	Cast Range	1	not stored	250
+AMdv	AMdv	aran	Cast Range	2	not stored	250
+AMdv	AMdv	aran	Cast Range	3	not stored	250
+AMdv	AMdv	aran	Cast Range	4	not stored	250
+AMdv	AMdv	aran	Cast Range	5	not stored	250
+AMdv	AMdv	aran	Cast Range	6	not stored	250
+AMi0	AMi0	Iagi	Agility Bonus	1	not stored	0
+AMi0	AMi0	Ihid	Hide Button	1	not stored	0
+AMi0	AMi0	Iint	Intelligence Bonus	1	not stored	-1
+AMi0	AMi0	Istr	Strength Bonus	1	not stored	0
+AMi1	AMi1	Iagi	Agility Bonus	1	not stored	0
+AMi1	AMi1	Ihid	Hide Button	1	not stored	0
+AMi1	AMi1	Iint	Intelligence Bonus	1	not stored	-2
+AMi1	AMi1	Istr	Strength Bonus	1	not stored	0
+AMi2	AMi2	Iagi	Agility Bonus	1	not stored	0
+AMi2	AMi2	Ihid	Hide Button	1	not stored	0
+AMi2	AMi2	Iint	Intelligence Bonus	1	not stored	-4
+AMi2	AMi2	Istr	Strength Bonus	1	not stored	0
+AMi3	AMi3	Iagi	Agility Bonus	1	not stored	0
+AMi3	AMi3	Ihid	Hide Button	1	not stored	0
+AMi3	AMi3	Iint	Intelligence Bonus	1	not stored	-8
+AMi3	AMi3	Istr	Strength Bonus	1	not stored	0
+AMi4	AMi4	Iagi	Agility Bonus	1	not stored	0
+AMi4	AMi4	Ihid	Hide Button	1	not stored	0
+AMi4	AMi4	Iint	Intelligence Bonus	1	not stored	-16
+AMi4	AMi4	Istr	Strength Bonus	1	not stored	0
+AMi5	AMi5	Iagi	Agility Bonus	1	not stored	0
+AMi5	AMi5	Ihid	Hide Button	1	not stored	0
+AMi5	AMi5	Iint	Intelligence Bonus	1	not stored	-32
+AMi5	AMi5	Istr	Strength Bonus	1	not stored	0
+AMi6	AMi6	Iagi	Agility Bonus	1	not stored	0
+AMi6	AMi6	Ihid	Hide Button	1	not stored	0
+AMi6	AMi6	Iint	Intelligence Bonus	1	not stored	-64
+AMi6	AMi6	Istr	Strength Bonus	1	not stored	0
+AMi7	AMi7	Iagi	Agility Bonus	1	not stored	0
+AMi7	AMi7	Ihid	Hide Button	1	not stored	0
+AMi7	AMi7	Iint	Intelligence Bonus	1	not stored	-128
+AMi7	AMi7	Istr	Strength Bonus	1	not stored	0
+AMi8	AMi8	Iagi	Agility Bonus	1	not stored	0
+AMi8	AMi8	Ihid	Hide Button	1	not stored	0
+AMi8	AMi8	Iint	Intelligence Bonus	1	not stored	-256
+AMi8	AMi8	Istr	Strength Bonus	1	not stored	0
+AMi9	AMi9	Iagi	Agility Bonus	1	not stored	0
+AMi9	AMi9	Ihid	Hide Button	1	not stored	0
+AMi9	AMi9	Iint	Intelligence Bonus	1	not stored	-512
+AMi9	AMi9	Istr	Strength Bonus	1	not stored	0
+AMj0	AMj0	Iagi	Agility Bonus	1	not stored	0
+AMj0	AMj0	Ihid	Hide Button	1	not stored	0
+AMj0	AMj0	Iint	Intelligence Bonus	1	not stored	-1024
+AMj0	AMj0	Istr	Strength Bonus	1	not stored	0
+AMj1	AMj1	Iagi	Agility Bonus	1	not stored	0
+AMj1	AMj1	Ihid	Hide Button	1	not stored	0
+AMj1	AMj1	Iint	Intelligence Bonus	1	not stored	-2048
+AMj1	AMj1	Istr	Strength Bonus	1	not stored	0
+AMj2	AMj2	Iagi	Agility Bonus	1	not stored	0
+AMj2	AMj2	Ihid	Hide Button	1	not stored	0
+AMj2	AMj2	Iint	Intelligence Bonus	1	not stored	-4096
+AMj2	AMj2	Istr	Strength Bonus	1	not stored	0
+AMj3	AMj3	Iagi	Agility Bonus	1	not stored	0
+AMj3	AMj3	Ihid	Hide Button	1	not stored	0
+AMj3	AMj3	Iint	Intelligence Bonus	1	not stored	-8192
+AMj3	AMj3	Istr	Strength Bonus	1	not stored	0
+AMj4	AMj4	Iagi	Agility Bonus	1	not stored	0
+AMj4	AMj4	Ihid	Hide Button	1	not stored	0
+AMj4	AMj4	Iint	Intelligence Bonus	1	not stored	-16384
+AMj4	AMj4	Istr	Strength Bonus	1	not stored	0
+AMj5	AMj5	Iagi	Agility Bonus	1	not stored	0
+AMj5	AMj5	Ihid	Hide Button	1	not stored	0
+AMj5	AMj5	Iint	Intelligence Bonus	1	not stored	-32768
+AMj5	AMj5	Istr	Strength Bonus	1	not stored	0
+AMj6	AMj6	Iagi	Agility Bonus	1	not stored	0
+AMj6	AMj6	Ihid	Hide Button	1	not stored	0
+AMj6	AMj6	Iint	Intelligence Bonus	1	not stored	-65536
+AMj6	AMj6	Istr	Strength Bonus	1	not stored	0
+AMj7	AMj7	Iagi	Agility Bonus	1	not stored	0
+AMj7	AMj7	Ihid	Hide Button	1	not stored	0
+AMj7	AMj7	Iint	Intelligence Bonus	1	not stored	-131072
+AMj7	AMj7	Istr	Strength Bonus	1	not stored	0
+AMj8	AMj8	Iagi	Agility Bonus	1	not stored	0
+AMj8	AMj8	Ihid	Hide Button	1	not stored	0
+AMj8	AMj8	Iint	Intelligence Bonus	1	not stored	-262144
+AMj8	AMj8	Istr	Strength Bonus	1	not stored	0
+AMj9	AMj9	Iagi	Agility Bonus	1	not stored	0
+AMj9	AMj9	Ihid	Hide Button	1	not stored	0
+AMj9	AMj9	Iint	Intelligence Bonus	1	not stored	-524288
+AMj9	AMj9	Istr	Strength Bonus	1	not stored	0
+AMqh	AMqh	Oae1	Movement Speed Increase (%)	1	not stored	0.25
+AMqh	AMqh	Oae1	Movement Speed Increase (%)	2	not stored	0.25
+AMqh	AMqh	Oae1	Movement Speed Increase (%)	3	not stored	0.25
+AMqh	AMqh	Oae2	Attack Speed Increase (%)	1	not stored	0
+AMqh	AMqh	Oae2	Attack Speed Increase (%)	2	not stored	0
+AMqh	AMqh	Oae2	Attack Speed Increase (%)	3	not stored	0
+AMqh	AMqh	aare	Area of Effect	1	not stored	100
+AMqh	AMqh	aare	Area of Effect	2	not stored	100
+AMqh	AMqh	aare	Area of Effect	3	not stored	100
+AMqh	AMqh	adur	Duration - Normal	1	not stored	0.1
+AMqh	AMqh	adur	Duration - Normal	2	not stored	0.1
+AMqh	AMqh	adur	Duration - Normal	3	not stored	0.1
+AMqh	AMqh	ahdu	Duration - Hero	1	not stored	0.1
+AMqh	AMqh	ahdu	Duration - Hero	2	not stored	0.1
+AMqh	AMqh	ahdu	Duration - Hero	3	not stored	0.1
+AMu1	AMu1	Ncl1	Follow Through Time	1	not stored	0
+AMu1	AMu1	Ncl1	Follow Through Time	2	not stored	0
+AMu1	AMu1	Ncl1	Follow Through Time	3	not stored	0
+AMu1	AMu1	Ncl1	Follow Through Time	4	not stored	0
+AMu1	AMu1	Ncl1	Follow Through Time	5	not stored	0
+AMu1	AMu1	Ncl1	Follow Through Time	6	not stored	0
+AMu1	AMu1	Ncl2	Target Type	1	not stored	2
+AMu1	AMu1	Ncl2	Target Type	2	not stored	2
+AMu1	AMu1	Ncl2	Target Type	3	not stored	2
+AMu1	AMu1	Ncl2	Target Type	4	not stored	2
+AMu1	AMu1	Ncl2	Target Type	5	not stored	2
+AMu1	AMu1	Ncl2	Target Type	6	not stored	2
+AMu1	AMu1	Ncl3	Options	1	not stored	1
+AMu1	AMu1	Ncl3	Options	2	not stored	1
+AMu1	AMu1	Ncl3	Options	3	not stored	1
+AMu1	AMu1	Ncl3	Options	4	not stored	1
+AMu1	AMu1	Ncl3	Options	5	not stored	1
+AMu1	AMu1	Ncl3	Options	6	not stored	1
+AMu1	AMu1	Ncl4	Art Duration	1	not stored	0
+AMu1	AMu1	Ncl4	Art Duration	2	not stored	0
+AMu1	AMu1	Ncl4	Art Duration	3	not stored	0
+AMu1	AMu1	Ncl4	Art Duration	4	not stored	0
+AMu1	AMu1	Ncl4	Art Duration	5	not stored	0
+AMu1	AMu1	Ncl4	Art Duration	6	not stored	0
+AMu1	AMu1	Ncl5	Disable Other Abilities	1	not stored	0
+AMu1	AMu1	Ncl5	Disable Other Abilities	2	not stored	0
+AMu1	AMu1	Ncl5	Disable Other Abilities	3	not stored	0
+AMu1	AMu1	Ncl5	Disable Other Abilities	4	not stored	0
+AMu1	AMu1	Ncl5	Disable Other Abilities	5	not stored	0
+AMu1	AMu1	Ncl5	Disable Other Abilities	6	not stored	0
+AMu1	AMu1	aare	Area of Effect	1	not stored	0
+AMu1	AMu1	aare	Area of Effect	2	not stored	0
+AMu1	AMu1	aare	Area of Effect	3	not stored	0
+AMu1	AMu1	aare	Area of Effect	4	not stored	0
+AMu1	AMu1	aare	Area of Effect	5	not stored	0
+AMu1	AMu1	aare	Area of Effect	6	not stored	0
+AMu1	AMu1	acdn	Cooldown	1	not stored	4
+AMu1	AMu1	acdn	Cooldown	2	not stored	4
+AMu1	AMu1	acdn	Cooldown	3	not stored	4
+AMu1	AMu1	acdn	Cooldown	4	not stored	4
+AMu1	AMu1	acdn	Cooldown	5	not stored	4
+AMu1	AMu1	acdn	Cooldown	6	not stored	4
+AMu1	AMu1	adur	Duration - Normal	1	not stored	0
+AMu1	AMu1	adur	Duration - Normal	2	not stored	0
+AMu1	AMu1	adur	Duration - Normal	3	not stored	0
+AMu1	AMu1	adur	Duration - Normal	4	not stored	0
+AMu1	AMu1	adur	Duration - Normal	5	not stored	0
+AMu1	AMu1	adur	Duration - Normal	6	not stored	0
+AMu1	AMu1	ahdu	Duration - Hero	1	not stored	0
+AMu1	AMu1	ahdu	Duration - Hero	2	not stored	0
+AMu1	AMu1	ahdu	Duration - Hero	3	not stored	0
+AMu1	AMu1	ahdu	Duration - Hero	4	not stored	0
+AMu1	AMu1	ahdu	Duration - Hero	5	not stored	0
+AMu1	AMu1	ahdu	Duration - Hero	6	not stored	0
+AMu1	AMu1	amcs	Mana Cost	1	not stored	0
+AMu1	AMu1	amcs	Mana Cost	2	not stored	0
+AMu1	AMu1	amcs	Mana Cost	3	not stored	0
+AMu1	AMu1	amcs	Mana Cost	4	not stored	0
+AMu1	AMu1	amcs	Mana Cost	5	not stored	0
+AMu1	AMu1	amcs	Mana Cost	6	not stored	0
+AMu1	AMu1	aran	Cast Range	1	not stored	99999
+AMu1	AMu1	aran	Cast Range	2	not stored	99999
+AMu1	AMu1	aran	Cast Range	3	not stored	99999
+AMu1	AMu1	aran	Cast Range	4	not stored	99999
+AMu1	AMu1	aran	Cast Range	5	not stored	99999
+AMu1	AMu1	aran	Cast Range	6	not stored	99999
+AMu2	AMu2	Hea1	Hit Points Gained	1	not stored	0
+AMu2	AMu2	Hea1	Hit Points Gained	2	not stored	0
+AMu2	AMu2	Hea1	Hit Points Gained	3	not stored	0
+AMu2	AMu2	Hea1	Hit Points Gained	4	not stored	0
+AMu2	AMu2	Hea1	Hit Points Gained	5	not stored	0
+AMu2	AMu2	Hea1	Hit Points Gained	6	not stored	0
+AMu2	AMu2	aare	Area of Effect	1	not stored	0
+AMu2	AMu2	aare	Area of Effect	2	not stored	0
+AMu2	AMu2	aare	Area of Effect	3	not stored	0
+AMu2	AMu2	aare	Area of Effect	4	not stored	0
+AMu2	AMu2	aare	Area of Effect	5	not stored	0
+AMu2	AMu2	aare	Area of Effect	6	not stored	0
+AMu2	AMu2	acdn	Cooldown	1	not stored	0.5
+AMu2	AMu2	acdn	Cooldown	2	not stored	0.5
+AMu2	AMu2	acdn	Cooldown	3	not stored	0.5
+AMu2	AMu2	acdn	Cooldown	4	not stored	0.5
+AMu2	AMu2	acdn	Cooldown	5	not stored	0.5
+AMu2	AMu2	acdn	Cooldown	6	not stored	0.5
+AMu2	AMu2	adur	Duration - Normal	1	not stored	0
+AMu2	AMu2	adur	Duration - Normal	2	not stored	0
+AMu2	AMu2	adur	Duration - Normal	3	not stored	0
+AMu2	AMu2	adur	Duration - Normal	4	not stored	0
+AMu2	AMu2	adur	Duration - Normal	5	not stored	0
+AMu2	AMu2	adur	Duration - Normal	6	not stored	0
+AMu2	AMu2	ahdu	Duration - Hero	1	not stored	0
+AMu2	AMu2	ahdu	Duration - Hero	2	not stored	0
+AMu2	AMu2	ahdu	Duration - Hero	3	not stored	0
+AMu2	AMu2	ahdu	Duration - Hero	4	not stored	0
+AMu2	AMu2	ahdu	Duration - Hero	5	not stored	0
+AMu2	AMu2	ahdu	Duration - Hero	6	not stored	0
+AMu2	AMu2	amcs	Mana Cost	1	not stored	0
+AMu2	AMu2	amcs	Mana Cost	2	not stored	0
+AMu2	AMu2	amcs	Mana Cost	3	not stored	0
+AMu2	AMu2	amcs	Mana Cost	4	not stored	0
+AMu2	AMu2	amcs	Mana Cost	5	not stored	0
+AMu2	AMu2	amcs	Mana Cost	6	not stored	0
+AMu2	AMu2	aran	Cast Range	1	not stored	0
+AMu2	AMu2	aran	Cast Range	2	not stored	0
+AMu2	AMu2	aran	Cast Range	3	not stored	0
+AMu2	AMu2	aran	Cast Range	4	not stored	0
+AMu2	AMu2	aran	Cast Range	5	not stored	0
+AMu2	AMu2	aran	Cast Range	6	not stored	0
+AMu3	AMu3	Ncl1	Follow Through Time	1	not stored	0
+AMu3	AMu3	Ncl1	Follow Through Time	2	not stored	0
+AMu3	AMu3	Ncl1	Follow Through Time	3	not stored	0
+AMu3	AMu3	Ncl1	Follow Through Time	4	not stored	0
+AMu3	AMu3	Ncl1	Follow Through Time	5	not stored	0
+AMu3	AMu3	Ncl1	Follow Through Time	6	not stored	0
+AMu3	AMu3	Ncl2	Target Type	1	not stored	1
+AMu3	AMu3	Ncl2	Target Type	2	not stored	1
+AMu3	AMu3	Ncl2	Target Type	3	not stored	1
+AMu3	AMu3	Ncl2	Target Type	4	not stored	1
+AMu3	AMu3	Ncl2	Target Type	5	not stored	1
+AMu3	AMu3	Ncl2	Target Type	6	not stored	1
+AMu3	AMu3	Ncl3	Options	1	not stored	1
+AMu3	AMu3	Ncl3	Options	2	not stored	1
+AMu3	AMu3	Ncl3	Options	3	not stored	1
+AMu3	AMu3	Ncl3	Options	4	not stored	1
+AMu3	AMu3	Ncl3	Options	5	not stored	1
+AMu3	AMu3	Ncl3	Options	6	not stored	1
+AMu3	AMu3	Ncl4	Art Duration	1	not stored	0
+AMu3	AMu3	Ncl4	Art Duration	2	not stored	0
+AMu3	AMu3	Ncl4	Art Duration	3	not stored	0
+AMu3	AMu3	Ncl4	Art Duration	4	not stored	0
+AMu3	AMu3	Ncl4	Art Duration	5	not stored	0
+AMu3	AMu3	Ncl4	Art Duration	6	not stored	0
+AMu3	AMu3	Ncl5	Disable Other Abilities	1	not stored	0
+AMu3	AMu3	Ncl5	Disable Other Abilities	2	not stored	0
+AMu3	AMu3	Ncl5	Disable Other Abilities	3	not stored	0
+AMu3	AMu3	Ncl5	Disable Other Abilities	4	not stored	0
+AMu3	AMu3	Ncl5	Disable Other Abilities	5	not stored	0
+AMu3	AMu3	Ncl5	Disable Other Abilities	6	not stored	0
+AMu3	AMu3	aare	Area of Effect	1	not stored	0
+AMu3	AMu3	aare	Area of Effect	2	not stored	0
+AMu3	AMu3	aare	Area of Effect	3	not stored	0
+AMu3	AMu3	aare	Area of Effect	4	not stored	0
+AMu3	AMu3	aare	Area of Effect	5	not stored	0
+AMu3	AMu3	aare	Area of Effect	6	not stored	0
+AMu3	AMu3	acdn	Cooldown	1	not stored	20
+AMu3	AMu3	acdn	Cooldown	2	not stored	20
+AMu3	AMu3	acdn	Cooldown	3	not stored	20
+AMu3	AMu3	acdn	Cooldown	4	not stored	20
+AMu3	AMu3	acdn	Cooldown	5	not stored	20
+AMu3	AMu3	acdn	Cooldown	6	not stored	20
+AMu3	AMu3	adur	Duration - Normal	1	not stored	0
+AMu3	AMu3	adur	Duration - Normal	2	not stored	0
+AMu3	AMu3	adur	Duration - Normal	3	not stored	0
+AMu3	AMu3	adur	Duration - Normal	4	not stored	0
+AMu3	AMu3	adur	Duration - Normal	5	not stored	0
+AMu3	AMu3	adur	Duration - Normal	6	not stored	0
+AMu3	AMu3	ahdu	Duration - Hero	1	not stored	0
+AMu3	AMu3	ahdu	Duration - Hero	2	not stored	0
+AMu3	AMu3	ahdu	Duration - Hero	3	not stored	0
+AMu3	AMu3	ahdu	Duration - Hero	4	not stored	0
+AMu3	AMu3	ahdu	Duration - Hero	5	not stored	0
+AMu3	AMu3	ahdu	Duration - Hero	6	not stored	0
+AMu3	AMu3	amcs	Mana Cost	1	not stored	0
+AMu3	AMu3	amcs	Mana Cost	2	not stored	0
+AMu3	AMu3	amcs	Mana Cost	3	not stored	0
+AMu3	AMu3	amcs	Mana Cost	4	not stored	0
+AMu3	AMu3	amcs	Mana Cost	5	not stored	0
+AMu3	AMu3	amcs	Mana Cost	6	not stored	0
+AMu3	AMu3	aran	Cast Range	1	not stored	250
+AMu3	AMu3	aran	Cast Range	2	not stored	250
+AMu3	AMu3	aran	Cast Range	3	not stored	250
+AMu3	AMu3	aran	Cast Range	4	not stored	250
+AMu3	AMu3	aran	Cast Range	5	not stored	250
+AMu3	AMu3	aran	Cast Range	6	not stored	250
+AMu4	AMu4	Ncl1	Follow Through Time	1	not stored	0
+AMu4	AMu4	Ncl1	Follow Through Time	2	not stored	0
+AMu4	AMu4	Ncl1	Follow Through Time	3	not stored	0
+AMu4	AMu4	Ncl2	Target Type	1	not stored	0
+AMu4	AMu4	Ncl2	Target Type	2	not stored	0
+AMu4	AMu4	Ncl2	Target Type	3	not stored	0
+AMu4	AMu4	Ncl3	Options	1	not stored	1
+AMu4	AMu4	Ncl3	Options	2	not stored	1
+AMu4	AMu4	Ncl3	Options	3	not stored	1
+AMu4	AMu4	Ncl4	Art Duration	1	not stored	0
+AMu4	AMu4	Ncl4	Art Duration	2	not stored	0
+AMu4	AMu4	Ncl4	Art Duration	3	not stored	0
+AMu4	AMu4	Ncl5	Disable Other Abilities	1	not stored	0
+AMu4	AMu4	Ncl5	Disable Other Abilities	2	not stored	0
+AMu4	AMu4	Ncl5	Disable Other Abilities	3	not stored	0
+AMu4	AMu4	aare	Area of Effect	1	not stored	0
+AMu4	AMu4	aare	Area of Effect	2	not stored	0
+AMu4	AMu4	aare	Area of Effect	3	not stored	0
+AMu4	AMu4	acdn	Cooldown	1	not stored	75
+AMu4	AMu4	acdn	Cooldown	2	not stored	75
+AMu4	AMu4	acdn	Cooldown	3	not stored	75
+AMu4	AMu4	adur	Duration - Normal	1	not stored	0
+AMu4	AMu4	adur	Duration - Normal	2	not stored	0
+AMu4	AMu4	adur	Duration - Normal	3	not stored	0
+AMu4	AMu4	ahdu	Duration - Hero	1	not stored	0
+AMu4	AMu4	ahdu	Duration - Hero	2	not stored	0
+AMu4	AMu4	ahdu	Duration - Hero	3	not stored	0
+AMu4	AMu4	amcs	Mana Cost	1	not stored	0
+AMu4	AMu4	amcs	Mana Cost	2	not stored	0
+AMu4	AMu4	amcs	Mana Cost	3	not stored	0
+AMu4	AMu4	aran	Cast Range	1	not stored	0
+AMu4	AMu4	aran	Cast Range	2	not stored	0
+AMu4	AMu4	aran	Cast Range	3	not stored	0
+AMuc	AMuc	Nca1	Nca1	1	not stored	0.4
+AMuc	AMuc	Nca1	Nca1	2	not stored	0.5
+AMuc	AMuc	Nca1	Nca1	3	not stored	0.6
+AMuc	AMuc	aare	Area of Effect	1	not stored	250
+AMuc	AMuc	aare	Area of Effect	2	not stored	250
+AMuc	AMuc	aare	Area of Effect	3	not stored	250
+AMud	AMud	Idef	Defense Bonus	1	not stored	0
+AMuh	AMuh	Oae1	Movement Speed Increase (%)	1	not stored	0.25
+AMuh	AMuh	Oae1	Movement Speed Increase (%)	2	not stored	0.3
+AMuh	AMuh	Oae1	Movement Speed Increase (%)	3	not stored	0.35
+AMuh	AMuh	Oae2	Attack Speed Increase (%)	1	not stored	0.6
+AMuh	AMuh	Oae2	Attack Speed Increase (%)	2	not stored	0.8
+AMuh	AMuh	Oae2	Attack Speed Increase (%)	3	not stored	1
+AMuh	AMuh	aare	Area of Effect	1	not stored	100
+AMuh	AMuh	aare	Area of Effect	2	not stored	100
+AMuh	AMuh	aare	Area of Effect	3	not stored	100
+AMuh	AMuh	adur	Duration - Normal	1	not stored	0.1
+AMuh	AMuh	adur	Duration - Normal	2	not stored	0.1
+AMuh	AMuh	adur	Duration - Normal	3	not stored	0.1
+AMuh	AMuh	ahdu	Duration - Hero	1	not stored	0.1
+AMuh	AMuh	ahdu	Duration - Hero	2	not stored	0.1
+AMuh	AMuh	ahdu	Duration - Hero	3	not stored	0.1
+AMup	AMup	Iagi	Agility Bonus	1	not stored	0
+AMup	AMup	Ihid	Hide Button	1	not stored	0
+AMup	AMup	Iint	Intelligence Bonus	1	not stored	0
+AMup	AMup	Istr	Strength Bonus	1	not stored	0
+AMur	AMur	isr2	Damage Reduction	1	not stored	0.1
+AMur	AMur	isr2	Damage Reduction	2	not stored	0.14
+AMur	AMur	isr2	Damage Reduction	3	not stored	0.18
+AMur	AMur	isr2	Damage Reduction	4	not stored	0.22
+AMur	AMur	isr2	Damage Reduction	5	not stored	0.26
+AMur	AMur	isr2	Damage Reduction	6	not stored	0.3
+AMuv	AMuv	Oae1	Movement Speed Increase (%)	1	not stored	0.15
+AMuv	AMuv	Oae1	Movement Speed Increase (%)	2	not stored	0.25
+AMuv	AMuv	Oae1	Movement Speed Increase (%)	3	not stored	0.35
+AMuv	AMuv	Oae2	Attack Speed Increase (%)	1	not stored	0
+AMuv	AMuv	Oae2	Attack Speed Increase (%)	2	not stored	0
+AMuv	AMuv	Oae2	Attack Speed Increase (%)	3	not stored	0
+AMuv	AMuv	aare	Area of Effect	1	not stored	0
+AMuv	AMuv	aare	Area of Effect	2	not stored	0
+AMuv	AMuv	aare	Area of Effect	3	not stored	0
+AMuv	AMuv	adur	Duration - Normal	1	not stored	0.25
+AMuv	AMuv	adur	Duration - Normal	2	not stored	0.25
+AMuv	AMuv	adur	Duration - Normal	3	not stored	0.25
+AMuv	AMuv	ahdu	Duration - Hero	1	not stored	0.25
+AMuv	AMuv	ahdu	Duration - Hero	2	not stored	0.25
+AMuv	AMuv	ahdu	Duration - Hero	3	not stored	0.25
+AMwR	AMwR	Ens1	Air Unit Lower Duration	1	not stored	0.25
+AMwR	AMwR	Ens2	Air Unit Height	1	not stored	99999
+AMwR	AMwR	acdn	Cooldown	1	not stored	0
+AMwR	AMwR	adur	Duration - Normal	1	not stored	0.2
+AMwR	AMwR	ahdu	Duration - Hero	1	not stored	0.2
+AMwR	AMwR	amcs	Mana Cost	1	not stored	0
+AMwR	AMwR	aran	Cast Range	1	not stored	99999
+AMwS	AMwS	Slo1	Movement Speed Factor	1	not stored	0.7
+AMwS	AMwS	Slo2	Attack Speed Factor	1	not stored	0
+AMwS	AMwS	acdn	Cooldown	1	not stored	0
+AMwS	AMwS	adur	Duration - Normal	1	not stored	2.2
+AMwS	AMwS	ahdu	Duration - Hero	1	not stored	2.2
+AMwS	AMwS	amcs	Mana Cost	1	not stored	0
+AMwS	AMwS	aran	Cast Range	1	not stored	99999
+Hammer	ANSP	Ucs1	Damage	5	0	200
+Hammer	ANSP	Ucs1	Damage	6	0	200
+Hammer	ANSP	Ucs2	Max Damage	5	0	1000
+Hammer	ANSP	Ucs2	Max Damage	6	0	1000
+Hammer	ANSP	Ucs3	Distance	5	0	800
+Hammer	ANSP	Ucs3	Distance	6	0	800
+Hammer	ANSP	Ucs4	Final Area	5	0	300
+Hammer	ANSP	Ucs4	Final Area	6	0	300
+Hammer	ANSP	aare	Area of Effect	5	0	100
+Hammer	ANSP	aare	Area of Effect	6	0	100
+Breath of Fire	ANbf	Nbf5	Damage Per Second	1	10	7
+Breath of Fire	ANbf	Nbf5	Damage Per Second	2	20	14
+Breath of Fire	ANbf	Nbf5	Damage Per Second	3	22	21
+Breath of Fire	ANbf	Ucs1	Damage	1	85	65
+Breath of Fire	ANbf	Ucs1	Damage	2	135	125
+Breath of Fire	ANbf	Ucs1	Damage	3	190	170
+Breath of Fire	ANbf	Ucs1	Damage	4	250	200
+Breath of Fire	ANbf	Ucs1	Damage	5	325	250
+Breath of Fire	ANbf	Ucs1	Damage	6	570	550
+Breath of Fire	ANbf	Ucs2	Max Damage	1	1200	1000
+Breath of Fire	ANbf	Ucs2	Max Damage	2	1800	1600
+Breath of Fire	ANbf	Ucs2	Max Damage	3	2750	2500
+Breath of Fire	ANbf	Ucs2	Max Damage	4	3800	3400
+Breath of Fire	ANbf	Ucs2	Max Damage	5	5000	4500
+Breath of Fire	ANbf	Ucs2	Max Damage	6	8000	7500
+Cleaving Attack	ANca	aare	Area of Effect	1	275	250
+Cleaving Attack	ANca	aare	Area of Effect	2	300	260
+Cleaving Attack	ANca	aare	Area of Effect	3	300	270
+Cleaving Attack	ANca	aare	Area of Effect	4	300	280
+Cleaving Attack	ANca	aare	Area of Effect	5	300	290
+Cleaving Attack	ANca	aare	Area of Effect	6	325	300
+Cleaving Attack	ANca	nca1	Distributed Damage Factor	4	0.6	0.55
+Cleaving Attack	ANca	nca1	Distributed Damage Factor	6	0.8	0.75
+Chemical Rage	ANcr	adur	Duration - Normal	5	0	0.35
+Chemical Rage	ANcr	adur	Duration - Normal	6	0	0.35
+Chemical Rage	ANcr	amcs	Mana Cost	5	0	25
+Chemical Rage	ANcr	amcs	Mana Cost	6	0	25
+Doom	ANdo	Ndo3	Summoned Unit Duration (seconds)	1	70	65
+Doom	ANdo	Ndo3	Summoned Unit Duration (seconds)	2	70	65
+Doom	ANdo	Ndo3	Summoned Unit Duration (seconds)	3	70	65
+Doom	ANdo	acdn	Cooldown	1	180	220
+Doom	ANdo	acdn	Cooldown	2	170	220
+Doom	ANdo	acdn	Cooldown	3	160	220
+Forked Lightning	ANfl	Ocl1	Damage per Target	1	110	90
+Forked Lightning	ANfl	Ocl1	Damage per Target	2	175	160
+Forked Lightning	ANfl	Ocl1	Damage per Target	3	250	225
+Forked Lightning	ANfl	Ocl1	Damage per Target	4	300	290
+Forked Lightning	ANfl	Ocl1	Damage per Target	5	360	350
+Forked Lightning	ANfl	Ocl2	Number of Targets Hit	1	7	6
+Forked Lightning	ANfl	Ocl2	Number of Targets Hit	2	8	6
+Forked Lightning	ANfl	Ocl2	Number of Targets Hit	3	9	7
+Forked Lightning	ANfl	Ocl2	Number of Targets Hit	4	10	8
+Forked Lightning	ANfl	Ocl2	Number of Targets Hit	5	12	8
+Forked Lightning	ANfl	Ocl2	Number of Targets Hit	6	15	12
+Forked Lightning	ANfl	amcs	Mana Cost	1	100	120
+Forked Lightning	ANfl	amcs	Mana Cost	2	100	120
+Forked Lightning	ANfl	amcs	Mana Cost	3	110	125
+Incinerate	ANic	Nic2	Death Damage Full Amount	2	55	50
+Incinerate	ANic	Nic3	Death Damage Full Area	2	150	130
+Rain of Fire	ANrf	acdn	Cooldown	1	9	10
+Rain of Fire	ANrf	acdn	Cooldown	2	9	10
+Rain of Fire	ANrf	acdn	Cooldown	3	9	10
+Rain of Fire	ANrf	acdn	Cooldown	4	9	10
+Rain of Fire	ANrf	acdn	Cooldown	6	1	11
+Student Debt	ANs2	Nsy1	Spawn Interval	1	4	3.5
+Student Debt	ANs2	Nsy1	Spawn Interval	2	4	3.5
+Student Debt	ANs2	Nsy1	Spawn Interval	3	3	3.2
+Student Debt	ANs2	Nsy1	Spawn Interval	4	2.5	3
+Student Debt	ANs2	Nsy1	Spawn Interval	5	2.5	2.75
+Student Debt	ANs2	Nsy1	Spawn Interval	6	2	2.25
+Student Debt	ANs2	Nsy3	Spawn Unit Duration	1	12	13
+Student Debt	ANs2	Nsy3	Spawn Unit Duration	2	13	14
+Student Debt	ANs2	Nsy3	Spawn Unit Duration	3	14	15
+Student Debt	ANs2	Nsy3	Spawn Unit Duration	4	15	16
+Student Debt	ANs2	Nsy3	Spawn Unit Duration	5	15	16
+Student Debt	ANs2	Nsy3	Spawn Unit Duration	6	15	17
+Student Debt	ANs2	Nsy5	Leash Range	1	1000	1200
+Student Debt	ANs2	Nsy5	Leash Range	2	1100	1250
+Student Debt	ANs2	Nsy5	Leash Range	4	1400	1325
+Student Debt	ANs2	Nsy5	Leash Range	5	1460	1350
+Student Debt	ANs2	adur	Duration - Normal	3	40	42
+Student Debt	ANs2	adur	Duration - Normal	4	40	45
+Student Debt	ANs2	adur	Duration - Normal	5	40	47
+Student Debt	ANs2	adur	Duration - Normal	6	40	50
+Student Debt	ANs2	ahdu	Duration - Hero	3	40	42
+Student Debt	ANs2	ahdu	Duration - Hero	4	40	45
+Student Debt	ANs2	ahdu	Duration - Hero	5	40	47
+Student Debt	ANs2	ahdu	Duration - Hero	6	40	50
+Student Debt	ANs2	amcs	Mana Cost	5	175	150
+Stampede	ANst	Nst2	Beast Collision Radius	1	60	56
+Stampede	ANst	Nst2	Beast Collision Radius	2	60	57
+Stampede	ANst	Nst2	Beast Collision Radius	3	60	59
+Stampede	ANst	Nst4	Damage Radius	1	270	250
+Stampede	ANst	Nst4	Damage Radius	2	280	260
+Stampede	ANst	Nst4	Damage Radius	3	290	280
+Chain Lightning	AOcl	Ocl1	Damage per Target	4	265	275
+Chain Lightning	AOcl	Ocl1	Damage per Target	5	330	350
+Chain Lightning	AOcl	Ocl1	Damage per Target	6	575	580
+Chain Lightning	AOcl	Ocl2	Number of Targets Hit	1	5	6
+Feral Spirit	AOsf	Osf2	Number of Summoned Units	5	6	7
+Feral Spirit	AOsf	Osf2	Number of Summoned Units	6	7	8
+AOz0	AOz0	Slo1	Movement Speed Factor	1	not stored	0
+AOz0	AOz0	aare	Area of Effect	1	not stored	1
+Felbolt	AOz1	Ncl1	Follow Through Time	1	not stored	0
+Felbolt	AOz1	Ncl1	Follow Through Time	2	not stored	0
+Felbolt	AOz1	Ncl1	Follow Through Time	3	not stored	0
+Felbolt	AOz1	Ncl1	Follow Through Time	4	not stored	0
+Felbolt	AOz1	Ncl1	Follow Through Time	5	not stored	0
+Felbolt	AOz1	Ncl1	Follow Through Time	6	not stored	0
+Felbolt	AOz1	Ncl2	Target Type	1	not stored	2
+Felbolt	AOz1	Ncl2	Target Type	2	not stored	2
+Felbolt	AOz1	Ncl2	Target Type	3	not stored	2
+Felbolt	AOz1	Ncl2	Target Type	4	not stored	2
+Felbolt	AOz1	Ncl2	Target Type	5	not stored	2
+Felbolt	AOz1	Ncl2	Target Type	6	not stored	2
+Felbolt	AOz1	Ncl3	Options	1	not stored	1
+Felbolt	AOz1	Ncl3	Options	2	not stored	1
+Felbolt	AOz1	Ncl3	Options	3	not stored	1
+Felbolt	AOz1	Ncl3	Options	4	not stored	1
+Felbolt	AOz1	Ncl3	Options	5	not stored	1
+Felbolt	AOz1	Ncl3	Options	6	not stored	1
+Felbolt	AOz1	Ncl4	Art Duration	1	not stored	0
+Felbolt	AOz1	Ncl4	Art Duration	2	not stored	0
+Felbolt	AOz1	Ncl4	Art Duration	3	not stored	0
+Felbolt	AOz1	Ncl4	Art Duration	4	not stored	0
+Felbolt	AOz1	Ncl4	Art Duration	5	not stored	0
+Felbolt	AOz1	Ncl4	Art Duration	6	not stored	0
+Felbolt	AOz1	Ncl5	Disable Other Abilities	1	not stored	0
+Felbolt	AOz1	Ncl5	Disable Other Abilities	2	not stored	0
+Felbolt	AOz1	Ncl5	Disable Other Abilities	3	not stored	0
+Felbolt	AOz1	Ncl5	Disable Other Abilities	4	not stored	0
+Felbolt	AOz1	Ncl5	Disable Other Abilities	5	not stored	0
+Felbolt	AOz1	Ncl5	Disable Other Abilities	6	not stored	0
+Felbolt	AOz1	aare	Area of Effect	1	not stored	90
+Felbolt	AOz1	aare	Area of Effect	2	not stored	103.5
+Felbolt	AOz1	aare	Area of Effect	3	not stored	112.5
+Felbolt	AOz1	aare	Area of Effect	4	not stored	130.5
+Felbolt	AOz1	aare	Area of Effect	5	not stored	135
+Felbolt	AOz1	aare	Area of Effect	6	not stored	157.5
+Felbolt	AOz1	acdn	Cooldown	1	not stored	6
+Felbolt	AOz1	acdn	Cooldown	2	not stored	6
+Felbolt	AOz1	acdn	Cooldown	3	not stored	6
+Felbolt	AOz1	acdn	Cooldown	4	not stored	6
+Felbolt	AOz1	acdn	Cooldown	5	not stored	6
+Felbolt	AOz1	acdn	Cooldown	6	not stored	6
+Felbolt	AOz1	amcs	Mana Cost	1	not stored	60
+Felbolt	AOz1	amcs	Mana Cost	2	not stored	65
+Felbolt	AOz1	amcs	Mana Cost	3	not stored	70
+Felbolt	AOz1	amcs	Mana Cost	4	not stored	75
+Felbolt	AOz1	amcs	Mana Cost	5	not stored	80
+Felbolt	AOz1	amcs	Mana Cost	6	not stored	90
+Felbolt	AOz1	aran	Cast Range	1	not stored	1000
+Felbolt	AOz1	aran	Cast Range	2	not stored	1000
+Felbolt	AOz1	aran	Cast Range	3	not stored	1000
+Felbolt	AOz1	aran	Cast Range	4	not stored	1000
+Felbolt	AOz1	aran	Cast Range	5	not stored	1000
+Felbolt	AOz1	aran	Cast Range	6	not stored	1000
+Felfire Pulse	AOz2	Ncl1	Follow Through Time	1	not stored	0
+Felfire Pulse	AOz2	Ncl1	Follow Through Time	2	not stored	0
+Felfire Pulse	AOz2	Ncl1	Follow Through Time	3	not stored	0
+Felfire Pulse	AOz2	Ncl1	Follow Through Time	4	not stored	0
+Felfire Pulse	AOz2	Ncl1	Follow Through Time	5	not stored	0
+Felfire Pulse	AOz2	Ncl1	Follow Through Time	6	not stored	0
+Felfire Pulse	AOz2	Ncl2	Target Type	1	not stored	0
+Felfire Pulse	AOz2	Ncl2	Target Type	2	not stored	0
+Felfire Pulse	AOz2	Ncl2	Target Type	3	not stored	0
+Felfire Pulse	AOz2	Ncl2	Target Type	4	not stored	0
+Felfire Pulse	AOz2	Ncl2	Target Type	5	not stored	0
+Felfire Pulse	AOz2	Ncl2	Target Type	6	not stored	0
+Felfire Pulse	AOz2	Ncl3	Options	1	not stored	1
+Felfire Pulse	AOz2	Ncl3	Options	2	not stored	1
+Felfire Pulse	AOz2	Ncl3	Options	3	not stored	1
+Felfire Pulse	AOz2	Ncl3	Options	4	not stored	1
+Felfire Pulse	AOz2	Ncl3	Options	5	not stored	1
+Felfire Pulse	AOz2	Ncl3	Options	6	not stored	1
+Felfire Pulse	AOz2	Ncl4	Art Duration	1	not stored	0
+Felfire Pulse	AOz2	Ncl4	Art Duration	2	not stored	0
+Felfire Pulse	AOz2	Ncl4	Art Duration	3	not stored	0
+Felfire Pulse	AOz2	Ncl4	Art Duration	4	not stored	0
+Felfire Pulse	AOz2	Ncl4	Art Duration	5	not stored	0
+Felfire Pulse	AOz2	Ncl4	Art Duration	6	not stored	0
+Felfire Pulse	AOz2	Ncl5	Disable Other Abilities	1	not stored	0
+Felfire Pulse	AOz2	Ncl5	Disable Other Abilities	2	not stored	0
+Felfire Pulse	AOz2	Ncl5	Disable Other Abilities	3	not stored	0
+Felfire Pulse	AOz2	Ncl5	Disable Other Abilities	4	not stored	0
+Felfire Pulse	AOz2	Ncl5	Disable Other Abilities	5	not stored	0
+Felfire Pulse	AOz2	Ncl5	Disable Other Abilities	6	not stored	0
+Felfire Pulse	AOz2	aare	Area of Effect	1	not stored	259.875
+Felfire Pulse	AOz2	aare	Area of Effect	2	not stored	281.5312
+Felfire Pulse	AOz2	aare	Area of Effect	3	not stored	303.1875
+Felfire Pulse	AOz2	aare	Area of Effect	4	not stored	346.5
+Felfire Pulse	AOz2	aare	Area of Effect	5	not stored	389.8125
+Felfire Pulse	AOz2	aare	Area of Effect	6	not stored	433.125
+Felfire Pulse	AOz2	acdn	Cooldown	1	not stored	12
+Felfire Pulse	AOz2	acdn	Cooldown	2	not stored	12
+Felfire Pulse	AOz2	acdn	Cooldown	3	not stored	12
+Felfire Pulse	AOz2	acdn	Cooldown	4	not stored	12
+Felfire Pulse	AOz2	acdn	Cooldown	5	not stored	12
+Felfire Pulse	AOz2	acdn	Cooldown	6	not stored	12
+Felfire Pulse	AOz2	amcs	Mana Cost	1	not stored	75
+Felfire Pulse	AOz2	amcs	Mana Cost	2	not stored	85
+Felfire Pulse	AOz2	amcs	Mana Cost	3	not stored	95
+Felfire Pulse	AOz2	amcs	Mana Cost	4	not stored	110
+Felfire Pulse	AOz2	amcs	Mana Cost	5	not stored	130
+Felfire Pulse	AOz2	amcs	Mana Cost	6	not stored	150
+Felfire Pulse	AOz2	aran	Cast Range	1	not stored	1000
+Felfire Pulse	AOz2	aran	Cast Range	2	not stored	1000
+Felfire Pulse	AOz2	aran	Cast Range	3	not stored	1000
+Felfire Pulse	AOz2	aran	Cast Range	4	not stored	1000
+Felfire Pulse	AOz2	aran	Cast Range	5	not stored	1000
+Felfire Pulse	AOz2	aran	Cast Range	6	not stored	1000
+Soul Pact	AOz3	Ncl1	Follow Through Time	1	not stored	0
+Soul Pact	AOz3	Ncl1	Follow Through Time	2	not stored	0
+Soul Pact	AOz3	Ncl1	Follow Through Time	3	not stored	0
+Soul Pact	AOz3	Ncl1	Follow Through Time	4	not stored	0
+Soul Pact	AOz3	Ncl1	Follow Through Time	5	not stored	0
+Soul Pact	AOz3	Ncl1	Follow Through Time	6	not stored	0
+Soul Pact	AOz3	Ncl2	Target Type	1	not stored	1
+Soul Pact	AOz3	Ncl2	Target Type	2	not stored	1
+Soul Pact	AOz3	Ncl2	Target Type	3	not stored	1
+Soul Pact	AOz3	Ncl2	Target Type	4	not stored	1
+Soul Pact	AOz3	Ncl2	Target Type	5	not stored	1
+Soul Pact	AOz3	Ncl2	Target Type	6	not stored	1
+Soul Pact	AOz3	Ncl3	Options	1	not stored	1
+Soul Pact	AOz3	Ncl3	Options	2	not stored	1
+Soul Pact	AOz3	Ncl3	Options	3	not stored	1
+Soul Pact	AOz3	Ncl3	Options	4	not stored	1
+Soul Pact	AOz3	Ncl3	Options	5	not stored	1
+Soul Pact	AOz3	Ncl3	Options	6	not stored	1
+Soul Pact	AOz3	Ncl4	Art Duration	1	not stored	0
+Soul Pact	AOz3	Ncl4	Art Duration	2	not stored	0
+Soul Pact	AOz3	Ncl4	Art Duration	3	not stored	0
+Soul Pact	AOz3	Ncl4	Art Duration	4	not stored	0
+Soul Pact	AOz3	Ncl4	Art Duration	5	not stored	0
+Soul Pact	AOz3	Ncl4	Art Duration	6	not stored	0
+Soul Pact	AOz3	Ncl5	Disable Other Abilities	1	not stored	0
+Soul Pact	AOz3	Ncl5	Disable Other Abilities	2	not stored	0
+Soul Pact	AOz3	Ncl5	Disable Other Abilities	3	not stored	0
+Soul Pact	AOz3	Ncl5	Disable Other Abilities	4	not stored	0
+Soul Pact	AOz3	Ncl5	Disable Other Abilities	5	not stored	0
+Soul Pact	AOz3	Ncl5	Disable Other Abilities	6	not stored	0
+Soul Pact	AOz3	aare	Area of Effect	1	not stored	100
+Soul Pact	AOz3	aare	Area of Effect	2	not stored	115
+Soul Pact	AOz3	aare	Area of Effect	3	not stored	125
+Soul Pact	AOz3	aare	Area of Effect	4	not stored	145
+Soul Pact	AOz3	aare	Area of Effect	5	not stored	150
+Soul Pact	AOz3	aare	Area of Effect	6	not stored	175
+Soul Pact	AOz3	acdn	Cooldown	1	not stored	15
+Soul Pact	AOz3	acdn	Cooldown	2	not stored	15
+Soul Pact	AOz3	acdn	Cooldown	3	not stored	15
+Soul Pact	AOz3	acdn	Cooldown	4	not stored	15
+Soul Pact	AOz3	acdn	Cooldown	5	not stored	15
+Soul Pact	AOz3	acdn	Cooldown	6	not stored	15
+Soul Pact	AOz3	amcs	Mana Cost	1	not stored	60
+Soul Pact	AOz3	amcs	Mana Cost	2	not stored	70
+Soul Pact	AOz3	amcs	Mana Cost	3	not stored	80
+Soul Pact	AOz3	amcs	Mana Cost	4	not stored	90
+Soul Pact	AOz3	amcs	Mana Cost	5	not stored	100
+Soul Pact	AOz3	amcs	Mana Cost	6	not stored	110
+Soul Pact	AOz3	aran	Cast Range	1	not stored	1000
+Soul Pact	AOz3	aran	Cast Range	2	not stored	1000
+Soul Pact	AOz3	aran	Cast Range	3	not stored	1000
+Soul Pact	AOz3	aran	Cast Range	4	not stored	1000
+Soul Pact	AOz3	aran	Cast Range	5	not stored	1000
+Soul Pact	AOz3	aran	Cast Range	6	not stored	1000
+Nether Vortex	AOz4	Ncl1	Follow Through Time	1	not stored	0
+Nether Vortex	AOz4	Ncl1	Follow Through Time	2	not stored	0
+Nether Vortex	AOz4	Ncl1	Follow Through Time	3	not stored	0
+Nether Vortex	AOz4	Ncl2	Target Type	1	not stored	0
+Nether Vortex	AOz4	Ncl2	Target Type	2	not stored	0
+Nether Vortex	AOz4	Ncl2	Target Type	3	not stored	0
+Nether Vortex	AOz4	Ncl3	Options	1	not stored	1
+Nether Vortex	AOz4	Ncl3	Options	2	not stored	1
+Nether Vortex	AOz4	Ncl3	Options	3	not stored	1
+Nether Vortex	AOz4	Ncl4	Art Duration	1	not stored	0
+Nether Vortex	AOz4	Ncl4	Art Duration	2	not stored	0
+Nether Vortex	AOz4	Ncl4	Art Duration	3	not stored	0
+Nether Vortex	AOz4	Ncl5	Disable Other Abilities	1	not stored	0
+Nether Vortex	AOz4	Ncl5	Disable Other Abilities	2	not stored	0
+Nether Vortex	AOz4	Ncl5	Disable Other Abilities	3	not stored	0
+Nether Vortex	AOz4	aare	Area of Effect	1	not stored	264.6875
+Nether Vortex	AOz4	aare	Area of Effect	2	not stored	317.625
+Nether Vortex	AOz4	aare	Area of Effect	3	not stored	370.5625
+Nether Vortex	AOz4	acdn	Cooldown	1	not stored	200
+Nether Vortex	AOz4	acdn	Cooldown	2	not stored	200
+Nether Vortex	AOz4	acdn	Cooldown	3	not stored	200
+Nether Vortex	AOz4	amcs	Mana Cost	1	not stored	150
+Nether Vortex	AOz4	amcs	Mana Cost	2	not stored	175
+Nether Vortex	AOz4	amcs	Mana Cost	3	not stored	200
+Nether Vortex	AOz4	aran	Cast Range	1	not stored	1000
+Nether Vortex	AOz4	aran	Cast Range	2	not stored	1000
+Nether Vortex	AOz4	aran	Cast Range	3	not stored	1000
+AOz5	AOz5	Slo1	Movement Speed Factor	1	not stored	0.25
+AOz5	AOz5	Slo1	Movement Speed Factor	2	not stored	0.25
+AOz5	AOz5	Slo1	Movement Speed Factor	3	not stored	0.25
+AOz5	AOz5	Slo1	Movement Speed Factor	4	not stored	0.25
+AOz5	AOz5	Slo1	Movement Speed Factor	5	not stored	0.25
+AOz5	AOz5	Slo1	Movement Speed Factor	6	not stored	0.25
+AOz5	AOz5	Slo1	Movement Speed Factor	7	not stored	0.25
+AOz5	AOz5	Slo1	Movement Speed Factor	8	not stored	0.25
+AOz5	AOz5	Slo2	Attack Speed Factor	1	not stored	0
+AOz5	AOz5	Slo2	Attack Speed Factor	2	not stored	0
+AOz5	AOz5	Slo2	Attack Speed Factor	3	not stored	0
+AOz5	AOz5	Slo2	Attack Speed Factor	4	not stored	0
+AOz5	AOz5	Slo2	Attack Speed Factor	5	not stored	0
+AOz5	AOz5	Slo2	Attack Speed Factor	6	not stored	0
+AOz5	AOz5	Slo2	Attack Speed Factor	7	not stored	0
+AOz5	AOz5	Slo2	Attack Speed Factor	8	not stored	0
+AOz5	AOz5	acdn	Cooldown	1	not stored	0
+AOz5	AOz5	acdn	Cooldown	2	not stored	0
+AOz5	AOz5	acdn	Cooldown	3	not stored	0
+AOz5	AOz5	acdn	Cooldown	4	not stored	0
+AOz5	AOz5	acdn	Cooldown	5	not stored	0
+AOz5	AOz5	acdn	Cooldown	6	not stored	0
+AOz5	AOz5	acdn	Cooldown	7	not stored	0
+AOz5	AOz5	acdn	Cooldown	8	not stored	0
+AOz5	AOz5	adur	Duration - Normal	1	not stored	2
+AOz5	AOz5	adur	Duration - Normal	2	not stored	2
+AOz5	AOz5	adur	Duration - Normal	3	not stored	2
+AOz5	AOz5	adur	Duration - Normal	4	not stored	2
+AOz5	AOz5	adur	Duration - Normal	5	not stored	2
+AOz5	AOz5	adur	Duration - Normal	6	not stored	2
+AOz5	AOz5	adur	Duration - Normal	7	not stored	2
+AOz5	AOz5	adur	Duration - Normal	8	not stored	2
+AOz5	AOz5	ahdu	Duration - Hero	1	not stored	2
+AOz5	AOz5	ahdu	Duration - Hero	2	not stored	2
+AOz5	AOz5	ahdu	Duration - Hero	3	not stored	2
+AOz5	AOz5	ahdu	Duration - Hero	4	not stored	2
+AOz5	AOz5	ahdu	Duration - Hero	5	not stored	2
+AOz5	AOz5	ahdu	Duration - Hero	6	not stored	2
+AOz5	AOz5	ahdu	Duration - Hero	7	not stored	2
+AOz5	AOz5	ahdu	Duration - Hero	8	not stored	2
+AOz5	AOz5	amcs	Mana Cost	1	not stored	0
+AOz5	AOz5	amcs	Mana Cost	2	not stored	0
+AOz5	AOz5	amcs	Mana Cost	3	not stored	0
+AOz5	AOz5	amcs	Mana Cost	4	not stored	0
+AOz5	AOz5	amcs	Mana Cost	5	not stored	0
+AOz5	AOz5	amcs	Mana Cost	6	not stored	0
+AOz5	AOz5	amcs	Mana Cost	7	not stored	0
+AOz5	AOz5	amcs	Mana Cost	8	not stored	0
+AOz5	AOz5	aran	Cast Range	1	not stored	1200
+AOz5	AOz5	aran	Cast Range	2	not stored	1200
+AOz5	AOz5	aran	Cast Range	3	not stored	1200
+AOz5	AOz5	aran	Cast Range	4	not stored	1200
+AOz5	AOz5	aran	Cast Range	5	not stored	1200
+AOz5	AOz5	aran	Cast Range	6	not stored	1200
+AOz5	AOz5	aran	Cast Range	7	not stored	1200
+AOz5	AOz5	aran	Cast Range	8	not stored	1200
+AOz7	AOz7	Oae1	Movement Speed Increase (%)	1	not stored	0.1
+AOz7	AOz7	Oae2	Attack Speed Increase (%)	1	not stored	0
+AOz7	AOz7	aare	Area of Effect	1	not stored	0
+AOz7	AOz7	adur	Duration - Normal	1	not stored	0.1
+AOz7	AOz7	ahdu	Duration - Hero	1	not stored	0.1
+APs1	APs1	Ncl1	Follow Through Time	1	not stored	0
+APs1	APs1	Ncl1	Follow Through Time	2	not stored	0
+APs1	APs1	Ncl1	Follow Through Time	3	not stored	0
+APs1	APs1	Ncl1	Follow Through Time	4	not stored	0
+APs1	APs1	Ncl1	Follow Through Time	5	not stored	0
+APs1	APs1	Ncl1	Follow Through Time	6	not stored	0
+APs1	APs1	Ncl2	Target Type	1	not stored	2
+APs1	APs1	Ncl2	Target Type	2	not stored	2
+APs1	APs1	Ncl2	Target Type	3	not stored	2
+APs1	APs1	Ncl2	Target Type	4	not stored	2
+APs1	APs1	Ncl2	Target Type	5	not stored	2
+APs1	APs1	Ncl2	Target Type	6	not stored	2
+APs1	APs1	Ncl3	Options	1	not stored	1
+APs1	APs1	Ncl3	Options	2	not stored	1
+APs1	APs1	Ncl3	Options	3	not stored	1
+APs1	APs1	Ncl3	Options	4	not stored	1
+APs1	APs1	Ncl3	Options	5	not stored	1
+APs1	APs1	Ncl3	Options	6	not stored	1
+APs1	APs1	Ncl4	Art Duration	1	not stored	0
+APs1	APs1	Ncl4	Art Duration	2	not stored	0
+APs1	APs1	Ncl4	Art Duration	3	not stored	0
+APs1	APs1	Ncl4	Art Duration	4	not stored	0
+APs1	APs1	Ncl4	Art Duration	5	not stored	0
+APs1	APs1	Ncl4	Art Duration	6	not stored	0
+APs1	APs1	Ncl5	Disable Other Abilities	1	not stored	0
+APs1	APs1	Ncl5	Disable Other Abilities	2	not stored	0
+APs1	APs1	Ncl5	Disable Other Abilities	3	not stored	0
+APs1	APs1	Ncl5	Disable Other Abilities	4	not stored	0
+APs1	APs1	Ncl5	Disable Other Abilities	5	not stored	0
+APs1	APs1	Ncl5	Disable Other Abilities	6	not stored	0
+APs1	APs1	aare	Area of Effect	1	not stored	250
+APs1	APs1	aare	Area of Effect	2	not stored	250
+APs1	APs1	aare	Area of Effect	3	not stored	250
+APs1	APs1	aare	Area of Effect	4	not stored	250
+APs1	APs1	aare	Area of Effect	5	not stored	250
+APs1	APs1	aare	Area of Effect	6	not stored	250
+APs1	APs1	acdn	Cooldown	1	not stored	12
+APs1	APs1	acdn	Cooldown	2	not stored	12
+APs1	APs1	acdn	Cooldown	3	not stored	12
+APs1	APs1	acdn	Cooldown	4	not stored	12
+APs1	APs1	acdn	Cooldown	5	not stored	12
+APs1	APs1	acdn	Cooldown	6	not stored	12
+APs1	APs1	amcs	Mana Cost	1	not stored	100
+APs1	APs1	amcs	Mana Cost	2	not stored	100
+APs1	APs1	amcs	Mana Cost	3	not stored	100
+APs1	APs1	amcs	Mana Cost	4	not stored	100
+APs1	APs1	amcs	Mana Cost	5	not stored	100
+APs1	APs1	amcs	Mana Cost	6	not stored	100
+APs1	APs1	aran	Cast Range	1	not stored	800
+APs1	APs1	aran	Cast Range	2	not stored	800
+APs1	APs1	aran	Cast Range	3	not stored	800
+APs1	APs1	aran	Cast Range	4	not stored	800
+APs1	APs1	aran	Cast Range	5	not stored	800
+APs1	APs1	aran	Cast Range	6	not stored	800
+APs2	APs2	Slo1	Movement Speed Factor	1	not stored	0.3
+APs2	APs2	Slo2	Attack Speed Factor	1	not stored	0
+APs2	APs2	acdn	Cooldown	1	not stored	0
+APs2	APs2	adur	Duration - Normal	1	not stored	0.75
+APs2	APs2	ahdu	Duration - Hero	1	not stored	0.75
+APs2	APs2	amcs	Mana Cost	1	not stored	0
+APs2	APs2	aran	Cast Range	1	not stored	1200
+Reap	AREA	Wrs1	Damage	5	0	100
+Reap	AREA	Wrs1	Damage	6	0	100
+Reap	AREA	aare	Area of Effect	5	0	350
+Reap	AREA	aare	Area of Effect	6	0	350
+ARES	ARES	Nsi1	Attacks Prevented	6	8	11
+Reposition	AREW	Owk1	Transition Time	5	0	0.6
+Reposition	AREW	Owk1	Transition Time	6	0	0.6
+Reposition	AREW	Owk3	Backstab Damage	2	150	140
+Reposition	AREW	Owk3	Backstab Damage	3	200	180
+Reposition	AREW	Owk3	Backstab Damage	4	250	225
+Reposition	AREW	Owk3	Backstab Damage	5	300	275
+Reposition	AREW	Owk3	Backstab Damage	6	350	325
+Reposition	AREW	adur	Duration - Normal	1	15	14
+Reposition	AREW	adur	Duration - Normal	2	16	14
+Reposition	AREW	adur	Duration - Normal	3	18	15
+Reposition	AREW	adur	Duration - Normal	4	19	15
+Reposition	AREW	adur	Duration - Normal	5	20	16
+Reposition	AREW	adur	Duration - Normal	6	23	17
+Reposition	AREW	ahdu	Duration - Hero	1	15	14
+Reposition	AREW	ahdu	Duration - Hero	2	16	14
+Reposition	AREW	ahdu	Duration - Hero	3	18	15
+Reposition	AREW	ahdu	Duration - Hero	4	19	15
+Reposition	AREW	ahdu	Duration - Hero	5	20	16
+Reposition	AREW	ahdu	Duration - Hero	6	23	17
+ARPA	ARPA	ahdu	Duration - Hero	1	7	5
+ARPA	ARPA	ahdu	Duration - Hero	2	8	6
+ARPA	ARPA	ahdu	Duration - Hero	3	9	7
+ARPA	ARPA	ahdu	Duration - Hero	4	10	8
+ARPA	ARPA	ahdu	Duration - Hero	5	11	9
+ARPA	ARPA	ahdu	Duration - Hero	6	12	10
+Gust	ATOR	Ucs1	Damage	5	0	200
+Gust	ATOR	Ucs1	Damage	6	0	200
+Gust	ATOR	Ucs2	Max Damage	5	0	1000
+Gust	ATOR	Ucs2	Max Damage	6	0	1000
+Gust	ATOR	Ucs4	Final Area	5	0	300
+Gust	ATOR	Ucs4	Final Area	6	0	300
+Gust	ATOR	aare	Area of Effect	5	0	100
+Gust	ATOR	aare	Area of Effect	6	0	100
+ATRA	ATRA	acdn	Cooldown	3	12	11
+ATRA	ATRA	acdn	Cooldown	4	12	11
+ATRS	ATRS	acdn	Cooldown	5	0	6
+ATRS	ATRS	acdn	Cooldown	6	0	6
+ATRS	ATRS	amcs	Mana Cost	5	0	90
+ATRS	ATRS	amcs	Mana Cost	6	0	90
+Psionic Recall	ATfd	Ncl1	Follow Through Time	1	not stored	0
+Psionic Recall	ATfd	Ncl1	Follow Through Time	2	not stored	0
+Psionic Recall	ATfd	Ncl1	Follow Through Time	3	not stored	0
+Psionic Recall	ATfd	Ncl1	Follow Through Time	4	not stored	0
+Psionic Recall	ATfd	Ncl1	Follow Through Time	5	not stored	0
+Psionic Recall	ATfd	Ncl1	Follow Through Time	6	not stored	0
+Psionic Recall	ATfd	Ncl2	Target Type	1	not stored	2
+Psionic Recall	ATfd	Ncl2	Target Type	2	not stored	2
+Psionic Recall	ATfd	Ncl2	Target Type	3	not stored	2
+Psionic Recall	ATfd	Ncl2	Target Type	4	not stored	2
+Psionic Recall	ATfd	Ncl2	Target Type	5	not stored	2
+Psionic Recall	ATfd	Ncl2	Target Type	6	not stored	2
+Psionic Recall	ATfd	Ncl3	Options	1	not stored	3
+Psionic Recall	ATfd	Ncl3	Options	2	not stored	3
+Psionic Recall	ATfd	Ncl3	Options	3	not stored	3
+Psionic Recall	ATfd	Ncl3	Options	4	not stored	3
+Psionic Recall	ATfd	Ncl3	Options	5	not stored	3
+Psionic Recall	ATfd	Ncl3	Options	6	not stored	3
+Psionic Recall	ATfd	Ncl4	Art Duration	1	not stored	0
+Psionic Recall	ATfd	Ncl4	Art Duration	2	not stored	0
+Psionic Recall	ATfd	Ncl4	Art Duration	3	not stored	0
+Psionic Recall	ATfd	Ncl4	Art Duration	4	not stored	0
+Psionic Recall	ATfd	Ncl4	Art Duration	5	not stored	0
+Psionic Recall	ATfd	Ncl4	Art Duration	6	not stored	0
+Psionic Recall	ATfd	Ncl5	Disable Other Abilities	1	not stored	0
+Psionic Recall	ATfd	Ncl5	Disable Other Abilities	2	not stored	0
+Psionic Recall	ATfd	Ncl5	Disable Other Abilities	3	not stored	0
+Psionic Recall	ATfd	Ncl5	Disable Other Abilities	4	not stored	0
+Psionic Recall	ATfd	Ncl5	Disable Other Abilities	5	not stored	0
+Psionic Recall	ATfd	Ncl5	Disable Other Abilities	6	not stored	0
+Psionic Recall	ATfd	aare	Area of Effect	1	not stored	162.5
+Psionic Recall	ATfd	aare	Area of Effect	2	not stored	162.5
+Psionic Recall	ATfd	aare	Area of Effect	3	not stored	162.5
+Psionic Recall	ATfd	aare	Area of Effect	4	not stored	162.5
+Psionic Recall	ATfd	aare	Area of Effect	5	not stored	162.5
+Psionic Recall	ATfd	aare	Area of Effect	6	not stored	162.5
+Psionic Recall	ATfd	acdn	Cooldown	1	not stored	13
+Psionic Recall	ATfd	acdn	Cooldown	2	not stored	12
+Psionic Recall	ATfd	acdn	Cooldown	3	not stored	11
+Psionic Recall	ATfd	acdn	Cooldown	4	not stored	10
+Psionic Recall	ATfd	acdn	Cooldown	5	not stored	9
+Psionic Recall	ATfd	acdn	Cooldown	6	not stored	8
+Psionic Recall	ATfd	amcs	Mana Cost	1	not stored	60
+Psionic Recall	ATfd	amcs	Mana Cost	2	not stored	70
+Psionic Recall	ATfd	amcs	Mana Cost	3	not stored	80
+Psionic Recall	ATfd	amcs	Mana Cost	4	not stored	90
+Psionic Recall	ATfd	amcs	Mana Cost	5	not stored	100
+Psionic Recall	ATfd	amcs	Mana Cost	6	not stored	110
+Psionic Recall	ATfd	aran	Cast Range	1	not stored	1000
+Psionic Recall	ATfd	aran	Cast Range	2	not stored	1000
+Psionic Recall	ATfd	aran	Cast Range	3	not stored	1000
+Psionic Recall	ATfd	aran	Cast Range	4	not stored	1000
+Psionic Recall	ATfd	aran	Cast Range	5	not stored	1000
+Psionic Recall	ATfd	aran	Cast Range	6	not stored	1000
+ATfe	ATfe	acdn	Cooldown	1	not stored	0
+ATgS	ATgS	Htb1	Damage	1	not stored	0
+ATgS	ATgS	Htb1	Damage	2	not stored	0
+ATgS	ATgS	Htb1	Damage	3	not stored	0
+ATgS	ATgS	Htb1	Damage	4	not stored	0
+ATgS	ATgS	Htb1	Damage	5	not stored	0
+ATgS	ATgS	Htb1	Damage	6	not stored	0
+ATgS	ATgS	acdn	Cooldown	1	not stored	0
+ATgS	ATgS	acdn	Cooldown	2	not stored	0
+ATgS	ATgS	acdn	Cooldown	3	not stored	0
+ATgS	ATgS	acdn	Cooldown	4	not stored	0
+ATgS	ATgS	acdn	Cooldown	5	not stored	0
+ATgS	ATgS	acdn	Cooldown	6	not stored	0
+ATgS	ATgS	adur	Duration - Normal	1	not stored	1.2
+ATgS	ATgS	adur	Duration - Normal	2	not stored	1.8
+ATgS	ATgS	adur	Duration - Normal	3	not stored	2.1
+ATgS	ATgS	adur	Duration - Normal	4	not stored	2.4
+ATgS	ATgS	adur	Duration - Normal	5	not stored	2.64
+ATgS	ATgS	adur	Duration - Normal	6	not stored	3
+ATgS	ATgS	ahdu	Duration - Hero	1	not stored	1.2
+ATgS	ATgS	ahdu	Duration - Hero	2	not stored	1.8
+ATgS	ATgS	ahdu	Duration - Hero	3	not stored	2.1
+ATgS	ATgS	ahdu	Duration - Hero	4	not stored	2.4
+ATgS	ATgS	ahdu	Duration - Hero	5	not stored	2.64
+ATgS	ATgS	ahdu	Duration - Hero	6	not stored	3
+ATgS	ATgS	amcs	Mana Cost	1	not stored	0
+ATgS	ATgS	amcs	Mana Cost	2	not stored	0
+ATgS	ATgS	amcs	Mana Cost	3	not stored	0
+ATgS	ATgS	amcs	Mana Cost	4	not stored	0
+ATgS	ATgS	amcs	Mana Cost	5	not stored	0
+ATgS	ATgS	amcs	Mana Cost	6	not stored	0
+ATgS	ATgS	aran	Cast Range	1	not stored	9999
+ATgS	ATgS	aran	Cast Range	2	not stored	9999
+ATgS	ATgS	aran	Cast Range	3	not stored	9999
+ATgS	ATgS	aran	Cast Range	4	not stored	9999
+ATgS	ATgS	aran	Cast Range	5	not stored	9999
+ATgS	ATgS	aran	Cast Range	6	not stored	9999
+Death Pact	AUdp	amcs	Mana Cost	5	0	50
+Death Pact	AUdp	amcs	Mana Cost	6	0	50
+Cold Strike	AUfn	Ufn1	Area of Effect Damage	5	0	150
+Cold Strike	AUfn	Ufn1	Area of Effect Damage	6	0	150
+Cold Strike	AUfn	aare	Area of Effect	5	0	200
+Cold Strike	AUfn	aare	Area of Effect	6	0	200
+AVge	AVge	Ncl1	Follow Through Time	1	not stored	0
+AVge	AVge	Ncl1	Follow Through Time	2	not stored	0
+AVge	AVge	Ncl1	Follow Through Time	3	not stored	0
+AVge	AVge	Ncl1	Follow Through Time	4	not stored	0
+AVge	AVge	Ncl1	Follow Through Time	5	not stored	0
+AVge	AVge	Ncl1	Follow Through Time	6	not stored	0
+AVge	AVge	Ncl2	Target Type	1	not stored	2
+AVge	AVge	Ncl2	Target Type	2	not stored	2
+AVge	AVge	Ncl2	Target Type	3	not stored	2
+AVge	AVge	Ncl2	Target Type	4	not stored	2
+AVge	AVge	Ncl2	Target Type	5	not stored	2
+AVge	AVge	Ncl2	Target Type	6	not stored	2
+AVge	AVge	Ncl3	Options	1	not stored	1
+AVge	AVge	Ncl3	Options	2	not stored	1
+AVge	AVge	Ncl3	Options	3	not stored	1
+AVge	AVge	Ncl3	Options	4	not stored	1
+AVge	AVge	Ncl3	Options	5	not stored	1
+AVge	AVge	Ncl3	Options	6	not stored	1
+AVge	AVge	Ncl4	Art Duration	1	not stored	0
+AVge	AVge	Ncl4	Art Duration	2	not stored	0
+AVge	AVge	Ncl4	Art Duration	3	not stored	0
+AVge	AVge	Ncl4	Art Duration	4	not stored	0
+AVge	AVge	Ncl4	Art Duration	5	not stored	0
+AVge	AVge	Ncl4	Art Duration	6	not stored	0
+AVge	AVge	Ncl5	Disable Other Abilities	1	not stored	0
+AVge	AVge	Ncl5	Disable Other Abilities	2	not stored	0
+AVge	AVge	Ncl5	Disable Other Abilities	3	not stored	0
+AVge	AVge	Ncl5	Disable Other Abilities	4	not stored	0
+AVge	AVge	Ncl5	Disable Other Abilities	5	not stored	0
+AVge	AVge	Ncl5	Disable Other Abilities	6	not stored	0
+AVge	AVge	aare	Area of Effect	1	not stored	300
+AVge	AVge	aare	Area of Effect	2	not stored	300
+AVge	AVge	aare	Area of Effect	3	not stored	300
+AVge	AVge	aare	Area of Effect	4	not stored	300
+AVge	AVge	aare	Area of Effect	5	not stored	300
+AVge	AVge	aare	Area of Effect	6	not stored	300
+AVge	AVge	acdn	Cooldown	1	not stored	22
+AVge	AVge	acdn	Cooldown	2	not stored	21
+AVge	AVge	acdn	Cooldown	3	not stored	20
+AVge	AVge	acdn	Cooldown	4	not stored	19
+AVge	AVge	acdn	Cooldown	5	not stored	18
+AVge	AVge	acdn	Cooldown	6	not stored	17
+AVge	AVge	adur	Duration - Normal	1	not stored	0
+AVge	AVge	adur	Duration - Normal	2	not stored	0
+AVge	AVge	adur	Duration - Normal	3	not stored	0
+AVge	AVge	adur	Duration - Normal	4	not stored	0
+AVge	AVge	adur	Duration - Normal	5	not stored	0
+AVge	AVge	adur	Duration - Normal	6	not stored	0
+AVge	AVge	ahdu	Duration - Hero	1	not stored	0
+AVge	AVge	ahdu	Duration - Hero	2	not stored	0
+AVge	AVge	ahdu	Duration - Hero	3	not stored	0
+AVge	AVge	ahdu	Duration - Hero	4	not stored	0
+AVge	AVge	ahdu	Duration - Hero	5	not stored	0
+AVge	AVge	ahdu	Duration - Hero	6	not stored	0
+AVge	AVge	amcs	Mana Cost	1	not stored	80
+AVge	AVge	amcs	Mana Cost	2	not stored	85
+AVge	AVge	amcs	Mana Cost	3	not stored	90
+AVge	AVge	amcs	Mana Cost	4	not stored	95
+AVge	AVge	amcs	Mana Cost	5	not stored	100
+AVge	AVge	amcs	Mana Cost	6	not stored	110
+AVge	AVge	aran	Cast Range	1	not stored	1100
+AVge	AVge	aran	Cast Range	2	not stored	1100
+AVge	AVge	aran	Cast Range	3	not stored	1100
+AVge	AVge	aran	Cast Range	4	not stored	1100
+AVge	AVge	aran	Cast Range	5	not stored	1100
+AVge	AVge	aran	Cast Range	6	not stored	1100
+AVgp	AVgp	Iagi	Agility Bonus	1	not stored	0
+AVgp	AVgp	Iint	Intelligence Bonus	1	not stored	0
+AVgp	AVgp	Istr	Strength Bonus	1	not stored	0
+AVgq	AVgq	Ncl1	Follow Through Time	1	not stored	0
+AVgq	AVgq	Ncl1	Follow Through Time	2	not stored	0
+AVgq	AVgq	Ncl1	Follow Through Time	3	not stored	0
+AVgq	AVgq	Ncl1	Follow Through Time	4	not stored	0
+AVgq	AVgq	Ncl1	Follow Through Time	5	not stored	0
+AVgq	AVgq	Ncl1	Follow Through Time	6	not stored	0
+AVgq	AVgq	Ncl2	Target Type	1	not stored	1
+AVgq	AVgq	Ncl2	Target Type	2	not stored	1
+AVgq	AVgq	Ncl2	Target Type	3	not stored	1
+AVgq	AVgq	Ncl2	Target Type	4	not stored	1
+AVgq	AVgq	Ncl2	Target Type	5	not stored	1
+AVgq	AVgq	Ncl2	Target Type	6	not stored	1
+AVgq	AVgq	Ncl3	Options	1	not stored	1
+AVgq	AVgq	Ncl3	Options	2	not stored	1
+AVgq	AVgq	Ncl3	Options	3	not stored	1
+AVgq	AVgq	Ncl3	Options	4	not stored	1
+AVgq	AVgq	Ncl3	Options	5	not stored	1
+AVgq	AVgq	Ncl3	Options	6	not stored	1
+AVgq	AVgq	Ncl4	Art Duration	1	not stored	0
+AVgq	AVgq	Ncl4	Art Duration	2	not stored	0
+AVgq	AVgq	Ncl4	Art Duration	3	not stored	0
+AVgq	AVgq	Ncl4	Art Duration	4	not stored	0
+AVgq	AVgq	Ncl4	Art Duration	5	not stored	0
+AVgq	AVgq	Ncl4	Art Duration	6	not stored	0
+AVgq	AVgq	Ncl5	Disable Other Abilities	1	not stored	0
+AVgq	AVgq	Ncl5	Disable Other Abilities	2	not stored	0
+AVgq	AVgq	Ncl5	Disable Other Abilities	3	not stored	0
+AVgq	AVgq	Ncl5	Disable Other Abilities	4	not stored	0
+AVgq	AVgq	Ncl5	Disable Other Abilities	5	not stored	0
+AVgq	AVgq	Ncl5	Disable Other Abilities	6	not stored	0
+AVgq	AVgq	aare	Area of Effect	1	not stored	0
+AVgq	AVgq	aare	Area of Effect	2	not stored	0
+AVgq	AVgq	aare	Area of Effect	3	not stored	0
+AVgq	AVgq	aare	Area of Effect	4	not stored	0
+AVgq	AVgq	aare	Area of Effect	5	not stored	0
+AVgq	AVgq	aare	Area of Effect	6	not stored	0
+AVgq	AVgq	acdn	Cooldown	1	not stored	7
+AVgq	AVgq	acdn	Cooldown	2	not stored	7
+AVgq	AVgq	acdn	Cooldown	3	not stored	6.5
+AVgq	AVgq	acdn	Cooldown	4	not stored	6
+AVgq	AVgq	acdn	Cooldown	5	not stored	5.5
+AVgq	AVgq	acdn	Cooldown	6	not stored	5
+AVgq	AVgq	adur	Duration - Normal	1	not stored	0
+AVgq	AVgq	adur	Duration - Normal	2	not stored	0
+AVgq	AVgq	adur	Duration - Normal	3	not stored	0
+AVgq	AVgq	adur	Duration - Normal	4	not stored	0
+AVgq	AVgq	adur	Duration - Normal	5	not stored	0
+AVgq	AVgq	adur	Duration - Normal	6	not stored	0
+AVgq	AVgq	ahdu	Duration - Hero	1	not stored	0
+AVgq	AVgq	ahdu	Duration - Hero	2	not stored	0
+AVgq	AVgq	ahdu	Duration - Hero	3	not stored	0
+AVgq	AVgq	ahdu	Duration - Hero	4	not stored	0
+AVgq	AVgq	ahdu	Duration - Hero	5	not stored	0
+AVgq	AVgq	ahdu	Duration - Hero	6	not stored	0
+AVgq	AVgq	amcs	Mana Cost	1	not stored	60
+AVgq	AVgq	amcs	Mana Cost	2	not stored	65
+AVgq	AVgq	amcs	Mana Cost	3	not stored	70
+AVgq	AVgq	amcs	Mana Cost	4	not stored	75
+AVgq	AVgq	amcs	Mana Cost	5	not stored	80
+AVgq	AVgq	amcs	Mana Cost	6	not stored	90
+AVgq	AVgq	aran	Cast Range	1	not stored	900
+AVgq	AVgq	aran	Cast Range	2	not stored	900
+AVgq	AVgq	aran	Cast Range	3	not stored	900
+AVgq	AVgq	aran	Cast Range	4	not stored	900
+AVgq	AVgq	aran	Cast Range	5	not stored	900
+AVgq	AVgq	aran	Cast Range	6	not stored	900
+AVgr	AVgr	Ncl1	Follow Through Time	1	not stored	0
+AVgr	AVgr	Ncl1	Follow Through Time	2	not stored	0
+AVgr	AVgr	Ncl1	Follow Through Time	3	not stored	0
+AVgr	AVgr	Ncl2	Target Type	1	not stored	1
+AVgr	AVgr	Ncl2	Target Type	2	not stored	1
+AVgr	AVgr	Ncl2	Target Type	3	not stored	1
+AVgr	AVgr	Ncl3	Options	1	not stored	1
+AVgr	AVgr	Ncl3	Options	2	not stored	1
+AVgr	AVgr	Ncl3	Options	3	not stored	1
+AVgr	AVgr	Ncl4	Art Duration	1	not stored	0
+AVgr	AVgr	Ncl4	Art Duration	2	not stored	0
+AVgr	AVgr	Ncl4	Art Duration	3	not stored	0
+AVgr	AVgr	Ncl5	Disable Other Abilities	1	not stored	0
+AVgr	AVgr	Ncl5	Disable Other Abilities	2	not stored	0
+AVgr	AVgr	Ncl5	Disable Other Abilities	3	not stored	0
+AVgr	AVgr	aare	Area of Effect	1	not stored	0
+AVgr	AVgr	aare	Area of Effect	2	not stored	0
+AVgr	AVgr	aare	Area of Effect	3	not stored	0
+AVgr	AVgr	acdn	Cooldown	1	not stored	100
+AVgr	AVgr	acdn	Cooldown	2	not stored	85
+AVgr	AVgr	acdn	Cooldown	3	not stored	70
+AVgr	AVgr	adur	Duration - Normal	1	not stored	0
+AVgr	AVgr	adur	Duration - Normal	2	not stored	0
+AVgr	AVgr	adur	Duration - Normal	3	not stored	0
+AVgr	AVgr	ahdu	Duration - Hero	1	not stored	0
+AVgr	AVgr	ahdu	Duration - Hero	2	not stored	0
+AVgr	AVgr	ahdu	Duration - Hero	3	not stored	0
+AVgr	AVgr	amcs	Mana Cost	1	not stored	150
+AVgr	AVgr	amcs	Mana Cost	2	not stored	200
+AVgr	AVgr	amcs	Mana Cost	3	not stored	250
+AVgr	AVgr	aran	Cast Range	1	not stored	850
+AVgr	AVgr	aran	Cast Range	2	not stored	850
+AVgr	AVgr	aran	Cast Range	3	not stored	850
+AVgs	AVgs	Htb1	Damage	1	not stored	0
+AVgs	AVgs	Htb1	Damage	2	not stored	0
+AVgs	AVgs	Htb1	Damage	3	not stored	0
+AVgs	AVgs	Htb1	Damage	4	not stored	0
+AVgs	AVgs	Htb1	Damage	5	not stored	0
+AVgs	AVgs	Htb1	Damage	6	not stored	0
+AVgs	AVgs	acdn	Cooldown	1	not stored	0
+AVgs	AVgs	acdn	Cooldown	2	not stored	0
+AVgs	AVgs	acdn	Cooldown	3	not stored	0
+AVgs	AVgs	acdn	Cooldown	4	not stored	0
+AVgs	AVgs	acdn	Cooldown	5	not stored	0
+AVgs	AVgs	acdn	Cooldown	6	not stored	0
+AVgs	AVgs	adur	Duration - Normal	1	not stored	1.5
+AVgs	AVgs	adur	Duration - Normal	2	not stored	1.75
+AVgs	AVgs	adur	Duration - Normal	3	not stored	2
+AVgs	AVgs	adur	Duration - Normal	4	not stored	2.25
+AVgs	AVgs	adur	Duration - Normal	5	not stored	2.5
+AVgs	AVgs	adur	Duration - Normal	6	not stored	2.75
+AVgs	AVgs	ahdu	Duration - Hero	1	not stored	1.5
+AVgs	AVgs	ahdu	Duration - Hero	2	not stored	1.75
+AVgs	AVgs	ahdu	Duration - Hero	3	not stored	2
+AVgs	AVgs	ahdu	Duration - Hero	4	not stored	2.25
+AVgs	AVgs	ahdu	Duration - Hero	5	not stored	2.5
+AVgs	AVgs	ahdu	Duration - Hero	6	not stored	2.75
+AVgs	AVgs	amcs	Mana Cost	1	not stored	0
+AVgs	AVgs	amcs	Mana Cost	2	not stored	0
+AVgs	AVgs	amcs	Mana Cost	3	not stored	0
+AVgs	AVgs	amcs	Mana Cost	4	not stored	0
+AVgs	AVgs	amcs	Mana Cost	5	not stored	0
+AVgs	AVgs	amcs	Mana Cost	6	not stored	0
+AVgs	AVgs	aran	Cast Range	1	not stored	1200
+AVgs	AVgs	aran	Cast Range	2	not stored	1200
+AVgs	AVgs	aran	Cast Range	3	not stored	1200
+AVgs	AVgs	aran	Cast Range	4	not stored	1200
+AVgs	AVgs	aran	Cast Range	5	not stored	1200
+AVgs	AVgs	aran	Cast Range	6	not stored	1200
+AVgw	AVgw	Ncl1	Follow Through Time	1	not stored	0
+AVgw	AVgw	Ncl1	Follow Through Time	2	not stored	0
+AVgw	AVgw	Ncl1	Follow Through Time	3	not stored	0
+AVgw	AVgw	Ncl1	Follow Through Time	4	not stored	0
+AVgw	AVgw	Ncl1	Follow Through Time	5	not stored	0
+AVgw	AVgw	Ncl1	Follow Through Time	6	not stored	0
+AVgw	AVgw	Ncl2	Target Type	1	not stored	2
+AVgw	AVgw	Ncl2	Target Type	2	not stored	2
+AVgw	AVgw	Ncl2	Target Type	3	not stored	2
+AVgw	AVgw	Ncl2	Target Type	4	not stored	2
+AVgw	AVgw	Ncl2	Target Type	5	not stored	2
+AVgw	AVgw	Ncl2	Target Type	6	not stored	2
+AVgw	AVgw	Ncl3	Options	1	not stored	1
+AVgw	AVgw	Ncl3	Options	2	not stored	1
+AVgw	AVgw	Ncl3	Options	3	not stored	1
+AVgw	AVgw	Ncl3	Options	4	not stored	1
+AVgw	AVgw	Ncl3	Options	5	not stored	1
+AVgw	AVgw	Ncl3	Options	6	not stored	1
+AVgw	AVgw	Ncl4	Art Duration	1	not stored	0
+AVgw	AVgw	Ncl4	Art Duration	2	not stored	0
+AVgw	AVgw	Ncl4	Art Duration	3	not stored	0
+AVgw	AVgw	Ncl4	Art Duration	4	not stored	0
+AVgw	AVgw	Ncl4	Art Duration	5	not stored	0
+AVgw	AVgw	Ncl4	Art Duration	6	not stored	0
+AVgw	AVgw	Ncl5	Disable Other Abilities	1	not stored	0
+AVgw	AVgw	Ncl5	Disable Other Abilities	2	not stored	0
+AVgw	AVgw	Ncl5	Disable Other Abilities	3	not stored	0
+AVgw	AVgw	Ncl5	Disable Other Abilities	4	not stored	0
+AVgw	AVgw	Ncl5	Disable Other Abilities	5	not stored	0
+AVgw	AVgw	Ncl5	Disable Other Abilities	6	not stored	0
+AVgw	AVgw	aare	Area of Effect	1	not stored	225
+AVgw	AVgw	aare	Area of Effect	2	not stored	225
+AVgw	AVgw	aare	Area of Effect	3	not stored	225
+AVgw	AVgw	aare	Area of Effect	4	not stored	225
+AVgw	AVgw	aare	Area of Effect	5	not stored	225
+AVgw	AVgw	aare	Area of Effect	6	not stored	225
+AVgw	AVgw	acdn	Cooldown	1	not stored	12
+AVgw	AVgw	acdn	Cooldown	2	not stored	12
+AVgw	AVgw	acdn	Cooldown	3	not stored	11.5
+AVgw	AVgw	acdn	Cooldown	4	not stored	11
+AVgw	AVgw	acdn	Cooldown	5	not stored	10.5
+AVgw	AVgw	acdn	Cooldown	6	not stored	10
+AVgw	AVgw	adur	Duration - Normal	1	not stored	0
+AVgw	AVgw	adur	Duration - Normal	2	not stored	0
+AVgw	AVgw	adur	Duration - Normal	3	not stored	0
+AVgw	AVgw	adur	Duration - Normal	4	not stored	0
+AVgw	AVgw	adur	Duration - Normal	5	not stored	0
+AVgw	AVgw	adur	Duration - Normal	6	not stored	0
+AVgw	AVgw	ahdu	Duration - Hero	1	not stored	0
+AVgw	AVgw	ahdu	Duration - Hero	2	not stored	0
+AVgw	AVgw	ahdu	Duration - Hero	3	not stored	0
+AVgw	AVgw	ahdu	Duration - Hero	4	not stored	0
+AVgw	AVgw	ahdu	Duration - Hero	5	not stored	0
+AVgw	AVgw	ahdu	Duration - Hero	6	not stored	0
+AVgw	AVgw	amcs	Mana Cost	1	not stored	80
+AVgw	AVgw	amcs	Mana Cost	2	not stored	90
+AVgw	AVgw	amcs	Mana Cost	3	not stored	100
+AVgw	AVgw	amcs	Mana Cost	4	not stored	110
+AVgw	AVgw	amcs	Mana Cost	5	not stored	125
+AVgw	AVgw	amcs	Mana Cost	6	not stored	140
+AVgw	AVgw	aran	Cast Range	1	not stored	1100
+AVgw	AVgw	aran	Cast Range	2	not stored	1100
+AVgw	AVgw	aran	Cast Range	3	not stored	1100
+AVgw	AVgw	aran	Cast Range	4	not stored	1100
+AVgw	AVgw	aran	Cast Range	5	not stored	1100
+AVgw	AVgw	aran	Cast Range	6	not stored	1100
+AWcS	AWcS	Htb1	Damage	1	not stored	0
+AWcS	AWcS	Htb1	Damage	2	not stored	0
+AWcS	AWcS	Htb1	Damage	3	not stored	0
+AWcS	AWcS	Htb1	Damage	4	not stored	0
+AWcS	AWcS	Htb1	Damage	5	not stored	0
+AWcS	AWcS	Htb1	Damage	6	not stored	0
+AWcS	AWcS	acdn	Cooldown	1	not stored	0
+AWcS	AWcS	acdn	Cooldown	2	not stored	0
+AWcS	AWcS	acdn	Cooldown	3	not stored	0
+AWcS	AWcS	acdn	Cooldown	4	not stored	0
+AWcS	AWcS	acdn	Cooldown	5	not stored	0
+AWcS	AWcS	acdn	Cooldown	6	not stored	0
+AWcS	AWcS	adur	Duration - Normal	1	not stored	0.75
+AWcS	AWcS	adur	Duration - Normal	2	not stored	1
+AWcS	AWcS	adur	Duration - Normal	3	not stored	1.25
+AWcS	AWcS	adur	Duration - Normal	4	not stored	1.5
+AWcS	AWcS	adur	Duration - Normal	5	not stored	1.75
+AWcS	AWcS	adur	Duration - Normal	6	not stored	2
+AWcS	AWcS	ahdu	Duration - Hero	1	not stored	0.75
+AWcS	AWcS	ahdu	Duration - Hero	2	not stored	1
+AWcS	AWcS	ahdu	Duration - Hero	3	not stored	1.25
+AWcS	AWcS	ahdu	Duration - Hero	4	not stored	1.5
+AWcS	AWcS	ahdu	Duration - Hero	5	not stored	1.75
+AWcS	AWcS	ahdu	Duration - Hero	6	not stored	2
+AWcS	AWcS	amcs	Mana Cost	1	not stored	0
+AWcS	AWcS	amcs	Mana Cost	2	not stored	0
+AWcS	AWcS	amcs	Mana Cost	3	not stored	0
+AWcS	AWcS	amcs	Mana Cost	4	not stored	0
+AWcS	AWcS	amcs	Mana Cost	5	not stored	0
+AWcS	AWcS	amcs	Mana Cost	6	not stored	0
+AWcS	AWcS	aran	Cast Range	1	not stored	9999
+AWcS	AWcS	aran	Cast Range	2	not stored	9999
+AWcS	AWcS	aran	Cast Range	3	not stored	9999
+AWcS	AWcS	aran	Cast Range	4	not stored	9999
+AWcS	AWcS	aran	Cast Range	5	not stored	9999
+AWcS	AWcS	aran	Cast Range	6	not stored	9999
+AXMh	AXMh	Ssk1	Chance to Reduce Damage (%)	1	not stored	100
+AXMh	AXMh	Ssk1	Chance to Reduce Damage (%)	2	not stored	100
+AXMh	AXMh	Ssk1	Chance to Reduce Damage (%)	3	not stored	100
+AXMh	AXMh	Ssk1	Chance to Reduce Damage (%)	4	not stored	100
+AXMh	AXMh	Ssk1	Chance to Reduce Damage (%)	5	not stored	100
+AXMh	AXMh	Ssk1	Chance to Reduce Damage (%)	6	not stored	100
+AXMh	AXMh	Ssk1	Chance to Reduce Damage (%)	7	not stored	100
+AXMh	AXMh	Ssk2	Minimum Damage	1	not stored	3
+AXMh	AXMh	Ssk2	Minimum Damage	2	not stored	3
+AXMh	AXMh	Ssk2	Minimum Damage	3	not stored	3
+AXMh	AXMh	Ssk2	Minimum Damage	4	not stored	3
+AXMh	AXMh	Ssk2	Minimum Damage	5	not stored	3
+AXMh	AXMh	Ssk2	Minimum Damage	6	not stored	3
+AXMh	AXMh	Ssk2	Minimum Damage	7	not stored	3
+AXMh	AXMh	Ssk3	Ignored Damage	1	not stored	8
+AXMh	AXMh	Ssk3	Ignored Damage	2	not stored	10
+AXMh	AXMh	Ssk3	Ignored Damage	3	not stored	12
+AXMh	AXMh	Ssk3	Ignored Damage	4	not stored	14
+AXMh	AXMh	Ssk3	Ignored Damage	5	not stored	16
+AXMh	AXMh	Ssk3	Ignored Damage	6	not stored	18
+AXMh	AXMh	Ssk3	Ignored Damage	7	not stored	20
+AXMh	AXMh	Ssk4	Include Ranged Damage	1	not stored	1
+AXMh	AXMh	Ssk4	Include Ranged Damage	2	not stored	1
+AXMh	AXMh	Ssk4	Include Ranged Damage	3	not stored	1
+AXMh	AXMh	Ssk4	Include Ranged Damage	4	not stored	1
+AXMh	AXMh	Ssk4	Include Ranged Damage	5	not stored	1
+AXMh	AXMh	Ssk4	Include Ranged Damage	6	not stored	1
+AXMh	AXMh	Ssk4	Include Ranged Damage	7	not stored	1
+AXMh	AXMh	Ssk5	Include Melee Damage	1	not stored	1
+AXMh	AXMh	Ssk5	Include Melee Damage	2	not stored	1
+AXMh	AXMh	Ssk5	Include Melee Damage	3	not stored	1
+AXMh	AXMh	Ssk5	Include Melee Damage	4	not stored	1
+AXMh	AXMh	Ssk5	Include Melee Damage	5	not stored	1
+AXMh	AXMh	Ssk5	Include Melee Damage	6	not stored	1
+AXMh	AXMh	Ssk5	Include Melee Damage	7	not stored	1
+AXMm	AXMm	isr2	Damage Reduction	1	not stored	0
+AXMm	AXMm	isr2	Damage Reduction	2	not stored	0.05
+AXMm	AXMm	isr2	Damage Reduction	3	not stored	0.1
+AXMm	AXMm	isr2	Damage Reduction	4	not stored	0.15
+AXMm	AXMm	isr2	Damage Reduction	5	not stored	0.2
+AXMm	AXMm	isr2	Damage Reduction	6	not stored	0.25
+AXMm	AXMm	isr2	Damage Reduction	7	not stored	0.3
+AXSp	AXSp	Isx1	Attack Speed Increase	1	not stored	0.5
+AXSt	AXSt	Eev1	Chance to Evade	1	not stored	0.1
+AXT0	AXT0	Ncl1	Follow Through Time	1	not stored	0
+AXT0	AXT0	Ncl2	Target Type	1	not stored	0
+AXT0	AXT0	Ncl3	Options	1	not stored	2
+AXT0	AXT0	Ncl4	Art Duration	1	not stored	0
+AXT0	AXT0	Ncl5	Disable Other Abilities	1	not stored	0
+AXT0	AXT0	acdn	Cooldown	1	not stored	60
+AXT0	AXT0	amcs	Mana Cost	1	not stored	0
+AXT1	AXT1	Ncl1	Follow Through Time	1	not stored	0
+AXT1	AXT1	Ncl2	Target Type	1	not stored	0
+AXT1	AXT1	Ncl3	Options	1	not stored	2
+AXT1	AXT1	Ncl4	Art Duration	1	not stored	0
+AXT1	AXT1	Ncl5	Disable Other Abilities	1	not stored	0
+AXT1	AXT1	acdn	Cooldown	1	not stored	60
+AXT1	AXT1	amcs	Mana Cost	1	not stored	0
+AXT2	AXT2	Ncl1	Follow Through Time	1	not stored	0
+AXT2	AXT2	Ncl2	Target Type	1	not stored	0
+AXT2	AXT2	Ncl3	Options	1	not stored	2
+AXT2	AXT2	Ncl4	Art Duration	1	not stored	0
+AXT2	AXT2	Ncl5	Disable Other Abilities	1	not stored	0
+AXT2	AXT2	acdn	Cooldown	1	not stored	60
+AXT2	AXT2	amcs	Mana Cost	1	not stored	0
+AXT3	AXT3	Ncl1	Follow Through Time	1	not stored	0
+AXT3	AXT3	Ncl2	Target Type	1	not stored	0
+AXT3	AXT3	Ncl3	Options	1	not stored	2
+AXT3	AXT3	Ncl4	Art Duration	1	not stored	0
+AXT3	AXT3	Ncl5	Disable Other Abilities	1	not stored	0
+AXT3	AXT3	acdn	Cooldown	1	not stored	60
+AXT3	AXT3	amcs	Mana Cost	1	not stored	0
+AXT4	AXT4	Ncl1	Follow Through Time	1	not stored	0
+AXT4	AXT4	Ncl2	Target Type	1	not stored	0
+AXT4	AXT4	Ncl3	Options	1	not stored	2
+AXT4	AXT4	Ncl4	Art Duration	1	not stored	0
+AXT4	AXT4	Ncl5	Disable Other Abilities	1	not stored	0
+AXT4	AXT4	acdn	Cooldown	1	not stored	60
+AXT4	AXT4	amcs	Mana Cost	1	not stored	0
+Guardian Shield	AZd1	Ncl1	Follow Through Time	1	not stored	0
+Guardian Shield	AZd1	Ncl1	Follow Through Time	2	not stored	0
+Guardian Shield	AZd1	Ncl1	Follow Through Time	3	not stored	0
+Guardian Shield	AZd1	Ncl2	Target Type	1	not stored	0
+Guardian Shield	AZd1	Ncl2	Target Type	2	not stored	0
+Guardian Shield	AZd1	Ncl2	Target Type	3	not stored	0
+Guardian Shield	AZd1	Ncl3	Options	1	not stored	1
+Guardian Shield	AZd1	Ncl3	Options	2	not stored	1
+Guardian Shield	AZd1	Ncl3	Options	3	not stored	1
+Guardian Shield	AZd1	Ncl4	Art Duration	1	not stored	0
+Guardian Shield	AZd1	Ncl4	Art Duration	2	not stored	0
+Guardian Shield	AZd1	Ncl4	Art Duration	3	not stored	0
+Guardian Shield	AZd1	Ncl5	Disable Other Abilities	1	not stored	0
+Guardian Shield	AZd1	Ncl5	Disable Other Abilities	2	not stored	0
+Guardian Shield	AZd1	Ncl5	Disable Other Abilities	3	not stored	0
+Guardian Shield	AZd1	aare	Area of Effect	1	not stored	600
+Guardian Shield	AZd1	aare	Area of Effect	2	not stored	600
+Guardian Shield	AZd1	aare	Area of Effect	3	not stored	600
+Guardian Shield	AZd1	acdn	Cooldown	1	not stored	160
+Guardian Shield	AZd1	acdn	Cooldown	2	not stored	160
+Guardian Shield	AZd1	acdn	Cooldown	3	not stored	160
+Guardian Shield	AZd1	amcs	Mana Cost	1	not stored	0
+Guardian Shield	AZd1	amcs	Mana Cost	2	not stored	0
+Guardian Shield	AZd1	amcs	Mana Cost	3	not stored	0
+Guardian Shield	AZd1	aran	Cast Range	1	not stored	0
+Guardian Shield	AZd1	aran	Cast Range	2	not stored	0
+Guardian Shield	AZd1	aran	Cast Range	3	not stored	0
+AZd2	AZd2	Slo1	Movement Speed Factor	1	not stored	0.6
+AZd2	AZd2	Slo2	Attack Speed Factor	1	not stored	0
+AZd2	AZd2	aare	Area of Effect	1	not stored	600
+AZd2	AZd2	adur	Duration - Normal	1	not stored	0.1
+AZd2	AZd2	ahdu	Duration - Hero	1	not stored	0.1
+Abur	Abur	acdn	Cooldown	1	7	6
+Abur	Abur	adur	Duration - Normal	1	0.6	0.5
+Firebolt	Ad5f	Htb1	Damage	1	not stored	125
+Firebolt	Ad5f	Htb1	Damage	2	not stored	175
+Firebolt	Ad5f	Htb1	Damage	3	not stored	225
+Firebolt	Ad5f	Htb1	Damage	4	not stored	285
+Firebolt	Ad5f	Htb1	Damage	5	not stored	350
+Firebolt	Ad5f	Htb1	Damage	6	not stored	600
+Firebolt	Ad5f	acdn	Cooldown	1	not stored	9
+Firebolt	Ad5f	acdn	Cooldown	2	not stored	9.5
+Firebolt	Ad5f	acdn	Cooldown	3	not stored	10
+Firebolt	Ad5f	acdn	Cooldown	4	not stored	10.5
+Firebolt	Ad5f	acdn	Cooldown	5	not stored	11
+Firebolt	Ad5f	acdn	Cooldown	6	not stored	11
+Firebolt	Ad5f	adur	Duration - Normal	1	not stored	4
+Firebolt	Ad5f	adur	Duration - Normal	2	not stored	5
+Firebolt	Ad5f	adur	Duration - Normal	3	not stored	6
+Firebolt	Ad5f	adur	Duration - Normal	4	not stored	7
+Firebolt	Ad5f	adur	Duration - Normal	5	not stored	8
+Firebolt	Ad5f	adur	Duration - Normal	6	not stored	15
+Firebolt	Ad5f	ahdu	Duration - Hero	2	not stored	2.25
+Firebolt	Ad5f	ahdu	Duration - Hero	3	not stored	2.5
+Firebolt	Ad5f	ahdu	Duration - Hero	4	not stored	2.75
+Firebolt	Ad5f	ahdu	Duration - Hero	5	not stored	3
+Firebolt	Ad5f	ahdu	Duration - Hero	6	not stored	3.5
+Firebolt	Ad5f	amcs	Mana Cost	5	not stored	75
+Firebolt	Ad5f	amcs	Mana Cost	6	not stored	85
+Firebolt	Ad5f	aran	Cast Range	1	not stored	750
+Firebolt	Ad5f	aran	Cast Range	2	not stored	775
+Firebolt	Ad5f	aran	Cast Range	3	not stored	775
+Firebolt	Ad5f	aran	Cast Range	5	not stored	825
+Firebolt	Ad5f	aran	Cast Range	6	not stored	850
+Advm	Advm	aran	Cast Range	1	800	600
+Advm	Advm	dvm3	Life Per Buff	1	20	0
+Summon Bear	Af5b	Hwe2	Summoned Unit Count	2	not stored	2
+Summon Bear	Af5b	Hwe2	Summoned Unit Count	3	not stored	2
+Summon Bear	Af5b	Hwe2	Summoned Unit Count	4	not stored	2
+Summon Bear	Af5b	Hwe2	Summoned Unit Count	5	not stored	3
+Summon Bear	Af5b	Hwe2	Summoned Unit Count	6	not stored	2
+Summon Bear	Af5b	aare	Area of Effect	5	not stored	200
+Summon Bear	Af5b	aare	Area of Effect	6	not stored	200
+Summon Bear	Af5b	acdn	Cooldown	1	not stored	30
+Summon Bear	Af5b	acdn	Cooldown	2	not stored	45
+Summon Bear	Af5b	acdn	Cooldown	3	not stored	45
+Summon Bear	Af5b	acdn	Cooldown	4	not stored	45
+Summon Bear	Af5b	acdn	Cooldown	5	not stored	45
+Summon Bear	Af5b	acdn	Cooldown	6	not stored	45
+Summon Bear	Af5b	adur	Duration - Normal	5	not stored	70
+Summon Bear	Af5b	adur	Duration - Normal	6	not stored	70
+Summon Bear	Af5b	ahdu	Duration - Hero	5	not stored	70
+Summon Bear	Af5b	ahdu	Duration - Hero	6	not stored	70
+Summon Bear	Af5b	amcs	Mana Cost	5	not stored	150
+Summon Bear	Af5b	amcs	Mana Cost	6	not stored	200
+Howl of Terror	Agh4	Roa1	Damage Increase (%)	1	not stored	0.15
+Howl of Terror	Agh4	Roa1	Damage Increase (%)	2	not stored	0.2
+Howl of Terror	Agh4	Roa1	Damage Increase (%)	3	not stored	0.3
+Howl of Terror	Agh4	Roa1	Damage Increase (%)	4	not stored	0.4
+Howl of Terror	Agh4	Roa1	Damage Increase (%)	5	not stored	0.45
+Howl of Terror	Agh4	Roa1	Damage Increase (%)	6	not stored	0.5
+Howl of Terror	Agh4	Roa2	Defense Increase	1	not stored	2
+Howl of Terror	Agh4	Roa2	Defense Increase	2	not stored	3
+Howl of Terror	Agh4	Roa2	Defense Increase	3	not stored	4
+Howl of Terror	Agh4	Roa2	Defense Increase	4	not stored	6
+Howl of Terror	Agh4	Roa2	Defense Increase	5	not stored	8
+Howl of Terror	Agh4	Roa2	Defense Increase	6	not stored	10
+Howl of Terror	Agh4	aare	Area of Effect	1	not stored	600
+Howl of Terror	Agh4	aare	Area of Effect	2	not stored	700
+Howl of Terror	Agh4	aare	Area of Effect	3	not stored	900
+Howl of Terror	Agh4	aare	Area of Effect	4	not stored	900
+Howl of Terror	Agh4	aare	Area of Effect	5	not stored	950
+Howl of Terror	Agh4	aare	Area of Effect	6	not stored	1000
+Howl of Terror	Agh4	acdn	Cooldown	1	not stored	10
+Howl of Terror	Agh4	acdn	Cooldown	2	not stored	10
+Howl of Terror	Agh4	acdn	Cooldown	3	not stored	11
+Howl of Terror	Agh4	acdn	Cooldown	4	not stored	11
+Howl of Terror	Agh4	acdn	Cooldown	5	not stored	11
+Howl of Terror	Agh4	acdn	Cooldown	6	not stored	11
+Howl of Terror	Agh4	adur	Duration - Normal	1	not stored	7
+Howl of Terror	Agh4	adur	Duration - Normal	2	not stored	7
+Howl of Terror	Agh4	adur	Duration - Normal	3	not stored	7
+Howl of Terror	Agh4	adur	Duration - Normal	4	not stored	7
+Howl of Terror	Agh4	adur	Duration - Normal	5	not stored	7
+Howl of Terror	Agh4	adur	Duration - Normal	6	not stored	7
+Howl of Terror	Agh4	ahdu	Duration - Hero	1	not stored	7
+Howl of Terror	Agh4	ahdu	Duration - Hero	2	not stored	7
+Howl of Terror	Agh4	ahdu	Duration - Hero	3	not stored	7
+Howl of Terror	Agh4	ahdu	Duration - Hero	4	not stored	7
+Howl of Terror	Agh4	ahdu	Duration - Hero	5	not stored	7
+Howl of Terror	Agh4	ahdu	Duration - Hero	6	not stored	7
+Howl of Terror	Agh4	amcs	Mana Cost	1	not stored	50
+Howl of Terror	Agh4	amcs	Mana Cost	2	not stored	60
+Howl of Terror	Agh4	amcs	Mana Cost	3	not stored	70
+Howl of Terror	Agh4	amcs	Mana Cost	4	not stored	80
+Howl of Terror	Agh4	amcs	Mana Cost	5	not stored	90
+Howl of Terror	Agh4	amcs	Mana Cost	6	not stored	100
+Ah71	Ah71	Oar1	Amount of Hit Points Regenerated	1	not stored	0.01
+Ah71	Ah71	Oar2	Percentage	1	not stored	1
+Ah71	Ah71	aare	Area of Effect	1	not stored	500
+Ah72	Ah72	Oar1	Amount of Hit Points Regenerated	1	not stored	0.015
+Ah72	Ah72	Oar2	Percentage	1	not stored	1
+Ah72	Ah72	aare	Area of Effect	1	not stored	500
+Ah73	Ah73	Oar1	Amount of Hit Points Regenerated	1	not stored	0.03
+Ah73	Ah73	Oar2	Percentage	1	not stored	1
+Ah73	Ah73	aare	Area of Effect	1	not stored	500
+Ah74	Ah74	Oar1	Amount of Hit Points Regenerated	1	not stored	0.038
+Ah74	Ah74	Oar2	Percentage	1	not stored	1
+Ah74	Ah74	aare	Area of Effect	1	not stored	500
+Ah75	Ah75	Oar1	Amount of Hit Points Regenerated	1	not stored	0.045
+Ah75	Ah75	Oar2	Percentage	1	not stored	1
+Ah75	Ah75	aare	Area of Effect	1	not stored	500
+Ah76	Ah76	Oar1	Amount of Hit Points Regenerated	1	not stored	0.05
+Ah76	Ah76	Oar2	Percentage	1	not stored	1
+Ah76	Ah76	aare	Area of Effect	1	not stored	500
+Force Of Nature	Ak5t	Osf2	Number of Summoned Units	1	not stored	3
+Force Of Nature	Ak5t	Osf2	Number of Summoned Units	2	not stored	4
+Force Of Nature	Ak5t	Osf2	Number of Summoned Units	3	not stored	5
+Force Of Nature	Ak5t	Osf2	Number of Summoned Units	4	not stored	6
+Force Of Nature	Ak5t	Osf2	Number of Summoned Units	5	not stored	7
+Force Of Nature	Ak5t	Osf2	Number of Summoned Units	6	not stored	9
+Force Of Nature	Ak5t	aare	Area of Effect	5	not stored	200
+Force Of Nature	Ak5t	aare	Area of Effect	6	not stored	200
+Force Of Nature	Ak5t	acdn	Cooldown	1	not stored	20
+Force Of Nature	Ak5t	acdn	Cooldown	2	not stored	20
+Force Of Nature	Ak5t	acdn	Cooldown	3	not stored	20
+Force Of Nature	Ak5t	acdn	Cooldown	4	not stored	20
+Force Of Nature	Ak5t	acdn	Cooldown	5	not stored	20
+Force Of Nature	Ak5t	acdn	Cooldown	6	not stored	25
+Force Of Nature	Ak5t	adur	Duration - Normal	5	not stored	60
+Force Of Nature	Ak5t	adur	Duration - Normal	6	not stored	60
+Force Of Nature	Ak5t	ahdu	Duration - Hero	5	not stored	60
+Force Of Nature	Ak5t	ahdu	Duration - Hero	6	not stored	60
+Force Of Nature	Ak5t	amcs	Mana Cost	1	not stored	50
+Force Of Nature	Ak5t	amcs	Mana Cost	2	not stored	75
+Force Of Nature	Ak5t	amcs	Mana Cost	3	not stored	80
+Force Of Nature	Ak5t	amcs	Mana Cost	4	not stored	90
+Force Of Nature	Ak5t	amcs	Mana Cost	5	not stored	100
+Force Of Nature	Ak5t	amcs	Mana Cost	6	not stored	150
+Force Of Nature	Ak5t	aran	Cast Range	5	not stored	800
+Force Of Nature	Ak5t	aran	Cast Range	6	not stored	800
+AkSi	AkSi	Nsi1	Attacks Prevented	1	not stored	8
+AkSi	AkSi	Nsi1	Attacks Prevented	2	not stored	8
+AkSi	AkSi	Nsi1	Attacks Prevented	3	not stored	8
+AkSi	AkSi	Nsi2	Chance To Miss (%)	1	not stored	0
+AkSi	AkSi	Nsi2	Chance To Miss (%)	2	not stored	0
+AkSi	AkSi	Nsi2	Chance To Miss (%)	3	not stored	0
+AkSi	AkSi	Nsi3	Movement Speed Modifier	1	not stored	0.25
+AkSi	AkSi	Nsi3	Movement Speed Modifier	2	not stored	0.25
+AkSi	AkSi	Nsi3	Movement Speed Modifier	3	not stored	0.25
+AkSi	AkSi	Nsi4	Attack Speed Modifier	1	not stored	0
+AkSi	AkSi	Nsi4	Attack Speed Modifier	2	not stored	0
+AkSi	AkSi	Nsi4	Attack Speed Modifier	3	not stored	0
+AkSi	AkSi	aare	Area of Effect	1	not stored	500
+AkSi	AkSi	aare	Area of Effect	2	not stored	600
+AkSi	AkSi	aare	Area of Effect	3	not stored	700
+AkSi	AkSi	acdn	Cooldown	1	not stored	0
+AkSi	AkSi	acdn	Cooldown	2	not stored	0
+AkSi	AkSi	acdn	Cooldown	3	not stored	0
+AkSi	AkSi	adur	Duration - Normal	1	not stored	1.1
+AkSi	AkSi	adur	Duration - Normal	2	not stored	1.1
+AkSi	AkSi	adur	Duration - Normal	3	not stored	1.1
+AkSi	AkSi	ahdu	Duration - Hero	1	not stored	1.1
+AkSi	AkSi	ahdu	Duration - Hero	2	not stored	1.1
+AkSi	AkSi	ahdu	Duration - Hero	3	not stored	1.1
+AkSi	AkSi	amcs	Mana Cost	1	not stored	0
+AkSi	AkSi	amcs	Mana Cost	2	not stored	0
+AkSi	AkSi	amcs	Mana Cost	3	not stored	0
+AkSi	AkSi	aran	Cast Range	1	not stored	10000
+AkSi	AkSi	aran	Cast Range	2	not stored	10000
+AkSi	AkSi	aran	Cast Range	3	not stored	10000
+Veil of Silence	AkSv	acdn	Cooldown	1	not stored	220
+Veil of Silence	AkSv	acdn	Cooldown	2	not stored	210
+Veil of Silence	AkSv	acdn	Cooldown	3	not stored	200
+Veil of Silence	AkSv	adur	Duration - Normal	1	not stored	0.01
+Veil of Silence	AkSv	adur	Duration - Normal	2	not stored	0.01
+Veil of Silence	AkSv	adur	Duration - Normal	3	not stored	0.01
+Veil of Silence	AkSv	ahdu	Duration - Hero	1	not stored	0.01
+Veil of Silence	AkSv	ahdu	Duration - Hero	2	not stored	0.01
+Veil of Silence	AkSv	ahdu	Duration - Hero	3	not stored	0.01
+Veil of Silence	AkSv	amcs	Mana Cost	1	not stored	150
+Veil of Silence	AkSv	amcs	Mana Cost	2	not stored	150
+Veil of Silence	AkSv	amcs	Mana Cost	3	not stored	150
+Veil of Silence	AkSv	bsk1	Movement Speed Increase	1	not stored	0
+Veil of Silence	AkSv	bsk1	Movement Speed Increase	2	not stored	0
+Veil of Silence	AkSv	bsk1	Movement Speed Increase	3	not stored	0
+Veil of Silence	AkSv	bsk2	Attack Speed Increase	1	not stored	0
+Veil of Silence	AkSv	bsk2	Attack Speed Increase	2	not stored	0
+Veil of Silence	AkSv	bsk2	Attack Speed Increase	3	not stored	0
+Veil of Silence	AkSv	bsk3	Damage Taken Increase	1	not stored	0
+Veil of Silence	AkSv	bsk3	Damage Taken Increase	2	not stored	0
+Veil of Silence	AkSv	bsk3	Damage Taken Increase	3	not stored	0
+Aneu	Aneu	Neu1	Activation Radius	1	900	850
+Aneu	Aneu	aran	Cast Range	1	900	850
+Ap5c	Ap5c	aare	Area of Effect	1	not stored	250
+Ap5c	Ap5c	aare	Area of Effect	2	not stored	260
+Ap5c	Ap5c	aare	Area of Effect	3	not stored	270
+Ap5c	Ap5c	aare	Area of Effect	4	not stored	280
+Ap5c	Ap5c	aare	Area of Effect	5	not stored	290
+Ap5c	Ap5c	aare	Area of Effect	6	not stored	300
+Ap5c	Ap5c	nca1	Distributed Damage Factor	1	not stored	0.3
+Ap5c	Ap5c	nca1	Distributed Damage Factor	2	not stored	0.4
+Ap5c	Ap5c	nca1	Distributed Damage Factor	3	not stored	0.5
+Ap5c	Ap5c	nca1	Distributed Damage Factor	4	not stored	0.55
+Ap5c	Ap5c	nca1	Distributed Damage Factor	5	not stored	0.7
+Ap5c	Ap5c	nca1	Distributed Damage Factor	6	not stored	0.75
+Bloodlust	Ar5b	Blo1	Attack Speed Increase (%)	1	not stored	0.25
+Bloodlust	Ar5b	Blo1	Attack Speed Increase (%)	2	not stored	0.5
+Bloodlust	Ar5b	Blo1	Attack Speed Increase (%)	3	not stored	0.75
+Bloodlust	Ar5b	Blo1	Attack Speed Increase (%)	4	not stored	1
+Bloodlust	Ar5b	Blo1	Attack Speed Increase (%)	5	not stored	1.25
+Bloodlust	Ar5b	Blo1	Attack Speed Increase (%)	6	not stored	1.5
+Bloodlust	Ar5b	Blo2	Movement Speed Increase (%)	2	not stored	0.4
+Bloodlust	Ar5b	Blo2	Movement Speed Increase (%)	3	not stored	0.55
+Bloodlust	Ar5b	Blo2	Movement Speed Increase (%)	4	not stored	0.7
+Bloodlust	Ar5b	Blo2	Movement Speed Increase (%)	5	not stored	0.85
+Bloodlust	Ar5b	Blo2	Movement Speed Increase (%)	6	not stored	1
+Bloodlust	Ar5b	Blo3	Scaling Factor	1	not stored	0.2
+Bloodlust	Ar5b	Blo3	Scaling Factor	2	not stored	0.25
+Bloodlust	Ar5b	Blo3	Scaling Factor	3	not stored	0.3
+Bloodlust	Ar5b	Blo3	Scaling Factor	4	not stored	0.3
+Bloodlust	Ar5b	Blo3	Scaling Factor	5	not stored	0.35
+Bloodlust	Ar5b	Blo3	Scaling Factor	6	not stored	0.4
+Bloodlust	Ar5b	acdn	Cooldown	1	not stored	2.5
+Bloodlust	Ar5b	acdn	Cooldown	2	not stored	2.5
+Bloodlust	Ar5b	acdn	Cooldown	3	not stored	2.5
+Bloodlust	Ar5b	acdn	Cooldown	4	not stored	3
+Bloodlust	Ar5b	acdn	Cooldown	5	not stored	4
+Bloodlust	Ar5b	acdn	Cooldown	6	not stored	4
+Bloodlust	Ar5b	adur	Duration - Normal	1	not stored	30
+Bloodlust	Ar5b	adur	Duration - Normal	2	not stored	35
+Bloodlust	Ar5b	adur	Duration - Normal	3	not stored	40
+Bloodlust	Ar5b	adur	Duration - Normal	4	not stored	45
+Bloodlust	Ar5b	adur	Duration - Normal	5	not stored	50
+Bloodlust	Ar5b	adur	Duration - Normal	6	not stored	60
+Bloodlust	Ar5b	ahdu	Duration - Hero	1	not stored	30
+Bloodlust	Ar5b	ahdu	Duration - Hero	2	not stored	35
+Bloodlust	Ar5b	ahdu	Duration - Hero	3	not stored	40
+Bloodlust	Ar5b	ahdu	Duration - Hero	4	not stored	45
+Bloodlust	Ar5b	ahdu	Duration - Hero	5	not stored	50
+Bloodlust	Ar5b	ahdu	Duration - Hero	6	not stored	60
+Bloodlust	Ar5b	amcs	Mana Cost	1	not stored	5
+Bloodlust	Ar5b	amcs	Mana Cost	2	not stored	5
+Bloodlust	Ar5b	amcs	Mana Cost	3	not stored	5
+Bloodlust	Ar5b	amcs	Mana Cost	4	not stored	5
+Bloodlust	Ar5b	amcs	Mana Cost	5	not stored	5
+Bloodlust	Ar5b	amcs	Mana Cost	6	not stored	5
+Bloodlust	Ar5b	aran	Cast Range	2	not stored	625
+Bloodlust	Ar5b	aran	Cast Range	3	not stored	650
+Bloodlust	Ar5b	aran	Cast Range	4	not stored	675
+Bloodlust	Ar5b	aran	Cast Range	5	not stored	700
+Bloodlust	Ar5b	aran	Cast Range	6	not stored	725
+Cannon Ball Rain	Ar5u	Hbz1	Number of Waves	1	not stored	3
+Cannon Ball Rain	Ar5u	Hbz1	Number of Waves	2	not stored	3
+Cannon Ball Rain	Ar5u	Hbz1	Number of Waves	3	not stored	3
+Cannon Ball Rain	Ar5u	Hbz1	Number of Waves	4	not stored	8
+Cannon Ball Rain	Ar5u	Hbz1	Number of Waves	5	not stored	9
+Cannon Ball Rain	Ar5u	Hbz1	Number of Waves	6	not stored	11
+Cannon Ball Rain	Ar5u	Hbz2	Damage	1	not stored	145
+Cannon Ball Rain	Ar5u	Hbz2	Damage	2	not stored	180
+Cannon Ball Rain	Ar5u	Hbz2	Damage	3	not stored	250
+Cannon Ball Rain	Ar5u	Hbz2	Damage	4	not stored	100
+Cannon Ball Rain	Ar5u	Hbz2	Damage	5	not stored	130
+Cannon Ball Rain	Ar5u	Hbz2	Damage	6	not stored	180
+Cannon Ball Rain	Ar5u	Hbz3	Number of Shards	1	not stored	3
+Cannon Ball Rain	Ar5u	Hbz3	Number of Shards	2	not stored	3
+Cannon Ball Rain	Ar5u	Hbz3	Number of Shards	3	not stored	3
+Cannon Ball Rain	Ar5u	Hbz3	Number of Shards	4	not stored	11
+Cannon Ball Rain	Ar5u	Hbz3	Number of Shards	5	not stored	13
+Cannon Ball Rain	Ar5u	Hbz3	Number of Shards	6	not stored	16
+Cannon Ball Rain	Ar5u	Hbz4	Building Reduction	1	not stored	0.1
+Cannon Ball Rain	Ar5u	Hbz4	Building Reduction	2	not stored	0.1
+Cannon Ball Rain	Ar5u	Hbz4	Building Reduction	3	not stored	0.1
+Cannon Ball Rain	Ar5u	Hbz4	Building Reduction	4	not stored	0.1
+Cannon Ball Rain	Ar5u	Hbz4	Building Reduction	5	not stored	0.1
+Cannon Ball Rain	Ar5u	Hbz4	Building Reduction	6	not stored	0.1
+Cannon Ball Rain	Ar5u	Hbz6	Maximum Damage per Wave	1	not stored	99999
+Cannon Ball Rain	Ar5u	Hbz6	Maximum Damage per Wave	2	not stored	99999
+Cannon Ball Rain	Ar5u	Hbz6	Maximum Damage per Wave	3	not stored	99999
+Cannon Ball Rain	Ar5u	Hbz6	Maximum Damage per Wave	4	not stored	99999
+Cannon Ball Rain	Ar5u	Hbz6	Maximum Damage per Wave	5	not stored	99999
+Cannon Ball Rain	Ar5u	Hbz6	Maximum Damage per Wave	6	not stored	99999
+Cannon Ball Rain	Ar5u	aare	Area of Effect	1	not stored	225
+Cannon Ball Rain	Ar5u	aare	Area of Effect	2	not stored	275
+Cannon Ball Rain	Ar5u	aare	Area of Effect	3	not stored	325
+Cannon Ball Rain	Ar5u	aare	Area of Effect	4	not stored	350
+Cannon Ball Rain	Ar5u	aare	Area of Effect	5	not stored	400
+Cannon Ball Rain	Ar5u	aare	Area of Effect	6	not stored	450
+Cannon Ball Rain	Ar5u	acas	Casting Time	1	not stored	0.45
+Cannon Ball Rain	Ar5u	acas	Casting Time	2	not stored	0.45
+Cannon Ball Rain	Ar5u	acas	Casting Time	3	not stored	0.45
+Cannon Ball Rain	Ar5u	acdn	Cooldown	1	not stored	220
+Cannon Ball Rain	Ar5u	acdn	Cooldown	2	not stored	200
+Cannon Ball Rain	Ar5u	acdn	Cooldown	3	not stored	180
+Cannon Ball Rain	Ar5u	acdn	Cooldown	4	not stored	9
+Cannon Ball Rain	Ar5u	acdn	Cooldown	5	not stored	10
+Cannon Ball Rain	Ar5u	acdn	Cooldown	6	not stored	11
+Cannon Ball Rain	Ar5u	adur	Duration - Normal	1	not stored	3
+Cannon Ball Rain	Ar5u	adur	Duration - Normal	2	not stored	3
+Cannon Ball Rain	Ar5u	adur	Duration - Normal	3	not stored	3
+Cannon Ball Rain	Ar5u	ahdu	Duration - Hero	1	not stored	3
+Cannon Ball Rain	Ar5u	ahdu	Duration - Hero	2	not stored	3
+Cannon Ball Rain	Ar5u	ahdu	Duration - Hero	3	not stored	3
+Cannon Ball Rain	Ar5u	amcs	Mana Cost	1	not stored	15
+Cannon Ball Rain	Ar5u	amcs	Mana Cost	2	not stored	15
+Cannon Ball Rain	Ar5u	amcs	Mana Cost	3	not stored	15
+Cannon Ball Rain	Ar5u	amcs	Mana Cost	4	not stored	150
+Cannon Ball Rain	Ar5u	amcs	Mana Cost	5	not stored	150
+Cannon Ball Rain	Ar5u	amcs	Mana Cost	6	not stored	150
+Cannon Ball Rain	Ar5u	aran	Cast Range	2	not stored	850
+Cannon Ball Rain	Ar5u	aran	Cast Range	3	not stored	900
+Cannon Ball Rain	Ar5u	aran	Cast Range	4	not stored	875
+Cannon Ball Rain	Ar5u	aran	Cast Range	5	not stored	900
+Cannon Ball Rain	Ar5u	aran	Cast Range	6	not stored	950
+Summon Quilbeast	As5p	Hwe2	Summoned Unit Count	2	not stored	2
+Summon Quilbeast	As5p	Hwe2	Summoned Unit Count	3	not stored	3
+Summon Quilbeast	As5p	Hwe2	Summoned Unit Count	4	not stored	3
+Summon Quilbeast	As5p	Hwe2	Summoned Unit Count	5	not stored	3
+Summon Quilbeast	As5p	Hwe2	Summoned Unit Count	6	not stored	4
+Summon Quilbeast	As5p	aare	Area of Effect	5	not stored	200
+Summon Quilbeast	As5p	aare	Area of Effect	6	not stored	200
+Summon Quilbeast	As5p	acdn	Cooldown	1	not stored	22
+Summon Quilbeast	As5p	acdn	Cooldown	2	not stored	26
+Summon Quilbeast	As5p	acdn	Cooldown	3	not stored	26
+Summon Quilbeast	As5p	acdn	Cooldown	4	not stored	26
+Summon Quilbeast	As5p	acdn	Cooldown	5	not stored	26
+Summon Quilbeast	As5p	acdn	Cooldown	6	not stored	26
+Summon Quilbeast	As5p	adur	Duration - Normal	1	not stored	50
+Summon Quilbeast	As5p	adur	Duration - Normal	2	not stored	40
+Summon Quilbeast	As5p	adur	Duration - Normal	3	not stored	45
+Summon Quilbeast	As5p	adur	Duration - Normal	4	not stored	50
+Summon Quilbeast	As5p	adur	Duration - Normal	5	not stored	55
+Summon Quilbeast	As5p	adur	Duration - Normal	6	not stored	55
+Summon Quilbeast	As5p	ahdu	Duration - Hero	1	not stored	45
+Summon Quilbeast	As5p	ahdu	Duration - Hero	2	not stored	30
+Summon Quilbeast	As5p	ahdu	Duration - Hero	3	not stored	35
+Summon Quilbeast	As5p	ahdu	Duration - Hero	4	not stored	35
+Summon Quilbeast	As5p	ahdu	Duration - Hero	5	not stored	40
+Summon Quilbeast	As5p	ahdu	Duration - Hero	6	not stored	40
+Summon Quilbeast	As5p	amcs	Mana Cost	5	not stored	100
+Summon Quilbeast	As5p	amcs	Mana Cost	6	not stored	125
+Asp4	Asp4	aran	Cast Range	1	not stored	1000
+Asp4	Asp4	dvm3	Life Per Buff	1	not stored	25
+Asp4	Asp4	dvm5	Summoned Unit Damage	1	not stored	450
+At46	At46	Det1	Detection Type	1	not stored	1
+At46	At46	aare	Area of Effect	1	not stored	1400
+Healing Ward	Aw7h	acdn	Cooldown	1	not stored	11
+Healing Ward	Aw7h	acdn	Cooldown	2	not stored	10
+Healing Ward	Aw7h	acdn	Cooldown	3	not stored	9
+Healing Ward	Aw7h	acdn	Cooldown	4	not stored	8
+Healing Ward	Aw7h	acdn	Cooldown	5	not stored	7
+Healing Ward	Aw7h	acdn	Cooldown	6	not stored	7
+Healing Ward	Aw7h	adur	Duration - Normal	1	not stored	15
+Healing Ward	Aw7h	adur	Duration - Normal	2	not stored	17
+Healing Ward	Aw7h	adur	Duration - Normal	3	not stored	20
+Healing Ward	Aw7h	adur	Duration - Normal	4	not stored	25
+Healing Ward	Aw7h	adur	Duration - Normal	5	not stored	30
+Healing Ward	Aw7h	adur	Duration - Normal	6	not stored	35
+Healing Ward	Aw7h	ahdu	Duration - Hero	1	not stored	15
+Healing Ward	Aw7h	ahdu	Duration - Hero	2	not stored	17
+Healing Ward	Aw7h	ahdu	Duration - Hero	3	not stored	20
+Healing Ward	Aw7h	ahdu	Duration - Hero	4	not stored	25
+Healing Ward	Aw7h	ahdu	Duration - Hero	5	not stored	30
+Healing Ward	Aw7h	ahdu	Duration - Hero	6	not stored	35
+Healing Ward	Aw7h	amcs	Mana Cost	1	not stored	75
+Healing Ward	Aw7h	amcs	Mana Cost	2	not stored	75
+Healing Ward	Aw7h	amcs	Mana Cost	3	not stored	75
+Healing Ward	Aw7h	amcs	Mana Cost	4	not stored	75
+Healing Ward	Aw7h	amcs	Mana Cost	5	not stored	75
+Healing Ward	Aw7h	amcs	Mana Cost	6	not stored	75
+Healing Ward	Aw7h	aran	Cast Range	1	not stored	500
+Healing Ward	Aw7h	aran	Cast Range	2	not stored	500
+Healing Ward	Aw7h	aran	Cast Range	3	not stored	550
+Healing Ward	Aw7h	aran	Cast Range	4	not stored	600
+Healing Ward	Aw7h	aran	Cast Range	5	not stored	650
+Healing Ward	Aw7h	aran	Cast Range	6	not stored	700
+Sentry Ward	Aw7x	aare	Area of Effect	1	not stored	300
+Sentry Ward	Aw7x	aare	Area of Effect	2	not stored	400
+Sentry Ward	Aw7x	aare	Area of Effect	3	not stored	500
+Sentry Ward	Aw7x	aare	Area of Effect	4	not stored	600
+Sentry Ward	Aw7x	aare	Area of Effect	5	not stored	700
+Sentry Ward	Aw7x	aare	Area of Effect	6	not stored	800
+Sentry Ward	Aw7x	acdn	Cooldown	1	not stored	30
+Sentry Ward	Aw7x	acdn	Cooldown	2	not stored	25
+Sentry Ward	Aw7x	acdn	Cooldown	3	not stored	20
+Sentry Ward	Aw7x	acdn	Cooldown	4	not stored	18
+Sentry Ward	Aw7x	acdn	Cooldown	5	not stored	15
+Sentry Ward	Aw7x	acdn	Cooldown	6	not stored	10
+Sentry Ward	Aw7x	adur	Duration - Normal	1	not stored	10
+Sentry Ward	Aw7x	adur	Duration - Normal	2	not stored	12
+Sentry Ward	Aw7x	adur	Duration - Normal	3	not stored	15
+Sentry Ward	Aw7x	adur	Duration - Normal	4	not stored	20
+Sentry Ward	Aw7x	adur	Duration - Normal	5	not stored	25
+Sentry Ward	Aw7x	adur	Duration - Normal	6	not stored	30
+Sentry Ward	Aw7x	ahdu	Duration - Hero	1	not stored	10
+Sentry Ward	Aw7x	ahdu	Duration - Hero	2	not stored	12
+Sentry Ward	Aw7x	ahdu	Duration - Hero	3	not stored	15
+Sentry Ward	Aw7x	ahdu	Duration - Hero	4	not stored	20
+Sentry Ward	Aw7x	ahdu	Duration - Hero	5	not stored	25
+Sentry Ward	Aw7x	ahdu	Duration - Hero	6	not stored	30
+Sentry Ward	Aw7x	amcs	Mana Cost	1	not stored	75
+Sentry Ward	Aw7x	amcs	Mana Cost	2	not stored	75
+Sentry Ward	Aw7x	amcs	Mana Cost	3	not stored	60
+Sentry Ward	Aw7x	amcs	Mana Cost	4	not stored	60
+Sentry Ward	Aw7x	amcs	Mana Cost	5	not stored	50
+Sentry Ward	Aw7x	amcs	Mana Cost	6	not stored	45
+Sentry Ward	Aw7x	aran	Cast Range	1	not stored	400
+Sentry Ward	Aw7x	aran	Cast Range	2	not stored	400
+Sentry Ward	Aw7x	aran	Cast Range	3	not stored	500
+Sentry Ward	Aw7x	aran	Cast Range	4	not stored	600
+Sentry Ward	Aw7x	aran	Cast Range	5	not stored	650
+Sentry Ward	Aw7x	aran	Cast Range	6	not stored	700
+Serpent Ward	Aw7z	Hwe2	Summoned Unit Count	1	not stored	2
+Serpent Ward	Aw7z	Hwe2	Summoned Unit Count	2	not stored	3
+Serpent Ward	Aw7z	Hwe2	Summoned Unit Count	3	not stored	2
+Serpent Ward	Aw7z	Hwe2	Summoned Unit Count	4	not stored	3
+Serpent Ward	Aw7z	Hwe2	Summoned Unit Count	5	not stored	3
+Serpent Ward	Aw7z	Hwe2	Summoned Unit Count	6	not stored	4
+Serpent Ward	Aw7z	acdn	Cooldown	1	not stored	11
+Serpent Ward	Aw7z	acdn	Cooldown	2	not stored	10
+Serpent Ward	Aw7z	acdn	Cooldown	3	not stored	9
+Serpent Ward	Aw7z	acdn	Cooldown	4	not stored	8
+Serpent Ward	Aw7z	acdn	Cooldown	5	not stored	7
+Serpent Ward	Aw7z	acdn	Cooldown	6	not stored	6
+Serpent Ward	Aw7z	adur	Duration - Normal	1	not stored	20
+Serpent Ward	Aw7z	adur	Duration - Normal	2	not stored	22.5
+Serpent Ward	Aw7z	adur	Duration - Normal	3	not stored	25
+Serpent Ward	Aw7z	adur	Duration - Normal	4	not stored	25
+Serpent Ward	Aw7z	adur	Duration - Normal	5	not stored	25
+Serpent Ward	Aw7z	adur	Duration - Normal	6	not stored	30
+Serpent Ward	Aw7z	ahdu	Duration - Hero	1	not stored	20
+Serpent Ward	Aw7z	ahdu	Duration - Hero	2	not stored	22.5
+Serpent Ward	Aw7z	ahdu	Duration - Hero	3	not stored	25
+Serpent Ward	Aw7z	ahdu	Duration - Hero	4	not stored	25
+Serpent Ward	Aw7z	ahdu	Duration - Hero	5	not stored	25
+Serpent Ward	Aw7z	ahdu	Duration - Hero	6	not stored	30
+Serpent Ward	Aw7z	amcs	Mana Cost	1	not stored	75
+Serpent Ward	Aw7z	amcs	Mana Cost	2	not stored	75
+Serpent Ward	Aw7z	amcs	Mana Cost	3	not stored	75
+Serpent Ward	Aw7z	amcs	Mana Cost	4	not stored	75
+Serpent Ward	Aw7z	amcs	Mana Cost	5	not stored	75
+Serpent Ward	Aw7z	amcs	Mana Cost	6	not stored	75
+Serpent Ward	Aw7z	aran	Cast Range	1	not stored	500
+Serpent Ward	Aw7z	aran	Cast Range	2	not stored	525
+Serpent Ward	Aw7z	aran	Cast Range	3	not stored	550
+Serpent Ward	Aw7z	aran	Cast Range	4	not stored	575
+Serpent Ward	Aw7z	aran	Cast Range	5	not stored	600
+Serpent Ward	Aw7z	aran	Cast Range	6	not stored	650
+Awh1	Awh1	Oar1	Amount of Hit Points Regenerated	1	not stored	0.01
+Awh1	Awh1	Oar2	Percentage	1	not stored	1
+Awh1	Awh1	aare	Area of Effect	1	not stored	500
+Awh2	Awh2	Oar1	Amount of Hit Points Regenerated	1	5	0.015
+Awh2	Awh2	Oar2	Percentage	1	5	1
+Awh2	Awh2	aare	Area of Effect	1	not stored	500
+Awh3	Awh3	Oar1	Amount of Hit Points Regenerated	1	not stored	0.03
+Awh3	Awh3	Oar2	Percentage	1	not stored	1
+Awh3	Awh3	aare	Area of Effect	1	not stored	500
+Awh4	Awh4	Oar1	Amount of Hit Points Regenerated	1	not stored	0.038
+Awh4	Awh4	Oar2	Percentage	1	not stored	1
+Awh4	Awh4	aare	Area of Effect	1	not stored	500
+Awh5	Awh5	Oar1	Amount of Hit Points Regenerated	1	not stored	0.045
+Awh5	Awh5	Oar2	Percentage	1	not stored	1
+Awh5	Awh5	aare	Area of Effect	1	not stored	500
+Awh6	Awh6	Oar1	Amount of Hit Points Regenerated	1	not stored	0.05
+Awh6	Awh6	Oar2	Percentage	1	not stored	1
+Awh6	Awh6	aare	Area of Effect	1	not stored	500
+Az6e	Az6e	aare	Area of Effect	1	not stored	250
+Az6e	Az6e	aran	Cast Range	1	not stored	900
+Az6e	Az6e	dvm1	Life Per Unit	1	not stored	60
+Az6e	Az6e	dvm2	Mana Per Unit	1	not stored	100
+Az6e	Az6e	dvm3	Life Per Buff	1	not stored	20
+Az6e	Az6e	dvm5	Summoned Unit Damage	1	not stored	500
+Az6f	Az6f	aare	Area of Effect	1	not stored	275
+Az6f	Az6f	aran	Cast Range	1	not stored	900
+Az6f	Az6f	dvm1	Life Per Unit	1	not stored	65
+Az6f	Az6f	dvm2	Mana Per Unit	1	not stored	100
+Az6f	Az6f	dvm3	Life Per Buff	1	not stored	20
+Az6f	Az6f	dvm5	Summoned Unit Damage	1	not stored	650
+Az6t	Az6t	Tau1	Prefer Hostiles	2	not stored	10
+Az6t	Az6t	aare	Area of Effect	1	not stored	500
+Az6t	Az6t	aare	Area of Effect	2	not stored	600
+Az6t	Az6t	acdn	Cooldown	1	not stored	12
+Az6t	Az6t	acdn	Cooldown	2	not stored	10
+BSr1	BSr1	Idef	Defense Bonus	1	not stored	-1
+BSr2	BSr2	Idef	Defense Bonus	1	not stored	-2
+BSr3	BSr3	Idef	Defense Bonus	1	not stored	-3
+BSr4	BSr4	Idef	Defense Bonus	1	not stored	-4
+BSr5	BSr5	Idef	Defense Bonus	1	not stored	-5
+BSr6	BSr6	Idef	Defense Bonus	1	not stored	-6
+GF01	GF01	Idef	Defense Bonus	1	not stored	5
+GF02	GF02	Idef	Defense Bonus	1	not stored	7
+GF03	GF03	Idef	Defense Bonus	1	not stored	9
+GF04	GF04	Idef	Defense Bonus	1	not stored	11
+GF05	GF05	Idef	Defense Bonus	1	not stored	13
+GF06	GF06	Idef	Defense Bonus	1	not stored	15
+GFbf	GFbf	Inf1	Damage Increase (%)	1	not stored	0
+GFbf	GFbf	Inf1	Damage Increase (%)	2	not stored	0
+GFbf	GFbf	Inf1	Damage Increase (%)	3	not stored	0
+GFbf	GFbf	Inf1	Damage Increase (%)	4	not stored	0
+GFbf	GFbf	Inf1	Damage Increase (%)	5	not stored	0
+GFbf	GFbf	Inf1	Damage Increase (%)	6	not stored	0
+GFbf	GFbf	Inf2	Defense Increase	1	not stored	0
+GFbf	GFbf	Inf2	Defense Increase	2	not stored	0
+GFbf	GFbf	Inf2	Defense Increase	3	not stored	0
+GFbf	GFbf	Inf2	Defense Increase	4	not stored	0
+GFbf	GFbf	Inf2	Defense Increase	5	not stored	0
+GFbf	GFbf	Inf2	Defense Increase	6	not stored	0
+GFbf	GFbf	Inf3	Autocast Range	1	not stored	0
+GFbf	GFbf	Inf3	Autocast Range	2	not stored	0
+GFbf	GFbf	Inf3	Autocast Range	3	not stored	0
+GFbf	GFbf	Inf3	Autocast Range	4	not stored	0
+GFbf	GFbf	Inf3	Autocast Range	5	not stored	0
+GFbf	GFbf	Inf3	Autocast Range	6	not stored	0
+GFbf	GFbf	Inf4	Life Regen Rate	1	not stored	0
+GFbf	GFbf	Inf4	Life Regen Rate	2	not stored	0
+GFbf	GFbf	Inf4	Life Regen Rate	3	not stored	0
+GFbf	GFbf	Inf4	Life Regen Rate	4	not stored	0
+GFbf	GFbf	Inf4	Life Regen Rate	5	not stored	0
+GFbf	GFbf	Inf4	Life Regen Rate	6	not stored	0
+GFbf	GFbf	acas	Casting Time	1	not stored	0
+GFbf	GFbf	acas	Casting Time	2	not stored	0
+GFbf	GFbf	acas	Casting Time	3	not stored	0
+GFbf	GFbf	acas	Casting Time	4	not stored	0
+GFbf	GFbf	acas	Casting Time	5	not stored	0
+GFbf	GFbf	acas	Casting Time	6	not stored	0
+GFbf	GFbf	acdn	Cooldown	1	not stored	0
+GFbf	GFbf	acdn	Cooldown	2	not stored	0
+GFbf	GFbf	acdn	Cooldown	3	not stored	0
+GFbf	GFbf	acdn	Cooldown	4	not stored	0
+GFbf	GFbf	acdn	Cooldown	5	not stored	0
+GFbf	GFbf	acdn	Cooldown	6	not stored	0
+GFbf	GFbf	adur	Duration - Normal	1	not stored	5
+GFbf	GFbf	adur	Duration - Normal	2	not stored	5
+GFbf	GFbf	adur	Duration - Normal	3	not stored	5
+GFbf	GFbf	adur	Duration - Normal	4	not stored	5
+GFbf	GFbf	adur	Duration - Normal	5	not stored	5
+GFbf	GFbf	adur	Duration - Normal	6	not stored	5
+GFbf	GFbf	ahdu	Duration - Hero	1	not stored	5
+GFbf	GFbf	ahdu	Duration - Hero	2	not stored	5
+GFbf	GFbf	ahdu	Duration - Hero	3	not stored	5
+GFbf	GFbf	ahdu	Duration - Hero	4	not stored	5
+GFbf	GFbf	ahdu	Duration - Hero	5	not stored	5
+GFbf	GFbf	ahdu	Duration - Hero	6	not stored	5
+GFbf	GFbf	amcs	Mana Cost	1	not stored	0
+GFbf	GFbf	amcs	Mana Cost	2	not stored	0
+GFbf	GFbf	amcs	Mana Cost	3	not stored	0
+GFbf	GFbf	amcs	Mana Cost	4	not stored	0
+GFbf	GFbf	amcs	Mana Cost	5	not stored	0
+GFbf	GFbf	amcs	Mana Cost	6	not stored	0
+GFbf	GFbf	aran	Cast Range	1	not stored	99999
+GFbf	GFbf	aran	Cast Range	2	not stored	99999
+GFbf	GFbf	aran	Cast Range	3	not stored	99999
+GFbf	GFbf	aran	Cast Range	4	not stored	99999
+GFbf	GFbf	aran	Cast Range	5	not stored	99999
+GFbf	GFbf	aran	Cast Range	6	not stored	99999
+S004	S004	Oeq1	Effect Delay	1	0	not stored
+S004	S004	Oeq2	Damage per Second to Buildings	1	0	not stored
+S004	S004	Oeq4	Final Area	1	0	not stored
+S004	S004	aare	Area of Effect	1	700	not stored
+S004	S004	acdn	Cooldown	1	180	not stored
+S004	S004	adur	Duration - Normal	1	0.01	not stored
+S004	S004	ahdu	Duration - Hero	1	0.01	not stored
+S004	S004	amcs	Mana Cost	1	0	not stored
+S004	S004	aran	Cast Range	1	1600	not stored
+allb	allb	Ebl2	Minimum Range	6	0	200
+scyt	scyt	Nst1	Beasts Per Second	2	5	4
+scyt	scyt	Nst1	Beasts Per Second	3	6	5
+scyt	scyt	Nst2	Beast Collision Radius	1	56	54
+scyt	scyt	Nst2	Beast Collision Radius	2	58	56
+scyt	scyt	Nst2	Beast Collision Radius	3	60	58
+scyt	scyt	Nst4	Damage Radius	1	270	250
+scyt	scyt	Nst4	Damage Radius	2	285	275
+scyt	scyt	Nst4	Damage Radius	3	295	290
+scyt	scyt	aare	Area of Effect	2	1100	1050
+scyt	scyt	aare	Area of Effect	3	1200	1100
+scyt	scyt	acdn	Cooldown	1	180	220
+scyt	scyt	acdn	Cooldown	2	180	230
+scyt	scyt	acdn	Cooldown	3	180	240
+scyt	scyt	adur	Duration - Normal	1	20	15
+scyt	scyt	ahdu	Duration - Hero	1	20	15
+scyt	scyt	amcs	Mana Cost	2	225	250
+scyt	scyt	amcs	Mana Cost	3	250	300

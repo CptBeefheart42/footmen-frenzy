@@ -1,0 +1,23 @@
+Hero	ID	Field	799W-RC6	League 799X
+Gragas	HGr1	Registered hero	False	True
+Gragas	HGr1	AGI base	not stored	18
+Gragas	HGr1	AGI inc	not stored	1.7
+Gragas	HGr1	INT base	not stored	17
+Gragas	HGr1	INT inc	not stored	1.8
+Gragas	HGr1	STR base	not stored	22
+Gragas	HGr1	STR inc	not stored	2.6
+Gragas	HGr1	move base	not stored	330
+Gragas	HGr1	turnrate	not stored	1
+Gragas	HGr1	Hero ability list	not stored	Barrel Roll [AGr1], Drunken Fortitude [AGr2], Body Slam [AGr3], Explosive Cask [AGr4]
+Guardian	H043	Hero ability list	Time Warp [A0DL], Force Field [AFOR], Conduit Aura [AENC], Time Spiral [A0GG]	Time Warp [A0DL], Force Field [AFg1], Psionic Recall [ATfd], Guardian Shield [AZd1]
+Gul'dan	HOr1	Registered hero	False	True
+Gul'dan	HOr1	AGI base	not stored	17
+Gul'dan	HOr1	AGI inc	not stored	1.6
+Gul'dan	HOr1	INT base	not stored	22
+Gul'dan	HOr1	INT inc	not stored	2.5
+Gul'dan	HOr1	STR base	not stored	17
+Gul'dan	HOr1	STR inc	not stored	1.7
+Gul'dan	HOr1	move base	not stored	310
+Gul'dan	HOr1	turnrate	not stored	0.6
+Gul'dan	HOr1	Hero ability list	not stored	Felbolt [AOz1], Felfire Pulse [AOz2], Soul Pact [AOz3], Nether Vortex [AOz4]
+Witch Doctor	H04Y	Hero ability list	Forked Bolt [A0LI], Healing Ward [A0M2], Phase Shift [A0KW], Transmute [ANtm]	Healing Ward [A0M2], AWsZ, AWsX, Transmute [ANtm]

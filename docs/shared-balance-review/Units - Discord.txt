@@ -1,0 +1,10 @@
+# 🛡️ Units and gold • 799W-RC6 → Shared Balance
+All comparisons use **the normal WRC6 production table**. A missing WRC6 production slot has no old kill payout to compare.
+• **Warlock** — Normal bounty stays **43–45 gold**. The previously quoted 50–52 was a mode override.
+• **New production choices** — Ghoul ↔ Burning Archer, Dryad ↔ Mountain Giant, Knight ↔ Marine, Berserker ↔ Grunt, and Warlock ↔ Kodo Beast. Switching locks that base’s choice for 60s.
+• **Ghoul** — No WRC6 production row. Current payout **37–39**, two below the WRC6 Archer roll of 39–41.
+• **Grunt** — No WRC6 production row. Current payout **38–40**, two below the WRC6 Berserker roll of 40–42.
+• **Burning Archer** — WRC6 normal payout **38–40**. Its current alternate production slot also pays **38–40**.
+• **New alternate slots** — Mountain Giant pays 58–62, Marine 56–59, and Kodo Beast 43–45.
+• **Items and track scope** — Shared Balance and League are separate builds. Both use the new Tiger Swipe damage curve. The League testers retain their item and summon cleanup.
+• **Test status** — Values checked in the packed map files. No live lobby was played for this comparison.

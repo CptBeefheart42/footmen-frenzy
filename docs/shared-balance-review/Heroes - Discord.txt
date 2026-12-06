@@ -1,0 +1,10 @@
+# 🐯 Heroes • 799W-RC6 → Shared Balance
+Every arrow compares the original **799W-RC6** with the current **799X Shared Balance** map. Solo and FFA Shared Balance use the same hero combat stats. The audit also covers the separate League testers.
+• **Tiger Strike evasion** `10/20/30/40/50/60 → 10/20/25/30/40/50`%. Ranks 1–2 stay the same. Ranks 3–6 lose 5/10/10/10 percentage points. Maximum evasion is **50%**.
+• **Tiger Strike critical-damage multiplier** `2/3/4/5.5/6/6.5 → 2/2.5/3/4/5/6`× in Shared Balance. That was an earlier, separate change. The League tester’s evasion-only update keeps the WRC6 multiplier.
+• **Shere-Khan** — Starting STR/AGI/INT `19/20/17 → 17/19/14`. Growth per level `1.8/2.4/1.7 → 2/2.5/1.5`.
+• **Firelord** — Starting STR/AGI/INT `19/21/19 → 18/20/17`. **Avalanche** — Starting STR `21 → 20`.
+• **Witch Doctor** — Forked Bolt and Phase Shift → Serpent Ward and Sentry Ward. Healing Ward and Transmute remain.
+• **Guardian** — Conduit Aura → Psionic Recall. Time Spiral → Guardian Shield. Time Warp and Force Field remain in the kit.
+• **Akama** — Shadow Clone → Veil of Silence. **The Craziest Cat Ever** — Cleaving Attack → Drunken Haze.
+• **New registered hero kits versus WRC6** — Gragas has Barrel Roll, Drunken Fortitude, Body Slam and Explosive Cask. Gul'dan has Felbolt, Felfire Pulse, Soul Pact and Nether Vortex. Registration alone does not guarantee a hero is available in every draft.

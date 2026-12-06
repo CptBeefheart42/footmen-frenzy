@@ -1,0 +1,41 @@
+# 🐯 Heroes • 799W-RC6 → Shared Balance
+Every arrow compares the original **799W-RC6** with the current **799X Shared Balance** map. Solo and FFA Shared Balance use the same hero combat stats. The audit also covers the separate League testers.
+• **Tiger Strike evasion** `10/20/30/40/50/60 → 10/20/25/30/40/50`%. Ranks 1–2 stay the same. Ranks 3–6 lose 5/10/10/10 percentage points. Maximum evasion is **50%**.
+• **Tiger Strike critical-damage multiplier** `2/3/4/5.5/6/6.5 → 2/2.5/3/4/5/6`× in Shared Balance. That was an earlier, separate change. The League tester’s evasion-only update keeps the WRC6 multiplier.
+• **Shere-Khan** — Starting STR/AGI/INT `19/20/17 → 17/19/14`. Growth per level `1.8/2.4/1.7 → 2/2.5/1.5`.
+• **Firelord** — Starting STR/AGI/INT `19/21/19 → 18/20/17`. **Avalanche** — Starting STR `21 → 20`.
+• **Witch Doctor** — Forked Bolt and Phase Shift → Serpent Ward and Sentry Ward. Healing Ward and Transmute remain.
+• **Guardian** — Conduit Aura → Psionic Recall. Time Spiral → Guardian Shield. Time Warp and Force Field remain in the kit.
+• **Akama** — Shadow Clone → Veil of Silence. **The Craziest Cat Ever** — Cleaving Attack → Drunken Haze.
+• **New registered hero kits versus WRC6** — Gragas has Barrel Roll, Drunken Fortitude, Body Slam and Explosive Cask. Gul'dan has Felbolt, Felfire Pulse, Soul Pact and Nether Vortex. Registration alone does not guarantee a hero is available in every draft.
+
+# ⚡ Spells • 799W-RC6 → Shared Balance
+All values below compare **799W-RC6 → 799X Shared Balance**. Ranks run from lowest to highest unless specified.
+• **Shere-Khan — Tiger Swipe damage per target** `95/155/230/300/375/575 → 95/150/215/275/375/575`.
+• **Chain Lightning damage, ranks 4–6** `265/330/575 → 275/350/580`.
+• **Breath of Fire hit damage** `85/135/190/250/325/570 → 65/125/170/200/250/550`.
+• **Breath of Fire total damage cap** `1200/1800/2750/3800/5000/8000 → 1000/1600/2500/3400/4500/7500`.
+• **Breath of Fire burn per second, ranks 1–3** `10/20/22 → 7/14/21`.
+• **Breath of Fire alternate, hit damage at ranks 1–3** `125/150/200 → 100/125/175`.
+• **Breath of Frost hit damage** `80/135/190/250/325/570 → 80/125/190/250/325/565`.
+• **Chaotic Frost damage** `80/145/220/280/375/550 → 75/140/210/260/320/510`.
+• **Monsoon damage per wave, ranks 1–3** `42/62/75 → 45/70/85`.
+• **Tornado Stomp damage** `400/600/800 → 350/550/750`.
+• **Forked Lightning damage per target** `110/175/250/300/360/585 → 90/160/225/290/350/585`.
+• **Forked Lightning maximum targets** `7/8/9/10/12/15 → 6/6/7/8/8/12`.
+• **Forked Lightning mana, ranks 1–3** `100/100/110 → 120/120/125`.
+• **Forked Lightning alternate, damage at ranks 1–2** `100/170 → 90/150`.
+• **Water Blast hit damage, ranks 5–6** `330/600 → 320/570`.
+• **Water Blast travel distance, ranks 4–5** `825/850 → 800/800`.
+• **Unchanged from WRC6** — Main War Stomp damage is `80/100/145/175/225/275`. Breath of Frost burn is zero at each rank.
+
+# 🛡️ Units and gold • 799W-RC6 → Shared Balance
+All comparisons use **the normal WRC6 production table**. A missing WRC6 production slot has no old kill payout to compare.
+• **Warlock** — Normal bounty stays **43–45 gold**. The previously quoted 50–52 was a mode override.
+• **New production choices** — Ghoul ↔ Burning Archer, Dryad ↔ Mountain Giant, Knight ↔ Marine, Berserker ↔ Grunt, and Warlock ↔ Kodo Beast. Switching locks that base’s choice for 60s.
+• **Ghoul** — No WRC6 production row. Current payout **37–39**, two below the WRC6 Archer roll of 39–41.
+• **Grunt** — No WRC6 production row. Current payout **38–40**, two below the WRC6 Berserker roll of 40–42.
+• **Burning Archer** — WRC6 normal payout **38–40**. Its current alternate production slot also pays **38–40**.
+• **New alternate slots** — Mountain Giant pays 58–62, Marine 56–59, and Kodo Beast 43–45.
+• **Items and track scope** — Shared Balance and League are separate builds. Both use the new Tiger Swipe damage curve. The League testers retain their item and summon cleanup.
+• **Test status** — Values checked in the packed map files. No live lobby was played for this comparison.
