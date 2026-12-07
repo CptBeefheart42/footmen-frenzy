@@ -1,0 +1,17 @@
+-- Both maps set the production bounty at runtime.
+T.lobby()
+T.boot()
+T.advance(20)
+T.check("Dark Dryad slot 33 pays the RC6 roll of 107 to 117 gold", function()
+    T.eq(udg_spawn_unit[33], T.id("e004"), "Dark Dryad")
+    T.eq(udg_unit_bounty_base[33], 105, "base")
+    T.eq(udg_unit_bounty_num_dice[33], 2, "dice")
+    T.eq(udg_unit_bounty_dice_sides[33], 6, "sides")
+end)
+
+T.check("Burning Archer production uses 550 base hit points", function()
+    T.eq(udg_spawn_unit[51], T.id("nskf"), "Burning Archer")
+    T.eq(udg_unit_HP[51], 550, "base HP before upgrades")
+    T.eq(udg_unit_HP[17], 750, "Ghoul HP unchanged")
+    T.eq(udg_unit_HP[44], 750, "alternate Ghoul HP unchanged")
+end)

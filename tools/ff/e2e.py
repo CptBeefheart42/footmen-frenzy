@@ -9,6 +9,7 @@ the scenarios and the client.
 """
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -30,7 +31,8 @@ CLIENT = '(E2E)Tester#100000'
 TIMEOUT = 1200
 # map:scenario, in the order the suite plays them (the observers play to the end: their file is the one the fleet reports)
 SUITE = ('799x:observer', '799x:ffa', 'solo:solo', 'solo:solo-observer', '799x:afk', 'solo:afk', '799x:skills',
-         'solo:skills', '799x:kd', '799x:kill_credit', '799x:trade', '799x:towerfire', '799x:transmute_creeps',
+         'solo:skills', '799x:kd', '799x:kill_credit', '799x:trade', '799x:nopool', '799x:pool_items',
+         '799x:towerfire', '799x:transmute_creeps',
          'solo:transmute_creeps', '799x:transmute_destroyed', '799x:transmute_left', 'solo:transmute_destroyed',
          'solo:transmute_left')
 # the finished games the ladder check scores
@@ -73,7 +75,13 @@ def build_scenario(proj: Project, scenario: str, bot: str = CLIENT) -> Path:
     if (folder / 'object_overrides.csv').is_file():
         overrides.append(folder / 'object_overrides.csv')
     parts = TestParts(staged / 'jass', staged / 'map', tuple(p for p in overrides if p.is_file()), slots(proj, scenario))
-    return build(proj, f'ff-e2e-{run_name(proj, scenario)}.w3x', out=OUT, test=parts, title=lobby_name(proj, scenario))
+    settings = None
+    for name in (f'settings.{proj.name}.json', 'settings.json'):
+        if (folder / name).is_file():
+            settings = json.loads((folder / name).read_text(encoding='utf-8'))
+            break
+    return build(proj, f'ff-e2e-{run_name(proj, scenario)}.w3x', out=OUT, settings=settings, test=parts,
+                 title=lobby_name(proj, scenario))
 
 
 def lobby_name(proj: Project, scenario: str) -> str:

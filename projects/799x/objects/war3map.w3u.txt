@@ -1753,7 +1753,7 @@ umvs int = 320                          # Speed Base
 ucol unreal = 29                        # Collision Size
 ua1t string = "normal"                  # Attack 1 - Attack Type
 ua1b int = 28                           # Attack 1 - Damage Base
-uhpm int = 540                          # Hit Points Maximum (Base)
+uhpm int = 550                          # Hit Points Maximum (Base)
 ubdi int = 1                            # Gold Bounty Awarded - Number of Dice
 
 [necr]

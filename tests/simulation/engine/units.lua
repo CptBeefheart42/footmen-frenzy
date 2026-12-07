@@ -18,6 +18,23 @@ T.id, T.str = s2id, id2s
 -- The game's own Lua native: the transpiled scripts write object codes as FourCC("hfoo").
 FourCC = s2id
 
+local ORDER_IDS = {
+    smart = 851971,
+    stop = 851972,
+    attack = 851983,
+    move = 851986,
+    patrol = 851990,
+}
+local nextOrderId = 852900
+function OrderId(name)
+    if type(name) ~= "string" or name == "" then return 0 end
+    if not ORDER_IDS[name] then
+        nextOrderId = nextOrderId + 1
+        ORDER_IDS[name] = nextOrderId
+    end
+    return ORDER_IDS[name]
+end
+
 -- Per-type facts the script cannot read from the object data, declared by tests or unit_types.lua:
 -- structure, townhall, summoned, ancient, mechanical, flying, peon, name, life, ifield = { [UNIT_IF_*] = v }.
 -- A hero is a type whose code starts with a capital letter (WC3's own rule).
@@ -198,7 +215,7 @@ function GetUnitFoodUsed() return 0 end
 local INVENTORY = 6
 
 --- A new item of type `id` lying at x, y.
-function W.newItem(id, x, y) return H("item", { typeId = id, x = x or 0, y = y or 0, removed = false }) end
+function W.newItem(id, x, y) return H("item", { typeId = id, x = x or 0, y = y or 0, removed = false, userData = 0 }) end
 
 local function drop(i)
     local u = i.holder
@@ -212,24 +229,29 @@ function BlzCreateItemWithSkin(id, x, y, s) return W.newItem(id, x, y) end
 function RemoveItem(i) if i then drop(i); i.removed = true end end
 function GetItemTypeId(i) return i and i.typeId or 0 end
 function GetItemUserData(i) return i and i.userData or 0 end
-function SetItemUserData(i, value) if i then i.userData = value end end
+function SetItemUserData(i, v) if i then i.userData = v or 0 end end
 function GetItemX(i) return i and i.x or 0.0 end
 function GetItemY(i) return i and i.y or 0.0 end
 function GetItemName(i) return i and id2s(i.typeId) or "" end
 function UnitInventorySize(u) return INVENTORY end
 function UnitItemInSlot(u, s) return u and u.items[s] or nil end
-function UnitAddItem(u, i)
+function W.giveItem(u, i)
     if not (u and i) then return false end
     for s = 0, INVENTORY - 1 do
         if not u.items[s] then drop(i); u.items[s] = i; i.holder = u; return true end
     end
     return false
 end
+function UnitAddItem(u, i)
+    if not W.giveItem(u, i) then return false end
+    W.fireUnit("EVENT_PLAYER_UNIT_PICKUP_ITEM", u, { item = i })
+    return true
+end
 function UnitAddItemById(u, id)
     if not u then return nil end
-    local item = W.newItem(id, u.x, u.y)
-    UnitAddItem(u, item)
-    return item
+    local i = W.newItem(id, u.x, u.y)
+    UnitAddItem(u, i)
+    return i
 end
 function UnitRemoveItem(u, i) if i and i.holder == u then drop(i) end end
 

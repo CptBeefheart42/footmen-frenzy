@@ -113,7 +113,7 @@ end
 --- `buyer` buys an item of type `code` at `shop`; the item goes into the buyer's inventory.
 function T.buyItem(buyer, shop, code)
     local it = W.newItem(s2id(code), shop and shop.x or 0, shop and shop.y or 0)
-    UnitAddItem(buyer, it)
+    W.giveItem(buyer, it)
     W.fireUnit("EVENT_PLAYER_UNIT_SELL_ITEM", shop, { seller = shop, buyer = buyer, soldItem = it })
     W.fireUnit("EVENT_PLAYER_UNIT_PICKUP_ITEM", buyer, { item = it })
     return it
@@ -122,7 +122,6 @@ end
 --- Pick up a ground item, including the map's pickup triggers.
 function T.pickupGroundItem(u, it)
     if not UnitAddItem(u, it) then return false end
-    W.fireUnit("EVENT_PLAYER_UNIT_PICKUP_ITEM", u, { item = it })
     return it.holder == u
 end
 
@@ -135,6 +134,19 @@ end
 --- `user` uses item `it` from its inventory.
 function T.useItem(user, it)
     W.fireUnit("EVENT_PLAYER_UNIT_USE_ITEM", user, { item = it })
+end
+
+--- `unit` picks up ground item `it` (adds to inventory and fires the pickup event).
+function T.pickupItem(unit, it)
+    UnitAddItem(unit, it)
+    return it.holder == unit
+end
+
+--- `unit` is ordered to target ground item `it` (default order: `"smart"`); returns the order issued in response (or nil).
+function T.orderTargetItem(unit, it, order)
+    local before = unit.orders and #unit.orders or 0
+    W.fireUnit(EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER.name, unit, { orderItem = it, order = OrderId(order or "smart") })
+    return unit.orders and #unit.orders > before and unit.orders[#unit.orders] or nil
 end
 
 -- Every hero of both maps costs 5 food (the debug addon relies on it too: 50-debug.j).

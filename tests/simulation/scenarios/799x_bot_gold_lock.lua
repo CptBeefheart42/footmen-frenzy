@@ -23,6 +23,7 @@ T.check("host bot can disable gold without binding gear", function()
     UnitRemoveItem(first, gear)
     T.eq(T.pickupGroundItem(ally, gear), true, "ally keeps gear")
     T.eq(GetItemUserData(gear), 0, "no ownership tag")
+    RemoveItem(gear) -- Free the slot for the post-timer handoff tests.
 end)
 T.advance(231)
 M.checkTradingOpen(false, "after the normal unlock time")
@@ -30,3 +31,5 @@ M.checkPoolDialog(false, "after the normal unlock time")
 T.check("permanent gold lock survives timer expiry", function()
     T.eq(FFP_Transfer(1, 2, 10), 0, "ally transfer rejected")
 end)
+
+require("shared_items")()

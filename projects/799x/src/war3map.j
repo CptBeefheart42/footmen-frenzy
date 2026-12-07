@@ -9698,7 +9698,7 @@ function FFGS_SchedulerStart takes nothing returns nothing
     call FFGS_InitBehaviourTables()
     set udg_spawn_unit[51]='nskf'
     set udg_unit_bounty_base[51]=37
-    set udg_unit_HP[51]=540
+    set udg_unit_HP[51]=550
     set udg_unit_armor_type[51]=1
     set udg_unit_armor[51]=0
     set udg_unit_att_base[51]=28
@@ -50085,7 +50085,7 @@ set udg_unit_att_base[33]=101
 set udg_unit_att_num_dice[33]=1
 set udg_unit_att_dice_sides[33]=2
 set udg_unit_att_CD[33]=1
-set udg_unit_bounty_base[33]=108
+set udg_unit_bounty_base[33]=105
 set udg_unit_bounty_num_dice[33]=2
 set udg_unit_bounty_dice_sides[33]=6
 set udg_unit_range[33]=500

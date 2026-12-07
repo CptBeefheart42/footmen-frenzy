@@ -1034,7 +1034,47 @@ def check_towerfire(run, bot):
                orders.get("friendly_attack"), "0")
 
 
-SCENARIOS = {"afk": check_afk, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "solo": check_solo, "solo-observer": check_solo_observer,
+def check_nopool(run, bot):
+    """Public bot override locks gold while allies can still share purchases."""
+    steps = {r.get("step"): r for r in run.rec("np")}
+    state = steps.get("state", {})
+    run.eq("Public override blocks gold and locks the Allies menu",
+           (state.get("override"), state.get("pool"), state.get("locked")), ("1", "0", "1"))
+    for name in ("herodrop", "packrecipe", "pack_stel", "boots", "fullinv"):
+        step = steps.get(name, {})
+        if name == "fullinv" and step.get("sold") == "0":
+            run.check("engine refused the full inventory sale", True)
+            continue
+        run.eq(name + " has no owner and the ally picks it up",
+               (step.get("ud"), step.get("h2")), ("0", "1"))
+        if name in ("herodrop", "packrecipe"):
+            run.eq(name + " can be handed back", (step.get("h2force"), step.get("h1")), ("1", "1"))
+    for name, stat in (("pack_tkno", "lvl"), ("pack_tgxp", "xp"), ("powerup", "hp")):
+        step = steps.get(name, {})
+        run.check(name + " benefits the ally", step.get("ud") == "0"
+                  and stat + "0" in step and as_int(step.get(stat + "1")) > as_int(step[stat + "0"]), str(step))
+    step = steps.get("stack", {})
+    run.check("ally can stack or carry the extra consumable", step.get("ud") == "0"
+              and (step.get("h2") == "1" or as_int(step.get("ch1")) > as_int(step.get("ch0"))), str(step))
+
+
+def check_pool_items(run, bot):
+    """An early gold override also leaves previously acquired gear unbound."""
+    steps = {r.get("step"): r for r in run.rec("pi")}
+    run.eq("Public starts without a bot override", steps.get("state", {}).get("override"), "0")
+    hd = steps.get("herodrop", {})
+    run.eq("pooling-allowed Pub: ally picks up dropped hero item", (hd.get("ud"), hd.get("h2")), ("0", "1"))
+    pr = steps.get("packrecipe", {})
+    run.eq("pooling-allowed Pub: ally picks up packhorse combined item", (pr.get("ud"), pr.get("h2")), ("0", "1"))
+    pw = steps.get("powerup", {})
+    run.check("pooling-allowed Pub: ally consumes ground powerup (tgxp) and gains XP",
+              pw.get("xp0") is not None and as_int(pw.get("xp1")) > as_int(pw.get("xp0")), f"{pw}")
+    tg = steps.get("toggle", {})
+    run.eq("bot gold lock keeps earlier purchases shareable",
+           (tg.get("override"), tg.get("pool"), tg.get("ud"), tg.get("h2")), ("1", "0", "0", "1"))
+
+
+SCENARIOS = {"afk": check_afk, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
 
 

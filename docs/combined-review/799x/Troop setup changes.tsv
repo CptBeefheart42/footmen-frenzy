@@ -17,7 +17,7 @@ Slot	Field	799W-RC6	Current
 44	udg_unit_HP	570	750
 47	udg_unit_HP	680	660
 49	udg_unit_HP	680	700
-51	udg_unit_HP	not stored	540
+51	udg_unit_HP	not stored	550
 52	udg_unit_HP	not stored	2000
 53	udg_unit_HP	not stored	600
 54	udg_unit_HP	not stored	1000
@@ -77,7 +77,6 @@ Slot	Field	799W-RC6	Current
 54	udg_unit_att_num_dice	not stored	1
 55	udg_unit_att_num_dice	not stored	1
 17	udg_unit_bounty_base	37	36
-33	udg_unit_bounty_base	105	108
 44	udg_unit_bounty_base	37	36
 51	udg_unit_bounty_base	not stored	37
 52	udg_unit_bounty_base	not stored	57
