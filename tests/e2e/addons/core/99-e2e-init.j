@@ -45,10 +45,16 @@ function FF_E2E_Init takes nothing returns nothing
         set i = i + 1
     endloop
     call TriggerAddAction(FF_E2E_chatTrig, function FF_E2E_OnChat)
-    // the client as the host: the map's game-type dialog (shown at 1s) pauses the game until it is answered. A
-    // client on the hosting-bot list never sees it (the map picks Pub mode itself, see FF_hostBotGame).
-    if GetLocalPlayer() == Player(0) and GetPlayerController(Player(0)) == MAP_CONTROL_USER and FF_E2E_HostClick() != "" and not FF_HostBotInGame() then
-        call FF_E2E_PhaseFile("WAIT 0 click " + FF_E2E_HostClick())
+    // the client as the host: the map's game-type dialog (shown at 1s) pauses the game until it is answered.
+    // On 799X, bot-hosted games still show the 2-button Pooling vote dialog (top button at 0.5 0.542).
+    if GetLocalPlayer() == Player(0) and GetPlayerController(Player(0)) == MAP_CONTROL_USER and FF_E2E_HostClick() != "" then
+        if FF_HostBotInGame() then
+            if FF_E2E_HostClick() != "0.5 0.542" then
+                call FF_E2E_PhaseFile("WAIT 0 click 0.5 0.542")
+            endif
+        else
+            call FF_E2E_PhaseFile("WAIT 0 click " + FF_E2E_HostClick())
+        endif
     endif
     // after the addons' own boot (FF_Init: 0.10s) and the map's init
     call FF_E2E_After(3.0, function FF_E2E_Start)
