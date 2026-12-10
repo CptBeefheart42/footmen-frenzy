@@ -47,6 +47,17 @@ class AbilityValuesTest(unittest.TestCase):
         self.assertLevels('799x', 'AREW', 'Owk1', [0, 0, 0, 0, 0, 0], pointer=1)
         self.assertLevels('799x', 'ARPA', 'ahdu', [7, 8, 9, 10, 11, 12])
 
+    def test_dark_binding_keeps_its_rc6_range_and_roots(self):
+        # Sylvanus's Dark Binding (A03B): RC6 cast range, the longer 12 s cooldown
+        self.assertLevels('799x', 'A03B', 'aran', [775, 800, 825, 850, 875, 900])
+        self.assertLevels('799x', 'A03B', 'acdn', [12, 12, 12, 12, 12, 12])
+        # The roots its dummy casts on every enemy in the area (A02A): damage, area, and no cooldown or mana cost
+        # at any level, so one dummy roots them all
+        self.assertLevels('799x', 'A02A', 'Eer1', [55, 70, 85, 110, 125, 130], pointer=1)
+        self.assertLevels('799x', 'A02A', 'aare', [125, 125, 125, 125, 125, 125])
+        self.assertLevels('799x', 'A02A', 'acdn', [0, 0, 0, 0, 0, 0])
+        self.assertLevels('799x', 'A02A', 'amcs', [0, 0, 0, 0, 0, 0])
+
 
 if __name__ == '__main__':
     unittest.main()
