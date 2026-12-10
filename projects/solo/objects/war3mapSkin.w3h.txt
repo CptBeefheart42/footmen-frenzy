@@ -622,13 +622,3 @@ fart string = "ReplaceableTextures\\CommandButtons\\BTNBinding.blp" # Icon
 fart string = "ReplaceableTextures\\CommandButtons\\BTNNetherDragon.blp" # Icon
 ftip string = "TRIGSTR_13594"           # Tooltip
 fube string = "TRIGSTR_5085"            # Tooltip - Extended
-[B02C : BEim]
-fart string = "ReplaceableTextures\\CommandButtons\\BTNDeadProphetStaff.blp"  # Icon
-ftip string = "Death Ward"                # Tooltip
-fube string = "This unit has Death Ward, it will take damage over time"  # Tooltip - Extended
-
-[B02D : BEsh]
-fnam string = "Blood Mark"                # Name (Editor Only)
-ftat string = "Abilities\\Spells\\Undead\\DeathandDecay\\DeathandDecayTarget.mdl"  # Target
-ftip string = "Blood Mark"                # Tooltip
-fube string = "This unit has been Blood Marked"  # Tooltip - Extended
