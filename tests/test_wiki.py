@@ -1,6 +1,7 @@
 """The wiki export: the object reader, the script and trace rules, and the export of the repository's real maps."""
 import gzip
 import json
+import shutil
 import stat
 import sys
 import tempfile
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools' / 'ff')]
 
 import objectdata  # noqa: E402
+import shared_code  # noqa: E402
 from repo import projects  # noqa: E402
 from wiki import bundle, export, stock  # noqa: E402
 from wiki.catalog import Catalog, ability_command, load_objects  # noqa: E402
@@ -20,10 +22,21 @@ from wiki.script import ScriptIndex  # noqa: E402
 from wiki.tables import script_tables  # noqa: E402
 
 
+SCRIPTS = Path(tempfile.mkdtemp(prefix='ff-wiki-test-'))
+
+
+def tearDownModule():
+    shutil.rmtree(SCRIPTS, ignore_errors=True)
+
+
 def repository_map(name: str) -> MapFiles:
-    """A map of the repository as committed: its text object data, its files and its own script (no build)."""
+    """A map of the repository as committed: its text object data, its files and its script with the shared code
+    put in, as the build does (no build)."""
     project = projects()[name]
-    return MapFiles(project.src, project.objects, project.src / 'war3map.j')
+    script = SCRIPTS / f'{name}.j'
+    if not script.is_file():
+        script.write_bytes(shared_code.assemble((project.src / 'war3map.j').read_bytes()))
+    return MapFiles(project.src, project.objects, script)
 
 
 def cached_pack() -> stock.StockPack | None:
