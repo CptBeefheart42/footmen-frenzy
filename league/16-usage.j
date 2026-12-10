@@ -671,7 +671,7 @@ function FF_Usage_Init takes nothing returns nothing
     call FF_us_SetCommands("-votekick -commands -players -forfeit -message -killme -reveal -guided -status -bounds")
     call FF_us_SetCommands("-bounty -repick -killa -mhoff -clear -debug -scale -mhon -time -swap -pool -next -help")
     call FF_us_SetCommands("-hero -kick -draw -gold -fog -cam -lvl -kd -ct -vk -p -t -c -i")
-    call FF_us_SetCommands("-sub -obs")
+    call FF_us_SetCommands("-obs")
     set FF_us_soldTimer = CreateTimer()
     set FF_st_hired = CreateGroup()
     set t = CreateTrigger()

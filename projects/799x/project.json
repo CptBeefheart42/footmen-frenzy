@@ -24,9 +24,6 @@
     "modes": {
       "4k": false
     },
-    "sub": {
-      "enabled": false
-    },
     "taverns": {
       "per_player": false
     }

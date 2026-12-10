@@ -80,7 +80,7 @@ def build(project: Project, name: str, out: Path | None = None, settings: dict |
         project: The map project.
         name: The map's file name, ending in .w3x; without the extension it is also the in-game map name.
         out: Another build folder (a variant of the map, e.g. for tests).
-        settings: Settings that replace the project's own, key by key (e.g. {"sub": {"enabled": True}}).
+        settings: Settings that replace the project's own, key by key (e.g. {"taverns": {"per_player": True}}).
         test: The parts of a test build. Such a map is never released: the release gate (`verify-map`, which rejects
             test code) is left out.
         title: The in-game map name, when it is not the file name without its extension.

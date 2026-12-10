@@ -22176,19 +22176,7 @@ function Trig_autopool_command_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_autopool_command_Func004Func005C takes nothing returns boolean
-    if ( not ( udg_player_active[GetConvertedPlayerId(udg_ally1[udg_temp_playernumber])] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_autopool_command_Func004Func006C takes nothing returns boolean
-    if ( not ( udg_player_active[GetConvertedPlayerId(udg_ally2[udg_temp_playernumber])] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared autopool-command/functions.j
 
 function Trig_autopool_command_Func004C takes nothing returns boolean
     if ( not ( udg_autopoool_allowed == true ) ) then
@@ -22351,18 +22339,7 @@ function InitTrig_autopool_execute takes nothing returns nothing
     call TriggerAddAction(gg_trg_autopool_execute, function Trig_autopool_execute_Actions)
 endfunction
 
-function Trig_autopool_time_Func001Func001C takes nothing returns boolean
-    if ( not ( udg_player_active[udg_autopoolto[udg_temp_playernumber]] == true ) ) then
-        return false
-    endif
-    if ( not ( udg_autopoolto[udg_temp_playernumber] >= 1 ) ) then
-        return false
-    endif
-    if ( not ( GetPlayerState(ConvertedPlayer(udg_temp_playernumber), PLAYER_STATE_RESOURCE_GOLD) > udg_pool_threshold[udg_temp_playernumber] ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared autopool-time/functions.j
 
 function Trig_autopool_time_Actions takes nothing returns nothing
     set udg_temp_playernumber=1

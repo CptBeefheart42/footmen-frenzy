@@ -131,7 +131,7 @@ def load_parser(bot):
 
 
 # Records the map writes before efl-bot's parser learns them, with where that happens; reported, never a failure.
-NOT_YET_IN_THE_BOT = {"sub": "efl-bot PR for 799X's -sub (league/22-sub.j)"}
+NOT_YET_IN_THE_BOT: dict[str, str] = {}
 
 
 def lost_values(mine, theirs):

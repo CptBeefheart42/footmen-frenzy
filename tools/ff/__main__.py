@@ -106,8 +106,7 @@ def link_skills() -> str:
 
 # Map variants the simulation plays too: a map built with some settings changed. Their scenarios are named
 # <variant>_*.lua (tests/simulation/run.py).
-SIM_VARIANTS = {'799x-sub': ('799x', {'sub': {'enabled': True}}),
-                '799x-pertav': ('799x', {'taverns': {'per_player': True}}),
+SIM_VARIANTS = {'799x-pertav': ('799x', {'taverns': {'per_player': True}}),
                 '799x-nopool': ('799x', {'pooling': {'pub_open_s': -1}})}
 
 
