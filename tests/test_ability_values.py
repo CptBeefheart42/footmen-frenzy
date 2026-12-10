@@ -1,0 +1,52 @@
+"""Ability values the league maps must keep: agreed balance values, read from the maps' real object data."""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools' / 'ff'))
+
+import objectdata  # noqa: E402
+
+OBJECTS = Path(__file__).resolve().parents[1] / 'projects'
+
+
+def levels(project: str, code: str, field: str, pointer: int = 0) -> dict[int, float]:
+    """The stored values of one ability field by level.
+
+    Args:
+        project: The map project, `799x` or `solo`.
+        code: The ability id, e.g. `A08W`.
+        field: The field id, e.g. `acdn`.
+        pointer: The data pointer of the field (1 for `DataA`, 0 for the common fields).
+
+    Returns:
+        Level to value, for the levels the map stores; a level missing here falls back to the stock value in game.
+    """
+    records = objectdata.read(OBJECTS / project / 'objects' / 'war3map.w3a.txt')
+    record = next(r for r in records if r.code == code)
+    return {c.level: c.value for c in record.cells if c.field == field and c.pointer == pointer}
+
+
+class AbilityValuesTest(unittest.TestCase):
+    """Each check names the ability, the field and its values from level 1 up."""
+
+    def assertLevels(self, project, code, field, expected, pointer=0):
+        got = levels(project, code, field, pointer)
+        self.assertEqual([got.get(level) for level in range(1, len(expected) + 1)], expected,
+                         f'{project} {code} {field}')
+
+    def test_soviet_sniper_keeps_its_rc6_values(self):
+        # Golovu Shot: cooldown and mana cost per level
+        self.assertLevels('799x', 'A08W', 'acdn', [220, 210, 200])
+        self.assertLevels('799x', 'A08W', 'amcs', [150, 175, 200])
+        self.assertLevels('799x', 'A08W', 'aran', [1300, 1300, 1300])
+        # Reposition: invisibility, backstab damage, transition time and the speed buff it leaves behind
+        self.assertLevels('799x', 'AREW', 'adur', [15, 16, 18, 19, 20, 23])
+        self.assertLevels('799x', 'AREW', 'ahdu', [15, 16, 18, 19, 20, 23])
+        self.assertLevels('799x', 'AREW', 'Owk3', [75, 150, 200, 250, 300, 350], pointer=3)
+        self.assertLevels('799x', 'AREW', 'Owk1', [0, 0, 0, 0, 0, 0], pointer=1)
+        self.assertLevels('799x', 'ARPA', 'ahdu', [7, 8, 9, 10, 11, 12])
+
+
+if __name__ == '__main__':
+    unittest.main()
