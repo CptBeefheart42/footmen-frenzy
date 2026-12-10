@@ -291,36 +291,11 @@ ftat string = ""                        # Target
 feat string = ""                        # Effect
 fsat string = ""                        # Special
 
-[BGr1 : Bslo]
-end = new
-fnam string = "Frenzy Slow"             # Name (Editor Only)
-ftip string = "Frenzy Slow"             # Tooltip
-fube string = "Movement slowed by 25%." # Tooltip - Extended
-
 [BGr2 : BPSE]
 end = new
 fnam string = "Frenzy Stun"             # Name (Editor Only)
 ftip string = "Frenzy Stun"             # Tooltip
 fube string = "Stunned briefly."        # Tooltip - Extended
-
-[BOr4 : BOae]
-end = new
-fnam string = "Protect Arrival"         # Name (Editor Only)
-ftip string = "Protect Arrival"         # Tooltip
-fube string = "Movement speed increased by 10%. Protect target: 5 seconds on arrival. Other allies: 2 seconds." # Tooltip - Extended
-fart string = "ReplaceableTextures\\PassiveButtons\\PASQuickMobility.blp" # Icon
-ftat string = ""                        # Target
-fta0 string = "origin"                  # Target Attachment Point 1
-fta1 string = ""                        # Target Attachment Point 2
-ftac int = 1                            # Target Attachments
-
-[BOr5 : Bslo]
-end = new
-fnam string = "Orianna Slow"            # Name (Editor Only)
-ftip string = "Command: Slow"           # Tooltip
-fube string = "Movement speed reduced by 25%." # Tooltip - Extended
-ftat string = "Abilities\\Spells\\Human\\slow\\slowtarget.mdl" # Target
-fta0 string = "origin"                  # Target Attachment Point 1
 
 [BMuv : BOae]
 end = new

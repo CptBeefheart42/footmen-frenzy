@@ -33,7 +33,6 @@ cast,A0IH,*,Serpent Ward copy (AOsw): see above
 effect,A0IH,*,Serpent Ward copy (AOsw): see above
 # 799X / Solo UPDATE38 heroes whose spells the map scripts (explained):
 cast,ADk2,*,Dragon Knight's crushing attacks (based on Attribute Bonus Aamk): a passive
-cast,AGr3,*,Gragas: a point-target channel (Ncl2 = 2) whose base order is stomp; the scenario issues stomp without a target
 mana,AMu1,*,Mundo pays with health: the map sets his mana to 0, so the test caster's mana is gone
 mana,AMu2,*,Mundo pays with health: the map sets his mana to 0, so the test caster's mana is gone
 mana,AMu3,*,Mundo pays with health: the map sets his mana to 0, so the test caster's mana is gone
