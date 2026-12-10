@@ -31187,10 +31187,6 @@ function Trig_Overdrive_Func003A takes nothing returns nothing
     call SetPlayerTechResearchedSwap('R00F', 1, GetEnumPlayer())
 endfunction
 
-
-
-
-
 function Trig_Overdrive_Actions takes nothing returns nothing
     call DisplayTextToForce(udg_all_players, "TRIGSTR_912")
     call ForForce(udg_all_players, function Trig_Overdrive_Func003A)
@@ -51076,6 +51072,16 @@ function InitTrig_BASE_FullSend takes nothing returns nothing
     call TriggerAddAction(gg_trg_BASE_FullSend, function Trig_BASE_FullSend_Actions)
 endfunction
 
+function Trig_BASE__Overdrive_Start_Actions takes nothing returns nothing
+    set udg_temp_playernumber=GetConvertedPlayerId(GetOwningPlayer(GetTriggerUnit()))
+    set udg_number_of_spawned_units[udg_temp_playernumber]=2
+    call StartTimerBJ(udg_timer_overdrive[udg_temp_playernumber], false, 45.00)
+    call StartTimerBJ(udg_timer_overdrive_CD[udg_temp_playernumber], false, 110.00)
+    call DisplayTextToForce(GetForceOfPlayer(GetTriggerPlayer()), "TRIGSTR_1700")
+endfunction
+
+//! shared base-overdrive/functions.j
+
 function Trig_BASE_production_ONOFF_Func001C takes nothing returns boolean
     if ( ( GetSpellAbilityId() == 'A0FS' ) ) then
         return true
@@ -51439,12 +51445,7 @@ function InitTrig_Dummy_to_Base takes nothing returns nothing
     call TriggerAddAction(gg_trg_Dummy_to_Base, function Trig_Dummy_to_Base_Actions)
 endfunction
 
-function Trig_Upgrades_level_Conditions takes nothing returns boolean
-    if ( not ( GetUnitTypeId(GetTriggerUnit()) == 'n003' ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared upgrades-shop-conditions/functions.j
 
 
 
@@ -51562,6 +51563,14 @@ function Trig_Upgrades_level_Func002Func013C takes nothing returns boolean
 endfunction
 
 function Trig_Upgrades_level_Func002A takes nothing returns nothing
+    // OVERDRIVE
+    if ( Trig_Upgrades_level_Func002Func002C() ) then
+        call SetPlayerTechResearchedSwap(GetResearched(), udg_temp_int, GetEnumPlayer())
+        set udg_temp_playernumber=GetConvertedPlayerId(GetEnumPlayer())
+        call UnitAddAbilityBJ('A082', udg_base[udg_temp_playernumber])
+    else
+        call DoNothing()
+    endif
     // BASE AURA
     if ( Trig_Upgrades_level_Func002Func004C() ) then
         call SetPlayerTechResearchedSwap(GetResearched(), udg_temp_int, GetEnumPlayer())
@@ -51682,6 +51691,8 @@ endfunction
 
 
 
+//! shared base-update-overdrive/functions.j
+
 function Trig_Update_base_variable_Func005C takes nothing returns boolean
     return false
 endfunction
@@ -51689,7 +51700,12 @@ endfunction
 function Trig_Update_base_variable_Actions takes nothing returns nothing
     set udg_temp_playernumber=GetConvertedPlayerId(GetTriggerPlayer())
     set udg_base[udg_temp_playernumber]=GetTriggerUnit()
-
+    if ( Trig_Update_base_variable_Func004C() ) then
+        call UnitAddAbilityBJ('A082', udg_base[udg_temp_playernumber])
+        call BlzStartUnitAbilityCooldown(udg_base[udg_temp_playernumber], 'A082', TimerGetRemaining(udg_timer_overdrive_CD[udg_temp_playernumber]))
+    else
+        call DoNothing()
+    endif
     if ( Trig_Update_base_variable_Func005C() ) then
         call BlzSetUnitMaxHP(udg_base[udg_temp_playernumber], ( BlzGetUnitMaxHP(udg_base[udg_temp_playernumber]) + 750 ))
         call BlzSetUnitRealFieldBJ(udg_base[udg_temp_playernumber], UNIT_RF_HP, I2R(BlzGetUnitMaxHP(udg_base[udg_temp_playernumber])))
@@ -57307,6 +57323,7 @@ function FF_Editor_InitTriggers takes nothing returns nothing
     call InitTrig_Tech_Delay_T1()
     call InitTrig_Tech_Delay_T2()
     call InitTrig_Tech_Delay_T3()
+    call InitTrig_Overdrive()
     call InitTrig_Taunt_Turtle_Upgrade()
     call InitTrig_Turtle_Level_2_purchase()
     call InitTrig_turn_trading_ON()
@@ -57588,7 +57605,8 @@ function FF_Editor_InitTriggers takes nothing returns nothing
     call InitTrig_UNIT_Tower_of_Terror_Nuke()
     call InitTrig_UNIT_Moonwell_heal()
     call InitTrig_BASE_FullSend()
-
+    call InitTrig_BASE__Overdrive_Start()
+    call InitTrig_BASE__Overdrive_END()
     call InitTrig_BASE_production_ONOFF()
     call InitTrig_BASE_AutoSend_ONOFF()
     call InitTrig_BASE_collect_gold()

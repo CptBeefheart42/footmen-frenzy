@@ -38468,13 +38468,6 @@ function InitTrig_BASE_FullSend takes nothing returns nothing
     call TriggerAddAction(gg_trg_BASE_FullSend, function Trig_BASE_FullSend_Actions)
 endfunction
 
-function Trig_BASE__Overdrive_Start_Conditions takes nothing returns boolean
-    if ( not ( GetSpellAbilityId() == 'A082' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
 function Trig_BASE__Overdrive_Start_Actions takes nothing returns nothing
     set udg_temp_playernumber=GetConvertedPlayerId(GetOwningPlayer(GetTriggerUnit()))
     set udg_number_of_spawned_units[udg_temp_playernumber]=2
@@ -38483,51 +38476,7 @@ function Trig_BASE__Overdrive_Start_Actions takes nothing returns nothing
     call SoloFootsDisplayMessageToForce(GetForceOfPlayer(GetTriggerPlayer()), "TRIGSTR_1700")
 endfunction
 
-function InitTrig_BASE__Overdrive_Start takes nothing returns nothing
-    set gg_trg_BASE__Overdrive_Start=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_BASE__Overdrive_Start, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_BASE__Overdrive_Start, Condition(function Trig_BASE__Overdrive_Start_Conditions))
-    call TriggerAddAction(gg_trg_BASE__Overdrive_Start, function Trig_BASE__Overdrive_Start_Actions)
-endfunction
-
-function Trig_BASE__Overdrive_END_Func001Func001C takes nothing returns boolean
-    if ( not ( TimerGetRemaining(udg_timer_overdrive[udg_X]) == 0.00 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_BASE__Overdrive_END_Actions takes nothing returns nothing
-    local timer expired=GetExpiredTimer()
-    local integer playerNumber=1
-    loop
-        exitwhen playerNumber > 12
-        if udg_timer_overdrive[playerNumber] == expired then
-            set udg_number_of_spawned_units[playerNumber]=1
-            set expired=null
-            return
-        endif
-        set playerNumber=playerNumber + 1
-    endloop
-    set expired=null
-endfunction
-
-function InitTrig_BASE__Overdrive_END takes nothing returns nothing
-    set gg_trg_BASE__Overdrive_END=CreateTrigger()
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[1])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[2])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[3])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[4])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[5])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[6])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[7])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[8])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[9])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[10])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[11])
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_BASE__Overdrive_END, udg_timer_overdrive[12])
-    call TriggerAddAction(gg_trg_BASE__Overdrive_END, function Trig_BASE__Overdrive_END_Actions)
-endfunction
+//! shared base-overdrive/functions.j
 
 function Trig_BASE_production_ONOFF_Func001C takes nothing returns boolean
     if ( ( GetSpellAbilityId() == 'A0FS' ) ) then
@@ -39414,19 +39363,7 @@ function InitTrig_Overdrive_Windwalk takes nothing returns nothing
     call TriggerAddAction(gg_trg_Overdrive_Windwalk, function Trig_Overdrive_Windwalk_Actions)
 endfunction
 
-function Trig_Upgrades_level_Conditions takes nothing returns boolean
-    if ( not ( GetUnitTypeId(GetTriggerUnit()) == 'n003' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Upgrades_level_Func002Func002C takes nothing returns boolean
-    if ( not ( GetResearched() == 'R009' ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared upgrades-shop-conditions/functions.j
 
 function Trig_Upgrades_level_Func002Func004Func002002002 takes nothing returns boolean
     return ( GetUnitTypeId(GetFilterUnit()) == 'h01S' )
@@ -39666,12 +39603,7 @@ function Trig_Update_base_variable_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Update_base_variable_Func004C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('R009', ConvertedPlayer(udg_temp_playernumber)) == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
+//! shared base-update-overdrive/functions.j
 
 function Trig_Update_base_variable_Func005C takes nothing returns boolean
     return false

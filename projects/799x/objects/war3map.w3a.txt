@@ -47522,3 +47522,21 @@ adur.5.0 unreal = 2.1599998             # Duration - Normal
 ahdu.5.0 unreal = 2.1599998             # Duration - Hero
 adur.6.0 unreal = 2.4                   # Duration - Normal
 ahdu.6.0 unreal = 2.4                   # Duration - Hero
+
+[A082 : AOw2]
+alev.0.0 int = 2                        # Levels
+arac.0.0 string = "other"               # Race
+aher.0.0 int = 0                        # Hero Ability
+acdn.1.0 unreal = 110                   # Cooldown
+ahdu.1.0 unreal = 0                     # Duration - Hero
+adur.1.0 unreal = 0                     # Duration - Normal
+amcs.1.0 int = 0                        # Mana Cost
+aare.1.0 unreal = 0                     # Area of Effect
+Wrs1.1.1 unreal = 1                     # Damage
+areq.0.0 string = "R009"                # Requirements
+acdn.2.0 unreal = 80                    # Cooldown
+ahdu.2.0 unreal = 0                     # Duration - Hero
+adur.2.0 unreal = 0                     # Duration - Normal
+amcs.2.0 int = 0                        # Mana Cost
+Wrs1.2.1 unreal = 1                     # Damage
+aare.2.0 unreal = 0                     # Area of Effect

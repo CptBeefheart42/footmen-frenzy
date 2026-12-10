@@ -17819,3 +17819,16 @@ anam.0.0 string = "TRIGSTR_14339"       # Name
 atat.0.0 string = ""                    # Target
 ata0.0.0 string = ""                    # Target Attachment Point 1
 ansf.0.0 string = "TRIGSTR_7584"        # Editor Suffix
+
+[A082 : AOw2]
+aret.0.0 string = ""                    # Tooltip - Learn
+arut.0.0 string = ""                    # Tooltip - Learn - Extended
+atp1.1.0 string = "TRIGSTR_5694"        # Tooltip - Normal
+aub1.1.0 string = "TRIGSTR_3202"        # Tooltip - Normal - Extended
+anam.0.0 string = "TRIGSTR_5692"        # Name
+acat.0.0 string = ""                    # Caster
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSpeedUp.blp" # Icon - Normal
+ahky.0.0 string = "TRIGSTR_6055"        # Hotkey - Normal
+abpx.0.0 int = 0                        # Button Position - Normal (X)
+abpy.0.0 int = 0                        # Button Position - Normal (Y)
+aub1.2.0 string = "TRIGSTR_14062"       # Tooltip - Normal - Extended

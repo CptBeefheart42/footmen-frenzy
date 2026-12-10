@@ -1907,3 +1907,12 @@ gar1.1.0 string = "ReplaceableTextures\\CommandButtons\\BTNCallToArms.blp" # Ico
 gbpx.0.0 int = 0                        # Button Position (X)
 
 [R0TC : Rhfl]
+
+[R009 : Rhpm]
+gnam.1.0 string = "TRIGSTR_5697"        # Name
+gbpy.0.0 int = 2                        # Button Position (Y)
+ghk1.1.0 string = "TRIGSTR_14646"       # Hotkey
+gnsf.1.0 string = ""                    # Editor Suffix
+gtp1.1.0 string = "TRIGSTR_5698"        # Tooltip
+gub1.1.0 string = "TRIGSTR_14585"       # Tooltip - Extended
+gar1.1.0 string = "ReplaceableTextures\\CommandButtons\\BTNSpeedUp.blp" # Icon

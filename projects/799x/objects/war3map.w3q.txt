@@ -494,3 +494,10 @@ greq.2.0 string = "R00J"                # Requirements
 grqc.1.0 string = "1"                   # Requirements - Levels
 
 [R0TC : Rhfl]
+
+[R009 : Rhpm]
+gglb.0.0 int = 500                      # Gold Base
+greq.1.0 string = "R00F"                # Requirements
+glmb.0.0 int = 0                        # Lumber Base
+gtib.0.0 int = 0                        # Time Base
+grqc.1.0 string = "1"                   # Requirements - Levels
