@@ -3168,12 +3168,6 @@ integer array SyncTicks
 integer array SyncWall
 integer array SyncNext
 integer SyncClock=0
-    unit array GSI_Source
-    timer array GSI_Expiry
-    group GSI_Shops = CreateGroup()
-    boolean GSI_Purchased = false
-    boolean GSI_Used = false
-    rect GSI_Bounds = null
 
 endglobals
 
@@ -12003,32 +11997,24 @@ function CreateNeutralPassiveBuildings takes nothing returns nothing
     call SetUnitColor(gg_unit_n004_0058, ConvertPlayerColor(0))
     set u=BlzCreateUnitWithSkin(p, 'n012', - 3008.0, 3008.0, 270.000, 'n012')
     set u=BlzCreateUnitWithSkin(p, 'n007', - 3136.0, 3008.0, 270.000, 'n007')
-    call GroupAddUnit(GSI_Shops,u)
-    call AddItemToStock(u,'IGs1',1,1)
     set u=BlzCreateUnitWithSkin(p, 'n01Y', - 3264.0, 2752.0, 270.000, 'n01Y')
     set u=BlzCreateUnitWithSkin(p, 'n01T', - 3264.0, 2880.0, 270.000, 'n01T')
     set u=BlzCreateUnitWithSkin(p, 'n00R', - 3264.0, 3008.0, 345.630, 'n00R')
     call SetUnitColor(u, ConvertPlayerColor(10))
     set u=BlzCreateUnitWithSkin(p, 'n012', 3264.0, 2752.0, 270.000, 'n012')
     set u=BlzCreateUnitWithSkin(p, 'n007', 3264.0, 2880.0, 270.000, 'n007')
-    call GroupAddUnit(GSI_Shops,u)
-    call AddItemToStock(u,'IGs1',1,1)
     set u=BlzCreateUnitWithSkin(p, 'n01Y', 3008.0, 3008.0, 270.000, 'n01Y')
     set u=BlzCreateUnitWithSkin(p, 'n01T', 3136.0, 3008.0, 270.000, 'n01T')
     set u=BlzCreateUnitWithSkin(p, 'n00R', 3264.0, 3008.0, 255.271, 'n00R')
     call SetUnitColor(u, ConvertPlayerColor(10))
     set u=BlzCreateUnitWithSkin(p, 'n012', 3008.0, - 3520.0, 270.000, 'n012')
     set u=BlzCreateUnitWithSkin(p, 'n007', 3136.0, - 3520.0, 270.000, 'n007')
-    call GroupAddUnit(GSI_Shops,u)
-    call AddItemToStock(u,'IGs1',1,1)
     set u=BlzCreateUnitWithSkin(p, 'n01Y', 3264.0, - 3264.0, 270.000, 'n01Y')
     set u=BlzCreateUnitWithSkin(p, 'n01T', 3264.0, - 3392.0, 270.000, 'n01T')
     set u=BlzCreateUnitWithSkin(p, 'n00R', 3264.0, - 3520.0, 161.536, 'n00R')
     call SetUnitColor(u, ConvertPlayerColor(10))
     set u=BlzCreateUnitWithSkin(p, 'n012', - 3264.0, - 3264.0, 270.000, 'n012')
     set u=BlzCreateUnitWithSkin(p, 'n007', - 3264.0, - 3392.0, 270.000, 'n007')
-    call GroupAddUnit(GSI_Shops,u)
-    call AddItemToStock(u,'IGs1',1,1)
     set u=BlzCreateUnitWithSkin(p, 'n01Y', - 3008.0, - 3520.0, 270.000, 'n01Y')
     set u=BlzCreateUnitWithSkin(p, 'n01T', - 3136.0, - 3520.0, 270.000, 'n01T')
     set u=BlzCreateUnitWithSkin(p, 'n00R', - 3264.0, - 3520.0, 75.492, 'n00R')
@@ -52857,141 +52843,6 @@ function DraftStart takes nothing returns nothing
     call TimerStart(CreateTimer(), 0.25, true, function DraftUpdate)
 endfunction
 
-function GSI_Blocked takes unit u returns boolean
-    local integer i = 0
-    loop
-        exitwhen i >= bj_MAX_PLAYER_SLOTS
-        if GSI_Source[i] != null and TimerGetRemaining(GSI_Expiry[i]) > 0.0 and IsUnitEnemy(u, Player(i)) then
-            return true
-        endif
-        set i = i + 1
-    endloop
-    return false
-endfunction
-
-function GSI_Guard takes nothing returns nothing
-    local unit u = GetTriggerUnit()
-    local ability a = BlzGetUnitAbility(u, GetSpellAbilityId())
-    if GetUnitTypeId(u) != 'hGs1' and GSI_Blocked(u) and not BlzGetAbilityBooleanField(a, ABILITY_BF_ITEM_ABILITY) then
-        call IssueImmediateOrder(u, "stop")
-    endif
-    set a = null
-    set u = null
-endfunction
-
-function GSI_Pulse takes nothing returns nothing
-    local integer i = 0
-    loop
-        exitwhen i >= bj_MAX_PLAYER_SLOTS
-        if GSI_Source[i] != null and TimerGetRemaining(GSI_Expiry[i]) > 0.0 then
-            // Native instant Silence, refreshed before its short buff can expire.
-            // No channel to interrupt; newly spawned/revived/dispelled enemies join next pulse.
-            call IssuePointOrder(GSI_Source[i], "silence", GetRectCenterX(GSI_Bounds), GetRectCenterY(GSI_Bounds))
-        endif
-        set i = i + 1
-    endloop
-endfunction
-
-function GSI_Expire takes nothing returns nothing
-    local integer i = 0
-    local unit u
-    local group g = CreateGroup()
-    loop
-        exitwhen i >= bj_MAX_PLAYER_SLOTS or GSI_Expiry[i] == GetExpiredTimer()
-        set i = i + 1
-    endloop
-    if i < bj_MAX_PLAYER_SLOTS then
-        call RemoveUnit(GSI_Source[i])
-        set GSI_Source[i] = null
-        call GroupEnumUnitsInRect(g, GSI_Bounds, null)
-        loop
-            set u = FirstOfGroup(g)
-            exitwhen u == null
-            call GroupRemoveUnit(g, u)
-            if not GSI_Blocked(u) then
-                call UnitRemoveAbility(u, 'BGs1')
-                call UnitRemoveAbility(u, 'BGs2')
-            endif
-        endloop
-    endif
-    call DestroyGroup(g)
-    set g = null
-    set u = null
-endfunction
-
-function GSI_Start takes unit caster returns nothing
-    local integer i = GetPlayerId(GetOwningPlayer(caster))
-    local real x = GetRectCenterX(GSI_Bounds)
-    local real y = GetRectCenterY(GSI_Bounds)
-    if GSI_Used then
-        return
-    endif
-    set GSI_Used = true
-    if GSI_Source[i] == null then
-        set GSI_Source[i] = CreateUnit(Player(i), 'hGs1', x, y, 0.0)
-        call SetUnitPathing(GSI_Source[i], false)
-    endif
-    if GSI_Expiry[i] == null then
-        set GSI_Expiry[i] = CreateTimer()
-    endif
-    call TimerStart(GSI_Expiry[i], 120.0, false, function GSI_Expire)
-    call GSI_Pulse()
-    call DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 5.0, GetPlayerName(Player(i)) + " used Global Silence: enemy spellcasting is suppressed for 120 seconds.")
-endfunction
-
-function GSI_Cast takes nothing returns nothing
-    if GetSpellAbilityId() == 'AGs1' then
-        call GSI_Start(GetTriggerUnit())
-    endif
-endfunction
-
-function GSI_UseItem takes nothing returns nothing
-    if GetItemTypeId(GetManipulatedItem()) == 'IGs1' then
-        call GSI_Start(GetTriggerUnit())
-    endif
-endfunction
-
-function GSI_Purchase takes nothing returns nothing
-    local item scroll = GetSoldItem()
-    local unit shop
-    if GetItemTypeId(scroll) == 'IGs1' then
-        if GSI_Purchased then
-            call RemoveItem(scroll)
-            call AdjustPlayerStateBJ(6000, GetOwningPlayer(GetBuyingUnit()), PLAYER_STATE_RESOURCE_GOLD)
-        else
-            set GSI_Purchased = true
-            loop
-                set shop = FirstOfGroup(GSI_Shops)
-                exitwhen shop == null
-                call RemoveItemFromStock(shop, 'IGs1')
-                call GroupRemoveUnit(GSI_Shops, shop)
-            endloop
-        endif
-    endif
-    set scroll = null
-    set shop = null
-endfunction
-
-function GSI_Init takes nothing returns nothing
-    local trigger t = CreateTrigger()
-    local timer pulse = CreateTimer()
-    call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_SELL_ITEM)
-    call TriggerAddAction(t, function GSI_Purchase)
-    set t = CreateTrigger()
-    set GSI_Bounds = GetWorldBounds()
-    call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_SPELL_CHANNEL)
-    call TriggerAddAction(t, function GSI_Guard)
-    set t = CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_USE_ITEM)
-    call TriggerAddAction(t, function GSI_UseItem)
-    call TimerStart(pulse, 0.25, true, function GSI_Pulse)
-    set pulse = null
-    set t = null
-endfunction
-
-
-
-
 function main takes nothing returns nothing
     call SetCameraBounds(- 3328.0 + GetCameraMargin(CAMERA_MARGIN_LEFT), - 3584.0 + GetCameraMargin(CAMERA_MARGIN_BOTTOM), 3328.0 - GetCameraMargin(CAMERA_MARGIN_RIGHT), 3072.0 - GetCameraMargin(CAMERA_MARGIN_TOP), - 3328.0 + GetCameraMargin(CAMERA_MARGIN_LEFT), 3072.0 - GetCameraMargin(CAMERA_MARGIN_TOP), 3328.0 - GetCameraMargin(CAMERA_MARGIN_RIGHT), - 3584.0 + GetCameraMargin(CAMERA_MARGIN_BOTTOM))
     call SetDayNightModels("Environment\\DNC\\DNCLordaeron\\DNCLordaeronTerrain\\DNCLordaeronTerrain.mdl", "Environment\\DNC\\DNCLordaeron\\DNCLordaeronUnit\\DNCLordaeronUnit.mdl")
@@ -53006,7 +52857,6 @@ function main takes nothing returns nothing
     call InitUpgrades()
     call CreateAllUnits()
     call InitBlizzard()
-    call GSI_Init()
 
 call ExecuteFunc("jasshelper__initstructs604298953")
 call ExecuteFunc("TimerUtils___init")

@@ -30,7 +30,7 @@ def visible_unit(obj):
         return False
     # Locust alone is not evidence of a helper: Carrion Swarm and Locust Swarm
     # create real attackers with it. These objects instead cast or detect for a spell.
-    return not (name in {'caster', 'global silence aura source', 'destiny detection', 'shadow step vision',
+    return not (name in {'caster', 'destiny detection', 'shadow step vision',
                          'thunder', 'waterfall', 'ice chaos orb', 'fire chaos orb', 'lightning chaos orb',
                          'ball', 'random hero'}
                 and any(f['field'] == 'uabi' and 'Aloc' in f['ids'] for f in obj['linked_fields']))

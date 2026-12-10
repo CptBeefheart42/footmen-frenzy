@@ -1447,8 +1447,3 @@ ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 
 [I02V : will]
-
-[IGs1 : sror]
-end = new
-utub string = "Silences enemy non-item spells across the map for 120 seconds. One charge. Only one scroll can be purchased per game, shared across all shops." # Tooltip - Extended
-ides string = "Silences enemy non-item spells across the map for 120 seconds. One charge. Only one scroll can be purchased per game, shared across all shops." # Description

@@ -383,27 +383,3 @@ fsat string = ""                        # Special
 fmat string = ""                        # Missile Art
 flig string = ""                        # Lightning
 ftac int = 0                            # Target Attachments
-
-[BGs1 : BNsi]
-end = new
-fnam string = "Global Silence"          # Name (Editor Only)
-ftip string = "Global Silence"          # Tooltip
-fube string = "Global Silence is active. Enemy spellcasting is suppressed and reapplied after dispels until the 120-second field expires." # Tooltip - Extended
-fart string = "ReplaceableTextures\\CommandButtons\\BTNSilence.blp" # Icon
-ftat string = "Abilities\\Spells\\Other\\Silence\\SilenceTarget.mdl" # Target
-fta0 string = "overhead"                # Target Attachment Point 1
-ftac int = 1                            # Target Attachments
-feat string = ""                        # Effect
-fsat string = ""                        # Special
-
-[BGs2 : Basl]
-end = new
-fnam string = "Global Silence"          # Name (Editor Only)
-ftip string = "Global Silence"          # Tooltip
-fube string = "Global Silence is active. Enemy spellcasting is suppressed and reapplied after dispels until the 120-second field expires." # Tooltip - Extended
-fart string = "ReplaceableTextures\\CommandButtons\\BTNSilence.blp" # Icon
-ftat string = "Abilities\\Spells\\Other\\Silence\\SilenceTarget.mdl" # Target
-fta0 string = "overhead"                # Target Attachment Point 1
-ftac int = 1                            # Target Attachments
-feat string = ""                        # Effect
-fsat string = ""                        # Special

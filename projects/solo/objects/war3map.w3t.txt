@@ -1159,24 +1159,3 @@ igol int = 2500                         # Gold Cost
 icla string = "Campaign"                # Classification
 isst int = 140                          # Stock Start Delay
 istr int = 3600                         # Stock Replenish Interval
-
-[IGs1 : sror]
-end = new
-unam string = "Scroll of Global Silence" # Name
-utip string = "Purchase Scroll of Global Silence" # Tooltip - Basic
-utub string = "Silences enemy non-item spells across the map for 120 seconds. One charge. Only one scroll can be purchased per game, shared across all shops." # Tooltip - Extended
-ides string = "Silences enemy non-item spells across the map for 120 seconds. One charge. Only one scroll can be purchased per game, shared across all shops." # Description
-iico string = "ReplaceableTextures\\CommandButtons\\BTNSilence.blp" # Interface Icon
-iabi string = "AGs1"                    # Abilities
-iuse int = 1                            # Number of Charges
-iusa int = 1                            # Actively Used
-iper int = 1                            # Perishable
-iprn int = 1                            # Include As Random Choice
-igol int = 6000                         # Gold Cost
-ilum int = 0                            # Lumber Cost
-isst int = 1                            # Stock Start Delay
-isto int = 1                            # Stock Maximum
-istr int = 99999                        # Stock Replenish Interval
-icla string = "Purchasable"             # Classification
-uhot string = ""                        # Hotkey
-ureq string = ""                        # Requirements
