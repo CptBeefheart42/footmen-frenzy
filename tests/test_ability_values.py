@@ -58,6 +58,18 @@ class AbilityValuesTest(unittest.TestCase):
         self.assertLevels('799x', 'A02A', 'acdn', [0, 0, 0, 0, 0, 0])
         self.assertLevels('799x', 'A02A', 'amcs', [0, 0, 0, 0, 0, 0])
 
+    def test_no_level_between_others_falls_back_to_stock(self):
+        # A level stored on both sides but not itself reads the stock value in game: Legal Research's cooldown,
+        # Holy Dog Aura's armor and Entangling Roots' range each had such a gap at level 4 or 2
+        self.assertLevels('799x', 'A08Y', 'acdn', [9, 8, 7, 6, 6, 6])
+        self.assertLevels('799x', 'A0CA', 'Had1', [2.5, 3.5, 5, 7, 8, 10], pointer=1)
+        self.assertLevels('799x', 'AEer', 'aran', [650, 700, 750, 800, 850, 875])
+        for project in ('799x', 'solo'):
+            for code, field, pointer in (('A08Y', 'acdn', 0), ('AEer', 'aran', 0)):
+                stored = levels(project, code, field, pointer)
+                with self.subTest(project=project, code=code, field=field):
+                    self.assertEqual(sorted(stored), list(range(1, max(stored) + 1)))
+
 
 if __name__ == '__main__':
     unittest.main()
