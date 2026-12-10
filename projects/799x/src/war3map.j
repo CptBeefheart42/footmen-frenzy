@@ -3072,7 +3072,6 @@ timer LGOLD_timer= null
 
 //JASSHelper struct globals:
 
-hashtable FFR7_MassSpeedHash= null
 // Explicit SD random purchase; initial seeds stay excluded after purchases/repicks.
 boolean array FFR_Seeded
 boolean array FFR_Used
@@ -10553,40 +10552,6 @@ function FFGS_ComputeStats takes integer idx,integer pn returns nothing
     set p=null
 endfunction
 
-function FFR7_MassSpeedExpire takes nothing returns nothing
-    local timer t=GetExpiredTimer()
-    local integer key=GetHandleId(t)
-    local unit u=LoadUnitHandle(FFR7_MassSpeedHash, key, 0)
-    if u != null and GetUnitTypeId(u) != 0 then
-        call SetUnitMoveSpeed(u, LoadReal(FFR7_MassSpeedHash, key, 1))
-    endif
-    call FlushChildHashtable(FFR7_MassSpeedHash, key)
-    call DestroyTimer(t)
-    set u=null
-    set t=null
-endfunction
-
-function FFR7_ApplyMassSpeed takes unit u returns nothing
-    local timer t
-    local integer key
-    if u == null or not udg_mass_active or udg_mode_no_mass or IsUnitHidden(u) then
-        return
-    endif
-    if GetUnitTypeId(u) != 'hfoo' and GetUnitTypeId(u) != 'h060' then
-        return
-    endif
-    if FFR7_MassSpeedHash == null then
-        set FFR7_MassSpeedHash=InitHashtable()
-    endif
-    set t=CreateTimer()
-    set key=GetHandleId(t)
-    call SaveUnitHandle(FFR7_MassSpeedHash, key, 0, u)
-    call SaveReal(FFR7_MassSpeedHash, key, 1, GetUnitMoveSpeed(u))
-    call SetUnitMoveSpeed(u, GetUnitMoveSpeed(u) * 1.30)
-    call TimerStart(t, 6.00, false, function FFR7_MassSpeedExpire)
-    set t=null
-endfunction
-
 function MF_SetAttackRange takes unit u, real desired returns nothing
     local real primary = BlzGetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_RANGE, 0)
     local real secondary = BlzGetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_RANGE, 1)
@@ -10620,7 +10585,6 @@ function FFGS_ApplyUnit takes unit u, integer idx, integer pn returns nothing
     call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[idx])
     call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[idx])
     call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[idx])
-    call FFR7_ApplyMassSpeed(u)
     // footmen - invul premass
     if ffgs_footmen_rules[idx] and ( udg_spawnprotection == true ) then
         call UnitAddAbility(u, 'Avul')
@@ -10725,7 +10689,6 @@ function F35_ReleaseMass takes nothing returns nothing
             call SetUnitInvulnerable(u, false)
             call UnitRemoveAbility(u, 'Avul')
             call ShowUnit(u, true)
-            call FFR7_ApplyMassSpeed(u)
             call PauseUnit(u, false)
             if udg_autosend[pn] then
                 call IssuePointOrder(u, "attack", ffgs_center_x, ffgs_center_y)
@@ -30511,9 +30474,6 @@ function Trig_Mass_START_Func002Func014Func004Func002C takes nothing returns boo
 endfunction
 
 function Trig_Mass_START_Func002Func014Func004A takes nothing returns nothing
-    if IsUnitAliveBJ(GetEnumUnit()) then
-        call FFR7_ApplyMassSpeed(GetEnumUnit())
-    endif
     call UnitRemoveAbilityBJ('Avul', GetEnumUnit())
     if ( Trig_Mass_START_Func002Func014Func004Func002C() ) then
         call IssuePointOrderLocBJ(GetEnumUnit(), "attack", GetRectCenter(GetPlayableMapRect()))
