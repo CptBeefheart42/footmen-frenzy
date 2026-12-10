@@ -11,6 +11,11 @@
   "start_map": {
     "name": "Solo Foots UPDATE38.w3x"
   },
+  "settings": {
+    "heroes": {
+      "guardian": false
+    }
+  },
   "stub_functions": [
     "SoloFootsFFWriteHeroKill",
     "SoloFootsFFWriteResult",

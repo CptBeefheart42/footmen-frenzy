@@ -13,12 +13,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
+sys.path.insert(0, str(ROOT / 'tools'))
 
 import blobs  # noqa: E402
 import leaks  # noqa: E402
 import build  # noqa: E402
 import lookup  # noqa: E402
 import releases  # noqa: E402
+import shared_code  # noqa: E402
 from install import install  # noqa: E402
 from repo import ROOT as REPO, projects  # noqa: E402
 
@@ -100,10 +102,17 @@ class SettingsTest(unittest.TestCase):
         self.assertTrue(text.splitlines()[1] == 'globals' and text.rstrip().endswith('endglobals'))
 
     def test_every_setting_the_script_uses_is_set(self):
-        project = projects()['799x']
-        used = set(re.findall(r'\bFF_CFG_\w+', (project.src / 'war3map.j').read_text(encoding='utf-8', errors='replace')))
-        defined = set(re.findall(r'constant \w+ (FF_CFG_\w+)', build.settings_addon(project)))
-        self.assertEqual(used - defined, set())
+        for name, project in projects().items():
+            script = shared_code.assemble((project.src / 'war3map.j').read_bytes()).decode('utf-8', errors='replace')
+            used = set(re.findall(r'\bFF_CFG_\w+', script))
+            defined = set(re.findall(r'constant \w+ (FF_CFG_\w+)', build.settings_addon(project)))
+            with self.subTest(project=name):
+                self.assertEqual(used - defined, set())
+
+    def test_guardian_is_left_out_unless_switched_on(self):
+        for name, project in projects().items():
+            with self.subTest(project=name):
+                self.assertIn('constant boolean FF_CFG_HEROES_GUARDIAN = false', build.settings_addon(project))
 
 
 class ReleaseTest(unittest.TestCase):

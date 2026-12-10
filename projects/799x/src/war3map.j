@@ -3301,6 +3301,8 @@ endglobals
 // The channel guard uses active source timers, never a removable buff, to close dispel/application gaps.
 // Item custom values 1..24 store the bound player's zero-based index plus one.
 // This map previously had no item custom-value readers or writers.
+//! shared hero-roster/functions.j
+
 function CreepLimit_CountFilter takes nothing returns boolean
     return ( GetUnitTypeId(GetFilterUnit()) == GetUnitTypeId(udg_temp_unit) ) and ( IsUnitAlly(GetFilterUnit(), udg_temp_player) == true ) and ( IsUnitDeadBJ(GetFilterUnit()) == false )
 endfunction
@@ -3730,7 +3732,7 @@ function AllowAPHeroes takes nothing returns boolean
 endfunction
 
 function MF_HeroDisabled takes integer id returns boolean
-    if id == 'HMu1' or id == 'HVg1' or id == 'HTf1' or id == 'HOr1' or id == 'HGr1' then
+    if id == 'HMu1' or id == 'HVg1' or id == 'HTf1' or id == 'HOr1' or id == 'HGr1' or (id == 'H043' and not FF_CFG_HEROES_GUARDIAN) then
         return true
     endif
     return id == 'E000' or id == 'E001' or id == 'E008' or id == 'E009' or id == 'E00J' or id == 'E00K' or id == 'E00L' or id == 'E01G' or id == 'Edmm' or id == 'H00E' or id == 'H00K' or id == 'H00U' or id == 'H01Q' or id == 'H02W' or id == 'H05E' or id == 'H05N' or id == 'HDk1' or id == 'Hpal' or id == 'N017' or id == 'N018' or id == 'N01G' or id == 'N01H' or id == 'N01I' or id == 'N03J' or id == 'Naka' or id == 'Nal2' or id == 'Nal3' or id == 'Nalc' or id == 'Nalm' or id == 'Nbrn' or id == 'Nfir' or id == 'Nngs' or id == 'Npbm' or id == 'Nswt' or id == 'O00G' or id == 'U00F' or id == 'hSHC' or id == 'test'
@@ -6805,7 +6807,9 @@ function CreateNeutralPassive takes nothing returns nothing
     set u=BlzCreateUnitWithSkin(p, 'H04U', - 642.5, - 988.0, 180.786, 'H04U')
     set u=BlzCreateUnitWithSkin(p, 'O00X', - 558.3, - 1692.9, 269.332, 'O00X')
     call SetHeroLevel(u, 18, false)
-    set u=BlzCreateUnitWithSkin(p, 'H043', - 318.5, - 1694.8, 267.746, 'H043')
+    if FF_CFG_HEROES_GUARDIAN then
+        set u=BlzCreateUnitWithSkin(p, 'H043', - 318.5, - 1694.8, 267.746, 'H043')
+    endif
     set u=BlzCreateUnitWithSkin(p, 'O00T', - 341.2, - 1269.1, 261.869, 'O00T')
     set u=BlzCreateUnitWithSkin(p, 'H03U', - 440.9, - 1688.6, 257.578, 'H03U')
     set u=BlzCreateUnitWithSkin(p, 'H048', - 668.5, - 1693.5, 258.262, 'H048')
@@ -19978,15 +19982,15 @@ set udg_hero_move_base[71]=320
 set udg_hero_turnrate[71]=0.6
 
 //Guardian
-set udg_hero_category[72]=15
-set udg_hero_STR_base[72]=18
-set udg_hero_STR_inc[72]=2
-set udg_hero_AGI_base[72]=18
-set udg_hero_AGI_inc[72]=1.5
-set udg_hero_INT_base[72]=21
-set udg_hero_INT_inc[72]=2.5
-set udg_hero_move_base[72]=320
-set udg_hero_turnrate[72]=0.6
+set udg_hero_category[91]=15
+set udg_hero_STR_base[91]=18
+set udg_hero_STR_inc[91]=2
+set udg_hero_AGI_base[91]=18
+set udg_hero_AGI_inc[91]=1.5
+set udg_hero_INT_base[91]=21
+set udg_hero_INT_inc[91]=2.5
+set udg_hero_move_base[91]=320
+set udg_hero_turnrate[91]=0.6
 
 //Archangel
 set udg_hero_category[73]=15
@@ -20187,15 +20191,15 @@ set udg_hero_move_base[90]=310
 set udg_hero_turnrate[90]=0.6
 
 //Sylvanus
-set udg_hero_category[91]=2
-set udg_hero_STR_base[91]=17
-set udg_hero_STR_inc[91]=1.8
-set udg_hero_AGI_base[91]=20
-set udg_hero_AGI_inc[91]=2.2
-set udg_hero_INT_base[91]=17
-set udg_hero_INT_inc[91]=1.9
-set udg_hero_move_base[91]=320
-set udg_hero_turnrate[91]=0.6
+set udg_hero_category[72]=2
+set udg_hero_STR_base[72]=17
+set udg_hero_STR_inc[72]=1.8
+set udg_hero_AGI_base[72]=20
+set udg_hero_AGI_inc[72]=2.2
+set udg_hero_INT_base[72]=17
+set udg_hero_INT_inc[72]=1.9
+set udg_hero_move_base[72]=320
+set udg_hero_turnrate[72]=0.6
 
 
 
@@ -32673,7 +32677,7 @@ function Trig_debugmode_Actions takes nothing returns nothing
     call EnableTrigger(gg_trg_debug)
     call EnableTrigger(gg_trg_debug_show_order_ids)
     set udg_mode_debugmode=true
-    set udg_total_hero_count=91
+    set udg_total_hero_count=FF_HeroRosterCount()
     if udg_selected_mode == 0 then
         call ConditionalTriggerExecute(gg_trg_MODE_set_pub_game_default)
     endif

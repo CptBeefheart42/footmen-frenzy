@@ -71,7 +71,7 @@ function Trig_set_hero_numbers_Actions takes nothing returns nothing
     set udg_hero_type[69]='H03Q'
     set udg_hero_type[70]='U00F'
     set udg_hero_type[71]='O00X'
-    set udg_hero_type[72]='H043'
+    set udg_hero_type[72]='N00H'
     set udg_hero_type[73]='H03U'
     set udg_hero_type[74]='H048'
     set udg_hero_type[75]='O010'
@@ -90,9 +90,9 @@ function Trig_set_hero_numbers_Actions takes nothing returns nothing
     set udg_hero_type[88]='H04Y'
     set udg_hero_type[89]='H04F'
     set udg_hero_type[90]='O01L'
-    set udg_hero_type[91]='N00H'
+    set udg_hero_type[91]='H043'
     // set hero count
-    set udg_total_hero_count=91
+    set udg_total_hero_count=FF_HeroRosterCount()
     // ##########################################
     set udg_hero_type[99]='H02W'
     // Hero Showroom

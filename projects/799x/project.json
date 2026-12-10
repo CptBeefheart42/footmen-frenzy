@@ -26,6 +26,9 @@
     },
     "taverns": {
       "per_player": false
+    },
+    "heroes": {
+      "guardian": false
     }
   }
 }
