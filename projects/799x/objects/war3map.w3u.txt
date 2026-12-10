@@ -15305,14 +15305,6 @@ ua1w string = "normal"                  # Attack 1 - Weapon Type
 ucs1 string = "MetalHeavySlice"         # Attack 1 - Weapon Sound
 ucbs unreal = 0.2                       # Animation - Cast Backswing
 
-[n0HK : ngme]
-uabi string = "Avul,Aneu,Apit,ANre"     # Normal
-usei string = ""                        # Items Sold
-upri int = 2                            # Priority
-utar string = "invulnerable"            # Targeted as
-ucol unreal = 32                        # Collision Size
-ucbs unreal = 0.1                       # Animation - Cast Backswing
-
 [h060 : hfoo]
 end = base
 ufoo int = 0                            # Food Cost

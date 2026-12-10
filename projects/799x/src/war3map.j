@@ -868,9 +868,6 @@ boolean array udg_hook_first
 lightning array udg_hook_lightning
 real array udg_hook_range
 unit array udg_hook_caster
-// Refund amount for a rejected Grappling Hook purchase. Keep in step with the
-// igol field on item I0HK in war3map.w3t.
-integer udg_hook_shop_cost= 750
 integer udg_colossal_wave_id= 0
 integer array udg_colossal_unit_mp_base
 timer udg_timer_mm_autopick= null
@@ -2659,7 +2656,6 @@ trigger gg_trg_HERO_Prison_Wall_countdown= null
 trigger gg_trg_HERO_Hook_Throw= null
 trigger gg_trg_HERO_Hook_Loop= null
 trigger gg_trg_HERO_break_loop_if_tp= null
-trigger gg_trg_HOOK_Merchant= null
 trigger gg_trg_HERO_Warlock_Vengaence= null
 trigger gg_trg_Warlock_Vengeance_Expire= null
 trigger gg_trg_HERO_Wheelchair_Warlock_Duplicate= null

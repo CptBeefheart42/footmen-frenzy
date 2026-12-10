@@ -7130,11 +7130,6 @@ uclr int = 125                          # Tinting Color 1 (Red)
 uclg int = 125                          # Tinting Color 2 (Green)
 uclb int = 125                          # Tinting Color 3 (Blue)
 
-[n0HK : ngme]
-unam string = "TRIGSTR_12883"           # Name
-utip string = "TRIGSTR_13246"           # Tooltip - Basic
-utub string = "TRIGSTR_13247"           # Tooltip - Extended
-
 [h060 : hfoo]
 unam string = ""                        # Name
 utip string = ""                        # Tooltip - Basic
