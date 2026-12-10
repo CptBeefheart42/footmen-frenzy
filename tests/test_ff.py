@@ -71,6 +71,14 @@ class BinariesTest(unittest.TestCase):
         self.assertTrue(blobs.lfs_url().startswith(('https://', 'http://')))
         self.assertTrue(blobs.lfs_url().endswith('.git/info/lfs/objects/batch'))
 
+    def test_lfs_address_of_every_remote_form(self):
+        batch = 'https://example.org/team/maps.git/info/lfs/objects/batch'
+        for remote in ('https://example.org/team/maps.git', 'https://example.org/team/maps',
+                       'git@example.org:team/maps.git', 'ssh://git@example.org:222/team/maps.git',
+                       'ssh://example.org/team/maps'):
+            with self.subTest(remote=remote):
+                self.assertEqual(blobs.lfs_url_for(remote), batch)
+
 
 class LookupTest(unittest.TestCase):
     """The MPQ hashes match the format's published constants."""
