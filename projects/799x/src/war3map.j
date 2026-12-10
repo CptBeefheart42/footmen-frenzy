@@ -52380,72 +52380,6 @@ function InitTrig_Dummy_to_Base takes nothing returns nothing
     call TriggerAddAction(gg_trg_Dummy_to_Base, function Trig_Dummy_to_Base_Actions)
 endfunction
 
-function FFRacial_ShareResearch takes nothing returns nothing
-    local integer research = GetResearched()
-    local player owner = GetTriggerPlayer()
-    local player target = null
-    local integer slot = 0
-    local integer level = 0
-    local integer candidate = 0
-    if research != 'Rhan' and research != 'Robs' and research != 'R004' and research != 'R00O' then
-        set owner = null
-        return
-    endif
-    // Use the highest completed racial tier; never downgrade allied progress.
-    loop
-        exitwhen slot >= 12
-        set target = Player(slot)
-        if target == owner or IsPlayerAlly(target, owner) then
-            set candidate = GetPlayerTechCount(target, 'Rhan', true)
-            if candidate > level then
-                set level = candidate
-            endif
-            set candidate = GetPlayerTechCount(target, 'Robs', true)
-            if candidate > level then
-                set level = candidate
-            endif
-            set candidate = GetPlayerTechCount(target, 'R004', true)
-            if candidate > level then
-                set level = candidate
-            endif
-            set candidate = GetPlayerTechCount(target, 'R00O', true)
-            if candidate > level then
-                set level = candidate
-            endif
-        endif
-        set slot = slot + 1
-    endloop
-    set slot = 0
-    loop
-        exitwhen slot >= 12
-        set target = Player(slot)
-        if target == owner or IsPlayerAlly(target, owner) then
-            if GetPlayerTechCount(target, 'Rhan', true) < level then
-                call SetPlayerTechResearched(target, 'Rhan', level)
-            endif
-            if GetPlayerTechCount(target, 'Robs', true) < level then
-                call SetPlayerTechResearched(target, 'Robs', level)
-            endif
-            if GetPlayerTechCount(target, 'R004', true) < level then
-                call SetPlayerTechResearched(target, 'R004', level)
-            endif
-            if GetPlayerTechCount(target, 'R00O', true) < level then
-                call SetPlayerTechResearched(target, 'R00O', level)
-            endif
-        endif
-        set slot = slot + 1
-    endloop
-    set target = null
-    set owner = null
-endfunction
-
-function FFRacial_Init takes nothing returns nothing
-    local trigger t = CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_RESEARCH_FINISH)
-    call TriggerAddAction(t, function FFRacial_ShareResearch)
-    set t = null
-endfunction
-
 function Trig_Upgrades_level_Conditions takes nothing returns boolean
     if ( not ( GetUnitTypeId(GetTriggerUnit()) == 'n003' ) ) then
         return false
@@ -52640,13 +52574,7 @@ function Trig_Upgrades_level_Actions takes nothing returns nothing
     call DestroyGroup(udg_temp_unitgroup)
 endfunction
 
-function InitTrig_Upgrades_level takes nothing returns nothing
-    call FFRacial_Init()
-    set gg_trg_Upgrades_level=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Upgrades_level, EVENT_PLAYER_UNIT_RESEARCH_FINISH)
-    call TriggerAddCondition(gg_trg_Upgrades_level, Condition(function Trig_Upgrades_level_Conditions))
-    call TriggerAddAction(gg_trg_Upgrades_level, function Trig_Upgrades_level_Actions)
-endfunction
+//! shared upgrades-level/functions.j
 
 function Trig_Upgrade_after_Func001C takes nothing returns boolean
     if ( ( GetUnitTypeId(GetTriggerUnit()) == 'hgtw' ) ) then
