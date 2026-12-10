@@ -33252,6 +33252,10 @@ function Trig_Votekick_Initiate_Func018C takes nothing returns boolean
 endfunction
 
 function Trig_Votekick_Initiate_Actions takes nothing returns nothing
+    if FF_hostBotGame then
+        call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 5.0, "Votekick is disabled in games hosted by the EFL bots.")
+        return
+    endif
     set udg_Votekick_Is_Active=true
     //                                                                                                     
     call ForForce(GetPlayersAll(), function Trig_Votekick_Initiate_Func003A)
@@ -33664,7 +33668,11 @@ function Trig_show_commands_Actions takes nothing returns nothing
     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-clear / -c / F2|r: clear text.  |cffffff00-cam / -scale / -bounds|r: camera controls.")
     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-players / -status / -kd / -time|r: player, status, score, and time information.")
     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-hero / -repick / -swap / -next|r: hero and draft commands.")
-    call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-killme / -forfeit / -draw|r: end-game commands.  |cffffff00-votekick / -vk / -kick|r: ally removal.")
+    if FF_hostBotGame then
+        call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-killme / -forfeit / -draw|r: end-game commands.  |cffffff00-kick|r: admin removal.")
+    else
+        call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-killme / -forfeit / -draw|r: end-game commands.  |cffffff00-votekick / -vk / -kick|r: ally removal.")
+    endif
     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-fog / -reveal / -message|r: display settings.  |cffffff00-bounty / -lvl / -ct / -t / -mhon / -mhoff / -debug|r: game options.")
     set p=null
 endfunction
