@@ -2,10 +2,10 @@
 -- 15 s have passed since the mass began and the gold pool is open is removed from the game the way the map's own kick
 -- does it, warned 5 s after the mass began (and 10 s before a later kick). The game doesn't count for them: no roster
 -- entry, no stats row, no place in a side, an `afk` record instead. A computer and a player who acts in time stay.
---   799X (Pub, the AFK host's default): every player without a hero gets one at the mass (the map's own auto-pick, run at the mass),
---     so there the kick is for doing nothing. The pool opens 230 s after the game started, long after the mass, so
---     the kick waits for it. Slot 2 AFK (slot 1's ally), slot 3 a computer without a hero, slot 4 does nothing until
---     it chats 30 s after the mass. Pro opens the pool at once: 799x_afk_kick_pro.
+--   799X (Pub, the AFK host's default): no forced random hero is assigned at mass (teammates may choose from the
+--     tavern instead; if nobody picks, the slot stays without a hero). The pool opens 230 s after the game started,
+--     long after the mass, so the kick waits for it. Slot 2 AFK (slot 1's ally), slot 3 a computer without a hero,
+--     slot 4 picks a hero and chats 30 s after the mass. Pro opens the pool at once: 799x_afk_kick_pro.
 --   Solo (no pool): the kick 15 s after the mass. Slot 5 AFK, slot 12 a computer without a hero, slot 8 picks
 --     between the warning and the kick.
 local afk, late, cpu = 2, 4, 3
@@ -104,13 +104,13 @@ else
         T.ok(not udg_autopoool_allowed and pool > 30, "pool opens in " .. pool .. " s")
     end)
     T.advance(1)
-    T.check("the auto hero: the human players without one got a random hero at the mass", function()
-        for _, s in ipairs({ afk, late }) do T.ok(udg_herO[s] ~= nil, "a hero for slot " .. s) end
-        T.ok(udg_herO[cpu] ~= nil, "the map's auto-pick gives the computer one too")
+    T.check("no forced random auto-hero at mass: unpicked slots stay without a hero until chosen", function()
+        for _, s in ipairs({ afk, late, cpu }) do T.ok(udg_herO[s] == nil, "no auto-hero for slot " .. s) end
     end)
     T.advance(15)
     checkNotKicked("16 s after the mass, with the pool closed")
     T.advance(14)
+    T.pickHero(late)
     T.chat(late, "back")
     local early = false
     local steps = 0

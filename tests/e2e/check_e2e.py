@@ -842,16 +842,13 @@ def check_kill_credit(run, bot):
 def check_afk(run, bot):
     """The AFK kick: the client (slot 1) never picks a hero and does nothing, and is removed by the map's own kick 15 s
     after the mass began, or when the gold pool opens if that is later (799X Pub: the trading timer; Solo has no pool);
-    the result file drops it (an `afk` record, no roster entry, stats or usage rows). On 799X the map's auto-pick has
-    given it a hero at the mass, so there the kick is for doing nothing."""
+    the result file drops it (an `afk` record, no roster entry, stats or usage rows). Neither map forces a random hero
+    on an unpicked player at the mass."""
     res = check_files(run, bot, need_end=False)
     run.eq("client seated in slot 1 (Player 0)", run.one("e2e").get("local"), "0")
     mass = run.one("mass")
     run.check("the mass began", "t" in mass, f"{mass}")
-    if run.map == "799x":
-        run.eq("799X: the map's auto-pick gave the client a hero at the mass", mass.get("hero"), "1")
-    else:
-        run.eq("Solo: the client has no hero at the mass", mass.get("hero"), "0")
+    run.eq("the client has no hero at the mass", mass.get("hero"), "0")
     warned = run.one("warned")
     run.eq("after the warning: AFK, still in the game (afk, dropped, active)",
            [warned.get(k) for k in ("afk", "dropped", "active")], ["1", "0", "1"])
@@ -1091,7 +1088,26 @@ def check_pool_items(run, bot):
            (tg.get("pbi"), tg.get("pool"), tg.get("ud"), tg.get("h2")), ("1", "0", "1", "0"))
 
 
-SCENARIOS = {"afk": check_afk, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+def check_ally_hero_pick(run, bot):
+    """Mass-start ally hero pick on 799X: slot 1 picks its own hero (5/5 food), mass starts without forcing random
+    heroes on unpicked teammates, and slot 1 picks a hero for ally slot 2 from the team's Draft Tavern."""
+    check_files(run, bot, need_end=False)
+    slot1 = run.one("slot1")
+    run.eq("before mass: ally-pick is not open yet", slot1.get("open"), "0")
+    run.eq("before mass: slot 1 picked its own hero", slot1.get("h1"), "1")
+    run.eq("before mass: slot 1 is at 5/5 food", slot1.get("food1"), "5/5")
+    mass = run.one("mass")
+    run.check("the mass began", "t" in mass, f"{mass}")
+    run.eq("at mass: ally-pick opened", mass.get("open"), "1")
+    run.eq("at mass: no forced random hero for slot 2 or slot 3", [mass.get("h2"), mass.get("h3")], ["0", "0"])
+    run.eq("at mass: Team 1 Draft Tavern is open", mass.get("shop1"), "1")
+    final = run.one("final")
+    run.eq("after ally pick: slot 1 kept 1 hero at 5/5 food", [final.get("h1"), final.get("food1")], ["1", "5/5"])
+    run.eq("after ally pick: slot 2 received a hero at 5/5 food", [final.get("h2"), final.get("food2")], ["1", "5/5"])
+    run.eq("after ally pick: unpicked slot 3 still has no forced random hero", final.get("h3"), "0")
+
+
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
 
 

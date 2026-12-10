@@ -1342,11 +1342,23 @@ boolean array CarryTav_locked
 // OD_BonusTavern: peasant-built extra Carry Tavern, Overdrive mode only.
 unit array OD_CarryTav_shop2
 trigger gg_trg_OD_BonusTavern_Build= null
-// Automatic hero assignment: remembers the heroes stocked in each team's taverns.
+// Mass-start ally hero pick: remembers the heroes stocked in each team's taverns.
 integer array FF_AutoPick_hero
 integer array FF_AutoPick_category
 integer array FF_AutoPick_count
 timer FF_AutoPick_timer= null
+boolean FF_AutoPick_allyOpen= false
+dialog array FF_AP_dlg
+integer array FF_AP_target
+integer array FF_AP_page
+button array FF_AP_btn
+integer array FF_AP_btnHero
+button array FF_AP_allyBtn
+integer array FF_AP_allySlot
+button array FF_AP_btnRandom
+button array FF_AP_btnNext
+button array FF_AP_btnCancel
+boolean FF_AP_inited= false
 integer udg_Guardian_PW_Loop_Copy= 0
 boolean array udg_Jungle_active
 real array udg_Jungle_degree
@@ -27430,8 +27442,7 @@ function Trig_Start_game_Actions takes nothing returns nothing
     // START TIMERS
     call ConditionalTriggerExecute(gg_trg_start_timers)
     call FFRandom_Stock()
-    // Give players who still have no hero two minutes from game start.
-    call StartTimerBJ(FF_AutoPick_timer, false, 120.00)
+    // Ally hero pick for unpicked teammates opens at mass start (Trig_Mass_START_Actions).
     // TURN VOTING STUFF, ETC OFF
     call ConditionalTriggerExecute(gg_trg_Destroy_Triggers_1)
     set udg_X=1
@@ -27693,44 +27704,73 @@ function FF_AutoPick_IsCarryHero takes integer unitId returns boolean
     return false
 endfunction
 
-function FF_AutoPick_Player takes integer playerNumber returns nothing
-    local player p
-    local integer teamNumber
-    local integer heroId= 0
-    if ( playerNumber < 1 or playerNumber > 12 ) then
-        return
+function FF_AutoPick_HasActiveAlly takes integer playerNumber returns boolean
+    local integer teamNumber= udg_teamnumber[playerNumber]
+    local integer i= 1
+    local player other
+    if ( teamNumber < 1 or teamNumber > 4 ) then
+        return false
     endif
-    set p=ConvertedPlayer(playerNumber)
-    if ( GetPlayerSlotState(p) != PLAYER_SLOT_STATE_PLAYING or udg_herO[playerNumber] != null ) then
-        return
-    endif
-    set teamNumber=udg_teamnumber[playerNumber]
-    if ( udg_selected_mode == 3 ) then
-        set heroId=FF_AutoPick_GetTeamHero(teamNumber)
-        if ( heroId == 0 ) then
-            if CarryTav_shop[teamNumber] != null then
-                set heroId = udg_hero_type[FFR_Choose(teamNumber)]
-            else
-                set heroId = FF_AutoPick_GetGenericHero(false)
+    loop
+        exitwhen i > 12
+        if ( i != playerNumber and udg_teamnumber[i] == teamNumber and udg_player_active[i] ) then
+            set other=ConvertedPlayer(i)
+            if ( GetPlayerSlotState(other) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(other) == MAP_CONTROL_USER ) then
+                set other=null
+                return true
             endif
         endif
-    else
-        set heroId=FF_AutoPick_GetGenericHero(true)
+        set i=i + 1
+    endloop
+    set other=null
+    return false
+endfunction
+
+function FF_AutoPick_AllyEligible takes integer playerNumber returns boolean
+    local player p
+    if ( not FF_AutoPick_allyOpen or playerNumber < 1 or playerNumber > 12 ) then
+        return false
     endif
-    if ( heroId == 0 ) then
+    if ( udg_selected_mode == 1 or not udg_player_active[playerNumber] or udg_base[playerNumber] == null ) then
+        return false
+    endif
+    if ( udg_herO[playerNumber] != null or udg_tp_kill[playerNumber] ) then
+        return false
+    endif
+    set p=ConvertedPlayer(playerNumber)
+    if ( GetPlayerSlotState(p) != PLAYER_SLOT_STATE_PLAYING and not udg_leave_or_votekick[playerNumber] ) then
+        set p=null
+        return false
+    endif
+    set p=null
+    return FF_AutoPick_HasActiveAlly(playerNumber)
+endfunction
+
+function FF_AutoPick_OnMassStart takes nothing returns nothing
+    local integer i= 1
+    local integer teamNumber
+    if ( FF_AutoPick_allyOpen ) then
         return
     endif
-    call DisplayTextToPlayer(p, 0, 0, "You did not choose a hero in time. A random hero has been assigned.")
-    call CreateNUnitsAtLoc(1, heroId, p, udg_loc_tavern, bj_UNIT_FACING)
+    set FF_AutoPick_allyOpen=true
+    if ( udg_selected_mode == 1 ) then
+        return
+    endif
+    loop
+        exitwhen i > 12
+        if ( FF_AutoPick_AllyEligible(i) and GetPlayerController(ConvertedPlayer(i)) == MAP_CONTROL_USER ) then
+            set teamNumber=udg_teamnumber[i]
+            if ( teamNumber >= 1 and teamNumber <= 4 ) then
+                call DisplayTimedTextToForce(udg_team[teamNumber], 12.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[i] + " has no hero. Click the Hero Tavern or type -pick to choose a hero for them.")
+            endif
+        endif
+        set i=i + 1
+    endloop
+    call ExecuteFunc("DraftUpdate")
 endfunction
 
 function FF_AutoPick_Actions takes nothing returns nothing
-    local integer i= 1
-    loop
-        exitwhen i > 12
-        call FF_AutoPick_Player(i)
-        set i=i + 1
-    endloop
+    call FF_AutoPick_OnMassStart()
 endfunction
 
 function FF_GiveRandomBoots takes unit hero returns nothing
@@ -27766,7 +27806,7 @@ function FFRandom_Sold takes nothing returns nothing
     set pn = GetConvertedPlayerId(p)
     set team = udg_teamnumber[pn]
     call RemoveUnit(sold)
-    if pn >= 1 and pn <= 12 and team >= 1 and team <= 4 and shop == DraftShop[DraftShopIndex(pn)] and T66_RandomLeft[team] > 0 and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and (udg_herO[pn] == null or udg_mode_debugmode) then
+    if pn >= 1 and pn <= 12 and team >= 1 and team <= 4 and shop == DraftShop[DraftShopIndex(pn)] and T66_RandomLeft[team] > 0 and (GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING or FF_AutoPick_AllyEligible(pn)) and (udg_herO[pn] == null or udg_mode_debugmode) then
         set index = 0
         loop
             exitwhen i > udg_total_hero_count
@@ -30173,6 +30213,7 @@ function Trig_Mass_START_Actions takes nothing returns nothing
         call DestroyTrigger(GetTriggeringTrigger())
     endif
     call F35_ReleaseMass()
+    call FF_AutoPick_OnMassStart()
 endfunction
 
 function InitTrig_Mass_START takes nothing returns nothing
@@ -57622,11 +57663,11 @@ function DraftUpdate takes nothing returns nothing
         set p = ConvertedPlayer(pn)
         set team = udg_teamnumber[pn]
         if team >= 1 and team <= 4 and FF_CFG_TAVERNS_PER_PLAYER then
-            set wants = udg_player_active[pn] and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and (udg_herO[pn] == null or udg_mode_debugmode)
+            set wants = udg_player_active[pn] and (udg_herO[pn] == null or udg_mode_debugmode) and (GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING or FF_AutoPick_AllyEligible(pn))
             call DraftUpdatePlayer(pn, team, wants)
             set DraftPending[pn] = wants
         elseif team >= 1 and team <= 4 then
-            set wants = udg_player_active[pn] and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and (udg_herO[pn] == null or udg_mode_debugmode)
+            set wants = udg_player_active[pn] and (udg_herO[pn] == null or udg_mode_debugmode) and (GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING or FF_AutoPick_AllyEligible(pn))
             if wants then
                 set waiting[team] = waiting[team] + 1
                 if DraftShop[team] == null then
@@ -57752,6 +57793,358 @@ function DraftStart takes nothing returns nothing
     call TriggerAddAction(sales, function DraftSale)
     call DraftUpdate()
     call TimerStart(CreateTimer(), 0.25, true, function DraftUpdate)
+    call ExecuteFunc("FF_AP_Init")
+endfunction
+
+// --- Mass-start ally hero pick dialog (works in both shared and per-player tavern modes) ---
+
+function FF_AP_IsTakenInTeam takes integer team, integer heroId returns boolean
+    local integer i = 1
+    if udg_selected_mode != 3 then
+        return false
+    endif
+    loop
+        exitwhen i > DraftCount[team]
+        if DraftPool[team * 256 + i] == heroId and DraftTaken[team * 256 + i] then
+            return true
+        endif
+        set i = i + 1
+    endloop
+    return false
+endfunction
+
+function FF_AP_MarkTakenInTeam takes integer team, integer heroId returns nothing
+    local integer i = 1
+    if udg_selected_mode != 3 or udg_mode_debugmode then
+        return
+    endif
+    loop
+        exitwhen i > DraftCount[team]
+        if DraftPool[team * 256 + i] == heroId then
+            set DraftTaken[team * 256 + i] = true
+        endif
+        set i = i + 1
+    endloop
+endfunction
+
+function FF_AP_AssignHero takes integer picker, integer target, integer heroId, boolean isRandom returns nothing
+    local integer team = udg_teamnumber[target]
+    local player tp = ConvertedPlayer(target)
+    if not FF_AutoPick_AllyEligible(target) or team < 1 or team > 4 or heroId == 0 then
+        set tp = null
+        return
+    endif
+    call FF_AP_MarkTakenInTeam(team, heroId)
+    call CreateNUnitsAtLoc(1, heroId, tp, udg_loc_tavern, bj_UNIT_FACING)
+    if isRandom and udg_selected_mode == 3 then
+        call FF_GiveRandomBoots(GetLastCreatedUnit())
+    endif
+    call DraftRefresh(team)
+    call DraftUpdate()
+    call DisplayTimedTextToForce(udg_team[team], 10.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[picker] + " chose " + GetObjectName(heroId) + " for " + udg_orig_player_name[target] + ".")
+    set tp = null
+endfunction
+
+function FF_AP_ShowHeroes takes integer picker, integer target, integer page returns nothing
+    local integer team = udg_teamnumber[picker]
+    local integer array eligible
+    local integer total = 0
+    local integer i = 1
+    local integer id
+    local integer idx
+    local integer startIdx
+    local integer shown = 0
+    local integer pages
+    local string title
+    local string label
+    if not FF_AutoPick_AllyEligible(target) or team < 1 or team > 4 or udg_teamnumber[target] != team then
+        return
+    endif
+    loop
+        exitwhen i > DraftCount[team]
+        set id = DraftPool[team * 256 + i]
+        if id != 0 and not DraftTaken[team * 256 + i] and DraftEligible(team, id) and not MF_HeroDisabled(id) then
+            set eligible[total] = id
+            set total = total + 1
+        endif
+        set i = i + 1
+    endloop
+    if total == 0 then
+        call DisplayTextToPlayer(ConvertedPlayer(picker), 0, 0, "No eligible heroes remain in your team's draft.")
+        return
+    endif
+    set pages = (total + 7) / 8
+    if page < 0 or page >= pages then
+        set page = 0
+    endif
+    set FF_AP_target[picker] = target
+    set FF_AP_page[picker] = page
+    set FF_AP_btnRandom[picker] = null
+    set FF_AP_btnNext[picker] = null
+    set i = 1
+    loop
+        exitwhen i > 8
+        set FF_AP_btn[picker * 16 + i] = null
+        set FF_AP_btnHero[picker * 16 + i] = 0
+        set i = i + 1
+    endloop
+    call DialogClear(FF_AP_dlg[picker])
+    set title = "Choose hero for " + udg_orig_player_name[target]
+    if pages > 1 then
+        set title = title + " (" + I2S(page + 1) + "/" + I2S(pages) + ")"
+    endif
+    call DialogSetMessage(FF_AP_dlg[picker], title)
+    set startIdx = page * 8
+    set i = 0
+    loop
+        exitwhen i >= 8 or startIdx + i >= total
+        set id = eligible[startIdx + i]
+        set label = GetObjectName(id)
+        if udg_selected_mode == 3 then
+            set idx = FFR_Index(id)
+            if idx > 0 and udg_hero_category[idx] >= 12 then
+                set label = label + " [Carry]"
+            endif
+        endif
+        set shown = shown + 1
+        set FF_AP_btn[picker * 16 + shown] = DialogAddButton(FF_AP_dlg[picker], label, 0)
+        set FF_AP_btnHero[picker * 16 + shown] = id
+        set i = i + 1
+    endloop
+    if T66_RandomLeft[team] > 0 then
+        set FF_AP_btnRandom[picker] = DialogAddButton(FF_AP_dlg[picker], "Random Hero (" + I2S(T66_RandomLeft[team]) + " left)", 0)
+    endif
+    if pages > 1 then
+        set FF_AP_btnNext[picker] = DialogAddButton(FF_AP_dlg[picker], "Next Page", 0)
+    endif
+    set FF_AP_btnCancel[picker] = DialogAddButton(FF_AP_dlg[picker], "Cancel", 0)
+    call DialogDisplay(ConvertedPlayer(picker), FF_AP_dlg[picker], true)
+endfunction
+
+function FF_AP_OpenForPicker takes integer picker, integer forcedTarget, boolean announceEmpty returns nothing
+    local integer team
+    local integer i = 1
+    local integer count = 0
+    local integer array allies
+    local player p
+    if not FF_AutoPick_allyOpen or picker < 1 or picker > 12 then
+        return
+    endif
+    set p = ConvertedPlayer(picker)
+    set team = udg_teamnumber[picker]
+    if team < 1 or team > 4 or not udg_player_active[picker] or GetPlayerSlotState(p) != PLAYER_SLOT_STATE_PLAYING then
+        set p = null
+        return
+    endif
+    if udg_herO[picker] == null then
+        if announceEmpty then
+            call DisplayTextToPlayer(p, 0, 0, "Choose your own hero first.")
+        endif
+        set p = null
+        return
+    endif
+    if forcedTarget >= 1 and forcedTarget <= 12 then
+        if forcedTarget != picker and udg_teamnumber[forcedTarget] == team and FF_AutoPick_AllyEligible(forcedTarget) then
+            call FF_AP_ShowHeroes(picker, forcedTarget, 0)
+        endif
+        set p = null
+        return
+    endif
+    loop
+        exitwhen i > 12
+        if i != picker and udg_teamnumber[i] == team and FF_AutoPick_AllyEligible(i) then
+            set count = count + 1
+            set allies[count] = i
+        endif
+        set i = i + 1
+    endloop
+    if count == 0 then
+        if announceEmpty then
+            call DisplayTextToPlayer(p, 0, 0, "No unpicked teammates are available to pick for.")
+        endif
+        set p = null
+        return
+    endif
+    if count == 1 then
+        call FF_AP_ShowHeroes(picker, allies[1], 0)
+        set p = null
+        return
+    endif
+    set FF_AP_target[picker] = 0
+    set FF_AP_btnRandom[picker] = null
+    set FF_AP_btnNext[picker] = null
+    call DialogClear(FF_AP_dlg[picker])
+    call DialogSetMessage(FF_AP_dlg[picker], "Choose a teammate to pick a hero for:")
+    set i = 1
+    loop
+        exitwhen i > count or i > 2
+        set FF_AP_allySlot[picker * 4 + i] = allies[i]
+        set FF_AP_allyBtn[picker * 4 + i] = DialogAddButton(FF_AP_dlg[picker], udg_orig_player_name[allies[i]], 0)
+        set i = i + 1
+    endloop
+    set FF_AP_btnCancel[picker] = DialogAddButton(FF_AP_dlg[picker], "Cancel", 0)
+    call DialogDisplay(p, FF_AP_dlg[picker], true)
+    set p = null
+endfunction
+
+function FF_AP_OnDialogClick takes nothing returns nothing
+    local player p = GetTriggerPlayer()
+    local integer picker = GetConvertedPlayerId(p)
+    local button clicked = GetClickedButton()
+    local integer team
+    local integer target
+    local integer i = 1
+    local integer id
+    local integer count = 0
+    local integer chosen = 0
+    if picker < 1 or picker > 12 or clicked == null or clicked == FF_AP_btnCancel[picker] then
+        set p = null
+        set clicked = null
+        return
+    endif
+    set team = udg_teamnumber[picker]
+    set target = FF_AP_target[picker]
+    if target == 0 then
+        loop
+            exitwhen i > 2
+            if clicked == FF_AP_allyBtn[picker * 4 + i] then
+                call FF_AP_ShowHeroes(picker, FF_AP_allySlot[picker * 4 + i], 0)
+                set p = null
+                set clicked = null
+                return
+            endif
+            set i = i + 1
+        endloop
+        set p = null
+        set clicked = null
+        return
+    endif
+    if not FF_AutoPick_AllyEligible(target) or udg_teamnumber[target] != team then
+        call DisplayTextToPlayer(p, 0, 0, "Hero pick is no longer needed for " + udg_orig_player_name[target] + ".")
+        set p = null
+        set clicked = null
+        return
+    endif
+    if clicked == FF_AP_btnNext[picker] then
+        call FF_AP_ShowHeroes(picker, target, FF_AP_page[picker] + 1)
+        set p = null
+        set clicked = null
+        return
+    endif
+    if clicked == FF_AP_btnRandom[picker] then
+        if T66_RandomLeft[team] <= 0 then
+            call DisplayTextToPlayer(p, 0, 0, "Your team has no Random uses left.")
+            set p = null
+            set clicked = null
+            return
+        endif
+        set i = 1
+        loop
+            exitwhen i > udg_total_hero_count
+            if udg_hero_type[i] != 0 and not MF_HeroDisabled(udg_hero_type[i]) and (udg_selected_mode != 3 or FFR_Allowed(team, i)) and (udg_hero_category[i] < 12 or not CarryTav_locked[team]) then
+                set count = count + 1
+                if GetRandomInt(1, count) == 1 then
+                    set chosen = i
+                endif
+            endif
+            set i = i + 1
+        endloop
+        if chosen > 0 then
+            set T66_RandomLeft[team] = T66_RandomLeft[team] - 1
+            call FF_AP_AssignHero(picker, target, udg_hero_type[chosen], true)
+        else
+            call DisplayTextToPlayer(p, 0, 0, "No eligible heroes remain; your Random use was not consumed.")
+        endif
+        set p = null
+        set clicked = null
+        return
+    endif
+    set i = 1
+    loop
+        exitwhen i > 8
+        if clicked == FF_AP_btn[picker * 16 + i] then
+            set id = FF_AP_btnHero[picker * 16 + i]
+            if id != 0 and DraftEligible(team, id) and not FF_AP_IsTakenInTeam(team, id) then
+                call FF_AP_AssignHero(picker, target, id, false)
+            else
+                call DisplayTextToPlayer(p, 0, 0, "That hero is no longer available.")
+            endif
+            set p = null
+            set clicked = null
+            return
+        endif
+        set i = i + 1
+    endloop
+    set p = null
+    set clicked = null
+endfunction
+
+function FF_AP_OnTavernSelect takes nothing returns nothing
+    local player p = GetTriggerPlayer()
+    local integer picker = GetConvertedPlayerId(p)
+    local unit u = GetTriggerUnit()
+    local integer team
+    local integer i = 1
+    if not FF_AutoPick_allyOpen or picker < 1 or picker > 12 or GetUnitTypeId(u) != 'nTDP' or udg_herO[picker] == null then
+        set p = null
+        set u = null
+        return
+    endif
+    set team = udg_teamnumber[picker]
+    if team < 1 or team > 4 then
+        set p = null
+        set u = null
+        return
+    endif
+    if FF_CFG_TAVERNS_PER_PLAYER then
+        loop
+            exitwhen i > 12
+            if i != picker and udg_teamnumber[i] == team and DraftShop[4 + i] == u then
+                call FF_AP_OpenForPicker(picker, i, false)
+                set p = null
+                set u = null
+                return
+            endif
+            set i = i + 1
+        endloop
+    elseif u == DraftShop[team] then
+        call FF_AP_OpenForPicker(picker, 0, false)
+    endif
+    set p = null
+    set u = null
+endfunction
+
+function FF_AP_OnPickChat takes nothing returns nothing
+    local integer picker = GetConvertedPlayerId(GetTriggerPlayer())
+    call FF_AP_OpenForPicker(picker, 0, true)
+endfunction
+
+function FF_AP_Init takes nothing returns nothing
+    local integer i = 1
+    local trigger dlgTrig
+    local trigger selTrig
+    local trigger chatTrig
+    if FF_AP_inited then
+        return
+    endif
+    set FF_AP_inited = true
+    set dlgTrig = CreateTrigger()
+    set selTrig = CreateTrigger()
+    set chatTrig = CreateTrigger()
+    loop
+        exitwhen i > 12
+        set FF_AP_dlg[i] = DialogCreate()
+        call TriggerRegisterDialogEvent(dlgTrig, FF_AP_dlg[i])
+        call TriggerRegisterPlayerChatEvent(chatTrig, ConvertedPlayer(i), "-pick", true)
+        set i = i + 1
+    endloop
+    call TriggerAddAction(dlgTrig, function FF_AP_OnDialogClick)
+    call TriggerAddAction(chatTrig, function FF_AP_OnPickChat)
+    call TriggerRegisterAnyUnitEventBJ(selTrig, EVENT_PLAYER_UNIT_SELECTED)
+    call TriggerAddAction(selTrig, function FF_AP_OnTavernSelect)
+    set dlgTrig = null
+    set selTrig = null
+    set chatTrig = null
 endfunction
 
 

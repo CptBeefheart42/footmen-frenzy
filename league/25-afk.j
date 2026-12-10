@@ -28,6 +28,7 @@ globals
     integer FF_afk_slot = 0
     // whole seconds since the mass began
     integer FF_afk_t = 0
+    boolean FF_afk_mass = false
     // the slot did something itself since the game started
     boolean array FF_afk_present
     // what first counted the slot as present (e.g. `select:hfoo`, `event:17`, `sell`), for tests and complaints
@@ -80,6 +81,11 @@ function FF_afk_OnSelect takes nothing returns nothing
 endfunction
 
 function FF_afk_OnSell takes nothing returns nothing
+    // At/after mass start on 799X, a teammate may hire a hero for an AFK ally via their DraftWisp ('eTWP').
+    // That purchase must not count as the AFK player's own activity.
+    if FF_afk_mass and GetUnitTypeId(GetBuyingUnit()) == 'eTWP' then
+        return
+    endif
     call FF_afk_PresentBy(GetOwningPlayer(GetBuyingUnit()), "sell")
 endfunction
 
@@ -147,6 +153,7 @@ endfunction
 // The mass began (the map's pre-mass countdown ran out).
 function FF_afk_OnMass takes nothing returns nothing
     call DestroyTrigger(GetTriggeringTrigger())
+    set FF_afk_mass = true
     if FF_afk_autoHeroHook != null then
         call TriggerExecute(FF_afk_autoHeroHook)
     endif
