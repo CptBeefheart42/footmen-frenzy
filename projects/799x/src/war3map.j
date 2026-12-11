@@ -3836,7 +3836,7 @@ function DraftHolds takes unit u returns boolean
     loop
         exitwhen i > 16
         set shop = DraftShop[i]
-        if shop != null and DraftOffers(i, GetUnitTypeId(u)) and (SquareRoot((GetUnitX(shop)-x)*(GetUnitX(shop)-x)+(GetUnitY(shop)-y)*(GetUnitY(shop)-y)) <= 240. or SquareRoot((GetUnitX(DraftCarry[i])-x)*(GetUnitX(DraftCarry[i])-x)+(GetUnitY(DraftCarry[i])-y)*(GetUnitY(DraftCarry[i])-y)) <= 240.) then
+        if shop != null and DraftOffers(i, GetUnitTypeId(u)) and (SquareRoot((GetUnitX(shop)-x)*(GetUnitX(shop)-x)+(GetUnitY(shop)-y)*(GetUnitY(shop)-y)) <= 400. or SquareRoot((GetUnitX(DraftCarry[i])-x)*(GetUnitX(DraftCarry[i])-x)+(GetUnitY(DraftCarry[i])-y)*(GetUnitY(DraftCarry[i])-y)) <= 400.) then
             set shop = null
             return true
         endif
@@ -33296,7 +33296,9 @@ function Trig_summon_hero_for_player_Actions takes nothing returns nothing
     set udg_temp_playernumber=S2I(SubStringBJ(GetEventPlayerChatString(), 6, 8))
     set udg_temp_int=S2I(SubStringBJ(GetEventPlayerChatString(), 9, 11))
     if ( Trig_summon_hero_for_player_Func005C() ) then
+        set DraftReleasing = true
         call CreateNUnitsAtLoc(1, udg_hero_type[udg_temp_int], ConvertedPlayer(udg_temp_playernumber), udg_loc_tavern, bj_UNIT_FACING)
+        set DraftReleasing = false
     else
         call DoNothing()
     endif
@@ -57071,6 +57073,15 @@ function DraftCarryOffset takes integer team returns real
     return 192.
 endfunction
 
+// Where a team's hero-selection wisp stands, across: between its two taverns, on the side away from the other team of
+// its half (north for teams 1 and 2, south for teams 3 and 4), so only its own taverns are within their 200 reach.
+function DraftWispY takes integer team returns real
+    if team >= 3 then
+        return DraftY[team] - 96.
+    endif
+    return DraftY[team] + 96.
+endfunction
+
 // Which way a team's taverns face: the north teams' to the south-east, the south teams' to the north-west, as in RC6.
 function DraftTeamFacing takes integer team returns real
     if team >= 3 then
@@ -57086,8 +57097,8 @@ function DraftMakeTaverns takes integer index, string owner, real apart, real fa
     set DraftCarry[index] = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), 'nTDC', DraftX[index] + apart, DraftY[index], facing)
     call BlzSetUnitName(DraftShop[index], owner + " - Hero Tavern")
     call BlzSetUnitName(DraftCarry[index], owner + " - Carry Tavern |cffff8000(MAX 1)|r")
-    call BlzUnitHideAbility(DraftShop[index], 'Ane2', true)
-    call BlzUnitHideAbility(DraftCarry[index], 'Ane2', true)
+    call BlzUnitHideAbility(DraftShop[index], 'A05T', true)
+    call BlzUnitHideAbility(DraftCarry[index], 'A05T', true)
     call SetUnitTypeSlots(DraftShop[index], 12)
     call SetUnitTypeSlots(DraftCarry[index], 12)
 endfunction
@@ -57264,7 +57275,7 @@ function DraftUpdate takes nothing returns nothing
                 call DraftRefresh(team)
             endif
             if not DraftPending[pn] then
-                set DraftWisp[pn] = CreateUnit(p, 'eTWP', DraftX[team]+DraftCarryOffset(team)/2., DraftY[team]-96., 90.)
+                set DraftWisp[pn] = CreateUnit(p, 'eTWP', DraftX[team]+DraftCarryOffset(team)/2., DraftWispY(team), 90.)
                 call SelectUnitForPlayerSingle(DraftShop[team], p)
                 call PanCameraToTimedForPlayer(p, DraftX[team]+DraftCarryOffset(team)/2., DraftY[team], 0.25)
             endif

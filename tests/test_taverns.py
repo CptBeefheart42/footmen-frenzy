@@ -98,5 +98,27 @@ class TavernLayoutTest(unittest.TestCase):
             self.assertLess(load[self.cell_of(RANDOM)], AP_TAVERNS, 'the last tavern keeps Random Hero\'s cell free')
 
 
+class TavernReachTest(unittest.TestCase):
+    """Single Draft's Hero and Carry Taverns sell only to a unit standing right next to them, as RC6's SD tavern."""
+
+    REACH = 200.0
+
+    @staticmethod
+    def activation_radius(text: str, code: str) -> float:
+        """The level-1 Activation Radius (Neu1) of ability `code` in the object text of war3map.w3a.txt."""
+        block = re.search(rf'^\[{code}\b[^\n]*\n(.*?)(?=^\[|\Z)', text, re.M | re.S)
+        return float(re.search(r'^Neu1\.1\.1 unreal = ([\d.]+)', block.group(1), re.M).group(1))
+
+    def test_draft_taverns_reach_200(self):
+        proj = project('799x')
+        units = hotkeys.merged(proj, 'w3u', hotkeys.read_strings(proj.folder / 'src' / 'war3map.wts'))
+        abilities = (proj.folder / 'objects' / 'war3map.w3a.txt').read_text(encoding='utf-8')
+        for code in ('nTDP', 'nTDC', 'n02I'):
+            with self.subTest(tavern=code):
+                self.assertIn('A05T', units[code]['uabi'].split(';'))
+                self.assertNotIn('Ane2', units[code]['uabi'].split(';'))
+        self.assertEqual(self.activation_radius(abilities, 'A05T'), self.REACH)
+
+
 if __name__ == '__main__':
     unittest.main()
