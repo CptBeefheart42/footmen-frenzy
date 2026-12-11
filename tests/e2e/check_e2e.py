@@ -1071,9 +1071,6 @@ def check_nopool(run, bot):
     st = steps.get("stack", {})
     run.eq("charge-stacking consumable (hslv): bound to slot 1, ally charges unchanged and item rejected",
            (st.get("ud"), st.get("ch1") == st.get("ch0") and st.get("ch0") is not None, st.get("h2")), ("1", True, "0"))
-    bt = steps.get("boots", {})
-    run.eq("random boots overflow: ground bspd bound to slot 1, ally blocked",
-           (bt.get("ud"), bt.get("h2")), ("1", "0"))
 
 
 def check_pool_items(run, bot):

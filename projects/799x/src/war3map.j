@@ -25037,20 +25037,6 @@ function FF_AutoPick_Actions takes nothing returns nothing
     call FF_AutoPick_OnMassStart()
 endfunction
 
-function FF_GiveRandomBoots takes unit hero returns nothing
-    local integer slot = UnitInventorySize(hero) - 1
-    loop
-        exitwhen slot < 0
-        if UnitItemInSlot(hero, slot) == null then
-            if UnitAddItemToSlotById(hero, 'bspd', slot) then
-                return
-            endif
-        endif
-        set slot = slot - 1
-    endloop
-    call PBI_BindOwner(GetOwningPlayer(hero), CreateItem('bspd', GetUnitX(hero), GetUnitY(hero)))
-endfunction
-
 function FFRandom_Sold takes nothing returns nothing
     local unit sold = GetSoldUnit()
     local unit shop = GetSellingUnit()
@@ -25084,9 +25070,6 @@ function FFRandom_Sold takes nothing returns nothing
         if index > 0 then
             set T66_RandomLeft[team] = T66_RandomLeft[team] - 1
             call CreateNUnitsAtLoc(1, udg_hero_type[index], p, udg_loc_tavern, bj_UNIT_FACING)
-            if udg_selected_mode == 3 then
-                call FF_GiveRandomBoots(GetLastCreatedUnit())
-            endif
             if udg_hero_category[index] >= 12 then
                 call CarryTav_LockTeam(team)
             endif
@@ -25940,9 +25923,6 @@ function Trig_TP_hero_Actions takes nothing returns nothing
         call UnitAddItemByIdSwapped('I001', udg_temp_unit)
         call UnitAddItemByIdSwapped('pinv', udg_temp_unit)
         call UnitAddItemByIdSwapped('hslv', udg_temp_unit)
-        if randomPick then
-            call FF_GiveRandomBoots(udg_temp_unit)
-        endif
         if ( Trig_TP_hero_Func007Func012C() ) then
             call UnitAddItemByIdSwapped('I01C', udg_temp_unit)
         else
@@ -57160,9 +57140,6 @@ function FF_AP_AssignHero takes integer picker, integer target, integer heroId, 
     endif
     call FF_AP_MarkTakenInTeam(team, heroId)
     call CreateNUnitsAtLoc(1, heroId, tp, udg_loc_tavern, bj_UNIT_FACING)
-    if isRandom and udg_selected_mode == 3 then
-        call FF_GiveRandomBoots(GetLastCreatedUnit())
-    endif
     call DraftRefresh(team)
     call DraftUpdate()
     call DisplayTimedTextToForce(udg_team[team], 10.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[picker] + " chose " + GetObjectName(heroId) + " for " + udg_orig_player_name[target] + ".")

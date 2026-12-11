@@ -144,3 +144,23 @@ T.advance(60)
 T.check("no forced random fallback even well past 120 s", function()
     T.eq(udg_herO[4], nil, "slot 4 still has no hero if nobody picks")
 end)
+
+T.check("random hero pick does not grant bonus Boots of Speed", function()
+    local origCreate = CreateItem
+    local gaveBoots = false
+    CreateItem = function(id, x, y)
+        if id == T.id("bspd") then gaveBoots = true end
+        return origCreate(id, x, y)
+    end
+    local heroId = M.heroesIn(DraftShop[2])[1] or udg_hero_type[1]
+    FF_AP_AssignHero(5, 4, heroId, true)
+    T.advance(0.5)
+    CreateItem = origCreate
+    T.eq(gaveBoots, false, "no ground bspd created on random hero")
+    local h4 = udg_herO[4] or bj_lastCreatedUnit
+    T.ok(h4 ~= nil, "random hero assigned to slot 4")
+    for s = 0, 5 do
+        local it = UnitItemInSlot(h4, s)
+        T.ok(it == nil or GetItemTypeId(it) ~= T.id("bspd"), "slot " .. s .. " has no bonus Boots of Speed")
+    end
+end)

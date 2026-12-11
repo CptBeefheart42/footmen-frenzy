@@ -59,26 +59,4 @@ T.check("packhorse buying stel/tkno/tgxp: recreated ground items stay bound", fu
     end
 end)
 
-T.check("random boots overflow drop stays bound to hero owner", function()
-    -- Fill all 6 slots on h1 so FF_GiveRandomBoots drops boots on the ground.
-    local fillers = {}
-    for i = 1, 6 do fillers[i] = T.buyItem(h1, shop, "rat9") end
-    local lastBefore = bj_lastCreatedItem
-    -- CreateItem inside FF_GiveRandomBoots doesn't set bj_lastCreatedItem, so hook CreateItem briefly.
-    local origCreate = CreateItem
-    local droppedBoots = nil
-    CreateItem = function(id, x, y)
-        local it = origCreate(id, x, y)
-        if id == T.id("bspd") then droppedBoots = it end
-        return it
-    end
-    FF_GiveRandomBoots(h1)
-    CreateItem = origCreate
-    T.ok(droppedBoots ~= nil, "overflow boots created")
-    T.eq(GetItemUserData(droppedBoots), 1, "overflow boots bound to slot 1")
-    T.eq(T.pickupItem(h2, droppedBoots), false, "ally cannot pick up overflow boots")
-    RemoveItem(droppedBoots)
-    for i = 1, 6 do RemoveItem(fillers[i]) end
-end)
-
 T.flush()

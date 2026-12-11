@@ -50102,20 +50102,6 @@ function AddAPHeroesToDraft takes nothing returns nothing
     endif
 endfunction
 
-function FF_GiveRandomBoots takes unit hero returns nothing
-    local integer slot = UnitInventorySize(hero) - 1
-    loop
-        exitwhen slot < 0
-        if UnitItemInSlot(hero, slot) == null then
-            if UnitAddItemToSlotById(hero, 'bspd', slot) then
-                return
-            endif
-        endif
-        set slot = slot - 1
-    endloop
-    call CreateItem('bspd', GetUnitX(hero), GetUnitY(hero))
-endfunction
-
 function DraftSale takes nothing returns nothing
     local unit shop = GetSellingUnit()
     local unit sold = GetSoldUnit()
@@ -50143,7 +50129,7 @@ function DraftSale takes nothing returns nothing
     elseif id == 'hTRZ' then
         call RemoveUnit(sold)
         if DraftCount[team] > 0 then
-            call FF_GiveRandomBoots(CreateUnitAtLoc(p, DraftPool[team*256+GetRandomInt(1,DraftCount[team])], udg_loc_tavern, bj_UNIT_FACING))
+            call CreateUnitAtLoc(p, DraftPool[team*256+GetRandomInt(1,DraftCount[team])], udg_loc_tavern, bj_UNIT_FACING)
         endif
     elseif IsUnitType(sold, UNIT_TYPE_HERO) then
         if not DraftEligible(team,id) then
