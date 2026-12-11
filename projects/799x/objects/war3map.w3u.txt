@@ -1334,7 +1334,6 @@ ulev int = 3                            # Level
 ucol unreal = 30                        # Collision Size
 uhpr unreal = 1                         # Hit Points Regeneration Rate
 uacq unreal = 600                       # Acquisition Range
-udty string = "large"                   # Defense Type
 
 [ucrm]
 end = base
@@ -1695,7 +1694,7 @@ ufoo int = 0                            # Food Cost
 ua1r int = 0                            # Attack 1 - Range
 uabi string = "A0GM,A00L,A0BZ,A0C0" @0  # Normal
 urac string = "undead"                  # Race
-udty string = "large"                   # Defense Type
+udty string = "medium"                  # Defense Type
 umpm int = 150                          # Mana Maximum
 umpi int = 150                          # Mana Initial Amount
 udea int = 3                            # Death Type
@@ -1716,7 +1715,6 @@ uacq unreal = 640                       # Acquisition Range
 ua1z int = 1800                         # Attack 1 - Projectile Speed
 umvs int = 320                          # Speed Base
 ucol unreal = 29                        # Collision Size
-ua1t string = "normal"                  # Attack 1 - Attack Type
 
 [necr]
 umvs int = 400                          # Speed Base
@@ -2829,7 +2827,7 @@ uaen int = 1                            # Attacks Enabled
 uhpr unreal = 2                         # Hit Points Regeneration Rate
 unam string = "Orc Tier 1"              # Name
 utip string = "Upgrade to Orc Tier 1"   # Tooltip - Basic
-utub string = "Spawns Grunt units. 800 HP; 2 heavy armor. Evasion and Charge." # Tooltip - Extended
+utub string = "|cffffff00Spawned Units:|r Headhunter |cff808080Range:|r 600 |cff808080Damage Type:|r Normal |cff808080Armor Type:|r Medium  |cff808080Health:|r 540 |cff808080Spawn Interval:|r 9s" # Tooltip - Extended
 uico string = "ReplaceableTextures\\CommandButtons\\BTNGreatHall.blp" # Icon - Game Interface
 
 [h00I : hcas]
@@ -3837,7 +3835,7 @@ uhpr unreal = 2 @0                      # Hit Points Regeneration Rate
 uhrt string = "always" @0               # Hit Points Regeneration Type
 unam string = "Undead Tier 1" @0        # Name
 utip string = "Upgrade to Undead Tier 1" @0 # Tooltip - Basic
-utub string = "Spawns Ghoul units. 675 HP; 1 heavy armor. Cleaving Attack, Evasion and Charge." @0 # Tooltip - Extended
+utub string = "|cffffff00Spawned Units:|r Burning Archer |cff808080Range:|r 640 |cff808080Damage Type:|r Piercing |cff808080Armor Type:|r Medium  |cff808080Health:|r 570 |cff808080Spawn Interval:|r 6.5s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows" @0 # Tooltip - Extended
 uico string = "ReplaceableTextures\\CommandButtons\\BTNNecropolis.blp" @0 # Icon - Game Interface
 
 [h00B : hcas]
@@ -14438,7 +14436,7 @@ uaen int = 1                            # Attacks Enabled
 uhpr unreal = 2                         # Hit Points Regeneration Rate
 unam string = "Orc Tier 1"              # Name
 utip string = "Upgrade to Orc Tier 1"   # Tooltip - Basic
-utub string = "Spawns Grunt units. 800 HP; 2 heavy armor. Evasion and Charge." # Tooltip - Extended
+utub string = "|cffffff00Spawned Units:|r Headhunter |cff808080Range:|r 600 |cff808080Damage Type:|r Normal |cff808080Armor Type:|r Medium  |cff808080Health:|r 540 |cff808080Spawn Interval:|r 9s" # Tooltip - Extended
 uico string = "ReplaceableTextures\\CommandButtons\\BTNGreatHall.blp" # Icon - Game Interface
 
 [h024 : hkee]
@@ -14800,7 +14798,7 @@ uhpr unreal = 2 @0                      # Hit Points Regeneration Rate
 uhrt string = "always" @0               # Hit Points Regeneration Type
 unam string = "Undead Tier 1" @0        # Name
 utip string = "Upgrade to Undead Tier 1" @0 # Tooltip - Basic
-utub string = "Spawns Ghoul units. 675 HP; 1 heavy armor. Cleaving Attack, Evasion and Charge." @0 # Tooltip - Extended
+utub string = "|cffffff00Spawned Units:|r Burning Archer |cff808080Range:|r 640 |cff808080Damage Type:|r Piercing |cff808080Armor Type:|r Medium  |cff808080Health:|r 570 |cff808080Spawn Interval:|r 6.5s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows" @0 # Tooltip - Extended
 uico string = "ReplaceableTextures\\CommandButtons\\BTNNecropolis.blp" @0 # Icon - Game Interface
 
 [h03J : hcas]

@@ -24045,7 +24045,7 @@ endfunction
 
 // Map's GrantHeroXP table and native GrantNormalXP recurrence.
 function FF_IsTierOne takes integer id returns boolean
-    return id == 'hrif' or id == 'ogru' or id == 'ugho' or id == 'earc' or id == 'uban'
+    return id == 'hrif' or id == 'ohun' or id == 'nskf' or id == 'earc' or id == 'uban'
 endfunction
 
 function P80_BaseXP takes integer level, boolean hero returns integer
@@ -50795,19 +50795,19 @@ set udg_unit_bounty_dice_sides[16]=3
 set udg_unit_range[16]=680
 set udg_unit_level[16]=3
 
-// Ghoul
-set udg_spawn_unit[17]='ugho'
-set udg_unit_HP[17]=750
-set udg_unit_armor_type[17]=2
-set udg_unit_armor[17]=2
-set udg_unit_att_base[17]=16
-set udg_unit_att_num_dice[17]=2
-set udg_unit_att_dice_sides[17]=2
+// Burning Archer
+set udg_spawn_unit[17]='nskf'
+set udg_unit_HP[17]=570
+set udg_unit_armor_type[17]=1
+set udg_unit_armor[17]=0
+set udg_unit_att_base[17]=36
+set udg_unit_att_num_dice[17]=1
+set udg_unit_att_dice_sides[17]=3
 set udg_unit_att_CD[17]=1.1
 set udg_unit_bounty_base[17]=34
 set udg_unit_bounty_num_dice[17]=1
 set udg_unit_bounty_dice_sides[17]=3
-set udg_unit_range[17]=110
+set udg_unit_range[17]=640
 set udg_unit_level[17]=2
 
 // Milita
@@ -50885,19 +50885,19 @@ set udg_unit_bounty_dice_sides[22]=3
 set udg_unit_range[22]=580
 set udg_unit_level[22]=3
 
-// Grunt
-set udg_spawn_unit[23]='ogru'
-set udg_unit_HP[23]=900
-set udg_unit_armor_type[23]=2
-set udg_unit_armor[23]=3
-set udg_unit_att_base[23]=27
-set udg_unit_att_num_dice[23]=1
-set udg_unit_att_dice_sides[23]=4
-set udg_unit_att_CD[23]=1.6
+// Headhunter
+set udg_spawn_unit[23]='ohun'
+set udg_unit_HP[23]=540
+set udg_unit_armor_type[23]=1
+set udg_unit_armor[23]=1
+set udg_unit_att_base[23]=24
+set udg_unit_att_num_dice[23]=2
+set udg_unit_att_dice_sides[23]=3
+set udg_unit_att_CD[23]=1.10
 set udg_unit_bounty_base[23]=35
 set udg_unit_bounty_num_dice[23]=1
 set udg_unit_bounty_dice_sides[23]=3
-set udg_unit_range[23]=110
+set udg_unit_range[23]=600
 set udg_unit_level[23]=2
 
 // Tauren
@@ -50946,19 +50946,19 @@ set udg_unit_bounty_dice_sides[26]=3
 set udg_unit_range[26]=590
 set udg_unit_level[26]=2
 
-// [27] Grunt (from 23)
-set udg_spawn_unit[27]='ogru'
-set udg_unit_HP[27]=900
-set udg_unit_armor_type[27]=2
-set udg_unit_armor[27]=3
-set udg_unit_att_base[27]=27
-set udg_unit_att_num_dice[27]=1
-set udg_unit_att_dice_sides[27]=4
-set udg_unit_att_CD[27]=1.6
+// [27] Headhunter (from 23)
+set udg_spawn_unit[27]='ohun'
+set udg_unit_HP[27]=540
+set udg_unit_armor_type[27]=1
+set udg_unit_armor[27]=1
+set udg_unit_att_base[27]=24
+set udg_unit_att_num_dice[27]=2
+set udg_unit_att_dice_sides[27]=3
+set udg_unit_att_CD[27]=1.10
 set udg_unit_bounty_base[27]=35
 set udg_unit_bounty_num_dice[27]=1
 set udg_unit_bounty_dice_sides[27]=3
-set udg_unit_range[27]=110
+set udg_unit_range[27]=600
 set udg_unit_level[27]=2
 
 // [28] Huntress (from 22)
@@ -51201,19 +51201,19 @@ set udg_unit_bounty_dice_sides[43]=3
 set udg_unit_range[43]=150
 set udg_unit_level[43]=3
 
-// [44] Ghoul (from 17)
-set udg_spawn_unit[44]='ugho'
-set udg_unit_HP[44]=750
-set udg_unit_armor_type[44]=2
-set udg_unit_armor[44]=2
-set udg_unit_att_base[44]=16
-set udg_unit_att_num_dice[44]=2
-set udg_unit_att_dice_sides[44]=2
+// [44] Burning Archer (from 17)
+set udg_spawn_unit[44]='nskf'
+set udg_unit_HP[44]=570
+set udg_unit_armor_type[44]=1
+set udg_unit_armor[44]=0
+set udg_unit_att_base[44]=36
+set udg_unit_att_num_dice[44]=1
+set udg_unit_att_dice_sides[44]=3
 set udg_unit_att_CD[44]=1.1
 set udg_unit_bounty_base[44]=34
 set udg_unit_bounty_num_dice[44]=1
 set udg_unit_bounty_dice_sides[44]=3
-set udg_unit_range[44]=110
+set udg_unit_range[44]=640
 set udg_unit_level[44]=2
 
 // [45] Skeletal Mage (from 19)
