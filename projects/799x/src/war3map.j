@@ -30785,14 +30785,19 @@ function Trig_Votekick_Initiate_Func018C takes nothing returns boolean
     return true
 endfunction
 
-// Votekick is for Private games only: games hosted by the EFL bots and Public and Pro games refuse it.
+// Whether this is a Public game (not Pro, not Private): Pro is either Pro flag, the mode dialog's or the mode shop's.
+function FF_IsPublicGame takes nothing returns boolean
+    return udg_mode_pub and not (FFR4Pro or udg_mode_promode)
+endfunction
+
+// Votekick is for Pro and Private games: games hosted by the EFL bots and Public games refuse it.
 function Trig_Votekick_Initiate_Actions takes nothing returns nothing
     if FF_hostBotGame then
         call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 5.0, "Votekick is disabled in games hosted by the EFL bots.")
         return
     endif
-    if udg_mode_pub then
-        call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 5.0, "Votekick is disabled in Public and Pro games.")
+    if FF_IsPublicGame() then
+        call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 5.0, "Votekick is disabled in Public games.")
         return
     endif
     set udg_Votekick_Is_Active=true
@@ -31207,7 +31212,7 @@ function Trig_show_commands_Actions takes nothing returns nothing
     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-clear / -c / F2|r: clear text.  |cffffff00-cam / -scale / -bounds|r: camera controls.")
     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-players / -status / -kd / -time|r: player, status, score, and time information.")
     call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-hero / -repick / -swap / -next|r: hero and draft commands.")
-    if FF_hostBotGame or udg_mode_pub then
+    if FF_hostBotGame or FF_IsPublicGame() then
         call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-killme / -forfeit / -draw|r: end-game commands.  |cffffff00-kick|r: admin removal.")
     else
         call DisplayTimedTextToPlayer(p, 0, 0, 12.00, "|cffffff00-killme / -forfeit / -draw|r: end-game commands.  |cffffff00-votekick / -vk / -kick|r: ally removal.")
