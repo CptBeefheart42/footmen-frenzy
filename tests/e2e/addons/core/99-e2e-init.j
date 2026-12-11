@@ -1,7 +1,13 @@
 // FF e2e test addon — start (last file: it calls the scenario, defined in between).
 
-// Game time 3s: the host's dialog (if any) is answered by now.
+// Game time 3s: the host's dialog (if any) is answered by now. A vote the map still holds open (799X: the pooling
+// vote of a bot-hosted game) keeps its click request in the phase file until it is over: the runner clicks again until
+// the row is gone, and the dialog pauses the game, so the scenario starts only after the vote.
 function FF_E2E_Start takes nothing returns nothing
+    if FF_E2E_MapVotePending() then
+        call FF_E2E_After(0.5, function FF_E2E_Start)
+        return
+    endif
     call FF_E2E_PhaseFile("OK 0")
     call FF_E2E_Scenario()
 endfunction
@@ -45,14 +51,15 @@ function FF_E2E_Init takes nothing returns nothing
         set i = i + 1
     endloop
     call TriggerAddAction(FF_E2E_chatTrig, function FF_E2E_OnChat)
-    // the client as the host: the map's game-type dialog (shown at 1s) pauses the game until it is answered.
-    // On 799X, bot-hosted games still show the 2-button Pooling vote dialog (top button at 0.5 0.542).
-    if GetLocalPlayer() == Player(0) and GetPlayerController(Player(0)) == MAP_CONTROL_USER and FF_E2E_HostClick() != "" then
+    // the client as the host: the map's game-type dialog (shown at 1s) pauses the game until it is answered. A
+    // hosting bot gets no game-type dialog; the vote the map holds instead (FF_E2E_MapVoteClick) is answered with its
+    // first button, in every scenario: a dialog click is no activity for the AFK rule.
+    if GetLocalPlayer() == Player(0) and GetPlayerController(Player(0)) == MAP_CONTROL_USER then
         if FF_HostBotInGame() then
-            if FF_E2E_HostClick() != "0.5 0.542" then
-                call FF_E2E_PhaseFile("WAIT 0 click 0.5 0.542")
+            if FF_E2E_MapVoteClick() != "" then
+                call FF_E2E_PhaseFile("WAIT 0 click " + FF_E2E_MapVoteClick())
             endif
-        else
+        elseif FF_E2E_HostClick() != "" then
             call FF_E2E_PhaseFile("WAIT 0 click " + FF_E2E_HostClick())
         endif
     endif

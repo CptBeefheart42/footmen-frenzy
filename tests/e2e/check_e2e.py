@@ -339,11 +339,15 @@ def check_observer_commands(run, bot, slots):
 def check_host_dialog(run, bot):
     """The host's game-type dialog: a hosting bot never gets it (the map picks Pub mode), anyone else clicks it.
 
-    The bot client is on the hosting bots' list (stage.py), so the map skips the dialog and the runner never clicks
-    it (no `click-0.png`); a client off the list answers the dialog like a human host.
+    The bot client is on the hosting bots' list (stage.py), so the map skips the dialog. 799X asks every human
+    "Allow Pooling?" instead, which the runner answers (`click-0.png`); Solo asks nothing, so the runner never clicks.
+    A client off the list answers the dialog like a human host.
     """
-    if bot:
-        run.check("bot-hosted game: no host dialog to click (the map picked Pub mode itself)",
+    if bot and run.map == "799x":
+        run.check("bot-hosted game: the runner answered the pooling vote (no game-type dialog)",
+                  (run.out / "click-0.png").is_file())
+    elif bot:
+        run.check("bot-hosted game: no host dialog to click (the map picked its mode itself)",
                   not (run.out / "click-0.png").is_file())
     else:
         run.check("a screenshot after the host's dialog click", (run.out / "click-0.png").is_file())

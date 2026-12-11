@@ -2,6 +2,7 @@
 mutations as tests/e2e/selftest.py must make the right check fail. Needs no WC3 client."""
 import tempfile
 import unittest
+from pathlib import Path
 
 from tests.common.preload import rewrite_rows
 from tests.e2e import check_e2e, selftest
@@ -119,3 +120,27 @@ class KillCreditTest(unittest.TestCase):
         self.assertTrue(failed)
         self.assertTrue(all(n.startswith("case 2 ") for n in failed), failed)
         self.assertEqual(len(failed), 3)    # killer, counters, XP
+
+
+class HostDialogTest(unittest.TestCase):
+    """Who clicks at the start: a human host the game-type dialog, a hosting bot only 799X's pooling vote."""
+
+    def failures(self, map_name, bot, clicked):
+        with tempfile.TemporaryDirectory() as tmp:
+            if clicked:
+                (Path(tmp) / "click-0.png").write_bytes(b"")
+            run = check_e2e.Run(tmp, map_name)
+            check_e2e.check_host_dialog(run, bot)
+            return failed_names(run)
+
+    def test_bot_hosted_799x_answers_the_pooling_vote(self):
+        self.assertEqual(self.failures("799x", True, clicked=True), [])
+        self.assertTrue(self.failures("799x", True, clicked=False))
+
+    def test_bot_hosted_solo_clicks_nothing(self):
+        self.assertEqual(self.failures("solo", True, clicked=False), [])
+        self.assertTrue(self.failures("solo", True, clicked=True))
+
+    def test_human_host_clicks_the_game_type(self):
+        self.assertEqual(self.failures("799x", False, clicked=True), [])
+        self.assertTrue(self.failures("799x", False, clicked=False))

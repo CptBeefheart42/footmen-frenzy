@@ -9,7 +9,7 @@ without the host's dialog). Offline (-loadfile) WC3 names the client "Local Play
 addon renames it to --bot (01-e2e-client.j), a battletag-like name the league keeps as a player.
 
 <out dir>/map is the map's own addons (projects/<map>/addons, imports included) plus
-tests/e2e/addons/core and tests/e2e/addons/<scenario>. A scenario that shares its script with others names the
+tests/e2e/addons/core (with its <map> folder) and tests/e2e/addons/<scenario>. A scenario that shares its script with others names the
 shared folders under tests/e2e/addons in an `include` file, one per line; their *.j files are staged too.
 
 Release builds never go through here, and verify-map rejects any build with FF_E2E_ symbols.
@@ -112,7 +112,8 @@ def stage(map_name, scenario, out, bot=""):
             sys.exit(f"stage: {e}")
     shutil.copytree(REPO / "projects" / map_name / "addons", out / "map", ignore=shutil.ignore_patterns("anchors.txt"))
     (out / "map" / "01-e2e-client.j").write_text(client_name_addon(bot))
-    for src in (REPO / "tests" / "e2e" / "addons" / "core", *includes(scen), scen):
+    core = REPO / "tests" / "e2e" / "addons" / "core"
+    for src in (core, core / map_name, *includes(scen), scen):
         for f in sorted(src.glob("*.j")):
             if (out / "map" / f.name).exists():
                 sys.exit(f"stage: {f.name} clashes with a map addon file name")
