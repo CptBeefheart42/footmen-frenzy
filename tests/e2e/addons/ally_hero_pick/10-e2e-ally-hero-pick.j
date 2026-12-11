@@ -37,7 +37,7 @@ function FF_E2E_AhPickAlly takes nothing returns nothing
     set FF_E2E_phase = FF_E2E_phase + 1
     call FF_E2E_PhaseFile("WAIT " + I2S(FF_E2E_phase) + " seq wait 1; shot; tap 0.5 0.510; wait 2; shot; tap 0.8322 0.8108; wait 1; shot")
     call FF_E2E_AhSelectShop()
-    call FF_E2E_After(4.0, function FF_E2E_AhFinish)
+    call FF_E2E_After(8.0, function FF_E2E_AhFinish)
 endfunction
 
 function FF_E2E_AhAtMass takes nothing returns nothing
