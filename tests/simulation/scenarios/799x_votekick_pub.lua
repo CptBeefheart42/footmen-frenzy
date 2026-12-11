@@ -1,0 +1,16 @@
+-- -vk and -votekick are refused in Public games, also when a player hosts them.
+local M = require("modes")
+
+M.boot()
+M.startPub(true, "SD")
+M.untilStarted(12)
+T.advance(5)
+T.check("-vk and -votekick are refused in Public", function()
+    T.chat(1, "-vk")
+    T.advance(1)
+    T.chat(1, "-votekick")
+    T.advance(1)
+    T.ok(not udg_Votekick_Is_Active, "udg_Votekick_Is_Active stays false")
+    T.eq(#T.buttons(1), 0, "no votekick dialog shown")
+    T.eq(T.saw(1, "Votekick is disabled in Public and Pro games."), 2, "player is told why, each time")
+end)
