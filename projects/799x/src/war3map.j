@@ -20902,6 +20902,7 @@ function SpellKeysLabel takes string label, real x, real y, real size returns no
     set f = null
 endfunction
 
+// The Hotkeys button and panel (rebind hero spell and item keys); only with the project setting ui.hotkeys_panel.
 function SpellKeysInit takes framehandle ui returns nothing
     local trigger click = CreateTrigger()
     local trigger selection = CreateTrigger()
@@ -21318,7 +21319,9 @@ function zoom__CreateSlider takes nothing returns nothing
     call BlzFrameSetText(zoom__lockLabel, "|cffffffffX|r")
     call BlzTriggerRegisterFrameEvent(sliderTrigger, zoom__slider, FRAMEEVENT_SLIDER_VALUE_CHANGED)
     call TriggerAddAction(sliderTrigger, function zoom__handleSegment)
-    call SpellKeysInit(gameUI)
+    if FF_CFG_UI_HOTKEYS_PANEL then
+        call SpellKeysInit(gameUI)
+    endif
     call BlzTriggerRegisterFrameEvent(lockTrigger, zoom__lockButton, FRAMEEVENT_CONTROL_CLICK)
     call TriggerAddAction(lockTrigger, function zoom__handleLockButton)
     call BlzFrameSetValue(zoom__slider, GetCameraField(CAMERA_FIELD_TARGET_DISTANCE))
@@ -56478,6 +56481,7 @@ function DPS_Refresh takes nothing returns nothing
     set hero = null
 endfunction
 
+// The Stats button and panel (kills, deaths, assists ... per player); only with the project setting ui.stats_panel.
 function DPS_Init takes nothing returns nothing
     local trigger t = CreateTrigger()
     set DPS_Damage = InitHashtable()
@@ -56770,7 +56774,9 @@ function InitTrig_FF_Runtime takes nothing returns nothing
     call PBI_Init()
     call FF_Editor_InitTriggers()
     call FF_Editor_RunInitialization()
-    call DPS_Init()
+    if FF_CFG_UI_STATS_PANEL then
+        call DPS_Init()
+    endif
     call TFP_Init()
     call FF_CompactHeroTooltips_Init()
     call GD_Init()

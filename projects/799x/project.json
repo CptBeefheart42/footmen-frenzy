@@ -27,6 +27,10 @@
     "taverns": {
       "per_player": false
     },
+    "ui": {
+      "hotkeys_panel": false,
+      "stats_panel": false
+    },
     "heroes": {
       "guardian": false
     },
