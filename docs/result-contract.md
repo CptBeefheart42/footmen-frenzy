@@ -49,7 +49,7 @@ go away; a key whose meaning changes gets a new name instead.
 | `left_t` | when a `left` player left (mm:ss) | | stable |
 | `given` / `recv` | gold given to / received from allies | score screen | stable |
 | `pool_out` / `pool_in` | gold the map's autopool moved | anchor hook | stable |
-| `inh_out` / `inh_in` | gold inherited from a fallen or leaving ally, including what an eliminated ally's autopool still forwards | anchor hook | stable |
+| `inh_out` / `inh_in` | gold inherited from a fallen or leaving ally, including what an eliminated ally's autopool still forwards and what the Leaver Gold bar (Auto, Split) moves | anchor hook, `49-leavergold.j` | stable |
 | `ukills` / `hkills` | unit / hero kills, the map's own counters (= `-kd`, = the kill log) | map counter | stable |
 | `razed` | buildings razed | score screen | stable |
 | `food` | food used | score screen | stable |
@@ -97,6 +97,7 @@ count, `-1` = endless).
 | Kill-log rows: owner rows 5 fields, feed rows 6 fields; only bot clients write it | e2e `check_files`; selftest (a short row) |
 | `ff_ping_<token>.txt`: bot clients only, strictly anonymous (`format,1`, `round`, `summary`, `pingend`; zero BattleTags, player names or slot indices; every `Preload` line ≤ 259 chars) | simulation `ping_probe`, `ping_probe_nonbot` |
 | `use` `tech` is the level reached; `rsch`/`rlvl` count only the levels a player researched themselves and their sum (allies' team copies, start-of-game and mode grants fire no research event), so an upgrade costing base + step × (level − 1) cost base × rsch + step × (rlvl − rsch). `pawn` counts items sold back to a shop, for the selling player; the purchase stays in `item` | simulation `799x_economy` |
+| 799X `use` `cmd` also counts how a team took a leaver's gold, for the player who did it: `lgauto` (Leaver Gold bar's Auto switched on), `lgsplit` (its Split), `lgdestroy` (the Destroyer destroyed the base), `lgcollect` (the Destroyer collected the gold); No-Pool games have no bar | simulation `799x_leaver_gold`, `799x_leaver_gold_two`, `799x-nopool_leaver_gold` |
 | Observer commands are not counted as player usage | simulation `799x_observer`; e2e `observer`, `solo-observer` |
 
 ## Porting checklist: a Lua map

@@ -179,6 +179,7 @@ function FF_MapInit takes nothing returns nothing
     local integer i = 0
     call FF_MM_Init()
     call FF_MA_Init()
+    call FF_LG_Init()
     loop
         exitwhen i >= 12
         call TriggerRegisterPlayerChatEvent(cmd, Player(i), "-debug", true)

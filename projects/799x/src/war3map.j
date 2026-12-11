@@ -9103,6 +9103,9 @@ endfunction
 function LGOLD_Tell takes integer pn returns nothing
     local string msg
     set msg="|cffffcc00" + GetPlayerName(ConvertedPlayer(pn)) + "|r left with |cffffcc00" + I2S(GetPlayerState(ConvertedPlayer(pn), PLAYER_STATE_RESOURCE_GOLD)) + "|r gold. Destroy their base to split it."
+    if not FFR4NoPool then
+        set msg="|cffffcc00" + GetPlayerName(ConvertedPlayer(pn)) + "|r left with |cffffcc00" + I2S(GetPlayerState(ConvertedPlayer(pn), PLAYER_STATE_RESOURCE_GOLD)) + "|r gold. Take it with the |cffffcc00Leaver Gold|r bar below the leaderboard: |cff00ff00Auto|r or |cffffcc00Split|r."
+    endif
     call LGOLD_TellOne(udg_ally1[pn] , msg)
     call LGOLD_TellOne(udg_ally2[pn] , msg)
     set msg=null
@@ -9113,16 +9116,18 @@ function LGOLD_Sweep takes nothing returns nothing
     loop
         exitwhen pn > 12
         if LGOLD_active[pn] then
-            // Trig_BASE_destroy_Actions nulls udg_base[] the moment the base
-            // dies, which is also when the gold is paid out - nothing left to
-            // report. Self-terminating, so the four payout sites stay untouched.
-            if udg_base[pn] == null then
+            // A base that is gone (destroyed by its Destroyer or by enemies) paid out its gold: nothing left to
+            // report. With the Leaver Gold bar (49-leavergold.j; every game but No-Pool) the allies are told once.
+            if udg_base[pn] == null or GetWidgetLife(udg_base[pn]) < 0.405 then
                 call LGOLD_Stop(pn)
             else
                 set LGOLD_ticks[pn]=LGOLD_ticks[pn] - 1
                 if LGOLD_ticks[pn] <= 0 then
                     set LGOLD_ticks[pn]=LGOLD_PERIOD_SECONDS
                     call LGOLD_Tell(pn)
+                    if not FFR4NoPool then
+                        call LGOLD_Stop(pn)
+                    endif
                 endif
             endif
         endif
