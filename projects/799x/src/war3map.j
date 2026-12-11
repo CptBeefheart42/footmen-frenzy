@@ -9149,7 +9149,7 @@ function LGOLD_Tell takes integer pn returns nothing
     local string msg
     set msg="|cffffcc00" + GetPlayerName(ConvertedPlayer(pn)) + "|r left with |cffffcc00" + I2S(GetPlayerState(ConvertedPlayer(pn), PLAYER_STATE_RESOURCE_GOLD)) + "|r gold. Destroy their base to split it."
     if not FFR4NoPool then
-        set msg="|cffffcc00" + GetPlayerName(ConvertedPlayer(pn)) + "|r left with |cffffcc00" + I2S(GetPlayerState(ConvertedPlayer(pn), PLAYER_STATE_RESOURCE_GOLD)) + "|r gold. Take it with the |cffffcc00Leaver Gold|r bar below the leaderboard: |cff00ff00Auto|r or |cffffcc00Split|r."
+        set msg="|cffffcc00" + GetPlayerName(ConvertedPlayer(pn)) + "|r left with |cffffcc00" + I2S(GetPlayerState(ConvertedPlayer(pn), PLAYER_STATE_RESOURCE_GOLD)) + "|r gold. Take it with the |cffffcc00gold coin|r bar below the leaderboard: |cff00ff00Auto|r or |cffffcc00Split|r."
     endif
     call LGOLD_TellOne(udg_ally1[pn] , msg)
     call LGOLD_TellOne(udg_ally2[pn] , msg)

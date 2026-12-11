@@ -32,7 +32,7 @@ T.check("the leaver's team sees the bar, with Auto off", function()
     T.ok(T.frameVisible(FF_LG_bar), "the local player (team 1) sees it")
     T.ok(BlzFrameGetText(FF_LG_autoBtn):find("Auto", 1, true) and BlzFrameGetText(FF_LG_autoBtn):find("909090", 1, true), "Auto gray")
     T.eq(T.gold(2), 1000, "nothing moves by itself")
-    T.eq(T.saw(1, "Leaver Gold|r bar"), 1, "told once about the bar")
+    T.eq(T.saw(1, "gold coin|r bar"), 1, "told once about the bar")
 end)
 
 T.clickFrame(1, FF_LG_splitBtn)
