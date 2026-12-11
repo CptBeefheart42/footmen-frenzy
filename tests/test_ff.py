@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
 sys.path.insert(0, str(ROOT / 'tools'))
 
 import blobs  # noqa: E402
-import leaks  # noqa: E402
+import commit_lint  # noqa: E402
 import build  # noqa: E402
 import lookup  # noqa: E402
 import releases  # noqa: E402
@@ -160,37 +160,36 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(build.addon_imports(solo), ['war3mapImported\\FFZoom.fdf', 'war3mapImported\\FFZoom.toc'])
 
 
-class LeaksTest(unittest.TestCase):
-    """Personal details are found before they are committed; generic test values are not."""
+class CommitLintTest(unittest.TestCase):
+    """Addresses, home-folder paths and listed words are flagged before they are committed; generic test values are not."""
 
     def test_findings(self):
         with tempfile.TemporaryDirectory() as work:
             file = Path(work) / 'notes.md'
             at, users, home = '@', 'Users', '/home/'   # assembled, so this file itself holds no finding
-            file.write_text(f'mail me at someone{at}private-mail.net\nC:\\{users}\\Someone\\Documents\n{home}someone/src\n'
+            file.write_text(f'mail me at someone{at}mail-host.net\nC:\\{users}\\Someone\\Documents\n{home}someone/src\n'
                             f'tester{at}example.org, C:\\{users.lower()}\\steamuser\\Documents, 1+x{at}users.noreply.github.com\n')
-            found = [f.split(': ', 1)[1] for f in leaks.scan([str(file)])]
+            found = [f.split(': ', 1)[1] for f in commit_lint.scan([str(file)])]
         self.assertEqual(found, ['an e-mail address', 'a Windows user folder', 'a Linux home folder'])
 
     def test_repository_is_clean(self):
-        self.assertEqual(leaks.scan(leaks.tracked_and_staged()), [])
+        self.assertEqual(commit_lint.scan(commit_lint.tracked_and_staged()), [])
 
-    def test_identities_naming_a_private_word_are_refused(self):
+    def test_identities_with_a_lint_word_are_refused(self):
         at = '@'
         noreply = f'Some One <1+someone{at}users.noreply.github.com>'
-        with unittest.mock.patch.object(leaks, 'private_words', return_value=['secretname']):
-            found = leaks.identity_findings([noreply, f'SecretName <x{at}mail.example>', f'Other <secretname{at}x.org>'])
-            self.assertEqual(found, ['SecretName: a private word from ff.local.json',
-                                     'Other: a private word from ff.local.json'])
+        with unittest.mock.patch.object(commit_lint, 'lint_words', return_value=['listedword']):
+            found = commit_lint.identity_findings([noreply, f'ListedWord <x{at}mail.example>', f'Other <listedword{at}x.org>'])
+            self.assertEqual(found, ['ListedWord: a word from lint_words', 'Other: a word from lint_words'])
             # the clone's own identity must be a GitHub no-reply address; a contributor's commits keep theirs
-            self.assertEqual(leaks.identity_findings([f'Other <other{at}mail.example>']), [])
-            self.assertEqual(len(leaks.identity_findings([f'Other <other{at}mail.example>'], own=True)), 1)
-            self.assertEqual(leaks.identity_findings([noreply], own=True), [])
+            self.assertEqual(commit_lint.identity_findings([f'Other <other{at}mail.example>']), [])
+            self.assertEqual(len(commit_lint.identity_findings([f'Other <other{at}mail.example>'], own=True)), 1)
+            self.assertEqual(commit_lint.identity_findings([noreply], own=True), [])
 
     def test_identities_of_the_commits_to_push(self):
-        found = leaks.pushed_identities(['-1', 'HEAD'])
+        found = commit_lint.pushed_identities(['-1', 'HEAD'])
         self.assertTrue(found and all(re.fullmatch(r'.+ <[^<>]+>', line) for line in found), found)
-        self.assertEqual(leaks.identity_findings(found), [])
+        self.assertEqual(commit_lint.identity_findings(found), [])
 
 
 class InstallTest(unittest.TestCase):

@@ -1,7 +1,5 @@
-"""Finds personal or private details in the files about to be committed: e-mail addresses, home-folder paths, and the
-words a maintainer lists in ff.local.json ("private_words": host names, account names) without putting them into the
-repository; and the same in the names and addresses commits carry (author, committer), which a public mirror publishes
-as they are."""
+"""Commit lint: flags e-mail addresses, local home-folder paths and the words listed under "lint_words" in ff.local.json,
+in the files about to be committed and in the names and addresses commits carry (author, committer)."""
 from __future__ import annotations
 
 import json
@@ -19,14 +17,14 @@ PATTERNS = [
     (re.compile(r'(?i)\b[A-Z]:[\\/]+Users[\\/]+(?!steamuser\b)[^\\/\s"]+'), 'a Windows user folder'),
     (re.compile(r'/home/[a-z_][a-z0-9_-]*/'), 'a Linux home folder'),
 ]
-# Files whose matches are data, not personal details (Battle.net names in the bot lists, upstream license texts).
+# Files whose matches are data (Battle.net names in the bot lists, upstream license texts).
 ALLOWED = ('data/', 'projects/', 'shared/')
 
 
-def private_words() -> list[str]:
-    """The maintainer's own private words from ff.local.json."""
+def lint_words() -> list[str]:
+    """The extra words to flag, from "lint_words" in ff.local.json."""
     config = ROOT / 'ff.local.json'
-    return json.loads(config.read_text(encoding='utf-8')).get('private_words', []) if config.is_file() else []
+    return json.loads(config.read_text(encoding='utf-8')).get('lint_words', []) if config.is_file() else []
 
 
 def scan(files: list[str]) -> list[str]:
@@ -35,7 +33,7 @@ def scan(files: list[str]) -> list[str]:
     Args:
         files: Repository-relative paths to look at.
     """
-    words = [w for w in private_words() if w]
+    words = [w for w in lint_words() if w]
     findings = []
     for name in files:
         path = ROOT / name
@@ -48,7 +46,7 @@ def scan(files: list[str]) -> list[str]:
         for number, line in enumerate(text.splitlines(), 1):
             for word in words:
                 if word.lower() in line.lower():
-                    findings.append(f'{name}:{number}: a private word from ff.local.json')
+                    findings.append(f'{name}:{number}: a word from lint_words')
             if name.startswith(ALLOWED):
                 continue
             for pattern, what in PATTERNS:
@@ -67,17 +65,17 @@ NOREPLY = re.compile(r'<[^<>@]+@users\.noreply\.github\.com>')
 
 
 def identity_findings(identities: list[str], own: bool = False) -> list[str]:
-    """Returns one line per identity (`Name <address>`) that names a private word from ff.local.json.
+    """Returns one line per identity (`Name <address>`) that contains a word from lint_words.
 
     Args:
         identities: Authors and committers, as git prints them.
         own: They are the identity this clone commits with, which must also use a GitHub no-reply address.
     """
-    words = [w.lower() for w in private_words() if w]
+    words = [w.lower() for w in lint_words() if w]
     findings = []
     for identity in identities:
         if any(word in identity.lower() for word in words):
-            findings.append(f'{identity.split("<")[0].strip() or identity}: a private word from ff.local.json')
+            findings.append(f'{identity.split("<")[0].strip() or identity}: a word from lint_words')
         elif own and not NOREPLY.search(identity):
             findings.append(f'{identity}: not a GitHub no-reply address (user.email)')
     return findings
