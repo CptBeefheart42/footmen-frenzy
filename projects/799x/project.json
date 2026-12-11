@@ -29,6 +29,10 @@
     },
     "heroes": {
       "guardian": false
+    },
+    "debug": {
+      "vote_players": 4,
+      "vote_window_s": 60
     }
   }
 }

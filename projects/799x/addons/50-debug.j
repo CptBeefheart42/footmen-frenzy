@@ -1,8 +1,10 @@
 // FF addons, main (9v3) map only (FF_JASS_MAP_ADDONS) — a debug switch for testing heroes quickly.
 //
-//   -debug     anyone, except in a game a hosting bot is in (FF_hostBotGame: the games the EFL bots score). Switches
-//              debug mode on for EVERYONE in this game, announced to all, and marks the game in the result file's
-//              modes row (ffdebug=1, 45-modes.j):
+//   -debug     a vote, never in a game a hosting bot is in (FF_hostBotGame: the games the EFL bots score). Each
+//              player in slots 1-12 votes once, during the first FF_CFG_DEBUG_VOTE_WINDOW_S seconds of the game.
+//              FF_CFG_DEBUG_VOTE_PLAYERS votes switch debug mode on; with fewer active human players than that, one
+//              vote is enough (test lobbies). Votes are announced without names. Debug mode is on for EVERYONE in
+//              this game and marks the game in the result file's modes row (ffdebug=1, 45-modes.j):
 //   -lvl N     sets your selected heroes (or, with none selected, your picked hero) to level N (1-100);
 //              plain "-lvl" adds one level.
 //   -gold N    adds N gold (1-1000000) to you; plain "-gold" adds 10000.
@@ -16,6 +18,8 @@ globals
     boolean FF_DBG_on = false
     integer FF_DBG_want = 0
     integer FF_DBG_count = 0
+    boolean array FF_DBG_voted
+    integer FF_DBG_votes = 0
 endglobals
 
 // Debug mode is for test lobbies: never in a game a hosting bot is in.
@@ -106,6 +110,44 @@ function FF_DBG_Gold takes nothing returns nothing
     call SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + amount)
 endfunction
 
+// Votes needed: FF_CFG_DEBUG_VOTE_PLAYERS, or one when fewer active human players are in the game.
+function FF_DBG_VotesNeeded takes nothing returns integer
+    local integer humans = 0
+    local integer i = 1
+    loop
+        exitwhen i > 12
+        if FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+            set humans = humans + 1
+        endif
+        set i = i + 1
+    endloop
+    if humans < FF_CFG_DEBUG_VOTE_PLAYERS then
+        return 1
+    endif
+    return FF_CFG_DEBUG_VOTE_PLAYERS
+endfunction
+
+// Counts the vote of `p` and tells everyone the tally without names. Returns true once enough players voted.
+function FF_DBG_Vote takes player p returns boolean
+    local integer slot = GetPlayerId(p) + 1
+    local integer needed = FF_DBG_VotesNeeded()
+    if TimerGetElapsed(FF_gameTimer) > FF_CFG_DEBUG_VOTE_WINDOW_S then
+        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-debug: voting is only open during the first " + I2S(FF_CFG_DEBUG_VOTE_WINDOW_S) + " seconds of the game.")
+        return false
+    endif
+    if FF_DBG_voted[slot] then
+        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-debug: you already voted.")
+        return false
+    endif
+    set FF_DBG_voted[slot] = true
+    set FF_DBG_votes = FF_DBG_votes + 1
+    if FF_DBG_votes >= needed then
+        return true
+    endif
+    call DisplayTimedTextToForce(GetPlayersAll(), 10.0, "|cffffcc00Debug mode vote:|r " + I2S(FF_DBG_votes) + "/" + I2S(needed) + " (type |cffffcc00-debug|r within the first " + I2S(FF_CFG_DEBUG_VOTE_WINDOW_S) + " seconds to vote).")
+    return false
+endfunction
+
 function FF_DBG_Cmd takes nothing returns nothing
     local player p = GetTriggerPlayer()
     if not FF_DBG_Allowed() then
@@ -116,10 +158,13 @@ function FF_DBG_Cmd takes nothing returns nothing
         call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "Debug mode is already on.")
         return
     endif
+    if not FF_DBG_Vote(p) then
+        return
+    endif
     set FF_DBG_on = true
     call FF_DBG_Keep()
     call TimerStart(CreateTimer(), 0.25, true, function FF_DBG_Keep)
-    call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r enabled by " + udg_orig_player_name[GetPlayerId(p) + 1] + ": everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes.")
+    call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r enabled by vote: everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes.")
     // a modes row already written (the modes are final) is rebuilt with ffdebug=1
     if FF_us_modes != null then
         call FF_us_OnModesFinal()
