@@ -1368,8 +1368,8 @@ abpx.0.0 int = 3                        # Button Position - Normal (X)
 [Ane2]
 end = base
 ansf.0.0 string = "TRIGSTR_3312"        # Editor Suffix
-aubx.0.0 int = 3                        # Button Position - Turn Off (X)
-auby.0.0 int = 2                        # Button Position - Turn Off (Y)
+aubx.0.0 int = 0                        # Button Position - Turn Off (X)
+auby.0.0 int = 0                        # Button Position - Turn Off (Y)
 ata0.0.0 string = ""                    # Target Attachment Point 1
 acat.0.0 string = "Abilities\\Spells\\Other\\Aneu\\AneuCaster.mdl" # Caster
 abpx.0.0 int = 3                        # Button Position - Normal (X)

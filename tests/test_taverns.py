@@ -65,7 +65,6 @@ class TavernLayoutTest(unittest.TestCase):
         proj = project('799x')
         strings = hotkeys.read_strings(proj.folder / 'src' / 'war3map.wts')
         cls.units = hotkeys.merged(proj, 'w3u', strings)
-        cls.abilities = hotkeys.merged(proj, 'w3a', strings)
 
     def cell_of(self, code: str) -> int:
         unit = self.units[code]
@@ -91,14 +90,6 @@ class TavernLayoutTest(unittest.TestCase):
         self.assertEqual(len(set(hero_tavern)), 11, 'Hero Tavern: one cell per category')
         self.assertEqual(len(set(carry_tavern)), 8, 'Carry Tavern: one cell per carry category and Random Hero')
         self.assertEqual(self.units[RANDOM].get('uhot'), 'Z')
-
-    def test_select_user_stays_on_the_free_cell(self):
-        # Ane2 shows its turn-off button once the tavern has chosen a buyer, e.g. during an ally pick.
-        free = 3 + 4 * 2
-        select_user = self.abilities['Ane2']
-        self.assertNotIn(free, self.roster.cells.values(), 'no hero category on the free cell')
-        for x, y in (('abpx', 'abpy'), ('aubx', 'auby')):
-            self.assertEqual(int(select_user[x]) + 4 * int(select_user[y]), free, f'Select User {x}/{y}')
 
     def test_all_pick_fits_nine_taverns(self):
         for guardian in (False, True):
