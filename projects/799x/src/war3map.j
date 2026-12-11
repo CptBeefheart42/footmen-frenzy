@@ -8427,8 +8427,8 @@ function FFGS_ApplyUnit takes unit u, integer idx, integer pn returns nothing
     endif
 endfunction
 
-// Whether Pub's footmen gather as walls in the map centre before the mass (project setting mass.center_wall);
-// otherwise they start the mass from their bases.
+// Whether Pub's footmen spawn as walls in the map centre (project setting mass.center_wall), held there until the
+// mass begins; otherwise they spawn at their base like every other unit.
 function F35_MassEnabled takes nothing returns boolean
     return FF_CFG_MASS_CENTER_WALL and udg_mode_pub and not udg_mode_inhouse and not udg_mode_no_mass
 endfunction
@@ -8534,7 +8534,7 @@ function FFGS_SpawnForPlayer takes integer idx, integer pn, integer count return
 
     loop
         exitwhen i > count
-        if idx == 0 then
+        if idx == 0 and F35_MassEnabled() then
             set sequence=F35_TeamSpawnSlot[team]
             set x=F35_WallX(team,sequence)
             set y=F35_WallY(team,sequence)
