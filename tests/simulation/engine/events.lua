@@ -253,3 +253,20 @@ function TriggerRegisterDialogEvent(t, d) return addReg({ name = "DIALOG_CLICK" 
 function TriggerRegisterDialogButtonEvent(t, b) return addReg({ name = "DIALOG_CLICK" }, { trig = t, button = b }) end
 function GetClickedButton() return W.ctx().button end
 function GetClickedDialog() return W.ctx().dialog end
+
+-- Custom UI frames: each keeps its parent, visibility and text, as the local player's client shows them (the map sets
+-- them under GetLocalPlayer). A click event carries the clicking player and the frame (T.clickFrame).
+local function newFrame(parent) return H("framehandle", { parent = parent, visible = true, text = "", enabled = true }) end
+function BlzCreateFrame(name, owner, priority, createContext) return newFrame(owner) end
+function BlzCreateSimpleFrame(name, owner, createContext) return newFrame(owner) end
+function BlzCreateFrameByType(typeName, name, owner, inherits, createContext) return newFrame(owner) end
+function BlzFrameSetVisible(f, flag) if f then f.visible = flag end end
+function BlzFrameIsVisible(f) return f ~= nil and f.visible end
+function BlzFrameSetText(f, text) if f then f.text = text end end
+function BlzFrameGetText(f) return f and f.text or "" end
+function BlzFrameSetTexture(f, texture, flag, blend) if f then f.texture = texture end end
+function BlzFrameSetEnable(f, flag) if f then f.enabled = flag end end
+function BlzFrameGetEnable(f) return f ~= nil and f.enabled end
+function BlzTriggerRegisterFrameEvent(t, f, ev) return addReg({ name = "FRAME_EVENT" }, { trig = t, frame = f, frameEvent = ev }) end
+function BlzGetTriggerFrame() return W.ctx().frame end
+function BlzGetTriggerFrameEvent() return W.ctx().frameEvent end

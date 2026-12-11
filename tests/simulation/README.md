@@ -91,7 +91,8 @@ end)
 **Playing**
 - `T.unit` / `T.illusion` / `T.unitsOf` (the living units of a slot) / `T.shop`
 - `T.kill`, `T.buyItem`, `T.buyUnit`, `T.research`, `T.upgrade`, `T.learn`, `T.cast`, `T.damage`
-- `T.chat`, `T.click` / `T.buttons` (dialog buttons), `T.leave`, `T.gold`
+- `T.chat`, `T.click` / `T.buttons` (dialog buttons), `T.clickFrame` / `T.frameVisible` (custom UI frames, as the
+  local player sees them), `T.leave`, `T.gold`
 - `T.tribute(from, to, gold)`: gold through the Allies menu, as the engine counts it (gold given / received)
 - `T.advance`, `T.flush`
 

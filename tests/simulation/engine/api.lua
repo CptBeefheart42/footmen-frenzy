@@ -280,6 +280,24 @@ local function shownDialog(p)
 end
 
 --- `slot` clicks a dialog button: `which` is the button handle or a part of its text.
+--- Player `slot` clicks the custom UI frame `frame` (a button the map made with BlzCreateFrame).
+function T.clickFrame(slot, frame)
+    if not frame then error("T.clickFrame: no frame", 2) end
+    W.fire("FRAME_EVENT", { player = P(slot - 1), frame = frame, frameEvent = FRAMEEVENT_CONTROL_CLICK }, function(r)
+        return r.frame == frame and r.frameEvent == FRAMEEVENT_CONTROL_CLICK
+    end)
+end
+
+--- Whether the local player sees `frame`: neither it nor a parent frame is hidden.
+function T.frameVisible(frame)
+    local f = frame
+    while f do
+        if f.visible == false then return false end
+        f = f.parent
+    end
+    return frame ~= nil
+end
+
 function T.click(slot, which)
     local p = P(slot - 1)
     local b = type(which) == "table" and which or nil
