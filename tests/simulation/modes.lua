@@ -138,19 +138,58 @@ function M.heroesIn(shop)
     return out
 end
 
---- Check: hero mode `kind` sells heroes and slot 1 can buy one.
+--- Whether `shop` has unit `code` (a hero, Random Hero) in stock.
+function M.stocks(shop, code)
+    for _, have in ipairs(T.stock(shop)) do if have == code then return true end end
+    return false
+end
+
+--- Check: no tavern sells two heroes of one Single Draft category (each category has its own button) and nothing
+--- pages: no "Next page" unit anywhere.
+function M.checkNoClash(taverns)
+    for _, t in ipairs(taverns) do
+        local cats = {}
+        for _, h in ipairs(M.heroesIn(t)) do
+            local c = udg_hero_category[FFR_Index(FourCC(h))]
+            T.ok(not cats[DraftCell(c)], "one hero per button: " .. h)
+            cats[DraftCell(c)] = true
+        end
+        T.ok(not M.stocks(t, "hTNP"), "no Next page button")
+        T.ok(#T.stock(t) <= 12, "at most 12 buttons")
+    end
+end
+
+--- Check: hero mode `kind` sells heroes and slot 1 can buy one. Single Draft: each team a Hero Tavern (nTDP) and a
+--- Carry Tavern (nTDC); All Pick ("AP"): every enabled hero at once in the nine taverns of the tavern area.
 function M.checkTaverns(kind, check)
     local run = check or T.check
     run(kind .. " taverns stand and sell heroes", function()
         T.advance(0.5)
-        local taverns = M.neutral("nTDP")
-        T.ok(#taverns > 0, "a team draft tavern stands")
+        local taverns = kind == "AP" and M.neutral("n01A") or M.neutral("nTDP")
+        if kind == "AP" then
+            T.eq(#taverns, 9, "nine All Pick taverns")
+            T.eq(#M.neutral("nTDP"), 0, "no team tavern")
+            local heroes = 0
+            for _, t in ipairs(taverns) do heroes = heroes + #M.heroesIn(t) end
+            local enabled = 0
+            for i = 1, udg_total_hero_count do
+                if udg_hero_type[i] ~= 0 and not MF_HeroDisabled(udg_hero_type[i]) then enabled = enabled + 1 end
+            end
+            T.eq(heroes, enabled, "every enabled hero for sale at once")
+            T.ok(M.stocks(udg_real_shop[21], "hTRZ"), "Random Hero on the last tavern")
+        else
+            T.ok(#taverns > 0, "a Hero Tavern stands")
+            T.eq(#M.neutral("nTDC"), #taverns, "a Carry Tavern next to each")
+            taverns = { table.unpack(taverns) }
+            for _, c in ipairs(M.neutral("nTDC")) do taverns[#taverns + 1] = c end
+        end
+        M.checkNoClash(taverns)
         local tavern, heroes = nil, {}
         for _, t in ipairs(taverns) do
             if #M.heroesIn(t) > 0 then tavern, heroes = t, M.heroesIn(t) break end
         end
-        T.ok(tavern, "a draft tavern has heroes in stock")
-        local buyer = T.unitsOf(1, "eTWP")[1] or T.unitsOf(1)[1]
+        T.ok(tavern, "a tavern has heroes in stock")
+        local buyer = T.unitsOf(1, "eTWP")[1] or T.unitsOf(1, "h01G")[1] or T.unitsOf(1)[1]
         T.ok(tavern and T.buyUnit(buyer, tavern, heroes[1]) ~= nil, "slot 1 buys a hero")
     end)
 end
@@ -160,11 +199,13 @@ end
 function M.checkPlayerTaverns(kind, slots)
     T.check(kind .. ": every player has an own draft tavern with heroes", function()
         T.advance(0.5)
-        T.eq(#M.neutral("nTDP"), #slots, "draft taverns")
+        T.eq(#M.neutral("nTDP"), #slots, "Hero Taverns")
+        T.eq(#M.neutral("nTDC"), #slots, "Carry Taverns")
         for _, slot in ipairs(slots) do
             local tavern = DraftShop[4 + slot]
             T.ok(tavern, "slot " .. slot .. "'s tavern")
             T.ok(tavern and #M.heroesIn(tavern) > 0, "slot " .. slot .. "'s tavern has heroes")
+            T.ok(DraftCarry[4 + slot] and M.stocks(DraftCarry[4 + slot], "hTRZ"), "slot " .. slot .. "'s Carry Tavern")
             T.ok(T.unitsOf(slot, "eTWP")[1], "slot " .. slot .. "'s wisp")
         end
         for team = 1, 4 do T.ok(DraftShop[team] == nil, "no tavern of team " .. team) end

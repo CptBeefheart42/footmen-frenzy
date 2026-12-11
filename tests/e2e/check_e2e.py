@@ -1091,7 +1091,7 @@ def check_pool_items(run, bot):
 
 def check_ally_hero_pick(run, bot):
     """Mass-start ally hero pick on 799X: slot 1 picks its own hero (5/5 food), mass starts without forcing random
-    heroes on unpicked teammates, and slot 1 picks a hero for ally slot 2 from the team's Draft Tavern."""
+    heroes on unpicked teammates, and slot 1 buys a hero for ally slot 2 in the team's Hero Tavern."""
     check_files(run, bot, need_end=False)
     slot1 = run.one("slot1")
     run.eq("before mass: ally-pick is not open yet", slot1.get("open"), "0")

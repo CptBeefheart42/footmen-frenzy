@@ -1,0 +1,102 @@
+"""799X hero selection without paging: every hero has a fixed button, and no tavern puts two heroes on one button.
+
+Single Draft offers each team one hero per category: categories 1-11 in the Hero Tavern, the carries 12-18 with
+Random Hero in the Carry Tavern. All Pick spreads every enabled hero over nine taverns, one hero per button and
+tavern (DraftStockAP). Both need each category on its own cell, read here from the map's real object data and script.
+"""
+import re
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools' / 'ff'))
+
+import hotkeys  # noqa: E402
+from repo import ROOT, project  # noqa: E402
+
+GRID = ('QWER', 'ASDF', 'ZXCV')
+AP_TAVERNS = 9
+RANDOM = 'hTRZ'
+
+
+def function_body(script: str, name: str) -> str:
+    """The text of JASS function `name` in `script`."""
+    start = script.index(f'function {name} takes')
+    return script[start:script.index('endfunction', start)]
+
+
+class Roster:
+    """The 799X heroes as the map script sees them: unit codes by roster number, categories, disabled heroes."""
+
+    def __init__(self):
+        self.script = (ROOT / 'projects' / '799x' / 'src' / 'war3map.j').read_text(encoding='utf-8').replace('\r', '')
+        numbers = (ROOT / 'shared' / 'hero-numbers' / 'functions.j').read_text(encoding='utf-8')
+        self.codes = {int(n): code for n, code in re.findall(r"udg_hero_type\[(\d+)\]='(\w{4})'", numbers)}
+        self.category: dict[str, int] = {}
+        for n, cat in re.findall(r'^set udg_hero_category\[(\d+)\]=(\d+)', self.script, re.M):
+            code = self.codes.get(int(n))
+            if code:
+                self.category.setdefault(code, int(cat))
+        self.disabled = set(re.findall(r"id == '(\w{4})'", function_body(self.script, 'MF_HeroDisabled')))
+        self.cells = self._draft_cells()
+
+    def _draft_cells(self) -> dict[int, int]:
+        """Category -> cell (x + 4*y) as DraftCell returns it."""
+        body = function_body(self.script, 'DraftCell')
+        cells = {}
+        for condition, cell in re.findall(r'if (.*?) then\s+return (\d+)', body):
+            for cat in re.findall(r'category == (\d+)', condition):
+                cells[int(cat)] = int(cell)
+        return cells
+
+    def enabled(self, guardian: bool) -> list[str]:
+        """The heroes All Pick sells, in roster order (Guardian only when the build switches it on)."""
+        return [code for _, code in sorted(self.codes.items())
+                if code in self.category and (code not in self.disabled or (code == 'H043' and guardian))]
+
+
+class TavernLayoutTest(unittest.TestCase):
+    """The cells and hotkeys of the heroes in 799X's object data."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.roster = Roster()
+        proj = project('799x')
+        strings = hotkeys.read_strings(proj.folder / 'src' / 'war3map.wts')
+        cls.units = hotkeys.merged(proj, 'w3u', strings)
+
+    def cell_of(self, code: str) -> int:
+        unit = self.units[code]
+        return int(unit['ubpx']) + 4 * int(unit['ubpy'])
+
+    def test_no_page_button(self):
+        self.assertNotIn('hTNP', self.units, 'the Next page unit is gone')
+        self.assertNotIn("'hTNP'", self.roster.script)
+        for tavern in ('nTDP', 'nTDC'):
+            self.assertEqual(self.units[tavern].get('useu'), '', f'{tavern} sells only what the script stocks')
+
+    def test_every_hero_sits_on_its_category_cell_with_the_grid_hotkey(self):
+        for code in self.roster.enabled(guardian=True):
+            unit = self.units[code]
+            self.assertIn('ubpx', unit, code)
+            self.assertIn('ubpy', unit, code)
+            self.assertEqual(self.cell_of(code), self.roster.cells[self.roster.category[code]], code)
+            self.assertEqual(unit.get('uhot'), GRID[int(unit['ubpy'])][int(unit['ubpx'])], code)
+
+    def test_single_draft_taverns_have_no_clash(self):
+        hero_tavern = [self.roster.cells[c] for c in range(1, 12)]
+        carry_tavern = [self.roster.cells[c] for c in range(12, 19)] + [self.cell_of(RANDOM)]
+        self.assertEqual(len(set(hero_tavern)), 11, 'Hero Tavern: one cell per category')
+        self.assertEqual(len(set(carry_tavern)), 8, 'Carry Tavern: one cell per carry category and Random Hero')
+        self.assertEqual(self.units[RANDOM].get('uhot'), 'Z')
+
+    def test_all_pick_fits_nine_taverns(self):
+        for guardian in (False, True):
+            load = Counter(self.roster.cells[self.roster.category[code]] for code in self.roster.enabled(guardian))
+            self.assertLessEqual(max(load.values()), AP_TAVERNS, f'guardian={guardian}: {sorted(load.items())}')
+            self.assertLess(load[self.cell_of(RANDOM)], AP_TAVERNS, 'the last tavern keeps Random Hero\'s cell free')
+
+
+if __name__ == '__main__':
+    unittest.main()

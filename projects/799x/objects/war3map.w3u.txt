@@ -15837,48 +15837,6 @@ ubpx int = 0                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp" # Icon - Game Interface
 
-[hTNP : hfoo]
-end = new
-ufoo int = 0                            # Food Cost
-uabi string = "Aloc,A00O"               # Normal
-uhrt string = "day"                     # Hit Points Regeneration Type
-ubba int = 0                            # Gold Bounty Awarded - Base
-upgr string = ""                        # Upgrades Used
-ugol int = 0                            # Gold Cost
-umvs int = 0                            # Speed Base
-umvh unreal = 20                        # Height
-umvf unreal = 20                        # Height Minimum
-umvt string = "fly"                     # Type
-ucs1 string = ""                        # Attack 1 - Weapon Sound
-ua1g string = ""                        # Attack 1 - Targets Allowed
-ucol unreal = 0                         # Collision Size
-ubsi int = 0                            # Gold Bounty Awarded - Sides per Die
-ubdi int = 0                            # Gold Bounty Awarded - Number of Dice
-uhpm int = 500000                       # Hit Points Maximum (Base)
-uhom int = 1                            # Hide Minimap Display
-udea int = 1                            # Death Type
-umvr unreal = 3                         # Turn Rate
-ucpt unreal = 0                         # Animation - Cast Point
-ucbs unreal = 0                         # Animation - Cast Backswing
-uaen int = 0                            # Attacks Enabled
-usid int = 0                            # Sight Radius (Day)
-usin int = 0                            # Sight Radius (Night)
-udtm unreal = 0.1                       # Death Time (seconds)
-usma int = 1                            # Stock Maximum
-usrg int = 0                            # Stock Replenish Interval
-uico string = "ReplaceableTextures\\CommandButtons\\BTNReplay-SpeedUp.blp" # Icon - Game Interface
-ureq string = ""                        # Requirements
-ulum int = 0                            # Lumber Cost
-ussc real = 0                           # Selection Scale
-usst int = 0                            # Stock Start Delay
-unam string = "Next page"               # Name
-utip string = "Next page"               # Tooltip - Basic
-utub string = "Cycle through the heroes offered by your team tavern." # Tooltip - Extended
-ubpx int = 3                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-uhot string = "V"                       # Hotkey
-usnd string = ""                        # Unit Sound Set
-
 [nTDP : ntav]
 uacq unreal = 550                       # Acquisition Range
 upat string = ""
@@ -15888,7 +15846,18 @@ usin int = 0                            # Sight Radius (Night)
 unam string = "Hero Tavern" @new        # Name
 utip string = "Hero Tavern" @new        # Tooltip - Basic
 uabi string = "Ane2,Avul,Asud" @new     # Normal
-useu string = "hTNP" @new               # Units Sold
+useu string = "" @new                   # Units Sold
+
+[nTDC : ntav]
+uacq unreal = 550                       # Acquisition Range
+upat string = ""
+utco int = 8                            # Team Color
+usid int = 0                            # Sight Radius (Day)
+usin int = 0                            # Sight Radius (Night)
+unam string = "Carry Tavern |cffff8000(MAX 1)|r" @new # Name
+utip string = "Carry Tavern |cffff8000(MAX 1)|r" @new # Tooltip - Basic
+uabi string = "Ane2,Avul,Asud" @new     # Normal
+useu string = "" @new                   # Units Sold
 
 [eTWP : ewsp]
 end = new

@@ -2,7 +2,7 @@
 //   1. Slot 1 (real client) picks their own hero before mass via real command-card tap on DraftShop[1] (5/5 food).
 //   2. Mass starts: FF_AutoPick_allyOpen becomes true; unpicked slots 2 & 3 get NO forced random hero.
 //   3. Slot 1 (5/5 food) selects Team 1's Hero Tavern (DraftShop[1]), opening the Ally Chooser dialog, clicks
-//      ally slot 2, then clicks a hero from the Hero Selection dialog.
+//      ally slot 2, then buys a hero for slot 2 in the Hero Tavern (real command-card tap, no paging).
 //   4. Verifies slot 1 still has 1 hero (5/5 food, no abuse), slot 2 received the chosen hero (5/5 food),
 //      and unpicked slot 3 still has no forced random hero.
 
@@ -31,10 +31,10 @@ endfunction
 
 function FF_E2E_AhPickAlly takes nothing returns nothing
     // Selecting DraftShop[1] while slot 1 already has a hero opens the Ally Chooser dialog (3 buttons:
-    // slot 2, slot 3, Cancel). Clicking 0.5 0.478 picks slot 2 and opens the Hero Selection dialog;
-    // clicking 0.5 0.45 picks a hero button for slot 2.
+    // slot 2, slot 3, Cancel). Tapping 0.5 0.510 picks slot 2: slot 1 gets a wisp and the Hero Tavern selected;
+    // tapping its top-left button buys that hero for slot 2.
     set FF_E2E_phase = FF_E2E_phase + 1
-    call FF_E2E_PhaseFile("WAIT " + I2S(FF_E2E_phase) + " seq wait 1; shot; tap 0.5 0.510; wait 1; shot; tap 0.5 0.45; wait 1; shot")
+    call FF_E2E_PhaseFile("WAIT " + I2S(FF_E2E_phase) + " seq wait 1; shot; tap 0.5 0.510; wait 2; shot; tap 0.7799 0.8108; wait 1; shot")
     call FF_E2E_AhSelectShop()
     call FF_E2E_After(4.0, function FF_E2E_AhFinish)
 endfunction

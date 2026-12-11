@@ -1,15 +1,20 @@
--- Public All Pick with per-player taverns: every player's own draft tavern offers the All Pick heroes.
+-- Public All Pick with the per-player taverns setting: All Pick keeps its nine shared taverns in the tavern area
+-- (every enabled hero at once, no paging), and a hero bought there stays on offer for everyone.
 local M = require("modes")
 M.boot()
 M.startPub(false, "AP")
 
-M.checkPlayerTaverns("AP", { 1, 2, 4 })
-T.check("All Pick: a hero bought at the own tavern stays on offer for the ally", function()
-    local hero = M.heroesIn(DraftShop[5])[1]
-    T.ok(T.buyUnit(T.unitsOf(1, "eTWP")[1], DraftShop[5], hero), "slot 1 buys " .. tostring(hero))
-    T.advance(0.5)
+M.checkTaverns("AP")
+T.advance(0.5)
+T.check("All Pick: per-player taverns do not apply, a bought hero stays on offer", function()
+    for slot = 5, 16 do T.ok(DraftShop[slot] == nil, "no per-player tavern " .. slot) end
     T.ok(udg_herO[1] ~= nil, "slot 1 has a hero")
-    T.ok(M.sells(DraftShop[6], hero), "slot 2's tavern still offers " .. tostring(hero))
+    local hero = GetUnitTypeId(udg_herO[1])
+    local offered = false
+    for i = 13, 21 do offered = offered or M.sells(udg_real_shop[i], string.pack(">I4", hero)) end
+    T.ok(offered, "the hero is still for sale")
+    T.ok(DraftWisp[2] ~= nil, "slot 2 still has its buyer")
+    T.eq(DraftWisp[1], nil, "slot 1's buyer is gone")
 end)
 T.advance(20)
 T.flush()
