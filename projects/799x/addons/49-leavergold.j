@@ -11,12 +11,16 @@
 // elimination stay the leaver's own; gold sent to a leaver arrives as always. The Destroyer's "destroy" (A06W) and
 // "collect gold" (A08D) keep working. Gold moved here counts as inherited (inh_out / inh_in, 15-stats.j).
 //
+// In debug mode, -leaver (50-debug.j) marks a player as a leaver for this bar only (FF_LG_testLeaver), so the bar can
+// be tried with computer players, who never leave.
+//
 // The result file's `use ... cmd` counters record who used which way, per player: lgauto (switched Auto on),
 // lgsplit, lgdestroy (A06W cast) and lgcollect (A08D cast).
 
 globals
     boolean array FF_LG_auto
     boolean array FF_LG_show
+    boolean array FF_LG_testLeaver
     trigger FF_LG_clicks = null
     framehandle FF_LG_bar = null
     framehandle FF_LG_autoGlow = null
@@ -40,14 +44,14 @@ endglobals
 // A player of slot `pn` (1-12) who left or was kicked, is still in the game and whose base stands.
 function FF_LG_IsLeaver takes integer pn returns boolean
     local player p = ConvertedPlayer(pn)
-    local boolean gone = udg_leave_or_votekick[pn] or GetPlayerSlotState(p) != PLAYER_SLOT_STATE_PLAYING
+    local boolean gone = udg_leave_or_votekick[pn] or FF_LG_testLeaver[pn] or GetPlayerSlotState(p) != PLAYER_SLOT_STATE_PLAYING
     set p = null
     return gone and udg_player_active[pn] and FF_UnitAlive(udg_base[pn])
 endfunction
 
 // A player of slot `pn` (1-12) who plays on: still in the game and at the keyboard.
 function FF_LG_IsReceiver takes integer pn returns boolean
-    return udg_player_active[pn] and not udg_leave_or_votekick[pn] and GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING
+    return udg_player_active[pn] and not udg_leave_or_votekick[pn] and not FF_LG_testLeaver[pn] and GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING
 endfunction
 
 // The team (1-4) of the local player, 0 for an observer.

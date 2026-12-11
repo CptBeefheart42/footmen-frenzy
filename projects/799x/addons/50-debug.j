@@ -8,6 +8,8 @@
 //   -lvl N     sets your selected heroes (or, with none selected, your picked hero) to level N (1-100);
 //              plain "-lvl" adds one level.
 //   -gold N    adds N gold (1-1000000) to you; plain "-gold" adds 10000.
+//   -leaver N  marks the player in slot N (1-12) as a leaver for the Leaver Gold bar (49-leavergold.j), or unmarks
+//              them; plain "-leaver" does it for your first teammate. Works with computer players, who never leave.
 //   heroes     unlimited hero picks: hero limit 12 and food cap 60 per player (a hero costs 5 food; the map's
 //              init gives each player exactly 5), and the tavern's "already picked" flag (udg_tp_kill, set by the
 //              map's TP hero trigger) is cleared every 0.25s, so every hero you buy is teleported out and becomes
@@ -110,6 +112,42 @@ function FF_DBG_Gold takes nothing returns nothing
     call SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + amount)
 endfunction
 
+// The slot `-leaver` acts on: the number typed after it, or the first other active slot of `pn`'s team; 0 if none.
+function FF_DBG_LeaverSlot takes integer pn, string msg returns integer
+    local integer i = 1
+    if StringLength(msg) > 8 then
+        return S2I(SubString(msg, 8, StringLength(msg)))
+    endif
+    loop
+        exitwhen i > 12
+        if i != pn and udg_player_active[i] and udg_teamnumber[i] == udg_teamnumber[pn] then
+            return i
+        endif
+        set i = i + 1
+    endloop
+    return 0
+endfunction
+
+function FF_DBG_Leaver takes nothing returns nothing
+    local player p = GetTriggerPlayer()
+    local string msg = GetEventPlayerChatString()
+    local integer slot
+    if not FF_DBG_on or SubString(msg, 0, 7) != "-leaver" then
+        return
+    endif
+    set slot = FF_DBG_LeaverSlot(GetPlayerId(p) + 1, msg)
+    if slot < 1 or slot > 12 or not udg_player_active[slot] then
+        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-leaver: use the slot of an active player (1-12), e.g. -leaver 2")
+        return
+    endif
+    set FF_LG_testLeaver[slot] = not FF_LG_testLeaver[slot]
+    if FF_LG_testLeaver[slot] then
+        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-leaver: slot " + I2S(slot) + " counts as a leaver for the Leaver Gold bar.")
+    else
+        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-leaver: slot " + I2S(slot) + " no longer counts as a leaver.")
+    endif
+endfunction
+
 // Votes needed: FF_CFG_DEBUG_VOTE_PLAYERS, or one when fewer active human players are in the game.
 function FF_DBG_VotesNeeded takes nothing returns integer
     local integer humans = 0
@@ -176,6 +214,7 @@ function FF_MapInit takes nothing returns nothing
     local trigger cmd = CreateTrigger()
     local trigger lvl = CreateTrigger()
     local trigger gold = CreateTrigger()
+    local trigger leaver = CreateTrigger()
     local integer i = 0
     call FF_MM_Init()
     call FF_MA_Init()
@@ -185,12 +224,15 @@ function FF_MapInit takes nothing returns nothing
         call TriggerRegisterPlayerChatEvent(cmd, Player(i), "-debug", true)
         call TriggerRegisterPlayerChatEvent(lvl, Player(i), "-lvl", false)
         call TriggerRegisterPlayerChatEvent(gold, Player(i), "-gold", false)
+        call TriggerRegisterPlayerChatEvent(leaver, Player(i), "-leaver", false)
         set i = i + 1
     endloop
     call TriggerAddAction(cmd, function FF_DBG_Cmd)
     call TriggerAddAction(lvl, function FF_DBG_Lvl)
     call TriggerAddAction(gold, function FF_DBG_Gold)
+    call TriggerAddAction(leaver, function FF_DBG_Leaver)
     set cmd = null
     set lvl = null
     set gold = null
+    set leaver = null
 endfunction
