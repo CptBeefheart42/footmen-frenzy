@@ -25159,9 +25159,48 @@ function FF_AutoPick_Actions takes nothing returns nothing
     call FF_AutoPick_OnMassStart()
 endfunction
 
-// Random Hero (hTRZ, in the Carry Tavern; in All Pick on the last tavern): a hero drawn from the whole eligible roster,
-// for the buyer or, during a pick for a teammate, for that teammate. It is a hero like a bought one: its own food,
-// one per player, no items. Each team has 3 uses.
+// Random Hero's draw for team `team`. Single Draft: one of the heroes the team's own taverns offer right now (not
+// taken, allowed for the team, carries only while the team has no carry), which then counts as taken like a bought
+// one. Other hero modes: any enabled hero. Returns the hero's roster index, 0 when none is left.
+function FFRandom_Draw takes integer team returns integer
+    local integer i = 1
+    local integer count = 0
+    local integer pick = 0
+    local integer index
+    if udg_selected_mode == 3 then
+        loop
+            exitwhen i > DraftCount[team]
+            set index = FFR_Index(DraftPool[team*256+i])
+            if not DraftTaken[team*256+i] and index > 0 and not MF_HeroDisabled(udg_hero_type[index]) and (udg_mode_mirror or CarryTav_shop[team] == null or FFR_Allowed(team, index)) and (udg_hero_category[index] < 12 or not CarryTav_locked[team]) then
+                set count = count + 1
+                if GetRandomInt(1, count) == 1 then
+                    set pick = i
+                endif
+            endif
+            set i = i + 1
+        endloop
+        if pick == 0 then
+            return 0
+        endif
+        set DraftTaken[team*256+pick] = true
+        return FFR_Index(DraftPool[team*256+pick])
+    endif
+    loop
+        exitwhen i > udg_total_hero_count
+        if udg_hero_type[i] != 0 and not MF_HeroDisabled(udg_hero_type[i]) and (udg_hero_category[i] < 12 or not CarryTav_locked[team]) then
+            set count = count + 1
+            if GetRandomInt(1, count) == 1 then
+                set pick = i
+            endif
+        endif
+        set i = i + 1
+    endloop
+    return pick
+endfunction
+
+// Random Hero (hTRZ, in the Carry Tavern; in All Pick on the last tavern): a hero drawn by FFRandom_Draw (Single
+// Draft: from the team's own pool), for the buyer or, during a pick for a teammate, for that teammate. It is a hero
+// like a bought one: its own food, one per player, no items. Each team has 3 uses.
 function FFRandom_Sold takes nothing returns nothing
     local unit sold = GetSoldUnit()
     local unit shop = GetSellingUnit()
@@ -25170,8 +25209,6 @@ function FFRandom_Sold takes nothing returns nothing
     local integer team
     local integer target
     local integer index
-    local integer i = 1
-    local integer count = 0
     local boolean allowed
     if GetUnitTypeId(sold) != 'hTRZ' then
         set sold = null
@@ -25197,17 +25234,7 @@ function FFRandom_Sold takes nothing returns nothing
         set allowed = allowed and target >= 1 and udg_teamnumber[target] == team and FF_AutoPick_AllyEligible(target)
     endif
     if allowed then
-        set index = 0
-        loop
-            exitwhen i > udg_total_hero_count
-            if udg_hero_type[i] != 0 and not MF_HeroDisabled(udg_hero_type[i]) and (udg_selected_mode != 3 or FFR_Allowed(team, i)) and (udg_hero_category[i] < 12 or not CarryTav_locked[team]) then
-                set count = count + 1
-                if GetRandomInt(1, count) == 1 then
-                    set index = i
-                endif
-            endif
-            set i = i + 1
-        endloop
+        set index = FFRandom_Draw(team)
         if index > 0 then
             set T66_RandomLeft[team] = T66_RandomLeft[team] - 1
             set DraftReleasing = true
