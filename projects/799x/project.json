@@ -33,6 +33,9 @@
     "debug": {
       "vote_players": 4,
       "vote_window_s": 60
+    },
+    "mass": {
+      "center_wall": false
     }
   }
 }

@@ -8358,8 +8358,10 @@ function FFGS_ApplyUnit takes unit u, integer idx, integer pn returns nothing
     endif
 endfunction
 
+// Whether Pub's footmen gather as walls in the map centre before the mass (project setting mass.center_wall);
+// otherwise they start the mass from their bases.
 function F35_MassEnabled takes nothing returns boolean
-    return udg_mode_pub and not udg_mode_inhouse and not udg_mode_no_mass
+    return FF_CFG_MASS_CENTER_WALL and udg_mode_pub and not udg_mode_inhouse and not udg_mode_no_mass
 endfunction
 
 // Fill nested L-shaped ranks from the center-facing edges, alternating arms.
