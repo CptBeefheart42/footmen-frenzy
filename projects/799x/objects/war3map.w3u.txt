@@ -15843,7 +15843,7 @@ usid int = 0                            # Sight Radius (Day)
 usin int = 0                            # Sight Radius (Night)
 unam string = "Hero Tavern" @new        # Name
 utip string = "Hero Tavern" @new        # Tooltip - Basic
-uabi string = "Ane2,Avul,Asud" @new     # Normal
+uabi string = "A05T,Avul,Asud" @new     # Normal
 useu string = "" @new                   # Units Sold
 
 [nTDC : ntav]
@@ -15854,7 +15854,7 @@ usid int = 0                            # Sight Radius (Day)
 usin int = 0                            # Sight Radius (Night)
 unam string = "Carry Tavern |cffff8000(MAX 1)|r" @new # Name
 utip string = "Carry Tavern |cffff8000(MAX 1)|r" @new # Tooltip - Basic
-uabi string = "Ane2,Avul,Asud" @new     # Normal
+uabi string = "A05T,Avul,Asud" @new     # Normal
 useu string = "" @new                   # Units Sold
 
 [eTWP : ewsp]

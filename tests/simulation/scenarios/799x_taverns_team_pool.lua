@@ -1,6 +1,9 @@
 -- Single Draft taverns stand where RC6 put them, and a team picks only from its own pool:
 --   - each team's Hero Tavern stands on its RC6 spot in the tavern area (SD_TAVERN1-4), its Carry Tavern 192 to the
---     outer side (teams 1 and 4 to the west, teams 2 and 3 to the east), the hero-selection wisp between the two;
+--     outer side (teams 1 and 4 to the west, teams 2 and 3 to the east), the hero-selection wisp between the two on
+--     the side away from the other team of its half: within the taverns' 200 reach of its own two taverns only;
+--   - a hero that comes out of a tavern is held until the sale is accepted, even when the game sets it down a few
+--     hundred away from the tavern;
 --   - a player who buys a hero or Random Hero from another team's tavern gets nothing, is told why, and the other
 --     team's tavern sells that hero (and Random Hero) again.
 -- Default lobby: slots 1 and 2 are team 1, slot 4 is team 2.
@@ -25,6 +28,32 @@ T.check("team taverns stand on their RC6 spots", function()
     local wisp = T.unitsOf(1, "eTWP")[1]
     T.ok(wisp ~= nil, "slot 1 has a hero-selection wisp")
     T.ok(near(GetUnitX(wisp), DraftX[1] - 96), "the wisp stands between its team's two taverns")
+end)
+
+T.check("a team's wisp reaches its own taverns only", function()
+    local wisps = { [1] = T.unitsOf(1, "eTWP")[1], [2] = T.unitsOf(4, "eTWP")[1] }
+    for team, wisp in pairs(wisps) do
+        for other = 1, 4 do
+            local spot = ({ gg_rct_SD_TAVERN1, gg_rct_SD_TAVERN2, gg_rct_SD_TAVERN3, gg_rct_SD_TAVERN4 })[other]
+            local x, y = GetRectCenterX(spot), GetRectCenterY(spot)
+            for _, side in ipairs({ 0, DraftCarryOffset(other) }) do
+                local d = math.sqrt((GetUnitX(wisp) - x - side) ^ 2 + (GetUnitY(wisp) - y) ^ 2)
+                if other == team then
+                    T.ok(d < 200, string.format("team %d's wisp %.0f from its own tavern", team, d))
+                else
+                    T.ok(d > 400, string.format("team %d's wisp %.0f from team %d's tavern", team, d, other))
+                end
+            end
+        end
+    end
+end)
+
+T.check("a hero set down 300 from a tavern that offers it is held, not made a player's hero", function()
+    local id = M.heroesIn(DraftShop[1])[1]
+    local u = CreateUnit(Player(0), FourCC(id), GetUnitX(DraftShop[1]) + 300, GetUnitY(DraftShop[1]), 0)
+    T.ok(DraftHolds(u), "DraftHolds")
+    RemoveUnit(u)
+    T.eq(udg_herO[1], nil, "slot 1 has no hero")
 end)
 
 local own = DraftShop[1]
