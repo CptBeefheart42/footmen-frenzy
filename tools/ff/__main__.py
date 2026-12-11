@@ -42,7 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blobs  # noqa: E402
 import e2e  # noqa: E402
 import hotkeys  # noqa: E402
-import leaks  # noqa: E402
+import commit_lint  # noqa: E402
 import objecttypes  # noqa: E402
 import pr  # noqa: E402
 import releases  # noqa: E402
@@ -138,14 +138,14 @@ def simulate(scenarios: list[str] | None = None, build_maps: bool = True) -> int
 
 
 def check() -> int:
-    """Runs every check: private details, shared code, tool tests, a full build of every map, the wiki export and the
+    """Runs every check: commit lint, shared code, tool tests, a full build of every map, the wiki export and the
     simulation."""
     failed = []
-    print('== private details')
-    found = leaks.scan(leaks.tracked_and_staged())
+    print('== commit lint')
+    found = commit_lint.scan(commit_lint.tracked_and_staged())
     print('\n'.join(found) if found else 'none found')
     if found:
-        failed.append('private details')
+        failed.append('commit lint')
     print('== object data types')
     for name, proj in projects().items():
         wrong = objecttypes.mismatches(proj.objects)

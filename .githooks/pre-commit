@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""The quick checks before every commit (ff setup turns this hook on): no private details in the staged files or in
-the commit's own author and committer, the
-shared code assembles and is not copied more, the ff and shared-code tests. The full check is `ff check`."""
+"""The quick checks before every commit (ff setup turns this hook on): commit lint on the staged files and on the
+commit's own author and committer, the shared code assembles and is not copied more, the ff and shared-code tests.
+The full check is `ff check`."""
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
-import leaks  # noqa: E402
+import commit_lint  # noqa: E402
 
 staged = subprocess.run(['git', 'diff', '--cached', '--name-only', '-z', '--diff-filter=ACM'], cwd=ROOT,
                         capture_output=True, check=True).stdout.decode().split('\0')
-found = leaks.scan([f for f in staged if f])
+found = commit_lint.scan([f for f in staged if f])
 if found:
-    print('pre-commit: private details in the staged files:\n' + '\n'.join(found))
+    print('pre-commit: commit lint found in the staged files:\n' + '\n'.join(found))
     sys.exit(1)
-found = leaks.identity_findings(leaks.own_identities(), own=True)
+found = commit_lint.identity_findings(commit_lint.own_identities(), own=True)
 if found:
     print('pre-commit: this clone would commit as\n' + '\n'.join(found) +
           '\nset user.name / user.email (git config) to your GitHub no-reply identity')

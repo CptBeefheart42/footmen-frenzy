@@ -106,9 +106,8 @@ release store), `GITEA_TOKEN`/`GH_TOKEN` (the forges). Never in a file of the re
 local settings (the Warcraft III maps folder, the release store's address, an efl-bot checkout) go into `ff.local.json`
 in the repository's folder, which git ignores. Any `FF_*` environment variable of the same name wins over the file.
 
-Commits are public with every name and address they carry. Commit as your GitHub no-reply identity
-(`<id>+<name>@users.noreply.github.com`): the pre-commit check refuses another address, and the pre-push check refuses
-commits whose author or committer names one of your `private_words` (`ff.local.json`).
+Commit as your GitHub no-reply identity (`<id>+<name>@users.noreply.github.com`). The commit lint in the pre-commit and
+pre-push hooks flags other addresses, local home-folder paths and any `lint_words` set in `ff.local.json`.
 
 ## Other people's text
 
