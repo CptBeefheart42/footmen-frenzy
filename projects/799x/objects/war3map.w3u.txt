@@ -1956,8 +1956,8 @@ ua1r int = 130                          # Attack 1 - Range
 udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.5                       # Attack 1 - Animation Backswing Point
 ucbs unreal = 0.4                       # Animation - Cast Backswing
-ubpx int = 0 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
 
 [o001 : osw3]
 umvs int = 380                          # Speed Base
@@ -2083,7 +2083,7 @@ ucbs unreal = 0.6                       # Animation - Cast Backswing
 ucpt unreal = 0.2                       # Animation - Cast Point
 umvr unreal = 0.6                       # Turn Rate
 ubpx int = 1 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpy int = 0 @new                       # Button Position (Y)
 
 [H009 : Hblm]
 ulum int = 0                            # Lumber Cost
@@ -2103,7 +2103,7 @@ ucbs unreal = 0.5                       # Animation - Cast Backswing
 ucpt unreal = 0.25                      # Animation - Cast Point
 upra string = "AGI"
 ubpx int = 1 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpy int = 0 @new                       # Button Position (Y)
 
 [O003 : Obla]
 ugol int = 0                            # Gold Cost
@@ -2119,6 +2119,7 @@ urq1 string = ""
 urq2 string = ""
 urac string = "creeps"                  # Race
 ua1r int = 130                          # Attack 1 - Range
+ubpx int = 0 @new                       # Button Position (X)
 
 [O004 : Ofar]
 ulum int = 0                            # Lumber Cost
@@ -2134,8 +2135,8 @@ urac string = "creeps"                  # Race
 umvr unreal = 0.6                       # Turn Rate
 ua1c unreal = 1.9                       # Attack 1 - Cooldown Time
 ucbs unreal = 0.5                       # Animation - Cast Backswing
-ubpx int = 3 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [O005 : Otch]
 ugol int = 0                            # Gold Cost
@@ -2152,8 +2153,8 @@ umvr unreal = 0.6                       # Turn Rate
 uhpr unreal = 0.3                       # Hit Points Regeneration Rate
 uhpm int = 150                          # Hit Points Maximum (Base)
 ucbs unreal = 0.6                       # Animation - Cast Backswing
-ubpx int = 2 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [U002 : Udea]
 usrg int = 3600                         # Stock Replenish Interval
@@ -2170,6 +2171,7 @@ ucpt unreal = 0.3                       # Animation - Cast Point
 urun real = 250                         # Animation - Run Speed
 uwal real = 250                         # Animation - Walk Speed
 ucbs unreal = 0.75                      # Animation - Cast Backswing
+ubpx int = 0 @new                       # Button Position (X)
 
 [U003 : Ulic]
 ulum int = 0                            # Lumber Cost
@@ -2190,7 +2192,7 @@ ubs1 unreal = 0.4                       # Attack 1 - Animation Backswing Point
 ua1c unreal = 1.8                       # Attack 1 - Cooldown Time
 ua1s int = 6                            # Attack 1 - Damage Sides per Die
 ua1r int = 650                          # Attack 1 - Range
-ubpx int = 1 @new                       # Button Position (X)
+ubpx int = 0 @new                       # Button Position (X)
 ubpy int = 0 @new                       # Button Position (Y)
 
 [U004 : Udre]
@@ -2206,7 +2208,7 @@ uhrt string = "always"                  # Hit Points Regeneration Type
 uhab string = "AUav,AUsl,AUcs,A0HT"
 ucbs unreal = 0.75                      # Animation - Cast Backswing
 ua1r int = 130                          # Attack 1 - Range
-ubpx int = 1 @new                       # Button Position (X)
+ubpx int = 0 @new                       # Button Position (X)
 ubpy int = 0 @new                       # Button Position (Y)
 
 [U005 : Ucrl]
@@ -2226,7 +2228,7 @@ ucbs unreal = 0.8                       # Animation - Cast Backswing
 urun real = 250                         # Animation - Run Speed
 uwal real = 250                         # Animation - Walk Speed
 ua1c unreal = 1.73                      # Attack 1 - Cooldown Time
-ubpx int = 1 @new                       # Button Position (X)
+ubpx int = 0 @new                       # Button Position (X)
 ubpy int = 0 @new                       # Button Position (Y)
 
 [E002 : Ekee]
@@ -2300,8 +2302,8 @@ uhpm int = 150                          # Hit Points Maximum (Base)
 ucpt unreal = 0.2                       # Animation - Cast Point
 umvr unreal = 0.6                       # Turn Rate
 ucbs unreal = 0.5                       # Animation - Cast Backswing
-ubpx int = 3 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [O006 : Oshd]
 ugol int = 0                            # Gold Cost
@@ -2443,8 +2445,8 @@ ua1c unreal = 1.8                       # Attack 1 - Cooldown Time
 ua1r int = 650                          # Attack 1 - Range
 uacq unreal = 650                       # Acquisition Range
 ucbs unreal = 0.2                       # Animation - Cast Backswing
-ubpx int = 3 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [n00A : nzep]
 ulum int = 0                            # Lumber Cost
@@ -2594,8 +2596,8 @@ urq1 string = ""
 urq2 string = ""
 ucpt unreal = 0.3                       # Animation - Cast Point
 ua1r int = 130                          # Attack 1 - Range
-ubpx int = 3 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [n00J : npn3]
 ua1b int = 65                           # Attack 1 - Damage Base
@@ -2700,7 +2702,7 @@ ua1d int = 3                            # Attack 1 - Damage Number of Dice
 ua1s int = 7                            # Attack 1 - Damage Sides per Die
 ucol unreal = 40                        # Collision Size
 ubpx int = 2 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpy int = 0 @new                       # Button Position (Y)
 
 [O008 : Obla]
 uhab string = "A003,AHtc,A01H,A00K"
@@ -2726,8 +2728,8 @@ ucbs unreal = 0.4                       # Animation - Cast Backswing
 ucpt unreal = 0.25                      # Animation - Cast Point
 udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.5                       # Attack 1 - Animation Backswing Point
-ubpx int = 3 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
 
 [N00P : Nplh]
 usst int = 0                            # Stock Start Delay
@@ -2756,7 +2758,7 @@ ua1c unreal = 1.8                       # Attack 1 - Cooldown Time
 umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
 ucol unreal = 32                        # Collision Size
 ubpx int = 1 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpy int = 0 @new                       # Button Position (Y)
 
 [h00G : hbar]
 utra string = ""
@@ -3239,8 +3241,8 @@ ucbs unreal = 0.5                       # Animation - Cast Backswing
 ucpt unreal = 0.25                      # Animation - Cast Point
 umvr unreal = 0.6                       # Turn Rate
 ubs1 unreal = 0.4                       # Attack 1 - Animation Backswing Point
-ubpx int = 2 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [O00D : Othr]
 uhab string = "A005,A0IB,ANfb,A00Y"
@@ -3262,6 +3264,8 @@ ufoo int = 5                            # Food Cost
 ucpt unreal = 0.2                       # Animation - Cast Point
 ucbs unreal = 0.4                       # Animation - Cast Backswing
 umvr unreal = 0.6                       # Turn Rate
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
 
 [E00A : Edem]
 uhab string = "AOwk,A09T,A0ID,A0ED"
@@ -3291,6 +3295,7 @@ ucpt unreal = 0.2                       # Animation - Cast Point
 ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
 udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
 ua1r int = 130                          # Attack 1 - Range
+ubpx int = 0 @new                       # Button Position (X)
 
 [e00B : edot]
 udep string = "" @base                  # Dependency Equivalents
@@ -3643,6 +3648,7 @@ umvr unreal = 0.6                       # Turn Rate
 urun real = 280                         # Animation - Run Speed
 uwal real = 280                         # Animation - Walk Speed
 upra string = "STR"
+ubpy int = 1 @new                       # Button Position (Y)
 
 [O000 : Ofar]
 uhab string = "AEer,A0AC,A0HF,AHre"
@@ -3671,6 +3677,7 @@ ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
 ucpt unreal = 0.2                       # Animation - Cast Point
 ua1r int = 650                          # Attack 1 - Range
 uacq unreal = 650                       # Acquisition Range
+ubpx int = 1 @new                       # Button Position (X)
 
 [N00Z : Ntin]
 usma int = 3                            # Stock Maximum
@@ -3686,7 +3693,7 @@ urqc int = 0
 urq1 string = ""
 urq2 string = ""
 ucpt unreal = 0.2                       # Animation - Cast Point
-ubpx int = 1 @new                       # Button Position (X)
+ubpx int = 0 @new                       # Button Position (X)
 ubpy int = 0 @new                       # Button Position (Y)
 
 [n013 : nfa2]
@@ -4348,6 +4355,7 @@ uint int = 19
 ucpt unreal = 0.2                       # Animation - Cast Point
 ua1c unreal = 2.2                       # Attack 1 - Cooldown Time
 ucbs unreal = 0.4                       # Animation - Cast Backswing
+ubpx int = 3 @new                       # Button Position (X)
 
 [N01D : Nfir]
 ufor int = 0                            # Formation Rank
@@ -4374,6 +4382,7 @@ ucbs unreal = 0.3                       # Animation - Cast Backswing
 ua1r int = 600                          # Attack 1 - Range
 udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
+ubpy int = 1 @new                       # Button Position (Y)
 
 [n01E : nlv3]
 uhpm int = 1200                         # Hit Points Maximum (Base)
@@ -4595,7 +4604,7 @@ ucbs unreal = 0.3                       # Animation - Cast Backswing
 ucol unreal = 32                        # Collision Size
 ucpt unreal = 0.25                      # Animation - Cast Point
 ubpx int = 1 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpy int = 0 @new                       # Button Position (Y)
 
 [H00T : Harf]
 ua1t string = "hero"                    # Attack 1 - Attack Type
@@ -4621,6 +4630,8 @@ umpr unreal = 0                         # Mana Regeneration
 ufoo int = 5                            # Food Cost
 ucpt unreal = 0.3                       # Animation - Cast Point
 ucbs unreal = 1                         # Animation - Cast Backswing
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
 
 [H00U : Hamg]
 uhab string = "A008,A009,A00A,A01U"
@@ -5526,6 +5537,7 @@ uint int = 19
 ua1r int = 130                          # Attack 1 - Range
 ucbs unreal = 0.3                       # Animation - Cast Backswing
 umvr unreal = 0.6                       # Turn Rate
+ubpx int = 0 @new                       # Button Position (X)
 
 [H01B : Hpb2]
 uhab string = "A051,A04Y,A042,ANab"
@@ -5556,8 +5568,8 @@ ucbs unreal = 0.5                       # Animation - Cast Backswing
 urun real = 250                         # Animation - Run Speed
 uwal real = 250                         # Animation - Walk Speed
 ucpt unreal = 0.3                       # Animation - Cast Point
-ubpx int = 2 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [O00I : Otch]
 ugol int = 0                            # Gold Cost
@@ -5580,8 +5592,8 @@ ucpt unreal = 0.3                       # Animation - Cast Point
 umvr unreal = 0.6                       # Turn Rate
 ucbs unreal = 0.5                       # Animation - Cast Backswing
 ucol unreal = 32                        # Collision Size
-ubpx int = 0 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
 
 [n01Y : ngme]
 usei string = "I00B,I02L,I00Z,I00L,I00M,I00Q,I00O,I00N,I02O,I02X,I03Z" # Items Sold
@@ -6000,7 +6012,7 @@ ucam int = 0                            # Categorization - Campaign
 ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
 umpi int = 100                          # Mana Initial Amount
 udp1 unreal = 0.5                       # Attack 1 - Animation Damage Point
-ubpx int = 1 @new                       # Button Position (X)
+ubpx int = 0 @new                       # Button Position (X)
 ubpy int = 0 @new                       # Button Position (Y)
 
 [z000 : zzrg]
@@ -6083,7 +6095,7 @@ ucbs unreal = 1                         # Animation - Cast Backswing
 ua1s int = 6                            # Attack 1 - Damage Sides per Die
 udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
 ubpx int = 2 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpy int = 0 @new                       # Button Position (Y)
 
 [h01K : hfoo]
 ufoo int = 0 @base                      # Food Cost
@@ -6341,6 +6353,7 @@ utyp string = "undead"                  # Unit Classification
 ua1r int = 650                          # Attack 1 - Range
 uacq unreal = 650                       # Acquisition Range
 ucbs unreal = 0.5                       # Animation - Cast Backswing
+ubpy int = 1 @new                       # Button Position (Y)
 
 [n02G : nmr5]
 useu string = ""                        # Units Sold
@@ -6585,7 +6598,7 @@ uwal real = 250                         # Animation - Walk Speed
 urqc int = 0
 ucol unreal = 32                        # Collision Size
 ubpx int = 2 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpy int = 0 @new                       # Button Position (Y)
 
 [h029 : hfoo]
 ufoo int = 0 @base                      # Food Cost
@@ -6783,6 +6796,7 @@ ua1s int = 8                            # Attack 1 - Damage Sides per Die
 udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.5                       # Attack 1 - Animation Backswing Point
 ucbs unreal = 0.5                       # Animation - Cast Backswing
+ubpy int = 0 @new                       # Button Position (Y)
 
 [H02D : Hvwd]
 uhab string = "A0I9,A0DY,AEar,A03V" @base
@@ -6806,6 +6820,7 @@ ua1c unreal = 1.9                       # Attack 1 - Cooldown Time
 ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
 ucbs unreal = 0.3                       # Animation - Cast Backswing
 ucpt unreal = 0.2                       # Animation - Cast Point
+ubpy int = 0 @new                       # Button Position (Y)
 
 [E00U : Emfr]
 end = base
@@ -6841,8 +6856,8 @@ ustp unreal = 1.75 @0
 ustr int = 16 @0
 ucpt unreal = 0.4 @0                    # Animation - Cast Point
 ucbs unreal = 1 @0                      # Animation - Cast Backswing
-ubpx int = 3 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
 
 [H02E : Hlgr]
 end = base
@@ -6864,6 +6879,8 @@ ucbs unreal = 1 @0                      # Animation - Cast Backswing
 ua1r int = 130 @0                       # Attack 1 - Range
 ua1c unreal = 2 @0                      # Attack 1 - Cooldown Time
 udp1 unreal = 0.4 @0                    # Attack 1 - Animation Damage Point
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
 
 [E00V : Eevi]
 end = base
@@ -6889,6 +6906,7 @@ uint int = 1 @0
 uagi int = 24 @0
 urun real = 250 @0                      # Animation - Run Speed
 uwal real = 250 @0                      # Animation - Walk Speed
+ubpy int = 2 @new                       # Button Position (Y)
 
 [h02F : hsor]
 end = base
@@ -6940,6 +6958,7 @@ urq1 string = ""
 urq2 string = ""
 urqc int = 0
 umvr unreal = 0.6                       # Turn Rate
+ubpy int = 1 @new                       # Button Position (Y)
 
 [H02I : Hblm]
 ubba int = 250                          # Gold Bounty Awarded - Base
@@ -6974,8 +6993,8 @@ udp1 unreal = 0.4                       # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.6                       # Attack 1 - Animation Backswing Point
 umvr unreal = 0.6                       # Turn Rate
 uhpr unreal = 0.75                      # Hit Points Regeneration Rate
-ubpx int = 3 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
 
 [H02J : Hblm]
 ubba int = 250                          # Gold Bounty Awarded - Base
@@ -7004,6 +7023,7 @@ ubs1 unreal = 0.4                       # Attack 1 - Animation Backswing Point
 ua1d int = 3                            # Attack 1 - Damage Number of Dice
 ucpt unreal = 0.2                       # Animation - Cast Point
 umvr unreal = 0.6                       # Turn Rate
+ubpy int = 1 @new                       # Button Position (Y)
 
 [h02P : hfoo]
 ufoo int = 0 @base                      # Food Cost
@@ -7202,8 +7222,8 @@ urqc int = 0
 ua1s int = 6                            # Attack 1 - Damage Sides per Die
 ucpt unreal = 0.2                       # Animation - Cast Point
 umvr unreal = 0.6                       # Turn Rate
-ubpx int = 2 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [h02S : hhou]
 upap string = "unwalkable"
@@ -7730,6 +7750,7 @@ ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
 uacq unreal = 650                       # Acquisition Range
 ucpt unreal = 0.2                       # Animation - Cast Point
 ucbs unreal = 0.5                       # Animation - Cast Backswing
+ubpy int = 2 @new                       # Button Position (Y)
 
 [o00P : osp1]
 ua1b int = 22                           # Attack 1 - Damage Base
@@ -7826,8 +7847,8 @@ ucbs unreal = 0.4                       # Animation - Cast Backswing
 urun real = 270                         # Animation - Run Speed
 uwal real = 270                         # Animation - Walk Speed
 ua1r int = 125                          # Attack 1 - Range
-ubpx int = 3 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
 
 [H01F : Hblm]
 ubba int = 250                          # Gold Bounty Awarded - Base
@@ -7851,8 +7872,8 @@ umvr unreal = 0.6                       # Turn Rate
 urq1 string = ""
 urq2 string = ""
 ucbs unreal = 1.25                      # Animation - Cast Backswing
-ubpx int = 0 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
 
 [h037 : hfoo]
 ufoo int = 0 @base                      # Food Cost
@@ -8088,6 +8109,7 @@ ucpt unreal = 0.3                       # Animation - Cast Point
 umvr unreal = 0.6                       # Turn Rate
 ucs1 string = ""                        # Attack 1 - Weapon Sound
 ucbs unreal = 0.5                       # Animation - Cast Backswing
+uhot string = "Z" @new                  # Hotkey
 
 [N035 : Nbst]
 ubba int = 250                          # Gold Bounty Awarded - Base
@@ -8426,7 +8448,7 @@ ucbs unreal = 0.6                       # Animation - Cast Backswing
 ubs1 unreal = 0.5                       # Attack 1 - Animation Backswing Point
 umvr unreal = 0.6                       # Turn Rate
 ubpx int = 2 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpy int = 0 @new                       # Button Position (Y)
 
 [e00W : edtm]
 urac string = "other"                   # Race
@@ -9381,8 +9403,8 @@ udef int = 0                            # Defense Base
 ubs1 unreal = 0.5                       # Attack 1 - Animation Backswing Point
 ua1r int = 135                          # Attack 1 - Range
 ucol unreal = 32                        # Collision Size
-ubpx int = 3 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
 
 [H03U : Hpal]
 ulum int = 0                            # Lumber Cost
@@ -9410,8 +9432,8 @@ ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
 ua1z int = 900                          # Attack 1 - Projectile Speed
 ua1r int = 175                          # Attack 1 - Range
 udef int = 0                            # Defense Base
-ubpx int = 0 @new                       # Button Position (X)
-ubpy int = 1 @new                       # Button Position (Y)
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
 
 [n041 : necr]
 uabi string = "Aloc"                    # Normal
@@ -9937,6 +9959,7 @@ ua1s int = 5                            # Attack 1 - Damage Sides per Die
 udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
 ucbs unreal = 0.5                       # Animation - Cast Backswing
 udef int = 1                            # Defense Base
+ubpy int = 0 @new                       # Button Position (Y)
 
 [n049 : ngz4]
 uabi string = ""                        # Normal
@@ -9991,6 +10014,7 @@ ua1w string = "missile"                 # Attack 1 - Weapon Type
 ucs1 string = ""                        # Attack 1 - Weapon Sound
 ucpt unreal = 0.2                       # Animation - Cast Point
 ua1s int = 10                           # Attack 1 - Damage Sides per Die
+ubpx int = 1 @new                       # Button Position (X)
 
 [n04A : nqb3]
 uhpm int = 810 @base                    # Hit Points Maximum (Base)
@@ -10048,6 +10072,7 @@ ua1s int = 8                            # Attack 1 - Damage Sides per Die
 urq1 string = ""
 urq2 string = ""
 urqc int = 0
+ubpy int = 1 @new                       # Button Position (Y)
 
 [h04B : hfoo]
 ufoo int = 0 @base                      # Food Cost
@@ -11804,8 +11829,8 @@ udp1 unreal = 0.4                       # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.7                       # Attack 1 - Animation Backswing Point
 ua1s int = 6                            # Attack 1 - Damage Sides per Die
 umvr unreal = 0.6                       # Turn Rate
-ubpx int = 2 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [N05H : Nbrn]
 ureq string = ""                        # Requirements
@@ -11833,6 +11858,7 @@ umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
 ua1d int = 3                            # Attack 1 - Damage Number of Dice
 uhab string = "ANsi,ANba,A06H,ANch"
 uacq unreal = 700                       # Acquisition Range
+ubpx int = 0 @new                       # Button Position (X)
 
 [U00R : Ulic]
 ulum int = 0                            # Lumber Cost
@@ -11853,8 +11879,8 @@ urac string = "creeps"                  # Race
 ua1c unreal = 1.8                       # Attack 1 - Cooldown Time
 ua1d int = 3                            # Attack 1 - Damage Number of Dice
 ua1s int = 5                            # Attack 1 - Damage Sides per Die
-ubpx int = 3 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [E011 : Emoo]
 ugol int = 0                            # Gold Cost
@@ -12256,6 +12282,7 @@ utyp string = "undead"                  # Unit Classification
 ua1d int = 3                            # Attack 1 - Damage Number of Dice
 ua1z int = 950                          # Attack 1 - Projectile Speed
 ucpt unreal = 0.25                      # Animation - Cast Point
+ubpy int = 2 @new                       # Button Position (Y)
 
 [H04Y : Hblm]
 ubba int = 250                          # Gold Bounty Awarded - Base
@@ -12280,6 +12307,7 @@ ubs1 unreal = 0.5                       # Attack 1 - Animation Backswing Point
 urq1 string = ""
 urq2 string = ""
 urqc int = 0
+ubpy int = 1 @new                       # Button Position (Y)
 
 [E018 : Eevi]
 uhab string = "A007,A0M9,A0AH,A062" @base
@@ -12312,6 +12340,7 @@ umpr unreal = 0.8                       # Mana Regeneration
 umpi int = 100                          # Mana Initial Amount
 upra string = "STR"
 ucpt unreal = 0.2                       # Animation - Cast Point
+uhot string = "D" @new                  # Hotkey
 
 [u014 : ucry]
 end = base
@@ -13455,7 +13484,7 @@ ua1s int = 7                            # Attack 1 - Damage Sides per Die
 ua1d int = 3                            # Attack 1 - Damage Number of Dice
 udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
 ubs1 unreal = 0.5                       # Attack 1 - Animation Backswing Point
-ubpx int = 0 @new                       # Button Position (X)
+ubpx int = 2 @new                       # Button Position (X)
 ubpy int = 0 @new                       # Button Position (Y)
 
 [h05S : hfoo]
@@ -13761,7 +13790,7 @@ ua1d int = 3                            # Attack 1 - Damage Number of Dice
 ua1s int = 7                            # Attack 1 - Damage Sides per Die
 ua1r int = 150                          # Attack 1 - Range
 ubpx int = 1 @new                       # Button Position (X)
-ubpy int = 0 @new                       # Button Position (Y)
+ubpy int = 1 @new                       # Button Position (Y)
 
 [h01J : hfoo]
 uabi string = "Aloc,Avul"               # Normal
@@ -14177,7 +14206,7 @@ ua1d int = 3                            # Attack 1 - Damage Number of Dice
 uhab string = "A03B,A0G5,A0AE,AEar"
 umvs int = 350                          # Speed Base
 ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
-ubpx int = 2 @new                       # Button Position (X)
+ubpx int = 1 @new                       # Button Position (X)
 ubpy int = 0 @new                       # Button Position (Y)
 
 [h01V : hphx]

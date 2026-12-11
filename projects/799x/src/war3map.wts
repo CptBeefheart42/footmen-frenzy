@@ -615,7 +615,7 @@ STRING 99
 STRING 100
 // Units: O004 (Far Seer), Hotkey (Hotkey)
 {
-Z
+D
 }
 
 STRING 101
@@ -693,7 +693,7 @@ Force of Nature - [|cffffcc00Level 5|r]
 STRING 113
 // Units: O005 (Tauren Chieftain), Hotkey (Hotkey)
 {
-Z
+A
 }
 
 STRING 114
@@ -765,13 +765,13 @@ Forked Lightning - [|cffffcc00Level 6|r]
 STRING 125
 // Units: U003 (Lich), Hotkey (Hotkey)
 {
-Z
+Q
 }
 
 STRING 126
 // Units: O00D (Dino Din), Hotkey (Hotkey)
 {
-Q
+Z
 }
 
 STRING 127
@@ -927,7 +927,7 @@ STRING 151
 STRING 152
 // Units: U004 (Dread Lord), Hotkey (Hotkey)
 {
-Z
+Q
 }
 
 STRING 153
@@ -1059,13 +1059,13 @@ Frost Arrows - [|cffffcc00Level 4|r]
 STRING 174
 // Units: U005 (Crypt Lord), Hotkey (Hotkey)
 {
-Z
+Q
 }
 
 STRING 175
 // Units: N015 (HatoUP), Hotkey (Hotkey)
 {
-Q
+Z
 }
 
 STRING 176
@@ -1191,7 +1191,7 @@ STRING 195
 STRING 196
 // Units: E005 (Warden), Hotkey (Hotkey)
 {
-Z
+D
 }
 
 STRING 197
@@ -1482,7 +1482,7 @@ Howl of Terror - [|cffffcc00Level 6|r]
 STRING 243
 // Units: E007 (Edge), Hotkey (Hotkey)
 {
-Z
+A
 }
 
 STRING 244
@@ -1674,7 +1674,7 @@ Doom - [|cffffcc00Level 1|r]
 STRING 275
 // Units: N00C (Sea Witch), Hotkey (Hotkey)
 {
-X
+D
 }
 
 STRING 276
@@ -2203,7 +2203,7 @@ While channeling this spell, all allied units within <A00A,Area1> range except t
 STRING 362
 // Units: N00I (Brewmaster), Hotkey (Hotkey)
 {
-X
+D
 }
 
 STRING 363
@@ -2493,7 +2493,7 @@ X
 STRING 408
 // Units: E00V (Angel of Doom), Hotkey (Hotkey)
 {
-W
+Z
 }
 
 STRING 409
@@ -2565,7 +2565,7 @@ Increases attack speed by <ANcr,DataF1,%>% and grants 50% movement speed for <AN
 STRING 420
 // Units: H008 (Archmage), Hotkey (Hotkey)
 {
-C
+W
 }
 
 STRING 421
@@ -2989,7 +2989,7 @@ W
 STRING 489
 // Units: N00Z (Tinker), Hotkey (Hotkey)
 {
-X
+Q
 }
 
 STRING 490
@@ -3160,7 +3160,7 @@ Z
 STRING 517
 // Units: H009 (Blood Mage), Hotkey (Hotkey)
 {
-C
+W
 }
 
 STRING 518
@@ -3741,7 +3741,7 @@ Creates 3 Orbs at a target point.|nThe Orbs explode after a short duration and d
 STRING 608
 // Units: N00O (Avalanche), Hotkey (Hotkey)
 {
-C
+E
 }
 
 STRING 609
@@ -3879,7 +3879,7 @@ Summons <ANsg,DataA2> bears with 28-30 attack, Bash and Cleaving Attack.|nLasts 
 STRING 630
 // Units: H01H (Hydralisk), Hotkey (Hotkey)
 {
-Z
+Q
 }
 
 STRING 631
@@ -3951,13 +3951,13 @@ Channel to stun a non-mechanical enemy and deal damage each second to it.|n|n|cf
 STRING 642
 // Units: H01B (Warrior Mage), Hotkey (Hotkey)
 {
-X
+A
 }
 
 STRING 643
 // Units: N05H (Dark Ranger), Hotkey (Hotkey)
 {
-W
+Z
 }
 
 STRING 644
@@ -4177,7 +4177,7 @@ Force 2
 STRING 680
 // Units: H01I (Jaina), Hotkey (Hotkey)
 {
-X
+E
 }
 
 STRING 681
@@ -4189,13 +4189,13 @@ This tower's attacks destroy <Afbt,DataA1> (<Afbt,DataC1>) mana per hit against 
 STRING 682
 // Units: H02R (W-a-r-l-o-c-k), Hotkey (Hotkey)
 {
-X
+A
 }
 
 STRING 683
 // Units: H04X (Nerubian Queen), Hotkey (Hotkey)
 {
-W
+Z
 }
 
 STRING 684
@@ -4398,7 +4398,7 @@ Frost Stomp
 STRING 715
 // Units: N02O (Myrmidon Warrior), Hotkey (Hotkey)
 {
-Z
+E
 }
 
 STRING 716
@@ -4427,7 +4427,7 @@ Gives a 35% chance that an attack will do 25 bonus damage and stun an opponent f
 STRING 720
 // Units: H01F (Footgirl), Hotkey (Hotkey)
 {
-Z
+X
 }
 
 STRING 721
@@ -4822,7 +4822,7 @@ STRING 783
 STRING 784
 // Units: H04T (Zeus), Hotkey (Hotkey)
 {
-Z
+A
 }
 
 STRING 785
@@ -4918,7 +4918,7 @@ STRING 799
 STRING 800
 // Units: U00R (Reaper), Hotkey (Hotkey)
 {
-X
+D
 }
 
 STRING 801
@@ -4967,7 +4967,7 @@ Hurls a fiery bolt that stuns a target enemy unit for 2 seconds, doing 100 damag
 STRING 808
 // Units: N00P (Pit Lord), Hotkey (Hotkey)
 {
-C
+W
 }
 
 STRING 809
@@ -5656,7 +5656,7 @@ D
 STRING 923
 // Units: O00O (Lawyer), Hotkey (Hotkey)
 {
-D
+C
 }
 
 STRING 924
@@ -6430,7 +6430,7 @@ STRING 1046
 STRING 1047
 // Units: N01L (Shadow Shifter), Hotkey (Hotkey)
 {
-C
+W
 }
 
 STRING 1048
@@ -6472,7 +6472,7 @@ Summons <ANlm,DataA2> Lava Spawns. As a Lava Spawn deals damage, it consumes the
 STRING 1053
 // Units: N035 (Architect), Hotkey (Hotkey)
 {
-D
+C
 }
 
 STRING 1054
@@ -7184,7 +7184,7 @@ E
 STRING 1164
 // Units: O00I (Elemental Spirit), Hotkey (Hotkey)
 {
-C
+X
 }
 
 STRING 1165
@@ -8988,7 +8988,7 @@ STRING 1451
 STRING 1452
 // Units: H03I (Dragon Tamer), Hotkey (Hotkey)
 {
-C
+E
 }
 
 STRING 1453
@@ -9360,7 +9360,7 @@ E
 STRING 1514
 // Units: H043 (Guardian), Hotkey (Hotkey)
 {
-C
+X
 }
 
 STRING 1515
@@ -14708,25 +14708,25 @@ A
 STRING 2386
 // Units: N03B (Wheelchair Warlock), Hotkey (Hotkey)
 {
-A
+X
 }
 
 STRING 2387
 // Units: H03N (WooJ), Hotkey (Hotkey)
 {
-A
+X
 }
 
 STRING 2388
 // Units: H048 (Thor), Hotkey (Hotkey)
 {
-A
+X
 }
 
 STRING 2389
 // Units: E00Z (Akama), Hotkey (Hotkey)
 {
-A
+X
 }
 
 STRING 2390
@@ -15836,7 +15836,7 @@ S
 STRING 2574
 // Units: E00F (Demon Hunter), Hotkey (Hotkey)
 {
-S
+C
 }
 
 STRING 2575
@@ -15848,7 +15848,7 @@ S
 STRING 2576
 // Units: H01U (Expohate), Hotkey (Hotkey)
 {
-S
+C
 }
 
 STRING 2577
