@@ -31685,7 +31685,7 @@ endfunction
 
 // Opens the pooling question "Who do you want to send gold to?" for player `p`, a button for each active teammate.
 // From -pool a choice switches autopool on, and the question also offers the reserve and "Turn AutoPool off". From F3
-// (`fromF3`) a choice only sets F3's teammate and sends once; Cancel closes the question and changes nothing.
+// (`fromF3`) a choice only sets F3's teammate (the next F3 sends); Cancel closes the question and changes nothing.
 function FFP_OpenPoolDialog takes player p, boolean fromF3 returns nothing
     local integer pn = GetConvertedPlayerId(p)
     set udg_temp_playernumber = pn
@@ -31821,8 +31821,21 @@ function FFP_SendNow takes player sender returns nothing
     endif
 endfunction
 
+// Player `pn` turns the autopool off: a teammate who can still take gold stays F3's teammate.
+function FFP_AutopoolOff takes integer pn returns nothing
+    local player p = ConvertedPlayer(pn)
+    if FFP_TargetOk(pn, udg_autopoolto[pn]) then
+        set FFP_f3Only[pn] = true
+        call DisplayTextToPlayer(p, 0, 0, "|cffff0000Autopool off.|r |cffffcc00F3|r still sends your gold to " + GetPlayerName(ConvertedPlayer(udg_autopoolto[pn])) + ".")
+    else
+        set udg_autopoolto[pn] = 0
+        call DisplayTextToPlayer(p, 0, 0, "|cffff0000Autopool off.|r")
+    endif
+    set p = null
+endfunction
+
 // Player `pn` chose teammate `ally` in the pooling question: from -pool autopool to them, from F3 F3's teammate only
-// (and the gold goes once, right away).
+// (nothing is sent until the next F3).
 function FFP_ChooseTarget takes integer pn, player ally returns nothing
     local player p = ConvertedPlayer(pn)
     local integer allyId = GetConvertedPlayerId(ally)
@@ -31832,8 +31845,7 @@ function FFP_ChooseTarget takes integer pn, player ally returns nothing
     elseif FFP_dialogFromF3[pn] then
         set udg_autopoolto[pn] = allyId
         set FFP_f3Only[pn] = true
-        call DisplayTextToPlayer(p, 0, 0, "|cffffcc00F3|r sends your gold to " + GetPlayerName(ally) + " (autopool stays off; -pool switches it on).")
-        call FFP_SendNow(p)
+        call DisplayTextToPlayer(p, 0, 0, "Press |cffffcc00F3|r to send your gold to " + GetPlayerName(ally) + " (autopool stays off; -pool switches it on).")
     else
         set udg_autopoolto[pn] = allyId
         set FFP_f3Only[pn] = false
@@ -31907,8 +31919,7 @@ function Trig_autopool_execute_Actions takes nothing returns nothing
         call DoNothing()
     endif
     if ( Trig_autopool_execute_Func007C() ) then
-        set udg_autopoolto[udg_temp_playernumber]=0
-        call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1680")
+        call FFP_AutopoolOff(udg_temp_playernumber)
     else
         call DoNothing()
     endif
