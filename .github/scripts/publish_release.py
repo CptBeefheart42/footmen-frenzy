@@ -3,8 +3,8 @@
     publish_release.py <api> <tag> <commit>      the token in the environment variable TOKEN
 
 The release gets the notes `ff release` wrote (notes.md), is a prerelease when its tag has `-rc`, and carries every zip
-of build/release/ (the maps, the wiki). A rerun of the same tag updates that release and replaces its zips instead of
-failing on the existing one.
+of build/release/ (the maps, the wiki). A release published by hand keeps its title and its text, above those notes. A
+rerun of the same tag updates the release and replaces its zips instead of failing on the existing one.
 """
 from __future__ import annotations
 
@@ -38,6 +38,13 @@ def existing(api: str, tag: str, token: str) -> dict | None:
         raise
 
 
+def merged_body(body: str, notes: str) -> str:
+    """The text typed into a release followed by the generated notes, which replace those of an earlier run."""
+    heading = notes.splitlines()[0]
+    typed = body.replace('\r\n', '\n').split(heading)[0].strip()
+    return f'{typed}\n\n{notes}' if typed else notes
+
+
 def upload(api: str, release_id: int, path: Path, token: str) -> None:
     """Attaches one file to the release."""
     boundary = uuid.uuid4().hex
@@ -50,9 +57,11 @@ def upload(api: str, release_id: int, path: Path, token: str) -> None:
 def main(api: str, tag: str, commit: str) -> int:
     """Creates or updates the release of `tag` and uploads its zips."""
     token = os.environ['TOKEN']
-    fields = {'tag_name': tag, 'name': tag, 'body': (FOLDER / 'notes.md').read_text(encoding='utf-8'),
-              'prerelease': '-rc' in tag, 'target_commitish': commit}
     release = existing(api, tag, token)
+    typed = release or {}
+    notes = (FOLDER / 'notes.md').read_text(encoding='utf-8')
+    fields = {'tag_name': tag, 'name': typed.get('name') or tag, 'body': merged_body(typed.get('body') or '', notes),
+              'prerelease': '-rc' in tag, 'target_commitish': commit}
     if release is None:
         release = call('POST', f'{api}/releases', token, json.dumps(fields).encode())
     else:
