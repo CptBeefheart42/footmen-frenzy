@@ -143,28 +143,44 @@ function T.orderTargetItem(unit, it, order)
     return unit.orders and #unit.orders > before and unit.orders[#unit.orders] or nil
 end
 
--- Every hero of both maps costs 5 food (the debug addon relies on it too: 50-debug.j).
+-- Every hero of both maps costs 5 food.
 local HERO_FOOD = 5
 
 -- Whether the game sells player `p` one more hero: under its hero limit, with the food for it (the food of
--- anything else is not counted: with a food cap of 5, a hero is all the food a player has).
+-- anything else is not counted: only heroes cost food on these maps). A hero set to use no food (SetUnitUseFood)
+-- still counts for the hero limit.
 local function heroAllowed(p)
-    local heroes = 0
+    local heroes, food = 0, 0
     for _, u in ipairs(W.allUnits) do
         -- a dead hero still counts until it is removed: it can be revived
-        if u.owner == p and u.hero and not u.removed and not u.illusion then heroes = heroes + 1 end
+        if u.owner == p and u.hero and not u.removed and not u.illusion then
+            heroes = heroes + 1
+            if not u.noFood then food = food + HERO_FOOD end
+        end
     end
     local max = GetPlayerTechMaxAllowed(p, s2id("HERO"))
     local cap = GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP)
-    return (max < 0 or heroes < max) and (heroes + 1) * HERO_FOOD <= cap
+    return (max < 0 or heroes < max) and food + HERO_FOOD <= cap
 end
 
 --- `buyer` buys a unit of type `code` at `shop` (a hero at a tavern, a creep, a mercenary). A hero the game would
 --- refuse (hero limit or food, as the client checks) is not sold: nil.
-function T.buyUnit(buyer, shop, code)
+---
+--- `place` sets the sold unit down elsewhere, as the game does with a hero whose spot at the shop is taken:
+--- `{ dx = , dy = }` from the shop, and `late = true` to report the sale before the unit stands there (it waits at
+--- the map's corner until after the sale event).
+function T.buyUnit(buyer, shop, code, place)
     if IsHeroUnitId(s2id(code)) and not heroAllowed(buyer.owner) then return nil end
-    local u = W.newUnit(buyer.owner, s2id(code), shop.x, shop.y, 0)
+    place = place or {}
+    local x, y = shop.x + (place.dx or 0), shop.y + (place.dy or 0)
+    local u
+    if place.late then
+        u = W.newUnit(buyer.owner, s2id(code), -10000, -10000, 0)
+    else
+        u = W.newUnit(buyer.owner, s2id(code), x, y, 0)
+    end
     W.fireUnit("EVENT_PLAYER_UNIT_SELL", shop, { seller = shop, buyer = buyer, soldUnit = u })
+    if place.late and not u.removed then SetUnitPosition(u, x, y) end
     return u
 end
 

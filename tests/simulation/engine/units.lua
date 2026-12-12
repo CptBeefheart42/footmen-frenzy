@@ -76,6 +76,8 @@ function BlzCreateUnitWithSkin(p, id, x, y, face, skin) return newUnit(p, id, x,
 function CreateUnitAtLoc(p, id, loc, face) return newUnit(p, id, loc and loc.x, loc and loc.y, face) end
 function CreateUnitAtLocByName() return nil end
 function RemoveUnit(u) if u then u.removed = true; u.alive = false end end
+-- a unit that uses no food (SetUnitUseFood false): the hero sale check (api.lua) leaves its food out
+function SetUnitUseFood(u, flag) if u then u.noFood = not flag end end
 function ShowUnit(u, show) if u then u.hidden = not show end end
 function IsUnitHidden(u) return u and u.hidden or false end
 function GetUnitTypeId(u) return u and u.typeId or 0 end
