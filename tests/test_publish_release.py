@@ -96,6 +96,7 @@ class PublishReleaseTest(unittest.TestCase):
         self.folder = Path(folder.name)
         (self.folder / 'notes.md').write_text(NOTES, encoding='utf-8')
         (self.folder / 'Footmen_Frenzy_7.10.0-rc1.zip').write_bytes(b'zip')
+        (self.folder / 'Reforged_Footmen_Frenzy_v7.10.0-rc1.w3x').write_bytes(b'map')
 
     def publish(self, tag: str = '7.10.0-rc1', *options: str, token: str = 'secret') -> dict:
         """Runs the script for `tag` and returns the server's release."""
@@ -109,6 +110,7 @@ class PublishReleaseTest(unittest.TestCase):
     def test_a_pushed_tag_creates_the_release(self):
         release = self.publish()
         self.assertEqual((release['name'], release['body'], release['prerelease']), ('7.10.0-rc1', NOTES, True))
+        self.assertEqual(release['target_commitish'], 'abc')
         self.assertEqual([a['name'] for a in release['assets']], ['Footmen_Frenzy_7.10.0-rc1.zip'])
 
     def test_a_tag_without_rc_is_a_full_release(self):
@@ -128,21 +130,24 @@ class PublishReleaseTest(unittest.TestCase):
         self.assertEqual(again['body'], first['body'])
         self.assertEqual(len(again['assets']), 1)
 
-    def test_github_gets_the_zips_and_only_the_generated_notes(self):
+    def test_github_gets_the_zips_the_maps_and_only_the_generated_notes(self):
         self.forge.tags = {'7.10.0-rc1': 'abc'}
         release = self.publish('7.10.0-rc1', '--github')
         self.assertEqual((release['name'], release['body'], release['prerelease']), ('7.10.0-rc1', NOTES, True))
+        self.assertNotIn('target_commitish', release)
         self.assertEqual(self.forge.uploads,
-                         [('/uploads/1/assets?name=Footmen_Frenzy_7.10.0-rc1.zip', 'application/zip', b'zip')])
+                         [('/uploads/1/assets?name=Footmen_Frenzy_7.10.0-rc1.zip', 'application/zip', b'zip'),
+                          ('/uploads/1/assets?name=Reforged_Footmen_Frenzy_v7.10.0-rc1.w3x',
+                           'application/octet-stream', b'map')])
 
-    def test_a_github_rerun_drops_other_text_and_replaces_the_zips(self):
+    def test_a_github_rerun_drops_other_text_and_replaces_the_files(self):
         self.forge.tags = {'7.10.0-rc1': 'abc'}
         self.publish('7.10.0-rc1', '--github')
         self.forge.release.update(name='The big one', body='Typed text.\n\n' + NOTES)
         release = self.publish('7.10.0-rc1', '--github')
         self.assertEqual((release['name'], release['body']), ('7.10.0-rc1', NOTES))
-        self.assertEqual(self.forge.deleted, ['/releases/assets/100'])
-        self.assertEqual(len(release['assets']), 1)
+        self.assertEqual(self.forge.deleted, ['/releases/assets/100', '/releases/assets/101'])
+        self.assertEqual(len(release['assets']), 2)
 
     def test_github_waits_for_the_mirror_to_bring_the_tag(self):
         threading.Timer(0.1, self.forge.tags.update, [{'7.10.0-rc1': 'abc'}]).start()

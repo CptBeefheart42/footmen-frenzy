@@ -6,9 +6,10 @@
 The token is in the environment variable TOKEN; without one, the GitHub release is skipped.
 
 The release gets the notes `ff release` wrote (notes.md), is a prerelease when its tag has `-rc`, and carries every zip
-of build/release/ (the maps, the wiki). A rerun of the same tag updates the release and replaces its zips instead of
-failing on the existing one. On the forge, a release published by hand keeps its title and its text, above those notes.
-GitHub gets only the tag as title and the generated notes: nothing typed on the forge and no forge account reaches it.
+of build/release/ (the maps, the wiki); GitHub also gets each map as a single .w3x file. A rerun of the same tag updates
+the release and replaces its files instead of failing on the existing one. On the forge, a release published by hand
+keeps its title and its text, above those notes. GitHub gets only the tag as title and the generated notes: nothing
+typed on the forge and no forge account reaches it.
 """
 from __future__ import annotations
 
@@ -58,7 +59,9 @@ class Forge:
     Attributes:
         api: The repository's API address, e.g. https://forge.example/api/v1/repos/owner/repo.
         token: The access token that may write releases.
+        files: The files of build/release/ a release carries, as glob patterns.
     """
+    files = ('*.zip',)
 
     def __init__(self, api: str, token: str) -> None:
         self.api = api
@@ -67,6 +70,10 @@ class Forge:
     def title_and_body(self, tag: str, notes: str, release: dict) -> tuple[str, str]:
         """The release's title and text, given the generated notes and the release as it is ({} for a new one)."""
         return release.get('name') or tag, merged_body(release.get('body') or '', notes)
+
+    def target(self, commit: str) -> dict:
+        """The field that says which commit a release without a tag yet belongs to."""
+        return {'target_commitish': commit}
 
     def asset_url(self, release: dict, asset: dict) -> str:
         """The API address of one file attached to the release."""
@@ -82,30 +89,35 @@ class Forge:
              f'multipart/form-data; boundary={boundary}')
 
     def publish(self, tag: str, commit: str) -> None:
-        """Creates or updates the release of `tag` and replaces its zips."""
+        """Creates or updates the release of `tag` and replaces its files."""
         release = found(f'{self.api}/releases/tags/{tag}', self.token)
         title, body = self.title_and_body(tag, (FOLDER / 'notes.md').read_text(encoding='utf-8'), release or {})
         fields = json.dumps({'tag_name': tag, 'name': title, 'body': body, 'prerelease': '-rc' in tag,
-                             'target_commitish': commit}).encode()
+                             **self.target(commit)}).encode()
         if release is None:
             release = call('POST', f'{self.api}/releases', self.token, fields)
         else:
             call('PATCH', f'{self.api}/releases/{release["id"]}', self.token, fields)
-        zips = sorted(FOLDER.glob('*.zip'))
+        paths = sorted(path for pattern in self.files for path in FOLDER.glob(pattern))
         for asset in release.get('assets') or []:
-            if asset['name'] in {z.name for z in zips}:
+            if asset['name'] in {path.name for path in paths}:
                 call('DELETE', self.asset_url(release, asset), self.token)
-        for path in zips:
+        for path in paths:
             self.upload(release, path)
             print(f'published {path.name}')
 
 
 class GitHub(Forge):
     """The releases of the public mirror on GitHub, whose tags the forge's push mirror brings."""
+    files = ('*.zip', '*.w3x')
 
     def title_and_body(self, tag: str, notes: str, release: dict) -> tuple[str, str]:
         """The tag and the generated notes, whatever the release says."""
         return tag, notes
+
+    def target(self, commit: str) -> dict:
+        """Nothing: the tag is there, and a commit that changes a workflow would need a token with more rights."""
+        return {}
 
     def asset_url(self, release: dict, asset: dict) -> str:
         """The API address of one file attached to the release."""
@@ -114,7 +126,7 @@ class GitHub(Forge):
     def upload(self, release: dict, path: Path) -> None:
         """Attaches one file to the release."""
         call('POST', f'{release["upload_url"].split("{")[0]}?name={path.name}', self.token, path.read_bytes(),
-             'application/zip')
+             'application/zip' if path.suffix == '.zip' else 'application/octet-stream')
 
     def wait_for_tag(self, tag: str, commit: str) -> None:
         """Waits until the mirror has `tag` at `commit`.

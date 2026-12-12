@@ -39,7 +39,8 @@ their descriptions (`- <map>: <area>: <what>: <change>`, see `AGENTS.md`), or th
 the title starts with a map. A candidate (`-rc`) lists what is new since the release before it; a full release lists
 everything since the previous full release. The build's log names the lines it left out.
 
-The public GitHub mirror gets a release with the same zips and notes, without the title and text typed on the forge.
+The public GitHub mirror gets a release with the same zips and notes, without the title and text typed on the forge, and
+with each map as a single `.w3x` file too. The forge keeps to the zips: the bots read the one zip of maps there.
 Running the workflow by hand is a dry run: it builds and prints the notes and publishes nothing. `ff release <version>`
 builds the same into `build/release/` locally.
 

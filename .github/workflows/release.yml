@@ -1,13 +1,13 @@
 # A release: a tag <version> (e.g. 7.10.0-rc1), pushed or created by publishing a release on the forge, builds every map
 # with its release name (projects/<map>/project.json `release`) and publishes them, zipped, as that release of this
 # repository on the CI's own forge, with the release notes (map versions, files, the changelog from the merged pull
-# requests' descriptions, the manifest the next release reads)
-# and the maps' wiki bundles for the league website (Footmen_Frenzy_<version>-wiki.zip). A title and text typed into the
-# release stay. Started by hand (workflow_dispatch) it is a dry run: it builds, zips and prints the notes, and publishes
-# nothing. Runs in the image of Dockerfile, like check.yml; secrets.BLOB_TOKEN reads the binary files and the wiki's
-# stock pack, the job's own token reads the releases and creates the release. The public GitHub mirror gets the same
-# zips with the generated notes only; secrets.MIRROR_RELEASE_TOKEN (GitHub, contents: write on the mirror) publishes
-# them, and without it that step does nothing.
+# requests' descriptions, the manifest the next release reads) and the maps' wiki bundles for the league website
+# (Footmen_Frenzy_<version>-wiki.zip). A title and text typed into the release stay. Started by hand (workflow_dispatch)
+# it is a dry run: it builds, zips and prints the notes, and publishes nothing. Runs in the image of Dockerfile, like
+# check.yml; secrets.BLOB_TOKEN reads the binary files and the wiki's stock pack, the job's own token reads the releases
+# and creates the release. The public GitHub mirror gets the same zips and each map as a .w3x file, with the generated
+# notes only; secrets.MIRROR_RELEASE_TOKEN (GitHub, contents: write on the mirror) publishes them, and without it that
+# step does nothing.
 name: release
 on:
   push:
