@@ -106,7 +106,7 @@ Every helper has a one-line description in `engine/api.lua`.
 - `T.winner` (`"team1,1:Alpha#1111;..."`), `T.placements` (`"1:team1 2:team3 ..."`)
 - `T.result(slot)`: the map's own victory / defeat verdict
 - `T.mapFlag(flag)`: a map flag the script set (`MAP_LOCK_RESOURCE_TRADING`, ...); `T.stock(shop)`: the codes a
-  shop has in stock
+  shop has for sale now (`T.buyUnit` takes one off the stock; nothing comes back by itself)
 - plus any map global (`udg_unit_kills[1]`)
 
 **Checking**

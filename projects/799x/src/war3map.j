@@ -25689,6 +25689,8 @@ function Tavern_OnSale takes nothing returns nothing
             call TimerStart(Tavern_SaleTimer, 0.00, false, function Tavern_AfterSale)
         elseif HeroPick_TargetOf(pn) == 0 then
             call Tavern_AskWhichAlly(pn, id)
+            // the hero stays for sale while the buyer decides, and when they cancel
+            call TimerStart(Tavern_SaleTimer, 0.00, false, function Tavern_AfterSale)
         else
             call Tavern_Pick(pn, HeroPick_TargetOf(pn), id)
         endif

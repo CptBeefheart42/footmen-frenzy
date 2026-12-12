@@ -181,6 +181,8 @@ end
 --- `place` sets the sold unit down elsewhere, as the game does with a hero whose spot at the shop is taken:
 --- `{ dx = , dy = }` from the shop, and `late = true` to report the sale before the unit stands there (it waits at
 --- the map's corner until after the sale event).
+--- The sale takes one off the shop's stock once the event is over, as the game may: a script that restocks inside the
+--- event is undone. Nothing comes back by itself (a hero's stock takes an hour in the object data).
 function T.buyUnit(buyer, shop, code, place)
     if IsHeroUnitId(s2id(code)) and not heroAllowed(buyer.owner) then return nil end
     place = place or {}
@@ -193,6 +195,8 @@ function T.buyUnit(buyer, shop, code, place)
     end
     W.fireUnit("EVENT_PLAYER_UNIT_SELL", shop, { seller = shop, buyer = buyer, soldUnit = u })
     if place.late and not u.removed then SetUnitPosition(u, x, y) end
+    local stocked = shop.stock and shop.stock[s2id(code)]
+    if stocked then stocked.current = math.max(stocked.current - 1, 0) end
     return u
 end
 
