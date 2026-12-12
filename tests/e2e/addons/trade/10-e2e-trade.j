@@ -117,8 +117,8 @@ function FF_E2E_TrPool takes nothing returns nothing
     call FF_E2E_After(3.0, function FF_E2E_TrBack)
 endfunction
 
-// Waits for the map to allow pooling. 799X keeps the Allies menu's resource trading locked for the whole game (gold
-// moves only by -pool, F3 and autopool), so the lock is recorded (`allies,locked=`), not waited for.
+// Waits for the map to allow pooling. The Allies menu's resource trading opens with it, unless 799X keeps it locked
+// for a per-teammate pooling limit; the lock is recorded (`allies,locked=`), not waited for.
 function FF_E2E_TrWait takes nothing returns nothing
     if not udg_autopoool_allowed then
         set FF_E2E_trWaited = FF_E2E_trWaited + 2
