@@ -4,7 +4,9 @@
 # and the maps' wiki bundles for the league website (Footmen_Frenzy_<version>-wiki.zip). A title and text typed into the
 # release stay. Started by hand (workflow_dispatch) it is a dry run: it builds, zips and prints the notes, and publishes
 # nothing. Runs in the image of Dockerfile, like check.yml; secrets.BLOB_TOKEN reads the binary files and the wiki's
-# stock pack, the job's own token reads the releases and creates the release.
+# stock pack, the job's own token reads the releases and creates the release. The public GitHub mirror gets the same
+# zips with the generated notes only; secrets.MIRROR_RELEASE_TOKEN (GitHub, contents: write on the mirror) publishes
+# them, and without it that step does nothing.
 name: release
 on:
   push:
@@ -50,3 +52,9 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
         run: python3 .github/scripts/publish_release.py "$API" "$GITHUB_REF_NAME" "$GITHUB_SHA"
+      - name: Publish on GitHub
+        if: github.event_name == 'push'
+        env:
+          TOKEN: ${{ secrets.MIRROR_RELEASE_TOKEN }}
+          API: https://api.github.com/repos/CptBeefheart42/footmen-frenzy
+        run: python3 .github/scripts/publish_release.py --github "$API" "$GITHUB_REF_NAME" "$GITHUB_SHA"

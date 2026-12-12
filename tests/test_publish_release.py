@@ -27,7 +27,10 @@ publish_release = load_script()
 
 
 class Forge(BaseHTTPRequestHandler):
-    """Keeps at most one release, in `server.release`, and creates, reads and edits it as the forge does."""
+    """Keeps at most one release, in `server.release`, and creates, reads and edits it as the forge does.
+
+    With `server.tags` (tag: commit) it also answers the calls that only GitHub knows.
+    """
 
     def answer(self, code: int, body=None) -> None:
         """Sends `body` as JSON."""
@@ -42,7 +45,10 @@ class Forge(BaseHTTPRequestHandler):
         return self.rfile.read(int(self.headers['Content-Length']))
 
     def do_GET(self):
-        """The release of a tag."""
+        """The release of a tag, or the tag itself."""
+        if '/git/ref/tags/' in self.path:
+            commit = self.server.tags.get(self.path.rsplit('/', 1)[1])
+            return self.answer(200, {'object': {'sha': commit}}) if commit else self.answer(404, {})
         release = self.server.release
         found = release is not None and self.path.endswith(f'/releases/tags/{release["tag_name"]}')
         self.answer(200, release) if found else self.answer(404, {})
@@ -53,8 +59,10 @@ class Forge(BaseHTTPRequestHandler):
         if '/assets?name=' in self.path:
             assets = self.server.release['assets']
             assets.append({'id': len(assets) + 100, 'name': self.path.split('name=')[1]})
+            self.server.uploads.append((self.path, self.headers['Content-Type'], data))
             return self.answer(201, assets[-1])
-        self.server.release = {'id': 1, 'assets': [], **json.loads(data)}
+        upload_url = f'http://127.0.0.1:{self.server.server_port}/uploads/1/assets{{?name,label}}'
+        self.server.release = {'id': 1, 'assets': [], 'upload_url': upload_url, **json.loads(data)}
         return self.answer(201, self.server.release)
 
     def do_PATCH(self):
@@ -64,6 +72,7 @@ class Forge(BaseHTTPRequestHandler):
 
     def do_DELETE(self):
         """Removes one attached file."""
+        self.server.deleted.append(self.path)
         asset = int(self.path.rsplit('/', 1)[1])
         self.server.release['assets'] = [a for a in self.server.release['assets'] if a['id'] != asset]
         self.answer(204)
@@ -78,6 +87,7 @@ class PublishReleaseTest(unittest.TestCase):
     def setUp(self):
         self.forge = HTTPServer(('127.0.0.1', 0), Forge)
         self.forge.release = None
+        self.forge.tags, self.forge.uploads, self.forge.deleted = {}, [], []
         threading.Thread(target=self.forge.serve_forever, daemon=True).start()
         self.addCleanup(self.forge.server_close)
         self.addCleanup(self.forge.shutdown)
@@ -87,12 +97,13 @@ class PublishReleaseTest(unittest.TestCase):
         (self.folder / 'notes.md').write_text(NOTES, encoding='utf-8')
         (self.folder / 'Footmen_Frenzy_7.10.0-rc1.zip').write_bytes(b'zip')
 
-    def publish(self, tag: str = '7.10.0-rc1') -> dict:
-        """Runs the script for `tag` and returns the forge's release."""
+    def publish(self, tag: str = '7.10.0-rc1', *options: str, token: str = 'secret') -> dict:
+        """Runs the script for `tag` and returns the server's release."""
         with unittest.mock.patch.object(publish_release, 'FOLDER', self.folder), \
-                unittest.mock.patch.dict(os.environ, {'TOKEN': 'secret'}), \
+                unittest.mock.patch.dict(os.environ, {'TOKEN': token}), \
+                unittest.mock.patch.multiple(publish_release, MIRROR_WAIT=0.2, MIRROR_POLL=0.05), \
                 contextlib.redirect_stdout(io.StringIO()):
-            publish_release.main(f'http://127.0.0.1:{self.forge.server_port}', tag, 'abc')
+            publish_release.main([*options, f'http://127.0.0.1:{self.forge.server_port}', tag, 'abc'])
         return self.forge.release
 
     def test_a_pushed_tag_creates_the_release(self):
@@ -116,6 +127,36 @@ class PublishReleaseTest(unittest.TestCase):
         again = self.publish()
         self.assertEqual(again['body'], first['body'])
         self.assertEqual(len(again['assets']), 1)
+
+    def test_github_gets_the_zips_and_only_the_generated_notes(self):
+        self.forge.tags = {'7.10.0-rc1': 'abc'}
+        release = self.publish('7.10.0-rc1', '--github')
+        self.assertEqual((release['name'], release['body'], release['prerelease']), ('7.10.0-rc1', NOTES, True))
+        self.assertEqual(self.forge.uploads,
+                         [('/uploads/1/assets?name=Footmen_Frenzy_7.10.0-rc1.zip', 'application/zip', b'zip')])
+
+    def test_a_github_rerun_drops_other_text_and_replaces_the_zips(self):
+        self.forge.tags = {'7.10.0-rc1': 'abc'}
+        self.publish('7.10.0-rc1', '--github')
+        self.forge.release.update(name='The big one', body='Typed text.\n\n' + NOTES)
+        release = self.publish('7.10.0-rc1', '--github')
+        self.assertEqual((release['name'], release['body']), ('7.10.0-rc1', NOTES))
+        self.assertEqual(self.forge.deleted, ['/releases/assets/100'])
+        self.assertEqual(len(release['assets']), 1)
+
+    def test_github_waits_for_the_mirror_to_bring_the_tag(self):
+        threading.Timer(0.1, self.forge.tags.update, [{'7.10.0-rc1': 'abc'}]).start()
+        self.assertIsNotNone(self.publish('7.10.0-rc1', '--github'))
+
+    def test_github_gets_no_release_while_its_tag_is_missing_or_elsewhere(self):
+        for tags in ({}, {'7.10.0-rc1': 'other'}):
+            self.forge.tags = tags
+            with self.subTest(tags=tags), self.assertRaises(TimeoutError):
+                self.publish('7.10.0-rc1', '--github')
+            self.assertIsNone(self.forge.release)
+
+    def test_github_is_skipped_without_a_token(self):
+        self.assertIsNone(self.publish('7.10.0-rc1', '--github', token=''))
 
 
 if __name__ == '__main__':
