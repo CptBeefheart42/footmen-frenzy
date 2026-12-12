@@ -2,7 +2,10 @@
 
 Run with `python -m unittest discover -s tests` from the repository root.
 """
+import contextlib
+import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -185,6 +188,32 @@ class CommitLintTest(unittest.TestCase):
             self.assertEqual(commit_lint.identity_findings([f'Other <other{at}mail.example>']), [])
             self.assertEqual(len(commit_lint.identity_findings([f'Other <other{at}mail.example>'], own=True)), 1)
             self.assertEqual(commit_lint.identity_findings([noreply], own=True), [])
+
+    def test_a_commit_rebased_by_another_account_is_refused_without_naming_it(self):
+        at = '@'
+        author = {'GIT_AUTHOR_NAME': 'Dev', 'GIT_AUTHOR_EMAIL': f'1+dev{at}users.noreply.github.com'}
+        noreply = {**author, 'GIT_COMMITTER_NAME': 'Dev', 'GIT_COMMITTER_EMAIL': author['GIT_AUTHOR_EMAIL']}
+        website = {**author, 'GIT_COMMITTER_NAME': 'Private', 'GIT_COMMITTER_EMAIL': f'private{at}mail.example'}
+        # (a git hook sets GIT_DIR and the like, which would send these commands to this repository)
+        outside_hooks = {name: value for name, value in os.environ.items() if not name.startswith('GIT_')}
+        with tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(commit_lint, 'ROOT', Path(folder)), \
+                unittest.mock.patch.dict(os.environ, outside_hooks, clear=True):
+            def git(*args: str, env: dict | None = None) -> None:
+                subprocess.run(['git', *args], cwd=folder, env={**os.environ, **(env or {})}, check=True,
+                               capture_output=True)
+
+            git('init', '-b', 'main')
+            git('commit', '--allow-empty', '-m', 'Base', env=website)
+            git('switch', '-c', 'change')
+            git('commit', '--allow-empty', '-m', 'Clean', env=noreply)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(commit_lint.main(['main..change']), 0)
+                git('commit', '--allow-empty', '-m', 'Rebased', env=website)
+                self.assertEqual(commit_lint.main(['main..change']), 1)
+            self.assertIn('Rebased', output.getvalue())
+            self.assertNotIn('Clean', output.getvalue())
+            self.assertNotIn('rivate', output.getvalue().replace('no-reply', ''))
 
     def test_identities_of_the_commits_to_push(self):
         found = commit_lint.pushed_identities(['-1', 'HEAD'])

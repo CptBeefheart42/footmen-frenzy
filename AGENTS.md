@@ -107,7 +107,9 @@ local settings (the Warcraft III maps folder, the release store's address, an ef
 in the repository's folder, which git ignores. Any `FF_*` environment variable of the same name wins over the file.
 
 Commit as your GitHub no-reply identity (`<id>+<name>@users.noreply.github.com`). The commit lint in the pre-commit and
-pre-push hooks flags other addresses, local home-folder paths and any `lint_words` set in `ff.local.json`.
+pre-push hooks flags other addresses, local home-folder paths and any `lint_words` set in `ff.local.json`. The forge's
+website commits as the signed-in account when it updates or rebases a branch; the `committers` job refuses a pull request
+with a committer that has no no-reply address.
 
 ## Other people's text
 

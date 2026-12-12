@@ -1,0 +1,26 @@
+# Every commit of a pull request has a committer with a GitHub no-reply address. Commits are public on the GitHub mirror
+# as soon as they are merged, and the forge's website commits as the signed-in account when it updates or rebases a
+# branch, which no git hook sees. The branch protection of main and dev requires this job. Runs in the image of
+# Dockerfile.
+name: committers
+on:
+  pull_request:
+
+jobs:
+  committers:
+    if: vars.REGISTRY != ''
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ vars.REGISTRY }}/${{ vars.REGISTRY_USER }}/footmen-frenzy-check:latest
+      credentials:
+        username: ${{ vars.REGISTRY_USER }}
+        password: ${{ secrets.REGISTRY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Committers
+        env:
+          BASE: ${{ github.base_ref }}
+        run: python3 tools/ff/commit_lint.py "origin/$BASE..HEAD"
