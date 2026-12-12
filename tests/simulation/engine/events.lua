@@ -267,6 +267,12 @@ function BlzFrameGetText(f) return f and f.text or "" end
 function BlzFrameSetTexture(f, texture, flag, blend) if f then f.texture = texture end end
 function BlzFrameSetEnable(f, flag) if f then f.enabled = flag end end
 function BlzFrameGetEnable(f) return f ~= nil and f.enabled end
+function BlzTriggerRegisterPlayerKeyEvent(t, p, key, meta, down)
+    return addReg({ name = "PLAYER_KEY" }, { trig = t, player = p, key = key, meta = meta, down = down })
+end
+function BlzGetTriggerPlayerKey() return W.ctx().key end
+function BlzGetTriggerPlayerMetaKey() return W.ctx().meta or 0 end
+function BlzGetTriggerPlayerIsKeyDown() return W.ctx().down or false end
 function BlzTriggerRegisterFrameEvent(t, f, ev) return addReg({ name = "FRAME_EVENT" }, { trig = t, frame = f, frameEvent = ev }) end
 function BlzGetTriggerFrame() return W.ctx().frame end
 function BlzGetTriggerFrameEvent() return W.ctx().frameEvent end

@@ -110,6 +110,18 @@ function T.chat(slot, msg)
     end
 end
 
+--- Player `slot` presses and lets go of `key` (an OSKEY_ constant) with no modifier keys.
+function T.key(slot, key)
+    local p = P(slot - 1)
+    for _, down in ipairs({ true, false }) do
+        for _, r in ipairs(W.regsOf("PLAYER_KEY")) do
+            if r.player == p and r.key == key and (r.meta or 0) == 0 and r.down == down then
+                W.fireReg(r, { player = p, key = key, meta = 0, down = down })
+            end
+        end
+    end
+end
+
 --- `buyer` buys an item of type `code` at `shop`; the item goes into the buyer's inventory.
 function T.buyItem(buyer, shop, code)
     local it = W.newItem(s2id(code), shop and shop.x or 0, shop and shop.y or 0)

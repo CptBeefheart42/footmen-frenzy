@@ -3238,6 +3238,9 @@ button FFStartSD=null
 button FFStartAR=null
 button FFStartAP=null
 integer array FFP_PairSent
+// F3's teammate was chosen through F3 (no autopool), and whether the open pooling question came from F3
+boolean array FFP_f3Only
+boolean array FFP_dialogFromF3
 constant real P67_POST7_RATE = 70.00
 constant real P67_CATCHUP_RATE = 200.00
 constant real P67_APPROACH6_RATE = 150.00
@@ -31678,31 +31681,44 @@ function Trig_autopool_command_Func004C takes nothing returns boolean
     return FFR4_PoolingAllowed()
 endfunction
 
-function Trig_autopool_command_Actions takes nothing returns nothing
-    set udg_temp_playernumber=GetConvertedPlayerId(GetTriggerPlayer())
-    set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
-    if ( Trig_autopool_command_Func004C() ) then
-        call DialogClearBJ(udg_dlg_pool[udg_temp_playernumber])
-        call DialogSetMessageBJ(udg_dlg_pool[udg_temp_playernumber], "TRIGSTR_1682")
-        if ( Trig_autopool_command_Func004Func005C() ) then
-            call DialogAddButtonBJ(udg_dlg_pool[udg_temp_playernumber], GetPlayerName(udg_ally1[udg_temp_playernumber]))
-            set udg_dlg_btn_pool_1[udg_temp_playernumber]=GetLastCreatedButtonBJ()
-        else
-        endif
-        if ( Trig_autopool_command_Func004Func006C() ) then
-            call DialogAddButtonBJ(udg_dlg_pool[udg_temp_playernumber], GetPlayerName(udg_ally2[udg_temp_playernumber]))
-            set udg_dlg_btn_pool_2[udg_temp_playernumber]=GetLastCreatedButtonBJ()
-        else
-        endif
-        call DialogAddButtonBJ(udg_dlg_pool[udg_temp_playernumber], "TRIGSTR_1683")
-        set udg_dlg_btn_pool_3[udg_temp_playernumber]=GetLastCreatedButtonBJ()
-        call DialogAddButtonBJ(udg_dlg_pool[udg_temp_playernumber], "TRIGSTR_1684")
-        set udg_dlg_btn_pool_cancel[udg_temp_playernumber]=GetLastCreatedButtonBJ()
-        call DialogDisplayBJ(true, udg_dlg_pool[udg_temp_playernumber], GetTriggerPlayer())
-    else
-        call DisplayTextToForce(udg_temp_playergroup, "Pooling is disabled in this mode.")
+// Opens the pooling question "Who do you want to send gold to?" for player `p`, a button for each active teammate.
+// From -pool a choice switches autopool on, and the question also offers the reserve and "Turn AutoPool off". From F3
+// (`fromF3`) a choice only sets F3's teammate and sends once; Cancel closes the question and changes nothing.
+function FFP_OpenPoolDialog takes player p, boolean fromF3 returns nothing
+    local integer pn = GetConvertedPlayerId(p)
+    set udg_temp_playernumber = pn
+    set FFP_dialogFromF3[pn] = fromF3
+    set udg_dlg_btn_pool_1[pn] = null
+    set udg_dlg_btn_pool_2[pn] = null
+    set udg_dlg_btn_pool_3[pn] = null
+    set udg_dlg_btn_pool_cancel[pn] = null
+    call DialogClearBJ(udg_dlg_pool[pn])
+    call DialogSetMessageBJ(udg_dlg_pool[pn], "TRIGSTR_1682")
+    if Trig_autopool_command_Func004Func005C() then
+        call DialogAddButtonBJ(udg_dlg_pool[pn], GetPlayerName(udg_ally1[pn]))
+        set udg_dlg_btn_pool_1[pn] = GetLastCreatedButtonBJ()
     endif
-    call DestroyForce(udg_temp_playergroup)
+    if Trig_autopool_command_Func004Func006C() then
+        call DialogAddButtonBJ(udg_dlg_pool[pn], GetPlayerName(udg_ally2[pn]))
+        set udg_dlg_btn_pool_2[pn] = GetLastCreatedButtonBJ()
+    endif
+    if fromF3 then
+        call DialogAddButtonBJ(udg_dlg_pool[pn], "Cancel")
+    else
+        call DialogAddButtonBJ(udg_dlg_pool[pn], "TRIGSTR_1683")
+        set udg_dlg_btn_pool_3[pn] = GetLastCreatedButtonBJ()
+        call DialogAddButtonBJ(udg_dlg_pool[pn], "TRIGSTR_1684")
+        set udg_dlg_btn_pool_cancel[pn] = GetLastCreatedButtonBJ()
+    endif
+    call DialogDisplayBJ(true, udg_dlg_pool[pn], p)
+endfunction
+
+function Trig_autopool_command_Actions takes nothing returns nothing
+    if Trig_autopool_command_Func004C() then
+        call FFP_OpenPoolDialog(GetTriggerPlayer(), false)
+    else
+        call DisplayTextToPlayer(GetTriggerPlayer(), 0, 0, "Pooling is disabled in this mode.")
+    endif
 endfunction
 
 function InitTrig_autopool_command takes nothing returns nothing
@@ -31736,6 +31752,92 @@ function InitTrig_autopool_command takes nothing returns nothing
     call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(11), "-p", true)
     call TriggerAddCondition(gg_trg_autopool_command, Condition(function Trig_autopool_command_Conditions))
     call TriggerAddAction(gg_trg_autopool_command, function Trig_autopool_command_Actions)
+endfunction
+
+// Per ordered pair of player slots for the whole match; changing targets does not reset it.
+function FFP_Transfer takes integer senderId, integer targetId, integer requested returns integer
+    local integer key
+    local integer available
+    local integer amount
+    local player sender
+    local player target
+    if not FFR4_PoolingAllowed() or senderId < 1 or senderId > 12 or targetId < 1 or targetId > 12 or senderId == targetId or requested <= 0 then
+        return 0
+    endif
+    set sender = ConvertedPlayer(senderId)
+    set target = ConvertedPlayer(targetId)
+    if not IsPlayerAlly(target, sender) or not udg_player_active[targetId] then
+        set sender = null
+        set target = null
+        return 0
+    endif
+    set key = senderId * 16 + targetId
+    set available = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD)
+    set amount = IMinBJ(requested, available)
+    if FF_CFG_POOLING_PAIR_LIMIT > 0 and not FFR4Pro then
+        set amount = IMinBJ(amount, FF_CFG_POOLING_PAIR_LIMIT - FFP_PairSent[key])
+    endif
+    if amount > 0 then
+        call SetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD, available - amount)
+        call SetPlayerState(target, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(target, PLAYER_STATE_RESOURCE_GOLD) + amount)
+        if not FFR4Pro then
+            set FFP_PairSent[key] = FFP_PairSent[key] + amount
+        endif
+        set FF_st_poolOut[senderId] = FF_st_poolOut[senderId] + amount
+        set FF_st_poolIn[targetId] = FF_st_poolIn[targetId] + amount
+    else
+        set amount = 0
+    endif
+    set sender = null
+    set target = null
+    return amount
+endfunction
+
+// Whether slot `targetId` can take pooled gold from slot `senderId`: another active player of the same team.
+function FFP_TargetOk takes integer senderId, integer targetId returns boolean
+    return targetId >= 1 and targetId <= 12 and targetId != senderId and udg_player_active[targetId] and IsPlayerAlly(ConvertedPlayer(targetId), ConvertedPlayer(senderId))
+endfunction
+
+// Sends `sender`'s gold above their reserve to their pooling teammate once (F3), and says how much went where.
+function FFP_SendNow takes player sender returns nothing
+    local integer senderId = GetConvertedPlayerId(sender)
+    local integer targetId = udg_autopoolto[senderId]
+    local integer requested = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD) - udg_pool_threshold[senderId]
+    local integer amount
+    if requested <= 0 then
+        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffffcc00F3: no gold above your reserve to send.|r")
+        return
+    endif
+    set amount = FFP_Transfer(senderId, targetId, requested)
+    if amount > 0 then
+        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, I2S(amount) + " |cffffcc00Gold|r sent to " + GetPlayerName(ConvertedPlayer(targetId)))
+        call DisplayTimedTextToPlayer(ConvertedPlayer(targetId), 0, 0, 3.00, I2S(amount) + " |cffffcc00Gold|r received from " + GetPlayerName(sender))
+    endif
+    if FF_CFG_POOLING_PAIR_LIMIT > 0 and not FFR4Pro and FFP_PairSent[senderId * 16 + targetId] >= FF_CFG_POOLING_PAIR_LIMIT then
+        set udg_autopoolto[senderId] = 0
+        call DisplayTimedTextToPlayer(sender, 0, 0, 5.00, "Pooling limit reached: " + I2S(FF_CFG_POOLING_PAIR_LIMIT) + " gold to this ally. Choose another ally with -pool.")
+    endif
+endfunction
+
+// Player `pn` chose teammate `ally` in the pooling question: from -pool autopool to them, from F3 F3's teammate only
+// (and the gold goes once, right away).
+function FFP_ChooseTarget takes integer pn, player ally returns nothing
+    local player p = ConvertedPlayer(pn)
+    local integer allyId = GetConvertedPlayerId(ally)
+    if not udg_player_active[allyId] then
+        set udg_autopoolto[pn] = 0
+        call DisplayTextToPlayer(p, 0, 0, "That ally is no longer available to receive gold. Autopool is off.")
+    elseif FFP_dialogFromF3[pn] then
+        set udg_autopoolto[pn] = allyId
+        set FFP_f3Only[pn] = true
+        call DisplayTextToPlayer(p, 0, 0, "|cffffcc00F3|r sends your gold to " + GetPlayerName(ally) + " (autopool stays off; -pool switches it on).")
+        call FFP_SendNow(p)
+    else
+        set udg_autopoolto[pn] = allyId
+        set FFP_f3Only[pn] = false
+        call DisplayTextToPlayer(p, 0, 0, "|cff00ff00Autopool activated!|r all gold will be sent to: " + GetPlayerName(ally))
+    endif
+    set p = null
 endfunction
 
 function Trig_autopool_execute_Conditions takes nothing returns boolean
@@ -31779,26 +31881,10 @@ function Trig_autopool_execute_Actions takes nothing returns nothing
     // confirmation used to go to whoever touched it last. Address the clicker directly.
     set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
     if ( Trig_autopool_execute_Func004C() ) then
-        if udg_player_active[GetConvertedPlayerId(udg_ally1[udg_temp_playernumber])] then
-            set udg_autopoolto[udg_temp_playernumber]=GetConvertedPlayerId(udg_ally1[udg_temp_playernumber])
-            call DisplayTextToForce(udg_temp_playergroup, ( "|cff00ff00Autopool activated!|r" + ( " all gold will be sent to: " + GetPlayerName(udg_ally1[udg_temp_playernumber]) ) ))
-        else
-            set udg_autopoolto[udg_temp_playernumber]=0
-            call DisplayTextToPlayer(GetTriggerPlayer(), 0, 0, "That ally is no longer available to receive gold. Autopool is off.")
-        endif
-    else
-        call DoNothing()
+        call FFP_ChooseTarget(udg_temp_playernumber, udg_ally1[udg_temp_playernumber])
     endif
     if ( Trig_autopool_execute_Func005C() ) then
-        if udg_player_active[GetConvertedPlayerId(udg_ally2[udg_temp_playernumber])] then
-            set udg_autopoolto[udg_temp_playernumber]=GetConvertedPlayerId(udg_ally2[udg_temp_playernumber])
-            call DisplayTextToForce(udg_temp_playergroup, ( "|cff00ff00Autopool activated!|r" + ( " all gold will be sent to: " + GetPlayerName(udg_ally2[udg_temp_playernumber]) ) ))
-        else
-            set udg_autopoolto[udg_temp_playernumber]=0
-            call DisplayTextToPlayer(GetTriggerPlayer(), 0, 0, "That ally is no longer available to receive gold. Autopool is off.")
-        endif
-    else
-        call DoNothing()
+        call FFP_ChooseTarget(udg_temp_playernumber, udg_ally2[udg_temp_playernumber])
     endif
     if ( Trig_autopool_execute_Func006C() ) then
         call EnableTrigger(gg_trg_autopool_th_execute)
@@ -31848,45 +31934,6 @@ endfunction
 
 //! shared autopool-time/functions.j
 
-// Per ordered pair of player slots for the whole match; changing targets does not reset it.
-function FFP_Transfer takes integer senderId, integer targetId, integer requested returns integer
-    local integer key
-    local integer available
-    local integer amount
-    local player sender
-    local player target
-    if not FFR4_PoolingAllowed() or senderId < 1 or senderId > 12 or targetId < 1 or targetId > 12 or senderId == targetId or requested <= 0 then
-        return 0
-    endif
-    set sender = ConvertedPlayer(senderId)
-    set target = ConvertedPlayer(targetId)
-    if not IsPlayerAlly(target, sender) or not udg_player_active[targetId] then
-        set sender = null
-        set target = null
-        return 0
-    endif
-    set key = senderId * 16 + targetId
-    set available = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD)
-    set amount = IMinBJ(requested, available)
-    if FF_CFG_POOLING_PAIR_LIMIT > 0 and not FFR4Pro then
-        set amount = IMinBJ(amount, FF_CFG_POOLING_PAIR_LIMIT - FFP_PairSent[key])
-    endif
-    if amount > 0 then
-        call SetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD, available - amount)
-        call SetPlayerState(target, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(target, PLAYER_STATE_RESOURCE_GOLD) + amount)
-        if not FFR4Pro then
-            set FFP_PairSent[key] = FFP_PairSent[key] + amount
-        endif
-        set FF_st_poolOut[senderId] = FF_st_poolOut[senderId] + amount
-        set FF_st_poolIn[targetId] = FF_st_poolIn[targetId] + amount
-    else
-        set amount = 0
-    endif
-    set sender = null
-    set target = null
-    return amount
-endfunction
-
 function Trig_autopool_time_Actions takes nothing returns nothing
     local integer senderId = 1
     local integer targetId
@@ -31898,7 +31945,7 @@ function Trig_autopool_time_Actions takes nothing returns nothing
     loop
         exitwhen senderId > 12
         set targetId = udg_autopoolto[senderId]
-        if targetId >= 1 and targetId <= 12 and targetId != senderId and udg_player_active[targetId] then
+        if not FFP_f3Only[senderId] and targetId >= 1 and targetId <= 12 and targetId != senderId and udg_player_active[targetId] then
             set requested = GetPlayerState(ConvertedPlayer(senderId), PLAYER_STATE_RESOURCE_GOLD) - udg_pool_threshold[senderId]
             if requested > 0 then
                 set amount = FFP_Transfer(senderId, targetId, requested)
@@ -32136,28 +32183,17 @@ function InitTrig_KD takes nothing returns nothing
     call TriggerAddAction(gg_trg_KD, function Trig_KD_Actions)
 endfunction
 
+// F3: the gold above the reserve goes to the pooling teammate at once; with no teammate chosen (or one who is gone)
+// the pooling question opens first (FFP_OpenPoolDialog from F3).
 function F3_SendAllGold_Callback takes nothing returns nothing
     local player sender = GetTriggerPlayer()
     local integer senderId = GetConvertedPlayerId(sender)
-    local integer targetId = udg_autopoolto[senderId]
-    local integer requested = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD) - udg_pool_threshold[senderId]
-    local integer amount
     if not FFR4_PoolingAllowed() then
         call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "Pooling is disabled in this mode.")
-    elseif targetId < 1 or targetId > 12 or targetId == senderId or not udg_player_active[targetId] or not IsPlayerAlly(ConvertedPlayer(targetId), sender) then
-        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffff0000F3: choose an available teammate with -pool first.|r")
-    elseif requested <= 0 then
-        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffffcc00F3: no gold above your reserve to send.|r")
+    elseif FFP_TargetOk(senderId, udg_autopoolto[senderId]) then
+        call FFP_SendNow(sender)
     else
-        set amount = FFP_Transfer(senderId, targetId, requested)
-        if amount > 0 then
-            call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, I2S(amount) + " |cffffcc00Gold|r sent to " + GetPlayerName(ConvertedPlayer(targetId)))
-            call DisplayTimedTextToPlayer(ConvertedPlayer(targetId), 0, 0, 3.00, I2S(amount) + " |cffffcc00Gold|r received from " + GetPlayerName(sender))
-        endif
-        if FF_CFG_POOLING_PAIR_LIMIT > 0 and not FFR4Pro and FFP_PairSent[senderId * 16 + targetId] >= FF_CFG_POOLING_PAIR_LIMIT then
-            set udg_autopoolto[senderId] = 0
-            call DisplayTimedTextToPlayer(sender, 0, 0, 5.00, "Pooling limit reached: " + I2S(FF_CFG_POOLING_PAIR_LIMIT) + " gold to this ally. Choose another ally with -pool.")
-        endif
+        call FFP_OpenPoolDialog(sender, true)
     endif
     set sender = null
 endfunction
