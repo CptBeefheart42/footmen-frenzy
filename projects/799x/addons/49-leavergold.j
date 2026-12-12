@@ -1,6 +1,6 @@
-// FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS) — the Leaver Gold bar: a small see-through panel just above the
-// minimap with a gold coin and two short buttons, for a team with a leaver whose base still stands, once pooling is
-// open.
+// FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS) — the Leaver Gold bar: a small see-through panel centred just
+// above the minimap with a gold coin and two short buttons, for a team with a leaver whose base still stands, once
+// pooling is open. Each time the bar appears, the team is told once where it is.
 //
 //   Auto    a switch for the whole team, green when on and gray when off: every second the gold of the team's
 //           leavers goes to the team's active players, in equal shares.
@@ -22,6 +22,7 @@
 globals
     boolean array FF_LG_auto
     boolean array FF_LG_show
+    boolean array FF_LG_shown
     boolean array FF_LG_testLeaver
     trigger FF_LG_clicks = null
     framehandle FF_LG_bar = null
@@ -153,8 +154,8 @@ function FF_LG_Button takes framehandle button, real x, string text returns fram
     return label
 endfunction
 
-// Creates the bar, hidden, on every player's game (frames for one player only desync): a see-through menu panel just
-// above the minimap's left edge, a spot on screen at every window size. A gold coin marks it; Auto and Split are
+// Creates the bar, hidden, on every player's game (frames for one player only desync): a see-through menu panel
+// centred just above the minimap, a spot on screen at every window size. A gold coin marks it; Auto and Split are
 // short buttons next to it.
 function FF_LG_Create takes nothing returns nothing
     local framehandle ui = BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI, 0)
@@ -165,7 +166,7 @@ function FF_LG_Create takes nothing returns nothing
     call BlzLoadTOCFile("MiniFootsUI.toc")
     set FF_LG_bar = BlzCreateFrame("EscMenuControlBackdropTemplate", ui, 0, 0)
     call BlzFrameSetSize(FF_LG_bar, FF_LG_BAR_W, FF_LG_BAR_H)
-    call BlzFrameSetPoint(FF_LG_bar, FRAMEPOINT_BOTTOMLEFT, BlzGetOriginFrame(ORIGIN_FRAME_MINIMAP, 0), FRAMEPOINT_TOPLEFT, 0.0, 0.004)
+    call BlzFrameSetPoint(FF_LG_bar, FRAMEPOINT_BOTTOM, BlzGetOriginFrame(ORIGIN_FRAME_MINIMAP, 0), FRAMEPOINT_TOP, 0.0, 0.004)
     call BlzFrameSetLevel(FF_LG_bar, 20)
     set coin = BlzCreateFrameByType("BACKDROP", "FFLeaverGoldCoin", FF_LG_bar, "", 0)
     call BlzFrameSetPoint(coin, FRAMEPOINT_LEFT, FF_LG_bar, FRAMEPOINT_LEFT, FF_LG_PAD, 0.0)
@@ -199,6 +200,10 @@ function FF_LG_Tick takes nothing returns nothing
                 set pn = pn + 1
             endloop
         endif
+        if FF_LG_show[team] and not FF_LG_shown[team] then
+            call DisplayTimedTextToForce(udg_team[team], 10.0, "|cffffcc00Leaver Gold:|r the |cffffcc00gold coin|r bar above the minimap is ready: |cff00ff00Auto|r or |cffffcc00Split|r.")
+        endif
+        set FF_LG_shown[team] = FF_LG_show[team]
         if FF_LG_show[team] and FF_LG_auto[team] then
             call FF_LG_PayTeam(team)
         endif
