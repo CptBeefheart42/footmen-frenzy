@@ -1,6 +1,7 @@
 # A release: a tag <version> (e.g. 7.10.0-rc1), pushed or created by publishing a release on the forge, builds every map
 # with its release name (projects/<map>/project.json `release`) and publishes them, zipped, as that release of this
-# repository on the CI's own forge, with the release notes (map versions, files, the manifest the next release reads)
+# repository on the CI's own forge, with the release notes (map versions, files, the changelog from the merged pull
+# requests' descriptions, the manifest the next release reads)
 # and the maps' wiki bundles for the league website (Footmen_Frenzy_<version>-wiki.zip). A title and text typed into the
 # release stay. Started by hand (workflow_dispatch) it is a dry run: it builds, zips and prints the notes, and publishes
 # nothing. Runs in the image of Dockerfile, like check.yml; secrets.BLOB_TOKEN reads the binary files and the wiki's
@@ -45,7 +46,10 @@ jobs:
           RELEASE_VERSION: ${{ inputs.version || github.ref_name }}
         run: |
           curl -sSf "$API/releases?limit=50" -H "Authorization: token $TOKEN" -o "$RUNNER_TEMP/releases.json"
-          python3 tools/ff release "$RELEASE_VERSION" --releases "$RUNNER_TEMP/releases.json"
+          curl -sSf "$API/pulls?state=closed&sort=recentupdate&limit=50&page=[1-4]" -H "Authorization: token $TOKEN" \
+            -o "$RUNNER_TEMP/pulls-#1.json"
+          python3 tools/ff release "$RELEASE_VERSION" --releases "$RUNNER_TEMP/releases.json" \
+            --pulls "$RUNNER_TEMP"/pulls-*.json
           cat build/release/notes.md
       - name: Publish
         if: github.event_name == 'push'

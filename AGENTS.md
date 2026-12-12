@@ -68,6 +68,10 @@ On Linux `./ff`, on Windows `ff`. `ff docker check` runs the same checks in a co
   ask which one to do first.
 - **Every new feature and every bug fix comes with a test**: a simulation scenario (`tests/simulation/scenarios/`), a
   unit test (`tests/`), or an e2e check. If something really cannot be tested, say so and why in the pull request.
+- **Changelog lines in pull requests.** The release notes are made from the `## Changelog` section of every merged pull
+  request: one line per change players notice, `- <map>: <area>: <what>: <change>`, e.g.
+  `- 799X: Hero: Tauren Chieftain: Shockwave damage 300 -> 250`. Maps: 799X, Solo, Both. Areas: Hero, Troop, Item,
+  Building, Gold, Mode, UI. Full names and old -> new numbers, no jargon; `- none` when players notice nothing.
 - **Short proof of test runs in pull requests.** When opening or updating a pull request, include short proof of every
   test run you actually executed (the command and its short summary line, e.g. pass/fail/skip counts from `ff check`,
   `ff test sim`, or `ff e2e` — not full logs). Not every contributor has every test setup running (for example the

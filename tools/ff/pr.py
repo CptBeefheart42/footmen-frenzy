@@ -25,6 +25,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import changelog
 from repo import BUILD, ROOT, setting
 
 GITHUB = 'https://github.com/CptBeefheart42/footmen-frenzy'
@@ -157,20 +158,24 @@ def update_contributor_branch(clone: Path, fork_url: str, head_ref: str, old_sha
         raise RuntimeError(f'push to contributor branch {head_ref} failed: {result.stderr.strip()}')
 
 
-def open_gitea_pr(api_base: str, repo_slug: str, number: int, title: str, github_url: str, token: str) -> dict:
-    """Returns the existing open Gitea PR for `pr/<N>`, or creates one."""
+def open_gitea_pr(api_base: str, repo_slug: str, gh_pr: dict, github_url: str, token: str) -> dict:
+    """Returns the existing open Gitea PR for `pr/<N>`, or creates one that keeps the GitHub PR's changelog lines."""
+    number = gh_pr['number']
     pulls = api_json(f'{api_base}/repos/{repo_slug}/pulls?state=open', token=token, scheme='token')
     for existing in pulls:
         if existing.get('head', {}).get('ref') == f'pr/{number}':
             return existing
     body = (f'Imported from {github_url}/pull/{number} (rebased linearly onto `main`).\n\n'
             'Merge with **Fast-Forward Only** once CI is green, then sync the push mirror.')
+    changes = changelog.section(gh_pr.get('body') or '')
+    if changes:
+        body += f'\n\n## Changelog\n\n{changes}'
     return api_json(
         f'{api_base}/repos/{repo_slug}/pulls',
         method='POST',
         token=token,
         scheme='token',
-        data={'title': f'Import GitHub PR #{number}: {title}', 'head': f'pr/{number}', 'base': 'main', 'body': body},
+        data={'title': f'Import GitHub PR #{number}: {gh_pr["title"]}', 'head': f'pr/{number}', 'base': 'main', 'body': body},
     )
 
 
@@ -220,7 +225,7 @@ def land(number: int, merge: bool = False) -> dict:
     forge_remote = git('remote', 'get-url', 'origin', cwd=ROOT).strip()
     git('push', '--quiet', '--force', forge_remote, f'HEAD:refs/heads/pr/{number}', cwd=folder(number))
     api_base, gitea_slug = gitea_target(forge_remote)
-    gitea_pr = open_gitea_pr(api_base, gitea_slug, number, gh_pr['title'], gh_url, gitea_token)
+    gitea_pr = open_gitea_pr(api_base, gitea_slug, gh_pr, gh_url, gitea_token)
 
     merged = False
     if merge:

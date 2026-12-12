@@ -2,6 +2,13 @@
 
 <!-- One change, in plain words: what players will notice. A pull request holds one topic only. -->
 
+## Changelog
+
+<!-- One line per change players notice; the release notes are made from these lines. "- none" if there is none.
+- <map>: <area>: <what>: <change>
+- 799X: Hero: Tauren Chieftain: Shockwave damage 300 -> 250
+Maps: 799X, Solo, Both. Areas: Hero, Troop, Item, Building, Gold, Mode, UI. -->
+
 ## How it was tested
 
 - [ ] `ff check` passes

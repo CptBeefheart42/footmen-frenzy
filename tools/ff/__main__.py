@@ -18,10 +18,11 @@
     ff hotkeys <map>              rewrite the map's hotkey list (projects/<map>/hotkeys.csv) after an intended change
     ff check                      every check a change passes before it is committed
     ff docker check               the same in a container (Linux or WSL with Docker; built locally from Dockerfile)
-    ff release <version> [--releases F]   build every map with its release name (project.json `release`)
+    ff release <version> [--releases F] [--pulls F ...]   build every map with its release name (project.json `release`)
                                   into build/release/ and zip them, with the release notes (notes.md) and the maps' wiki
                                   bundles when the stock pack is available (Footmen_Frenzy_<v>-wiki.zip); --releases: the
-                                  forge's release list, which numbers the maps that carry their own version
+                                  forge's release list, which numbers the maps that carry their own version; --pulls:
+                                  its closed pull requests, whose descriptions make the changelog in the notes
     ff wiki <map>|all             build the map(s) and write their wiki bundles for the league website into build/wiki/
     ff wiki stock-pack <game>     list a new stock pack (the game's data the wiki needs) from a local WC3 2.0.4 install
 """
@@ -40,6 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import blobs  # noqa: E402
+import changelog  # noqa: E402
 import e2e  # noqa: E402
 import hotkeys  # noqa: E402
 import commit_lint  # noqa: E402
@@ -231,7 +233,7 @@ def docker(command: list[str]) -> int:
 RELEASE_NOTES = ROOT / 'docs' / 'release-notes'
 
 
-def release(version: str, releases_file: Path | None = None) -> Path:
+def release(version: str, releases_file: Path | None = None, pull_files: list[Path] | None = None) -> Path:
     """Builds every map with its release name for `version` and zips them into build/release/, with the release
     notes (build/release/notes.md) and, when the stock pack is available, the wiki bundles; returns the zip.
 
@@ -239,11 +241,14 @@ def release(version: str, releases_file: Path | None = None) -> Path:
         version: The release's version, which is also its tag; the version of every map not numbered on its own.
         releases_file: The forge's release list (GET /releases) as JSON, for the previous release's manifest; without
             it, maps numbered on their own start at rebuild 1.
+        pull_files: The forge's closed pull requests (GET /pulls) as JSON, a file per page, for the changelog; without
+            them or the release list, the notes have none.
     """
     if not re.fullmatch(r'[0-9A-Za-z][0-9A-Za-z._-]*', version):
         raise RuntimeError(f'not a version: "{version}" (letters, digits, . _ -)')
-    previous = releases.previous_manifest(json.loads(releases_file.read_text(encoding='utf-8')), version) \
-        if releases_file else {}
+    published = json.loads(releases_file.read_text(encoding='utf-8')) if releases_file else []
+    previous = releases.previous_manifest(published, version)
+    changes = release_changes(version, published, pull_files or [])
     folder = BUILD / 'release'
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
@@ -259,7 +264,7 @@ def release(version: str, releases_file: Path | None = None) -> Path:
             z.write(folder / path.name, path.name)
     print(f'release {version}: ' + ', '.join(p.name for p in built) + f' -> {archive}')
     text_file = RELEASE_NOTES / f'{version}.md'
-    text = text_file.read_text(encoding='utf-8') if text_file.is_file() else ''
+    text = '\n\n'.join([text_file.read_text(encoding='utf-8').strip() if text_file.is_file() else '', changes])
     (folder / 'notes.md').write_text(releases.notes(version, archive.name, released, text), encoding='utf-8')
     pack = wiki.stock_pack()
     if pack is None:
@@ -269,6 +274,15 @@ def release(version: str, releases_file: Path | None = None) -> Path:
         wiki.write_index(entries)
         print(f'wiki -> {wiki.release_zip(entries, folder / f"Footmen_Frenzy_{version}-wiki.zip")}')
     return archive
+
+
+def release_changes(version: str, published: list[dict], pull_files: list[Path]) -> str:
+    """The changelog of a release from its pull requests; prints the lines it leaves out."""
+    pulls = [pull for path in pull_files for pull in json.loads(path.read_text(encoding='utf-8'))]
+    text, left_out = changelog.changelog(pulls, published, version)
+    for line in left_out:
+        print(f'not in the changelog (no "{changelog.PATTERN}"): {line}')
+    return text
 
 
 def release_map(proj, version: str, previous: dict) -> releases.ReleasedMap:
@@ -365,6 +379,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('version')
     p.add_argument('--releases', type=Path, help="the forge's release list (GET /releases) as JSON, for the previous "
                                                  "release's map versions")
+    p.add_argument('--pulls', type=Path, nargs='+', help="the forge's closed pull requests (GET /pulls) as JSON, for the "
+                                                         "changelog")
     p = commands.add_parser('docker', help='run an ff command in a container built from Dockerfile')
     p.add_argument('rest', nargs=argparse.REMAINDER, help='the ff command, e.g. check')
     p = commands.add_parser('test', help='run a test suite')
@@ -433,7 +449,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == 'wiki':
             return wiki_command(args)
         if args.command == 'release':
-            release(args.version, args.releases)
+            release(args.version, args.releases, args.pulls)
             return 0
         proj = project(args.map)
         built = build(proj, args.name or f'{proj.name}-dev.w3x')

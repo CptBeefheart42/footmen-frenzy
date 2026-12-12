@@ -32,10 +32,16 @@ the maps below the text typed into the release. A tag with `-rc` is a prerelease
 (lobby name, loading title, the line added to the Credits quest, the author the release gate checks) is the `release`
 block of its `project.json`. Solo is numbered on its own, `<base>-<rebuild>` (`own_version`, e.g. 1.8-3): the rebuild
 counts up only when the Solo map changed since the previous release, which the manifest in that release's notes says.
-The text in `docs/release-notes/<tag>.md`, when it exists, goes into the notes. The public GitHub mirror gets a release
-with the same zips and notes, without the title and text typed on the forge. Running the workflow by hand is a dry
-run: it builds and prints the notes and publishes nothing. `ff release <version>` builds the same into `build/release/`
-locally.
+The text in `docs/release-notes/<tag>.md`, when it exists, goes into the notes.
+
+The notes' changelog comes from the pull requests merged since the previous release: the lines under `## Changelog` in
+their descriptions (`- <map>: <area>: <what>: <change>`, see `AGENTS.md`), or the title when that section is missing and
+the title starts with a map. A candidate (`-rc`) lists what is new since the release before it; a full release lists
+everything since the previous full release. The build's log names the lines it left out.
+
+The public GitHub mirror gets a release with the same zips and notes, without the title and text typed on the forge.
+Running the workflow by hand is a dry run: it builds and prints the notes and publishes nothing. `ff release <version>`
+builds the same into `build/release/` locally.
 
 ## Wiki
 

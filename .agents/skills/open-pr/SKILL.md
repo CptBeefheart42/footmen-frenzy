@@ -18,9 +18,9 @@ description: Open a pull request for the current branch on GitHub (from the pers
    counts from `ff check`, `ff test sim`, or `ff e2e`), never a full log dump. If a test setup is not available in this
    environment (for example the real-client e2e harness or Warcraft III), note briefly what was not run and why.
 4. **Ask before sending.** Show the person the title and body (template: `.github/pull_request_template.md`: what
-   changes in the game, how it was tested including the short test-run proof or unavailable-setup note, whether it was
-   played, which AI tool helped) and the branch name. Push and
-   open only after a clear yes: `git push -u origin <branch>` — never push directly to
+   changes in the game, the `## Changelog` lines the release notes are made from (pattern in `AGENTS.md`), how it was
+   tested including the short test-run proof or unavailable-setup note, whether it was played, which AI tool helped)
+   and the branch name. Push and open only after a clear yes: `git push -u origin <branch>` — never push directly to
    `CptBeefheart42/footmen-frenzy` (it is a push mirror that prunes unmirrored branches; contributors push to their fork
    `origin` and maintainers push to the maintainers' forge `origin`, which mirrors the branch to GitHub). Then
    `gh pr create --repo CptBeefheart42/footmen-frenzy --base <main|dev> --draft --fill-first` with that body.
