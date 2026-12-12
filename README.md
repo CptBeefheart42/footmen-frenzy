@@ -25,14 +25,16 @@ set `maps_folder` in `ff.local.json` (a local settings file Git ignores).
 
 ## Releases
 
-A tag `v<version>` (e.g. `v7.9.9X-rc1`) releases both maps on the forge (`.github/workflows/release.yml`): one zip
-`Footmen_Frenzy_<version>.zip` with `Reforged_Footmen_Frenzy_v<version>.w3x` and `Footmen_Frenzy_Solo_v<solo>.w3x`, the
-wiki zip, and notes with a table of the maps. A tag with `-rc` is a prerelease. How each map is named and stamped (lobby
-name, loading title, the line added to the Credits quest, the author the release gate checks) is the `release` block of
-its `project.json`. Solo is numbered on its own, `<base>-<rebuild>` (`own_version`, e.g. 1.8-3): the rebuild counts up
-only when the Solo map changed since the previous release, which the manifest in that release's notes says. The text in
-`docs/release-notes/<tag>.md`, when it exists, goes into the notes. Running the workflow by hand is a dry run: it builds
-and prints the notes and publishes nothing. `ff release <version>` builds the same into `build/release/` locally.
+Publishing a release with the tag `<version>` (e.g. `7.10.0-rc1`, no leading `v`) on the forge, or pushing that tag,
+releases both maps (`.github/workflows/release.yml`): one zip `Footmen_Frenzy_<version>.zip` with
+`Reforged_Footmen_Frenzy_v<version>.w3x` and `Footmen_Frenzy_Solo_v<solo>.w3x`, the wiki zip, and notes with a table of
+the maps below the text typed into the release. A tag with `-rc` is a prerelease. How each map is named and stamped
+(lobby name, loading title, the line added to the Credits quest, the author the release gate checks) is the `release`
+block of its `project.json`. Solo is numbered on its own, `<base>-<rebuild>` (`own_version`, e.g. 1.8-3): the rebuild
+counts up only when the Solo map changed since the previous release, which the manifest in that release's notes says.
+The text in `docs/release-notes/<tag>.md`, when it exists, goes into the notes. Running the workflow by hand is a dry
+run: it builds and prints the notes and publishes nothing. `ff release <version>` builds the same into `build/release/`
+locally.
 
 ## Wiki
 

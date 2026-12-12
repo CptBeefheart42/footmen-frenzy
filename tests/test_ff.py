@@ -141,17 +141,17 @@ class ReleaseTest(unittest.TestCase):
                                              '|cffffcc00Reforged|r Footmen 7.9.9X-rc1', 'RJE'),
                 'solo': releases.ReleasedMap('1.8-1', 'Footmen_Frenzy_Solo_v1.8-1.w3x', 'Footmen Frenzy Solo v1.8-1',
                                              'RJE', 'fpv1:ab')}
-        body = releases.notes('v7.9.9X-rc1', 'Footmen_Frenzy_7.9.9X-rc1.zip', maps, 'New heroes.\n')
+        body = releases.notes('7.9.9X-rc1', 'Footmen_Frenzy_7.9.9X-rc1.zip', maps, 'New heroes.\n')
         self.assertIn('| Reforged Footmen 7.9.9X-rc1 | 7.9.9X-rc1 | Reforged_Footmen_Frenzy_v7.9.9X-rc1.w3x | RJE |', body)
         self.assertIn('New heroes.', body)
-        listed = [{'tag_name': 'v7.9.9X-rc2', 'created_at': '2026-11-23T10:00:00Z', 'body': 'a rerun, no manifest'},
-                  {'tag_name': 'v7.9.9X-rc1', 'created_at': '2026-11-22T10:00:00Z', 'body': body},
-                  {'tag_name': 'v7.9.9X-rc0', 'created_at': '2026-11-21T10:00:00Z', 'draft': True, 'body': body}]
-        previous = releases.previous_manifest(listed, 'v7.9.9X-rc2')
+        listed = [{'tag_name': '7.9.9X-rc2', 'created_at': '2026-11-23T10:00:00Z', 'body': 'a rerun, no manifest'},
+                  {'tag_name': '7.9.9X-rc1', 'created_at': '2026-11-22T10:00:00Z', 'body': body},
+                  {'tag_name': '7.9.9X-rc0', 'created_at': '2026-11-21T10:00:00Z', 'draft': True, 'body': body}]
+        previous = releases.previous_manifest(listed, '7.9.9X-rc2')
         self.assertEqual(previous['maps']['solo'], {'version': '1.8-1', 'file': 'Footmen_Frenzy_Solo_v1.8-1.w3x',
                                                     'title': 'Footmen Frenzy Solo v1.8-1', 'author': 'RJE',
                                                     'fingerprint': 'fpv1:ab'})
-        self.assertEqual(releases.previous_manifest(listed, 'v7.9.9X-rc1'), {})
+        self.assertEqual(releases.previous_manifest(listed, '7.9.9X-rc1'), {})
 
     def test_release_builds_check_every_addon_entry_point(self):
         solo = projects()['solo']
