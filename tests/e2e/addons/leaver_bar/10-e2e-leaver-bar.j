@@ -8,7 +8,7 @@
 
 // Where the runner clicks Split: fractions of the 4:3 UI area, from the left and from the top.
 function FF_E2E_LbSplitTap takes nothing returns string
-    return "0.113 0.724"
+    return "0.150 0.732"
 endfunction
 
 function FF_E2E_LbGold takes nothing returns nothing
