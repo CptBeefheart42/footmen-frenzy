@@ -16,7 +16,7 @@ FF_SIM_VERBOSE=1 tests/simulation/run.sh bin/simulation tests/simulation/scenari
 ```
 
 Both maps start in well under a second, and the whole suite takes a few seconds. CI
-(`.gitea/workflows/test.yml`) runs it on every push.
+(`.github/workflows/check.yml`) runs it on every pull request and on `main` and `dev`.
 
 ## Words used here
 

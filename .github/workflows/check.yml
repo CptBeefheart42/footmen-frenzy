@@ -1,11 +1,12 @@
-# ff check on every push, inside the image of Dockerfile (image.yml keeps it in the CI's registry). The contract with
-# the bot's parser runs against an efl-bot checkout when the CI names one (vars.EFL_BOT_REPO at vars.EFL_BOT_REF, read
-# with secrets.EFL_BOT_TOKEN); without one it is skipped and says so. Binary files come from this repository's
-# release `blobs` on the CI's forge, read with secrets.BLOB_TOKEN (the job's own token can't read release files).
+# ff check on every pull request and on main and dev, inside the image of Dockerfile (image.yml keeps it in the CI's
+# registry). The contract with the bot's parser runs against an efl-bot checkout when the CI names one
+# (vars.EFL_BOT_REPO at vars.EFL_BOT_REF, read with secrets.EFL_BOT_TOKEN); without one it is skipped and says so.
+# Binary files come from this repository's release `blobs` on the CI's forge, read with secrets.BLOB_TOKEN (the job's
+# own token can't read release files).
 name: check
 on:
   push:
-    branches: ["**"]
+    branches: [main, dev]  # a work branch is checked by its pull request, or by hand
   pull_request:
   workflow_dispatch:
 

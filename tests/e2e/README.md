@@ -3,7 +3,7 @@
 What only the engine and the bot's own code can show: the numbers the score screen fills in, damage, deaths,
 true-sight detection, chat commands typed into the game, the files the bot reads (names, row lengths, the kill log),
 and what the bot's parser and the league make of them. Manual, before a release, on the machine with the test client
-(`~/wc3-test`). The simulation tests (`tests/simulation`) cover what the map *script* decides, on every push.
+(`~/wc3-test`). The simulation tests (`tests/simulation`) cover what the map *script* decides, on every pull request.
 
 ```
 ff e2e suite                    # everything (~100 min): the probe + every scenario (tools/ff/e2e.py SUITE), each
