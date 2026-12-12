@@ -6360,6 +6360,7 @@ function CreateBuildingsForPlayer5 takes nothing returns nothing
     set u=BlzCreateUnitWithSkin(p, 'hwtw', 3008.0, 1472.0, 270.000, 'hwtw')
     set u=BlzCreateUnitWithSkin(p, 'n003', 3264.0, 2496.0, 270.000, 'n003')
     call SetUnitColor(u, ConvertPlayerColor(12))
+    set u=BlzCreateUnitWithSkin(p, 'h01G', - 2367.4, - 63.2, 270.000, 'h01G')
 endfunction
 
 function CreateBuildingsForPlayer6 takes nothing returns nothing
@@ -6424,6 +6425,8 @@ function CreateBuildingsForPlayer9 takes nothing returns nothing
     set u=BlzCreateUnitWithSkin(p, 'h01G', - 3008.0, - 576.0, 270.000, 'h01G')
     set gg_unit_hwtw_0131=BlzCreateUnitWithSkin(p, 'hwtw', - 2240.0, - 3264.0, 270.000, 'hwtw')
     set gg_unit_hwtw_0132=BlzCreateUnitWithSkin(p, 'hwtw', - 3008.0, - 2496.0, 270.000, 'hwtw')
+    set u=BlzCreateUnitWithSkin(p, 'n003', - 3264.0, - 3008.0, 230.962, 'n003')
+    call SetUnitColor(u, ConvertPlayerColor(12))
 endfunction
 
 function CreateUnitsForPlayer9 takes nothing returns nothing
@@ -6446,6 +6449,8 @@ function CreateBuildingsForPlayer10 takes nothing returns nothing
     set u=BlzCreateUnitWithSkin(p, 'h01G', - 3008.0, - 448.0, 270.000, 'h01G')
     set u=BlzCreateUnitWithSkin(p, 'hwtw', - 3008.0, - 1984.0, 270.000, 'hwtw')
     set u=BlzCreateUnitWithSkin(p, 'hwtw', - 3008.0, - 1472.0, 270.000, 'hwtw')
+    set u=BlzCreateUnitWithSkin(p, 'n003', - 3264.0, - 3008.0, 230.962, 'n003')
+    call SetUnitColor(u, ConvertPlayerColor(12))
 endfunction
 
 function CreateBuildingsForPlayer11 takes nothing returns nothing
@@ -6458,6 +6463,8 @@ function CreateBuildingsForPlayer11 takes nothing returns nothing
     set u=BlzCreateUnitWithSkin(p, 'h01G', - 2880.0, - 576.0, 270.000, 'h01G')
     set u=BlzCreateUnitWithSkin(p, 'hwtw', - 1216.0, - 3264.0, 270.000, 'hwtw')
     set u=BlzCreateUnitWithSkin(p, 'hwtw', - 1728.0, - 3264.0, 270.000, 'hwtw')
+    set u=BlzCreateUnitWithSkin(p, 'n003', - 3264.0, - 3008.0, 230.962, 'n003')
+    call SetUnitColor(u, ConvertPlayerColor(12))
 endfunction
 
 function CreateNeutralPassiveBuildings takes nothing returns nothing
@@ -6531,6 +6538,7 @@ function CreateNeutralPassiveBuildings takes nothing returns nothing
     set u=BlzCreateUnitWithSkin(p, 'n045', 3276.3, 2647.5, 156.679, 'n045')
     set u=BlzCreateUnitWithSkin(p, 'n046', 3277.5, - 3003.5, 225.963, 'n046')
     set u=BlzCreateUnitWithSkin(p, 'n045', 2886.4, - 3509.8, 58.480, 'n045')
+    set u=BlzCreateUnitWithSkin(p, 'n045', - 3262.4, - 3117.6, 324.222, 'n045')
     set u=BlzCreateUnitWithSkin(p, 'n046', - 2746.2, - 3504.1, 130.586, 'n046')
 endfunction
 
