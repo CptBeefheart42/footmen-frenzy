@@ -1114,7 +1114,9 @@ def check_hero_taverns(run, bot):
         reach = f"wisp {wisp.get('hero')} from the Hero Tavern, {wisp.get('carry')} from the Carry Tavern"
         run.eq(f"seat {seat} buys in its Hero and its Carry Tavern ({reach})", [buy.get("hero"), buy.get("carry")],
                ["1", "1"])
-        run.check(f"seat {seat} has a hero", pick.get("hero") not in (None, "", "0"), str(pick))
+        order = run.one(f"order{seat}")
+        run.eq(f"seat {seat} gets the hero it ordered", [order.get("taken"), pick.get("has"), pick.get("hero")],
+               ["1", "1", order.get("id")])
         run.eq(f"seat {seat} has a Carry" if seat % 3 == 2 else f"seat {seat} has no Carry", pick.get("carry"),
                "1" if seat % 3 == 2 else "0")
     control = run.one("control")

@@ -55,7 +55,7 @@ function FF_E2E_HtFinish takes nothing returns nothing
     local integer seat = 1
     loop
         exitwhen seat > 12
-        call FF_E2E_Row("pick" + I2S(seat) + ",hero=" + FF_us_Id2S(GetUnitTypeId(udg_herO[seat])) + ",carry=" + FF_E2E_Bool(udg_herO[seat] != null and HeroPick_IsCarry(GetUnitTypeId(udg_herO[seat]))))
+        call FF_E2E_Row("pick" + I2S(seat) + ",has=" + FF_E2E_Bool(udg_herO[seat] != null) + ",hero=" + FF_us_Id2S(GetUnitTypeId(udg_herO[seat])) + ",carry=" + FF_E2E_Bool(udg_herO[seat] != null and HeroPick_IsCarry(GetUnitTypeId(udg_herO[seat]))))
         set seat = seat + 1
     endloop
     call FF_E2E_Done()
@@ -76,10 +76,13 @@ function FF_E2E_HtHeroFor takes integer team, boolean carry returns integer
     return 0
 endfunction
 
-// Seat `FF_E2E_htStep` buys its hero, one seat each half second.
+// Seat `FF_E2E_htStep` buys its hero, one seat each half second. One row per order: what was ordered, and whether the
+// tavern took the order.
 function FF_E2E_HtBuyHero takes nothing returns nothing
     local integer team
+    local integer id
     local boolean carry
+    local unit shop
     set FF_E2E_htStep = FF_E2E_htStep + 1
     if FF_E2E_htStep > 12 then
         call FF_E2E_After(2.0, function FF_E2E_HtFinish)
@@ -87,18 +90,35 @@ function FF_E2E_HtBuyHero takes nothing returns nothing
     endif
     set team = udg_teamnumber[FF_E2E_htStep]
     set carry = ModuloInteger(FF_E2E_htStep, 3) == 2
+    set id = FF_E2E_HtHeroFor(team, carry)
     if carry then
-        call IssueNeutralImmediateOrderById(Player(FF_E2E_htStep - 1), Tavern_CarryShop[team], FF_E2E_HtHeroFor(team, true))
+        set shop = Tavern_CarryShop[team]
     else
-        call IssueNeutralImmediateOrderById(Player(FF_E2E_htStep - 1), Tavern_HeroShop[team], FF_E2E_HtHeroFor(team, false))
+        set shop = Tavern_HeroShop[team]
     endif
+    call FF_E2E_Row("order" + I2S(FF_E2E_htStep) + ",id=" + FF_us_Id2S(id) + ",category=" + I2S(HeroPick_Category(id)) + ",taken=" + FF_E2E_Bool(IssueNeutralImmediateOrderById(Player(FF_E2E_htStep - 1), shop, id)))
     call FF_E2E_After(0.5, function FF_E2E_HtBuyHero)
+    set shop = null
+endfunction
+
+// Takes the goods off every tavern's shelf and puts the heroes back on it: the goods lie on a hero's button, and a
+// tavern refuses to sell a hero whose button they took.
+function FF_E2E_HtClearShelves takes nothing returns nothing
+    local integer team = 1
+    loop
+        exitwhen team > 4
+        call RemoveUnitFromStock(Tavern_HeroShop[team], FF_E2E_HT_GOODS)
+        call RemoveUnitFromStock(Tavern_CarryShop[team], FF_E2E_HT_GOODS)
+        set team = team + 1
+    endloop
+    call Tavern_RestockAll()
 endfunction
 
 function FF_E2E_HtControl takes nothing returns nothing
     call FF_E2E_Row("control,hero=" + FF_E2E_Bool(FF_E2E_htSold[8]) + ",carry=" + FF_E2E_Bool(FF_E2E_htSold[9]))
+    call FF_E2E_HtClearShelves()
     set FF_E2E_htStep = 0
-    call FF_E2E_HtBuyHero()
+    call FF_E2E_After(0.5, function FF_E2E_HtBuyHero)
 endfunction
 
 function FF_E2E_HtOrderAbroad takes nothing returns nothing
