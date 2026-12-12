@@ -117,6 +117,7 @@ function Rad2Deg(r) return r * 180 / math.pi end
 -- deterministic random numbers: every scenario starts from the same seed
 local rng = 12345
 local function rnd() rng = (rng * 1103515245 + 12345) & 0x7fffffff; return rng end
-function GetRandomInt(a, b) if b < a then a, b = b, a end return a + rnd() % (b - a + 1) end
+-- scaled from the high bits: the low bits of this generator repeat with a short period (the lowest one alternates)
+function GetRandomInt(a, b) if b < a then a, b = b, a end return a + (rnd() * (b - a + 1)) // 0x80000000 end
 function GetRandomReal(a, b) return a + (rnd() / 0x7fffffff) * (b - a) end
 function SetRandomSeed(s) rng = s & 0x7fffffff end
