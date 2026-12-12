@@ -99,27 +99,22 @@ def pushed_identities(revisions: list[str]) -> list[str]:
 
 
 def committer_findings(revisions: list[str]) -> list[str]:
-    """Returns one line per commit whose committer has no GitHub no-reply address, without repeating that identity.
+    """Returns one line per commit whose committer doesn't use a GitHub no-reply address.
 
     Args:
         revisions: What `git log` selects the commits with (e.g. `origin/main..HEAD`).
     """
-    out = subprocess.run(['git', 'log', '--format=%h%x09%cn <%ce>%x09%s', *revisions], cwd=ROOT,
+    out = subprocess.run(['git', 'log', '--format=%h%x09<%ce>%x09%s', *revisions], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout
     commits = [line.split('\t', 2) for line in out.splitlines()]
-    return [f'{sha} {subject}' for sha, committer, subject in commits if not NOREPLY.search(committer)]
+    return [f'{sha} {address} {subject}' for sha, address, subject in commits if not NOREPLY.search(address)]
 
 
 def main(revisions: list[str]) -> int:
-    """Checks the committers of `revisions`; returns 1 when one has another address."""
+    """Checks the committers of `revisions`; returns 1 when one uses another address."""
     found = committer_findings(revisions)
-    if found:
-        print('commits whose committer has no GitHub no-reply address:\n' + '\n'.join(found) +
-              '\nThe forge puts the signed-in account there when a branch is updated or rebased on its website.\n'
-              'Commit them again with your no-reply identity (git rebase --force-rebase <base>) and push.')
-        return 1
-    print('every committer has a GitHub no-reply address')
-    return 0
+    print('\n'.join(['commit lint: not a GitHub no-reply address (user.email):', *found]) if found else 'commit lint: ok')
+    return 1 if found else 0
 
 
 if __name__ == '__main__':

@@ -1,7 +1,5 @@
-# Every commit of a pull request has a committer with a GitHub no-reply address. Commits are public on the GitHub mirror
-# as soon as they are merged, and the forge's website commits as the signed-in account when it updates or rebases a
-# branch, which no git hook sees. The branch protection of main and dev requires this job. Runs in the image of
-# Dockerfile.
+# Commit lint on a pull request: its commits use a GitHub no-reply address. Runs in the image of Dockerfile, like
+# check.yml.
 name: committers
 on:
   pull_request:
