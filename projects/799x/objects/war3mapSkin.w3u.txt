@@ -7156,3 +7156,19 @@ umdl string = "buildings\\human\\AltarofKings\\AltarofKings.mdl" # Model File
 usca real = 0.85                        # Scaling Value
 uico string = "ReplaceableTextures\\CommandButtons\\BTNAltarOfKings.blp" # Icon - Game Interface
 unam string = "Carry Altar"             # Name
+
+[nTDC : ntav]
+uubs string = ""
+ussc real = 2.5                         # Selection Scale
+ushb string = ""                        # Shadow Texture (Building)
+uabs string = ""                        # Normal Skin
+umdl string = "buildings\\other\\PowerGenerator\\PowerGenerator.mdl" # Model File
+usca real = 0.6                         # Scaling Value
+
+[nTDP : ntav]
+uubs string = ""
+ussc real = 2.5                         # Selection Scale
+ushb string = ""                        # Shadow Texture (Building)
+uabs string = ""                        # Normal Skin
+umdl string = "buildings\\other\\PowerGenerator\\PowerGenerator.mdl" # Model File
+usca real = 0.6                         # Scaling Value

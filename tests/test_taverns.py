@@ -147,5 +147,22 @@ class TavernReachTest(unittest.TestCase):
         self.assertEqual(self.activation_radius(abilities, 'A05T'), self.REACH)
 
 
+class TavernLookTest(unittest.TestCase):
+    """The Hero and the Carry Tavern look like 7.9.9W-rc6's Single Draft tavern."""
+
+    LOOK = {'umdl': r'buildings\other\PowerGenerator\PowerGenerator.mdl', 'usca': 0.6, 'ussc': 2.5,
+            'uubs': '', 'ushb': '', 'uabs': ''}
+
+    def setUp(self):
+        proj = project('799x')
+        self.units = hotkeys.merged(proj, 'w3u', hotkeys.read_strings(proj.folder / 'src' / 'war3map.wts'))
+
+    def test_both_taverns_have_the_rc6_look(self):
+        for code in ('nTDP', 'nTDC'):
+            for field, value in self.LOOK.items():
+                with self.subTest(tavern=code, field=field):
+                    self.assertEqual(type(value)(self.units[code][field]), value)
+
+
 if __name__ == '__main__':
     unittest.main()
