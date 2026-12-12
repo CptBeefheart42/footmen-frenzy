@@ -28,7 +28,7 @@ A third, small part (`PickRecord_*`) writes every team's pool and picks into the
 | All Random gives every player a random hero through the core; `-repick` there gives a new random hero. | `Trig_Start_AR_Actions`, the repick command |
 | A computer without a hero at the mass start, on a team with no human who could pick for it, gets a random hero its team may take (no Random Hero use spent). Nobody else is ever given a hero they did not pick. | `HeroPick_GiveComputerHeroes` |
 | Single Draft: a team picks only from its own pool, each hero once per team. All Pick and All Random: any hero in play. | `HeroPick_HeroRefusal` |
-| At most one Transmute hero (category 11) and one Carry hero (categories 12-18) per team, on every path. | `HeroPick_HeroRefusal`, `HeroPick_KindLimit` |
+| At most one Support hero (category 5), one Transmute hero (category 11) and one Carry hero (categories 12-18) per team, on every path: own pick, Random Hero, ally pick, All Pick, All Random, computers. Only registered heroes (`udg_herO`) count; a debug-mode extra hero is checked against them like any pick but does not count itself. The admin's `-hero` gives the hero it names without the rules. | `HeroPick_HeroRefusal`, `HeroPick_KindOf`, `HeroPick_KindLimit` |
 | Random Hero is part of Public games only, not of Pro or Private games. Its taverns do not stock it there. | `FF_IsPublicGame`, `HeroPick_RandomRefusal` |
 | Random Hero draws from the team's pool (Single Draft) and only a hero the team may still take. A team shares 3 Random Hero uses. A Random Hero that finds nothing left is refused and keeps the use. | `HeroPick_Draw`, `HeroPick_RandomRefusal` |
 | Food and the hero limit never stop a tavern click. A hero costs 5 food, every player has 10 (room for one more click) and no hero limit, so every refusal comes from the core, with its reason. | `HeroPick_FOOD_CAP`, the map's player setup |
@@ -80,7 +80,7 @@ gets no activity from it. Selecting a tavern (a neutral unit) is no activity.
 | Category | Group | Team limit |
 |---|---|---|
 | 1-4 | Lead | none |
-| 5 | Support | none |
+| 5 | Support | 1 per team |
 | 6-7 | Hero Killer | none |
 | 8-9 | Caster | none |
 | 10 | Summoner | none |
@@ -88,9 +88,11 @@ gets no activity from it. Selecting a tavern (a neutral unit) is no activity.
 | 12-18 | Carry | 1 per team |
 | 0 | not in play this game (No Transmute mode sets 11 to 0; Single Draft sits out one of H04U and O01L) | - |
 
-The limits and the category groups are the constants `HeroPick_MAX_TRANSMUTES`, `HeroPick_MAX_CARRIES`,
-`HeroPick_RANDOM_USES`, `HeroPick_TRANSMUTE_CATEGORY`, `HeroPick_CARRY_FIRST_CATEGORY` and
-`HeroPick_CARRY_LAST_CATEGORY` at the top of the script.
+The limits and the category groups are the constants `HeroPick_MAX_SUPPORTS`, `HeroPick_MAX_TRANSMUTES`,
+`HeroPick_MAX_CARRIES`, `HeroPick_RANDOM_USES`, `HeroPick_SUPPORT_CATEGORY`, `HeroPick_TRANSMUTE_CATEGORY`,
+`HeroPick_CARRY_FIRST_CATEGORY` and `HeroPick_CARRY_LAST_CATEGORY` at the top of the script, with the kinds
+`HeroPick_KIND_SUPPORT`, `HeroPick_KIND_TRANSMUTE` and `HeroPick_KIND_CARRY`. Single Draft deals one Support per team
+pool, so there the limit matters when a pool holds more (Mirror mode).
 
 ### Known issue: tooltips that name another category
 
@@ -139,12 +141,13 @@ the bodies of those functions and nothing else.
 | Taverns on their RC6 spots, wisp reach, another team's tavern refused, the sold hero set down 300 away or after the sale | `799x_taverns_team_pool.lua` |
 | Carry and Transmute limits through the taverns, ally pick for a computer teammate, a team of computers, no food change | `799x_hero_pick_rules.lua` |
 | All Pick: the limits hold, refusals are explained | `799x_hero_pick_rules_ap.lua` |
+| One Support per team: own pick, ally pick, Random Hero (never a second Support; refused without spending a use when only Supports are left), a computer team, debug mode | `799x_support_limit.lua` |
 | Random Hero from the team pool, never a second Carry, refused without spending a use, 3 shared uses | `799x_random_hero_team_pool.lua` |
 | No Random Hero in Pro and Private | `799x_mode_pro.lua`, `799x_mode_priv_sd.lua` |
 | Ally pick before and after the mass, the which-teammate dialog and Cancel, leavers | `799x_ally_hero_pick.lua`, `799x-pertav_ally_hero_pick.lua` |
 | A teammate's pick is no AFK activity, an own late pick is | `799x_afk_selection.lua` |
 | A second hero refused (also while the first one is dead), debug-mode extra hero | `one_hero.lua` |
-| All Random gives every player their own hero at their base, `-repick` a new one | `799x_mode_pub_ar.lua` |
+| All Random gives every player their own hero at their base, `-repick` a new one, the team limits hold | `799x_mode_pub_ar.lua` |
 | Debug mode: an extra hero only when no teammate needs one | `799x_debug_hero_pick.lua` |
 | Mirror pools | `799x_mirror_pools.lua` |
 | Fair pools | `799x_hero_pool_fair.lua` |

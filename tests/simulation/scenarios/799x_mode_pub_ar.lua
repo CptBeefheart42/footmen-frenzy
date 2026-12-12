@@ -25,6 +25,13 @@ T.check("every player's hero is registered at their base, and no two players sha
         T.ok(hero and math.abs(GetUnitX(hero) - GetStartLocationX(start)) < 1, "slot " .. slot .. "'s hero at its base")
     end
 end)
+T.check("All Random keeps the team limits: at most one Support, Transmute and Carry hero per team", function()
+    for team = 1, 4 do
+        for _, kind in ipairs({ HeroPick_KIND_SUPPORT, HeroPick_KIND_TRANSMUTE, HeroPick_KIND_CARRY }) do
+            T.ok(HeroPick_TeamKindCount(team, kind) <= HeroPick_KindLimit(kind), "team " .. team .. ", kind " .. kind)
+        end
+    end
+end)
 local before = udg_herO[1]
 T.chat(1, "-repick")
 T.advance(1)

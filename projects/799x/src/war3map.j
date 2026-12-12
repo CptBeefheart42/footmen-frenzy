@@ -11,14 +11,17 @@ globals
     timer HeroPick_ArrivalTimer = CreateTimer()
     constant integer HeroPick_RANDOM = 0
     constant integer HeroPick_RANDOM_USES = 3
+    constant integer HeroPick_SUPPORT_CATEGORY = 5
     constant integer HeroPick_TRANSMUTE_CATEGORY = 11
     constant integer HeroPick_CARRY_FIRST_CATEGORY = 12
     constant integer HeroPick_CARRY_LAST_CATEGORY = 18
     constant integer HeroPick_MAX_TRANSMUTES = 1
     constant integer HeroPick_MAX_CARRIES = 1
+    constant integer HeroPick_MAX_SUPPORTS = 1
     constant integer HeroPick_KIND_NONE = 0
     constant integer HeroPick_KIND_TRANSMUTE = 1
     constant integer HeroPick_KIND_CARRY = 2
+    constant integer HeroPick_KIND_SUPPORT = 3
     constant integer HeroPick_POOL_SPAN = 256
     // Every player's food: a hero costs 5, and room for a second one lets a player who has a hero still click a tavern.
     constant integer HeroPick_FOOD_CAP = 10
@@ -24574,13 +24577,16 @@ endfunction
 
 // ---- Rules ----------------------------------------------------------------------------------------------------------
 
-// Which team limit hero `id` falls under: HeroPick_KIND_CARRY, HeroPick_KIND_TRANSMUTE or HeroPick_KIND_NONE.
+// Which team limit hero `id` falls under: HeroPick_KIND_CARRY, HeroPick_KIND_TRANSMUTE, HeroPick_KIND_SUPPORT or
+// HeroPick_KIND_NONE.
 function HeroPick_KindOf takes integer id returns integer
     local integer category = HeroPick_Category(id)
     if category >= HeroPick_CARRY_FIRST_CATEGORY and category <= HeroPick_CARRY_LAST_CATEGORY then
         return HeroPick_KIND_CARRY
     elseif category == HeroPick_TRANSMUTE_CATEGORY then
         return HeroPick_KIND_TRANSMUTE
+    elseif category == HeroPick_SUPPORT_CATEGORY then
+        return HeroPick_KIND_SUPPORT
     endif
     return HeroPick_KIND_NONE
 endfunction
@@ -24596,8 +24602,20 @@ function HeroPick_KindLimit takes integer kind returns integer
         return HeroPick_MAX_CARRIES
     elseif kind == HeroPick_KIND_TRANSMUTE then
         return HeroPick_MAX_TRANSMUTES
+    elseif kind == HeroPick_KIND_SUPPORT then
+        return HeroPick_MAX_SUPPORTS
     endif
     return HeroPick_RosterSize()
+endfunction
+
+// The name players read for limited kind `kind`.
+function HeroPick_KindName takes integer kind returns string
+    if kind == HeroPick_KIND_CARRY then
+        return "Carry"
+    elseif kind == HeroPick_KIND_TRANSMUTE then
+        return "Transmute"
+    endif
+    return "Support"
 endfunction
 
 // The team of player `pn` (1-4), or 0 for a slot outside the four teams.
@@ -24761,7 +24779,8 @@ function HeroPick_DealPools takes nothing returns nothing
 endfunction
 
 // Why team `team` may not pick hero `id` now; "" when it may. The hero must be in play; in Single Draft in the team's
-// pool and not the hero of a teammate; and a Carry or Transmute hero only while the team has fewer than its limit.
+// pool and not the hero of a teammate; and a Carry, Transmute or Support hero only while the team has fewer than its
+// limit.
 function HeroPick_HeroRefusal takes integer team, integer id returns string
     local integer kind = HeroPick_KindOf(id)
     if not HeroPick_InPlay(id) then
@@ -24771,10 +24790,7 @@ function HeroPick_HeroRefusal takes integer team, integer id returns string
     elseif HeroPick_PoolRules() and HeroPick_TeamHas(team, id) then
         return "your team has already picked this hero."
     elseif HeroPick_TeamKindCount(team, kind) >= HeroPick_KindLimit(kind) then
-        if kind == HeroPick_KIND_CARRY then
-            return "your team already has its Carry hero (" + I2S(HeroPick_MAX_CARRIES) + " per team)."
-        endif
-        return "your team already has its Transmute hero (" + I2S(HeroPick_MAX_TRANSMUTES) + " per team)."
+        return "your team already has its " + HeroPick_KindName(kind) + " hero (" + I2S(HeroPick_KindLimit(kind)) + " per team)."
     endif
     return ""
 endfunction
