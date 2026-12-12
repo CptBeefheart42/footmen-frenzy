@@ -337,6 +337,19 @@ function T.clickFrame(slot, frame)
     end)
 end
 
+--- Whether player `slot` has the point x, y in sight through a running fog modifier of state VISIBLE.
+function T.sees(slot, x, y)
+    local p = P(slot - 1)
+    for _, f in ipairs(W.fogs) do
+        local r = f.rect
+        if f.on and f.player == p and f.state == FOG_OF_WAR_VISIBLE and r
+            and x >= r.minx and x <= r.maxx and y >= r.miny and y <= r.maxy then
+            return true
+        end
+    end
+    return false
+end
+
 --- Whether the local player sees `frame`: neither it nor a parent frame is hidden.
 function T.frameVisible(frame)
     local f = frame

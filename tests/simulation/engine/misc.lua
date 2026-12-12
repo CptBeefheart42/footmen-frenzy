@@ -8,7 +8,16 @@ function MultiboardGetItem() return H("multiboarditem") end
 function CreateLeaderboard() return H("leaderboard") end
 function CreateQuest() return H("quest") end
 function QuestCreateItem() return H("questitem") end
-function CreateFogModifierRect() return H("fogmodifier") end
+-- Fog modifiers over a rect, kept so a scenario can ask what a player sees (T.sees); radius ones see nothing.
+W.fogs = {}
+function CreateFogModifierRect(p, state, r)
+    local f = H("fogmodifier", { player = p, state = state, rect = r, on = false })
+    table.insert(W.fogs, f)
+    return f
+end
+function FogModifierStart(f) if f then f.on = true end end
+function FogModifierStop(f) if f then f.on = false end end
+function DestroyFogModifier(f) if f then f.on = false end end
 function CreateFogModifierRadius() return H("fogmodifier") end
 function CreateTextTag() return H("texttag") end
 function AddSpecialEffect() return H("effect") end

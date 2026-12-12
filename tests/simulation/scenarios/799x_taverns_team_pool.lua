@@ -2,6 +2,7 @@
 --   - each team's Hero Tavern stands on its RC6 spot in the tavern area (SD_TAVERN1-4), its Carry Tavern 192 to the
 --     outer side (teams 1 and 4 to the west, teams 2 and 3 to the east), the hero-selection wisp between the two on
 --     the side away from the other team of its half: within the taverns' 200 reach of its own two taverns only;
+--   - every player sees every team's taverns all game (the whole tavern area in sight), so they can be looked at;
 --   - a player who buys a hero or Random Hero from another team's tavern gets nothing, is told why, the other team's
 --     tavern sells that hero (and Random Hero) again, and the player still picks normally afterwards;
 --   - a sold hero is only a choice: wherever and whenever the game sets it down (a few hundred away from the tavern,
@@ -46,6 +47,19 @@ T.check("a team's wisp reaches its own taverns only", function()
             end
         end
     end
+end)
+
+local function seesAllTaverns(slot)
+    for team = 1, 4 do
+        local x, y = GetRectCenterX(spots[team]), GetRectCenterY(spots[team])
+        T.ok(T.sees(slot, x, y) and T.sees(slot, x + Tavern_CarrySide(team), y),
+            "slot " .. slot .. " sees team " .. team .. "'s taverns")
+    end
+end
+
+T.check("every player sees every team's taverns", function()
+    seesAllTaverns(1)
+    seesAllTaverns(4)
 end)
 
 local own = Tavern_HeroShop[1]
@@ -111,4 +125,8 @@ T.check("a hero set down only after the sale event: the pick stands at the owner
     T.ok(udg_herO[2] ~= nil and GetUnitTypeId(udg_herO[2]) == FourCC(second), "slot 2 has " .. second)
     T.ok(udg_herO[2] and atBase(2, udg_herO[2]), "at slot 2's base")
     T.eq(#T.unitsOf(2, second), 1, "one " .. second .. " for slot 2")
+end)
+
+T.check("the taverns stay in sight after the pick", function()
+    seesAllTaverns(4)
 end)
