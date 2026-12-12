@@ -194,11 +194,44 @@ function T.select(slot, unit)
     end)
 end
 
---- Slot `slot` picks hero `code` (default H005) the way a player does: bought at the tavern (main: the shared one,
---- Solo: the slot's own), so the map's TP_hero makes it the slot's hero (udg_herO). Returns the hero, or nil.
+--- The 799X taverns that sell to slot `slot` now (its team's or own Hero and Carry Tavern, or All Pick's nine).
+local function tavernsOf(slot)
+    if udg_selected_mode == 2 then
+        local out = {}
+        for i = 13, 21 do out[#out + 1] = udg_real_shop[i] end
+        return out
+    end
+    local index = Tavern_Index(slot)
+    return { Tavern_HeroShop[index], Tavern_CarryShop[index] }
+end
+
+--- 799X: slot `slot` buys hero `code` (any hero for sale when nil) in its taverns with its wisp or All Pick buyer, the
+--- way a player does. Returns the hero the picking core gave, or nil when nothing could be bought.
+local function buyHero799x(slot, code)
+    local buyer = T.unitsOf(slot, "eTWP")[1] or T.unitsOf(slot, "h01G")[1]
+    if not buyer then return nil end
+    for _, shop in ipairs(tavernsOf(slot)) do
+        for _, have in ipairs(shop and T.stock(shop) or {}) do
+            local id = s2id(have)
+            if IsHeroUnitId(id) and (code == nil or have == code) and HeroPick_Available(HeroPick_TeamOf(slot), id) then
+                T.buyUnit(buyer, shop, have)
+                return udg_herO[slot]
+            end
+        end
+    end
+    return nil
+end
+
+--- Slot `slot` picks hero `code`, for a scenario that needs a hero but does not test the pick. 799X: bought in the
+--- slot's taverns the way a player does (any hero for sale when `code` is nil), so the purchase counts as the player's
+--- activity; when the taverns do not offer it (no game mode yet, another pool) the picking core gives `code` (default
+--- H005) without the rules (HeroPick_Grant). Solo: bought at the slot's own tavern, so the map's TP_hero makes it the
+--- slot's hero (udg_herO). Returns the hero, or nil.
 function T.pickHero(slot, code)
-    local tavern = T.map == "799x" and T.shop("n02I") or T.unitsOf(slot, "n02I")[1]
-    return T.buyUnit(T.unitsOf(slot)[1], tavern, code or "H005")
+    if T.map == "799x" then
+        return buyHero799x(slot, code) or HeroPick_Grant(slot, FourCC(code or "H005"))
+    end
+    return T.buyUnit(T.unitsOf(slot)[1], T.unitsOf(slot, "n02I")[1], code or "H005")
 end
 
 --- Every human player of the lobby picks a hero (T.pickHero): a game that goes on after the mass needs them, or the

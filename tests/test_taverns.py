@@ -2,7 +2,7 @@
 
 Single Draft offers each team one hero per category: categories 1-11 in the Hero Tavern, the carries 12-18 with
 Random Hero in the Carry Tavern. All Pick spreads every enabled hero over nine taverns, one hero per button and
-tavern (DraftStockAP). Both need each category on its own cell, read here from the map's real object data and script.
+tavern (Tavern_StockAllPick). Both need each category on its own cell, read here from the map's real object data and script.
 """
 import re
 import sys
@@ -42,8 +42,8 @@ class Roster:
         self.cells = self._draft_cells()
 
     def _draft_cells(self) -> dict[int, int]:
-        """Category -> cell (x + 4*y) as DraftCell returns it."""
-        body = function_body(self.script, 'DraftCell')
+        """Category -> cell (x + 4*y) as Tavern_Cell returns it."""
+        body = function_body(self.script, 'Tavern_Cell')
         cells = {}
         for condition, cell in re.findall(r'if (.*?) then\s+return (\d+)', body):
             for cat in re.findall(r'category == (\d+)', condition):
@@ -96,6 +96,33 @@ class TavernLayoutTest(unittest.TestCase):
             load = Counter(self.roster.cells[self.roster.category[code]] for code in self.roster.enabled(guardian))
             self.assertLessEqual(max(load.values()), AP_TAVERNS, f'guardian={guardian}: {sorted(load.items())}')
             self.assertLess(load[self.cell_of(RANDOM)], AP_TAVERNS, 'the last tavern keeps Random Hero\'s cell free')
+
+
+class HeroPriceTest(unittest.TestCase):
+    """A tavern purchase is only a click: the picking core removes the sold hero and gives the real one, refunding
+    nothing. That holds only while no hero (and not Random Hero) costs gold or lumber."""
+
+    def test_heroes_cost_no_gold_or_lumber(self):
+        proj = project('799x')
+        units = hotkeys.merged(proj, 'w3u', hotkeys.read_strings(proj.folder / 'src' / 'war3map.wts'))
+        roster = Roster()
+        for code in roster.enabled(guardian=True) + [RANDOM]:
+            with self.subTest(hero=code):
+                self.assertEqual(int(units[code].get('ugol', 0) or 0), 0, 'gold')
+                self.assertEqual(int(units[code].get('ulum', 0) or 0), 0, 'lumber')
+
+
+class FairPoolTest(unittest.TestCase):
+    """Single Draft's pools are dealt by the picking core's shuffle (HeroPick_DealPools), never by Blizzard's
+    GetRandomSubGroup, which favours the last hero of a group and the team that draws first."""
+
+    def test_start_sd_deals_with_the_core(self):
+        script = Roster().script
+        body = function_body(script, 'Trig_Start_SD_Actions')
+        self.assertIn('HeroPick_DealPools()', body)
+        self.assertNotIn('GetRandomSubGroup', body)
+        for name in re.findall(r'^function (HeroPick_\w+|Tavern_\w+) takes', script, re.M):
+            self.assertNotIn('GetRandomSubGroup', function_body(script, name), name)
 
 
 class TavernReachTest(unittest.TestCase):

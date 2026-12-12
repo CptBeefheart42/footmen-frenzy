@@ -1,5 +1,5 @@
 // FF addons (799X only) — the AFK rule (league/25-afk.j) on this map: when the mass begins, unpicked slots are
-// opened for teammates to choose from the normal Draft Tavern (FF_AutoPick_OnMassStart, no forced random hero), and
+// opened for teammates to choose from the normal Hero Tavern (Tavern_OpenAllyPick, no forced random hero), and
 // the kick removes a player the way the map's votekick does: defeat, then the map's leaver handling
 // (Trig_player_leaves: the allies take over the base and its gold).
 

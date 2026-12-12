@@ -16,6 +16,7 @@ T.check("Private starts immediately in SD after colossals choice (no hero vote)"
     T.eq(udg_colossal_on, false, "colossals off")
 end)
 M.checkStart(gold, 275)
+M.checkNoRandomHero()
 M.checkTaverns("SD")
 T.check("no towers and no autosend", function()
     T.ok(GetPlayerTechCount(T.player(1), T.id("R00F"), true) > 0, "tower removal (R00F) researched")

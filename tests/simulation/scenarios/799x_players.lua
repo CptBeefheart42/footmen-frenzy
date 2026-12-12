@@ -3,8 +3,9 @@ T.lobby()
 T.boot()
 T.advance(20)
 
--- the bought hero appears in the tavern area; the map's TP_hero trigger makes it the player's hero
-T.buyUnit(T.unitsOf(1)[1], T.shop("n02I"), "H005")
+-- slot 1 buys a hero in its team's tavern; the picking core makes it the player's hero
+local hero = T.pickHero(1)
+local code = hero and T.str(GetUnitTypeId(hero))
 T.advance(2)
 
 -- 10 messages in one second: only the burst limit (4) counts; later ones count again
@@ -20,7 +21,8 @@ T.flush()
 T.check("hero pick event through the map's tavern logic", function()
     local ev = T.events("pick")
     T.eq(#ev, 1, "pick events")
-    if ev[1] then T.eq(table.concat(ev[1], ",", 3), "1,H005,pick", "pick slot,hero,kind") end
+    T.ok(code ~= nil, "slot 1 bought a hero")
+    if ev[1] then T.eq(table.concat(ev[1], ",", 3), "1," .. tostring(code) .. ",pick", "pick slot,hero,kind") end
     T.eq(T.stats(1).hero_lvl, 1, "hero_lvl")
 end)
 T.check("chat commands: burst-limited and exact", function()

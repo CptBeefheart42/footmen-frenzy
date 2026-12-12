@@ -2,7 +2,7 @@
 -- the team's draft tavern for everyone at the start of a draft), and a selection the map makes is not the player's.
 -- Private, so the kick comes 15 s after the mass. Slot 2 only "selects" a neutral shop and has a teammate pick a hero
 -- for them at mass (which must not count as slot 2's own activity), so slot 2 is still removed; slot 4 selects its own
--- footman and picks a hero via DraftWisp after mass (so activity comes solely from the footman selection) and stays.
+-- footman and picks a hero via Tavern_Wisp after mass (so activity comes solely from the footman selection) and stays.
 local M = require("modes")
 M.boot()
 M.pick("inhouse")
@@ -20,7 +20,7 @@ while not udg_mass_active and waited < 300 do
 end
 T.advance(1)
 -- Teammate picks for slot 2 at mass; slot 4 also hires after mass (eTWP after mass does not mark presence).
-local t1, t2 = DraftShop[1], DraftShop[2]
+local t1, t2 = Tavern_HeroShop[1], Tavern_HeroShop[2]
 T.buyUnit(T.unitsOf(2, "eTWP")[1], t1, M.heroesIn(t1)[1])
 T.buyUnit(T.unitsOf(4, "eTWP")[1], t2, M.heroesIn(t2)[1])
 T.advance(16)
