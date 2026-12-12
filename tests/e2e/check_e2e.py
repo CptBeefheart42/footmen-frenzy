@@ -1090,21 +1090,21 @@ def check_pool_items(run, bot):
 
 
 def check_ally_hero_pick(run, bot):
-    """Mass-start ally hero pick on 799X: slot 1 picks its own hero (5/5 food), mass starts without forcing random
+    """Mass-start ally hero pick on 799X: slot 1 picks its own hero (5/10 food), mass starts without forcing random
     heroes on unpicked teammates, and slot 1 buys a hero for ally slot 2 in the team's Hero Tavern."""
     check_files(run, bot, need_end=False)
     slot1 = run.one("slot1")
     run.eq("before mass: ally-pick is not open yet", slot1.get("open"), "0")
     run.eq("before mass: slot 1 picked its own hero", slot1.get("h1"), "1")
-    run.eq("before mass: slot 1 is at 5/5 food", slot1.get("food1"), "5/5")
+    run.eq("before mass: slot 1 is at 5/10 food", slot1.get("food1"), "5/10")
     mass = run.one("mass")
     run.check("the mass began", "t" in mass, f"{mass}")
     run.eq("at mass: ally-pick opened", mass.get("open"), "1")
     run.eq("at mass: no forced random hero for slot 2 or slot 3", [mass.get("h2"), mass.get("h3")], ["0", "0"])
     run.eq("at mass: Team 1 Draft Tavern is open", mass.get("shop1"), "1")
     final = run.one("final")
-    run.eq("after ally pick: slot 1 kept 1 hero at 5/5 food", [final.get("h1"), final.get("food1")], ["1", "5/5"])
-    run.eq("after ally pick: slot 2 received a hero at 5/5 food", [final.get("h2"), final.get("food2")], ["1", "5/5"])
+    run.eq("after ally pick: slot 1 kept 1 hero at 5/10 food", [final.get("h1"), final.get("food1")], ["1", "5/10"])
+    run.eq("after ally pick: slot 2 received a hero at 5/10 food", [final.get("h2"), final.get("food2")], ["1", "5/10"])
     run.eq("after ally pick: unpicked slot 3 still has no forced random hero", final.get("h3"), "0")
 
 

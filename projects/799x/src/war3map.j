@@ -1,19 +1,52 @@
 globals
-    hashtable DraftStock = InitHashtable()
-    unit array DraftShop
-    unit array DraftWisp
-    integer array DraftPool
-    integer array DraftCount
-    integer array DraftShown
-    boolean array DraftTaken
-    boolean array DraftPending
-    unit array DraftCarry
-    fogmodifier array DraftVision
-    boolean array DraftDirty
-    boolean array DraftPicking
-    real array DraftX
-    real array DraftY
-    boolean DraftReleasing = false
+    integer array HeroPick_Pool
+    integer array HeroPick_PoolSize
+    integer array HeroPick_RandomLeft
+    integer array HeroPick_Deck
+    boolean HeroPick_AllyPickOpen = false
+    boolean HeroPick_ExtraHeroes = false
+    unit HeroPick_Last = null
+    group HeroPick_Extras = CreateGroup()
+    group HeroPick_Arrivals = CreateGroup()
+    timer HeroPick_ArrivalTimer = CreateTimer()
+    constant integer HeroPick_RANDOM = 0
+    constant integer HeroPick_RANDOM_USES = 3
+    constant integer HeroPick_TRANSMUTE_CATEGORY = 11
+    constant integer HeroPick_CARRY_FIRST_CATEGORY = 12
+    constant integer HeroPick_CARRY_LAST_CATEGORY = 18
+    constant integer HeroPick_MAX_TRANSMUTES = 1
+    constant integer HeroPick_MAX_CARRIES = 1
+    constant integer HeroPick_KIND_NONE = 0
+    constant integer HeroPick_KIND_TRANSMUTE = 1
+    constant integer HeroPick_KIND_CARRY = 2
+    constant integer HeroPick_POOL_SPAN = 256
+    // Every player's food: a hero costs 5, and room for a second one lets a player who has a hero still click a tavern.
+    constant integer HeroPick_FOOD_CAP = 10
+    unit array Tavern_HeroShop
+    unit array Tavern_CarryShop
+    real array Tavern_X
+    real array Tavern_Y
+    unit array Tavern_Wisp
+    fogmodifier array Tavern_Vision
+    integer array Tavern_PendingHero
+    boolean array Tavern_Pending
+    dialog array Tavern_AllyDialog
+    button array Tavern_AllyButton
+    integer array Tavern_AllySlot
+    unit Tavern_LastBuyer = null
+    boolean Tavern_Started = false
+    timer Tavern_SaleTimer = CreateTimer()
+    quest array PickRecord_Quest
+    constant integer Tavern_HERO_TAVERN = 'nTDP'
+    constant integer Tavern_CARRY_TAVERN = 'nTDC'
+    constant integer Tavern_ALL_PICK_TAVERN = 'n01A'
+    constant integer Tavern_RANDOM_HERO = 'hTRZ'
+    constant integer Tavern_WISP = 'eTWP'
+    constant integer Tavern_ALL_PICK_FIRST = 13
+    constant integer Tavern_ALL_PICK_LAST = 21
+    constant real Tavern_CARRY_APART = 192.
+    constant real Tavern_WISP_APART = 96.
+    constant real Tavern_PLAYER_FRONT = 320.
 
     framehandle DPS_Panel = null
     framehandle DPS_Button = null
@@ -435,8 +468,6 @@ integer array udg_dragon_bounty
 integer array udg_dragon_att_base
 integer array udg_dragon_hp
 integer array udg_random_creep
-integer udg_X_category= 0
-group array udg_hero_category_group
 timer array udg_timer_tower
 integer udg_tower_ID= 0
 texttag array udg_tower_timer_text
@@ -558,19 +589,8 @@ button array udg_dlg_btn_pool_3
 button array udg_dlg_btn_pool_2
 button array udg_dlg_btn_pool_1
 dialog array udg_dlg_pool
-hashtable T66_StockHash = InitHashtable()
-integer array T66_RandomLeft
-unit array T66_Buyer
-unit array T66_CarryBuyer
-unit T66_LastBuyer = null
-boolean array T66_Archived
-quest array T66_RecordQuest
-string array T66_RecordText
-string array T66_Offers
 integer T66_ViewCount = 0
 fogmodifier array T66_Views
-boolean FFHire_Ready = false
-hashtable FF_DebugHireHash = InitHashtable()
 boolean udg_mode_debugmode= false
 integer array udg_gold_gained
 integer array udg_unit_kills
@@ -713,11 +733,8 @@ boolean array udg_maphack
 integer udg_selected_mode= 0
 string array udg_orig_player_name
 boolean array udg_tp_kill
-integer array udg_hero
-group udg_all_heros= null
 boolean array udg_hero_picked_sd
 integer udg_total_hero_count= 0
-integer array udg_random_hero
 timer udg_timer_voting= null
 real udg_t_voting= 0
 integer udg_SD_votes= 0
@@ -734,7 +751,6 @@ force array udg_team
 boolean array udg_player_active
 boolean array udg_xmas
 boolean udg_host_is_premium= false
-boolean udg_classic54= false
 texttag udg_wonky_mode_floating_text= null
 unit array udg_dummy_shield
 integer array udg_admin_level
@@ -755,7 +771,6 @@ location array udg_mjolnir_start_location
 boolean array udg_mjolnir_active
 rect udg_temp_region= null
 boolean udg_version_public= false
-integer udg_numberofSDcategories= 0
 boolean udg_weather_on= false
 boolean udg_daytime= false
 unit udg_dummy_gold_aura= null
@@ -1335,26 +1350,6 @@ integer array udg_HU_Duration_Copy
 real array udg_HU_Damage_Per_Lvl_Copy
 integer udg_HU_CV_Copy= 0
 integer array udg_carryhero4
-// CarryTav - second (carry) altar per team, hero categories 12-18
-unit array CarryTav_shop
-integer array CarryTav_hero
-integer array CarryTav_count
-boolean array CarryTav_locked
-// OD_BonusTavern: peasant-built extra Carry Tavern, Overdrive mode only.
-unit array OD_CarryTav_shop2
-trigger gg_trg_OD_BonusTavern_Build= null
-// Mass-start ally hero pick: remembers the heroes stocked in each team's taverns.
-integer array FF_AutoPick_hero
-integer array FF_AutoPick_category
-integer array FF_AutoPick_count
-timer FF_AutoPick_timer= null
-boolean FF_AutoPick_allyOpen= false
-dialog array FF_AP_dlg
-integer array FF_AP_target
-button array FF_AP_allyBtn
-integer array FF_AP_allySlot
-button array FF_AP_btnCancel
-boolean FF_AP_inited= false
 integer udg_Guardian_PW_Loop_Copy= 0
 boolean array udg_Jungle_active
 real array udg_Jungle_degree
@@ -2356,7 +2351,6 @@ trigger gg_trg_Start_SD= null
 trigger gg_trg_Start_AP= null
 trigger gg_trg_Start_AR= null
 trigger gg_trg_TP_hero= null
-trigger gg_trg_FF_AutoPick_2m= null
 trigger gg_trg_Hero_Skills= null
 trigger gg_trg_Multiboard_Create= null
 trigger gg_trg_Multiboard_Create_with_KOTH= null
@@ -3030,10 +3024,6 @@ timer LGOLD_timer= null
 
 //JASSHelper struct globals:
 
-// Explicit SD random purchase; initial seeds stay excluded after purchases/repicks.
-boolean array FFR_Seeded
-boolean array FFR_Used
-boolean array FFR_Locked
     constant integer GD_ABILITY = 'AZd1'
     constant integer GD_SLOW = 'AZd2'
     constant real GD_PERIOD = 0.05
@@ -3059,7 +3049,6 @@ trigger MU_CleaverHit = null
 real MU_Now = 0.0
 
 
-    group FF_TestRecruited = CreateGroup()
 hashtable TFP_Table___ht= InitHashtable()
 constant integer TFP_tfConsts_CASTER_DUMMY_ID='htf2'
 constant integer TFP_tfConsts_EYE_DUMMY_ID='htf3'
@@ -3640,14 +3629,6 @@ function MF_InitHeroPolicy takes nothing returns nothing
     endloop
 endfunction
 
-function T66_Move takes unit u, real x, real y returns nothing
-    if u != null then
-        call SetUnitPathing(u, false)
-        call SetUnitX(u, x)
-        call SetUnitY(u, y)
-    endif
-endfunction
-
 function T66_View takes player p, rect r returns nothing
     set T66_ViewCount = T66_ViewCount + 1
     set T66_Views[T66_ViewCount] = CreateFogModifierRect(p, FOG_OF_WAR_VISIBLE, r, true, false)
@@ -3672,59 +3653,6 @@ function T66_StopViews takes nothing returns nothing
     endloop
 endfunction
 
-function T66_Position takes integer team, boolean archived returns nothing
-    set T66_Archived[team] = archived
-endfunction
-
-function T66_Record takes nothing returns nothing
-    local integer team = 1
-    local integer pn
-    local boolean complete
-    local boolean allDone = true
-    local string picks
-    loop
-        exitwhen team > 4
-        set pn = 1
-        set picks = ""
-        set complete = true
-        loop
-            exitwhen pn > 12
-            if udg_teamnumber[pn] == team and GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING then
-                if udg_herO[pn] != null and GetUnitTypeId(udg_herO[pn]) != 0 then
-                    set picks = picks + "|n" + udg_orig_player_name[pn] + ": " + GetUnitName(udg_herO[pn])
-                else
-                    set picks = picks + "|n" + udg_orig_player_name[pn] + ": choosing"
-                    set complete = false
-                endif
-            endif
-            set pn = pn + 1
-        endloop
-        if T66_RecordQuest[team] != null then
-            set T66_RecordText[team] = T66_Offers[team] + "|n|nPicks:" + picks + "|n|nRandom Hero uses remaining: " + I2S(T66_RandomLeft[team]) + "/3 (shared by team).|nRandom draws from the full eligible roster; team category limits still apply."
-            call QuestSetDescription(T66_RecordQuest[team], T66_RecordText[team])
-        endif
-        if complete != T66_Archived[team] then
-            call T66_Position(team, complete)
-        endif
-        if not complete then
-            set allDone = false
-        endif
-        set team = team + 1
-    endloop
-    if allDone and T66_ViewCount > 0 then
-        call T66_StopViews()
-    endif
-endfunction
-
-function T66_ShowRecord takes nothing returns nothing
-    local integer team = 1
-    loop
-        exitwhen team > 4
-        call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 30, "Team " + I2S(team) + ": " + T66_RecordText[team])
-        set team = team + 1
-    endloop
-endfunction
-
 function AllowAPHeroes takes nothing returns boolean
     return udg_selected_mode == 2 or udg_mode_debugmode
 endfunction
@@ -3736,168 +3664,8 @@ function MF_HeroDisabled takes integer id returns boolean
     return id == 'E000' or id == 'E001' or id == 'E008' or id == 'E009' or id == 'E00J' or id == 'E00K' or id == 'E00L' or id == 'E01G' or id == 'Edmm' or id == 'H00E' or id == 'H00K' or id == 'H00U' or id == 'H01Q' or id == 'H02W' or id == 'H05E' or id == 'H05N' or id == 'HDk1' or id == 'Hpal' or id == 'N017' or id == 'N018' or id == 'N01G' or id == 'N01H' or id == 'N01I' or id == 'N03J' or id == 'Naka' or id == 'Nal2' or id == 'Nal3' or id == 'Nalc' or id == 'Nalm' or id == 'Nbrn' or id == 'Nfir' or id == 'Nngs' or id == 'Npbm' or id == 'Nswt' or id == 'O00G' or id == 'U00F' or id == 'hSHC' or id == 'test'
 endfunction
 
-function DraftRemember takes unit shop, integer id returns nothing
-    local integer key = GetHandleId(shop)
-    local integer n
-    if shop != null and IsHeroUnitId(id) and id != 'H0R0' and not HaveSavedBoolean(DraftStock, key, id) then
-        set n = LoadInteger(DraftStock, key, 0) + 1
-        call SaveInteger(DraftStock, key, 0, n)
-        call SaveInteger(DraftStock, key, n, id)
-        call SaveBoolean(DraftStock, key, id, true)
-    endif
-endfunction
-
-// The taverns a player hires from in Single Draft: a Hero Tavern (DraftShop) and a Carry Tavern (DraftCarry). With
-// per-player taverns (project setting taverns.per_player) every player has their own, 320 in front of their base;
-// otherwise the team shares them. DraftShop, DraftCarry, DraftX/Y and DraftShown[index*20+i] are indexed by tavern:
-// 1-4 a team's, 5-16 a player's (4 + player number). All Pick uses the nine taverns udg_real_shop[13..21] instead.
-function DraftShopIndex takes integer pn returns integer
-    if FF_CFG_TAVERNS_PER_PLAYER then
-        return 4 + pn
-    endif
-    return udg_teamnumber[pn]
-endfunction
-
-// The direction from a player's start location towards the map centre (slightly south of it).
-// Whether `shop` is one of the taverns player `pn` hires from.
-function DraftSellsTo takes unit shop, integer pn returns boolean
-    local integer i = 13
-    if shop == null then
-        return false
-    endif
-    if udg_selected_mode == 2 then
-        loop
-            exitwhen i > 21
-            if shop == udg_real_shop[i] then
-                return true
-            endif
-            set i = i + 1
-        endloop
-        return false
-    endif
-    return shop == DraftShop[DraftShopIndex(pn)] or shop == DraftCarry[DraftShopIndex(pn)]
-endfunction
-
-// Where a team's Hero Tavern stands in Single Draft: the team's spot in the tavern area, as in RC6 (SD_TAVERN1-4).
-function DraftTeamSpot takes integer team returns rect
-    if team == 2 then
-        return gg_rct_SD_TAVERN2
-    elseif team == 3 then
-        return gg_rct_SD_TAVERN3
-    elseif team == 4 then
-        return gg_rct_SD_TAVERN4
-    endif
-    return gg_rct_SD_TAVERN1
-endfunction
-
-// The team whose pool tavern `shop` sells (a team's or one of its players' Hero or Carry Tavern); 0 for any other shop.
-function DraftShopTeam takes unit shop returns integer
-    local integer i = 1
-    if shop == null then
-        return 0
-    endif
-    loop
-        exitwhen i > 16
-        if shop == DraftShop[i] or shop == DraftCarry[i] then
-            if i <= 4 then
-                return i
-            endif
-            return udg_teamnumber[i - 4]
-        endif
-        set i = i + 1
-    endloop
-    return 0
-endfunction
-
-// Whether Single Draft tavern `index` (DraftShop/DraftCarry) offers hero `id` right now.
-function DraftOffers takes integer index, integer id returns boolean
-    local integer i = 0
-    loop
-        exitwhen i >= 20
-        if DraftShown[index*20+i] == id then
-            return true
-        endif
-        set i = i + 1
-    endloop
-    return false
-endfunction
-
-// Whether hero `u` has just come out of a Single Draft tavern (it stands next to one that offers it) and waits for
-// DraftSale to accept or refuse the purchase. The taverns stand in the tavern area, so TP_hero, which registers every
-// hero entering it, leaves such a hero alone until DraftRelease hands it over.
-function DraftHolds takes unit u returns boolean
-    local integer i = 1
-    local real x = GetUnitX(u)
-    local real y = GetUnitY(u)
-    local unit shop
-    if DraftReleasing or u == null then
-        return false
-    endif
-    loop
-        exitwhen i > 16
-        set shop = DraftShop[i]
-        if shop != null and DraftOffers(i, GetUnitTypeId(u)) and (SquareRoot((GetUnitX(shop)-x)*(GetUnitX(shop)-x)+(GetUnitY(shop)-y)*(GetUnitY(shop)-y)) <= 400. or SquareRoot((GetUnitX(DraftCarry[i])-x)*(GetUnitX(DraftCarry[i])-x)+(GetUnitY(DraftCarry[i])-y)*(GetUnitY(DraftCarry[i])-y)) <= 400.) then
-            set shop = null
-            return true
-        endif
-        set i = i + 1
-    endloop
-    set shop = null
-    return false
-endfunction
-
-// Lets player `pn`, who has a hero, buy one more in their taverns for teammate `target` (mass-start ally pick): the
-// next hero they buy becomes the teammate's. Five more food make room for it until the pick ends.
-function DraftBeginPick takes integer pn, integer target returns nothing
-    local player p = ConvertedPlayer(pn)
-    set FF_AP_target[pn] = target
-    if not DraftPicking[pn] then
-        set DraftPicking[pn] = true
-        call SetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP, GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP) + 5)
-        if not udg_mode_debugmode then
-            call SetPlayerMaxHeroesAllowed(2, p)
-        endif
-    endif
-    set p = null
-endfunction
-
-// Ends player `pn`'s pick for a teammate: back to room for their own hero only.
-function DraftEndPick takes integer pn returns nothing
-    local player p = ConvertedPlayer(pn)
-    if DraftPicking[pn] then
-        set DraftPicking[pn] = false
-        call SetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP, GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP) - 5)
-    endif
-    set FF_AP_target[pn] = 0
-    set p = null
-endfunction
-
-function DraftBaseAngle takes integer pn returns real
-    local integer start = GetPlayerStartLocation(ConvertedPlayer(pn))
-    return Atan2(-256.0-GetStartLocationY(start), -GetStartLocationX(start))
-endfunction
-
-function DraftFrontX takes integer pn, real forward returns real
-    return GetStartLocationX(GetPlayerStartLocation(ConvertedPlayer(pn))) + forward*Cos(DraftBaseAngle(pn))
-endfunction
-
-function DraftFrontY takes integer pn, real forward returns real
-    return GetStartLocationY(GetPlayerStartLocation(ConvertedPlayer(pn))) + forward*Sin(DraftBaseAngle(pn))
-endfunction
-
 function MF_StockUnit takes unit shop, integer id, integer current, integer maximum returns nothing
-    local integer key = GetHandleId(shop)
-    local integer count
     if not MF_HeroDisabled(id) then
-        if current > 0 and id != 'h004' and id != 'H0R0' and not LoadBoolean(T66_StockHash, key, id) then
-            set count = LoadInteger(T66_StockHash, key, 0) + 1
-            call SaveInteger(T66_StockHash, key, 0, count)
-            call SaveInteger(T66_StockHash, key, count, id)
-            call SaveBoolean(T66_StockHash, key, id, true)
-        endif
-        if current > 0 then
-            call DraftRemember(shop, id)
-        endif
         call AddUnitToStock(shop, id, current, maximum)
     endif
 endfunction
@@ -13466,14 +13234,6 @@ function FF_Editor_InitGlobals takes nothing returns nothing
         set i=i + 1
     endloop
 
-    set udg_X_category=0
-    set i=0
-    loop
-        exitwhen ( i > 18 )
-        set udg_hero_category_group[i]=CreateGroup()
-        set i=i + 1
-    endloop
-
     set i=0
     loop
         exitwhen ( i > 20 )
@@ -14048,7 +13808,6 @@ function FF_Editor_InitGlobals takes nothing returns nothing
 
     set udg_timer_repick=CreateTimer()
     set udg_timer_unhide_cd=CreateTimer()
-    set FF_AutoPick_timer=CreateTimer()
     set udg_fakeshops=CreateGroup()
     set udg_truesightunits=CreateGroup()
     set udg_timer_rat=CreateTimer()
@@ -14115,7 +13874,6 @@ function FF_Editor_InitGlobals takes nothing returns nothing
         set i=i + 1
     endloop
 
-    set udg_all_heros=CreateGroup()
     set i=0
     loop
         exitwhen ( i > 24 )
@@ -14188,7 +13946,6 @@ function FF_Editor_InitGlobals takes nothing returns nothing
     endloop
 
     set udg_host_is_premium=false
-    set udg_classic54=false
     set i=0
     loop
         exitwhen ( i > 12 )
@@ -14254,7 +14011,6 @@ function FF_Editor_InitGlobals takes nothing returns nothing
         set i=i + 1
     endloop
     set udg_version_public=false
-    set udg_numberofSDcategories=0
     set udg_weather_on=false
     set udg_daytime=false
     set i=0
@@ -18718,8 +18474,9 @@ function Trig_init_Actions takes nothing returns nothing
     loop
         exitwhen udg_X > 12
         if ( Trig_init_Func031Func001C() ) then
-            call SetPlayerMaxHeroesAllowed(2, ConvertedPlayer(udg_X))
-            call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_RESOURCE_FOOD_CAP, 5)
+            // Food and the hero limit never stop a tavern click: the picking core decides (HeroPick_Try).
+            call SetPlayerMaxHeroesAllowed(-1, ConvertedPlayer(udg_X))
+            call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_RESOURCE_FOOD_CAP, HeroPick_FOOD_CAP)
             call SetPlayerFlagBJ(PLAYER_STATE_GIVES_BOUNTY, true, ConvertedPlayer(udg_X))
             call ForceAddPlayerSimple(ConvertedPlayer(udg_X), udg_Active_PlayGroup)
             set udg_orig_player_name[udg_X]=GetPlayerName(ConvertedPlayer(udg_X))
@@ -23840,10 +23597,6 @@ function Trig_Start_game_Func036A takes nothing returns nothing
     endif
 endfunction
 
-function FFRandom_Stock takes nothing returns nothing
-    // Random Hero is a permanent command on the team tavern.
-endfunction
-
 // The dialog startup removes h01G/h03Y selectors. Neutral taverns still need
 // a nearby owned unit, so supply inert buyers without restoring the old menu.
 // Pub early progression. All rewards still originate from kills.
@@ -24549,111 +24302,9 @@ function P79_Tag takes unit u, integer wave, boolean centerBoss returns nothing
 endfunction
 
 
-function FFHire_CreateBuyer takes player p, real x, real y returns nothing
-    local unit buyer = CreateUnit(p, 'h01G', x, y, 0.0)
-    call UnitRemoveAbility(buyer, 'A01R')
-    call UnitRemoveAbility(buyer, 'A01F')
-    call UnitRemoveAbility(buyer, 'A01T')
-    call SetUnitUseFood(buyer, false)
-    call SetUnitPathing(buyer, false)
-    call SetUnitX(buyer, x)
-    call SetUnitY(buyer, y)
-    call SetUnitInvulnerable(buyer, true)
-    call SetUnitScale(buyer, 0.01, 0.01, 0.01)
-    call SetUnitVertexColor(buyer, 255, 255, 255, 0)
-    call BlzSetUnitName(buyer, "Hero hiring access")
-    // Keep it present: ShowUnit(false) or Locust can exclude a shop patron.
-    set T66_LastBuyer = buyer
-    set buyer = null
-endfunction
-
-function FFHire_Prepare takes nothing returns nothing
-    local integer pn = 1
-    local integer team = 1
-    local integer i
-    local integer a
-    local integer raw
-    local integer idx
-    local integer key
-    local player p
-    local unit shop
-    local trigger chat
-    if FFHire_Ready then
-        return
-    endif
-    set FFHire_Ready = true
-    loop
-        exitwhen team > 4
-        set T66_RandomLeft[team] = 3
-        if CarryTav_shop[team] == null then
-            set CarryTav_shop[team] = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), 'n66A', -2624, 160 - I2R(team-1)*288, 270)
-        endif
-        call GroupAddUnit(udg_realshops, CarryTav_shop[team])
-        call RemoveUnitFromStock(CarryTav_shop[team], 'H0R0')
-        call BlzSetUnitName(CarryTav_shop[team], "Team " + I2S(team) + " - Carry Altar / Random Hero")
-        set T66_Offers[team] = "Available taverns:|nCarry Tavern: Random Hero (3 shared uses)"
-        if udg_selected_mode == 3 then
-            call BlzSetUnitName(udg_real_shop[team], "Team " + I2S(team) + " - Hero Tavern")
-            // Record the exact stock, including the older/mirror draft paths.
-            set key = GetHandleId(udg_real_shop[team])
-            set i = 1
-            loop
-                exitwhen i > LoadInteger(T66_StockHash, key, 0)
-                set raw = LoadInteger(T66_StockHash, key, i)
-                set idx = 1
-                loop
-                    exitwhen idx > udg_total_hero_count or udg_hero_type[idx] == raw
-                    set idx = idx + 1
-                endloop
-                if idx <= udg_total_hero_count and udg_hero_category[idx] >= 12 then
-                    call RemoveUnitFromStock(udg_real_shop[team], raw)
-                    call MF_StockUnit(CarryTav_shop[team], raw, 1, 1)
-                else
-                    set T66_Offers[team] = T66_Offers[team] + "|nHero Tavern: " + GetObjectName(raw)
-                endif
-                set i = i + 1
-            endloop
-            set key = GetHandleId(CarryTav_shop[team])
-            set i = 1
-            loop
-                exitwhen i > LoadInteger(T66_StockHash, key, 0)
-                set raw = LoadInteger(T66_StockHash, key, i)
-                set T66_Offers[team] = T66_Offers[team] + "|nCarry Tavern: " + GetObjectName(raw)
-                set i = i + 1
-            endloop
-        elseif udg_selected_mode == 2 then
-            set T66_Offers[team] = T66_Offers[team] + "|nAll Pick: every enabled hero in the nine taverns of the tavern area."
-        else
-            set T66_Offers[team] = T66_Offers[team] + "|nAll Random: automatic hero assignment. Random altar available for an eligible repick."
-        endif
-        set T66_RecordQuest[team] = CreateQuest()
-        call QuestSetTitle(T66_RecordQuest[team], "Team " + I2S(team) + " - Draft Record (v66)")
-        call QuestSetIconPath(T66_RecordQuest[team], "ReplaceableTextures\\CommandButtons\\BTNAltarOfKings.blp")
-        call QuestSetRequired(T66_RecordQuest[team], false)
-        call QuestSetDiscovered(T66_RecordQuest[team], true)
-        call T66_Position(team, false)
-        set team = team + 1
-    endloop
-    call T66_StopViews()
-    set chat = CreateTrigger()
-    set pn = 0
-    loop
-        exitwhen pn > 23
-        call TriggerRegisterPlayerChatEvent(chat, Player(pn), "-draft", true)
-        set pn = pn + 1
-    endloop
-    call TriggerAddAction(chat, function T66_ShowRecord)
-    call TimerStart(CreateTimer(), 0.5, true, function T66_Record)
-    call DisplayTextToForce(GetPlayersAll(), "v66: Team draft offers and picks are available to everyone in Quests (F9), or type -draft. Random Hero has 3 shared uses per team.")
-    set chat = null
-    set shop = null
-    set p = null
-endfunction
-
 function Trig_Start_game_Actions takes nothing returns nothing
     call P67_Start()
-    call FFHire_Prepare()
-    call ExecuteFunc("DraftStart")
+    call ExecuteFunc("Tavern_Start")
     call EnableTrigger(gg_trg_Update_Game_Time)
     if ( Trig_Start_game_Func001C() ) then
         // Create the Multiboard specialized for KOTH mode:
@@ -24827,7 +24478,6 @@ function Trig_Start_game_Actions takes nothing returns nothing
     endif
     // START TIMERS
     call ConditionalTriggerExecute(gg_trg_start_timers)
-    call FFRandom_Stock()
     // Ally hero pick for unpicked teammates opens at mass start (Trig_Mass_START_Actions).
     // TURN VOTING STUFF, ETC OFF
     call ConditionalTriggerExecute(gg_trg_Destroy_Triggers_1)
@@ -24852,18 +24502,29 @@ function InitTrig_Start_game takes nothing returns nothing
     call TriggerAddAction(gg_trg_Start_game, function Trig_Start_game_Actions)
 endfunction
 
-function CarryTav_ShopFor takes integer whichTeam,integer whichCategory returns unit
-    if ( whichCategory >= 12 and CarryTav_shop[whichTeam] != null ) then
-        return CarryTav_shop[whichTeam]
-    endif
-    return udg_real_shop[whichTeam]
+// ==== Hero picking core (HeroPick_*) =================================================================================
+// Decides and carries out every hero pick, whatever the player clicked. It knows the roster, the teams' pools and the
+// pick rules, nothing about taverns or shops: a front end (the taverns below: Tavern_*) asks HeroPick_Try, and the core
+// makes the hero at its owner's base and registers it. docs/hero-picking.md describes the layers.
+
+// ---- Roster: the one place the core reads which heroes exist, their category and whether they are switched off ----
+
+// How many heroes the roster has (entries 1..n).
+function HeroPick_RosterSize takes nothing returns integer
+    return udg_total_hero_count
 endfunction
 
-function FFR_Index takes integer raw returns integer
+// The hero type of roster entry `i`.
+function HeroPick_RosterHero takes integer i returns integer
+    return udg_hero_type[i]
+endfunction
+
+// The roster entry of hero type `id`; 0 when the roster does not hold it.
+function HeroPick_RosterIndex takes integer id returns integer
     local integer i = 1
     loop
-        exitwhen i > udg_total_hero_count
-        if udg_hero_type[i] == raw then
+        exitwhen i > HeroPick_RosterSize()
+        if HeroPick_RosterHero(i) == id then
             return i
         endif
         set i = i + 1
@@ -24871,326 +24532,303 @@ function FFR_Index takes integer raw returns integer
     return 0
 endfunction
 
-function FFR_Category takes integer index returns integer
-    local integer c = udg_hero_category[index]
-    if c >= 12 then
-        return 12
+// The category of roster entry `i`: 1-4 Lead, 5 Support, 6-7 Hero Killer, 8-9 Caster, 10 Summoner, 11 Transmute,
+// 12-18 Carry; 0 for a hero that is not in play in this game.
+function HeroPick_RosterCategory takes integer i returns integer
+    return udg_hero_category[i]
+endfunction
+
+// Whether roster entry `i` can be picked in this game: a hero, not switched off, in a category.
+function HeroPick_EntryInPlay takes integer i returns boolean
+    return HeroPick_RosterHero(i) != 0 and not MF_HeroDisabled(HeroPick_RosterHero(i)) and HeroPick_RosterCategory(i) > 0
+endfunction
+
+// The category of hero `id` (HeroPick_RosterCategory); 0 for a hero outside the roster.
+function HeroPick_Category takes integer id returns integer
+    local integer index = HeroPick_RosterIndex(id)
+    if index == 0 then
+        return 0
     endif
-    if c == 5 or c == 11 then
-        return c
+    return HeroPick_RosterCategory(index)
+endfunction
+
+// Whether hero `id` can be picked in this game.
+function HeroPick_InPlay takes integer id returns boolean
+    local integer index = HeroPick_RosterIndex(id)
+    return id != 0 and index > 0 and HeroPick_EntryInPlay(index)
+endfunction
+
+// The bounty a level-1 hero of type `id` gives, relative to the standard one.
+function HeroPick_BountyFactor takes integer id returns real
+    if id == 'H00U' then
+        return 0.50
+    elseif id == 'H00T' then
+        return 1.50
+    elseif id == 'E00V' or id == 'N00O' then
+        return 1.10
+    elseif id == 'E00O' then
+        return 1.25
     endif
+    return 1.00
+endfunction
+
+// ---- Rules ----------------------------------------------------------------------------------------------------------
+
+// Which team limit hero `id` falls under: HeroPick_KIND_CARRY, HeroPick_KIND_TRANSMUTE or HeroPick_KIND_NONE.
+function HeroPick_KindOf takes integer id returns integer
+    local integer category = HeroPick_Category(id)
+    if category >= HeroPick_CARRY_FIRST_CATEGORY and category <= HeroPick_CARRY_LAST_CATEGORY then
+        return HeroPick_KIND_CARRY
+    elseif category == HeroPick_TRANSMUTE_CATEGORY then
+        return HeroPick_KIND_TRANSMUTE
+    endif
+    return HeroPick_KIND_NONE
+endfunction
+
+// Whether hero `id` is a carry.
+function HeroPick_IsCarry takes integer id returns boolean
+    return HeroPick_KindOf(id) == HeroPick_KIND_CARRY
+endfunction
+
+// How many heroes of limited kind `kind` a team may have.
+function HeroPick_KindLimit takes integer kind returns integer
+    if kind == HeroPick_KIND_CARRY then
+        return HeroPick_MAX_CARRIES
+    elseif kind == HeroPick_KIND_TRANSMUTE then
+        return HeroPick_MAX_TRANSMUTES
+    endif
+    return HeroPick_RosterSize()
+endfunction
+
+// The team of player `pn` (1-4), or 0 for a slot outside the four teams.
+function HeroPick_TeamOf takes integer pn returns integer
+    if pn < 1 or pn > 12 or udg_teamnumber[pn] < 1 or udg_teamnumber[pn] > 4 then
+        return 0
+    endif
+    return udg_teamnumber[pn]
+endfunction
+
+// The hero type of player `pn`'s hero, 0 when they have none.
+function HeroPick_HeroOf takes integer pn returns integer
+    if udg_herO[pn] == null then
+        return 0
+    endif
+    return GetUnitTypeId(udg_herO[pn])
+endfunction
+
+// How many players of team `team` have a hero of kind `kind`.
+function HeroPick_TeamKindCount takes integer team, integer kind returns integer
+    local integer pn = 1
+    local integer count = 0
+    loop
+        exitwhen pn > 12
+        if HeroPick_TeamOf(pn) == team and HeroPick_HeroOf(pn) != 0 and HeroPick_KindOf(HeroPick_HeroOf(pn)) == kind then
+            set count = count + 1
+        endif
+        set pn = pn + 1
+    endloop
+    return count
+endfunction
+
+// Whether a player of team `team` has a hero of type `id`.
+function HeroPick_TeamHas takes integer team, integer id returns boolean
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if HeroPick_TeamOf(pn) == team and HeroPick_HeroOf(pn) == id then
+            return true
+        endif
+        set pn = pn + 1
+    endloop
+    return false
+endfunction
+
+// Whether any player has a hero of type `id`.
+function HeroPick_InUse takes integer id returns boolean
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if HeroPick_HeroOf(pn) == id then
+            return true
+        endif
+        set pn = pn + 1
+    endloop
+    return false
+endfunction
+
+// Whether each team picks from its own pool (Single Draft); otherwise every hero in play is open to every team.
+function HeroPick_PoolRules takes nothing returns boolean
+    return udg_selected_mode == 3
+endfunction
+
+// Where hero `id` sits in team `team`'s pool (1..HeroPick_PoolSize[team]); 0 when the pool does not hold it.
+function HeroPick_PoolSlot takes integer team, integer id returns integer
+    local integer i = 1
+    loop
+        exitwhen i > HeroPick_PoolSize[team]
+        if HeroPick_Pool[team*HeroPick_POOL_SPAN + i] == id then
+            return i
+        endif
+        set i = i + 1
+    endloop
     return 0
 endfunction
 
-function FFR_Allowed takes integer team, integer index returns boolean
-    local integer c = FFR_Category(index)
-    if MF_HeroDisabled(udg_hero_type[index]) then
-        return false
-    endif
-    if team < 1 or team > 4 or index < 1 then
-        return false
-    endif
-    if c == 12 and CarryTav_locked[team] then
-        return false
-    endif
-    return c == 0 or not FFR_Locked[team * 20 + c]
+// The hero in slot `i` of team `team`'s pool.
+function HeroPick_PoolHero takes integer team, integer i returns integer
+    return HeroPick_Pool[team*HeroPick_POOL_SPAN + i]
 endfunction
 
-function FFR_Choose takes integer team returns integer
-    local integer i = 1
+// Adds hero `id` to team `team`'s pool, once (the game mode's start fills the pools).
+function HeroPick_AddToPool takes integer team, integer id returns nothing
+    if team < 1 or team > 4 or id == 0 or HeroPick_PoolSize[team] >= HeroPick_POOL_SPAN - 1 or HeroPick_PoolSlot(team, id) > 0 then
+        return
+    endif
+    set HeroPick_PoolSize[team] = HeroPick_PoolSize[team] + 1
+    set HeroPick_Pool[team*HeroPick_POOL_SPAN + HeroPick_PoolSize[team]] = id
+endfunction
+
+// Gives every team hero `id` in its pool (Mirror mode: every team the same pool).
+function HeroPick_AddToEveryPool takes integer id returns nothing
+    local integer team = 1
+    loop
+        exitwhen team > 4
+        call HeroPick_AddToPool(team, id)
+        set team = team + 1
+    endloop
+endfunction
+
+// Shuffles HeroPick_Deck[1..n] (Fisher-Yates: every order equally likely).
+function HeroPick_ShuffleDeck takes integer n returns nothing
+    local integer i = n
+    local integer j
+    local integer card
+    loop
+        exitwhen i < 2
+        set j = GetRandomInt(1, i)
+        set card = HeroPick_Deck[i]
+        set HeroPick_Deck[i] = HeroPick_Deck[j]
+        set HeroPick_Deck[j] = card
+        set i = i - 1
+    endloop
+endfunction
+
+// Deals category `category` into the pools: its heroes in play are shuffled, and so are the four teams; the k-th team
+// gets the k-th hero. Every team has the same chance at every hero whatever order the teams are in, no hero goes to two
+// teams, and when the category has fewer heroes than there are teams, the teams left over get none of it.
+function HeroPick_DealCategory takes integer category returns nothing
+    local integer array heroes
     local integer count = 0
-    local integer chosen = 0
-    loop
-        exitwhen i > udg_total_hero_count
-        if udg_hero_category[i] > 0 and not FFR_Used[i] and FFR_Allowed(team, i) then
-            set count = count + 1
-            if GetRandomInt(1, count) == 1 then
-                set chosen = i
-            endif
-        endif
-        set i = i + 1
-    endloop
-    return chosen
-endfunction
-
-function FFR_Lock takes integer team, integer index returns nothing
-    local integer c = FFR_Category(index)
     local integer i = 1
-    local integer a
-    if c == 0 or team < 1 or team > 4 then
-        return
-    endif
-    set FFR_Locked[team * 20 + c] = true
     loop
-        exitwhen i > FF_AutoPick_count[team]
-        set a = team * 32 + i
-        if FFR_Category(FFR_Index(FF_AutoPick_hero[a])) == c then
-            call RemoveUnitFromStock(CarryTav_ShopFor(team, FF_AutoPick_category[a]), FF_AutoPick_hero[a])
-            if c == 12 and OD_CarryTav_shop2[team] != null then
-                call RemoveUnitFromStock(OD_CarryTav_shop2[team], FF_AutoPick_hero[a])
-            endif
+        exitwhen i > HeroPick_RosterSize()
+        if HeroPick_EntryInPlay(i) and HeroPick_RosterCategory(i) == category then
+            set count = count + 1
+            set HeroPick_Deck[count] = HeroPick_RosterHero(i)
         endif
         set i = i + 1
     endloop
-endfunction
-
-function CarryTav_Register takes integer whichTeam,integer whichCategory,integer unitId returns nothing
-    if ( whichCategory < 12 ) then
-        return
-    endif
-    if ( whichTeam < 1 or whichTeam > 4 ) then
-        return
-    endif
-    if ( CarryTav_count[whichTeam] >= 7 ) then
-        return
-    endif
-    set CarryTav_count[whichTeam]=CarryTav_count[whichTeam] + 1
-    set CarryTav_hero[whichTeam * 8 + CarryTav_count[whichTeam]]=unitId
-endfunction
-
-function CarryTav_MakeAltar takes integer whichTeam,real x,real y,real face returns nothing
-    local location loc= Location(x, y)
-    set CarryTav_count[whichTeam]=0
-    set CarryTav_locked[whichTeam]=false
-    call CreateNUnitsAtLoc(1, 'n66A', Player(PLAYER_NEUTRAL_PASSIVE), loc, face)
-    set CarryTav_shop[whichTeam]=GetLastCreatedUnit()
-    call BlzSetUnitName(CarryTav_shop[whichTeam], "Carry Tavern |cffff8000(MAX 1)|r")
-    call RemoveLocation(loc)
-    set loc=null
-endfunction
-
-function CarryTav_CreateAltars takes nothing returns nothing
-    call CarryTav_MakeAltar(1 , - 3072.00 , 128.00 , 130.00)
-    call CarryTav_MakeAltar(2 , - 2304.00 , 128.00 , 130.00)
-    call CarryTav_MakeAltar(3 , - 2304.00 , - 640.00 , 310.00)
-    call CarryTav_MakeAltar(4 , - 3072.00 , - 640.00 , 310.00)
-endfunction
-
-function CarryTav_LockTeam takes integer whichTeam returns nothing
-    local integer i= 1
-    if ( whichTeam < 1 or whichTeam > 4 ) then
-        return
-    endif
-    if ( CarryTav_locked[whichTeam] or CarryTav_shop[whichTeam] == null ) then
-        return
-    endif
-    set CarryTav_locked[whichTeam]=true
+    call HeroPick_ShuffleDeck(count)
+    set i = 1
     loop
-        exitwhen i > CarryTav_count[whichTeam]
-        call MF_StockUnitBJ(CarryTav_hero[whichTeam * 8 + i], CarryTav_shop[whichTeam], 0, 0)
-        if OD_CarryTav_shop2[whichTeam] != null then
-            call MF_StockUnitBJ(CarryTav_hero[whichTeam * 8 + i], OD_CarryTav_shop2[whichTeam], 0, 0)
-        endif
-        set i=i + 1
+        exitwhen i > count
+        set heroes[i] = HeroPick_Deck[i]
+        set i = i + 1
     endloop
     set i = 1
     loop
-        exitwhen i > LoadInteger(T66_StockHash, GetHandleId(CarryTav_shop[whichTeam]), 0)
-        call RemoveUnitFromStock(CarryTav_shop[whichTeam], LoadInteger(T66_StockHash, GetHandleId(CarryTav_shop[whichTeam]), i))
+        exitwhen i > 4
+        set HeroPick_Deck[i] = i
         set i = i + 1
     endloop
-    call DisplayTimedTextToForce(udg_team[whichTeam], 12.00, "|cffff8000Carry Tavern:|r your team has used its one carry pick.")
-endfunction
-
-
-
-
-
-
-
-function FF_AutoPick_HeroTaken takes integer unitId returns boolean
-    local integer i= 1
+    call HeroPick_ShuffleDeck(4)
+    set i = 1
     loop
-        exitwhen i > 12
-        if ( udg_herO[i] != null and GetUnitTypeId(udg_herO[i]) == unitId ) then
-            return true
-        endif
-        set i=i + 1
+        exitwhen i > 4 or i > count
+        call HeroPick_AddToPool(HeroPick_Deck[i], heroes[i])
+        set i = i + 1
     endloop
-    return false
 endfunction
 
-function FF_AutoPick_GetTeamHero takes integer whichTeam returns integer
-    local integer i= 1
-    local integer candidates= 0
-    local integer chosen= 0
-    local integer autoIndex
-    local boolean allowCarry= false
-    if ( whichTeam < 1 or whichTeam > 4 ) then
-        return 0
-    endif
-    if ( CarryTav_shop[whichTeam] != null and CarryTav_locked[whichTeam] == false ) then
-        set allowCarry=true
-    endif
+// Deals every team its Single Draft pool: one hero of each category (HeroPick_DealCategory).
+function HeroPick_DealPools takes nothing returns nothing
+    local integer category = 1
     loop
-        exitwhen i > FF_AutoPick_count[whichTeam]
-        set autoIndex=whichTeam * 32 + i
-        if ( (FF_AutoPick_category[autoIndex] < 12 or allowCarry) and FFR_Allowed(whichTeam, FFR_Index(FF_AutoPick_hero[autoIndex])) and not FF_AutoPick_HeroTaken(FF_AutoPick_hero[autoIndex]) ) then
-            set candidates=candidates + 1
-        endif
-        set i=i + 1
+        exitwhen category > HeroPick_CARRY_LAST_CATEGORY
+        call HeroPick_DealCategory(category)
+        set category = category + 1
     endloop
-    if ( candidates == 0 ) then
-        return 0
-    endif
-    set chosen=GetRandomInt(1, candidates)
-    set i=1
-    loop
-        exitwhen i > FF_AutoPick_count[whichTeam]
-        set autoIndex=whichTeam * 32 + i
-        if ( (FF_AutoPick_category[autoIndex] < 12 or allowCarry) and FFR_Allowed(whichTeam, FFR_Index(FF_AutoPick_hero[autoIndex])) and not FF_AutoPick_HeroTaken(FF_AutoPick_hero[autoIndex]) ) then
-            set chosen=chosen - 1
-            if ( chosen == 0 ) then
-                return FF_AutoPick_hero[autoIndex]
-            endif
-        endif
-        set i=i + 1
-    endloop
-    return 0
 endfunction
 
-function FF_AutoPick_GetGenericHero takes boolean allowCarry returns integer
-    local integer i= 1
-    local integer candidates= 0
-    local integer chosen= 0
-    loop
-        exitwhen i > udg_total_hero_count
-        if ( udg_hero_type[i] != 0 and not MF_HeroDisabled(udg_hero_type[i]) and ( udg_hero_category[i] < 12 or allowCarry ) and not FF_AutoPick_HeroTaken(udg_hero_type[i]) ) then
-            set candidates=candidates + 1
+// Why team `team` may not pick hero `id` now; "" when it may. The hero must be in play; in Single Draft in the team's
+// pool and not the hero of a teammate; and a Carry or Transmute hero only while the team has fewer than its limit.
+function HeroPick_HeroRefusal takes integer team, integer id returns string
+    local integer kind = HeroPick_KindOf(id)
+    if not HeroPick_InPlay(id) then
+        return "this hero is not in play in this game."
+    elseif HeroPick_PoolRules() and HeroPick_PoolSlot(team, id) == 0 then
+        return "this hero is not in your team's pool."
+    elseif HeroPick_PoolRules() and HeroPick_TeamHas(team, id) then
+        return "your team has already picked this hero."
+    elseif HeroPick_TeamKindCount(team, kind) >= HeroPick_KindLimit(kind) then
+        if kind == HeroPick_KIND_CARRY then
+            return "your team already has its Carry hero (" + I2S(HeroPick_MAX_CARRIES) + " per team)."
         endif
-        set i=i + 1
-    endloop
-    if ( candidates == 0 ) then
-        return 0
+        return "your team already has its Transmute hero (" + I2S(HeroPick_MAX_TRANSMUTES) + " per team)."
     endif
-    set chosen=GetRandomInt(1, candidates)
-    set i=1
-    loop
-        exitwhen i > udg_total_hero_count
-        if ( udg_hero_type[i] != 0 and not MF_HeroDisabled(udg_hero_type[i]) and ( udg_hero_category[i] < 12 or allowCarry ) and not FF_AutoPick_HeroTaken(udg_hero_type[i]) ) then
-            set chosen=chosen - 1
-            if ( chosen == 0 ) then
-                return udg_hero_type[i]
-            endif
-        endif
-        set i=i + 1
-    endloop
-    return 0
+    return ""
 endfunction
 
-function FF_AutoPick_IsCarryHero takes integer unitId returns boolean
-    local integer i= 1
-    loop
-        exitwhen i > udg_total_hero_count
-        if ( udg_hero_type[i] == unitId ) then
-            return udg_hero_category[i] >= 12
-        endif
-        set i=i + 1
-    endloop
-    return false
+// Debug mode for hero picks: the admin's -debugmode or the players' -debug vote (HeroPick_ExtraHeroes, 50-debug.j).
+function HeroPick_DebugMode takes nothing returns boolean
+    return udg_mode_debugmode or HeroPick_ExtraHeroes
 endfunction
 
-function FF_AutoPick_HasActiveAlly takes integer playerNumber returns boolean
-    local integer teamNumber= udg_teamnumber[playerNumber]
-    local integer i= 1
-    local player other
-    if ( teamNumber < 1 or teamNumber > 4 ) then
-        return false
-    endif
-    loop
-        exitwhen i > 12
-        if ( i != playerNumber and udg_teamnumber[i] == teamNumber and udg_player_active[i] ) then
-            set other=ConvertedPlayer(i)
-            if ( GetPlayerSlotState(other) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(other) == MAP_CONTROL_USER ) then
-                set other=null
-                return true
-            endif
-        endif
-        set i=i + 1
-    endloop
-    set other=null
-    return false
+// Whether team `team` may pick hero `id` now (what a front end offers).
+function HeroPick_Available takes integer team, integer id returns boolean
+    return HeroPick_HeroRefusal(team, id) == ""
 endfunction
 
-function FF_AutoPick_AllyEligible takes integer playerNumber returns boolean
-    local player p
-    if ( not FF_AutoPick_allyOpen or playerNumber < 1 or playerNumber > 12 ) then
-        return false
-    endif
-    if ( udg_selected_mode == 1 or not udg_player_active[playerNumber] or udg_base[playerNumber] == null ) then
-        return false
-    endif
-    if ( udg_herO[playerNumber] != null or udg_tp_kill[playerNumber] ) then
-        return false
-    endif
-    set p=ConvertedPlayer(playerNumber)
-    if ( GetPlayerSlotState(p) != PLAYER_SLOT_STATE_PLAYING and not udg_leave_or_votekick[playerNumber] ) then
-        set p=null
-        return false
-    endif
-    set p=null
-    return FF_AutoPick_HasActiveAlly(playerNumber)
+// Random Hero is part of Public games only, not of Pro or Private games.
+function FF_IsPublicGame takes nothing returns boolean
+    return udg_mode_pub and not (FFR4Pro or udg_mode_promode)
 endfunction
 
-function FF_AutoPick_OnMassStart takes nothing returns nothing
-    local integer i= 1
-    local integer teamNumber
-    if ( FF_AutoPick_allyOpen ) then
-        return
+// Candidate `i` of a random draw for team `team`: the team's pool in Single Draft, the whole roster otherwise.
+function HeroPick_Candidate takes integer team, integer i returns integer
+    if HeroPick_PoolRules() then
+        return HeroPick_PoolHero(team, i)
     endif
-    set FF_AutoPick_allyOpen=true
-    if ( udg_selected_mode == 1 ) then
-        return
-    endif
-    loop
-        exitwhen i > 12
-        if ( FF_AutoPick_AllyEligible(i) and GetPlayerController(ConvertedPlayer(i)) == MAP_CONTROL_USER ) then
-            set teamNumber=udg_teamnumber[i]
-            if ( teamNumber >= 1 and teamNumber <= 4 ) then
-                call DisplayTimedTextToForce(udg_team[teamNumber], 12.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[i] + " has no hero. Click the Hero Tavern or type -pick to choose a hero for them.")
-            endif
-        endif
-        set i=i + 1
-    endloop
-    call ExecuteFunc("DraftUpdate")
+    return HeroPick_RosterHero(i)
 endfunction
 
-function FF_AutoPick_Actions takes nothing returns nothing
-    call FF_AutoPick_OnMassStart()
+// How many candidates a random draw for team `team` looks at.
+function HeroPick_CandidateCount takes integer team returns integer
+    if HeroPick_PoolRules() then
+        return HeroPick_PoolSize[team]
+    endif
+    return HeroPick_RosterSize()
 endfunction
 
-// Random Hero's draw for team `team`. Single Draft: one of the heroes the team's own taverns offer right now (not
-// taken, allowed for the team, carries only while the team has no carry), which then counts as taken like a bought
-// one. Other hero modes: any enabled hero. Returns the hero's roster index, 0 when none is left.
-function FFRandom_Draw takes integer team returns integer
+// Whether a random draw may give team `team` hero `id`: a hero the team may pick, and outside Single Draft's pools
+// one nobody has yet.
+function HeroPick_Drawable takes integer team, integer id returns boolean
+    return HeroPick_Available(team, id) and (HeroPick_PoolRules() or not HeroPick_InUse(id))
+endfunction
+
+// A random hero for team `team`, each drawable one equally likely; 0 when none is left.
+function HeroPick_Draw takes integer team returns integer
     local integer i = 1
     local integer count = 0
     local integer pick = 0
-    local integer index
-    if udg_selected_mode == 3 then
-        loop
-            exitwhen i > DraftCount[team]
-            set index = FFR_Index(DraftPool[team*256+i])
-            if not DraftTaken[team*256+i] and index > 0 and not MF_HeroDisabled(udg_hero_type[index]) and (udg_mode_mirror or CarryTav_shop[team] == null or FFR_Allowed(team, index)) and (udg_hero_category[index] < 12 or not CarryTav_locked[team]) then
-                set count = count + 1
-                if GetRandomInt(1, count) == 1 then
-                    set pick = i
-                endif
-            endif
-            set i = i + 1
-        endloop
-        if pick == 0 then
-            return 0
-        endif
-        set DraftTaken[team*256+pick] = true
-        return FFR_Index(DraftPool[team*256+pick])
-    endif
+    local integer id
     loop
-        exitwhen i > udg_total_hero_count
-        if udg_hero_type[i] != 0 and not MF_HeroDisabled(udg_hero_type[i]) and (udg_hero_category[i] < 12 or not CarryTav_locked[team]) then
+        exitwhen i > HeroPick_CandidateCount(team)
+        set id = HeroPick_Candidate(team, i)
+        if HeroPick_Drawable(team, id) then
             set count = count + 1
             if GetRandomInt(1, count) == 1 then
-                set pick = i
+                set pick = id
             endif
         endif
         set i = i + 1
@@ -25198,84 +24836,1106 @@ function FFRandom_Draw takes integer team returns integer
     return pick
 endfunction
 
-// Random Hero (hTRZ, in the Carry Tavern; in All Pick on the last tavern): a hero drawn by FFRandom_Draw (Single
-// Draft: from the team's own pool), for the buyer or, during a pick for a teammate, for that teammate. It is a hero
-// like a bought one: its own food, one per player, no items. Each team has 3 uses.
-function FFRandom_Sold takes nothing returns nothing
-    local unit sold = GetSoldUnit()
-    local unit shop = GetSellingUnit()
-    local player p
-    local integer pn
-    local integer team
-    local integer target
-    local integer index
-    local boolean allowed
-    if GetUnitTypeId(sold) != 'hTRZ' then
-        set sold = null
-        set shop = null
-        return
-    endif
-    set p = GetOwningPlayer(sold)
-    set pn = GetConvertedPlayerId(p)
-    set team = udg_teamnumber[pn]
-    set target = pn
-    call RemoveUnit(sold)
-    if udg_selected_mode == 2 then
-        call RemoveUnitFromStock(shop, 'hTRZ')
-        call AddUnitToStock(shop, 'hTRZ', 1, 1)
-    endif
-    if pn >= 1 and pn <= 12 and udg_herO[pn] != null and not udg_mode_debugmode and DraftPicking[pn] then
-        set target = FF_AP_target[pn]
-    endif
-    set allowed = pn >= 1 and pn <= 12 and team >= 1 and team <= 4 and DraftSellsTo(shop, pn) and T66_RandomLeft[team] > 0
-    if target == pn then
-        set allowed = allowed and (GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING or FF_AutoPick_AllyEligible(pn)) and (udg_herO[pn] == null or udg_mode_debugmode)
-    else
-        set allowed = allowed and target >= 1 and udg_teamnumber[target] == team and FF_AutoPick_AllyEligible(target)
-    endif
-    if allowed then
-        set index = FFRandom_Draw(team)
-        if index > 0 then
-            set T66_RandomLeft[team] = T66_RandomLeft[team] - 1
-            set DraftReleasing = true
-            call CreateNUnitsAtLoc(1, udg_hero_type[index], ConvertedPlayer(target), udg_loc_tavern, bj_UNIT_FACING)
-            set DraftReleasing = false
-            if target != pn then
-                call DisplayTimedTextToForce(udg_team[team], 10.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[pn] + " chose a Random Hero for " + udg_orig_player_name[target] + ".")
-                call DraftEndPick(pn)
-            endif
-            if udg_hero_category[index] >= 12 then
-                call CarryTav_LockTeam(team)
-            endif
-            set DraftDirty[team] = true
-        else
-            call DisplayTextToPlayer(p, 0, 0, "No eligible heroes remain; your Random use was not consumed.")
+// Whether a random draw has anything left to give team `team`.
+function HeroPick_CanDraw takes integer team returns boolean
+    local integer i = 1
+    loop
+        exitwhen i > HeroPick_CandidateCount(team)
+        if HeroPick_Drawable(team, HeroPick_Candidate(team, i)) then
+            return true
         endif
-    else
-        call DisplayTextToPlayer(p, 0, 0, "Random Hero: only for a player of this team who still needs a hero. Each team has 3 shared Random uses.")
-    endif
-    if DraftShopTeam(shop) > 0 and DraftShopTeam(shop) != team then
-        set DraftDirty[DraftShopTeam(shop)] = true
-    endif
+        set i = i + 1
+    endloop
+    return false
+endfunction
 
-    set sold = null
-    set shop = null
+// Whether player `pn` is a human still in the game.
+function HeroPick_IsHumanInGame takes integer pn returns boolean
+    local player p = ConvertedPlayer(pn)
+    local boolean human = GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(p) == MAP_CONTROL_USER
+    set p = null
+    return human and udg_player_active[pn]
+endfunction
+
+// Whether another player of `pn`'s team is a human still in the game (someone who can pick for `pn`).
+function HeroPick_HasHumanAlly takes integer pn returns boolean
+    local integer i = 1
+    loop
+        exitwhen i > 12
+        if i != pn and HeroPick_TeamOf(i) == HeroPick_TeamOf(pn) and HeroPick_IsHumanInGame(i) then
+            return true
+        endif
+        set i = i + 1
+    endloop
+    return false
+endfunction
+
+// Whether a teammate may pick a hero for player `pn` (ally pick, open from the mass start, not in All Random): `pn` is
+// still in the game (a human or a computer; a player who left gets no hero) with a living base and no hero.
+function HeroPick_NeedsAllyPick takes integer pn returns boolean
+    if not HeroPick_AllyPickOpen or HeroPick_TeamOf(pn) == 0 or udg_selected_mode == 1 then
+        return false
+    elseif not udg_player_active[pn] or udg_herO[pn] != null or udg_tp_kill[pn] then
+        return false
+    elseif udg_base[pn] == null or GetWidgetLife(udg_base[pn]) < 0.405 then
+        return false
+    endif
+    return GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING
+endfunction
+
+// How many teammates of player `picker` need a hero picked for them.
+function HeroPick_AlliesInNeed takes integer picker returns integer
+    local integer i = 1
+    local integer count = 0
+    loop
+        exitwhen i > 12
+        if i != picker and HeroPick_TeamOf(i) == HeroPick_TeamOf(picker) and HeroPick_NeedsAllyPick(i) then
+            set count = count + 1
+        endif
+        set i = i + 1
+    endloop
+    return count
+endfunction
+
+// The `nth` (1, 2) teammate of player `picker` who needs a hero picked for them; 0 when there is none.
+function HeroPick_AllyInNeed takes integer picker, integer nth returns integer
+    local integer i = 1
+    loop
+        exitwhen i > 12
+        if i != picker and HeroPick_TeamOf(i) == HeroPick_TeamOf(picker) and HeroPick_NeedsAllyPick(i) then
+            set nth = nth - 1
+            if nth == 0 then
+                return i
+            endif
+        endif
+        set i = i + 1
+    endloop
+    return 0
+endfunction
+
+// Whom a hero player `picker` chooses is for: themselves while they have no hero; once they have one, the teammate who
+// needs a hero; 0 when two teammates need one (the front end asks which). With nobody to pick for it is the picker
+// again: the core refuses that, except in debug mode, which gives an extra hero.
+function HeroPick_TargetOf takes integer picker returns integer
+    if udg_herO[picker] == null or HeroPick_AlliesInNeed(picker) == 0 then
+        return picker
+    elseif HeroPick_AlliesInNeed(picker) == 1 then
+        return HeroPick_AllyInNeed(picker, 1)
+    endif
+    return 0
+endfunction
+
+// Why player `picker` may not pick a hero for player `target` now; "" when they may. A player picks their own hero
+// while they have none (debug mode: one more whenever no teammate needs one); a player with a hero picks for a
+// teammate HeroPick_NeedsAllyPick.
+function HeroPick_PlayerRefusal takes integer picker, integer target returns string
+    local integer team = HeroPick_TeamOf(picker)
+    if team == 0 then
+        return "you are not on a team."
+    elseif not udg_player_active[picker] then
+        return "you are not in the game."
+    elseif target == picker and udg_herO[picker] != null and not HeroPick_DebugMode() then
+        return "you already have a hero."
+    elseif target == picker then
+        return ""
+    elseif HeroPick_TeamOf(target) != team then
+        return "you can pick only for a teammate."
+    elseif udg_herO[picker] == null then
+        return "choose your own hero first."
+    elseif not HeroPick_NeedsAllyPick(target) then
+        return udg_orig_player_name[target] + " cannot get a hero now."
+    endif
+    return ""
+endfunction
+
+// Why the team of player `picker` may not use Random Hero now; "" when it may. A refused Random Hero keeps the use.
+function HeroPick_RandomRefusal takes integer picker returns string
+    local integer team = HeroPick_TeamOf(picker)
+    if not FF_IsPublicGame() then
+        return "Random Hero is only part of Public games."
+    elseif HeroPick_RandomLeft[team] <= 0 then
+        return "your team has used its " + I2S(HeroPick_RANDOM_USES) + " Random Hero picks."
+    elseif not HeroPick_CanDraw(team) then
+        return "no hero your team may pick is left; your team keeps its Random Hero use."
+    endif
+    return ""
+endfunction
+
+// Why player `picker` may not pick hero `id` (HeroPick_RANDOM: Random Hero) for player `target` now; "" when they
+// may. The one question every front end asks.
+function HeroPick_Refusal takes integer picker, integer target, integer id returns string
+    local string reason = HeroPick_PlayerRefusal(picker, target)
+    if reason != "" then
+        return reason
+    elseif id == HeroPick_RANDOM then
+        return HeroPick_RandomRefusal(picker)
+    endif
+    return HeroPick_HeroRefusal(HeroPick_TeamOf(picker), id)
+endfunction
+
+// ---- Registration ---------------------------------------------------------------------------------------------------
+
+// The player who gets a hero picked for player `pn`: in Madness mode the player across (slot pn+6 or pn-6).
+function HeroPick_Receiver takes integer pn returns integer
+    if not udg_mode_madness then
+        return pn
+    elseif pn <= 6 then
+        return pn + 6
+    endif
+    return pn - 6
+endfunction
+
+// Where player `pn`'s base is: their start location.
+function HeroPick_HomeX takes integer pn returns real
+    return GetStartLocationX(GetPlayerStartLocation(ConvertedPlayer(pn)))
+endfunction
+
+function HeroPick_HomeY takes integer pn returns real
+    return GetStartLocationY(GetPlayerStartLocation(ConvertedPlayer(pn)))
+endfunction
+
+// The hero's attributes, gains per level, move speed and turn rate from the roster; No Mass mode starts it five levels'
+// worth of attributes ahead.
+function HeroPick_SetStats takes unit hero returns nothing
+    local integer index = HeroPick_RosterIndex(GetUnitTypeId(hero))
+    local integer ahead = 0
+    if index == 0 then
+        return
+    elseif udg_mode_no_mass then
+        set ahead = 5
+    endif
+    call BlzSetUnitIntegerField(hero, UNIT_IF_STRENGTH, R2I(udg_hero_STR_base[index]) + R2I(udg_hero_STR_inc[index]) * ahead)
+    call BlzSetUnitIntegerField(hero, UNIT_IF_AGILITY, R2I(udg_hero_AGI_base[index]) + R2I(udg_hero_AGI_inc[index]) * ahead)
+    call BlzSetUnitIntegerField(hero, UNIT_IF_INTELLIGENCE, R2I(udg_hero_INT_base[index]) + R2I(udg_hero_INT_inc[index]) * ahead)
+    call BlzSetUnitRealField(hero, UNIT_RF_STRENGTH_PER_LEVEL, udg_hero_STR_inc[index])
+    call BlzSetUnitRealField(hero, UNIT_RF_AGILITY_PER_LEVEL, udg_hero_AGI_inc[index])
+    call BlzSetUnitRealField(hero, UNIT_RF_INTELLIGENCE_PER_LEVEL, udg_hero_INT_inc[index])
+    call SetUnitMoveSpeed(hero, udg_hero_move_base[index])
+    call BlzSetUnitRealField(hero, UNIT_RF_TURN_RATE, udg_hero_turnrate[index])
+endfunction
+
+// The starting items of a picked hero, and No Mass mode's head start in experience.
+function HeroPick_GiveStartItems takes unit hero returns nothing
+    call UnitAddItemById(hero, 'stwp')
+    call UnitAddItemById(hero, 'I001')
+    call UnitAddItemById(hero, 'pinv')
+    call UnitAddItemById(hero, 'hslv')
+    if not udg_mode_inhouse then
+        call UnitAddItemById(hero, 'I01C')
+    endif
+    if udg_mode_no_mass then
+        call AddHeroXP(hero, 1700, false)
+    endif
+endfunction
+
+// The gold a level-1 hero gives its killer.
+function HeroPick_SetBounty takes unit hero returns nothing
+    call BlzSetUnitIntegerField(hero, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(I2R(udg_hero_bounty_base[1]) * HeroPick_BountyFactor(GetUnitTypeId(hero))))
+    call BlzSetUnitIntegerField(hero, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
+    call BlzSetUnitIntegerField(hero, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
+endfunction
+
+// Player `pn`'s name shows their hero: "(Hero) Name".
+function HeroPick_ShowName takes integer pn, unit hero returns nothing
+    local player p = ConvertedPlayer(pn)
+    call SetPlayerName(p, "(" + GetUnitName(hero) + ") " + udg_orig_player_name[pn])
+    set udg_coloured_playername[pn] = udg_colour[pn] + GetPlayerName(p) + "|r"
     set p = null
 endfunction
 
-function FFRandom_Init takes nothing returns nothing
-    local trigger t=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SELL)
-    call TriggerAddAction(t,function FFRandom_Sold)
-    set t=null
+// The admin levels follow the player names (gg_trg_admin_level, which counts with udg_X: the caller's udg_X is kept).
+function HeroPick_RefreshAdmin takes nothing returns nothing
+    local integer x = udg_X
+    call ConditionalTriggerExecute(gg_trg_admin_level)
+    set udg_X = x
 endfunction
 
-function InitTrig_FF_AutoPick_2m takes nothing returns nothing
-    call FFRandom_Init()
-    set gg_trg_FF_AutoPick_2m=CreateTrigger()
-    call TriggerRegisterTimerExpireEventBJ(gg_trg_FF_AutoPick_2m, FF_AutoPick_timer)
-    call TriggerAddAction(gg_trg_FF_AutoPick_2m, function FF_AutoPick_Actions)
+// In the admin's debug mode (-debugmode) a picked hero starts at level 18.
+function HeroPick_DebugReady takes unit hero returns nothing
+    if udg_mode_debugmode then
+        if GetHeroLevel(hero) < 18 then
+            call SetHeroLevel(hero, 18, false)
+        endif
+    endif
 endfunction
+
+// Debug mode: one more hero for a player who has one; their first hero stays udg_herO. An extra hero needs no food,
+// so the player's food always has room for the next click.
+function HeroPick_RegisterExtra takes unit hero, integer pn returns nothing
+    local player p = ConvertedPlayer(pn)
+    call GroupAddUnit(HeroPick_Extras, hero)
+    call SetUnitUseFood(hero, false)
+    call SetUnitPosition(hero, HeroPick_HomeX(pn), HeroPick_HomeY(pn))
+    call HeroPick_SetStats(hero)
+    call HeroPick_GiveStartItems(hero)
+    call SelectUnitForPlayerSingle(hero, p)
+    call HeroPick_DebugReady(hero)
+    set p = null
+endfunction
+
+// Makes `hero` player `pn`'s hero, as every pick does: owned by the player (Madness: the player across), registered
+// (udg_herO, udg_tp_kill, udg_picked_hero), standard attributes, starting items and bounty, at the player's base,
+// the player's name showing it. A player who already has a hero gets nothing (in debug mode an extra hero), and a
+// hero of another type than theirs is removed. Returns whether `hero` became the player's hero.
+function HeroPick_Register takes unit hero, integer pn returns boolean
+    local player p
+    if hero == null or GetUnitTypeId(hero) == 0 or pn < 1 or pn > 12 then
+        return false
+    elseif HeroPick_DebugMode() and udg_herO[pn] != null then
+        call HeroPick_RegisterExtra(hero, pn)
+        return false
+    endif
+    set pn = HeroPick_Receiver(pn)
+    set p = ConvertedPlayer(pn)
+    call SetUnitOwner(hero, p, true)
+    if udg_tp_kill[pn] then
+        if GetUnitTypeId(hero) != HeroPick_HeroOf(pn) then
+            call RemoveUnit(hero)
+        endif
+        set p = null
+        return false
+    endif
+    set udg_tp_kill[pn] = true
+    set udg_herO[pn] = hero
+    set udg_picked_hero[pn] = HeroPick_RosterIndex(GetUnitTypeId(hero))
+    call SetUnitPosition(hero, HeroPick_HomeX(pn), HeroPick_HomeY(pn))
+    call HeroPick_SetStats(hero)
+    call HeroPick_GiveStartItems(hero)
+    call HeroPick_SetBounty(hero)
+    call HeroPick_ShowName(pn, hero)
+    call HeroPick_RefreshAdmin()
+    call PanCameraToTimedForPlayer(p, HeroPick_HomeX(pn), HeroPick_HomeY(pn), 1.00)
+    call zoom_RestoreFromCacheForPlayer(p)
+    call HeroPick_DebugReady(hero)
+    set p = null
+    return true
+endfunction
+
+// Gives player `pn` a new hero of type `id` at their base and registers it, without the pick rules: for the admin's
+// -hero, All Random's start, and HeroPick_Give once the rules allowed the pick. Returns the hero (null for no type).
+function HeroPick_Grant takes integer pn, integer id returns unit
+    if pn < 1 or pn > 12 or id == 0 then
+        return null
+    endif
+    set HeroPick_Last = CreateUnit(ConvertedPlayer(pn), id, HeroPick_HomeX(pn), HeroPick_HomeY(pn), bj_UNIT_FACING)
+    call HeroPick_Register(HeroPick_Last, pn)
+    return HeroPick_Last
+endfunction
+
+// Tells the team that `picker` picked hero `id` (by Random Hero when `random`) for teammate `target`.
+function HeroPick_AnnounceAllyPick takes integer picker, integer target, integer id, boolean random returns nothing
+    local string what = GetObjectName(id)
+    if random then
+        set what = "a Random Hero (" + what + ")"
+    endif
+    call DisplayTimedTextToForce(udg_team[HeroPick_TeamOf(target)], 10.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[picker] + " chose " + what + " for " + udg_orig_player_name[target] + ".")
+endfunction
+
+// Carries out a pick HeroPick_Refusal allowed: hero `id` (HeroPick_RANDOM: drawn for the team, one of its Random
+// uses) for player `target`, picked by `picker`. Returns the hero.
+function HeroPick_Give takes integer picker, integer target, integer id returns unit
+    local integer team = HeroPick_TeamOf(target)
+    local boolean random = id == HeroPick_RANDOM
+    if random then
+        set id = HeroPick_Draw(team)
+        set HeroPick_RandomLeft[team] = HeroPick_RandomLeft[team] - 1
+    endif
+    call HeroPick_Grant(target, id)
+    if target != picker then
+        call HeroPick_AnnounceAllyPick(picker, target, id, random)
+    endif
+    return HeroPick_Last
+endfunction
+
+// The one call a front end makes for a pick: player `picker` picks hero `id` (HeroPick_RANDOM: Random Hero) for player
+// `target` (themselves or a teammate). Returns "" when the hero was given, otherwise why not (then nothing changed).
+function HeroPick_Try takes integer picker, integer target, integer id returns string
+    local string reason = HeroPick_Refusal(picker, target, id)
+    if reason == "" then
+        call HeroPick_Give(picker, target, id)
+    endif
+    return reason
+endfunction
+
+// A computer still without a hero at the mass start, on a team with no human who could pick for it, gets a random hero
+// its team may take (without spending a Random Hero use).
+function HeroPick_GiveComputerHeroes takes nothing returns nothing
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if GetPlayerController(ConvertedPlayer(pn)) == MAP_CONTROL_COMPUTER and HeroPick_NeedsAllyPick(pn) and not HeroPick_HasHumanAlly(pn) then
+            call HeroPick_Grant(pn, HeroPick_Draw(HeroPick_TeamOf(pn)))
+        endif
+        set pn = pn + 1
+    endloop
+endfunction
+
+// Gives every team its Random Hero uses (at the start of the game).
+function HeroPick_ResetRandomUses takes nothing returns nothing
+    local integer team = 1
+    loop
+        exitwhen team > 4
+        set HeroPick_RandomLeft[team] = HeroPick_RANDOM_USES
+        set team = team + 1
+    endloop
+endfunction
+
+// ---- Heroes a script puts into the tavern area ----------------------------------------------------------------------
+
+function HeroPick_AdoptArrival takes nothing returns nothing
+    local unit u = GetEnumUnit()
+    local integer pn = GetConvertedPlayerId(GetOwningPlayer(u))
+    if GetUnitTypeId(u) != 0 and not IsUnitIllusion(u) and pn >= 1 and pn <= 12 and u != udg_herO[pn] and not IsUnitInGroup(u, HeroPick_Extras) then
+        call HeroPick_Register(u, pn)
+    endif
+    set u = null
+endfunction
+
+function HeroPick_AdoptArrivals takes nothing returns nothing
+    call ForGroup(HeroPick_Arrivals, function HeroPick_AdoptArrival)
+    call GroupClear(HeroPick_Arrivals)
+endfunction
+
+// A hero a script creates in the tavern area (test tools) becomes its owner's hero a moment later. Taverns never go
+// through here: their front end removes every hero they sell before that moment, whichever order the game reports the
+// sale and the hero entering the area in.
+function HeroPick_OnArrival takes nothing returns nothing
+    if IsUnitType(GetTriggerUnit(), UNIT_TYPE_HERO) then
+        call GroupAddUnit(HeroPick_Arrivals, GetTriggerUnit())
+        call TimerStart(HeroPick_ArrivalTimer, 0.00, false, function HeroPick_AdoptArrivals)
+    endif
+endfunction
+
+// ==== Tavern front end (Tavern_*) ====================================================================================
+// The taverns players pick heroes in. Single Draft: each team a Hero Tavern (categories 1-11) and a Carry Tavern
+// (carries and Random Hero) on its RC6 spot in the tavern area, or with the project setting taverns.per_player every
+// player their own in front of their base; a player buys with a wisp that only their own taverns reach (the taverns'
+// A05T sells within 200). All Pick: nine taverns in the tavern area sell every hero in play to everyone, bought with an
+// invisible buyer. A sale only stands for a choice: the sold unit is removed at once and the core gives the hero.
+// Taverns are indexed 1-4 (a team's) and 5-16 (a player's: 4 + player number).
+
+// The taverns player `pn` buys from.
+function Tavern_Index takes integer pn returns integer
+    if FF_CFG_TAVERNS_PER_PLAYER then
+        return 4 + pn
+    endif
+    return udg_teamnumber[pn]
+endfunction
+
+// The RC6 spot of team `team`'s Hero Tavern.
+function Tavern_Spot takes integer team returns rect
+    if team == 2 then
+        return gg_rct_SD_TAVERN2
+    elseif team == 3 then
+        return gg_rct_SD_TAVERN3
+    elseif team == 4 then
+        return gg_rct_SD_TAVERN4
+    endif
+    return gg_rct_SD_TAVERN1
+endfunction
+
+// How far east (west when negative) of tavern `index`'s Hero Tavern its Carry Tavern stands: on the outer side of the
+// tavern area for a team (teams 1 and 4 west, 2 and 3 east), east for a player.
+function Tavern_CarrySide takes integer index returns real
+    if index == 1 or index == 4 then
+        return -Tavern_CARRY_APART
+    endif
+    return Tavern_CARRY_APART
+endfunction
+
+// How far north (south when negative) of its taverns a buyer's wisp stands: on the side away from the other team of
+// its half, so only its own two taverns are within reach.
+function Tavern_WispSide takes integer index returns real
+    if index == 1 or index == 2 then
+        return Tavern_WISP_APART
+    endif
+    return -Tavern_WISP_APART
+endfunction
+
+// Which way the taverns of index `index` face: the north teams' south-east, the south teams' and players' north-west.
+function Tavern_Facing takes integer index returns real
+    if index == 1 or index == 2 then
+        return 130.
+    elseif index <= 4 then
+        return 310.
+    endif
+    return 270.
+endfunction
+
+// The direction from player `pn`'s start location towards the map centre (slightly south of it).
+function Tavern_BaseAngle takes integer pn returns real
+    local integer start = GetPlayerStartLocation(ConvertedPlayer(pn))
+    return Atan2(-256.0 - GetStartLocationY(start), -GetStartLocationX(start))
+endfunction
+
+// Where taverns of index `index` stand: a team's on its RC6 spot, a player's in front of their base.
+function Tavern_Place takes integer index returns nothing
+    local integer pn = index - 4
+    local integer start
+    if index <= 4 then
+        set Tavern_X[index] = GetRectCenterX(Tavern_Spot(index))
+        set Tavern_Y[index] = GetRectCenterY(Tavern_Spot(index))
+        return
+    endif
+    set start = GetPlayerStartLocation(ConvertedPlayer(pn))
+    set Tavern_X[index] = GetStartLocationX(start) + Tavern_PLAYER_FRONT*Cos(Tavern_BaseAngle(pn)) - Tavern_CARRY_APART/2.
+    set Tavern_Y[index] = GetStartLocationY(start) + Tavern_PLAYER_FRONT*Sin(Tavern_BaseAngle(pn))
+endfunction
+
+// The team whose pool tavern `shop` sells (a team's or one of its players' Hero or Carry Tavern); 0 for any other shop.
+function Tavern_TeamOf takes unit shop returns integer
+    local integer i = 1
+    loop
+        exitwhen i > 16 or shop == null
+        if shop == Tavern_HeroShop[i] or shop == Tavern_CarryShop[i] then
+            if i <= 4 then
+                return i
+            endif
+            return udg_teamnumber[i - 4]
+        endif
+        set i = i + 1
+    endloop
+    return 0
+endfunction
+
+// Whether `shop` is one of All Pick's nine taverns.
+function Tavern_IsAllPick takes unit shop returns boolean
+    local integer i = Tavern_ALL_PICK_FIRST
+    loop
+        exitwhen i > Tavern_ALL_PICK_LAST
+        if shop == udg_real_shop[i] then
+            return true
+        endif
+        set i = i + 1
+    endloop
+    return false
+endfunction
+
+// Whether `shop` sells heroes to player `pn`: their own Single Draft taverns, or in All Pick the nine taverns.
+function Tavern_SellsTo takes unit shop, integer pn returns boolean
+    if shop == null or HeroPick_TeamOf(pn) == 0 then
+        return false
+    elseif udg_selected_mode == 2 then
+        return Tavern_IsAllPick(shop)
+    endif
+    return shop == Tavern_HeroShop[Tavern_Index(pn)] or shop == Tavern_CarryShop[Tavern_Index(pn)]
+endfunction
+
+// Whether `shop` is a hero tavern (Single Draft Hero or Carry Tavern, All Pick tavern).
+function Tavern_IsTavern takes unit shop returns boolean
+    local integer kind = GetUnitTypeId(shop)
+    return kind == Tavern_HERO_TAVERN or kind == Tavern_CARRY_TAVERN or kind == Tavern_ALL_PICK_TAVERN
+endfunction
+
+// The command-card cell (x + 4*y) of category `category`'s heroes, as their object data places them: categories 1-11
+// fill the Hero Tavern, the carries 12-18 the Carry Tavern next to Random Hero (0/2). A carry shares its cell with a
+// Hero Tavern category, so All Pick's taverns hold at most nine heroes per cell (tests/test_taverns.py checks both).
+function Tavern_Cell takes integer category returns integer
+    if category == 1 or category == 12 then
+        return 0
+    elseif category == 2 or category == 16 then
+        return 1
+    elseif category == 4 or category == 17 then
+        return 2
+    elseif category == 5 then
+        return 3
+    elseif category == 6 or category == 13 then
+        return 4
+    elseif category == 8 then
+        return 5
+    elseif category == 10 or category == 14 then
+        return 6
+    elseif category == 11 then
+        return 7
+    elseif category == 3 then
+        return 8
+    elseif category == 7 or category == 15 then
+        return 9
+    elseif category == 9 or category == 18 then
+        return 10
+    endif
+    return 11
+endfunction
+
+// Restocks the taverns of index `index` from team `team`'s pool: every hero the team may pick, carries in the Carry
+// Tavern, the rest in the Hero Tavern, and Random Hero in the Carry Tavern in Public games.
+function Tavern_Restock takes integer index, integer team returns nothing
+    local integer i = 1
+    local integer id
+    loop
+        exitwhen i > HeroPick_PoolSize[team]
+        set id = HeroPick_PoolHero(team, i)
+        call RemoveUnitFromStock(Tavern_HeroShop[index], id)
+        call RemoveUnitFromStock(Tavern_CarryShop[index], id)
+        if HeroPick_Available(team, id) and HeroPick_IsCarry(id) then
+            call AddUnitToStock(Tavern_CarryShop[index], id, 1, 1)
+        elseif HeroPick_Available(team, id) then
+            call AddUnitToStock(Tavern_HeroShop[index], id, 1, 1)
+        endif
+        set i = i + 1
+    endloop
+    call RemoveUnitFromStock(Tavern_CarryShop[index], Tavern_RANDOM_HERO)
+    if FF_IsPublicGame() then
+        call AddUnitToStock(Tavern_CarryShop[index], Tavern_RANDOM_HERO, 1, 1)
+    endif
+endfunction
+
+// Restocks All Pick's nine taverns: every hero in play once, tavern 13 + n holding a hero when n heroes before it in the
+// roster share its cell (no tavern has two heroes on one button), Random Hero on the last one in Public games.
+function Tavern_StockAllPick takes nothing returns nothing
+    local integer array used
+    local integer shop = Tavern_ALL_PICK_FIRST
+    local integer i
+    local integer id
+    local integer cell
+    loop
+        exitwhen shop > Tavern_ALL_PICK_LAST
+        set i = 1
+        loop
+            exitwhen i > HeroPick_RosterSize()
+            call RemoveUnitFromStock(udg_real_shop[shop], HeroPick_RosterHero(i))
+            set i = i + 1
+        endloop
+        call RemoveUnitFromStock(udg_real_shop[shop], Tavern_RANDOM_HERO)
+        set shop = shop + 1
+    endloop
+    set i = 1
+    loop
+        exitwhen i > HeroPick_RosterSize()
+        set id = HeroPick_RosterHero(i)
+        set cell = Tavern_Cell(HeroPick_Category(id))
+        if HeroPick_InPlay(id) and used[cell] < Tavern_ALL_PICK_LAST - Tavern_ALL_PICK_FIRST + 1 then
+            set used[cell] = used[cell] + 1
+            call AddUnitToStock(udg_real_shop[Tavern_ALL_PICK_FIRST - 1 + used[cell]], id, 1, 1)
+        endif
+        set i = i + 1
+    endloop
+    if FF_IsPublicGame() then
+        call AddUnitToStock(udg_real_shop[Tavern_ALL_PICK_LAST], Tavern_RANDOM_HERO, 1, 1)
+    endif
+endfunction
+
+// Restocks every tavern that stands, from the pools and the rules as they are now.
+function Tavern_RestockAll takes nothing returns nothing
+    local integer index = 1
+    if udg_selected_mode == 2 then
+        call Tavern_StockAllPick()
+        return
+    endif
+    loop
+        exitwhen index > 16
+        if Tavern_HeroShop[index] != null then
+            if index <= 4 then
+                call Tavern_Restock(index, index)
+            else
+                call Tavern_Restock(index, udg_teamnumber[index - 4])
+            endif
+        endif
+        set index = index + 1
+    endloop
+endfunction
+
+// Builds the Hero and Carry Tavern of index `index`, named for `owner`.
+function Tavern_Build takes integer index, string owner returns nothing
+    set Tavern_HeroShop[index] = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), Tavern_HERO_TAVERN, Tavern_X[index], Tavern_Y[index], Tavern_Facing(index))
+    set Tavern_CarryShop[index] = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), Tavern_CARRY_TAVERN, Tavern_X[index] + Tavern_CarrySide(index), Tavern_Y[index], Tavern_Facing(index))
+    call BlzSetUnitName(Tavern_HeroShop[index], owner + " - Hero Tavern")
+    call BlzSetUnitName(Tavern_CarryShop[index], owner + " - Carry Tavern |cffff8000(MAX 1)|r")
+    call BlzUnitHideAbility(Tavern_HeroShop[index], 'A05T', true)
+    call BlzUnitHideAbility(Tavern_CarryShop[index], 'A05T', true)
+    call SetUnitTypeSlots(Tavern_HeroShop[index], 12)
+    call SetUnitTypeSlots(Tavern_CarryShop[index], 12)
+    if index > 4 then
+        call SetUnitScale(Tavern_HeroShop[index], 0.70, 0.70, 0.70)
+        call SetUnitScale(Tavern_CarryShop[index], 0.70, 0.70, 0.70)
+        call BlzSetUnitRealField(Tavern_HeroShop[index], UNIT_RF_SELECTION_SCALE, 0.9*BlzGetUnitRealField(Tavern_HeroShop[index], UNIT_RF_SELECTION_SCALE))
+        call BlzSetUnitRealField(Tavern_CarryShop[index], UNIT_RF_SELECTION_SCALE, 0.9*BlzGetUnitRealField(Tavern_CarryShop[index], UNIT_RF_SELECTION_SCALE))
+    endif
+endfunction
+
+// Opens the taverns of index `index` for team `team` (named `owner`), if they are not open yet.
+function Tavern_Open takes integer index, integer team, string owner returns nothing
+    if Tavern_HeroShop[index] == null then
+        call Tavern_Build(index, owner)
+        call Tavern_Restock(index, team)
+    endif
+endfunction
+
+// Removes the taverns of index `index`.
+function Tavern_Close takes integer index returns nothing
+    if Tavern_HeroShop[index] != null then
+        call RemoveUnit(Tavern_HeroShop[index])
+        call RemoveUnit(Tavern_CarryShop[index])
+        set Tavern_HeroShop[index] = null
+        set Tavern_CarryShop[index] = null
+    endif
+endfunction
+
+// An invisible buyer for player `p` at x, y: what lets a player buy in All Pick's taverns.
+function Tavern_CreateBuyer takes player p, real x, real y returns unit
+    local unit buyer = CreateUnit(p, 'h01G', x, y, 0.0)
+    call UnitRemoveAbility(buyer, 'A01R')
+    call UnitRemoveAbility(buyer, 'A01F')
+    call UnitRemoveAbility(buyer, 'A01T')
+    call SetUnitUseFood(buyer, false)
+    call SetUnitPathing(buyer, false)
+    call SetUnitX(buyer, x)
+    call SetUnitY(buyer, y)
+    call SetUnitInvulnerable(buyer, true)
+    call SetUnitScale(buyer, 0.01, 0.01, 0.01)
+    call SetUnitVertexColor(buyer, 255, 255, 255, 0)
+    call BlzSetUnitName(buyer, "Hero hiring access")
+    set Tavern_LastBuyer = buyer
+    set buyer = null
+    return Tavern_LastBuyer
+endfunction
+
+// Shows player `pn` the Hero Tavern of index `index`.
+function Tavern_Show takes integer pn, integer index returns nothing
+    local player p = ConvertedPlayer(pn)
+    call SelectUnitForPlayerSingle(Tavern_HeroShop[index], p)
+    call PanCameraToTimedForPlayer(p, Tavern_X[index] + Tavern_CarrySide(index)/2., Tavern_Y[index], 0.25)
+    set p = null
+endfunction
+
+// Gives player `pn` a wisp between the taverns of index `index`; a player choosing their own hero is shown the taverns.
+function Tavern_GiveWisp takes integer pn, integer index returns nothing
+    if Tavern_Wisp[pn] == null then
+        set Tavern_Wisp[pn] = CreateUnit(ConvertedPlayer(pn), Tavern_WISP, Tavern_X[index] + Tavern_CarrySide(index)/2., Tavern_Y[index] + Tavern_WispSide(index), 90.)
+        if udg_herO[pn] == null then
+            call Tavern_Show(pn, index)
+        endif
+    endif
+endfunction
+
+// Takes player `pn`'s wisp (or All Pick buyer) away.
+function Tavern_TakeWisp takes integer pn returns nothing
+    if Tavern_Wisp[pn] != null then
+        call RemoveUnit(Tavern_Wisp[pn])
+        set Tavern_Wisp[pn] = null
+    endif
+endfunction
+
+// All Pick: a player who may buy gets an invisible buyer and sight in the tavern area.
+function Tavern_UpdateAllPick takes integer pn, boolean wants returns nothing
+    local player p = ConvertedPlayer(pn)
+    if wants and Tavern_Wisp[pn] == null then
+        set Tavern_Wisp[pn] = Tavern_CreateBuyer(p, GetRectCenterX(gg_rct_TAVERN_AREA), GetRectCenterY(gg_rct_TAVERN_AREA))
+        if Tavern_Vision[pn] == null then
+            set Tavern_Vision[pn] = CreateFogModifierRect(p, FOG_OF_WAR_VISIBLE, gg_rct_TAVERN_AREA, true, false)
+        endif
+        call FogModifierStart(Tavern_Vision[pn])
+        if udg_herO[pn] == null then
+            call SelectUnitForPlayerSingle(udg_real_shop[Tavern_ALL_PICK_FIRST], p)
+            call PanCameraToTimedForPlayer(p, GetRectCenterX(gg_rct_TAVERN_AREA), GetRectCenterY(gg_rct_TAVERN_AREA), 0.25)
+        endif
+    elseif not wants and Tavern_Wisp[pn] != null then
+        call Tavern_TakeWisp(pn)
+        call FogModifierStop(Tavern_Vision[pn])
+    endif
+    set p = null
+endfunction
+
+// Per-player taverns: a player's own taverns and wisp stand while they may buy.
+function Tavern_UpdatePlayer takes integer pn, boolean wants returns nothing
+    if wants then
+        call Tavern_Open(4 + pn, udg_teamnumber[pn], GetPlayerName(ConvertedPlayer(pn)))
+        call Tavern_GiveWisp(pn, 4 + pn)
+    else
+        call Tavern_TakeWisp(pn)
+        call Tavern_Close(4 + pn)
+    endif
+endfunction
+
+// Whether player `pn` buys in the taverns now: a player in the game without a hero (debug mode: always), or with a
+// hero while a teammate needs one picked for them.
+function Tavern_Wants takes integer pn returns boolean
+    if HeroPick_TeamOf(pn) == 0 or not udg_player_active[pn] or GetPlayerSlotState(ConvertedPlayer(pn)) != PLAYER_SLOT_STATE_PLAYING then
+        return false
+    endif
+    return udg_herO[pn] == null or HeroPick_DebugMode() or HeroPick_AlliesInNeed(pn) > 0
+endfunction
+
+// Opens and closes the taverns and wisps as the players' needs are now.
+function Tavern_Update takes nothing returns nothing
+    local integer pn = 1
+    local integer team
+    local integer array waiting
+    loop
+        exitwhen pn > 12
+        set team = HeroPick_TeamOf(pn)
+        if udg_selected_mode == 2 then
+            call Tavern_UpdateAllPick(pn, Tavern_Wants(pn))
+        elseif FF_CFG_TAVERNS_PER_PLAYER then
+            call Tavern_UpdatePlayer(pn, Tavern_Wants(pn))
+        elseif Tavern_Wants(pn) then
+            set waiting[team] = waiting[team] + 1
+            call Tavern_Open(team, team, "Team " + I2S(team))
+            call Tavern_GiveWisp(pn, team)
+        else
+            call Tavern_TakeWisp(pn)
+        endif
+        set pn = pn + 1
+    endloop
+    set team = 1
+    loop
+        exitwhen team > 4 or udg_selected_mode == 2 or FF_CFG_TAVERNS_PER_PLAYER
+        if waiting[team] == 0 then
+            call Tavern_Close(team)
+        endif
+        set team = team + 1
+    endloop
+endfunction
+
+// Why tavern `shop` does not sell to player `pn`; "" when it does.
+function Tavern_Refusal takes unit shop, integer pn returns string
+    local integer owner = Tavern_TeamOf(shop)
+    if Tavern_SellsTo(shop, pn) then
+        return ""
+    elseif owner > 0 and owner != HeroPick_TeamOf(pn) then
+        return "this tavern belongs to another team. Pick from your own team's taverns."
+    endif
+    return "this tavern does not sell to you."
+endfunction
+
+// Once a sale is over: the taverns and wisps follow the pick, and the stock is whole again (the game takes the sold
+// unit off the stock around the sale event, so restocking inside the event could be undone).
+function Tavern_AfterSale takes nothing returns nothing
+    call Tavern_Update()
+    call Tavern_RestockAll()
+endfunction
+
+// Player `picker` picks hero `id` (HeroPick_RANDOM: Random Hero) for player `target`; they are told when it fails.
+function Tavern_Pick takes integer picker, integer target, integer id returns nothing
+    local string reason = HeroPick_Try(picker, target, id)
+    if reason != "" then
+        call DisplayTimedTextToPlayer(ConvertedPlayer(picker), 0, 0, 8.00, "|cffffcc00Hero Pick:|r " + reason)
+    endif
+    call TimerStart(Tavern_SaleTimer, 0.00, false, function Tavern_AfterSale)
+endfunction
+
+// Asks player `picker`, whose purchase of hero `id` could be for either of two teammates, which one it is for.
+function Tavern_AskWhichAlly takes integer picker, integer id returns nothing
+    local integer first = HeroPick_AllyInNeed(picker, 1)
+    local integer second = HeroPick_AllyInNeed(picker, 2)
+    set Tavern_Pending[picker] = true
+    set Tavern_PendingHero[picker] = id
+    call DialogClear(Tavern_AllyDialog[picker])
+    call DialogSetMessage(Tavern_AllyDialog[picker], "Who is this hero for?")
+    set Tavern_AllySlot[picker*4 + 1] = first
+    set Tavern_AllySlot[picker*4 + 2] = second
+    set Tavern_AllyButton[picker*4 + 1] = DialogAddButton(Tavern_AllyDialog[picker], udg_orig_player_name[first], 0)
+    set Tavern_AllyButton[picker*4 + 2] = DialogAddButton(Tavern_AllyDialog[picker], udg_orig_player_name[second], 0)
+    call DialogAddButton(Tavern_AllyDialog[picker], "Cancel", 0)
+    call DialogDisplay(ConvertedPlayer(picker), Tavern_AllyDialog[picker], true)
+endfunction
+
+// The answer to Tavern_AskWhichAlly: the hero goes to the chosen teammate (if the core still allows it); Cancel
+// leaves everything as it was.
+function Tavern_OnAllyDialog takes nothing returns nothing
+    local integer picker = GetConvertedPlayerId(GetTriggerPlayer())
+    local button clicked = GetClickedButton()
+    local integer target = 0
+    if clicked == Tavern_AllyButton[picker*4 + 1] then
+        set target = Tavern_AllySlot[picker*4 + 1]
+    elseif clicked == Tavern_AllyButton[picker*4 + 2] then
+        set target = Tavern_AllySlot[picker*4 + 2]
+    endif
+    if Tavern_Pending[picker] and target != 0 then
+        call Tavern_Pick(picker, target, Tavern_PendingHero[picker])
+    endif
+    set Tavern_Pending[picker] = false
+    set clicked = null
+endfunction
+
+// A tavern sold a hero or Random Hero. The sold unit goes away at once, wherever the game set it down; the core then
+// gives the picked hero at its owner's base (HeroPick_TargetOf decides whose), or the buyer is told why not. Heroes
+// cost no gold or lumber, and every player has food and hero slots for a second hero (HeroPick_FOOD_CAP, no hero
+// limit), so every click arrives here and a refused sale needs no refund beyond the restock.
+function Tavern_OnSale takes nothing returns nothing
+    local unit shop = GetSellingUnit()
+    local unit sold = GetSoldUnit()
+    local integer id = GetUnitTypeId(sold)
+    local integer pn = GetConvertedPlayerId(GetOwningPlayer(sold))
+    local string reason
+    if Tavern_IsTavern(shop) and (id == Tavern_RANDOM_HERO or IsHeroUnitId(id)) then
+        call RemoveUnit(sold)
+        if id == Tavern_RANDOM_HERO then
+            set id = HeroPick_RANDOM
+        endif
+        set reason = Tavern_Refusal(shop, pn)
+        if reason != "" then
+            call DisplayTimedTextToPlayer(ConvertedPlayer(pn), 0, 0, 8.00, "|cffffcc00Hero Pick:|r " + reason)
+            call TimerStart(Tavern_SaleTimer, 0.00, false, function Tavern_AfterSale)
+        elseif HeroPick_TargetOf(pn) == 0 then
+            call Tavern_AskWhichAlly(pn, id)
+        else
+            call Tavern_Pick(pn, HeroPick_TargetOf(pn), id)
+        endif
+    endif
+    set shop = null
+    set sold = null
+endfunction
+
+// ---- Ally pick: after the mass start a player with a hero buys one for a teammate without -------------------------
+
+// Tells player `pn`, who has a hero, whom a purchase in their taverns is for.
+function Tavern_TellTarget takes integer pn returns nothing
+    local integer count = HeroPick_AlliesInNeed(pn)
+    local string text = ""
+    if count == 1 then
+        set text = "your purchase picks a hero for " + udg_orig_player_name[HeroPick_AllyInNeed(pn, 1)] + "."
+    elseif count == 2 then
+        set text = "your purchase picks a hero for " + udg_orig_player_name[HeroPick_AllyInNeed(pn, 1)] + " or " + udg_orig_player_name[HeroPick_AllyInNeed(pn, 2)] + " (you choose after buying)."
+    elseif HeroPick_DebugMode() then
+        set text = "debug mode: your purchase is an extra hero for you."
+    endif
+    if text != "" then
+        call DisplayTimedTextToPlayer(ConvertedPlayer(pn), 0, 0, 6.00, "|cffffcc00Hero Pick:|r " + text)
+    endif
+endfunction
+
+// -pick: shows the player their taverns and whom a purchase there is for.
+function Tavern_OnPickChat takes nothing returns nothing
+    local integer pn = GetConvertedPlayerId(GetTriggerPlayer())
+    if pn >= 1 and pn <= 12 and HeroPick_TeamOf(pn) > 0 and Tavern_HeroShop[Tavern_Index(pn)] != null then
+        call Tavern_Show(pn, Tavern_Index(pn))
+    endif
+    if pn >= 1 and pn <= 12 and udg_herO[pn] != null then
+        call Tavern_TellTarget(pn)
+    endif
+endfunction
+
+// Selecting one of the team's taverns: a player with a hero is told whom a purchase is for. With per-player taverns,
+// selecting another player's tavern selects one's own.
+function Tavern_OnSelect takes nothing returns nothing
+    local player p = GetTriggerPlayer()
+    local integer pn = GetConvertedPlayerId(p)
+    local unit u = GetTriggerUnit()
+    if pn >= 1 and pn <= 12 and udg_herO[pn] != null and (Tavern_SellsTo(u, pn) or Tavern_TeamOf(u) == HeroPick_TeamOf(pn)) then
+        call Tavern_TellTarget(pn)
+    endif
+    if FF_CFG_TAVERNS_PER_PLAYER and pn >= 1 and pn <= 12 and Tavern_HeroShop[4 + pn] != null and GetUnitTypeId(u) == Tavern_HERO_TAVERN and u != Tavern_HeroShop[4 + pn] then
+        call SelectUnitForPlayerSingle(Tavern_HeroShop[4 + pn], p)
+    elseif FF_CFG_TAVERNS_PER_PLAYER and pn >= 1 and pn <= 12 and Tavern_CarryShop[4 + pn] != null and GetUnitTypeId(u) == Tavern_CARRY_TAVERN and u != Tavern_CarryShop[4 + pn] then
+        call SelectUnitForPlayerSingle(Tavern_CarryShop[4 + pn], p)
+    endif
+    set u = null
+    set p = null
+endfunction
+
+// The mass start opens the ally pick: computers with no human teammate get a hero, and every team is told who still
+// has none.
+function Tavern_OpenAllyPick takes nothing returns nothing
+    local integer pn = 1
+    if HeroPick_AllyPickOpen then
+        return
+    endif
+    set HeroPick_AllyPickOpen = true
+    call HeroPick_GiveComputerHeroes()
+    loop
+        exitwhen pn > 12
+        if HeroPick_NeedsAllyPick(pn) then
+            call DisplayTimedTextToForce(udg_team[HeroPick_TeamOf(pn)], 12.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[pn] + " has no hero. A teammate with a hero picks one for them by buying in the team's taverns (-pick shows them).")
+        endif
+        set pn = pn + 1
+    endloop
+    call Tavern_Update()
+endfunction
+
+// The ally pick's dialog, -pick and the tavern selection.
+function Tavern_InitAllyPick takes nothing returns nothing
+    local trigger dialogs = CreateTrigger()
+    local trigger chat = CreateTrigger()
+    local trigger selects = CreateTrigger()
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        set Tavern_AllyDialog[pn] = DialogCreate()
+        call TriggerRegisterDialogEvent(dialogs, Tavern_AllyDialog[pn])
+        call TriggerRegisterPlayerChatEvent(chat, ConvertedPlayer(pn), "-pick", true)
+        set pn = pn + 1
+    endloop
+    call TriggerAddAction(dialogs, function Tavern_OnAllyDialog)
+    call TriggerAddAction(chat, function Tavern_OnPickChat)
+    call TriggerRegisterAnyUnitEventBJ(selects, EVENT_PLAYER_UNIT_SELECTED)
+    call TriggerAddAction(selects, function Tavern_OnSelect)
+    set dialogs = null
+    set chat = null
+    set selects = null
+endfunction
+
+// ==== Pick record (PickRecord_*): every team's pool and picks in the Quests (F9) and on -draft ======================
+
+// What team `team` may pick from.
+function PickRecord_PoolText takes integer team returns string
+    local string text = "Pool:"
+    local integer i = 1
+    local integer id
+    if udg_selected_mode == 2 then
+        return "All Pick: every hero in play, in the nine taverns of the tavern area."
+    elseif not HeroPick_PoolRules() then
+        return "All Random: every player gets a random hero."
+    endif
+    loop
+        exitwhen i > HeroPick_PoolSize[team]
+        set id = HeroPick_PoolHero(team, i)
+        set text = text + "|n" + GetObjectName(id)
+        if HeroPick_TeamHas(team, id) then
+            set text = text + " (picked)"
+        endif
+        set i = i + 1
+    endloop
+    return text
+endfunction
+
+// Each player of team `team` and their hero.
+function PickRecord_PicksText takes integer team returns string
+    local string text = "Picks:"
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if HeroPick_TeamOf(pn) == team and GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING then
+            if HeroPick_HeroOf(pn) != 0 then
+                set text = text + "|n" + udg_orig_player_name[pn] + ": " + GetUnitName(udg_herO[pn])
+            else
+                set text = text + "|n" + udg_orig_player_name[pn] + ": choosing"
+            endif
+        endif
+        set pn = pn + 1
+    endloop
+    return text
+endfunction
+
+// Team `team`'s record: pool, picks and, in Public games, the Random Hero uses left.
+function PickRecord_Text takes integer team returns string
+    local string text = PickRecord_PoolText(team) + "|n|n" + PickRecord_PicksText(team)
+    if FF_IsPublicGame() then
+        set text = text + "|n|nRandom Hero uses left: " + I2S(HeroPick_RandomLeft[team]) + "/" + I2S(HeroPick_RANDOM_USES) + " (shared by the team)."
+    endif
+    return text
+endfunction
+
+// Writes every team's record into its quest.
+function PickRecord_Update takes nothing returns nothing
+    local integer team = 1
+    loop
+        exitwhen team > 4
+        call QuestSetDescription(PickRecord_Quest[team], PickRecord_Text(team))
+        set team = team + 1
+    endloop
+endfunction
+
+// -draft: every team's record for the player who asks.
+function PickRecord_Show takes nothing returns nothing
+    local integer team = 1
+    loop
+        exitwhen team > 4
+        call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 30, "Team " + I2S(team) + ": " + PickRecord_Text(team))
+        set team = team + 1
+    endloop
+endfunction
+
+// Creates the four quests, -draft and the record's refresh.
+function PickRecord_Start takes nothing returns nothing
+    local trigger chat = CreateTrigger()
+    local integer team = 1
+    local integer pn = 0
+    loop
+        exitwhen team > 4
+        set PickRecord_Quest[team] = CreateQuest()
+        call QuestSetTitle(PickRecord_Quest[team], "Team " + I2S(team) + " - Draft Record")
+        call QuestSetIconPath(PickRecord_Quest[team], "ReplaceableTextures\\CommandButtons\\BTNAltarOfKings.blp")
+        call QuestSetRequired(PickRecord_Quest[team], false)
+        call QuestSetDiscovered(PickRecord_Quest[team], true)
+        set team = team + 1
+    endloop
+    loop
+        exitwhen pn > 23
+        call TriggerRegisterPlayerChatEvent(chat, Player(pn), "-draft", true)
+        set pn = pn + 1
+    endloop
+    call TriggerAddAction(chat, function PickRecord_Show)
+    call PickRecord_Update()
+    call TimerStart(CreateTimer(), 1.00, true, function PickRecord_Update)
+    call DisplayTextToForce(GetPlayersAll(), "Every team's hero pool and picks are in the Quests (F9), or type -draft.")
+    set chat = null
+endfunction
+
+// ---- Start ----------------------------------------------------------------------------------------------------------
+
+// Clears the mode selection's units and sight from the tavern area.
+function Tavern_ClearModeSelection takes nothing returns nothing
+    local group g = CreateGroup()
+    local unit u
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if udg_Tavern_Visibility[pn] != null then
+            call FogModifierStop(udg_Tavern_Visibility[pn])
+        endif
+        set pn = pn + 1
+    endloop
+    call GroupEnumUnitsInRect(g, gg_rct_TAVERN_AREA, null)
+    loop
+        set u = FirstOfGroup(g)
+        exitwhen u == null
+        call GroupRemoveUnit(g, u)
+        if GetUnitTypeId(u) == 'h01G' or GetUnitTypeId(u) == 'h03Y' then
+            call RemoveUnit(u)
+        endif
+    endloop
+    call DestroyGroup(g)
+    call T66_StopViews()
+    set g = null
+endfunction
+
+// All Pick's nine taverns show every hero on their own buttons.
+function Tavern_SetUpAllPick takes nothing returns nothing
+    local integer shop = Tavern_ALL_PICK_FIRST
+    loop
+        exitwhen shop > Tavern_ALL_PICK_LAST
+        call SetUnitTypeSlots(udg_real_shop[shop], 12)
+        call BlzUnitHideAbility(udg_real_shop[shop], 'Ane2', true)
+        call ShowUnit(udg_real_shop[shop], true)
+        set shop = shop + 1
+    endloop
+    call Tavern_StockAllPick()
+endfunction
+
+// The hero pick starts with the game (Start_game): taverns, sales, the ally pick, the pick record.
+function Tavern_Start takes nothing returns nothing
+    local trigger sales = CreateTrigger()
+    local integer index = 1
+    if Tavern_Started then
+        return
+    endif
+    set Tavern_Started = true
+    call HeroPick_ResetRandomUses()
+    call Tavern_ClearModeSelection()
+    loop
+        exitwhen index > 16
+        call Tavern_Place(index)
+        set index = index + 1
+    endloop
+    if udg_selected_mode == 2 then
+        call Tavern_SetUpAllPick()
+    endif
+    call TriggerRegisterAnyUnitEventBJ(sales, EVENT_PLAYER_UNIT_SELL)
+    call TriggerAddAction(sales, function Tavern_OnSale)
+    call Tavern_InitAllyPick()
+    call PickRecord_Start()
+    call Tavern_Update()
+    call TimerStart(CreateTimer(), 0.25, true, function Tavern_Update)
+    set sales = null
+endfunction
+// ==== end of hero picking ============================================================================================
+
+
+
+
+
+
 
 function Trig_Start_SD_Func006C takes nothing returns boolean
     if ( not ( udg_mode_mirror == true ) ) then
@@ -25300,107 +25960,11 @@ function Trig_Start_SD_Func018A takes nothing returns nothing
     // Draft records are public without permanent tavern vision.
 endfunction
 
-function Trig_Start_SD_Func021C takes nothing returns boolean
-    if ( not ( udg_temp_int == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Start_SD_Func022Func002A takes nothing returns nothing
-    call RemoveUnit(GetEnumUnit())
-endfunction
-
-function Trig_Start_SD_Func022Func006Func001A takes nothing returns nothing
-    set udg_hero[udg_X]=GetUnitTypeId(GetEnumUnit())
-    call GroupRemoveUnitSimple(GetEnumUnit(), udg_all_heros)
-endfunction
-
-function Trig_Start_SD_Func022Func027A takes nothing returns nothing
-    call RemoveUnit(GetEnumUnit())
-endfunction
-
-function Trig_Start_SD_Func022Func029C takes nothing returns boolean
-    return false
-endfunction
-
-function Trig_Start_SD_Func022Func030Func001Func001Func001C takes nothing returns boolean
-    if ( not ( udg_hero_category[udg_X] == udg_temp_int ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Start_SD_Func022Func030Func001A takes nothing returns nothing
-    set udg_temp_int=1
-    loop
-        exitwhen udg_temp_int > udg_numberofSDcategories
-        if ( Trig_Start_SD_Func022Func030Func001Func001Func001C() ) then
-            call GroupAddUnitSimple(GetEnumUnit(), udg_hero_category_group[udg_temp_int])
-        else
-            call DoNothing()
-        endif
-        set udg_temp_int=udg_temp_int + 1
-    endloop
-endfunction
-
-function Trig_Start_SD_Func022Func041Func001Func001Func001Func002C takes nothing returns boolean
-    if ( not ( udg_X_category == 9 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Start_SD_Func022Func041Func001Func001Func001Func003C takes nothing returns boolean
-    if ( not ( udg_X_category == 10 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Start_SD_Func022Func041Func001Func001Func001Func004C takes nothing returns boolean
-    if ( not ( udg_X_category == 11 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function SD_StockOffer takes integer raw returns nothing
-    local integer autoIndex
-    set FFR_Seeded[FFR_Index(raw)] = true
-    call MF_StockUnitBJ(raw, CarryTav_ShopFor(udg_temp_int , udg_X_category), 1, 1)
-    set FF_AutoPick_count[udg_temp_int]=FF_AutoPick_count[udg_temp_int] + 1
-    set autoIndex=udg_temp_int * 32 + FF_AutoPick_count[udg_temp_int]
-    set FF_AutoPick_hero[autoIndex]=raw
-    set FF_AutoPick_category[autoIndex]=udg_X_category
-    call CarryTav_Register(udg_temp_int , udg_X_category , raw)
-endfunction
-
-function Trig_Start_SD_Func022Func041Func001Func001Func001A takes nothing returns nothing
-    call SD_StockOffer(GetUnitTypeId(GetEnumUnit()))
-    call GroupRemoveUnitSimple(GetEnumUnit(), udg_hero_category_group[udg_X_category])
-endfunction
-
-function Trig_Start_SD_Func022Func041C takes nothing returns boolean
-    if ( not ( udg_mode_mirror == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
 function Trig_Start_SD_Func022Func043A takes nothing returns nothing
     call RemoveUnit(GetEnumUnit())
 endfunction
 
-function Trig_Start_SD_Func022C takes nothing returns boolean
-    if ( not ( udg_classic54 == false ) ) then
-        return false
-    endif
-    return true
-endfunction
-
 function Trig_Start_SD_Actions takes nothing returns nothing
-    local integer poolSize
     set udg_Host_Picked_A_Game_Mode=true
     //                                                                                                                                     
     call EnableTrigger(gg_trg_swap_command)
@@ -25433,146 +25997,23 @@ function Trig_Start_SD_Actions takes nothing returns nothing
     call ForForce(udg_team[2], function Trig_Start_SD_Func016A)
     call ForForce(udg_team[3], function Trig_Start_SD_Func017A)
     call ForForce(udg_team[4], function Trig_Start_SD_Func018A)
-    // ADD HEROS INTO TAVERNS
-    set udg_temp_int=GetRandomInt(1, 2)
-    if ( Trig_Start_SD_Func021C() ) then
+    // One of two heroes sits out each game.
+    if GetRandomInt(1, 2) == 1 then
         set udg_hero_category[90]=0
     else
         set udg_hero_category[85]=0
     endif
-    if ( Trig_Start_SD_Func022C() ) then
-        // CHANGE SOME OF THE HEROS CATEGORIES IF PRIV MODE
-        if ( Trig_Start_SD_Func022Func029C() ) then
-            set udg_numberofSDcategories=6
-        else
-            set udg_numberofSDcategories=18
-        endif
-        set udg_X=1
-        loop
-            exitwhen udg_X > udg_total_hero_count
-            call ForGroupBJ(GetUnitsOfTypeIdAll(udg_hero_type[udg_X]), function Trig_Start_SD_Func022Func030Func001A)
-            set udg_X=udg_X + 1
-        endloop
-        // Real Shops
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[1], 130.00)
-        set udg_real_shop[1]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[2], 130.00)
-        set udg_real_shop[2]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[3], 310.00)
-        set udg_real_shop[3]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[4], 310.00)
-        set udg_real_shop[4]=GetLastCreatedUnit()
-        // ADD HEROS INTO TAVERNS
-        if ( Trig_Start_SD_Func022Func041C() ) then
-            set udg_mm_combo_id=GetRandomInt(0, udg_mm_max)
-            set udg_X=1
-            loop
-                exitwhen udg_X > 4
-                call MF_StockUnitBJ(udg_hero_type[udg_mm_hero_1[udg_mm_combo_id]], udg_real_shop[udg_X], 1, 1)
-                call MF_StockUnitBJ(udg_hero_type[udg_mm_hero_2[udg_mm_combo_id]], udg_real_shop[udg_X], 1, 1)
-                call MF_StockUnitBJ(udg_hero_type[udg_mm_hero_3[udg_mm_combo_id]], udg_real_shop[udg_X], 1, 1)
-                set udg_X=udg_X + 1
-            endloop
-        else
-            // CarryTav: second altar per team for categories 12-18
-            if ( udg_numberofSDcategories >= 12 ) then
-                call CarryTav_CreateAltars()
-            endif
-            set udg_X=1
-            loop
-                exitwhen udg_X > 4
-                set FF_AutoPick_count[udg_X]=0
-                set udg_X=udg_X + 1
-            endloop
-            set udg_temp_int=1
-            loop
-                exitwhen udg_temp_int > 4
-                set udg_X_category=1
-                loop
-                    exitwhen udg_X_category > udg_numberofSDcategories
-                    call ForGroupBJ(GetRandomSubGroup(1, udg_hero_category_group[udg_X_category]), function Trig_Start_SD_Func022Func041Func001Func001Func001A)
-                    set udg_X_category=udg_X_category + 1
-                endloop
-                set udg_temp_int=udg_temp_int + 1
-            endloop
-        endif
-        set udg_temp_unitgroup=GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_Start_SD_Func022Func043A)
-        call DestroyGroup(udg_temp_unitgroup)
-        set udg_X=1
-        loop
-            exitwhen udg_X > udg_numberofSDcategories
-            call DestroyGroup(udg_hero_category_group[udg_X])
-            set udg_X=udg_X + 1
-        endloop
-        call DestroyGroup(udg_temp_unitgroup)
-        call DestroyTrigger(GetTriggeringTrigger())
+    if udg_mode_mirror then
+        set udg_mm_combo_id=GetRandomInt(0, udg_mm_max)
+        call HeroPick_AddToEveryPool(udg_hero_type[udg_mm_hero_1[udg_mm_combo_id]])
+        call HeroPick_AddToEveryPool(udg_hero_type[udg_mm_hero_2[udg_mm_combo_id]])
+        call HeroPick_AddToEveryPool(udg_hero_type[udg_mm_hero_3[udg_mm_combo_id]])
     else
-        call ForGroupBJ(GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE)), function Trig_Start_SD_Func022Func002A)
-        set udg_X=1
-        loop
-            exitwhen udg_X > udg_total_hero_count
-            call CreateNUnitsAtLoc(1, udg_hero_type[udg_X], Player(PLAYER_NEUTRAL_PASSIVE), GetRectCenter(gg_rct_EXILE), bj_UNIT_FACING)
-            set udg_X=udg_X + 1
-        endloop
-        set udg_all_heros=GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE))
-        set poolSize=CountUnitsInGroup(udg_all_heros)
-        set udg_X=1
-        loop
-            exitwhen udg_X > poolSize
-            call ForGroupBJ(GetRandomSubGroup(1, udg_all_heros), function Trig_Start_SD_Func022Func006Func001A)
-            set udg_X=udg_X + 1
-        endloop
-        // Real Shops
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[1], 130.00)
-        set udg_real_shop[1]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[2], 130.00)
-        set udg_real_shop[2]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[3], 310.00)
-        set udg_real_shop[3]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[4], 310.00)
-        set udg_real_shop[4]=GetLastCreatedUnit()
-        set udg_X=1
-        loop
-            exitwhen udg_X > 4
-            call GroupAddUnitSimple(udg_real_shop[udg_X], udg_realshops)
-            set udg_X=udg_X + 1
-        endloop
-        // Team 1
-        set udg_X=1
-        loop
-            exitwhen udg_X > 11
-            call MF_StockUnitBJ(udg_hero[udg_X], udg_real_shop[1], 1, 1)
-            set udg_X=udg_X + 1
-        endloop
-        // Team 2
-        set udg_X=12
-        loop
-            exitwhen udg_X > 23
-            call MF_StockUnitBJ(udg_hero[udg_X], udg_real_shop[2], 1, 1)
-            set udg_X=udg_X + 1
-        endloop
-        // Team 3
-        set udg_X=24
-        loop
-            exitwhen udg_X > 35
-            call MF_StockUnitBJ(udg_hero[udg_X], udg_real_shop[3], 1, 1)
-            set udg_X=udg_X + 1
-        endloop
-        // Team 4
-        set udg_X=36
-        loop
-            exitwhen udg_X > 47
-            call MF_StockUnitBJ(udg_hero[udg_X], udg_real_shop[4], 1, 1)
-            set udg_X=udg_X + 1
-        endloop
-        // delete heros
-        set udg_temp_unitgroup=GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_Start_SD_Func022Func027A)
+        call HeroPick_DealPools()
     endif
+    set udg_temp_unitgroup=GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE))
+    call ForGroupBJ(udg_temp_unitgroup, function Trig_Start_SD_Func022Func043A)
     call DestroyGroup(udg_temp_unitgroup)
-    call DestroyGroup(udg_temp_unitgroup2)
-    call DestroyGroup(udg_temp_unitgroup3)
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
@@ -25692,12 +26133,6 @@ function Trig_Start_AP_Actions takes nothing returns nothing
         call GroupAddUnitSimple(udg_real_shop[udg_X], udg_realshops)
         set udg_X=udg_X + 1
     endloop
-    set udg_X=1
-    loop
-        exitwhen udg_X > udg_total_hero_count
-        call MF_StockUnitBJ(udg_hero_type[udg_X], udg_real_shop[13 + (udg_X - 1) / 11], 2, 2)
-        set udg_X=udg_X+1
-    endloop
     call EnableSelect(true, true)
     // delete heros
     set udg_temp_unitgroup=GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE))
@@ -25739,11 +26174,6 @@ endfunction
 
 function Trig_Start_AR_Func019A takes nothing returns nothing
     call RemoveUnit(GetEnumUnit())
-endfunction
-
-function Trig_Start_AR_Func022Func001Func005A takes nothing returns nothing
-    set udg_temp_unit=GetEnumUnit()
-    call GroupRemoveUnitSimple(udg_temp_unit, udg_temp_unitgroup)
 endfunction
 
 function Trig_Start_AR_Func022Func001C takes nothing returns boolean
@@ -25796,12 +26226,7 @@ function Trig_Start_AR_Actions takes nothing returns nothing
     loop
         exitwhen udg_X > 12
         if ( Trig_Start_AR_Func022Func001C() ) then
-            call CreateNUnitsAtLoc(1, GetUnitTypeId(GroupPickRandomUnit(udg_temp_unitgroup)), ConvertedPlayer(udg_X), udg_loc_tavern, bj_UNIT_FACING)
-            set udg_temp_unit=GetLastCreatedUnit()
-            call GroupRemoveUnitSimple(udg_temp_unit, udg_temp_unitgroup)
-            set udg_random_hero[udg_X]=GetUnitTypeId(GroupPickRandomUnit(udg_temp_unitgroup))
-            call ForGroupBJ(GetUnitsOfTypeIdAll(udg_random_hero[udg_X]), function Trig_Start_AR_Func022Func001Func005A)
-        else
+            call HeroPick_Grant(udg_X, HeroPick_Draw(HeroPick_TeamOf(udg_X)))
         endif
         set udg_X=udg_X + 1
     endloop
@@ -25816,108 +26241,6 @@ function InitTrig_Start_AR takes nothing returns nothing
     set gg_trg_Start_AR=CreateTrigger()
     call DisableTrigger(gg_trg_Start_AR)
     call TriggerAddAction(gg_trg_Start_AR, function Trig_Start_AR_Actions)
-endfunction
-
-function Trig_TP_hero_Conditions takes nothing returns boolean
-    if ( not ( IsUnitType(GetTriggerUnit(), UNIT_TYPE_HERO) == true ) ) then
-        return false
-    endif
-    return not DraftHolds(GetTriggerUnit())
-endfunction
-
-function Trig_TP_hero_Func005C takes nothing returns boolean
-    if ( not ( udg_mode_madness == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_TP_hero_Func007Func001C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) != GetUnitTypeId(udg_herO[udg_temp_playernumber]) ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_TP_hero_Func007Func004Func001C takes nothing returns boolean
-    if ( not ( IsUnitSelected(GetEnumUnit(), ConvertedPlayer(udg_temp_playernumber)) == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_TP_hero_Func007Func004A takes nothing returns nothing
-    if ( Trig_TP_hero_Func007Func004Func001C() ) then
-        set udg_mh_cnt[udg_temp_playernumber]=( udg_mh_cnt[udg_temp_playernumber] + 1 )
-    else
-        set udg_mh_cnt[udg_temp_playernumber]=( udg_mh_cnt[udg_temp_playernumber] + 0 )
-    endif
-endfunction
-
-function Trig_TP_hero_Func007Func012C takes nothing returns boolean
-    if ( not ( udg_mode_inhouse == false ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_TP_hero_Func007Func013C takes nothing returns boolean
-    if ( not ( udg_mode_no_mass == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_TP_hero_Func007Func019Func001Func003C takes nothing returns boolean
-    if ( not ( udg_hero_category[udg_X] >= 12 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_TP_hero_Func007Func019Func001Func005C takes nothing returns boolean
-    if ( not ( udg_mode_no_mass == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_TP_hero_Func007Func019Func001C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == udg_hero_type[udg_X] ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_TP_hero_Func007C takes nothing returns boolean
-    if ( not ( udg_tp_kill[udg_temp_playernumber] == false ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_TP_hero_Func012001 takes nothing returns boolean
-    return ( GetUnitTypeId(udg_herO[udg_X]) == 'H00U' )
-endfunction
-
-function Trig_TP_hero_Func013001 takes nothing returns boolean
-    return ( GetUnitTypeId(udg_herO[udg_X]) == 'H00T' )
-endfunction
-
-function Trig_TP_hero_Func014001 takes nothing returns boolean
-    return ( GetUnitTypeId(udg_herO[udg_X]) == 'E00V' )
-endfunction
-
-function Trig_TP_hero_Func015001 takes nothing returns boolean
-    return ( GetUnitTypeId(udg_herO[udg_X]) == 'N00O' )
-endfunction
-
-function Trig_TP_hero_Func016001 takes nothing returns boolean
-    return ( GetUnitTypeId(udg_herO[udg_X]) == 'E00O' )
-endfunction
-
-function Trig_TP_hero_Func017001 takes nothing returns boolean
-    return ( GetUnitTypeId(udg_herO[udg_X]) == 'N00N' )
 endfunction
 
 function FF_DebugOpenHiring takes player p returns nothing
@@ -25935,299 +26258,10 @@ function FF_DebugOpenHiring takes player p returns nothing
     endloop
 endfunction
 
-function FF_DebugHeroReady takes unit u returns nothing
-    if not udg_mode_debugmode or u == null or GetUnitTypeId(u) == 0 or not IsUnitType(u, UNIT_TYPE_HERO) or GetPlayerId(GetOwningPlayer(u)) >= 12 then
-        return
-    endif
-    // Extra heroes must not gradually consume the finite engine food ceiling.
-    call SetUnitUseFood(u, false)
-    if GetHeroLevel(u) < 18 then
-        call SetHeroLevel(u, 18, false)
-    endif
-endfunction
-
-function FF_DebugHireComplete takes nothing returns nothing
-    local timer t = GetExpiredTimer()
-    local integer key = GetHandleId(t)
-    local unit u = LoadUnitHandle(FF_DebugHireHash, key, 0)
-    local unit shop = LoadUnitHandle(FF_DebugHireHash, key, 1)
-    local integer kind = LoadInteger(FF_DebugHireHash, key, 2)
-    if udg_mode_debugmode then
-        // Run after sale/enter-region handlers and the engine's stock decrement.
-        call FF_DebugHeroReady(u)
-        if GetUnitTypeId(shop) != 0 and GetUnitTypeId(shop) != 'nTDP' then
-            call RemoveUnitFromStock(shop, kind)
-            call MF_StockUnit(shop, kind, 2, 2)
-        endif
-    endif
-    call FlushChildHashtable(FF_DebugHireHash, key)
-    call DestroyTimer(t)
-    set u = null
-    set shop = null
-    set t = null
-endfunction
-
-function FF_DebugHeroSold takes nothing returns nothing
-    local unit u = GetSoldUnit()
-    local timer t
-    local integer key
-    if udg_mode_debugmode and IsUnitType(u, UNIT_TYPE_HERO) and GetPlayerId(GetOwningPlayer(u)) < 12 then
-        set t = CreateTimer()
-        set key = GetHandleId(t)
-        call SaveUnitHandle(FF_DebugHireHash, key, 0, u)
-        call SaveUnitHandle(FF_DebugHireHash, key, 1, GetSellingUnit())
-        call SaveInteger(FF_DebugHireHash, key, 2, GetUnitTypeId(u))
-        call TimerStart(t, 0.0, false, function FF_DebugHireComplete)
-    endif
-    set t = null
-    set u = null
-endfunction
-
-function FF_TestExtraHero takes unit u returns nothing
-    local player p = GetOwningPlayer(u)
-    local location home = GetPlayerStartLocationLoc(p)
-    local integer i = 1
-    // Preserve udg_herO / udg_picked_hero so the original hero's systems keep working.
-    call SetUnitPositionLoc(u, home)
-    call RemoveLocation(home)
-    if u == udg_herO[GetConvertedPlayerId(p)] or IsUnitInGroup(u, FF_TestRecruited) then
-        set home = null
-        set p = null
-        return
-    endif
-    call GroupAddUnit(FF_TestRecruited, u)
-    loop
-        exitwhen i > udg_total_hero_count
-        if udg_hero_type[i] == GetUnitTypeId(u) then
-            call SetHeroStr(u, R2I(udg_hero_STR_base[i]), true)
-            call SetHeroAgi(u, R2I(udg_hero_AGI_base[i]), true)
-            call SetHeroInt(u, R2I(udg_hero_INT_base[i]), true)
-            call BlzSetUnitRealField(u, UNIT_RF_STRENGTH_PER_LEVEL, udg_hero_STR_inc[i])
-            call BlzSetUnitRealField(u, UNIT_RF_AGILITY_PER_LEVEL, udg_hero_AGI_inc[i])
-            call BlzSetUnitRealField(u, UNIT_RF_INTELLIGENCE_PER_LEVEL, udg_hero_INT_inc[i])
-            call SetUnitMoveSpeed(u, udg_hero_move_base[i])
-            call BlzSetUnitRealField(u, UNIT_RF_TURN_RATE, udg_hero_turnrate[i])
-            exitwhen true
-        endif
-        set i = i + 1
-    endloop
-    call UnitAddItemById(u, 'stwp')
-    call UnitAddItemById(u, 'I001')
-    call UnitAddItemById(u, 'pinv')
-    call UnitAddItemById(u, 'hslv')
-    call SetPlayerMaxHeroesAllowed(-1, p)
-    call SelectUnitForPlayerSingle(u, p)
-    call FF_DebugHeroReady(u)
-    set home = null
-    set p = null
-endfunction
-
-function Trig_TP_hero_Actions takes nothing returns nothing
-    local boolean randomPick = false
-    local integer randomIndex = 0
-    local integer randomTeam = 0
-    local unit randomUnit = null
-    set udg_temp_unit=GetTriggerUnit()
-    // v60: a substitute buys the hero under their own observer id. Give it to
-    // the canonical slot before anything reads the owner, or every array this
-    // trigger writes (udg_herO, udg_picked_hero, stats, items) lands outside
-    // the 1-12 range and the hero never registers.
-    set udg_temp_playernumber=GetConvertedPlayerId(GetOwningPlayer(udg_temp_unit))
-    if udg_mode_debugmode and udg_temp_playernumber >= 1 and udg_temp_playernumber <= 12 and udg_herO[udg_temp_playernumber] != null then
-        call FF_TestExtraHero(udg_temp_unit)
-        return
-    endif
-    if GetUnitTypeId(udg_temp_unit) == 'H0R0' then
-        set randomTeam = udg_teamnumber[udg_temp_playernumber]
-        if udg_selected_mode != 3 or udg_mode_mirror or udg_tp_kill[udg_temp_playernumber] then
-            call RemoveUnit(udg_temp_unit)
-            return
-        endif
-        set randomIndex = FFR_Choose(randomTeam)
-        if randomIndex == 0 then
-            call DisplayTextToPlayer(GetOwningPlayer(udg_temp_unit), 0, 0, "No eligible un-seeded heroes remain.")
-            call RemoveUnit(udg_temp_unit)
-            return
-        endif
-        set FFR_Used[randomIndex] = true
-        call DisableTrigger(gg_trg_TP_hero)
-        set randomUnit = CreateUnit(GetOwningPlayer(udg_temp_unit), udg_hero_type[randomIndex], GetUnitX(udg_temp_unit), GetUnitY(udg_temp_unit), bj_UNIT_FACING)
-        call EnableTrigger(gg_trg_TP_hero)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unit = randomUnit
-        set randomUnit = null
-        set randomPick = true
-    endif
-    if udg_selected_mode == 3 and not udg_mode_mirror and CarryTav_shop[udg_teamnumber[udg_temp_playernumber]] != null and not udg_tp_kill[udg_temp_playernumber] then
-        set randomTeam = udg_teamnumber[udg_temp_playernumber]
-        set randomIndex = FFR_Index(GetUnitTypeId(udg_temp_unit))
-        if not FFR_Allowed(randomTeam, randomIndex) then
-            call DisplayTextToPlayer(GetOwningPlayer(udg_temp_unit), 0, 0, "Your team has already used this hero category.")
-            call RemoveUnit(udg_temp_unit)
-            return
-        endif
-        set FFR_Used[randomIndex] = true
-        call FFR_Lock(randomTeam, randomIndex)
-    endif
-    set udg_temp_point=GetPlayerStartLocationLoc(GetOwningPlayer(udg_temp_unit))
-    // Madness mode
-    if ( Trig_TP_hero_Func005C() ) then
-        set udg_X=1
-        loop
-            exitwhen udg_X > 6
-            set udg_madness_playernumber[udg_X]=( udg_X + 6 )
-            set udg_X=udg_X + 1
-        endloop
-        set udg_X=7
-        loop
-            exitwhen udg_X > 12
-            set udg_madness_playernumber[udg_X]=( udg_X - 6 )
-            set udg_X=udg_X + 1
-        endloop
-        set udg_temp_playernumber=udg_madness_playernumber[udg_temp_playernumber]
-        set udg_temp_point=GetPlayerStartLocationLoc(ConvertedPlayer(udg_temp_playernumber))
-        call SetUnitOwner(udg_temp_unit, ConvertedPlayer(udg_temp_playernumber), true)
-    else
-        call DoNothing()
-    endif
-    // TP HERO
-    if ( Trig_TP_hero_Func007C() ) then
-        set udg_tp_kill[udg_temp_playernumber]=true
-        set udg_herO[udg_temp_playernumber]=udg_temp_unit
-        call ForGroupBJ(udg_realshops, function Trig_TP_hero_Func007Func004A)
-        call SetUnitPositionLoc(udg_temp_unit, udg_temp_point)
-        // Starting Items
-        call UnitAddItemByIdSwapped('stwp', udg_temp_unit)
-        call UnitAddItemByIdSwapped('I001', udg_temp_unit)
-        call UnitAddItemByIdSwapped('pinv', udg_temp_unit)
-        call UnitAddItemByIdSwapped('hslv', udg_temp_unit)
-        if ( Trig_TP_hero_Func007Func012C() ) then
-            call UnitAddItemByIdSwapped('I01C', udg_temp_unit)
-        else
-            call DoNothing()
-        endif
-        if ( Trig_TP_hero_Func007Func013C() ) then
-            call AddHeroXPSwapped(1700, udg_temp_unit, false)
-        else
-        endif
-        call PanCameraToTimedLocForPlayer(ConvertedPlayer(udg_temp_playernumber), udg_temp_point, 1.00)
-        call zoom_RestoreFromCacheForPlayer(Player(udg_temp_playernumber - 1))
-        call SetPlayerName(ConvertedPlayer(udg_temp_playernumber), ( ( "(" + ( GetUnitName(udg_temp_unit) + ") " ) ) + udg_orig_player_name[udg_temp_playernumber] ))
-        set udg_coloured_playername[udg_temp_playernumber]=( udg_colour[udg_temp_playernumber] + ( GetPlayerName(ConvertedPlayer(udg_temp_playernumber)) + "|r" ) )
-        // Assign Hero #
-        set udg_X=1
-        loop
-            exitwhen udg_X > udg_total_hero_count
-            if ( Trig_TP_hero_Func007Func019Func001C() ) then
-                set udg_picked_hero[udg_temp_playernumber]=udg_X
-                // SD only 1x carry
-                if ( Trig_TP_hero_Func007Func019Func001Func003C() ) then
-                    call CarryTav_LockTeam(udg_teamnumber[udg_temp_playernumber])
-                else
-                    call DoNothing()
-                endif
-                // set hero stats
-                if ( Trig_TP_hero_Func007Func019Func001Func005C() ) then
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_STRENGTH, ( R2I(udg_hero_STR_base[udg_X]) + ( R2I(udg_hero_STR_inc[udg_X]) * 5 ) ))
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_INTELLIGENCE, ( R2I(udg_hero_INT_base[udg_X]) + ( R2I(udg_hero_INT_inc[udg_X]) * 5 ) ))
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_AGILITY, ( R2I(udg_hero_AGI_base[udg_X]) + ( R2I(udg_hero_AGI_inc[udg_X]) * 5 ) ))
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_STRENGTH_PER_LEVEL, udg_hero_STR_inc[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_AGILITY_PER_LEVEL, udg_hero_AGI_inc[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_INTELLIGENCE_PER_LEVEL, udg_hero_INT_inc[udg_X])
-                    call SetUnitMoveSpeed(udg_temp_unit, udg_hero_move_base[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_TURN_RATE, udg_hero_turnrate[udg_X])
-                else
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_STRENGTH, R2I(udg_hero_STR_base[udg_X]))
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_AGILITY, R2I(udg_hero_AGI_base[udg_X]))
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_INTELLIGENCE, R2I(udg_hero_INT_base[udg_X]))
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_STRENGTH_PER_LEVEL, udg_hero_STR_inc[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_AGILITY_PER_LEVEL, udg_hero_AGI_inc[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_INTELLIGENCE_PER_LEVEL, udg_hero_INT_inc[udg_X])
-                    call SetUnitMoveSpeed(udg_temp_unit, udg_hero_move_base[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_TURN_RATE, udg_hero_turnrate[udg_X])
-                endif
-            else
-                call DoNothing()
-            endif
-            set udg_X=udg_X + 1
-        endloop
-    else
-        if ( Trig_TP_hero_Func007Func001C() ) then
-            call RemoveUnit(udg_temp_unit)
-        else
-            call DoNothing()
-        endif
-    endif
-    call ConditionalTriggerExecute(gg_trg_admin_level)
-    set udg_X=udg_temp_playernumber
-    set udg_temp_level=1
-    set udg_hero_bounty_multiplier=1.00
-    if ( ( GetUnitTypeId(udg_herO[udg_X]) == 'H00U' ) ) then // INLINED!!
-        set udg_hero_bounty_multiplier=0.50
-    else
-        call DoNothing()
-    endif
-    if ( ( GetUnitTypeId(udg_herO[udg_X]) == 'H00T' ) ) then // INLINED!!
-        set udg_hero_bounty_multiplier=1.50
-    else
-        call DoNothing()
-    endif
-    if ( ( GetUnitTypeId(udg_herO[udg_X]) == 'E00V' ) ) then // INLINED!!
-        set udg_hero_bounty_multiplier=1.10
-    else
-        call DoNothing()
-    endif
-    if ( ( GetUnitTypeId(udg_herO[udg_X]) == 'N00O' ) ) then // INLINED!!
-        set udg_hero_bounty_multiplier=1.10
-    else
-        call DoNothing()
-    endif
-    if ( ( GetUnitTypeId(udg_herO[udg_X]) == 'E00O' ) ) then // INLINED!!
-        set udg_hero_bounty_multiplier=1.25
-    else
-        call DoNothing()
-    endif
-    if ( ( GetUnitTypeId(udg_herO[udg_X]) == 'N00N' ) ) then // INLINED!!
-        set udg_hero_bounty_multiplier=1.00
-    else
-        call DoNothing()
-    endif
-    set udg_temp_real=( I2R(udg_hero_bounty_base[udg_temp_level]) * udg_hero_bounty_multiplier )
-    call BlzSetUnitIntegerFieldBJ(udg_herO[udg_X], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_temp_real))
-    call BlzSetUnitIntegerFieldBJ(udg_herO[udg_X], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
-    call BlzSetUnitIntegerFieldBJ(udg_herO[udg_X], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
-    call RemoveLocation(udg_temp_point)
-    call FF_DebugHeroReady(udg_temp_unit)
-endfunction
-
-function T66_HeroSold takes nothing returns nothing
-    local unit u = GetSoldUnit()
-    local unit shop = GetSellingUnit()
-    local integer team = 1
-    if IsUnitType(u, UNIT_TYPE_HERO) and not RectContainsUnit(gg_rct_TAVERN_AREA, u) then
-        loop
-            exitwhen team > 4
-            if shop == udg_real_shop[team] or shop == CarryTav_shop[team] then
-                call SetUnitPosition(u, GetRectCenterX(gg_rct_TAVERN_AREA), GetRectCenterY(gg_rct_TAVERN_AREA))
-                exitwhen true
-            endif
-            set team = team + 1
-        endloop
-    endif
-    set u = null
-    set shop = null
-endfunction
-
 function InitTrig_TP_hero takes nothing returns nothing
-    local trigger debugSales = CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(debugSales, EVENT_PLAYER_UNIT_SELL)
-    call TriggerAddAction(debugSales, function T66_HeroSold)
-    call TriggerAddAction(debugSales, function FF_DebugHeroSold)
-    set debugSales = null
     set gg_trg_TP_hero=CreateTrigger()
     call TriggerRegisterEnterRectSimple(gg_trg_TP_hero, gg_rct_TAVERN_AREA)
-    call TriggerAddCondition(gg_trg_TP_hero, Condition(function Trig_TP_hero_Conditions))
-    call TriggerAddAction(gg_trg_TP_hero, function Trig_TP_hero_Actions)
+    call TriggerAddAction(gg_trg_TP_hero, function HeroPick_OnArrival)
 endfunction
 
 function Trig_Hero_Skills_Conditions takes nothing returns boolean
@@ -27611,7 +27645,7 @@ function Trig_Mass_START_Actions takes nothing returns nothing
         call DestroyTrigger(GetTriggeringTrigger())
     endif
     call F35_ReleaseMass()
-    call FF_AutoPick_OnMassStart()
+    call Tavern_OpenAllyPick()
 endfunction
 
 function InitTrig_Mass_START takes nothing returns nothing
@@ -29308,11 +29342,6 @@ function Trig_change_Revive_time_based_on_level_Func003C takes nothing returns b
 endfunction
 
 function Trig_change_Revive_time_based_on_level_Actions takes nothing returns nothing
-    if udg_mode_debugmode then
-        call SetPlayerMaxHeroesAllowed(-1, GetOwningPlayer(GetDyingUnit()))
-    else
-        call SetPlayerMaxHeroesAllowed(1, GetOwningPlayer(GetDyingUnit()))
-    endif
     // Level 1-3
     if ( Trig_change_Revive_time_based_on_level_Func003C() ) then
         call SetPlayerHandicapReviveTimeBJ(GetOwningPlayer(GetDyingUnit()), 10.00)
@@ -30785,11 +30814,6 @@ function Trig_Votekick_Initiate_Func018C takes nothing returns boolean
     return true
 endfunction
 
-// Whether this is a Public game (not Pro, not Private): Pro is either Pro flag, the mode dialog's or the mode shop's.
-function FF_IsPublicGame takes nothing returns boolean
-    return udg_mode_pub and not (FFR4Pro or udg_mode_promode)
-endfunction
-
 // Votekick is for Pro and Private games: games hosted by the EFL bots and Public games refuse it.
 function Trig_Votekick_Initiate_Actions takes nothing returns nothing
     if FF_hostBotGame then
@@ -31318,11 +31342,9 @@ function Trig_repick_command_Func002Func006Func002A takes nothing returns nothin
         set udg_herO[udg_temp_playernumber]=null
         call RemoveUnit(GetEnumUnit())
         call SetPlayerName(udg_temp_player, udg_orig_player_name[udg_temp_playernumber])
+        // All Random: a repick is a new random hero.
         if ( Trig_repick_command_Func002Func006Func002Func001Func012C() ) then
-            call T66_Position(udg_teamnumber[udg_temp_playernumber], false)
-            call SelectUnitForPlayerSingle(DraftShop[DraftShopIndex(udg_temp_playernumber)], udg_temp_player)
-            call PanCameraToTimedForPlayer(udg_temp_player, DraftX[DraftShopIndex(udg_temp_playernumber)], DraftY[DraftShopIndex(udg_temp_playernumber)], 0.25)
-        else
+            call HeroPick_Grant(udg_temp_playernumber, HeroPick_Draw(HeroPick_TeamOf(udg_temp_playernumber)))
         endif
     else
         call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1692")
@@ -31359,11 +31381,9 @@ function Trig_repick_command_Func002Func006Func003A takes nothing returns nothin
         set udg_herO[udg_temp_playernumber]=null
         call RemoveUnit(GetEnumUnit())
         call SetPlayerName(udg_temp_player, udg_orig_player_name[udg_temp_playernumber])
+        // All Random: a repick is a new random hero.
         if ( Trig_repick_command_Func002Func006Func003Func001Func011C() ) then
-            call T66_Position(udg_teamnumber[udg_temp_playernumber], false)
-            call SelectUnitForPlayerSingle(DraftShop[DraftShopIndex(udg_temp_playernumber)], udg_temp_player)
-            call PanCameraToTimedForPlayer(udg_temp_player, DraftX[DraftShopIndex(udg_temp_playernumber)], DraftY[DraftShopIndex(udg_temp_playernumber)], 0.25)
-        else
+            call HeroPick_Grant(udg_temp_playernumber, HeroPick_Draw(HeroPick_TeamOf(udg_temp_playernumber)))
         endif
     else
         call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1693")
@@ -33013,12 +33033,6 @@ function Trig_debug_Actions takes nothing returns nothing
             endif
             // #3 - MH check
             if ( Trig_debug_Func003Func001Func011C() ) then
-                set udg_temp_int=1
-                loop
-                    exitwhen udg_temp_int > 6
-                    call DisplayTextToForce(GetPlayersAll(), ( I2S(CountUnitsInGroup(udg_hero_category_group[udg_temp_int])) + ( " Heros in Group # " + I2S(udg_temp_int) ) ))
-                    set udg_temp_int=udg_temp_int + 1
-                endloop
                 set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
                 call StartTimerBJ(udg_timer_premass, false, 0.00)
                 set udg_X=1
@@ -33296,9 +33310,7 @@ function Trig_summon_hero_for_player_Actions takes nothing returns nothing
     set udg_temp_playernumber=S2I(SubStringBJ(GetEventPlayerChatString(), 6, 8))
     set udg_temp_int=S2I(SubStringBJ(GetEventPlayerChatString(), 9, 11))
     if ( Trig_summon_hero_for_player_Func005C() ) then
-        set DraftReleasing = true
-        call CreateNUnitsAtLoc(1, udg_hero_type[udg_temp_int], ConvertedPlayer(udg_temp_playernumber), udg_loc_tavern, bj_UNIT_FACING)
-        set DraftReleasing = false
+        call HeroPick_Grant(udg_temp_playernumber, udg_hero_type[udg_temp_int])
     else
         call DoNothing()
     endif
@@ -55156,7 +55168,6 @@ function FF_Editor_InitTriggers takes nothing returns nothing
     call InitTrig_Start_AP()
     call InitTrig_Start_AR()
     call InitTrig_TP_hero()
-    call InitTrig_FF_AutoPick_2m()
     call InitTrig_Hero_Skills()
     call InitTrig_Multiboard_Create()
     call InitTrig_Multiboard_Create_with_KOTH()
@@ -56905,617 +56916,6 @@ endfunction
 
 
 
-
-function DraftAddHero takes integer team, integer id returns nothing
-    if not HaveSavedBoolean(DraftStock, -team, id) then
-        set DraftCount[team] = DraftCount[team] + 1
-        set DraftPool[team*256 + DraftCount[team]] = id
-        call SaveBoolean(DraftStock, -team, id, true)
-    endif
-endfunction
-
-function DraftImport takes integer team, unit shop returns nothing
-    local integer key = GetHandleId(shop)
-    local integer i = 1
-    local integer id
-    if shop == null then
-        return
-    endif
-    loop
-        exitwhen i > LoadInteger(DraftStock, key, 0)
-        set id = LoadInteger(DraftStock, key, i)
-        call DraftAddHero(team, id)
-        set i = i + 1
-    endloop
-    call ShowUnit(shop, false)
-endfunction
-
-function DraftEligible takes integer team, integer id returns boolean
-    return udg_selected_mode != 3 or udg_mode_mirror or CarryTav_shop[team] == null or FFR_Allowed(team, FFR_Index(id))
-endfunction
-
-// Whether hero `id` is a carry (Single Draft categories 12-18): sold in the Carry Tavern.
-function DraftIsCarry takes integer id returns boolean
-    return udg_hero_category[FFR_Index(id)] >= 12
-endfunction
-
-// The command-card cell (x + 4*y) of the heroes of Single Draft category `category`, as their object data places
-// them: categories 1-11 fill the Hero Tavern, the carries 12-18 the Carry Tavern next to Random Hero (0/2). A carry
-// shares its cell with a Hero Tavern category, so All Pick's taverns hold at most nine heroes per cell
-// (tests/test_taverns.py checks both).
-function DraftCell takes integer category returns integer
-    if category == 1 or category == 12 then
-        return 0
-    elseif category == 2 or category == 16 then
-        return 1
-    elseif category == 4 or category == 17 then
-        return 2
-    elseif category == 5 then
-        return 3
-    elseif category == 6 or category == 13 then
-        return 4
-    elseif category == 8 then
-        return 5
-    elseif category == 10 or category == 14 then
-        return 6
-    elseif category == 11 then
-        return 7
-    elseif category == 3 then
-        return 8
-    elseif category == 7 or category == 15 then
-        return 9
-    elseif category == 9 or category == 18 then
-        return 10
-    endif
-    return 11
-endfunction
-
-// All Pick: the nine taverns of the tavern area (udg_real_shop[13..21], Trig_Start_AP) sell every enabled hero at
-// once. A hero goes to tavern 13 + n, n = the heroes before it in the roster on the same cell, so no tavern has two
-// heroes on one button. Random Hero sits on the last tavern.
-function DraftStockAP takes nothing returns nothing
-    local integer array used
-    local integer shop = 13
-    local integer i
-    local integer id
-    local integer cell
-    loop
-        exitwhen shop > 21
-        set i = 1
-        loop
-            exitwhen i > udg_total_hero_count
-            call RemoveUnitFromStock(udg_real_shop[shop], udg_hero_type[i])
-            set i = i + 1
-        endloop
-        call SetUnitTypeSlots(udg_real_shop[shop], 12)
-        call BlzUnitHideAbility(udg_real_shop[shop], 'Ane2', true)
-        call ShowUnit(udg_real_shop[shop], true)
-        set shop = shop + 1
-    endloop
-    set i = 1
-    loop
-        exitwhen i > udg_total_hero_count
-        set id = udg_hero_type[i]
-        if id != 0 and not MF_HeroDisabled(id) then
-            set cell = DraftCell(udg_hero_category[i])
-            set used[cell] = used[cell] + 1
-            if used[cell] <= 9 then
-                call AddUnitToStock(udg_real_shop[12 + used[cell]], id, 1, 1)
-            endif
-        endif
-        set i = i + 1
-    endloop
-    call AddUnitToStock(udg_real_shop[21], 'hTRZ', 1, 1)
-endfunction
-
-// Restocks the taverns of index `index` (a team's or a player's) from the team's pool: the Hero Tavern sells
-// categories 1-11, the Carry Tavern the carries and Random Hero; taken heroes and heroes the team may no longer pick
-// are left out. Each tavern holds at most one hero per category, so every hero has its own button.
-function DraftRefreshShop takes integer index, integer team returns nothing
-    local integer i = 0
-    local integer shown = 0
-    local integer id
-    loop
-        exitwhen i >= 20
-        if DraftShown[index*20+i] != 0 then
-            call RemoveUnitFromStock(DraftShop[index], DraftShown[index*20+i])
-            call RemoveUnitFromStock(DraftCarry[index], DraftShown[index*20+i])
-            set DraftShown[index*20+i] = 0
-        endif
-        set i = i + 1
-    endloop
-    call RemoveUnitFromStock(DraftCarry[index], 'hTRZ')
-    call AddUnitToStock(DraftCarry[index], 'hTRZ', 1, 1)
-    set i = 1
-    loop
-        exitwhen i > DraftCount[team] or shown >= 20
-        set id = DraftPool[team*256+i]
-        if not DraftTaken[team*256+i] and DraftEligible(team,id) then
-            if DraftIsCarry(id) then
-                call AddUnitToStock(DraftCarry[index], id, 1, 1)
-            else
-                call AddUnitToStock(DraftShop[index], id, 1, 1)
-            endif
-            set DraftShown[index*20+shown] = id
-            set shown = shown + 1
-        endif
-        set i = i + 1
-    endloop
-endfunction
-
-// Restocks every tavern of a team: the team's own, or each of its players' with per-player taverns.
-function DraftRefresh takes integer team returns nothing
-    local integer pn = 1
-    if udg_selected_mode == 2 then
-        return
-    endif
-    if not FF_CFG_TAVERNS_PER_PLAYER then
-        if DraftShop[team] != null then
-            call DraftRefreshShop(team, team)
-        endif
-        return
-    endif
-    loop
-        exitwhen pn > 12
-        if udg_teamnumber[pn] == team and DraftShop[4+pn] != null then
-            call DraftRefreshShop(4+pn, team)
-        endif
-        set pn = pn + 1
-    endloop
-endfunction
-
-// Where a team's Carry Tavern stands next to its Hero Tavern: on the outer side of the tavern area, as the released
-// Solo map places its second tavern (teams 1 and 4 to the west, teams 2 and 3 to the east).
-function DraftCarryOffset takes integer team returns real
-    if team == 1 or team == 4 then
-        return -192.
-    endif
-    return 192.
-endfunction
-
-// Where a team's hero-selection wisp stands, across: between its two taverns, on the side away from the other team of
-// its half (north for teams 1 and 2, south for teams 3 and 4), so only its own taverns are within their 200 reach.
-function DraftWispY takes integer team returns real
-    if team >= 3 then
-        return DraftY[team] - 96.
-    endif
-    return DraftY[team] + 96.
-endfunction
-
-// Which way a team's taverns face: the north teams' to the south-east, the south teams' to the north-west, as in RC6.
-function DraftTeamFacing takes integer team returns real
-    if team >= 3 then
-        return 310.
-    endif
-    return 130.
-endfunction
-
-// Builds the Hero Tavern and the Carry Tavern of index `index` at DraftX/Y, facing `facing`, the Carry Tavern `apart`
-// to the east (to the west when negative).
-function DraftMakeTaverns takes integer index, string owner, real apart, real facing returns nothing
-    set DraftShop[index] = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), 'nTDP', DraftX[index], DraftY[index], facing)
-    set DraftCarry[index] = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), 'nTDC', DraftX[index] + apart, DraftY[index], facing)
-    call BlzSetUnitName(DraftShop[index], owner + " - Hero Tavern")
-    call BlzSetUnitName(DraftCarry[index], owner + " - Carry Tavern |cffff8000(MAX 1)|r")
-    call BlzUnitHideAbility(DraftShop[index], 'A05T', true)
-    call BlzUnitHideAbility(DraftCarry[index], 'A05T', true)
-    call SetUnitTypeSlots(DraftShop[index], 12)
-    call SetUnitTypeSlots(DraftCarry[index], 12)
-endfunction
-
-// Hands a hero DraftSale accepted to TP_hero, which registers it for its owner and sends it to their base: the hero
-// leaves the tavern area for its base and enters it again.
-function DraftRelease takes unit hero returns nothing
-    local integer start = GetPlayerStartLocation(GetOwningPlayer(hero))
-    set DraftReleasing = true
-    call SetUnitPosition(hero, GetStartLocationX(start), GetStartLocationY(start))
-    call SetUnitPositionLoc(hero, udg_loc_tavern)
-    set DraftReleasing = false
-endfunction
-
-function DraftRemoveTaverns takes integer index returns nothing
-    call RemoveUnit(DraftShop[index])
-    call RemoveUnit(DraftCarry[index])
-    set DraftShop[index] = null
-    set DraftCarry[index] = null
-endfunction
-
-function DraftSale takes nothing returns nothing
-    local unit shop = GetSellingUnit()
-    local unit sold = GetSoldUnit()
-    local player p = GetOwningPlayer(sold)
-    local integer pn = GetConvertedPlayerId(p)
-    local integer team = udg_teamnumber[pn]
-    local integer id = GetUnitTypeId(sold)
-    local integer kind = GetUnitTypeId(shop)
-    local integer target = pn
-    local integer i = 1
-    local integer owner = DraftShopTeam(shop)
-    if kind == 'n01A' and udg_selected_mode == 2 and id != 0 then
-        // All Pick: every hero stays for sale to everyone
-        call RemoveUnitFromStock(shop, id)
-        call AddUnitToStock(shop, id, 1, 1)
-    endif
-    if (kind != 'nTDP' and kind != 'nTDC' and kind != 'n01A') or not IsUnitType(sold, UNIT_TYPE_HERO) then
-        set sold = null
-        set shop = null
-        return
-    endif
-    if team >= 1 and team <= 4 and udg_herO[pn] != null and not udg_mode_debugmode and DraftPicking[pn] then
-        set target = FF_AP_target[pn]
-    endif
-    if team < 1 or team > 4 or not DraftSellsTo(shop, pn) or not DraftEligible(team, id) then
-        call RemoveUnit(sold)
-        if owner > 0 and owner != team then
-            call DisplayTimedTextToPlayer(p, 0, 0, 6.00, "|cffffcc00Hero Pick:|r this tavern belongs to another team. Pick from your own team's taverns.")
-        endif
-    elseif target == pn and (not DraftPending[pn] or (udg_herO[pn] != null and not udg_mode_debugmode)) then
-        call RemoveUnit(sold)
-    elseif target != pn and (target < 1 or udg_teamnumber[target] != team or not FF_AutoPick_AllyEligible(target)) then
-        call RemoveUnit(sold)
-    else
-        if target != pn then
-            call SetUnitOwner(sold, ConvertedPlayer(target), true)
-        endif
-        call DraftRelease(sold)
-        if udg_selected_mode == 3 and not udg_mode_debugmode then
-            loop
-                exitwhen i > DraftCount[team]
-                if DraftPool[team*256+i] == id then
-                    set DraftTaken[team*256+i] = true
-                endif
-                set i = i + 1
-            endloop
-        endif
-        if target != pn then
-            call DisplayTimedTextToForce(udg_team[team], 10.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[pn] + " chose " + GetObjectName(id) + " for " + udg_orig_player_name[target] + ".")
-            call DraftEndPick(pn)
-        endif
-    endif
-    call DraftRefresh(team)
-    if owner > 0 and owner != team then
-        call DraftRefresh(owner)
-    endif
-    set sold = null
-    set shop = null
-endfunction
-
-// Opens a player's own taverns while they may hire a hero and closes them once they can't (per-player taverns).
-function DraftUpdatePlayer takes integer pn, integer team, boolean wants returns nothing
-    local player p = ConvertedPlayer(pn)
-    local integer shop = 4 + pn
-    if wants then
-        if DraftShop[shop] == null then
-            call DraftMakeTaverns(shop, GetPlayerName(p), 192., 270.)
-            call SetUnitScale(DraftShop[shop], 0.70, 0.70, 0.70)
-            call SetUnitScale(DraftCarry[shop], 0.70, 0.70, 0.70)
-            call BlzSetUnitRealField(DraftShop[shop], UNIT_RF_SELECTION_SCALE, 0.9*BlzGetUnitRealField(DraftShop[shop], UNIT_RF_SELECTION_SCALE))
-            call BlzSetUnitRealField(DraftCarry[shop], UNIT_RF_SELECTION_SCALE, 0.9*BlzGetUnitRealField(DraftCarry[shop], UNIT_RF_SELECTION_SCALE))
-            call DraftRefreshShop(shop, team)
-        endif
-        if not DraftPending[pn] then
-            set DraftWisp[pn] = CreateUnit(p, 'eTWP', DraftX[shop]+96., DraftY[shop]-96., 90.)
-            call SelectUnitForPlayerSingle(DraftShop[shop], p)
-            call PanCameraToTimedForPlayer(p, DraftX[shop], DraftY[shop], 0.25)
-        endif
-    else
-        if DraftWisp[pn] != null then
-            call RemoveUnit(DraftWisp[pn])
-            set DraftWisp[pn] = null
-        endif
-        if DraftShop[shop] != null then
-            call DraftRemoveTaverns(shop)
-        endif
-    endif
-    set p = null
-endfunction
-
-// All Pick: a player who may hire a hero gets an invisible buyer and sight in the tavern area, where the nine
-// taverns stand.
-function DraftUpdateAP takes integer pn, boolean wants returns nothing
-    local player p = ConvertedPlayer(pn)
-    if wants and DraftWisp[pn] == null then
-        call FFHire_CreateBuyer(p, GetLocationX(udg_loc_tavern), GetLocationY(udg_loc_tavern))
-        set DraftWisp[pn] = T66_LastBuyer
-        if DraftVision[pn] == null then
-            set DraftVision[pn] = CreateFogModifierRect(p, FOG_OF_WAR_VISIBLE, gg_rct_TAVERN_AREA, true, false)
-        endif
-        call FogModifierStart(DraftVision[pn])
-        call SelectUnitForPlayerSingle(udg_real_shop[13], p)
-        call PanCameraToTimedForPlayer(p, GetLocationX(udg_loc_tavern), GetLocationY(udg_loc_tavern), 0.25)
-    elseif not wants and DraftWisp[pn] != null then
-        call RemoveUnit(DraftWisp[pn])
-        set DraftWisp[pn] = null
-        call FogModifierStop(DraftVision[pn])
-    endif
-    set p = null
-endfunction
-
-// Selecting another player's tavern selects your own (per-player taverns).
-function DraftSelect takes nothing returns nothing
-    local player p = GetTriggerPlayer()
-    local integer pn = GetConvertedPlayerId(p)
-    local unit u = GetTriggerUnit()
-    if pn >= 1 and pn <= 12 and DraftShop[4+pn] != null and u != DraftShop[4+pn] and u != DraftCarry[4+pn] then
-        if GetUnitTypeId(u) == 'nTDP' then
-            call SelectUnitForPlayerSingle(DraftShop[4+pn], p)
-        elseif GetUnitTypeId(u) == 'nTDC' then
-            call SelectUnitForPlayerSingle(DraftCarry[4+pn], p)
-        endif
-    endif
-    set u = null
-    set p = null
-endfunction
-
-function DraftUpdate takes nothing returns nothing
-    local integer pn = 1
-    local integer team
-    local integer array waiting
-    local player p
-    local boolean wants
-    loop
-        exitwhen pn > 12
-        set p = ConvertedPlayer(pn)
-        set team = udg_teamnumber[pn]
-        if DraftPicking[pn] and not (FF_AutoPick_AllyEligible(FF_AP_target[pn]) and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING) then
-            call DraftEndPick(pn)
-        endif
-        set wants = udg_player_active[pn] and (udg_herO[pn] == null or udg_mode_debugmode) and (GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING or FF_AutoPick_AllyEligible(pn))
-        set wants = wants or DraftPicking[pn]
-        if team < 1 or team > 4 then
-            set wants = false
-        elseif udg_selected_mode == 2 then
-            call DraftUpdateAP(pn, wants)
-        elseif FF_CFG_TAVERNS_PER_PLAYER then
-            call DraftUpdatePlayer(pn, team, wants)
-        elseif wants then
-            set waiting[team] = waiting[team] + 1
-            if DraftShop[team] == null then
-                call DraftMakeTaverns(team, "Team " + I2S(team), DraftCarryOffset(team), DraftTeamFacing(team))
-                call DraftRefresh(team)
-            endif
-            if not DraftPending[pn] then
-                set DraftWisp[pn] = CreateUnit(p, 'eTWP', DraftX[team]+DraftCarryOffset(team)/2., DraftWispY(team), 90.)
-                call SelectUnitForPlayerSingle(DraftShop[team], p)
-                call PanCameraToTimedForPlayer(p, DraftX[team]+DraftCarryOffset(team)/2., DraftY[team], 0.25)
-            endif
-        elseif DraftWisp[pn] != null then
-            call RemoveUnit(DraftWisp[pn])
-            set DraftWisp[pn] = null
-        endif
-        set DraftPending[pn] = wants
-        set pn = pn + 1
-    endloop
-    set team = 1
-    loop
-        exitwhen team > 4
-        if not FF_CFG_TAVERNS_PER_PLAYER and udg_selected_mode != 2 and waiting[team] == 0 and DraftShop[team] != null then
-            call DraftRemoveTaverns(team)
-        endif
-        if DraftDirty[team] then
-            set DraftDirty[team] = false
-            call DraftRefresh(team)
-        endif
-        set team = team + 1
-    endloop
-    set p = null
-endfunction
-
-function DraftStart takes nothing returns nothing
-    local integer team = 1
-    local integer i
-    local group patrons = CreateGroup()
-    local unit u
-    local trigger sales = CreateTrigger()
-    local trigger selects
-    call GroupEnumUnitsInRect(patrons, gg_rct_TAVERN_AREA, null)
-    loop
-        set u = FirstOfGroup(patrons)
-        exitwhen u == null
-        call GroupRemoveUnit(patrons,u)
-        if GetUnitTypeId(u) == 'h01G' or GetUnitTypeId(u) == 'h03Y' then
-            call RemoveUnit(u)
-        endif
-    endloop
-    call DestroyGroup(patrons)
-    set i = 1
-    loop
-        exitwhen i > 12
-        if udg_Tavern_Visibility[i] != null then
-            call FogModifierStop(udg_Tavern_Visibility[i])
-        endif
-        set i = i + 1
-    endloop
-    loop
-        exitwhen team > 4
-        set DraftX[team] = GetRectCenterX(DraftTeamSpot(team))
-        set DraftY[team] = GetRectCenterY(DraftTeamSpot(team))
-        if udg_selected_mode != 2 then
-            call DraftImport(team, udg_real_shop[team])
-        endif
-        call DraftImport(team, CarryTav_shop[team])
-        call DraftImport(team, OD_CarryTav_shop2[team])
-        set team = team + 1
-    endloop
-    if udg_selected_mode == 2 then
-        call DraftStockAP()
-    endif
-    if FF_CFG_TAVERNS_PER_PLAYER then
-        set i = 1
-        loop
-            exitwhen i > 12
-            set DraftX[4+i] = DraftFrontX(i, 320.) - 96.
-            set DraftY[4+i] = DraftFrontY(i, 320.)
-            set i = i + 1
-        endloop
-        set selects = CreateTrigger()
-        call TriggerRegisterAnyUnitEventBJ(selects, EVENT_PLAYER_UNIT_SELECTED)
-        call TriggerAddAction(selects, function DraftSelect)
-    endif
-    call TriggerRegisterAnyUnitEventBJ(sales, EVENT_PLAYER_UNIT_SELL)
-    call TriggerAddAction(sales, function DraftSale)
-    call DraftUpdate()
-    call TimerStart(CreateTimer(), 0.25, true, function DraftUpdate)
-    call ExecuteFunc("FF_AP_Init")
-endfunction
-
-// --- Mass-start ally hero pick (G23): a teammate buys the hero in the taverns, for both shared and per-player ---
-
-// Lets `picker` buy the next hero in their taverns for `target`, and tells them so.
-function FF_AP_Begin takes integer picker, integer target returns nothing
-    call DraftBeginPick(picker, target)
-    call DraftUpdate()
-    call DisplayTimedTextToPlayer(ConvertedPlayer(picker), 0, 0, 10.0, "|cffffcc00Hero Pick:|r buy a hero (or Random Hero) in the taverns for " + udg_orig_player_name[target] + ".")
-endfunction
-
-function FF_AP_OpenForPicker takes integer picker, integer forcedTarget, boolean announceEmpty returns nothing
-    local integer team
-    local integer i = 1
-    local integer count = 0
-    local integer array allies
-    local player p
-    if not FF_AutoPick_allyOpen or picker < 1 or picker > 12 then
-        return
-    endif
-    set p = ConvertedPlayer(picker)
-    set team = udg_teamnumber[picker]
-    if team < 1 or team > 4 or not udg_player_active[picker] or GetPlayerSlotState(p) != PLAYER_SLOT_STATE_PLAYING then
-        set p = null
-        return
-    endif
-    if udg_herO[picker] == null then
-        if announceEmpty then
-            call DisplayTextToPlayer(p, 0, 0, "Choose your own hero first.")
-        endif
-        set p = null
-        return
-    endif
-    if forcedTarget >= 1 and forcedTarget <= 12 then
-        if forcedTarget != picker and udg_teamnumber[forcedTarget] == team and FF_AutoPick_AllyEligible(forcedTarget) then
-            call FF_AP_Begin(picker, forcedTarget)
-        endif
-        set p = null
-        return
-    endif
-    loop
-        exitwhen i > 12
-        if i != picker and udg_teamnumber[i] == team and FF_AutoPick_AllyEligible(i) then
-            set count = count + 1
-            set allies[count] = i
-        endif
-        set i = i + 1
-    endloop
-    if count == 0 then
-        if announceEmpty then
-            call DisplayTextToPlayer(p, 0, 0, "No unpicked teammates are available to pick for.")
-        endif
-        set p = null
-        return
-    endif
-    if count == 1 then
-        call FF_AP_Begin(picker, allies[1])
-        set p = null
-        return
-    endif
-    call DialogClear(FF_AP_dlg[picker])
-    call DialogSetMessage(FF_AP_dlg[picker], "Choose a teammate to pick a hero for:")
-    set i = 1
-    loop
-        exitwhen i > count or i > 2
-        set FF_AP_allySlot[picker * 4 + i] = allies[i]
-        set FF_AP_allyBtn[picker * 4 + i] = DialogAddButton(FF_AP_dlg[picker], udg_orig_player_name[allies[i]], 0)
-        set i = i + 1
-    endloop
-    set FF_AP_btnCancel[picker] = DialogAddButton(FF_AP_dlg[picker], "Cancel", 0)
-    call DialogDisplay(p, FF_AP_dlg[picker], true)
-    set p = null
-endfunction
-
-function FF_AP_OnDialogClick takes nothing returns nothing
-    local integer picker = GetConvertedPlayerId(GetTriggerPlayer())
-    local button clicked = GetClickedButton()
-    local integer i = 1
-    if picker >= 1 and picker <= 12 and clicked != null and clicked != FF_AP_btnCancel[picker] then
-        loop
-            exitwhen i > 2
-            if clicked == FF_AP_allyBtn[picker * 4 + i] then
-                call FF_AP_OpenForPicker(picker, FF_AP_allySlot[picker * 4 + i], true)
-            endif
-            set i = i + 1
-        endloop
-    endif
-    set clicked = null
-endfunction
-
-// Selecting a tavern opens the pick for a teammate without a hero; with per-player taverns, an ally's own tavern
-// picks for that ally.
-function FF_AP_OnTavernSelect takes nothing returns nothing
-    local player p = GetTriggerPlayer()
-    local integer picker = GetConvertedPlayerId(p)
-    local unit u = GetTriggerUnit()
-    local integer team
-    local integer i = 1
-    if not FF_AutoPick_allyOpen or picker < 1 or picker > 12 or udg_herO[picker] == null or DraftPicking[picker] then
-        set p = null
-        set u = null
-        return
-    endif
-    set team = udg_teamnumber[picker]
-    if team < 1 or team > 4 then
-        set p = null
-        set u = null
-        return
-    endif
-    if FF_CFG_TAVERNS_PER_PLAYER and udg_selected_mode != 2 then
-        loop
-            exitwhen i > 12
-            if i != picker and udg_teamnumber[i] == team and (DraftShop[4 + i] == u or DraftCarry[4 + i] == u) then
-                call FF_AP_OpenForPicker(picker, i, false)
-                set p = null
-                set u = null
-                return
-            endif
-            set i = i + 1
-        endloop
-    elseif DraftSellsTo(u, picker) then
-        call FF_AP_OpenForPicker(picker, 0, false)
-    endif
-    set p = null
-    set u = null
-endfunction
-
-function FF_AP_OnPickChat takes nothing returns nothing
-    local integer picker = GetConvertedPlayerId(GetTriggerPlayer())
-    call FF_AP_OpenForPicker(picker, 0, true)
-endfunction
-
-function FF_AP_Init takes nothing returns nothing
-    local integer i = 1
-    local trigger dlgTrig
-    local trigger selTrig
-    local trigger chatTrig
-    if FF_AP_inited then
-        return
-    endif
-    set FF_AP_inited = true
-    set dlgTrig = CreateTrigger()
-    set selTrig = CreateTrigger()
-    set chatTrig = CreateTrigger()
-    loop
-        exitwhen i > 12
-        set FF_AP_dlg[i] = DialogCreate()
-        call TriggerRegisterDialogEvent(dlgTrig, FF_AP_dlg[i])
-        call TriggerRegisterPlayerChatEvent(chatTrig, ConvertedPlayer(i), "-pick", true)
-        set i = i + 1
-    endloop
-    call TriggerAddAction(dlgTrig, function FF_AP_OnDialogClick)
-    call TriggerAddAction(chatTrig, function FF_AP_OnPickChat)
-    call TriggerRegisterAnyUnitEventBJ(selTrig, EVENT_PLAYER_UNIT_SELECTED)
-    call TriggerAddAction(selTrig, function FF_AP_OnTavernSelect)
-    set dlgTrig = null
-    set selTrig = null
-    set chatTrig = null
-endfunction
 
 
 

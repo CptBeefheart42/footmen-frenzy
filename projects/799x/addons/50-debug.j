@@ -10,10 +10,8 @@
 //   -gold N    adds N gold (1-1000000) to you; plain "-gold" adds 10000.
 //   -leaver N  marks the player in slot N (1-12) as a leaver for the Leaver Gold bar (49-leavergold.j), or unmarks
 //              them; plain "-leaver" does it for your first teammate. Works with computer players, who never leave.
-//   heroes     unlimited hero picks: hero limit 12 and food cap 60 per player (a hero costs 5 food; the map's
-//              init gives each player exactly 5), and the tavern's "already picked" flag (udg_tp_kill, set by the
-//              map's TP hero trigger) is cleared every 0.25s, so every hero you buy is teleported out and becomes
-//              your hero.
+//   heroes     unlimited hero picks: the picking core's debug rule (HeroPick_ExtraHeroes, docs/hero-picking.md):
+//              a player with a hero who buys picks for a teammate who needs one, otherwise gets an extra hero.
 // Until someone types -debug nothing changes; the map's own -lvl (admin level 105, unit level) and -debug stay as they are.
 
 globals
@@ -27,22 +25,6 @@ endglobals
 // Debug mode is for test lobbies: never in a game a hosting bot is in.
 function FF_DBG_Allowed takes nothing returns boolean
     return not FF_hostBotGame
-endfunction
-
-function FF_DBG_Keep takes nothing returns nothing
-    local integer i = 0
-    loop
-        exitwhen i >= 12
-        set udg_tp_kill[i + 1] = false
-        call SetPlayerMaxHeroesAllowed(12, Player(i))
-        if GetPlayerState(Player(i), PLAYER_STATE_FOOD_CAP_CEILING) < 60 then
-            call SetPlayerState(Player(i), PLAYER_STATE_FOOD_CAP_CEILING, 60)
-        endif
-        if GetPlayerState(Player(i), PLAYER_STATE_RESOURCE_FOOD_CAP) < 60 then
-            call SetPlayerState(Player(i), PLAYER_STATE_RESOURCE_FOOD_CAP, 60)
-        endif
-        set i = i + 1
-    endloop
 endfunction
 
 function FF_DBG_SetLevel takes unit u returns nothing
@@ -200,8 +182,7 @@ function FF_DBG_Cmd takes nothing returns nothing
         return
     endif
     set FF_DBG_on = true
-    call FF_DBG_Keep()
-    call TimerStart(CreateTimer(), 0.25, true, function FF_DBG_Keep)
+    set HeroPick_ExtraHeroes = true
     call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r enabled by vote: everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes.")
     // a modes row already written (the modes are final) is rebuilt with ffdebug=1
     if FF_us_modes != null then
