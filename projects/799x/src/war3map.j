@@ -42106,29 +42106,15 @@ function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Conditions takes nothing retur
     return true
 endfunction
 
-function FFR9_ApplyAlchemistBounty takes unit u returns nothing
-    if u == null or not IsUnitType(u, UNIT_TYPE_HERO) or GetUnitAbilityLevel(u, 'ANcr') == 0 then
-        return
-    endif
-    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_hero_bounty_base[GetHeroLevel(u)])
-    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
-    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
-endfunction
-
-function FFR9_AlchemistBeforeDamage takes nothing returns nothing
-    // Refresh before damage can kill the hero, including after morph/reversion.
-    call FFR9_ApplyAlchemistBounty(GetTriggerUnit())
-endfunction
-
 function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Actions takes nothing returns nothing
-    call FFR9_ApplyAlchemistBounty(GetTriggerUnit())
+    local unit u=GetTriggerUnit()
+    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_hero_bounty_base[GetHeroLevel(u)])
+    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 8)
+    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 3)
+    set u=null
 endfunction
 
 function InitTrig_HERO_Alchemist_Chemical_Rage_Bounty takes nothing returns nothing
-    local trigger damageTrigger=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(damageTrigger, EVENT_PLAYER_UNIT_DAMAGING)
-    call TriggerAddAction(damageTrigger, function FFR9_AlchemistBeforeDamage)
-    set damageTrigger=null
     set gg_trg_HERO_Alchemist_Chemical_Rage_Bounty=CreateTrigger()
     call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Alchemist_Chemical_Rage_Bounty, EVENT_PLAYER_UNIT_SPELL_EFFECT)
     call TriggerAddCondition(gg_trg_HERO_Alchemist_Chemical_Rage_Bounty, Condition(function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Conditions))
