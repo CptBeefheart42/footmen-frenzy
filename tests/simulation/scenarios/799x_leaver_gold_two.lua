@@ -8,7 +8,7 @@ T.advance(2)
 M.startPro()
 T.advance(10)
 T.pickHeroes()
-T.advance(5)
+M.untilPoolOpen()
 
 T.leave(2)
 T.leave(3)
