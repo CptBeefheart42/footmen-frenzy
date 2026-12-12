@@ -48,7 +48,7 @@ globals
     constant integer Tavern_ALL_PICK_FIRST = 13
     constant integer Tavern_ALL_PICK_LAST = 21
     constant real Tavern_CARRY_APART = 192.
-    constant real Tavern_WISP_APART = 96.
+    constant real Tavern_WISP_APART = 40.
     constant real Tavern_PLAYER_FRONT = 320.
 
     framehandle DPS_Panel = null
@@ -25271,13 +25271,15 @@ function Tavern_CarrySide takes integer index returns real
     return Tavern_CARRY_APART
 endfunction
 
-// How far north (south when negative) of its taverns a buyer's wisp stands: on the side away from the other team of
-// its half, so only its own two taverns are within reach.
-function Tavern_WispSide takes integer index returns real
+// How far north (south when negative) of its taverns player `pn`'s wisp stands: the wisps of a team stand in a row
+// that starts between the taverns and leads away from the other team of its half, so each has a spot of its own and
+// only its own two taverns are within reach.
+function Tavern_WispSide takes integer index, integer pn returns real
+    local real away = ModuloInteger(pn - 1, 3)*Tavern_WISP_APART
     if index == 1 or index == 2 then
-        return Tavern_WISP_APART
+        return away
     endif
-    return -Tavern_WISP_APART
+    return -away
 endfunction
 
 // Which way the taverns of index `index` face: the north teams' south-east, the south teams' and players' north-west.
@@ -25527,9 +25529,15 @@ function Tavern_Show takes integer pn, integer index returns nothing
 endfunction
 
 // Gives player `pn` a wisp between the taverns of index `index`; a player choosing their own hero is shown the taverns.
+// The wisp collides with nothing, so it stands exactly on its spot, within reach of both taverns.
 function Tavern_GiveWisp takes integer pn, integer index returns nothing
+    local real x = Tavern_X[index] + Tavern_CarrySide(index)/2.
+    local real y = Tavern_Y[index] + Tavern_WispSide(index, pn)
     if Tavern_Wisp[pn] == null then
-        set Tavern_Wisp[pn] = CreateUnit(ConvertedPlayer(pn), Tavern_WISP, Tavern_X[index] + Tavern_CarrySide(index)/2., Tavern_Y[index] + Tavern_WispSide(index), 90.)
+        set Tavern_Wisp[pn] = CreateUnit(ConvertedPlayer(pn), Tavern_WISP, x, y, 90.)
+        call SetUnitPathing(Tavern_Wisp[pn], false)
+        call SetUnitX(Tavern_Wisp[pn], x)
+        call SetUnitY(Tavern_Wisp[pn], y)
         if udg_herO[pn] == null then
             call Tavern_Show(pn, index)
         endif

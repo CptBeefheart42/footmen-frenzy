@@ -148,7 +148,7 @@ class TavernReachTest(unittest.TestCase):
 
 
 class TavernLookTest(unittest.TestCase):
-    """The Hero and the Carry Tavern look like 7.9.9W-rc6's Single Draft tavern."""
+    """The Hero and the Carry Tavern look like 7.9.9W-rc6's Single Draft tavern; the wisps that buy there take no room."""
 
     LOOK = {'umdl': r'buildings\other\PowerGenerator\PowerGenerator.mdl', 'usca': 0.6, 'ussc': 2.5,
             'uubs': '', 'ushb': '', 'uabs': ''}
@@ -162,6 +162,9 @@ class TavernLookTest(unittest.TestCase):
             for field, value in self.LOOK.items():
                 with self.subTest(tavern=code, field=field):
                     self.assertEqual(type(value)(self.units[code][field]), value)
+
+    def test_the_wisp_has_no_collision_size(self):
+        self.assertEqual(float(self.units['eTWP']['ucol']), 0.0)
 
 
 if __name__ == '__main__':

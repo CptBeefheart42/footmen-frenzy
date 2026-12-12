@@ -138,6 +138,7 @@ the bodies of those functions and nothing else.
 
 | What | Where |
 |---|---|
+| Every one of the 12 players can buy in both of their taverns, in the real game | e2e `hero_taverns` |
 | Taverns on their RC6 spots, wisp reach, another team's tavern refused, the sold hero set down 300 away or after the sale | `799x_taverns_team_pool.lua` |
 | Carry and Transmute limits through the taverns, ally pick for a computer teammate, a team of computers, no food change | `799x_hero_pick_rules.lua` |
 | All Pick: the limits hold, refusals are explained | `799x_hero_pick_rules_ap.lua` |

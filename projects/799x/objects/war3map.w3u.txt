@@ -15862,6 +15862,7 @@ end = new
 unam string = "Hero Selection Wisp"     # Name
 uabi string = "Avul"                    # Normal
 ubui string = ""                        # Structures Built
+ucol unreal = 0                         # Collision Size
 umvs int = 0                            # Speed Base
 ufoo int = 0                            # Food Cost
 usid int = 400                          # Sight Radius (Day)

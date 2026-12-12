@@ -1,7 +1,7 @@
 -- Single Draft taverns stand where RC6 put them, and a team picks only from its own pool:
 --   - each team's Hero Tavern stands on its RC6 spot in the tavern area (SD_TAVERN1-4), its Carry Tavern 192 to the
---     outer side (teams 1 and 4 to the west, teams 2 and 3 to the east), the hero-selection wisp between the two on
---     the side away from the other team of its half: within the taverns' 200 reach of its own two taverns only;
+--     outer side (teams 1 and 4 to the west, teams 2 and 3 to the east), the hero-selection wisp between the two
+--     (799x_all_players_pick.lua: where every player's wisp stands);
 --   - every player sees every team's taverns all game (the whole tavern area in sight), so they can be looked at;
 --   - a player who buys a hero or Random Hero from another team's tavern gets nothing, is told why, the other team's
 --     tavern sells that hero (and Random Hero) again, and the player still picks normally afterwards;
@@ -30,23 +30,6 @@ T.check("team taverns stand on their RC6 spots", function()
     local wisp = T.unitsOf(1, "eTWP")[1]
     T.ok(wisp ~= nil, "slot 1 has a hero-selection wisp")
     T.ok(near(GetUnitX(wisp), Tavern_X[1] - 96), "the wisp stands between its team's two taverns")
-end)
-
-T.check("a team's wisp reaches its own taverns only", function()
-    local wisps = { [1] = T.unitsOf(1, "eTWP")[1], [2] = T.unitsOf(4, "eTWP")[1] }
-    for team, wisp in pairs(wisps) do
-        for other = 1, 4 do
-            local x, y = GetRectCenterX(spots[other]), GetRectCenterY(spots[other])
-            for _, side in ipairs({ 0, Tavern_CarrySide(other) }) do
-                local d = math.sqrt((GetUnitX(wisp) - x - side) ^ 2 + (GetUnitY(wisp) - y) ^ 2)
-                if other == team then
-                    T.ok(d < 200, string.format("team %d's wisp %.0f from its own tavern", team, d))
-                else
-                    T.ok(d > 400, string.format("team %d's wisp %.0f from team %d's tavern", team, d, other))
-                end
-            end
-        end
-    end
 end)
 
 local function seesAllTaverns(slot)

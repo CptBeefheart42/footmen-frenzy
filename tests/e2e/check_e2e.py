@@ -1106,6 +1106,21 @@ def check_ally_hero_pick(run, bot):
     run.eq("after ally pick: unpicked slot 3 still has no forced random hero", final.get("h3"), "0")
 
 
+def check_hero_taverns(run, bot):
+    """Every seat of a full game buys in both of its team's taverns and gets a hero, each team's second player a Carry."""
+    check_files(run, bot, need_end=False)
+    for seat in range(1, 13):
+        wisp, buy, pick = run.one(f"wisp{seat}"), run.one(f"buy{seat}"), run.one(f"pick{seat}")
+        reach = f"wisp {wisp.get('hero')} from the Hero Tavern, {wisp.get('carry')} from the Carry Tavern"
+        run.eq(f"seat {seat} buys in its Hero and its Carry Tavern ({reach})", [buy.get("hero"), buy.get("carry")],
+               ["1", "1"])
+        run.check(f"seat {seat} has a hero", pick.get("hero") not in (None, "", "0"), str(pick))
+        run.eq(f"seat {seat} has a Carry" if seat % 3 == 2 else f"seat {seat} has no Carry", pick.get("carry"),
+               "1" if seat % 3 == 2 else "0")
+    control = run.one("control")
+    run.eq("control: another team's taverns are out of reach", [control.get("hero"), control.get("carry")], ["0", "0"])
+
+
 def check_leaver_bar(run, bot):
     """The Leaver Gold bar on the real client: hidden until pooling opens, then shown for the client's team, and Split
     clicked on screen pays out."""
@@ -1123,7 +1138,7 @@ def check_leaver_bar(run, bot):
               all(g >= 500 for g in shares) and int(gold.get("g2", "1000")) < 500, str(gold))
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "hero_taverns": check_hero_taverns, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
 
 
