@@ -23868,7 +23868,7 @@ function P80_Gold takes player recipient, unit victim, integer amount returns in
     local integer pn = GetPlayerId(recipient) + 1
     local real total
     local integer earned
-    if pn < 1 or pn > 12 or amount <= 0 or not P80_Running or not P67_Enabled() then
+    if pn < 1 or pn > 12 or amount <= 0 or not P80_Running or not P67_Enabled() or not FF_CFG_BOUNTY_PUB_GOLD_CATCHUP then
         return amount
     endif
     set total = I2R(amount) * P80_Factor(udg_herO[pn], victim) + P80_GoldRemainder[pn]
