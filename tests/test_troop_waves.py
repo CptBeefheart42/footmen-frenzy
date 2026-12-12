@@ -1,4 +1,4 @@
-"""799X's troops spawn at the RC6 pace and pay the RC6 kill bounties."""
+"""799X's troops spawn at the RC6 pace; its Tier 1 ranged troops pay 3 gold less per kill than in RC6."""
 from pathlib import Path
 import re
 import unittest
@@ -14,8 +14,8 @@ INTERVALS = {
 
 # Spawn slot -> the gold bounty bases the script assigns to it, in script order.
 BOUNTIES = {
-    3: (34, 40, 38), 9: (38, 40, 38), 17: (23, 38, 37), 21: (41, 40, 39), 23: (38, 40, 38),
-    26: (39,), 27: (38,), 31: (38,), 39: (38,), 44: (37,),
+    3: (31, 37, 35), 9: (35, 37, 35), 17: (20, 35, 34), 21: (38, 37, 36), 23: (35, 37, 35),
+    26: (36,), 27: (35,), 31: (35,), 39: (35,), 44: (34,),
 }
 
 
