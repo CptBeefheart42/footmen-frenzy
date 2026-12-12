@@ -339,11 +339,11 @@ function M.checkAutopool(when, check)
     end)
 end
 
---- Check: gold trading through the Allies menu is open (or locked) right now. 799X keeps the Allies menu locked in
---- every mode (gold moves only through -pool, the autopool and F3), so there it is always locked.
+--- Check: gold trading through the Allies menu is open (or locked) right now. It opens with pooling (799X: when no
+--- per-teammate pooling limit is set, the default).
 function M.checkTradingOpen(open, when, check)
     local run = check or T.check
-    local menuOpen = open and T.map ~= "799x"
+    local menuOpen = open
     run(when .. ": the Allies menu's gold trading " .. (menuOpen and "open" or "locked"), function()
         T.eq(T.mapFlag(M.TRADING_LOCKED), not menuOpen, "trading locked")
     end)

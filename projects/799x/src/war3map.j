@@ -29191,10 +29191,12 @@ function Trig_turn_trading_ON_Actions takes nothing returns nothing
     else
         set udg_autopoool_allowed=true
         call SetMapFlag(MAP_RESOURCE_TRADING_ALLIES_ONLY, true)
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
         if FFR4Pro or FF_CFG_POOLING_PAIR_LIMIT <= 0 then
-            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool or F3.")
+            // no per-teammate limit to keep: the Allies menu trades gold too (teammates only)
+            call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
+            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool, F3 or the Allies menu.")
         else
+            call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
             call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool or F3. Limit: " + I2S(FF_CFG_POOLING_PAIR_LIMIT) + " gold per teammate.")
         endif
     endif

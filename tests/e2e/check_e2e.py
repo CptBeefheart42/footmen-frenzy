@@ -493,10 +493,8 @@ def check_trade(run, bot):
           f"slot 2 {t0['gold2']} -> {t1['gold2']}; {run.rec('frames')}")
     run.eq("Allies menu: the menu opened (its button is off in single player, clicked by script)",
            run.one("frames", when="clicked").get("dvisible"), "1")
-    if run.one("allies").get("locked") == "1":
-        # 799X locks the Allies menu's resource trading for the whole game: gold moves only by -pool, F3, autopool
-        run.eq("Allies menu: trading is locked, three clicks on slot 2's gold icon gave nothing", (given, recv), (0, 0))
-    else:
+    run.eq("Allies menu: its gold trading opened with pooling", run.one("allies").get("locked"), "0")
+    if run.one("allies").get("locked") == "0":
         run.eq("Allies menu: three clicks on slot 2's gold icon gave 300 (score screen's gold given)", given, 300)
         run.eq("Allies menu: slot 2 received what slot 1 gave (no trading tax)", recv, given)
         # both slots earn income meanwhile; in the 0.05s poll where the trade landed, gold moved by the trade alone
