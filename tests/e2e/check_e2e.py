@@ -1108,7 +1108,24 @@ def check_ally_hero_pick(run, bot):
     run.eq("after ally pick: unpicked slot 3 still has no forced random hero", final.get("h3"), "0")
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+def check_leaver_bar(run, bot):
+    """The Leaver Gold bar on the real client: hidden until pooling opens, then shown for the client's team, and Split
+    clicked on screen pays out."""
+    early = run.one("early")
+    run.eq("no bar while pooling is still locked", [early.get("pool"), early.get("show")], ["0", "0"])
+    bar = run.one("bar")
+    run.eq("the client is on team 1", bar.get("team"), "1")
+    run.eq("team 1 has the bar once a teammate counts as a leaver", bar.get("show"), "1")
+    run.eq("the bar is created and visible on the client", [bar.get("created"), bar.get("visible")], ["1", "1"])
+    shots = sorted(p.name for p in run.out.glob("seq-*.png"))
+    run.check("screenshots before and after the Split click", len(shots) >= 2, ", ".join(shots))
+    gold = run.one("gold")
+    shares = [int(gold.get(k, "0")) for k in ("g1", "g3")]
+    run.check("Split clicked on screen moved the leaver's gold: 500 each to slots 1 and 3",
+              all(g >= 500 for g in shares) and int(gold.get("g2", "1000")) < 500, str(gold))
+
+
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
 
 

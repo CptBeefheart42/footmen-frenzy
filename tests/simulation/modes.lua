@@ -271,6 +271,16 @@ function M.checkModes(want, check)
     end)
 end
 
+--- Plays on until pooling is open (FFR4_PoolingAllowed: -pool, F3 and the Leaver Gold bar), at most 300 s; errors
+--- when it never opens.
+function M.untilPoolOpen()
+    for _ = 1, 300 do
+        if FFR4_PoolingAllowed() then return end
+        T.advance(1)
+    end
+    error("pooling never opened", 2)
+end
+
 --- `slot` types -pool; returns the buttons of the pool dialog it opened (empty when the map refused).
 function M.openPool(slot)
     T.chat(slot, "-pool")

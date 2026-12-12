@@ -1,6 +1,7 @@
 -- The Leaver Gold bar (projects/799x/addons/49-leavergold.j) with one leaver: shown to the leaver's team only while
--- the leaver's base stands. Split moves the leaver's gold at once, Auto every second while it is on; the gold counts
--- as inherited, no building changes owner, and the result file counts who used which way (cmd counters).
+-- the leaver's base stands, from the moment pooling opens. Split moves the leaver's gold at once, Auto every second
+-- while it is on; the gold counts as inherited, no building changes owner, and the result file counts who used which
+-- way (cmd counters).
 local M = require("modes")
 T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" },
           [4] = { name = "Delta#4444" } }, 1)
@@ -24,13 +25,20 @@ local function buildings(slot)
 end
 local built = buildings(2)
 T.leave(2)
+T.advance(2)
+T.check("no bar before pooling opens", function()
+    T.ok(not FFR4_PoolingAllowed(), "pooling still locked")
+    T.ok(not FF_LG_show[1], "team 1 has no bar yet")
+end)
+
+M.untilPoolOpen()
 T.gold(1, 0); T.gold(2, 1000); T.gold(3, 0)
 T.advance(2)
 T.check("the leaver's team sees the bar, with Auto off", function()
     T.ok(FF_LG_show[1], "team 1 has the bar")
     T.ok(not FF_LG_show[2], "team 2 has none")
     T.ok(T.frameVisible(FF_LG_bar), "the local player (team 1) sees it")
-    T.ok(BlzFrameGetText(FF_LG_autoBtn):find("Auto", 1, true) and BlzFrameGetText(FF_LG_autoBtn):find("909090", 1, true), "Auto gray")
+    T.ok(BlzFrameGetText(FF_LG_autoText):find("Auto", 1, true) and BlzFrameGetText(FF_LG_autoText):find("909090", 1, true), "Auto gray")
     T.eq(T.gold(2), 1000, "nothing moves by itself")
     T.eq(T.saw(1, "gold coin|r bar"), 1, "told once about the bar")
 end)
@@ -46,7 +54,7 @@ T.clickFrame(3, FF_LG_autoBtn)
 T.advance(1)
 T.check("Auto on: green, and the gold follows", function()
     T.ok(FF_LG_auto[1], "Auto on for team 1")
-    T.ok(BlzFrameGetText(FF_LG_autoBtn):find("00ff00", 1, true), "Auto green")
+    T.ok(BlzFrameGetText(FF_LG_autoText):find("00ff00", 1, true), "Auto green")
     T.eq(T.gold(2), 1, "what does not divide stays")
     T.eq(T.gold(1), 650, "slot 1"); T.eq(T.gold(3), 650, "slot 3")
 end)
@@ -62,7 +70,7 @@ T.gold(2, 400)
 T.advance(2)
 T.check("Auto off: gray, the gold stays", function()
     T.ok(not FF_LG_auto[1], "Auto off")
-    T.ok(BlzFrameGetText(FF_LG_autoBtn):find("909090", 1, true), "Auto gray")
+    T.ok(BlzFrameGetText(FF_LG_autoText):find("909090", 1, true), "Auto gray")
     T.eq(T.gold(2), 400, "leaver keeps it")
 end)
 

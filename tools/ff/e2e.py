@@ -32,7 +32,7 @@ TIMEOUT = 1200
 # map:scenario, in the order the suite plays them (the observers play to the end: their file is the one the fleet reports)
 SUITE = ('799x:observer', '799x:ffa', 'solo:solo', 'solo:solo-observer', '799x:afk', 'solo:afk', '799x:skills',
          'solo:skills', '799x:kd', '799x:kill_credit', '799x:trade', '799x:nopool', '799x:pool_items',
-         '799x:towerfire', '799x:transmute_creeps',
+         '799x:towerfire', '799x:leaver_bar', '799x:transmute_creeps',
          'solo:transmute_creeps', '799x:transmute_destroyed', '799x:transmute_left', 'solo:transmute_destroyed',
          'solo:transmute_left')
 # the finished games the ladder check scores

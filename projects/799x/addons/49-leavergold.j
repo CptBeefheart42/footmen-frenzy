@@ -1,15 +1,17 @@
-// FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS) — the Leaver Gold bar: a gold coin and two short buttons below the
-// leaderboard for a team with a leaver whose base still stands.
+// FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS) — the Leaver Gold bar: a small see-through panel just above the
+// minimap with a gold coin and two short buttons, for a team with a leaver whose base still stands, once pooling is
+// open.
 //
 //   Auto    a switch for the whole team, green when on and gray when off: every second the gold of the team's
 //           leavers goes to the team's active players, in equal shares.
 //   Split   once: the gold the team's leavers hold right now goes to the team's active players, in equal shares.
 //
-// A leaver left the game or was kicked (votekick, AFK) and is still in the game: their base stands. The bar shows
-// only to the players of such a team, for one leaver or two, and hides once every leaver's base is gone. In a No-Pool
-// game (FFR4NoPool: no gold between allies) it never shows. No building changes owner, so upgrades, spawns and
-// elimination stay the leaver's own; gold sent to a leaver arrives as always. The Destroyer's "destroy" (A06W) and
-// "collect gold" (A08D) keep working. Gold moved here counts as inherited (inh_out / inh_in, 15-stats.j).
+// A leaver left the game or was kicked (votekick, AFK) and is still in the game: their base stands. The bar shows only
+// to the players of such a team, for one leaver or two, and hides once every leaver's base is gone. It waits for
+// pooling to open, like -pool and F3 (FFR4_PoolingAllowed), so in a No-Pool game it never shows. No building changes
+// owner, so upgrades, spawns and elimination stay the leaver's own; gold sent to a leaver arrives as always. The
+// Destroyer's "destroy" (A06W) and "collect gold" (A08D) keep working. Gold moved here counts as inherited (inh_out /
+// inh_in, 15-stats.j).
 //
 // In debug mode, -leaver (50-debug.j) marks a player as a leaver for this bar only (FF_LG_testLeaver), so the bar can
 // be tried with computer players, who never leave.
@@ -23,22 +25,24 @@ globals
     boolean array FF_LG_testLeaver
     trigger FF_LG_clicks = null
     framehandle FF_LG_bar = null
-    framehandle FF_LG_autoGlow = null
     framehandle FF_LG_autoBtn = null
+    framehandle FF_LG_autoText = null
     framehandle FF_LG_splitBtn = null
     integer FF_LG_cmd = 0
     constant integer FF_LG_AUTO = 0
     constant integer FF_LG_SPLIT = 1
     constant integer FF_LG_DESTROY = 2
     constant integer FF_LG_COLLECT = 3
-    constant string FF_LG_ON = "ReplaceableTextures\\TeamColor\\TeamColor06.blp"
-    constant string FF_LG_OFF = "ReplaceableTextures\\TeamColor\\TeamColor08.blp"
     constant string FF_LG_COIN_ICON = "UI\\Feedback\\Resources\\ResourceGold.blp"
-    constant real FF_LG_COIN = 0.014
-    constant real FF_LG_BUTTON_W = 0.040
-    constant real FF_LG_BUTTON_H = 0.018
-    constant real FF_LG_BAR_W = 0.108
-    constant real FF_LG_BAR_H = 0.024
+    constant string FF_LG_FONT = "Fonts\\FRIZQT__.TTF"
+    constant real FF_LG_FONT_SIZE = 0.009
+    constant real FF_LG_PAD = 0.005
+    constant real FF_LG_GAP = 0.003
+    constant real FF_LG_COIN = 0.012
+    constant real FF_LG_BUTTON_W = 0.036
+    constant real FF_LG_BUTTON_H = 0.017
+    constant real FF_LG_BAR_W = 0.100
+    constant real FF_LG_BAR_H = 0.023
 endglobals
 
 // A player of slot `pn` (1-12) who left or was kicked, is still in the game and whose base stands.
@@ -128,48 +132,53 @@ function FF_LG_Refresh takes nothing returns nothing
     endif
     call BlzFrameSetVisible(FF_LG_bar, team > 0 and FF_LG_show[team])
     if on then
-        call BlzFrameSetText(FF_LG_autoBtn, "|cff00ff00Auto|r")
-        call BlzFrameSetTexture(FF_LG_autoGlow, FF_LG_ON, 0, true)
+        call BlzFrameSetText(FF_LG_autoText, "|cff00ff00Auto|r")
     else
-        call BlzFrameSetText(FF_LG_autoBtn, "|cff909090Auto|r")
-        call BlzFrameSetTexture(FF_LG_autoGlow, FF_LG_OFF, 0, true)
+        call BlzFrameSetText(FF_LG_autoText, "|cff909090Auto|r")
     endif
 endfunction
 
-// Creates the bar, hidden, on every player's game (frames for one player only desync): below the leaderboard, at the
-// right edge of the screen. A gold coin marks it; Auto and Split are short buttons next to it.
+// A short button on the bar, `x` from its left edge, with its text on a small label; returns the label.
+function FF_LG_Button takes framehandle button, real x, string text returns framehandle
+    local framehandle label = BlzCreateFrameByType("TEXT", "FFLeaverGoldLabel", button, "", 0)
+    call BlzFrameSetPoint(button, FRAMEPOINT_LEFT, FF_LG_bar, FRAMEPOINT_LEFT, x, 0.0)
+    call BlzFrameSetSize(button, FF_LG_BUTTON_W, FF_LG_BUTTON_H)
+    call BlzFrameSetText(button, "")
+    call BlzFrameSetAllPoints(label, button)
+    call BlzFrameSetEnable(label, false)
+    call BlzFrameSetFont(label, FF_LG_FONT, FF_LG_FONT_SIZE, 0)
+    call BlzFrameSetTextAlignment(label, TEXT_JUSTIFY_MIDDLE, TEXT_JUSTIFY_CENTER)
+    call BlzFrameSetText(label, text)
+    call BlzTriggerRegisterFrameEvent(FF_LG_clicks, button, FRAMEEVENT_CONTROL_CLICK)
+    return label
+endfunction
+
+// Creates the bar, hidden, on every player's game (frames for one player only desync): a see-through menu panel just
+// above the minimap's left edge, a spot on screen at every window size. A gold coin marks it; Auto and Split are
+// short buttons next to it.
 function FF_LG_Create takes nothing returns nothing
     local framehandle ui = BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI, 0)
-    local framehandle board = BlzGetFrameByName("Multiboard", 0)
     local framehandle coin
-    set FF_LG_bar = BlzCreateFrameByType("BACKDROP", "FFLeaverGold", ui, "", 0)
+    local framehandle split
+    local real x = FF_LG_PAD + FF_LG_COIN + FF_LG_GAP
+    // the menu templates (EscMenuControlBackdropTemplate); the zoom slider loads the same file
+    call BlzLoadTOCFile("MiniFootsUI.toc")
+    set FF_LG_bar = BlzCreateFrame("EscMenuControlBackdropTemplate", ui, 0, 0)
     call BlzFrameSetSize(FF_LG_bar, FF_LG_BAR_W, FF_LG_BAR_H)
-    call BlzFrameSetTexture(FF_LG_bar, "UI\\Widgets\\ToolTips\\Human\\human-tooltip-background.blp", 0, true)
-    if board != null then
-        call BlzFrameSetPoint(FF_LG_bar, FRAMEPOINT_TOPRIGHT, board, FRAMEPOINT_BOTTOMRIGHT, 0.0, -0.004)
-    else
-        call BlzFrameSetAbsPoint(FF_LG_bar, FRAMEPOINT_TOPRIGHT, 0.800, 0.430)
-    endif
+    call BlzFrameSetPoint(FF_LG_bar, FRAMEPOINT_BOTTOMLEFT, BlzGetOriginFrame(ORIGIN_FRAME_MINIMAP, 0), FRAMEPOINT_TOPLEFT, 0.0, 0.004)
+    call BlzFrameSetLevel(FF_LG_bar, 20)
     set coin = BlzCreateFrameByType("BACKDROP", "FFLeaverGoldCoin", FF_LG_bar, "", 0)
-    call BlzFrameSetPoint(coin, FRAMEPOINT_LEFT, FF_LG_bar, FRAMEPOINT_LEFT, 0.004, 0.0)
+    call BlzFrameSetPoint(coin, FRAMEPOINT_LEFT, FF_LG_bar, FRAMEPOINT_LEFT, FF_LG_PAD, 0.0)
     call BlzFrameSetSize(coin, FF_LG_COIN, FF_LG_COIN)
     call BlzFrameSetTexture(coin, FF_LG_COIN_ICON, 0, true)
-    set FF_LG_autoGlow = BlzCreateFrameByType("BACKDROP", "FFLeaverGoldAutoGlow", FF_LG_bar, "", 0)
-    call BlzFrameSetPoint(FF_LG_autoGlow, FRAMEPOINT_LEFT, coin, FRAMEPOINT_RIGHT, 0.003, 0.0)
-    call BlzFrameSetSize(FF_LG_autoGlow, FF_LG_BUTTON_W, FF_LG_BUTTON_H)
-    call BlzFrameSetAlpha(FF_LG_autoGlow, 140)
     set FF_LG_autoBtn = BlzCreateFrame("ScriptDialogButton", FF_LG_bar, 0, 0)
-    call BlzFrameSetAllPoints(FF_LG_autoBtn, FF_LG_autoGlow)
-    set FF_LG_splitBtn = BlzCreateFrame("ScriptDialogButton", FF_LG_bar, 0, 0)
-    call BlzFrameSetPoint(FF_LG_splitBtn, FRAMEPOINT_LEFT, FF_LG_autoGlow, FRAMEPOINT_RIGHT, 0.002, 0.0)
-    call BlzFrameSetSize(FF_LG_splitBtn, FF_LG_BUTTON_W, FF_LG_BUTTON_H)
-    call BlzFrameSetText(FF_LG_splitBtn, "Split")
-    call BlzTriggerRegisterFrameEvent(FF_LG_clicks, FF_LG_autoBtn, FRAMEEVENT_CONTROL_CLICK)
-    call BlzTriggerRegisterFrameEvent(FF_LG_clicks, FF_LG_splitBtn, FRAMEEVENT_CONTROL_CLICK)
+    set FF_LG_autoText = FF_LG_Button(FF_LG_autoBtn, x, "|cff909090Auto|r")
+    set FF_LG_splitBtn = BlzCreateFrame("ScriptDialogButton", FF_LG_bar, 0, 1)
+    set split = FF_LG_Button(FF_LG_splitBtn, x + FF_LG_BUTTON_W + FF_LG_GAP, "Split")
     call BlzFrameSetVisible(FF_LG_bar, false)
     set ui = null
-    set board = null
     set coin = null
+    set split = null
 endfunction
 
 // Every second: which teams have the bar, Auto's payments, and the bar itself (created the first time it is needed).
@@ -180,7 +189,7 @@ function FF_LG_Tick takes nothing returns nothing
     loop
         exitwhen team > 4
         set FF_LG_show[team] = false
-        if not FFR4NoPool then
+        if FFR4_PoolingAllowed() then
             set pn = 1
             loop
                 exitwhen pn > 12
