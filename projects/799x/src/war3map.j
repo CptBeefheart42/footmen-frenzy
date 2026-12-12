@@ -25961,20 +25961,10 @@ function Trig_Start_SD_Func006C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_Start_SD_Func015A takes nothing returns nothing
-    // Draft records are public without permanent tavern vision.
-endfunction
-
-function Trig_Start_SD_Func016A takes nothing returns nothing
-    // Draft records are public without permanent tavern vision.
-endfunction
-
-function Trig_Start_SD_Func017A takes nothing returns nothing
-    // Draft records are public without permanent tavern vision.
-endfunction
-
-function Trig_Start_SD_Func018A takes nothing returns nothing
-    // Draft records are public without permanent tavern vision.
+// Single Draft: every player sees the whole tavern area for the rest of the game, so each team's taverns can be
+// looked at; only a team's own taverns sell to it (Tavern_SellsTo).
+function Trig_Start_SD_SeeTaverns takes nothing returns nothing
+    call CreateFogModifierRectBJ(true, GetEnumPlayer(), FOG_OF_WAR_VISIBLE, gg_rct_TAVERN_AREA)
 endfunction
 
 function Trig_Start_SD_Func022Func043A takes nothing returns nothing
@@ -26010,10 +26000,7 @@ function Trig_Start_SD_Actions takes nothing returns nothing
         call FogModifierStop(udg_Tavern_Visibility[udg_X])
         set udg_X=udg_X + 1
     endloop
-    call ForForce(udg_team[1], function Trig_Start_SD_Func015A)
-    call ForForce(udg_team[2], function Trig_Start_SD_Func016A)
-    call ForForce(udg_team[3], function Trig_Start_SD_Func017A)
-    call ForForce(udg_team[4], function Trig_Start_SD_Func018A)
+    call ForForce(udg_all_players, function Trig_Start_SD_SeeTaverns)
     // One of two heroes sits out each game.
     if GetRandomInt(1, 2) == 1 then
         set udg_hero_category[90]=0
