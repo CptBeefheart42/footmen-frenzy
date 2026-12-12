@@ -18,6 +18,7 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 from repo import ROOT
@@ -114,22 +115,40 @@ def base_release(releases: list[dict], version: str) -> str:
     return next((tag for tag in reversed(tags) if is_final(tag)), tags[0] if tags else '')
 
 
-def commits_since(tag: str, folder: Path = ROOT) -> set[str]:
-    """The commits of the checked-out branch that the release `tag` doesn't have.
+def commits(*revisions: str, folder: Path = ROOT) -> set[str]:
+    """The commits `git rev-list` finds for `revisions`.
 
     Raises:
-        RuntimeError: This clone has no such tag.
+        RuntimeError: This clone doesn't have them.
     """
-    out = subprocess.run(['git', 'rev-list', f'refs/tags/{tag}..HEAD'], cwd=folder, capture_output=True, text=True)
+    out = subprocess.run(['git', 'rev-list', *revisions], cwd=folder, capture_output=True, text=True)
     if out.returncode != 0:
-        raise RuntimeError(f'no changelog without the tag {tag} and its history: git fetch --tags '
+        raise RuntimeError(f'no changelog without {" ".join(revisions)} and its history: git fetch --tags '
                            f'({out.stderr.strip()})')
     return set(out.stdout.split())
 
 
-def merged_since(pulls: list[dict], commits: set[str]) -> list[dict]:
-    """The pull requests that were merged as one of `commits`, oldest first."""
-    merged = {p['number']: p for p in pulls if p.get('merged') and p.get('merge_commit_sha') in commits}
+def merged_since(pulls: list[dict], release: dict, folder: Path = ROOT) -> list[dict]:
+    """The pull requests merged into the checked-out branch since `release`, oldest first.
+
+    The merge commit decides. One that no branch or tag has counts for `main` when it was merged after the release.
+
+    Args:
+        pulls: The forge's closed pull requests (GET /pulls), any order.
+        release: The forge's release to start from.
+        folder: The clone.
+    """
+    new = commits(f'refs/tags/{release["tag_name"]}..HEAD', folder=folder)
+    known = commits('--branches', '--remotes', '--tags', 'HEAD', folder=folder)
+    start = datetime.fromisoformat(release['created_at'])
+
+    def counts(pull: dict) -> bool:
+        commit = pull.get('merge_commit_sha')
+        if commit in known:
+            return commit in new
+        return pull['base']['ref'] == 'main' and datetime.fromisoformat(pull['merged_at']) > start
+
+    merged = {p['number']: p for p in pulls if p.get('merged') and counts(p)}
     return sorted(merged.values(), key=lambda p: p['merged_at'])
 
 
@@ -170,7 +189,8 @@ def changelog(pulls: list[dict], releases: list[dict], version: str, folder: Pat
     if not since:
         return '', []
     found, left_out = [], []
-    for pull in merged_since(pulls, commits_since(since, folder)):
+    start = next(r for r in releases if r['tag_name'] == since)
+    for pull in merged_since(pulls, start, folder):
         good, bad = entries(pull['title'], pull.get('body') or '')
         found += good
         left_out += [f'#{pull["number"]} {line}' for line in bad]

@@ -124,6 +124,18 @@ class ReleaseChangelogTest(unittest.TestCase):
         self.assertIn('- **Leaver Gold bar:** smaller', before)
         self.assertEqual(self.changes('7.10.0-rc2'), before)
 
+    def test_a_merge_commit_the_clone_does_not_have_counts_by_its_date(self):
+        self.merge(1, '799X: Hero: Lich: new')
+        self.release('7.10.0-rc1')
+        self.releases[0]['created_at'] = '2026-12-02T12:00:00+01:00'
+        for number, branch in ((2, 'main'), (3, 'main'), (4, 'dev')):
+            self.pulls.append({'number': number, 'title': f'799X: Gold: change {number}', 'body': '', 'merged': True,
+                               'merged_at': f'2026-12-{number:02}T11:00:00+00:00', 'merge_commit_sha': f'{number:040}',
+                               'base': {'ref': branch}})
+        self.pulls[-3]['merged_at'] = '2026-12-02T10:59:00+00:00'
+        self.assertEqual(self.changes('7.10.0-rc2'),
+                         '### Changes since 7.10.0-rc1\n\n#### 799X\n\n**Gold**\n\n- change 3')
+
     def test_a_clone_without_the_tag_says_so(self):
         self.merge(1, '799X: Hero: Lich: new')
         self.releases = [{'tag_name': '7.10.0-rc1', 'created_at': '2026-12-01'}]
