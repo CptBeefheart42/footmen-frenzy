@@ -256,7 +256,7 @@ def release(version: str, releases_file: Path | None = None, pull_files: list[Pa
     for name, proj in projects().items():
         released[name] = release_map(proj, version, previous.get('maps', {}).get(name, {}))
         built.append(build(proj, released[name].file, title=released[name].title, branding=Branding(
-            proj.release.names(released[name].version, name)[2], proj.release.credits, proj.release.author)))
+            proj.release.names(released[name].version, name)[2], proj.release.credits_line(), proj.release.author)))
         shutil.copy2(built[-1], folder / built[-1].name)
     archive = folder / f'Footmen_Frenzy_{version}.zip'
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -293,12 +293,12 @@ def release_map(proj, version: str, previous: dict) -> releases.ReleasedMap:
     if proj.release.own_version:
         file, title, loading = proj.release.names(releases.PLACEHOLDER, proj.name)
         placeholder = build(proj, file, out=BUILD / 'release-fingerprint' / proj.name, title=title,
-                            branding=Branding(loading, proj.release.credits, proj.release.author))
+                            branding=Branding(loading, proj.release.credits_line(), proj.release.author))
         fingerprint = releases.fingerprint(placeholder)
         map_version = releases.own_version(proj.release.own_version, previous.get('version', ''),
                                              fingerprint != previous.get('fingerprint'))
     file, title, _ = proj.release.names(map_version, proj.name)
-    return releases.ReleasedMap(map_version, file, title, proj.release.author, fingerprint)
+    return releases.ReleasedMap(map_version, file, title, proj.release.author, fingerprint, proj.release.contributors)
 
 
 def wiki_command(args) -> int:

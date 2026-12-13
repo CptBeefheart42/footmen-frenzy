@@ -141,11 +141,14 @@ class ReleaseTest(unittest.TestCase):
 
     def test_notes_carry_the_manifest_the_next_release_reads(self):
         maps = {'799x': releases.ReleasedMap('7.9.9X-rc1', 'Reforged_Footmen_Frenzy_v7.9.9X-rc1.w3x',
-                                             '|cffffcc00Reforged|r Footmen 7.9.9X-rc1', 'RJE'),
+                                             '|cffffcc00Reforged|r Footmen 7.9.9X-rc1', 'RJE',
+                                             contributors='Alpha, Bravo'),
                 'solo': releases.ReleasedMap('1.8-1', 'Footmen_Frenzy_Solo_v1.8-1.w3x', 'Footmen Frenzy Solo v1.8-1',
                                              'RJE', 'fpv1:ab')}
         body = releases.notes('7.9.9X-rc1', 'Footmen_Frenzy_7.9.9X-rc1.zip', maps, 'New heroes.\n')
         self.assertIn('| Reforged Footmen 7.9.9X-rc1 | 7.9.9X-rc1 | Reforged_Footmen_Frenzy_v7.9.9X-rc1.w3x | RJE |', body)
+        self.assertEqual(body.count('Contributors to'), 1)
+        self.assertIn('\nContributors to Reforged Footmen 7.9.9X-rc1: Alpha, Bravo\n', body)
         self.assertIn('New heroes.', body)
         listed = [{'tag_name': '7.9.9X-rc2', 'created_at': '2026-11-23T10:00:00Z', 'body': 'a rerun, no manifest'},
                   {'tag_name': '7.9.9X-rc1', 'created_at': '2026-11-22T10:00:00Z', 'body': body},
@@ -153,8 +156,16 @@ class ReleaseTest(unittest.TestCase):
         previous = releases.previous_manifest(listed, '7.9.9X-rc2')
         self.assertEqual(previous['maps']['solo'], {'version': '1.8-1', 'file': 'Footmen_Frenzy_Solo_v1.8-1.w3x',
                                                     'title': 'Footmen Frenzy Solo v1.8-1', 'author': 'RJE',
-                                                    'fingerprint': 'fpv1:ab'})
+                                                    'fingerprint': 'fpv1:ab', 'contributors': ''})
         self.assertEqual(releases.previous_manifest(listed, '7.9.9X-rc1'), {})
+
+    def test_the_credits_line_names_everyone_the_project_lists(self):
+        for name, proj in projects().items():
+            with self.subTest(map=name):
+                line = proj.release.credits_line()
+                self.assertNotIn('{', line)
+                self.assertIn(proj.release.contributors, line)
+        self.assertIn(projects()['799x'].release.author, projects()['799x'].release.credits_line())
 
     def test_release_builds_check_every_addon_entry_point(self):
         solo = projects()['solo']

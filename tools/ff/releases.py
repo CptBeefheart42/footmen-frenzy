@@ -27,14 +27,16 @@ class ReleasedMap:
         version: The map's version, e.g. 7.9.9X-rc1 or 1.8-2.
         file: The map's file name.
         title: The map name in the lobby (colour codes included).
-        author: The map's author.
+        author: The map's authors.
         fingerprint: The SHA-256 of its placeholder build, for maps numbered on their own; empty otherwise.
+        contributors: Who else worked on the map; empty = nobody named.
     """
     version: str
     file: str
     title: str
     author: str = ''
     fingerprint: str = ''
+    contributors: str = ''
 
 
 def previous_manifest(releases: list[dict], tag: str) -> dict:
@@ -86,7 +88,7 @@ def fingerprint(path: Path) -> str:
 
 
 def notes(tag: str, archive: str, maps: dict[str, ReleasedMap], text: str = '') -> str:
-    """The release notes: what to download, a table of the maps, optional text and the manifest.
+    """The release notes: what to download, a table of the maps, their contributors, optional text and the manifest.
 
     Args:
         tag: The release's tag.
@@ -97,7 +99,8 @@ def notes(tag: str, archive: str, maps: dict[str, ReleasedMap], text: str = '') 
     rows = [f'| {COLOUR.sub("", m.title)} | {m.version} | {m.file} | {m.author} |' for m in maps.values()]
     manifest = json.dumps({'maps': {name: asdict(m) for name, m in maps.items()}}, separators=(',', ':'))
     parts = [f'## Footmen Frenzy {tag}', f'Download **{archive}** and put the maps in `Documents/Warcraft III/Maps`.',
-             '| Map | Version | File | Author |\n|---|---|---|---|\n' + '\n'.join(rows)]
+             '| Map | Version | File | Authors |\n|---|---|---|---|\n' + '\n'.join(rows)]
+    parts += [f'Contributors to {COLOUR.sub("", m.title)}: {m.contributors}' for m in maps.values() if m.contributors]
     if text.strip():
         parts.append(text.strip())
     parts.append(f'<!-- ff-release-manifest v1 {manifest} -->')
