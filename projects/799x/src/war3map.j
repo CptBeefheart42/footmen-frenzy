@@ -44191,7 +44191,6 @@ function Trig_HERO_Exophate_summon_Actions takes nothing returns nothing
     set udg_random_creep[23]='n006'
     set udg_random_creep[26]='n001'
     set udg_random_creep[28]='n00S'
-    set udg_random_creep[29]='n00U'
     call CreateNUnitsAtLoc(1, udg_random_creep[udg_temp_int], udg_temp_player, udg_temp_point_caster, bj_UNIT_FACING)
     call RemoveLocation(udg_temp_point_caster)
 endfunction
