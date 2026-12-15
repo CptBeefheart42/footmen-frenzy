@@ -9380,10 +9380,10 @@ utyp string = ""                        # Unit Classification
 urac string = "other"                   # Race
 uhab string = "A019,A0CT,A0DG,A062"
 uagp unreal = 2.5                         # Agility per Level
-uinp unreal = 1.5                         # Intelligence per Level
+uinp unreal = 1.7                         # Intelligence per Level
 uagi int = 19                             # Starting Agility
 ustr int = 17                             # Starting Strength
-ustp unreal = 2                           # Strength per Level
+ustp unreal = 1.8                           # Strength per Level
 upra string = "AGI"
 umvs int = 320                          # Speed Base
 umvr unreal = 0.6                       # Turn Rate
@@ -9399,6 +9399,7 @@ ua1r int = 135                          # Attack 1 - Range
 ucol unreal = 32                        # Collision Size
 ubpx int = 3 @new                       # Button Position (X)
 ubpy int = 1 @new                       # Button Position (Y)
+uint int = 15
 
 [H03U : Hpal]
 ulum int = 0                            # Lumber Cost
