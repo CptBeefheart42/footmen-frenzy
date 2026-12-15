@@ -134,12 +134,16 @@ def check(data, lookup, manifest):
     kind, stock = field(units, b'n012', b'usei')
     require(kind == 3 and b'I002' in stock.split(b','), 'Ring missing from shop n012')
     script = jass.decode('utf-8-sig').replace('\r\n', '\n')
+    require('SD_TeamCarry' not in script and 'FFR_Seeded' not in script, 'Forced team draft returned')
+    require(field(units, b'hTRZ', b'uhot') == (3, b'Z') and
+            field(units, b'hTRZ', b'ubpx') == (0, struct.pack('<i', 0)) and
+            field(units, b'hTRZ', b'ubpy') == (0, struct.pack('<i', 2)), 'Random Hero must use Z at (0,2)')
     funcs = {}
     for m in re.finditer(r'(?ms)^function (\w+) takes\b.*?^endfunction', script):
         require(m[1] not in funcs, 'Duplicate function ' + m[1])
         funcs[m[1]] = m[0]
     expected = manifest['functions']
-    require(len(expected) >= 137, 'Incomplete review manifest')
+    require(len(expected) >= 148, 'Incomplete review manifest')
     drift = [name for name, sha in expected.items() if digest(funcs.get(name, '').encode()) != sha]
     require(not drift, 'Review missing or changed functions: ' + ', '.join(drift))
     init = funcs['FF_Editor_InitTriggers']
