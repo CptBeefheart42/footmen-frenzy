@@ -695,6 +695,25 @@ aub1.1.0 string = "Allied melee units within 800 recover 17% of their attack dam
 aub1.2.0 string = "Allied melee units within 850 recover 35% of their attack damage as life."  # Tooltip - Normal - Extended
 aub1.3.0 string = "Allied melee units within 900 recover 45% of their attack damage as life."  # Tooltip - Normal - Extended
 
+[Arv2 : AEer]
+atp1.4.0 string = "Entangling Roots - [|cffffcc00Level 4|r]"
+atp1.5.0 string = "Entangling Roots - [|cffffcc00Level 5|r]"
+atp1.6.0 string = "Entangling Roots - [|cffffcc00Level 6|r]"
+aub1.4.0 string = "Prevent an enemy from moving or attacking and deal 75 damage per second. Lasts 15s on units and 5s on heroes.|n|n|cffffff00Cast range:|r 700 | |cffffff00Cooldown:|r 9.5s"
+aub1.5.0 string = "Prevent an enemy from moving or attacking and deal 90 damage per second. Lasts 20s on units and 6s on heroes.|n|n|cffffff00Cast range:|r 750 | |cffffff00Cooldown:|r 9.5s"
+aub1.6.0 string = "Prevent an enemy from moving or attacking and deal 105 damage per second. Lasts 25s on units and 7s on heroes.|n|n|cffffff00Cast range:|r 800 | |cffffff00Cooldown:|r 9.5s"
+arut.0.0 string = "Roots an enemy, preventing movement and dealing damage over time.|n|n|cff808080Level 1 -|r Cast range: 600|n|cff808080Level 2 -|r Cast range: 625|n|cff808080Level 3 -|r Cast range: 650|n|cff808080Level 4 -|r Cast range: 700|n|cff808080Level 5 -|r Cast range: 750|n|cff808080Level 6 -|r Cast range: 800" @base
+arhk.0.0 string = "Q" @base
+aub1.1.0 string = "Prevent an enemy from moving or attacking and deal 35 damage per second. Lasts 7s on units and 2s on heroes.|n|n|cffffff00Cast range:|r 600 | |cffffff00Cooldown:|r 8s" @base
+aub1.2.0 string = "Prevent an enemy from moving or attacking and deal 45 damage per second. Lasts 10s on units and 3s on heroes.|n|n|cffffff00Cast range:|r 625 | |cffffff00Cooldown:|r 8.5s" @base
+aub1.3.0 string = "Prevent an enemy from moving or attacking and deal 60 damage per second. Lasts 12s on units and 4s on heroes.|n|n|cffffff00Cast range:|r 650 | |cffffff00Cooldown:|r 9s" @base
+ansf.0.0 string = "(Pos 1 - Q/Z)"
+ahky.0.0 string = "Z" @base
+atp1.1.0 string = "Entangling Roots - [|cffffcc00Level 1|r]"
+atp1.2.0 string = "Entangling Roots - [|cffffcc00Level 2|r]"
+atp1.3.0 string = "Entangling Roots - [|cffffcc00Level 3|r]"
+aret.0.0 string = "Learn Entangling Roots"
+
 [AEer]
 atp1.4.0 string = "TRIGSTR_1074"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_1075"        # Tooltip - Normal
