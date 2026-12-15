@@ -417,7 +417,7 @@ adur.5.0 unreal = 0.33 @0               # Duration - Normal
 adur.6.0 unreal = 0.33 @0               # Duration - Normal
 aran.5.0 unreal = 99999 @0              # Cast Range
 aran.6.0 unreal = 99999 @0              # Cast Range
-Ebl2.6.2 unreal = 200 @0                # Minimum Range
+Ebl2.6.2 unreal = 0 @0                # Minimum Range
 
 [ANrf]
 end = base
@@ -16444,7 +16444,7 @@ adur.5.0 unreal = 0.33 @0               # Duration - Normal
 adur.6.0 unreal = 0.33 @0               # Duration - Normal
 aran.5.0 unreal = 99999 @0              # Cast Range
 aran.6.0 unreal = 99999 @0              # Cast Range
-Ebl2.6.2 unreal = 200 @0                # Minimum Range
+Ebl2.6.2 unreal = 0 @0                # Minimum Range
 
 [A0D6 : ANab]
 amsp.0.0 int = 0                        # Missile Speed
@@ -25814,7 +25814,7 @@ adur.5.0 unreal = 0.33 @0               # Duration - Normal
 adur.6.0 unreal = 0.33 @0               # Duration - Normal
 aran.5.0 unreal = 99999 @0              # Cast Range
 aran.6.0 unreal = 99999 @0              # Cast Range
-Ebl2.6.2 unreal = 200 @0                # Minimum Range
+Ebl2.6.2 unreal = 0 @0                # Minimum Range
 
 [A0M0 : AEmb]
 end = base
