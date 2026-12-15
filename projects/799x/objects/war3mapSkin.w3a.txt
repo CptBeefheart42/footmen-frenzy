@@ -1814,13 +1814,13 @@ ahky.0.0 string = "TRIGSTR_5017" @base  # Hotkey - Normal
 [ANvc]
 atp1.2.0 string = "TRIGSTR_6963"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_6964"        # Tooltip - Normal
-arut.0.0 string = "Channel a volcano with 11/13/15 waves of 7/8/9 projectiles. Each hit deals 275/375/450 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 400/450/500.|nMana 150|nCooldown (s) 181/180/180|nCast range 1400/1500/1600"  # Tooltip - Learn - Extended
+arut.0.0 string = "Creates a volcano.|n|n|cff808080Level 1 -|r Cast range: 1300|n|cff808080Level 2 -|r Cast range: 1400|n|cff808080Level 3 -|r Cast range: 1500" @base
 atp1.1.0 string = "TRIGSTR_6966"        # Tooltip - Normal
-aub1.2.0 string = "Channel a volcano with 13 waves of 8 projectiles. Each hit deals 375 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 450.|nMana 150  •  Cooldown (s) 180  •  Cast range 1500"  # Tooltip - Normal - Extended
-aub1.3.0 string = "Channel a volcano with 15 waves of 9 projectiles. Each hit deals 450 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 500.|nMana 150  •  Cooldown (s) 180  •  Cast range 1600"  # Tooltip - Normal - Extended
+aub1.2.0 string = "Channel a volcano with 13 waves of 8 projectiles. Each hit deals 375 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 450.|n|n|cffffff00Cast range:|r 1400"
+aub1.3.0 string = "Channel a volcano with 15 waves of 9 projectiles. Each hit deals 450 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 500.|n|n|cffffff00Cast range:|r 1500"
 aret.0.0 string = "TRIGSTR_6969" @base  # Tooltip - Learn
 arhk.0.0 string = "TRIGSTR_4149" @base  # Hotkey - Learn
-aub1.1.0 string = "Channel a volcano with 11 waves of 7 projectiles. Each hit deals 275 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. Radius 400.|nMana 150  •  Cooldown (s) 181  •  Cast range 1400"  # Tooltip - Normal - Extended
+aub1.1.0 string = "Channel a volcano with 11 waves of 7 projectiles. Each hit deals 275 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 400.|n|n|cffffff00Cast range:|r 1300" @base
 
 [Apxf]
 
