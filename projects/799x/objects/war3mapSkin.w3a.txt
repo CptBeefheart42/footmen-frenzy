@@ -4402,13 +4402,13 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNVolcano.blp" # Icon -
 ansf.0.0 string = "TRIGSTR_9387"        # Editor Suffix
 
 [A046 : ANbf]
-aub1.4.0 string = "Breathes a cone of frost at enemy units, dealing 275 initial damage.|n|nMana 145  •  Cooldown (s) 12  •  Cast range 640"  # Tooltip - Normal - Extended
-aub1.5.0 string = "Breathes a cone of frost at enemy units, dealing 350 initial damage.|n|nMana 150  •  Cooldown (s) 12  •  Cast range 740"  # Tooltip - Normal - Extended
-aub1.6.0 string = "Breathes a cone of frost at enemy units, dealing 575 initial damage.|n|nMana 175  •  Cooldown (s) 12  •  Cast range 780"  # Tooltip - Normal - Extended
+aub1.4.0 string = "Breathes a cone of frost at enemy units, dealing 250 initial damage.|n|n|n|cffffff00Cast range:|r 575"
+aub1.5.0 string = "Breathes a cone of frost at enemy units, dealing 325 initial damage.|n|n|n|cffffff00Cast range:|r 600"
+aub1.6.0 string = "Breathes a cone of frost at enemy units, dealing 570 initial damage.|n|n|n|cffffff00Cast range:|r 650"
 atp1.4.0 string = "TRIGSTR_7985"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_7986"        # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_7987" @base  # Tooltip - Normal
-arut.0.0 string = "Breathes a cone of frost at enemy units which deals damage. |n|nImproving this skill will increase the damage, size and casting range of the spell. |n|cff808080Level 1 -|r |cffffff00Damage:|r 85 | |cffffff00Distance:|r 525 | |cffffff00Range:|r 525 |n|cff808080Level 2 -|r |cffffff00Damage:|r 135 | |cffffff00Distance:|r 550 | |cffffff00Range:|r 540 |n|cff808080Level 3 -|r |cffffff00Damage:|r 200 | |cffffff00Distance:|r 600 | |cffffff00Range:|r 590 |n|cff808080Level 4 -|r |cffffff00Damage:|r 275 | |cffffff00Distance:|r 650 | |cffffff00Range:|r 640 |n|cff808080Level 5 -|r |cffffff00Damage:|r 350 | |cffffff00Distance:|r 750 | |cffffff00Range:|r 740 |n|cff808080Level 6 -|r |cffffff00Damage:|r 575 | |cffffff00Distance:|r 800 | |cffffff00Range:|r 780|n|nMana 100 / 110 / 125 / 145 / 150 / 175|nCooldown (s) 10 / 10 / 12 / 12 / 12 / 12|nCast range 525 / 540 / 590 / 640 / 740 / 780"  # Tooltip - Learn - Extended
+arut.0.0 string = "Breath of frost.|n|n|cff808080Level 1 -|r Cast range: 500|n|cff808080Level 2 -|r Cast range: 525|n|cff808080Level 3 -|r Cast range: 550|n|cff808080Level 4 -|r Cast range: 575|n|cff808080Level 5 -|r Cast range: 600|n|cff808080Level 6 -|r Cast range: 650" @base
 atp1.1.0 string = "TRIGSTR_7989"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_7990"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_7991"        # Tooltip - Normal
@@ -4418,10 +4418,10 @@ anam.0.0 string = "TRIGSTR_16193"       # Name
 amat.0.0 string = "Abilities\\Spells\\Other\\BreathOfFrost\\BreathOfFrostMissile.mdl" # Missile Art
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Icon - Research
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Icon - Normal
-aub1.2.0 string = "Breathes a cone of frost at enemy units, dealing 135 initial damage.|n|nMana 110  •  Cooldown (s) 10  •  Cast range 540"  # Tooltip - Normal - Extended
-aub1.3.0 string = "Breathes a cone of frost at enemy units, dealing 200 initial damage.|n|nMana 125  •  Cooldown (s) 12  •  Cast range 590"  # Tooltip - Normal - Extended
+aub1.2.0 string = "Breathes a cone of frost at enemy units, dealing 135 initial damage.|n|n|n|cffffff00Cast range:|r 525"
+aub1.3.0 string = "Breathes a cone of frost at enemy units, dealing 190 initial damage.|n|n|n|cffffff00Cast range:|r 550"
 aret.0.0 string = "TRIGSTR_7992"        # Tooltip - Learn
-aub1.1.0 string = "Breathes a cone of frost at enemy units, dealing 85 initial damage.|n|nMana 100  •  Cooldown (s) 10  •  Cast range 525"  # Tooltip - Normal - Extended
+aub1.1.0 string = "Breathes a cone of frost at enemy units, dealing 80 initial damage.|n|n|n|cffffff00Cast range:|r 500"
 ansf.0.0 string = "TRIGSTR_9566"        # Editor Suffix
 
 [A048 : AHbz]
