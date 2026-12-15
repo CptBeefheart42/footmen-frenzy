@@ -1717,15 +1717,15 @@ ansf.0.0 string = "TRIGSTR_4814"        # Editor Suffix
 atp1.4.0 string = "TRIGSTR_403"         # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_404"         # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_405"         # Tooltip - Normal
-aub1.4.0 string = "Increases attack speed by 125% and grants 50% movement speed for 20 seconds.|n|nCooldown (s) 24"  # Tooltip - Normal - Extended
-aub1.5.0 string = "Increases attack speed by 150% and grants 50% movement speed for 20 seconds.|n|nMana 25  •  Cooldown (s) 22"  # Tooltip - Normal - Extended
-aub1.6.0 string = "Increases attack speed by 175% and grants 50% movement speed for 20 seconds.|n|nMana 25  •  Cooldown (s) 20"  # Tooltip - Normal - Extended
-arut.0.0 string = "Boosts the hero's attack rate dramatically and grants 50% bonus movement speed for 20 seconds.|n|n|cff808080Level 1 - |r |cffffff00Attack Speed|r +50% | |cffffff00Cooldown|r 30|n|cff808080Level 2 - |r |cffffff00Attack Speed|r +75% | |cffffff00Cooldown|r 28|n|cff808080Level 3 - |r |cffffff00Attack Speed|r +100% | |cffffff00Cooldown|r 26|n|cff808080Level 4 - |r |cffffff00Attack Speed|r +125% | |cffffff00Cooldown|r 24|n|cff808080Level 5 - |r |cffffff00Attack Speed|r +150% | |cffffff00Cooldown|r 22|n|cff808080Level 6 - |r |cffffff00Attack Speed|r +175% | |cffffff00Cooldown|r 20|n|nMana 0 / 0 / 0 / 0 / 25 / 25|nCooldown (s) 30 / 28 / 26 / 24 / 22 / 20"  # Tooltip - Learn - Extended
-aub1.2.0 string = "Increases attack speed by 75% and grants 50% movement speed for 20 seconds.|n|nCooldown (s) 28"  # Tooltip - Normal - Extended
-aub1.3.0 string = "Increases attack speed by 100% and grants 50% movement speed for 20 seconds.|n|nCooldown (s) 26"  # Tooltip - Normal - Extended
+aub1.4.0 string = "Increases attack speed by <ANcr,DataF4,%>% and grants 50% movement speed for <ANcr,HeroDur4> seconds."
+aub1.5.0 string = "Increases attack speed by <ANcr,DataF5,%>% and grants 50% movement speed for <ANcr,HeroDur5> seconds."
+aub1.6.0 string = "Increases attack speed by <ANcr,DataF6,%>% and grants 50% movement speed for <ANcr,HeroDur6> seconds."
+arut.0.0 string = "Boosts the hero's attack rate dramatically and grants 50% bonus movement speed for 20 seconds.|n|n|cff808080Level 1 - |r |cffffff00Attack Speed|r +<ANcr,DataF1,%>% | |cffffff00Cooldown|r <ANcr,Cool1>|n|cff808080Level 2 - |r |cffffff00Attack Speed|r +<ANcr,DataF2,%>% | |cffffff00Cooldown|r <ANcr,Cool2>|n|cff808080Level 3 - |r |cffffff00Attack Speed|r +<ANcr,DataF3,%>% | |cffffff00Cooldown|r <ANcr,Cool3>|n|cff808080Level 4 - |r |cffffff00Attack Speed|r +<ANcr,DataF4,%>% | |cffffff00Cooldown|r <ANcr,Cool4>|n|cff808080Level 5 - |r |cffffff00Attack Speed|r +<ANcr,DataF5,%>% | |cffffff00Cooldown|r <ANcr,Cool5>|n|cff808080Level 6 - |r |cffffff00Attack Speed|r +<ANcr,DataF6,%>% | |cffffff00Cooldown|r <ANcr,Cool6>" @base
+aub1.2.0 string = "Increases attack speed by <ANcr,DataF2,%>% and grants 50% movement speed for <ANcr,HeroDur2> seconds." @base
+aub1.3.0 string = "Increases attack speed by <ANcr,DataF3,%>% and grants 50% movement speed for <ANcr,HeroDur3> seconds." @base
 ahky.0.0 string = "TRIGSTR_4727" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_4105" @base  # Hotkey - Learn
-aub1.1.0 string = "Increases attack speed by 50% and grants 50% movement speed for 20 seconds.|n|nCooldown (s) 30"  # Tooltip - Normal - Extended
+aub1.1.0 string = "Increases attack speed by <ANcr,DataF1,%>% and grants 50% movement speed for <ANcr,HeroDur1> seconds." @base
 
 [ANab]
 atp1.4.0 string = "TRIGSTR_7951"        # Tooltip - Normal
