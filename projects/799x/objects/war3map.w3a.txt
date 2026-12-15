@@ -1545,8 +1545,8 @@ amcs.4.0 int = 0 @0                     # Mana Cost
 Udp1.1.1 unreal = 0.05                  # Life Converted to Mana
 acdn.5.0 unreal = 15 @0                 # Cooldown
 acdn.6.0 unreal = 15 @0                 # Cooldown
-amcs.5.0 int = 50 @0                    # Mana Cost
-amcs.6.0 int = 50 @0                    # Mana Cost
+amcs.5.0 int = 0 @0                    # Mana Cost
+amcs.6.0 int = 0 @0                    # Mana Cost
 
 [AUfn]
 end = base
