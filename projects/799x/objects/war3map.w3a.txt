@@ -3741,10 +3741,10 @@ abuf.5.0 string = "BNcr"                # Buffs
 abuf.6.0 string = "BNcr"                # Buffs
 Eme2.5.2 int = 1                        # Morphing Flags
 Eme2.6.2 int = 1                        # Morphing Flags
-adur.5.0 unreal = 0.35                  # Duration - Normal
-adur.6.0 unreal = 0.35                  # Duration - Normal
-amcs.5.0 int = 25                       # Mana Cost
-amcs.6.0 int = 25                       # Mana Cost
+adur.5.0 unreal = 0                  # Duration - Normal
+adur.6.0 unreal = 0                  # Duration - Normal
+amcs.5.0 int = 0                       # Mana Cost
+amcs.6.0 int = 0                       # Mana Cost
 
 [ANab]
 end = base
