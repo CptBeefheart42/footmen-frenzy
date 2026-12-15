@@ -143,7 +143,7 @@ def check(data, lookup, manifest):
         require(m[1] not in funcs, 'Duplicate function ' + m[1])
         funcs[m[1]] = m[0]
     expected = manifest['functions']
-    require(len(expected) >= 148, 'Incomplete review manifest')
+    require(len(expected) >= 149, 'Incomplete review manifest')
     drift = [name for name, sha in expected.items() if digest(funcs.get(name, '').encode()) != sha]
     require(not drift, 'Review missing or changed functions: ' + ', '.join(drift))
     init = funcs['FF_Editor_InitTriggers']
