@@ -11905,6 +11905,7 @@ ua1s int = 8                            # Attack 1 - Damage Sides per Die
 udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
 ua1d int = 3                            # Attack 1 - Damage Number of Dice
 uacq unreal = 675                       # Acquisition Range
+ufoo int = 5
 
 [O016 : Obla]
 ugol int = 0                            # Gold Cost
