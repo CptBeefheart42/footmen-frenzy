@@ -3661,7 +3661,7 @@ uwal real = 280                         # Animation - Walk Speed
 upra string = "STR"
 
 [O000 : Ofar]
-uhab string = "AEer,A0AC,A0HF,AHre"
+uhab string = "Arv2,A0AC,A0HF,AHre"
 ua1c unreal = 1.5                       # Attack 1 - Cooldown Time
 uagp unreal = 2
 ugol int = 0                            # Gold Cost
