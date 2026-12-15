@@ -44,6 +44,8 @@ jobs:
           curl -sSf "$API/releases?limit=50" -H "Authorization: token $TOKEN" -o "$RUNNER_TEMP/releases.json"
           python3 tools/ff release "$version" --releases "$RUNNER_TEMP/releases.json" --tag "v$version"
           cat build/release/notes.md
+      - name: Check 799X gold, Ring and identical map in ZIP
+        run: python3 .github/scripts/check_799x.py --release build/release
       - name: Publish
         if: github.event_name == 'push'
         env:
