@@ -1,0 +1,17 @@
+{
+  "fields": [
+    ["A08G", "aran", 0, {"1": 1100.0, "2": 1100.0, "3": 1100.0, "4": 1200.0, "5": 1200.0, "6": 1200.0}],
+    ["A0AP", "aran", 0, {"1": 1100.0, "2": 1100.0, "3": 1100.0, "4": 1200.0, "5": 1200.0, "6": 1200.0}],
+    ["A0ST", "aran", 0, {"1": 1100.0, "2": 1100.0, "3": 1100.0, "4": 1200.0, "5": 1200.0, "6": 1200.0}],
+    ["N00O", "ustr", 0, {"0": 20}]
+  ],
+  "script": [
+    "set udg_hero_STR_base[26]=21",
+    "set udg_hero_STR_inc[26]=2.6",
+    "set udg_hero_AGI_base[26]=18",
+    "set udg_hero_AGI_inc[26]=1.8",
+    "set udg_hero_INT_base[26]=18",
+    "set udg_hero_INT_inc[26]=1.8",
+    "set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Index]=40.00"
+  ]
+}
