@@ -3,6 +3,7 @@
 Run with `python -m unittest discover -s tests` from the repository root.
 """
 import contextlib
+from functools import partial
 import io
 import json
 import os
@@ -69,7 +70,7 @@ class BinariesTest(unittest.TestCase):
                 continue
             if b'\0' in data:
                 binary.append(name)
-        starting_maps = sorted(str(p.base.relative_to(REPO)) for p in projects().values())
+        starting_maps = sorted(p.base.relative_to(REPO).as_posix() for p in projects().values())
         self.assertEqual(sorted(binary), starting_maps, 'other binary files belong in a release, listed in binaries.json')
 
     def test_lfs_address_is_http(self):
@@ -208,9 +209,12 @@ class CommitLintTest(unittest.TestCase):
         # (a git hook sets GIT_DIR and the like, which would send these commands to this repository)
         outside_hooks = {name: value for name, value in os.environ.items() if not name.startswith('GIT_')}
         with tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(commit_lint, 'ROOT', Path(folder)), \
-                unittest.mock.patch.dict(os.environ, outside_hooks, clear=True):
+                unittest.mock.patch.object(commit_lint, 'subprocess', wraps=subprocess) as child:
+            # Isolate the child Git processes. Replacing os.environ loses empty Git config values on Windows.
+            child.run = partial(subprocess.run, env=outside_hooks)
+
             def git(*args: str, env: dict | None = None) -> None:
-                subprocess.run(['git', *args], cwd=folder, env={**os.environ, **(env or {})}, check=True,
+                subprocess.run(['git', *args], cwd=folder, env={**outside_hooks, **(env or {})}, check=True,
                                capture_output=True)
 
             git('init', '-b', 'main')
