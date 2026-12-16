@@ -1,0 +1,9 @@
+{
+  "fields": [
+  ],
+  "script": [
+    "set udg_temp_AoE_array[1]=350.00",
+    "set udg_temp_AoE_array[2]=400.00",
+    "set udg_temp_AoE_array[3]=500.00"
+  ]
+}
