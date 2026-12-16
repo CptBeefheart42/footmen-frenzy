@@ -638,13 +638,6 @@ ides string = "TRIGSTR_11592"           # Description
 uhot string = "TRIGSTR_849"             # Hotkey
 ubpy int = 2                            # Button Position (Y)
 
-[I007 : sand]
-unam string = "TRIGSTR_3476"            # Name
-ubpx int = 2                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_1328"            # Hotkey
-utub string = "TRIGSTR_3632"            # Tooltip - Extended
-
 [I008 : sror]
 unam string = "TRIGSTR_3477"            # Name
 ubpx int = 1                            # Button Position (X)
@@ -943,14 +936,6 @@ end = base
 uhot string = ""                        # Hotkey
 unam string = "TRIGSTR_4771" @0         # Name
 
-[I01A : rsps]
-unam string = "TRIGSTR_4774"            # Name
-
-[I01B : shas]
-uhot string = "TRIGSTR_1294" @base      # Hotkey
-unam string = "TRIGSTR_4601"            # Name
-ifil string = "Items\\ScrollOfHealing.mdl" # Model Used
-
 [I01C : sror]
 end = base
 ubpy int = 1                            # Button Position (Y)
@@ -1136,15 +1121,6 @@ end = base
 uhot string = "TRIGSTR_1272"            # Hotkey
 unam string = "TRIGSTR_8674" @0         # Name
 
-[I026 : mort]
-unam string = "TRIGSTR_5910"            # Name
-utip string = "TRIGSTR_5920"            # Tooltip - Basic
-ides string = ""                        # Description
-uhot string = ""                        # Hotkey
-utub string = "TRIGSTR_16902"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\CommandButtons\\BTNWarriorStrength.blp" # Interface Icon
-ubpy int = 1                            # Button Position (Y)
-
 [I00J : hslv]
 end = base
 unam string = "TRIGSTR_10452"           # Name
@@ -1166,36 +1142,6 @@ uhot string = "TRIGSTR_1432" @base      # Hotkey
 unam string = "TRIGSTR_10457"           # Name
 ifil string = "Items\\ScrollOfHealing.mdl" # Model Used
 
-[I029 : will]
-uhot string = "TRIGSTR_1379" @base      # Hotkey
-unam string = "TRIGSTR_10458"           # Name
-ubpx int = 3                            # Button Position (X)
-
-[I02A : pams]
-end = base
-utub string = "TRIGSTR_6913"            # Tooltip - Extended
-ides string = "TRIGSTR_10459" @0        # Description
-ubpy int = 1                            # Button Position (Y)
-ubpx int = 0                            # Button Position (X)
-unam string = "TRIGSTR_10461" @0        # Name
-
-[I02B : whwd]
-uhot string = "TRIGSTR_2595" @base      # Hotkey
-unam string = "TRIGSTR_10462"           # Name
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-
-[I02C : gobm]
-end = base
-uhot string = "TRIGSTR_2780"            # Hotkey
-iico string = "ReplaceableTextures\\CommandButtons\\BTNStasisTrap.blp" # Interface Icon
-ides string = "TRIGSTR_10463"           # Description
-unam string = "TRIGSTR_10464"           # Name
-utip string = "TRIGSTR_10465"           # Tooltip - Basic
-utub string = "TRIGSTR_11246" @0        # Tooltip - Extended
-ubpx int = 2                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-
 [I01J : rhe3]
 unam string = "TRIGSTR_5362"            # Name
 utub string = "TRIGSTR_3472"            # Tooltip - Extended
@@ -1203,28 +1149,10 @@ ides string = "TRIGSTR_3473"            # Description
 uhot string = ""                        # Hotkey
 ifil string = "Illusion.mdl"            # Model Used
 
-[I02D : whwd]
-uhot string = "TRIGSTR_2596" @base      # Hotkey
-unam string = "TRIGSTR_5078"            # Name
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-
-[I02E : shas]
-uhot string = "TRIGSTR_1551" @base      # Hotkey
-unam string = "TRIGSTR_5154"            # Name
-ifil string = "Items\\ScrollOfHealing.mdl" # Model Used
-
 [I02F : will]
 uhot string = "TRIGSTR_2403" @base      # Hotkey
 ubpx int = 3                            # Button Position (X)
 unam string = "TRIGSTR_4229"            # Name
-
-[I02G : dust]
-end = base
-ubpx int = 0                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_858"             # Hotkey
-unam string = "TRIGSTR_11163" @0        # Name
 
 [nams : pams]
 end = base
@@ -1251,20 +1179,6 @@ utip string = ""                        # Tooltip - Basic
 uhot string = ""                        # Hotkey
 iclg int = 165                          # Tinting Color 2 (Green)
 iclb int = 0                            # Tinting Color 3 (Blue)
-
-[I02H : rre1]
-unam string = "TRIGSTR_12429"           # Name
-iclg int = 215                          # Tinting Color 2 (Green)
-iclb int = 0                            # Tinting Color 3 (Blue)
-utip string = ""                        # Tooltip - Basic
-utub string = "TRIGSTR_12433"           # Tooltip - Extended
-
-[I02I : wswd]
-end = base
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2598"            # Hotkey
-unam string = "TRIGSTR_7292" @0         # Name
 
 [I02J : rde3]
 end = base
@@ -1306,17 +1220,6 @@ ides string = "TRIGSTR_8979"            # Description
 utub string = "TRIGSTR_16649"           # Tooltip - Extended
 utip string = "TRIGSTR_12607"           # Tooltip - Basic
 
-[I02K : hslv]
-uhot string = "TRIGSTR_3514"            # Hotkey
-ubpx int = 2                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-ides string = "TRIGSTR_12166"           # Description
-unam string = "TRIGSTR_12187"           # Name
-utip string = "TRIGSTR_12443"           # Tooltip - Basic
-utub string = "TRIGSTR_12481"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\CommandButtons\\BTNEnergyPotion.blp" # Interface Icon
-ifil string = "Items\\PotionBlue.mdl"   # Model Used
-
 [I02P : spro]
 unam string = "TRIGSTR_13624" @base     # Name
 utip string = "TRIGSTR_13625"           # Tooltip - Basic
@@ -1327,28 +1230,6 @@ utub string = "TRIGSTR_11249"           # Tooltip - Extended
 ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_1513"            # Hotkey
 iico string = "ReplaceableTextures\\CommandButtons\\BTNBerserkForTrolls.blp" # Interface Icon
-
-[I02Q : pinv]
-end = base
-uhot string = "TRIGSTR_1323"            # Hotkey
-ifil string = "Items\\PotionPurple.mdl" # Model Used
-
-[I02R : pinv]
-uhot string = "TRIGSTR_2600" @base      # Hotkey
-ifil string = "Items\\PotionPurple.mdl" @base # Model Used
-unam string = "TRIGSTR_12886"           # Name
-iico string = "ReplaceableTextures\\CommandButtons\\BTNGreaterInvisibility.blp" # Interface Icon
-utub string = "TRIGSTR_12887"           # Tooltip - Extended
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-utip string = "TRIGSTR_13379"           # Tooltip - Basic
-
-[I02S : infs]
-ides string = "TRIGSTR_14024"           # Description
-utub string = "TRIGSTR_14025"           # Tooltip - Extended
-uhot string = "TRIGSTR_1484"            # Hotkey
-ubpx int = 1                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
 
 [I02T : wneg]
 uhot string = "TRIGSTR_1044" @base      # Hotkey
@@ -1411,29 +1292,9 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNPenguin.blp" # Interface 
 ubpx int = 3                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 
-[I03A : woms]
-unam string = "TRIGSTR_12161"           # Name
-uhot string = "TRIGSTR_885"             # Hotkey
-utip string = "TRIGSTR_17875"           # Tooltip - Basic
-utub string = "TRIGSTR_3276"            # Tooltip - Extended
-ides string = "TRIGSTR_3390"            # Description
-iico string = "ReplaceableTextures\\CommandButtons\\BTNCarrionSwarm1.blp" # Interface Icon
-ubpy int = 2                            # Button Position (Y)
-
 [I03C : gcel]
 uhot string = "TRIGSTR_1412"            # Hotkey
 utub string = "TRIGSTR_16934"           # Tooltip - Extended
-
-[I03H : shar]
-
-[I03M : wlsd]
-unam string = "TRIGSTR_1132"            # Name
-utip string = "TRIGSTR_4211"            # Tooltip - Basic
-ides string = "TRIGSTR_6977"            # Description
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2601"            # Hotkey
-utub string = "TRIGSTR_13711"           # Tooltip - Extended
 
 [I03N : kpin]
 ides string = "TRIGSTR_16467"           # Description
@@ -1441,48 +1302,6 @@ utub string = "TRIGSTR_16564"           # Tooltip - Extended
 uhot string = "TRIGSTR_8774"            # Hotkey
 ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-
-[I03P : bspd]
-utub string = "TRIGSTR_16732"           # Tooltip - Extended
-ides string = "TRIGSTR_16733"           # Description
-ubpx int = 1                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_1485"            # Hotkey
-
-[I03Q : manh]
-ides string = ""                        # Description
-unam string = "TRIGSTR_3738"            # Name
-utip string = "TRIGSTR_15198"           # Tooltip - Basic
-utub string = "TRIGSTR_15294"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Interface Icon
-ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
-
-[I03S : manh]
-ides string = ""                        # Description
-unam string = "TRIGSTR_15295"           # Name
-utip string = "TRIGSTR_15296"           # Tooltip - Basic
-utub string = "TRIGSTR_15297"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\PassiveButtons\\PASBTNCriticalStrike.blp" # Interface Icon
-ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
-
-[I03T : manh]
-ides string = ""                        # Description
-unam string = "TRIGSTR_15311"           # Name
-utip string = "TRIGSTR_15312"           # Tooltip - Basic
-utub string = "TRIGSTR_15313"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\PassiveButtons\\PASBTNFeedBack.blp" # Interface Icon
-ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
-
-[I03U : manh]
-ides string = ""                        # Description
-unam string = "TRIGSTR_15316"           # Name
-utip string = "TRIGSTR_15854"           # Tooltip - Basic
-utub string = "TRIGSTR_15855"           # Tooltip - Extended
-iico string = "ReplaceableTextures\\CommandButtons\\BTNWarStomp.blp" # Interface Icon
-ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
-
-[I03V : pgin]
-unam string = "TRIGSTR_17140"           # Name
 
 [I03X : gold]
 
@@ -1501,17 +1320,6 @@ unam string = "TRIGSTR_16151"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNMoonAmulet.blp" # Interface Icon
 uhot string = "TRIGSTR_1456"            # Hotkey
 
-[I040 : will]
-uhot string = "TRIGSTR_3530" @base      # Hotkey
-unam string = "TRIGSTR_3405"            # Name
-ides string = "TRIGSTR_4247"            # Description
-utub string = "TRIGSTR_4252"            # Tooltip - Extended
-utip string = "TRIGSTR_4864"            # Tooltip - Basic
-ubpx int = 2                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
-
-[I041 : scav]
-
 [I042 : rhth]
 end = base
 ubpx int = 2                            # Button Position (X)
@@ -1519,14 +1327,6 @@ uhot string = "TRIGSTR_3732"            # Hotkey
 ubpy int = 2                            # Button Position (Y)
 ides string = "TRIGSTR_15891"           # Description
 utub string = "TRIGSTR_16507"           # Tooltip - Extended
-
-[I046 : stwp]
-ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_1135"            # Hotkey
-ubpx int = 3                            # Button Position (X)
-
-[I034 : lmbr]
-unam string = "TRIGSTR_17888"           # Name
 
 [I048 : rde3]
 end = base
@@ -1537,11 +1337,6 @@ ides string = "TRIGSTR_17918" @0        # Description
 utip string = "TRIGSTR_17919"           # Tooltip - Basic
 iico string = "ReplaceableTextures\\CommandButtons\\BTNNobleSword.blp" @0 # Interface Icon
 ubpx int = 2 @0                         # Button Position (X)
-
-[I049 : nspi]
-end = base
-ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_886"             # Hotkey
 
 [I04A : dust]
 ubpx int = 0 @base                      # Button Position (X)
@@ -1578,16 +1373,6 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNOneRing.blp" # Interface 
 ubpx int = 3                            # Button Position (X)
 uhot string = "TRIGSTR_8775"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
-
-[I01K : rnsp]
-unam string = "TRIGSTR_11505"           # Name
-ides string = "TRIGSTR_11507"           # Description
-utub string = "TRIGSTR_11508"           # Tooltip - Extended
-utip string = "TRIGSTR_11509"           # Tooltip - Basic
-iico string = "ReplaceableTextures\\CommandButtons\\BTNOneRing.blp" # Interface Icon
-ubpx int = 2                            # Button Position (X)
-uhot string = "TRIGSTR_3758"            # Hotkey
-ubpy int = 2                            # Button Position (Y)
 
 [I024 : wneg]
 unam string = "TRIGSTR_12120"           # Name

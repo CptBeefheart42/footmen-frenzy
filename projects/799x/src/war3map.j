@@ -2915,6 +2915,9 @@ integer f__arg_this
 endglobals
 
 
+
+//! shared hero-roster/functions.j
+
 //Generated allocator of MissileGroup
 function s__MissileGroup__allocate takes nothing returns integer
  local integer this=si__MissileGroup_F
@@ -14817,135 +14820,7 @@ endfunction
 //
 // CHECK #2 - OK
 //===========================================================================
-function Trig_set_hero_numbers_Actions takes nothing returns nothing
-    // Heros
-    set udg_hero_type[1]='H005'
-    set udg_hero_type[2]='H008'
-    set udg_hero_type[3]='H00A'
-    set udg_hero_type[4]='H009'
-    set udg_hero_type[5]='O003'
-    set udg_hero_type[6]='O004'
-    set udg_hero_type[7]='O005'
-    set udg_hero_type[8]='O006'
-    set udg_hero_type[9]='U002'
-    set udg_hero_type[10]='U003'
-    set udg_hero_type[11]='U004'
-    set udg_hero_type[12]='U005'
-    set udg_hero_type[13]='E002'
-    set udg_hero_type[14]='E003'
-    set udg_hero_type[15]='E00F'
-    set udg_hero_type[16]='E005'
-    set udg_hero_type[17]='N00I'
-    set udg_hero_type[18]='E00E'
-    set udg_hero_type[19]='O00D'
-    set udg_hero_type[20]='E00T'
-    set udg_hero_type[21]='N01C'
-    set udg_hero_type[22]='N00P'
-    set udg_hero_type[23]='E00U'
-    set udg_hero_type[24]='E007'
-    set udg_hero_type[25]='O01B'
-    set udg_hero_type[26]='N00O'
-    set udg_hero_type[27]='E00A'
-    set udg_hero_type[28]='O008'
-    set udg_hero_type[29]='N015'
-    set udg_hero_type[30]='E00O'
-    set udg_hero_type[31]='O000'
-    set udg_hero_type[32]='N00Z'
-    set udg_hero_type[33]='N01L'
-    set udg_hero_type[34]='N01D'
-    set udg_hero_type[35]='H00K'
-    set udg_hero_type[36]='E00V'
-    set udg_hero_type[37]='H00T'
-    set udg_hero_type[38]='N00C'
-    set udg_hero_type[39]='O00I'
-    set udg_hero_type[40]='N05H'
-    set udg_hero_type[41]='N00D'
-    set udg_hero_type[42]='N00N'
-    set udg_hero_type[43]='H02E'
-    set udg_hero_type[44]='H02D'
-    set udg_hero_type[45]='H01B'
-    set udg_hero_type[46]='H01I'
-    set udg_hero_type[47]='H01H'
-    set udg_hero_type[48]='N027'
-    set udg_hero_type[49]='N02O'
-    set udg_hero_type[50]='H02C'
-    set udg_hero_type[51]='O00G'
-    set udg_hero_type[52]='H02J'
-    set udg_hero_type[53]='H01U'
-    set udg_hero_type[54]='H02R'
-    set udg_hero_type[55]='H02G'
-    set udg_hero_type[56]='H02Z'
-    set udg_hero_type[57]='H02I'
-    set udg_hero_type[58]='H036'
-    set udg_hero_type[59]='O00O'
-    set udg_hero_type[60]='O00T'
-    set udg_hero_type[61]='H01F'
-    set udg_hero_type[62]='E00P'
-    set udg_hero_type[63]='N035'
-    set udg_hero_type[64]='N03B'
-    set udg_hero_type[65]='H03I'
-    set udg_hero_type[66]='N03J'
-    set udg_hero_type[67]='H03N'
-    set udg_hero_type[68]='H01R'
-    set udg_hero_type[69]='H03Q'
-    set udg_hero_type[70]='U00F'
-    set udg_hero_type[71]='O00X'
-    set udg_hero_type[72]='H043'
-    set udg_hero_type[73]='H03U'
-    set udg_hero_type[74]='H048'
-    set udg_hero_type[75]='O010'
-    set udg_hero_type[76]='E00Y'
-    set udg_hero_type[77]='E00Z'
-    set udg_hero_type[78]='H015'
-    set udg_hero_type[79]='E010'
-    set udg_hero_type[80]='H04T'
-    set udg_hero_type[81]='U00R'
-    set udg_hero_type[82]='O016'
-    set udg_hero_type[83]='E011'
-    set udg_hero_type[84]='E018'
-    set udg_hero_type[85]='H04U'
-    set udg_hero_type[86]='H04W'
-    set udg_hero_type[87]='H04X'
-    set udg_hero_type[88]='H04Y'
-    set udg_hero_type[89]='H04F'
-    set udg_hero_type[90]='O01L'
-    set udg_hero_type[91]='N00H'
-    // set hero count
-    set udg_total_hero_count=91
-    // ##########################################
-    set udg_hero_type[99]='H02W'
-    // Hero Showroom
-    set udg_HS[1]=GetRectCenter(gg_rct_HS1)
-    set udg_HS[2]=GetRectCenter(gg_rct_HS2)
-    set udg_HS[3]=GetRectCenter(gg_rct_HS3)
-    set udg_HS[4]=GetRectCenter(gg_rct_HS4)
-    set udg_HS[5]=GetRectCenter(gg_rct_HS5)
-    set udg_HS[6]=GetRectCenter(gg_rct_HS6)
-    set udg_HS[7]=GetRectCenter(gg_rct_HS7)
-    set udg_HS[8]=GetRectCenter(gg_rct_HS8)
-    set udg_HS[9]=GetRectCenter(gg_rct_HS9)
-    set udg_HS[10]=GetRectCenter(gg_rct_HS10)
-    // Hero Level Bounties
-    set udg_hero_bounty_base[1]=100
-    set udg_hero_bounty_base[2]=120
-    set udg_hero_bounty_base[3]=140
-    set udg_hero_bounty_base[4]=150
-    set udg_hero_bounty_base[5]=160
-    set udg_hero_bounty_base[6]=185
-    set udg_hero_bounty_base[7]=200
-    set udg_hero_bounty_base[8]=220
-    set udg_hero_bounty_base[9]=240
-    set udg_hero_bounty_base[10]=250
-    set udg_hero_bounty_base[11]=260
-    set udg_hero_bounty_base[12]=275
-    set udg_hero_bounty_base[13]=295
-    set udg_hero_bounty_base[14]=300
-    set udg_hero_bounty_base[15]=310
-    set udg_hero_bounty_base[16]=400
-    set udg_hero_bounty_base[17]=450
-    set udg_hero_bounty_base[18]=500
-    call DestroyTrigger(GetTriggeringTrigger())
-endfunction
+//! shared hero-numbers/functions.j
 
 //===========================================================================
 function InitTrig_set_hero_numbers takes nothing returns nothing
@@ -19210,7 +19085,22 @@ function Trig_Start_game_Func036A takes nothing returns nothing
     endif
 endfunction
 
+function T66_View takes player p, rect r returns nothing
+    set T66_ViewCount = T66_ViewCount + 1
+    set T66_Views[T66_ViewCount] = CreateFogModifierRect(p, FOG_OF_WAR_VISIBLE, r, true, false)
+    call FogModifierStart(T66_Views[T66_ViewCount])
+endfunction
+
+function FFColo_TimerTitle takes nothing returns string
+    if udg_colossal_max_wave <= 0 then
+        return "Colossal #" + I2S(udg_colossal_wave)
+    endif
+    return "Colossal #" + I2S(udg_colossal_wave) + " / " + I2S(udg_colossal_max_wave)
+endfunction
+
 function Trig_Start_game_Actions takes nothing returns nothing
+    call ExecuteFunc("Tavern_Start")
+    call EnableTrigger(gg_trg_Update_Game_Time)
     if ( Trig_Start_game_Func001C() ) then
         // Create the Multiboard specialized for KOTH mode:
         call TriggerExecute(gg_trg_Multiboard_Create_with_KOTH)
@@ -19228,7 +19118,7 @@ function Trig_Start_game_Actions takes nothing returns nothing
         call ConditionalTriggerExecute(gg_trg_colossal_variables)
         set udg_wmd[2]=( "|cff00ffffColossals:|r |cff00ff00On|r" )
         call StartTimerBJ(udg_timer_colossal, false, udg_t_colossal_initial)
-        call CreateTimerDialogBJ(udg_timer_colossal, ( "Colossal #" + ( I2S(udg_colossal_wave) + ( " / " + I2S(udg_colossal_max_wave) ) ) ))
+        call CreateTimerDialogBJ(udg_timer_colossal, FFColo_TimerTitle())
         set udg_timer_window_colossal=GetLastCreatedTimerDialogBJ()
     else
         call DoNothing()
@@ -19253,7 +19143,9 @@ function Trig_Start_game_Actions takes nothing returns nothing
         call CreateFogModifierRectBJ(true, ConvertedPlayer(udg_X), FOG_OF_WAR_VISIBLE, gg_rct_T2_COMPLETE)
         call CreateFogModifierRectBJ(true, ConvertedPlayer(udg_X), FOG_OF_WAR_VISIBLE, gg_rct_T3_COMPLETE)
         call CreateFogModifierRectBJ(true, ConvertedPlayer(udg_X), FOG_OF_WAR_VISIBLE, gg_rct_T4_COMPLETE)
-        call CreateFogModifierRectBJ(true, ConvertedPlayer(udg_X), FOG_OF_WAR_VISIBLE, gg_rct_TAVERN_AREA)
+        if udg_selected_mode == 2 then
+            call T66_View(ConvertedPlayer(udg_X), gg_rct_TAVERN_AREA)
+        endif
         call CreateFogModifierRectBJ(true, ConvertedPlayer(udg_X), FOG_OF_WAR_VISIBLE, gg_rct_MAP_CENTER)
         call CreateFogModifierRectBJ(true, ConvertedPlayer(udg_X), FOG_OF_WAR_VISIBLE, gg_rct_TOURNAMENT_WINNERS)
         call CreateFogModifierRectBJ(true, ConvertedPlayer(udg_X), FOG_OF_WAR_VISIBLE, gg_rct_Phoken)
@@ -19268,7 +19160,7 @@ function Trig_Start_game_Actions takes nothing returns nothing
         // MODE = PRIV
         call StartTimerBJ(udg_timer_trading, false, 0.00)
         set udg_autopoool_allowed=true
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
         set udg_startgold=275
         // Remove towers
         set udg_X=1
@@ -19305,12 +19197,18 @@ function Trig_Start_game_Actions takes nothing returns nothing
         // TRADE TIMER
         if ( Trig_Start_game_Func016Func010C() ) then
             set udg_t_trading=3.00
+        elseif FFR4Pro then
+            set udg_t_trading=I2R(FF_CFG_POOLING_PRO_OPEN_S)
+        elseif FF_CFG_POOLING_PUB_OPEN_S >= 0 then
+            set udg_t_trading=I2R(FF_CFG_POOLING_PUB_OPEN_S)
         else
-            set udg_t_trading=230.00
+            set udg_t_trading=I2R(FF_CFG_POOLING_PUB_VOTED_OPEN_S)
         endif
-        call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
-        call CreateTimerDialogBJ(udg_timer_trading, "TRIGSTR_13497")
-        set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+        if not FFPool_PubClosed() and not FFR4NoPool then
+            call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
+            call CreateTimerDialogBJ(udg_timer_trading, "Pooling unlock")
+            set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+        endif
         call DestroyTrigger(GetTriggeringTrigger())
         set udg_X=1
         loop
@@ -19324,17 +19222,10 @@ function Trig_Start_game_Actions takes nothing returns nothing
     call DoNothing()
     call TimerDialogDisplayBJ(true, udg_timer_window_colossal)
     // MODE: DEBUGMODE
-    if ( Trig_Start_game_Func020C() ) then
-        set udg_autopoool_allowed=true
-        set udg_mode_overdrive=true
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
-    else
-        call DoNothing()
-    endif
     // MODE: WONKY MODES
     if ( Trig_Start_game_Func022C() ) then
         set udg_autopoool_allowed=true
-        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
+        call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
         set udg_startgold=140
         set udg_t_trading=5.00
     else
@@ -19373,9 +19264,16 @@ function Trig_Start_game_Actions takes nothing returns nothing
     else
         call ForForce(GetPlayersAll(), function Trig_Start_game_Func035Func001A)
     endif
+    if FFMode4K then
+        set udg_startgold=4000
+    endif
     call ForForce(udg_all_players, function Trig_Start_game_Func036A)
+    if FFPool_PubClosed() or (FFR4NoPool and not udg_mode_pub) then
+        call FFR4_LockPooling()
+    endif
     // START TIMERS
     call ConditionalTriggerExecute(gg_trg_start_timers)
+    // Ally hero pick for unpicked teammates opens at mass start (Trig_Mass_START_Actions).
     // TURN VOTING STUFF, ETC OFF
     call ConditionalTriggerExecute(gg_trg_Destroy_Triggers_1)
     set udg_X=1
@@ -19392,9 +19290,6 @@ function Trig_Start_game_Actions takes nothing returns nothing
     endloop
     call DestroyGroup(udg_temp_unitgroup)
     call DestroyTrigger(GetTriggeringTrigger())
-    call FFR4_LockPooling()
-    call MF_InitHeroPolicy()
-    call ExecuteFunc("Tavern_Start")
 endfunction
 
 //===========================================================================
@@ -20172,7 +20067,7 @@ function HeroPick_OnArrival takes nothing returns nothing
 endfunction
 
 function Tavern_Index takes integer pn returns integer
-    if false then
+    if FF_CFG_TAVERNS_PER_PLAYER then
         return 4 + pn
     endif
     return udg_teamnumber[pn]
@@ -20496,7 +20391,7 @@ function Tavern_Update takes nothing returns nothing
         set team = HeroPick_TeamOf(pn)
         if udg_selected_mode == 2 then
             call Tavern_UpdateAllPick(pn, Tavern_Wants(pn))
-        elseif false then
+        elseif FF_CFG_TAVERNS_PER_PLAYER then
             call Tavern_UpdatePlayer(pn, Tavern_Wants(pn))
         elseif Tavern_Wants(pn) then
             set waiting[team] = waiting[team] + 1
@@ -20509,7 +20404,7 @@ function Tavern_Update takes nothing returns nothing
     endloop
     set team = 1
     loop
-        exitwhen team > 4 or udg_selected_mode == 2 or false
+        exitwhen team > 4 or udg_selected_mode == 2 or FF_CFG_TAVERNS_PER_PLAYER
         if waiting[team] == 0 then
             call Tavern_Close(team)
         endif
@@ -20630,9 +20525,9 @@ function Tavern_OnSelect takes nothing returns nothing
     if pn >= 1 and pn <= 12 and udg_herO[pn] != null and (Tavern_SellsTo(u, pn) or Tavern_TeamOf(u) == HeroPick_TeamOf(pn)) then
         call Tavern_TellTarget(pn)
     endif
-    if false and pn >= 1 and pn <= 12 and Tavern_HeroShop[4 + pn] != null and GetUnitTypeId(u) == Tavern_HERO_TAVERN and u != Tavern_HeroShop[4 + pn] then
+    if FF_CFG_TAVERNS_PER_PLAYER and pn >= 1 and pn <= 12 and Tavern_HeroShop[4 + pn] != null and GetUnitTypeId(u) == Tavern_HERO_TAVERN and u != Tavern_HeroShop[4 + pn] then
         call SelectUnitForPlayerSingle(Tavern_HeroShop[4 + pn], p)
-    elseif false and pn >= 1 and pn <= 12 and Tavern_CarryShop[4 + pn] != null and GetUnitTypeId(u) == Tavern_CARRY_TAVERN and u != Tavern_CarryShop[4 + pn] then
+    elseif FF_CFG_TAVERNS_PER_PLAYER and pn >= 1 and pn <= 12 and Tavern_CarryShop[4 + pn] != null and GetUnitTypeId(u) == Tavern_CARRY_TAVERN and u != Tavern_CarryShop[4 + pn] then
         call SelectUnitForPlayerSingle(Tavern_CarryShop[4 + pn], p)
     endif
     set u = null
@@ -21239,138 +21134,6 @@ function Trig_TP_hero_Func017001 takes nothing returns boolean
 endfunction
 
 function Trig_TP_hero_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_playernumber=GetConvertedPlayerId(GetOwningPlayer(udg_temp_unit))
-    set udg_temp_point=GetPlayerStartLocationLoc(GetOwningPlayer(udg_temp_unit))
-    // Madness mode
-    if ( Trig_TP_hero_Func005C() ) then
-        set udg_X=1
-        loop
-            exitwhen udg_X > 6
-            set udg_madness_playernumber[udg_X]=( udg_X + 6 )
-            set udg_X=udg_X + 1
-        endloop
-        set udg_X=7
-        loop
-            exitwhen udg_X > 12
-            set udg_madness_playernumber[udg_X]=( udg_X - 6 )
-            set udg_X=udg_X + 1
-        endloop
-        set udg_temp_playernumber=udg_madness_playernumber[udg_temp_playernumber]
-        set udg_temp_point=GetPlayerStartLocationLoc(ConvertedPlayer(udg_temp_playernumber))
-        call SetUnitOwner(udg_temp_unit, ConvertedPlayer(udg_temp_playernumber), true)
-    else
-        call DoNothing()
-    endif
-    // TP HERO
-    if ( Trig_TP_hero_Func007C() ) then
-        set udg_tp_kill[udg_temp_playernumber]=true
-        set udg_herO[udg_temp_playernumber]=udg_temp_unit
-        call ForGroupBJ(udg_realshops, function Trig_TP_hero_Func007Func004A)
-        call SetUnitPositionLoc(udg_temp_unit, udg_temp_point)
-        // Starting Items
-        call UnitAddItemByIdSwapped('stwp', udg_temp_unit)
-        call UnitAddItemByIdSwapped('I001', udg_temp_unit)
-        call UnitAddItemByIdSwapped('pinv', udg_temp_unit)
-        call UnitAddItemByIdSwapped('hslv', udg_temp_unit)
-        if ( Trig_TP_hero_Func007Func012C() ) then
-            call UnitAddItemByIdSwapped('I01C', udg_temp_unit)
-        else
-            call DoNothing()
-        endif
-        if ( Trig_TP_hero_Func007Func013C() ) then
-            call AddHeroXPSwapped(1700, GetTriggerUnit(), false)
-        else
-        endif
-        call PanCameraToTimedLocForPlayer(ConvertedPlayer(udg_temp_playernumber), udg_temp_point, 1.00)
-        call zoom_RestoreFromCacheForPlayer(Player(udg_temp_playernumber - 1))
-        call SetPlayerName(ConvertedPlayer(udg_temp_playernumber), ( ( "(" + ( GetUnitName(udg_temp_unit) + ") " ) ) + udg_orig_player_name[udg_temp_playernumber] ))
-        set udg_coloured_playername[udg_temp_playernumber]=( udg_colour[udg_temp_playernumber] + ( GetPlayerName(ConvertedPlayer(udg_temp_playernumber)) + "|r" ) )
-        // Assign Hero #
-        set udg_X=1
-        loop
-            exitwhen udg_X > udg_total_hero_count
-            if ( Trig_TP_hero_Func007Func019Func001C() ) then
-                set udg_picked_hero[udg_temp_playernumber]=udg_X
-                // SD only 1x carry
-                if ( Trig_TP_hero_Func007Func019Func001Func003C() ) then
-                    call AddUnitToStockBJ(udg_carryhero[udg_teamnumber[udg_temp_playernumber]], udg_real_shop[udg_teamnumber[udg_temp_playernumber]], 0, 0)
-                    call AddUnitToStockBJ(udg_carryhero2[udg_teamnumber[udg_temp_playernumber]], udg_real_shop[udg_teamnumber[udg_temp_playernumber]], 0, 0)
-                    call AddUnitToStockBJ(udg_carryhero3[udg_teamnumber[udg_temp_playernumber]], udg_real_shop[udg_teamnumber[udg_temp_playernumber]], 0, 0)
-                else
-                    call DoNothing()
-                endif
-                // set hero stats
-                if ( Trig_TP_hero_Func007Func019Func001Func005C() ) then
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_STRENGTH, ( R2I(udg_hero_STR_base[udg_X]) + ( R2I(udg_hero_STR_inc[udg_X]) * 5 ) ))
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_INTELLIGENCE, ( R2I(udg_hero_INT_base[udg_X]) + ( R2I(udg_hero_INT_inc[udg_X]) * 5 ) ))
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_AGILITY, ( R2I(udg_hero_AGI_base[udg_X]) + ( R2I(udg_hero_AGI_inc[udg_X]) * 5 ) ))
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_STRENGTH_PER_LEVEL, udg_hero_STR_inc[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_AGILITY_PER_LEVEL, udg_hero_AGI_inc[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_INTELLIGENCE_PER_LEVEL, udg_hero_INT_inc[udg_X])
-                    call SetUnitMoveSpeed(udg_temp_unit, udg_hero_move_base[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_TURN_RATE, udg_hero_turnrate[udg_X])
-                else
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_STRENGTH, R2I(udg_hero_STR_base[udg_X]))
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_AGILITY, R2I(udg_hero_AGI_base[udg_X]))
-                    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_INTELLIGENCE, R2I(udg_hero_INT_base[udg_X]))
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_STRENGTH_PER_LEVEL, udg_hero_STR_inc[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_AGILITY_PER_LEVEL, udg_hero_AGI_inc[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_INTELLIGENCE_PER_LEVEL, udg_hero_INT_inc[udg_X])
-                    call SetUnitMoveSpeed(udg_temp_unit, udg_hero_move_base[udg_X])
-                    call BlzSetUnitRealFieldBJ(udg_temp_unit, UNIT_RF_TURN_RATE, udg_hero_turnrate[udg_X])
-                endif
-            else
-                call DoNothing()
-            endif
-            set udg_X=udg_X + 1
-        endloop
-    else
-        if ( Trig_TP_hero_Func007Func001C() ) then
-            call RemoveUnit(udg_temp_unit)
-        else
-            call DoNothing()
-        endif
-    endif
-    call ConditionalTriggerExecute(gg_trg_admin_level)
-    set udg_X=udg_temp_playernumber
-    set udg_temp_level=1
-    set udg_hero_bounty_multiplier=1.00
-    if ( (GetUnitTypeId(udg_herO[udg_X]) == 'H00U') ) then // INLINED!!
-        set udg_hero_bounty_multiplier=0.50
-    else
-        call DoNothing()
-    endif
-    if ( (GetUnitTypeId(udg_herO[udg_X]) == 'H00T') ) then // INLINED!!
-        set udg_hero_bounty_multiplier=1.50
-    else
-        call DoNothing()
-    endif
-    if ( (GetUnitTypeId(udg_herO[udg_X]) == 'E00V') ) then // INLINED!!
-        set udg_hero_bounty_multiplier=1.10
-    else
-        call DoNothing()
-    endif
-    if ( (GetUnitTypeId(udg_herO[udg_X]) == 'N00O') ) then // INLINED!!
-        set udg_hero_bounty_multiplier=1.10
-    else
-        call DoNothing()
-    endif
-    if ( (GetUnitTypeId(udg_herO[udg_X]) == 'E00O') ) then // INLINED!!
-        set udg_hero_bounty_multiplier=1.25
-    else
-        call DoNothing()
-    endif
-    if ( (GetUnitTypeId(udg_herO[udg_X]) == 'N00N') ) then // INLINED!!
-        set udg_hero_bounty_multiplier=1.00
-    else
-        call DoNothing()
-    endif
-    set udg_temp_real=( I2R(udg_hero_bounty_base[udg_temp_level]) * udg_hero_bounty_multiplier )
-    call BlzSetUnitIntegerFieldBJ(udg_herO[udg_X], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_temp_real))
-    call BlzSetUnitIntegerFieldBJ(udg_herO[udg_X], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
-    call BlzSetUnitIntegerFieldBJ(udg_herO[udg_X], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
-    call RemoveLocation(udg_temp_point)
 endfunction
 
 //===========================================================================
@@ -21787,10 +21550,11 @@ function Trig_Multiboard_Update_Func005Func011C takes nothing returns boolean
 endfunction
 
 function Trig_Multiboard_Update_Func005C takes nothing returns boolean
-    if ( not ( IsUnitEnemy(udg_temp_killing_unit, ConvertedPlayer(udg_pn_die)) == true ) ) then
+    // A dead explosion/DOT source still owns its kill.
+    if udg_temp_killing_unit == null then
         return false
     endif
-    if ( not ( IsUnitAliveBJ(udg_temp_killing_unit) == true ) ) then
+    if ( not ( IsUnitEnemy(udg_temp_killing_unit, ConvertedPlayer(udg_pn_die)) == true ) ) then
         return false
     endif
     if ( not ( GetUnitTypeId(udg_temp_killing_unit) != 0 ) ) then
@@ -24134,99 +23898,6 @@ function Trig_page_system_Func013C takes nothing returns boolean
 endfunction
 
 function Trig_page_system_Actions takes nothing returns nothing
-    set udg_temp_unit=GetSoldUnit()
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    if ( Trig_page_system_Func004C() ) then
-        set udg_temp_point=GetUnitLoc(udg_temp_unit)
-        call ClearSelectionForPlayer(udg_temp_player)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(512.00, udg_temp_point, Condition(function Trig_page_system_Func004Func005002003))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_page_system_Func004Func006A)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_page_system_Func005C() ) then
-        set udg_temp_point=GetUnitLoc(udg_temp_unit)
-        call ClearSelectionForPlayer(udg_temp_player)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(512.00, udg_temp_point, Condition(function Trig_page_system_Func005Func005002003))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_page_system_Func005Func006A)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_page_system_Func006C() ) then
-        set udg_temp_point=GetUnitLoc(udg_temp_unit)
-        call ClearSelectionForPlayer(udg_temp_player)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(512.00, udg_temp_point, Condition(function Trig_page_system_Func006Func005002003))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_page_system_Func006Func006A)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_page_system_Func007C() ) then
-        set udg_temp_point=GetUnitLoc(udg_temp_unit)
-        call ClearSelectionForPlayer(udg_temp_player)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(512.00, udg_temp_point, Condition(function Trig_page_system_Func007Func005002003))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_page_system_Func007Func006A)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_page_system_Func008C() ) then
-        set udg_temp_point=GetUnitLoc(udg_temp_unit)
-        call ClearSelectionForPlayer(udg_temp_player)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(512.00, udg_temp_point, Condition(function Trig_page_system_Func008Func005002003))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_page_system_Func008Func006A)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_page_system_Func009C() ) then
-        set udg_temp_point=GetUnitLoc(udg_temp_unit)
-        call ClearSelectionForPlayer(udg_temp_player)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(512.00, udg_temp_point, Condition(function Trig_page_system_Func009Func005002003))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_page_system_Func009Func006A)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_page_system_Func010C() ) then
-        set udg_temp_point=GetUnitLoc(udg_temp_unit)
-        call ClearSelectionForPlayer(udg_temp_player)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(512.00, udg_temp_point, Condition(function Trig_page_system_Func010Func005002003))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_page_system_Func010Func006A)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_page_system_Func011C() ) then
-        set udg_temp_point=GetUnitLoc(udg_temp_unit)
-        call ClearSelectionForPlayer(udg_temp_player)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(512.00, udg_temp_point, Condition(function Trig_page_system_Func011Func005002003))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_page_system_Func011Func006A)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_page_system_Func012C() ) then
-        set udg_temp_point=GetUnitLoc(udg_temp_unit)
-        call ClearSelectionForPlayer(udg_temp_player)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(512.00, udg_temp_point, Condition(function Trig_page_system_Func012Func005002003))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_page_system_Func012Func006A)
-    else
-        call DoNothing()
-    endif
-    if ( Trig_page_system_Func013C() ) then
-        set udg_temp_point=GetUnitLoc(udg_temp_unit)
-        call ClearSelectionForPlayer(udg_temp_player)
-        call RemoveUnit(udg_temp_unit)
-        set udg_temp_unitgroup=GetUnitsInRangeOfLocMatching(512.00, udg_temp_point, Condition(function Trig_page_system_Func013Func005002003))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_page_system_Func013Func006A)
-    else
-        call DoNothing()
-    endif
-    call DestroyGroup(udg_temp_unitgroup)
 endfunction
 
 //===========================================================================
@@ -40773,23 +40444,6 @@ function Trig_HERO_Guardian_Purification_Nova_Conditions takes nothing returns b
 endfunction
 
 function Trig_HERO_Guardian_Purification_Nova_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    set udg_temp_playernumber=GetConvertedPlayerId(udg_temp_player)
-    set udg_temp_point_caster=GetUnitLoc(udg_temp_unit)
-    set udg_ship_destination_Copy[udg_temp_playernumber]=GetSpellTargetLoc()
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
-    set udg_temp_real=( 522.00 * ( DistanceBetweenPoints(udg_temp_point_caster, udg_ship_destination_Copy[udg_temp_playernumber]) / 900.00 ) )
-    call CreateNUnitsAtLocFacingLocBJ(1, 'h044', udg_temp_player, udg_temp_point_caster, udg_temp_point)
-    set udg_dummy_nova[udg_temp_playernumber]=GetLastCreatedUnit()
-    call SetUnitMoveSpeed(udg_dummy_nova[udg_temp_playernumber], udg_temp_real)
-    call UnitAddAbilityBJ('A0FY', udg_dummy_nova[udg_temp_playernumber])
-    call SetUnitAbilityLevelSwapped('A0FY', udg_dummy_nova[udg_temp_playernumber], udg_abilitylevel)
-    call IssuePointOrderLocBJ(udg_dummy_nova[udg_temp_playernumber], "move", udg_ship_destination_Copy[udg_temp_playernumber])
-    call RemoveLocation(udg_temp_point_caster)
-    call RemoveLocation(udg_ship_destination_Copy[udg_temp_playernumber])
-    call StartTimerBJ(udg_timer_purificationNova[udg_temp_playernumber], false, 2.10)
-    call UnitApplyTimedLifeBJ(3.00, 'BTLF', udg_dummy_nova[udg_temp_playernumber])
 endfunction
 
 //===========================================================================
@@ -40821,7 +40475,6 @@ function Trig_HERO_Guardian_Purification_Nova_Explode_Actions takes nothing retu
         if ( Trig_HERO_Guardian_Purification_Nova_Explode_Func001Func001C() ) then
             call IssueImmediateOrderBJ(udg_dummy_nova[udg_X], "thunderclap")
             call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy_nova[udg_X])
-            set udg_unitgroup_kill=GetUnitsOfPlayerAndTypeId(ConvertedPlayer(udg_X), 'h044')
             call ForGroupBJ(udg_unitgroup_kill, function Trig_HERO_Guardian_Purification_Nova_Explode_Func001Func001Func005002)
             call DestroyGroup(udg_unitgroup_kill)
         else
@@ -51711,6 +51364,10 @@ function Trig_Kill_units_of_inactive_player_Func001Func001C takes nothing return
 endfunction
 
 function Trig_Kill_units_of_inactive_player_Actions takes nothing returns nothing
+    set SafeRemoval_GraceTicks=SafeRemoval_GraceTicks + 1
+    if SafeRemoval_GraceTicks < 20 then
+        return
+    endif
     set udg_X=1
     loop
         exitwhen udg_X > 12
@@ -52101,7 +51758,7 @@ function Trig_player_destroyed_Actions takes nothing returns nothing
     if ( Trig_player_destroyed_Func013C() ) then
         set udg_KOTH_Should_Reset_Hill=true
         //                                                                                                     
-        call ForForce(udg_team[udg_temp_playernumber], function Trig_player_destroyed_Func013Func003A)
+        call ForForce(udg_team[udg_teamnumber[udg_temp_playernumber]], function Trig_player_destroyed_Func013Func003A)
         //                                                                                                     
         if ( Trig_player_destroyed_Func013Func005C() ) then
             call TriggerExecute(gg_trg_KOTH_Set_Neutral_Hill)
@@ -52114,6 +51771,7 @@ function Trig_player_destroyed_Actions takes nothing returns nothing
     if ( Trig_player_destroyed_Func015C() ) then
         set udg_player_active[udg_temp_playernumber]=false
         call ForceRemovePlayerSimple(GetTriggerPlayer(), udg_Active_PlayGroup)
+        set SafeRemoval_GraceTicks=0
         call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
         call EnableTrigger(gg_trg_Visibility)
         call ConditionalTriggerExecute(gg_trg_Visibility)
@@ -52130,6 +51788,7 @@ function Trig_player_destroyed_Actions takes nothing returns nothing
         set udg_player_active[udg_temp_playernumber]=false
         set udg_player_active[udg_temp_playernumber_ally_1]=false
         set udg_player_active[udg_temp_playernumber_ally_2]=false
+        set SafeRemoval_GraceTicks=0
         call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
         call ConditionalTriggerExecute(gg_trg_Kill_units_of_inactive_player)
         call EnableTrigger(gg_trg_Visibility)

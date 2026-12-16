@@ -101,7 +101,7 @@ class SettingsTest(unittest.TestCase):
         self.assertIn('constant integer FF_CFG_POOLING_PUB_OPEN_S = 230', text)
         self.assertIn('constant integer FF_CFG_POOLING_PUB_VOTED_OPEN_S = 230', text)
         self.assertIn('constant integer FF_CFG_POOLING_PRO_OPEN_S = 230', text)
-        self.assertIn('constant boolean FF_CFG_MODES_4K = false', text)
+        self.assertIn('constant boolean FF_CFG_HEROES_GUARDIAN = false', text)
         self.assertTrue(text.splitlines()[1] == 'globals' and text.rstrip().endswith('endglobals'))
 
     def test_every_setting_the_script_uses_is_set(self):

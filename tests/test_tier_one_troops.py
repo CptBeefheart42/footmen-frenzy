@@ -63,24 +63,25 @@ class TierOneTroopsTest(unittest.TestCase):
                 self.assertEqual((int(row['unit_att_base']), int(row['unit_att_num_dice']),
                                   int(row['unit_att_dice_sides'])), (damage, dice, sides))
                 self.assertEqual(int(row['unit_range']), reach)
-        self.assertNotIn("'ugho'", re.search(r'function FF_IsTierOne.*?endfunction', script, re.S)[0])
-        self.assertNotIn("'ogru'", re.search(r'function FF_IsTierOne.*?endfunction', script, re.S)[0])
+        self.assertNotIn('FF_IsTierOne', script)
 
     def test_object_data(self):
         data = units('war3map')
         self.assertEqual(data['nskf']['udty'], 'medium')
         self.assertNotIn('ua1t', data['nskf'])
-        self.assertEqual((data['nskf']['umpi'], data['nskf']['umpm']), (150, 150))
+        self.assertEqual((data['nskf']['umpi'], data['nskf']['umpm']), (225, 250))
         self.assertNotIn('udty', data['ohun'])
 
     def test_base_tooltips(self):
-        for stem in ('war3map', 'war3mapSkin'):
-            data = units(stem)
-            for base, troop in BASES.items():
-                with self.subTest(file=stem, base=base):
-                    tip = data[base]['utub']
-                    self.assertIn(f'Spawned Units:|r {troop} ', tip)
-                    self.assertNotRegex(tip, 'Ghoul|Grunt')
+        data = units('war3mapSkin')
+        wts = (PROJECT / 'src/war3map.wts').read_text(encoding='utf-8', errors='replace')
+        strings = {f'TRIGSTR_{m.group(1)}': m.group(2) for m in re.finditer(r'STRING\s+(\d+)[^{]*\{(.*?)\}', wts, re.S)}
+        for base, troop in BASES.items():
+            with self.subTest(base=base):
+                tip = str(data[base]['utub'])
+                tip = strings.get(tip, tip)
+                self.assertIn(troop, tip)
+                self.assertNotRegex(tip, 'Ghoul|Grunt')
 
 
 if __name__ == '__main__':

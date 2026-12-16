@@ -679,9 +679,6 @@ ushb string = ""                        # Shadow Texture (Building)
 upor string = ""                        # Portrait Model File
 
 [H005 : Hpal]
-ubpx int = 0                            # Button Position (X)
-ubpy int = 0                            # Button Position (Y)
-uhot string = "TRIGSTR_101"             # Hotkey
 utip string = "TRIGSTR_2074"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroPaladin.blp" # Icon - Score Screen
 utub string = "TRIGSTR_12277"           # Tooltip - Extended
@@ -689,9 +686,11 @@ upru int = 1
 upro string = "TRIGSTR_11130"
 ussc real = 1.4                         # Selection Scale
 usca real = 1.1                         # Scaling Value
+ubpx int = 0                            # Button Position (X)
+ubpy int = 0                            # Button Position (Y)
+uhot string = "Q" @new                  # Hotkey
 
 [H00A : Hmkg]
-uhot string = "TRIGSTR_211"             # Hotkey
 utip string = "TRIGSTR_7508"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroMountainKing.blp" # Icon - Score Screen
 upru int = 1
@@ -699,6 +698,9 @@ upro string = "TRIGSTR_13907"
 utub string = "TRIGSTR_6520"            # Tooltip - Extended
 ussc real = 1.4                         # Selection Scale
 usca real = 1.1                         # Scaling Value
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
+uhot string = "X" @new                  # Hotkey
 
 [o001 : osw3]
 unam string = "TRIGSTR_9318"            # Name
@@ -732,94 +734,98 @@ unsf string = "TRIGSTR_3542"            # Name - Editor Suffix
 ua2m string = "Abilities\\Weapons\\DemonHunterMissile\\DemonHunterMissile.mdl" # Attack 2 - Projectile Art
 
 [H008 : Hamg]
-uhot string = "TRIGSTR_420"             # Hotkey
 utip string = "TRIGSTR_9319"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroArchMage.blp" # Icon - Score Screen
 utub string = "TRIGSTR_12613"           # Tooltip - Extended
 upro string = "TRIGSTR_049"
-ubpx int = 2                            # Button Position (X)
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "W" @new                  # Hotkey
 
 [H009 : Hblm]
-uhot string = "TRIGSTR_531"             # Hotkey
 utip string = "TRIGSTR_9320"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroBloodElfPrince.blp" # Icon - Score Screen
 usca real = 1.3                         # Scaling Value
 utub string = "TRIGSTR_5724"            # Tooltip - Extended
-ubpx int = 2                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "W" @new                  # Hotkey
 
 [O003 : Obla]
-ubpy int = 1                            # Button Position (Y)
 utip string = "TRIGSTR_268"             # Tooltip - Basic
-uhot string = "TRIGSTR_2377"            # Hotkey
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroBlademaster.blp" # Icon - Score Screen
 upro string = "TRIGSTR_13752"
 upru int = 1
 utub string = "TRIGSTR_10377"           # Tooltip - Extended
 ussc real = 1.3                         # Selection Scale
+ubpy int = 1                            # Button Position (Y)
+uhot string = "A" @new                  # Hotkey
 
 [O004 : Ofar]
 utip string = "TRIGSTR_9322"            # Tooltip - Basic
-uhot string = "TRIGSTR_100"             # Hotkey
 utub string = "TRIGSTR_9495"            # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroFarseer.blp" # Icon - Score Screen
-ubpx int = 0                            # Button Position (X)
 upro string = "TRIGSTR_956"
 upru int = 3
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
+uhot string = "D" @new                  # Hotkey
 
 [O005 : Otch]
-uhot string = "TRIGSTR_113"             # Hotkey
 utip string = "TRIGSTR_700"             # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroTaurenChieftain.blp" # Icon - Score Screen
 utub string = "TRIGSTR_1404"            # Tooltip - Extended
 upro string = "TRIGSTR_1142"
 upru int = 2
 uimz unreal = 80                        # Projectile Impact - Z
-ubpx int = 0                            # Button Position (X)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
+uhot string = "A" @new                  # Hotkey
 
 [U002 : Udea]
-ubpy int = 0                            # Button Position (Y)
-uhot string = "TRIGSTR_114"             # Hotkey
 utip string = "TRIGSTR_9325"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroDeathKnight.blp" # Icon - Score Screen
 utub string = "TRIGSTR_12435"           # Tooltip - Extended
 uimz unreal = 80                        # Projectile Impact - Z
 upro string = "TRIGSTR_16451"
 upru int = 2
+ubpy int = 0                            # Button Position (Y)
+uhot string = "Q" @new                  # Hotkey
 
 [U003 : Ulic]
-uhot string = "TRIGSTR_125"             # Hotkey
 utip string = "TRIGSTR_2088"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNLichVersion2.blp" # Icon - Score Screen
 upro string = "TRIGSTR_9856"
 upru int = 1
 utub string = "TRIGSTR_9512"            # Tooltip - Extended
-ubpx int = 0                            # Button Position (X)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "Q" @new                  # Hotkey
 
 [U004 : Udre]
 unam string = "TRIGSTR_9327"            # Name
-ubpx int = 0                            # Button Position (X)
-uhot string = "TRIGSTR_152"             # Hotkey
 utip string = "TRIGSTR_9328"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroDreadLord.blp" # Icon - Score Screen
 upro string = "TRIGSTR_729"
 upru int = 1
 utub string = "TRIGSTR_9515"            # Tooltip - Extended
 uimz unreal = 80                        # Projectile Impact - Z
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "Q" @new                  # Hotkey
 
 [U005 : Ucrl]
-uhot string = "TRIGSTR_174"             # Hotkey
 utip string = "TRIGSTR_9329"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroCryptLord.blp" # Icon - Score Screen
 usca real = 1.1                         # Scaling Value
 ussc real = 1.95                        # Selection Scale
 utub string = "TRIGSTR_10378"           # Tooltip - Extended
 uimz unreal = 80                        # Projectile Impact - Z
-ubpy int = 2                            # Button Position (Y)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "Q" @new                  # Hotkey
 
 [E002 : Ekee]
-ubpx int = 2                            # Button Position (X)
-uhot string = "TRIGSTR_056"             # Hotkey
 utip string = "TRIGSTR_9330"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNKeeperOfTheGrove.blp" # Icon - Score Screen
 uabs string = "AInv"                    # Normal Skin
@@ -827,21 +833,23 @@ utub string = "TRIGSTR_10411"           # Tooltip - Extended
 upro string = "TRIGSTR_10587"
 upru int = 2
 ussc real = 2                           # Selection Scale
+ubpx int = 2                            # Button Position (X)
 ubpy int = 0                            # Button Position (Y)
+uhot string = "E" @new                  # Hotkey
 
 [E003 : Emoo]
-ubpx int = 1                            # Button Position (X)
-uhot string = "TRIGSTR_212"             # Hotkey
 utip string = "TRIGSTR_9331"            # Tooltip - Basic
 utub string = "TRIGSTR_2207"            # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPriestessOfTheMoon.blp" # Icon - Score Screen
-ubpy int = 0                            # Button Position (Y)
 usca real = 0.9                         # Scaling Value
 uabs string = "AInv"                    # Normal Skin
 upro string = "TRIGSTR_526"
 upru int = 6
 ussc real = 1.8                         # Selection Scale
 uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
+ubpx int = 1                            # Button Position (X)
+ubpy int = 0                            # Button Position (Y)
+uhot string = "W" @new                  # Hotkey
 
 [E005 : Ewar]
 utip string = "TRIGSTR_9333"            # Tooltip - Basic
@@ -851,11 +859,11 @@ uabs string = "Ashm,AInv"               # Normal Skin
 upru int = 1
 upro string = "TRIGSTR_8647"
 utub string = "TRIGSTR_1286"            # Tooltip - Extended
-uhot string = "TRIGSTR_196"             # Hotkey
-ubpy int = 2                            # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
+uhot string = "D" @new                  # Hotkey
 
 [O006 : Oshd]
-uhot string = "TRIGSTR_162"             # Hotkey
 utip string = "TRIGSTR_9334"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNShadowHunter.blp" # Icon - Score Screen
 utub string = "TRIGSTR_10381"           # Tooltip - Extended
@@ -864,6 +872,7 @@ upro string = "TRIGSTR_3272"
 ussc real = 1.4                         # Selection Scale
 ubpx int = 3                            # Button Position (X)
 ubpy int = 0                            # Button Position (Y)
+uhot string = "R" @new                  # Hotkey
 
 [o007 : osw3]
 uclr int = 150                          # Tinting Color 1 (Red)
@@ -906,15 +915,15 @@ usca real = 1.1 @0                      # Scaling Value
 upor string = "_.mdl" @0                # Portrait Model File
 
 [N00C : Nngs]
-uhot string = "TRIGSTR_275"             # Hotkey
 utip string = "TRIGSTR_9343"            # Tooltip - Basic
 utub string = "TRIGSTR_12515"           # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNNagaSeaWitch.blp" # Icon - Score Screen
 unsf string = "TRIGSTR_2099"            # Name - Editor Suffix
 upro string = "TRIGSTR_13908"
 upru int = 2
-ubpx int = 1                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
+uhot string = "D" @new                  # Hotkey
 
 [n00A : nzep]
 ubpx int = 2                            # Button Position (X)
@@ -926,15 +935,15 @@ utub string = "TRIGSTR_10481"           # Tooltip - Extended
 uble real = 0.1                         # Animation - Blend Time (seconds)
 
 [N00D : Nbst]
-ubpx int = 2                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_528"             # Hotkey
 utip string = "TRIGSTR_9347"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNBeastMaster.blp" # Icon - Score Screen
 upru int = 1
 upro string = "TRIGSTR_13691"
 utub string = "TRIGSTR_12516"           # Tooltip - Extended
 uimz unreal = 75                        # Projectile Impact - Z
+ubpx int = 2                            # Button Position (X)
+ubpy int = 1                            # Button Position (Y)
+uhot string = "D" @new                  # Hotkey
 
 [n00E : ngz4]
 unam string = "TRIGSTR_9348"            # Name
@@ -960,14 +969,14 @@ unsf string = "TRIGSTR_4607"            # Name - Editor Suffix
 uabs string = "ANtr,Alit"               # Normal Skin
 
 [N00I : Npbm]
-uhot string = "TRIGSTR_362"             # Hotkey
 utip string = "TRIGSTR_9352"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPandarenBrewmaster.blp" # Icon - Score Screen
-ubpx int = 1                            # Button Position (X)
 utub string = "TRIGSTR_9652"            # Tooltip - Extended
-ubpy int = 2                            # Button Position (Y)
 upro string = "TRIGSTR_1088"
 upru int = 1
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
+uhot string = "D" @new                  # Hotkey
 
 [n00J : npn3]
 ussc real = 1.6                         # Selection Scale
@@ -987,23 +996,22 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNArchimonde.blp" # Icon - 
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNArchimonde.blp" # Icon - Score Screen
 umdl string = "units\\demon\\Warlock\\Warlock.mdl" # Model File
 uspa string = "units\\demon\\Warlock\\Warlock.mdl" # Special
-uhot string = "TRIGSTR_2378"            # Hotkey
 upro string = "TRIGSTR_16077"
 usnd string = "Tichondrius"             # Unit Sound Set
 utub string = "TRIGSTR_12518"           # Tooltip - Extended
 uawt string = "TRIGSTR_9356"
 utip string = "TRIGSTR_9357"            # Tooltip - Basic
 utpr string = "TRIGSTR_9358"
-ubpx int = 0                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
 ua1m string = "Abilities\\Weapons\\LichMissile\\LichMissile.mdl" # Attack 1 - Projectile Art
 upru int = 2
 usca real = 0.95                        # Scaling Value
 uimz unreal = 70                        # Projectile Impact - Z
+ubpx int = 0                            # Button Position (X)
+ubpy int = 1                            # Button Position (Y)
+uhot string = "A" @new                  # Hotkey
 
 [N00O : Nbst]
 unam string = "TRIGSTR_9359"            # Name
-uhot string = "TRIGSTR_781"             # Hotkey
 uawt string = "TRIGSTR_9360"
 utip string = "TRIGSTR_9361"            # Tooltip - Basic
 utub string = "TRIGSTR_4951"            # Tooltip - Extended
@@ -1016,9 +1024,11 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNMountainGiant.blp" # Icon
 upro string = "TRIGSTR_8637"
 usca real = 1.1                         # Scaling Value
 ussc real = 2.7                         # Selection Scale
-ubpx int = 2                            # Button Position (X)
 uhas string = ""                        # Hero Skin
 uimz unreal = 100                       # Projectile Impact - Z
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "E" @new                  # Hotkey
 
 [O008 : Obla]
 unam string = "TRIGSTR_9365"            # Name
@@ -1027,7 +1037,6 @@ uawt string = "TRIGSTR_9367"
 utip string = "TRIGSTR_9368"            # Tooltip - Basic
 utub string = "TRIGSTR_4695"            # Tooltip - Extended
 utpr string = "TRIGSTR_9370"
-uhot string = "TRIGSTR_808"             # Hotkey
 uico string = "ReplaceableTextures\\CommandButtons\\BTNDoomGuard.blp" # Icon - Game Interface
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNDoomGuard.blp" # Icon - Score Screen
 umdl string = "units\\demon\\DoomGuard\\DoomGuard.mdl" # Model File
@@ -1036,16 +1045,19 @@ usnd string = "DoomGuard"               # Unit Sound Set
 upru int = 1
 ussc real = 2                           # Selection Scale
 usca real = 0.9                         # Scaling Value
-ubpx int = 2                            # Button Position (X)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
+uhot string = "C" @new                  # Hotkey
 
 [N00P : Nplh]
-uhot string = "TRIGSTR_962"             # Hotkey
 utip string = "TRIGSTR_9371"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNPitLord.blp" # Icon - Score Screen
 utub string = "TRIGSTR_10385"           # Tooltip - Extended
 uimz unreal = 80                        # Projectile Impact - Z
 upro string = "TRIGSTR_8718"
-ubpx int = 2                            # Button Position (X)
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "W" @new                  # Hotkey
 
 [h00G : hbar]
 unam string = "TRIGSTR_9372"            # Name
@@ -1217,11 +1229,12 @@ uawt string = "TRIGSTR_9416"
 utpr string = "TRIGSTR_9417"
 utub string = "TRIGSTR_8622"            # Tooltip - Extended
 utip string = "TRIGSTR_9419"            # Tooltip - Basic
-uhot string = "TRIGSTR_243"             # Hotkey
 upru int = 5
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNKeeperGhostBlue.blp" # Icon - Score Screen
 uabs string = "AInv"                    # Normal Skin
-ubpy int = 2                            # Button Position (Y)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
+uhot string = "A" @new                  # Hotkey
 
 [O00D : Othr]
 unam string = "TRIGSTR_9420"            # Name
@@ -1230,9 +1243,9 @@ uawt string = "TRIGSTR_9422"
 utub string = "TRIGSTR_9851"            # Tooltip - Extended
 utpr string = "TRIGSTR_9424"
 utip string = "TRIGSTR_9425"            # Tooltip - Basic
-uhot string = "TRIGSTR_126"             # Hotkey
 upru int = 3
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNThrall.blp" # Icon - Score Screen
+uhot string = "Z" @new                  # Hotkey
 
 [E00A : Edem]
 unam string = "TRIGSTR_9426"            # Name
@@ -1246,12 +1259,12 @@ uawt string = "TRIGSTR_9428"
 utip string = "TRIGSTR_9429"            # Tooltip - Basic
 utpr string = "TRIGSTR_9430"
 utub string = "TRIGSTR_10671"           # Tooltip - Extended
-uhot string = "TRIGSTR_2380"            # Hotkey
-ubpy int = 1                            # Button Position (Y)
 upru int = 1
 usca real = 1.4                         # Scaling Value
 uabs string = "AInv"                    # Normal Skin
 upor string = "_.mdl"                   # Portrait Model File
+ubpy int = 1                            # Button Position (Y)
+uhot string = "A" @new                  # Hotkey
 
 [e00B : edot]
 utub string = "TRIGSTR_9432"            # Tooltip - Extended
@@ -1372,13 +1385,13 @@ uawt string = "TRIGSTR_9464"
 utip string = "TRIGSTR_9465"            # Tooltip - Basic
 utub string = "TRIGSTR_9909"            # Tooltip - Extended
 utpr string = "TRIGSTR_9467"
-ubpx int = 0                            # Button Position (X)
-uhot string = "TRIGSTR_175"             # Hotkey
 upru int = 2
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHighElvenArcher.blp" # Icon - Score Screen
 usca real = 1.3                         # Scaling Value
 ussc real = 1.4                         # Selection Scale
-ubpy int = 0                            # Button Position (Y)
+ubpx int = 0                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+uhot string = "Z" @new                  # Hotkey
 
 [h00R : hmpr]
 unam string = "TRIGSTR_9468"            # Name
@@ -1403,7 +1416,7 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNHellScream.blp" # Icon - 
 upru int = 1
 uabs string = "AInv"                    # Normal Skin
 ubpx int = 3                            # Button Position (X)
-uhot string = "TRIGSTR_3415"            # Hotkey
+uhot string = "F" @new                  # Hotkey
 
 [O000 : Ofar]
 unam string = "TRIGSTR_9478"            # Name
@@ -1417,17 +1430,18 @@ uawt string = "TRIGSTR_9480"
 utip string = "TRIGSTR_9481"            # Tooltip - Basic
 utub string = "TRIGSTR_1143"            # Tooltip - Extended
 utpr string = "TRIGSTR_9483"
-ubpy int = 0                            # Button Position (Y)
-uhot string = "TRIGSTR_276"             # Hotkey
 upru int = 1
+ubpy int = 0                            # Button Position (Y)
+uhot string = "W" @new                  # Hotkey
 
 [N00Z : Ntin]
 utip string = "TRIGSTR_9484"            # Tooltip - Basic
 upro string = "TRIGSTR_13909"
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroTinker.blp" # Icon - Score Screen
 utub string = "TRIGSTR_6525"            # Tooltip - Extended
-ubpx int = 1                            # Button Position (X)
-uhot string = "TRIGSTR_489"             # Hotkey
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "Q" @new                  # Hotkey
 
 [n013 : nfa2]
 unsf string = "TRIGSTR_6297"            # Name - Editor Suffix
@@ -1557,17 +1571,16 @@ uawt string = "TRIGSTR_9522"
 utip string = "TRIGSTR_9523"            # Tooltip - Basic
 utub string = "TRIGSTR_9524"            # Tooltip - Extended
 utpr string = "TRIGSTR_9525"
-uhot string = "TRIGSTR_2381"            # Hotkey
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNDoomGuard.blp" # Icon - Score Screen
 usca real = 1.1                         # Scaling Value
 ussc real = 2.1                         # Selection Scale
 unsf string = "TRIGSTR_3439"            # Name - Editor Suffix
 ua2m string = "Abilities\\Weapons\\DemonHunterMissile\\DemonHunterMissile.mdl" # Attack 2 - Projectile Art
+uhot string = "TRIGSTR_2381"            # Hotkey
 
 [E00K : Edmm]
 usca real = 1.5                         # Scaling Value
 unam string = "TRIGSTR_9527"            # Name
-uhot string = "TRIGSTR_2382"            # Hotkey
 upro string = "TRIGSTR_9521"
 uawt string = "TRIGSTR_9530"
 utip string = "TRIGSTR_9531"            # Tooltip - Basic
@@ -1577,11 +1590,11 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNDoomGuard.blp" # Icon - S
 ussc real = 2.5                         # Selection Scale
 unsf string = "TRIGSTR_5714"            # Name - Editor Suffix
 ua2m string = "Abilities\\Weapons\\DemonHunterMissile\\DemonHunterMissile.mdl" # Attack 2 - Projectile Art
+uhot string = "TRIGSTR_2382"            # Hotkey
 
 [E00L : Edmm]
 usca real = 2                           # Scaling Value
 unam string = "TRIGSTR_9534"            # Name
-uhot string = "TRIGSTR_2383"            # Hotkey
 upro string = "TRIGSTR_9529"
 uawt string = "TRIGSTR_9537"
 utpr string = "TRIGSTR_9538"
@@ -1591,6 +1604,7 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNDoomGuard.blp" # Icon - S
 ussc real = 3                           # Selection Scale
 unsf string = "TRIGSTR_5715"            # Name - Editor Suffix
 ua2m string = "Abilities\\Weapons\\DemonHunterMissile\\DemonHunterMissile.mdl" # Attack 2 - Projectile Art
+uhot string = "TRIGSTR_2383"            # Hotkey
 
 [n001 : nfrs]
 unam string = "TRIGSTR_5108"            # Name
@@ -1635,7 +1649,6 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNSpiritWalker.blp" # Icon 
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNSpiritWalker.blp" # Icon - Score Screen
 umdl string = "units\\orc\\spiritwalker\\spiritwalker.mdl" # Model File
 usnd string = "SpiritWalker"            # Unit Sound Set
-uhot string = "TRIGSTR_1047"            # Hotkey
 upro string = "TRIGSTR_1205"
 upru int = 1
 utip string = "TRIGSTR_4592"            # Tooltip - Basic
@@ -1646,6 +1659,7 @@ usca real = 1.15                        # Scaling Value
 ussc real = 1.4                         # Selection Scale
 ua1m string = "Abilities\\Weapons\\SorceressMissile\\SorceressMissile.mdl" # Attack 1 - Projectile Art
 uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
+uhot string = "TRIGSTR_1040"            # Hotkey
 
 [u001 : ucs2]
 usca real = 1.5                         # Scaling Value
@@ -1701,23 +1715,23 @@ ushb string = "" @0                     # Shadow Texture (Building)
 upor string = "" @0                     # Portrait Model File
 
 [N01C : Nalc]
-uhot string = "TRIGSTR_3567"            # Hotkey
 utip string = "TRIGSTR_6645"            # Tooltip - Basic
-ubpy int = 1                            # Button Position (Y)
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroAlchemist.blp" # Icon - Score Screen
 upro string = "TRIGSTR_5550"
 upru int = 1
 utub string = "TRIGSTR_10388"           # Tooltip - Extended
+ubpy int = 1                            # Button Position (Y)
+uhot string = "F" @new                  # Hotkey
 
 [N01D : Nfir]
-ubpx int = 2                            # Button Position (X)
-uhot string = "TRIGSTR_917"             # Hotkey
 utip string = "TRIGSTR_9572"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroAvatarOfFlame.blp" # Icon - Score Screen
 upru int = 1
 upro string = "TRIGSTR_9056"
 utub string = "TRIGSTR_10389"           # Tooltip - Extended
 uimz unreal = 80                        # Projectile Impact - Z
+ubpx int = 2                            # Button Position (X)
+uhot string = "D" @new                  # Hotkey
 
 [n01E : nlv3]
 usca real = 1.4                         # Scaling Value
@@ -1800,7 +1814,6 @@ ides string = "TRIGSTR_9584"            # Description
 utcc int = 1                            # Allow Custom Team Color
 utip string = "TRIGSTR_9585"            # Tooltip - Basic
 utub string = "TRIGSTR_3462"            # Tooltip - Extended
-uhot string = "TRIGSTR_1048"            # Hotkey
 upru int = 1
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSatyrTrickster.blp" # Icon - Game Interface
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNSatyrTrickster.blp" # Icon - Score Screen
@@ -1809,8 +1822,9 @@ ussc real = 1.5                         # Selection Scale
 uabs string = "AInv"                    # Normal Skin
 uimz unreal = 80                        # Projectile Impact - Z
 usca real = 1.45                        # Scaling Value
-ubpy int = 2                            # Button Position (Y)
-ubpx int = 2                            # Button Position (X)
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "W" @new                  # Hotkey
 
 [H00T : Harf]
 unam string = "TRIGSTR_9587"            # Name
@@ -1821,10 +1835,10 @@ utpr string = "TRIGSTR_9591"
 ussc real = 1.5                         # Selection Scale
 utip string = "TRIGSTR_9592"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNArthas.blp" # Icon - Score Screen
-uhot string = "TRIGSTR_197"             # Hotkey
 unsf string = ""                        # Name - Editor Suffix
 upru int = 5
 usca real = 1.4                         # Scaling Value
+uhot string = "Q" @new                  # Hotkey
 
 [H00U : Hamg]
 unam string = "TRIGSTR_9593"            # Name
@@ -1838,28 +1852,28 @@ uawt string = "TRIGSTR_9594"
 utip string = "TRIGSTR_9595"            # Tooltip - Basic
 utub string = "TRIGSTR_9862"            # Tooltip - Extended
 utpr string = "TRIGSTR_9597"
-uhot string = ""                        # Hotkey
 upro string = "TRIGSTR_7852"
 upru int = 1
 ushh real = 80                          # Shadow Image - Height
 ushw real = 80                          # Shadow Image - Width
 ushx real = 15                          # Shadow Image - Center X
 ushy real = 15                          # Shadow Image - Center Y
-ubpy int = 0                            # Button Position (Y)
 usca real = 1.4                         # Scaling Value
 ussc real = 1.3                         # Selection Scale
+ubpy int = 0                            # Button Position (Y)
+uhot string = "Q" @new                  # Hotkey
 
 [E00F : Edem]
-uhot string = "TRIGSTR_2575"            # Hotkey
 utip string = "TRIGSTR_9599"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroDemonHunter.blp" # Icon - Score Screen
 utub string = "TRIGSTR_7188"            # Tooltip - Extended
-ubpy int = 1                            # Button Position (Y)
 uabs string = "AInv"                    # Normal Skin
 usca real = 1.1                         # Scaling Value
 ussc real = 1.4                         # Selection Scale
 upro string = "TRIGSTR_13114"
-ubpx int = 1                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+ubpx int = 2                            # Button Position (X)
+uhot string = "C" @new                  # Hotkey
 
 [h00X : htow]
 end = base
@@ -2213,14 +2227,14 @@ uawt string = "TRIGSTR_2508"
 utip string = "TRIGSTR_2509"            # Tooltip - Basic
 utpr string = "TRIGSTR_2697"
 utub string = "TRIGSTR_10391"           # Tooltip - Extended
-uhot string = "TRIGSTR_2385"            # Hotkey
-ubpy int = 1                            # Button Position (Y)
 upru int = 1
 usnd string = "Satyr"                   # Unit Sound Set
 uabs string = "AInv"                    # Normal Skin
 usca real = 0.95                        # Scaling Value
 ussc real = 1.4                         # Selection Scale
 upor string = ""                        # Portrait Model File
+ubpy int = 1                            # Button Position (Y)
+uhot string = "A" @new                  # Hotkey
 
 [H01B : Hpb2]
 unam string = "TRIGSTR_9687"            # Name
@@ -2233,15 +2247,14 @@ utpr string = "TRIGSTR_9690"
 uawt string = "TRIGSTR_9691"
 utip string = "TRIGSTR_9692"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNRevenant.blp" # Icon - Score Screen
-uhot string = "TRIGSTR_642"             # Hotkey
 usca real = 1.1                         # Scaling Value
 ussc real = 1.3                         # Selection Scale
-ubpy int = 2                            # Button Position (Y)
-ubpx int = 1                            # Button Position (X)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
+uhot string = "A" @new                  # Hotkey
 
 [O00I : Otch]
 unam string = "TRIGSTR_9693"            # Name
-uhot string = "TRIGSTR_1165"            # Hotkey
 utip string = "TRIGSTR_3345"            # Tooltip - Basic
 umdl string = "units\\demon\\Infernal\\Infernal.mdl" # Model File
 uico string = "ReplaceableTextures\\CommandButtons\\BTNIceShard.blp" # Icon - Game Interface
@@ -2260,6 +2273,9 @@ uclg int = 55                           # Tinting Color 2 (Green)
 uscb int = 0                            # Scale Projectiles
 uimz unreal = 80                        # Projectile Impact - Z
 uble real = 0.2                         # Animation - Blend Time (seconds)
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
+uhot string = "X" @new                  # Hotkey
 
 [n01Y : ngme]
 unam string = "TRIGSTR_5739"            # Name
@@ -2533,11 +2549,12 @@ ua1m string = "Abilities\\Weapons\\HydraliskImpact\\HydraliskImpact.mdl" # Attac
 usnd string = "Hydralisk"               # Unit Sound Set
 uawt string = "TRIGSTR_4598"
 utpr string = "TRIGSTR_4603"
-uhot string = "TRIGSTR_630"             # Hotkey
 utub string = "TRIGSTR_10393"           # Tooltip - Extended
 utip string = "TRIGSTR_4605"            # Tooltip - Basic
 uabs string = "AInv"                    # Normal Skin
-ubpy int = 2                            # Button Position (Y)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "Q" @new                  # Hotkey
 
 [z000 : zzrg]
 ussc real = 1.4                         # Selection Scale
@@ -2562,15 +2579,15 @@ uclr int = 110                          # Tinting Color 1 (Red)
 
 [H01I : Hjai]
 unam string = "TRIGSTR_3776"            # Name
-uhot string = "TRIGSTR_680"             # Hotkey
 utip string = "TRIGSTR_1715"            # Tooltip - Basic
 utub string = "TRIGSTR_4820"            # Tooltip - Extended
 uawt string = "TRIGSTR_1716"
 utpr string = "TRIGSTR_1717"
 upro string = "TRIGSTR_3563"
 usca real = 1.3                         # Scaling Value
-ubpy int = 2                            # Button Position (Y)
-ubpx int = 1                            # Button Position (X)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "E" @new                  # Hotkey
 
 [h01K : hfoo]
 utub string = "" @base                  # Tooltip - Extended
@@ -2607,7 +2624,6 @@ utip string = ""                        # Tooltip - Basic
 uico string = "ReplaceableTextures\\CommandButtons\\BTNOrbOfFire.blp" # Icon - Game Interface
 
 [N027 : Nngs]
-uhot string = "TRIGSTR_252"             # Hotkey
 utip string = "TRIGSTR_3793"            # Tooltip - Basic
 utub string = "TRIGSTR_12344"           # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNGhostMage.blp" # Icon - Score Screen
@@ -2629,6 +2645,7 @@ ulpy unreal = 0                         # Projectile Launch - Y
 ulpz unreal = 60                        # Projectile Launch - Z
 ubpx int = 3                            # Button Position (X)
 ubpy int = 0                            # Button Position (Y)
+uhot string = "R" @new                  # Hotkey
 
 [h01N : hfoo]
 utub string = "" @base                  # Tooltip - Extended
@@ -2712,14 +2729,14 @@ uawt string = "TRIGSTR_2502"
 utip string = "TRIGSTR_2503"            # Tooltip - Basic
 utpr string = "TRIGSTR_2705"
 utub string = "TRIGSTR_2706"            # Tooltip - Extended
-uhot string = ""                        # Hotkey
-ubpy int = 1                            # Button Position (Y)
 upru int = 1
 usnd string = "Penguin"                 # Unit Sound Set
 usca real = 3.5                         # Scaling Value
 uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
 uabs string = "AInv"                    # Normal Skin
 upor string = ""                        # Portrait Model File
+ubpy int = 1                            # Button Position (Y)
+uhot string = "A" @new                  # Hotkey
 
 [n02D : nmrk]
 unam string = "TRIGSTR_9729"            # Name
@@ -2755,9 +2772,9 @@ utpr string = "TRIGSTR_3000"
 utub string = "TRIGSTR_12521"           # Tooltip - Extended
 usnd string = "KelThuzadNecro"          # Unit Sound Set
 upru int = 1
-uhot string = "TRIGSTR_922"             # Hotkey
 usca real = 1.4                         # Scaling Value
 ubpx int = 2                            # Button Position (X)
+uhot string = "D" @new                  # Hotkey
 
 [n02G : nmr5]
 unam string = "TRIGSTR_3402"            # Name
@@ -2942,17 +2959,15 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNNagaMyrmidonRoyalGuard.bl
 unam string = "TRIGSTR_4448"            # Name
 usnd string = "NagaRoyalGuard"          # Unit Sound Set
 upro string = "TRIGSTR_6197"
-uhot string = "TRIGSTR_715"             # Hotkey
 utip string = "TRIGSTR_4450"            # Tooltip - Basic
 uawt string = "TRIGSTR_4451"
 utpr string = "TRIGSTR_4452"
 utub string = "TRIGSTR_9871"            # Tooltip - Extended
 uaap string = ""                        # Required Animation Names - Attachments
 upru int = 1
-
-[n02P : ntor]
-unsf string = "TRIGSTR_4512"            # Name - Editor Suffix
-umdl string = "Doodads\\Terrain\\CliffDoodad\\Waterfall\\Waterfall.mdl" # Model File
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "E" @new                  # Hotkey
 
 [h029 : hfoo]
 utub string = "" @base                  # Tooltip - Extended
@@ -2993,8 +3008,6 @@ uclr int = 0                            # Tinting Color 1 (Red)
 uclg int = 160                          # Tinting Color 2 (Green)
 
 [H02C : Hmkg]
-ubpx int = 2 @base                      # Button Position (X)
-ubpy int = 0 @base                      # Button Position (Y)
 unam string = "TRIGSTR_4516"            # Name
 usnd string = "Thrall"                  # Unit Sound Set
 uico string = "ReplaceableTextures\\CommandButtons\\BTNthrall_foot.blp" # Icon - Game Interface
@@ -3010,7 +3023,9 @@ usca real = 1.15                        # Scaling Value
 ussc real = 1.5                         # Selection Scale
 ua1m string = "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl" # Attack 1 - Projectile Art
 uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
-uhot string = "TRIGSTR_306"             # Hotkey
+ubpx int = 2 @base                      # Button Position (X)
+ubpy int = 0 @base                      # Button Position (Y)
+uhot string = "E" @new                  # Hotkey
 
 [e00R : efon]
 unsf string = "TRIGSTR_4558"            # Name - Editor Suffix
@@ -3026,8 +3041,6 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNSpiritWalker.blp" # Icon 
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNSpiritWalker.blp" # Icon - Score Screen
 umdl string = "units\\orc\\spiritwalker\\spiritwalker.mdl" # Model File
 usnd string = "SpiritWalker"            # Unit Sound Set
-ubpy int = 1                            # Button Position (Y)
-uhot string = ""                        # Hotkey
 upro string = "TRIGSTR_4591"
 upru int = 5
 utip string = "TRIGSTR_9549"            # Tooltip - Basic
@@ -3036,13 +3049,13 @@ utpr string = "TRIGSTR_9551"
 utub string = "TRIGSTR_9893"            # Tooltip - Extended
 usca real = 1.15                        # Scaling Value
 ussc real = 1.4                         # Selection Scale
-ubpx int = 0                            # Button Position (X)
 unsf string = "TRIGSTR_5062"            # Name - Editor Suffix
+ubpy int = 1                            # Button Position (Y)
+ubpx int = 0                            # Button Position (X)
+uhot string = "A" @new                  # Hotkey
 
 [O00G : Obla]
-ubpy int = 1                            # Button Position (Y)
 utip string = "TRIGSTR_270"             # Tooltip - Basic
-uhot string = "TRIGSTR_2576"            # Hotkey
 ussi string = "UI\\Glues\\ScoreScreen\\scorescreen-hero-chaosblademaster.blp" # Icon - Score Screen
 unam string = "TRIGSTR_269"             # Name
 upro string = "TRIGSTR_11219"
@@ -3054,35 +3067,36 @@ utpr string = "TRIGSTR_2319"
 utub string = "TRIGSTR_4783"            # Tooltip - Extended
 upru int = 1
 ussc real = 1.4                         # Selection Scale
+ubpy int = 1                            # Button Position (Y)
 ubpx int = 1                            # Button Position (X)
+uhot string = "S" @new                  # Hotkey
 
 [E00T : Efur]
-end = base
-unam string = "TRIGSTR_9285"            # Name
-utub string = "TRIGSTR_9866"            # Tooltip - Extended
-utip string = "TRIGSTR_9287"            # Tooltip - Basic
-upro string = "TRIGSTR_4230"
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNBanditMage.blp" @0 # Icon - Score Screen
-uhot string = "TRIGSTR_264"             # Hotkey
-uawt string = "TRIGSTR_4182"
-utpr string = "TRIGSTR_4587"
-umdl string = "units\\creeps\\HumanMage\\HumanMage.mdl" @0 # Model File
-usca real = 1.6 @0                      # Scaling Value
-uico string = "ReplaceableTextures\\CommandButtons\\BTNBanditMage.blp" @0 # Icon - Game Interface
-uabs string = "AInv" @0                 # Normal Skin
-upru int = 3 @0
-ubpx int = 3 @0                         # Button Position (X)
+unam string = "TRIGSTR_9285" @base      # Name
+utub string = "TRIGSTR_9866" @base      # Tooltip - Extended
+utip string = "TRIGSTR_9287" @base      # Tooltip - Basic
+upro string = "TRIGSTR_4230" @base
+ussi string = "ReplaceableTextures\\CommandButtons\\BTNBanditMage.blp" # Icon - Score Screen
+uawt string = "TRIGSTR_4182" @base
+utpr string = "TRIGSTR_4587" @base
+umdl string = "units\\creeps\\HumanMage\\HumanMage.mdl" # Model File
+usca real = 1.6                         # Scaling Value
+uico string = "ReplaceableTextures\\CommandButtons\\BTNBanditMage.blp" # Icon - Game Interface
+uabs string = "AInv"                    # Normal Skin
+upru int = 3
+ubpx int = 3                            # Button Position (X)
+uhot string = "R" @new                  # Hotkey
 
 [H02D : Hvwd]
 utub string = "TRIGSTR_4863" @base      # Tooltip - Extended
 utip string = "TRIGSTR_9277" @base      # Tooltip - Basic
 upro string = "TRIGSTR_16081" @base
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNSylvanusWindrunner.blp" # Icon - Score Screen
-uhot string = "TRIGSTR_364" @base       # Hotkey
 usca real = 1.4                         # Scaling Value
 uabs string = "AInv"                    # Normal Skin
 ussc real = 1.3                         # Selection Scale
 ubpx int = 1                            # Button Position (X)
+uhot string = "W" @new                  # Hotkey
 
 [E00U : Emfr]
 end = base
@@ -3094,10 +3108,10 @@ unam string = "TRIGSTR_9299"            # Name
 uico string = "ReplaceableTextures\\CommandButtons\\BTNShandris.blp" # Icon - Game Interface
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNShandris.blp" # Icon - Score Screen
 upro string = "TRIGSTR_966"
-uhot string = "TRIGSTR_1310"            # Hotkey
 uabs string = "AInv" @0                 # Normal Skin
-ubpy int = 2 @0                         # Button Position (Y)
-ubpx int = 2 @0                         # Button Position (X)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
+uhot string = "C" @new                  # Hotkey
 
 [H02E : Hlgr]
 end = base
@@ -3108,7 +3122,7 @@ upro string = "TRIGSTR_4929"
 utpr string = "TRIGSTR_9905"
 uawt string = "TRIGSTR_9923"
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNGarithos.blp" @0 # Icon - Score Screen
-uhot string = "TRIGSTR_244"             # Hotkey
+uhot string = "Q" @new                  # Hotkey
 
 [E00V : Eevi]
 end = base
@@ -3119,8 +3133,8 @@ utpr string = "TRIGSTR_9292"
 utip string = "TRIGSTR_9293"            # Tooltip - Basic
 upro string = "TRIGSTR_4289"
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNEvilIllidan.blp" @0 # Icon - Score Screen
-uhot string = "TRIGSTR_408"             # Hotkey
-ubpx int = 1 @0                         # Button Position (X)
+ubpx int = 0 @0                         # Button Position (X)
+uhot string = "Z" @new                  # Hotkey
 
 [h02F : hsor]
 unam string = "TRIGSTR_4246"            # Name
@@ -3157,12 +3171,12 @@ ua1m string = "Abilities\\Weapons\\Rifle\\RifleImpact.mdl" # Attack 1 - Projecti
 ussi string = ""                        # Icon - Score Screen
 uico string = "ReplaceableTextures\\CommandButtons\\BTNProudMoore.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
-uhot string = "TRIGSTR_4225"            # Hotkey
 uhas string = ""                        # Hero Skin
 upru int = 1
 usca real = 1.2                         # Scaling Value
 ussc real = 1.7                         # Selection Scale
 ubpx int = 3                            # Button Position (X)
+uhot string = "F" @new                  # Hotkey
 
 [H02I : Hblm]
 unam string = "TRIGSTR_6113"            # Name
@@ -3182,9 +3196,9 @@ uhas string = ""                        # Hero Skin
 usca real = 1.1                         # Scaling Value
 ussc real = 2                           # Selection Scale
 uma1 unreal = 0                         # Attack 1 - Projectile Arc
-uhot string = "TRIGSTR_1430"            # Hotkey
-ubpx int = 2                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
+uhot string = "C" @new                  # Hotkey
 
 [H02J : Hblm]
 unam string = "TRIGSTR_5491"            # Name
@@ -3197,7 +3211,6 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNFelGuard.blp" # Icon - Sc
 uico string = "ReplaceableTextures\\CommandButtons\\BTNFelGuard.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
 upru int = 1
-uhot string = "TRIGSTR_4227"            # Hotkey
 umdl string = "Hero_FelOrc_General.mdl" # Model File
 ua1m string = "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl" # Attack 1 - Projectile Art
 uhas string = ""                        # Hero Skin
@@ -3205,6 +3218,7 @@ uble real = 0.1                         # Animation - Blend Time (seconds)
 usca real = 0.95                        # Scaling Value
 ussc real = 1.4                         # Selection Scale
 ubpx int = 3                            # Button Position (X)
+uhot string = "F" @new                  # Hotkey
 
 [h02P : hfoo]
 utub string = "" @base                  # Tooltip - Extended
@@ -3268,7 +3282,6 @@ upor string = ""                        # Portrait Model File
 
 [H01U : Hjai]
 unam string = "TRIGSTR_5229"            # Name
-uhot string = "TRIGSTR_2577"            # Hotkey
 utip string = "TRIGSTR_5230"            # Tooltip - Basic
 utub string = "TRIGSTR_9948"            # Tooltip - Extended
 uawt string = "TRIGSTR_5237"
@@ -3280,8 +3293,9 @@ umdl string = "units\\demon\\ChaosGrunt\\ChaosGrunt.mdl" # Model File
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNChaosGrunt.blp" # Icon - Score Screen
 ua1m string = "Abilities\\Weapons\\WardenMissile\\WardenMissile.mdl" # Attack 1 - Projectile Art
 usnd string = "Grunt"                   # Unit Sound Set
-ubpy int = 1                            # Button Position (Y)
-ubpx int = 1                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+ubpx int = 2                            # Button Position (X)
+uhot string = "C" @new                  # Hotkey
 
 [H02R : Hblm]
 unam string = "TRIGSTR_5047"            # Name
@@ -3298,9 +3312,9 @@ uabs string = "AInv"                    # Normal Skin
 upru int = 1
 usnd string = "Tichondrius"             # Unit Sound Set
 usca real = 1.1                         # Scaling Value
-uhot string = "TRIGSTR_682"             # Hotkey
-ubpx int = 1                            # Button Position (X)
-ubpy int = 2                            # Button Position (Y)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
+uhot string = "A" @new                  # Hotkey
 
 [h02S : hhou]
 unam string = "TRIGSTR_4869"            # Name
@@ -3456,9 +3470,6 @@ unsf string = "TRIGSTR_5912"            # Name - Editor Suffix
 upor string = ""                        # Portrait Model File
 
 [H02Z : Hpal]
-ubpx int = 3                            # Button Position (X)
-ubpy int = 0                            # Button Position (Y)
-uhot string = "TRIGSTR_385"             # Hotkey
 utip string = "TRIGSTR_6074"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNMarine.blp" # Icon - Score Screen
 unam string = "TRIGSTR_3088"            # Name
@@ -3475,6 +3486,9 @@ uawt string = "TRIGSTR_6076"
 utpr string = "TRIGSTR_6077"
 usca real = 1.35                        # Scaling Value
 ussc real = 1.6                         # Selection Scale
+ubpx int = 3                            # Button Position (X)
+ubpy int = 0                            # Button Position (Y)
+uhot string = "R" @new                  # Hotkey
 
 [h030 : hwt2]
 unam string = "TRIGSTR_4236"            # Name
@@ -3546,41 +3560,7 @@ uma2 unreal = 0.15                      # Attack 2 - Projectile Arc
 ua2m string = "Abilities\\Weapons\\Rifle\\RifleImpact.mdl" # Attack 2 - Projectile Art
 upor string = ""                        # Portrait Model File
 
-[o00L : osw1]
-unam string = "TRIGSTR_6152"            # Name
-usca real = 1.4                         # Scaling Value
-ussc real = 2.2                         # Selection Scale
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Score Screen
-uico string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Game Interface
-umdl string = "units\\creeps\\Wendigo\\Wendigo.mdl" # Model File
-uclr int = 150                          # Tinting Color 1 (Red)
-uclg int = 150                          # Tinting Color 2 (Green)
-
-[o00M : osw3]
-unam string = "TRIGSTR_6153"            # Name
-usca real = 1.5                         # Scaling Value
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Score Screen
-unsf string = "TRIGSTR_6154"            # Name - Editor Suffix
-uico string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Game Interface
-umdl string = "units\\creeps\\Wendigo\\Wendigo.mdl" # Model File
-uclr int = 150                          # Tinting Color 1 (Red)
-uclg int = 150                          # Tinting Color 2 (Green)
-ussc real = 2.2                         # Selection Scale
-
-[o00N : osw3]
-unam string = "TRIGSTR_6155"            # Name
-usca real = 1.6                         # Scaling Value
-ussc real = 2.4                         # Selection Scale
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Score Screen
-uico string = "ReplaceableTextures\\CommandButtons\\BTNWendigo_Custom.blp" # Icon - Game Interface
-umdl string = "units\\creeps\\Wendigo\\Wendigo.mdl" # Model File
-uclr int = 150                          # Tinting Color 1 (Red)
-uclg int = 150                          # Tinting Color 2 (Green)
-
 [H036 : Hpal]
-ubpx int = 1                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2578"            # Hotkey
 utip string = "TRIGSTR_4643"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNRifleman Lordaeron.blp" # Icon - Score Screen
 unam string = "TRIGSTR_4650"            # Name
@@ -3597,9 +3577,11 @@ utpr string = "TRIGSTR_4893"
 usca real = 1.5                         # Scaling Value
 ulpz unreal = 90                        # Projectile Launch - Z
 ussc real = 1.3                         # Selection Scale
+ubpx int = 1                            # Button Position (X)
+ubpy int = 1                            # Button Position (Y)
+uhot string = "S" @new                  # Hotkey
 
 [O00O : Oshd]
-uhot string = "TRIGSTR_923"             # Hotkey
 utip string = "TRIGSTR_6251"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNBaldie.blp" # Icon - Score Screen
 umdl string = "HeroCleric.mdl"          # Model File
@@ -3616,6 +3598,7 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNBaldie.blp" # Icon - Game
 ua1m string = "Abilities\\Weapons\\FireBallMissile\\FireBallMissile.mdl" # Attack 1 - Projectile Art
 ussc real = 1.3                         # Selection Scale
 ubpx int = 2                            # Button Position (X)
+uhot string = "C" @new                  # Hotkey
 
 [o00P : osp1]
 umdl string = "war3mapImported\\Possesed_Tome.mdl" # Model File
@@ -3679,7 +3662,6 @@ upor string = ""                        # Portrait Model File
 
 [O00T : Obla]
 utip string = "TRIGSTR_5075"            # Tooltip - Basic
-uhot string = "TRIGSTR_1452"            # Hotkey
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNassasin_noob.blp" # Icon - Score Screen
 unam string = "TRIGSTR_4960"            # Name
 umdl string = "liz_assasin43_glow.mdl"  # Model File
@@ -3693,7 +3675,9 @@ uhas string = ""                        # Hero Skin
 utub string = "TRIGSTR_13140"           # Tooltip - Extended
 usnd string = "Grunt"                   # Unit Sound Set
 ussc real = 1.6                         # Selection Scale
-ubpx int = 2                            # Button Position (X)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
+uhot string = "C" @new                  # Hotkey
 
 [H01F : Hblm]
 unam string = "TRIGSTR_5892"            # Name
@@ -3707,12 +3691,13 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNFemaleCaptain.blp" # Icon
 uico string = "ReplaceableTextures\\CommandButtons\\BTNFemaleCaptain.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
 upru int = 1
-uhot string = "TRIGSTR_720"             # Hotkey
 umdl string = "FemaleCaptain.mdl"       # Model File
 usca real = 1.6                         # Scaling Value
 usnd string = "Maiev"                   # Unit Sound Set
 ussc real = 1.6                         # Selection Scale
-ubpy int = 2                            # Button Position (Y)
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
+uhot string = "X" @new                  # Hotkey
 
 [h037 : hfoo]
 utub string = "TRIGSTR_6554" @base      # Tooltip - Extended
@@ -3847,13 +3832,11 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNShips_Doctor_Kul-Tiras_HD
 upru int = 1
 uabs string = "AInv"                    # Normal Skin
 usca real = 1.6                         # Scaling Value
-ubpx int = 1                            # Button Position (X)
-ubpy int = 0                            # Button Position (Y)
+ubpx int = 0                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+uhot string = "Z" @new                  # Hotkey
 
 [N035 : Nbst]
-ubpx int = 2                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_1053"            # Hotkey
 utip string = "TRIGSTR_7034"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNwarrior.blp" # Icon - Score Screen
 upru int = 1
@@ -3867,6 +3850,9 @@ utub string = "TRIGSTR_12544"           # Tooltip - Extended
 uico string = "ReplaceableTextures\\CommandButtons\\BTNwarrior.blp" # Icon - Game Interface
 usca real = 1.2                         # Scaling Value
 uimz unreal = 80                        # Projectile Impact - Z
+ubpx int = 2                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+uhot string = "C" @new                  # Hotkey
 
 [h03C : hhou]
 unam string = "TRIGSTR_7057"            # Name
@@ -3978,20 +3964,20 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNNecro.blp" # Icon - Game 
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNNecro.blp" # Icon - Score Screen
 umdl string = "HotWheelsv2.mdl"         # Model File
 uspa string = "units\\demon\\Warlock\\Warlock.mdl" # Special
-uhot string = "TRIGSTR_2386"            # Hotkey
 upro string = "TRIGSTR_4743"
 usnd string = "HeroArchMage"            # Unit Sound Set
 utub string = "TRIGSTR_5529"            # Tooltip - Extended
 uawt string = "TRIGSTR_4822"
 utip string = "TRIGSTR_5439"            # Tooltip - Basic
 utpr string = "TRIGSTR_5441"
-ubpx int = 0                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
 ua1m string = "Abilities\\Weapons\\LichMissile\\LichMissile.mdl" # Attack 1 - Projectile Art
 upru int = 1
 usca real = 1.2                         # Scaling Value
 uhas string = ""                        # Hero Skin
 uimz unreal = 80                        # Projectile Impact - Z
+ubpx int = 1                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+uhot string = "X" @new                  # Hotkey
 
 [o00V : osw2]
 unsf string = "TRIGSTR_12291" @base     # Name - Editor Suffix
@@ -4003,7 +3989,6 @@ ussc real = 1.8                         # Selection Scale
 upor string = ""                        # Portrait Model File
 
 [H03I : Hamg]
-uhot string = "TRIGSTR_1496"            # Hotkey
 utip string = "TRIGSTR_7450"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNdragonpriest.blp" # Icon - Score Screen
 unam string = "TRIGSTR_7451"            # Name
@@ -4019,7 +4004,9 @@ uhas string = ""                        # Hero Skin
 usnd string = "Draenei"                 # Unit Sound Set
 umsl string = ""                        # Movement
 utub string = "TRIGSTR_2186"            # Tooltip - Extended
-ubpx int = 2                            # Button Position (X)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 0 @new                       # Button Position (Y)
+uhot string = "E" @new                  # Hotkey
 
 [e00W : edtm]
 umdl string = "war3mapImported\\Deathwing.mdl" @base # Model File
@@ -4160,7 +4147,6 @@ uabs string = ""                        # Normal Skin
 usca real = 1.4                         # Scaling Value
 
 [N03J : Npbm]
-uhot string = "TRIGSTR_1498"            # Hotkey
 utip string = "TRIGSTR_7740"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNEmberKnight.blp" # Icon - Score Screen
 unam string = "TRIGSTR_3457"            # Name
@@ -4175,6 +4161,7 @@ utpr string = "TRIGSTR_7743"
 usnd string = "HeroFireLord"            # Unit Sound Set
 usca real = 1.3                         # Scaling Value
 ubpy int = 2                            # Button Position (Y)
+uhot string = "Z" @new                  # Hotkey
 
 [n03K : ngme]
 unam string = "TRIGSTR_8021"            # Name
@@ -4198,8 +4185,6 @@ unam string = "TRIGSTR_8023"            # Name
 umdl string = "Doodads\\Cinematic\\CameraProp\\CameraProp.mdl" # Model File
 
 [H03N : Hmkg]
-ubpx int = 0 @base                      # Button Position (X)
-ubpy int = 1 @base                      # Button Position (Y)
 unam string = "TRIGSTR_4749"            # Name
 usnd string = "Acolyte"                 # Unit Sound Set
 uico string = "ReplaceableTextures\\CommandButtons\\BTNBattlepriest.blp" # Icon - Game Interface
@@ -4217,7 +4202,9 @@ ussc real = 1.4                         # Selection Scale
 uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
 ua1m string = "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl" # Attack 1 - Projectile Art
 ulpy unreal = -20                       # Projectile Launch - Y
-uhot string = "TRIGSTR_2387"            # Hotkey
+ubpx int = 1 @base                      # Button Position (X)
+ubpy int = 2 @base                      # Button Position (Y)
+uhot string = "X" @new                  # Hotkey
 
 [n03L : nmr5]
 unam string = "TRIGSTR_9999"            # Name
@@ -4388,18 +4375,18 @@ uawt string = "TRIGSTR_8255"
 utip string = "TRIGSTR_8256"            # Tooltip - Basic
 utub string = "TRIGSTR_12781"           # Tooltip - Extended
 utpr string = "TRIGSTR_8258"
-uhot string = "TRIGSTR_557"             # Hotkey
 upro string = "TRIGSTR_8423"
 upru int = 1
 ushh real = 80                          # Shadow Image - Height
 ushw real = 80                          # Shadow Image - Width
 ushx real = 15                          # Shadow Image - Center X
 ushy real = 15                          # Shadow Image - Center Y
-ubpy int = 0                            # Button Position (Y)
 usca real = 1.2                         # Scaling Value
 uhas string = ""                        # Hero Skin
 ussc real = 1.4                         # Selection Scale
+ubpy int = 0                            # Button Position (Y)
 ubpx int = 1                            # Button Position (X)
+uhot string = "W" @new                  # Hotkey
 
 [n03W : ngz2]
 unsf string = "TRIGSTR_4639"            # Name - Editor Suffix
@@ -4437,8 +4424,6 @@ uclr int = 75                           # Tinting Color 1 (Red)
 upor string = ""                        # Portrait Model File
 
 [U00F : Ulic]
-ubpy int = 0                            # Button Position (Y)
-uhot string = ""                        # Hotkey
 utip string = "TRIGSTR_8379"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNSanta.blp" # Icon - Score Screen
 upro string = "TRIGSTR_5797"
@@ -4453,9 +4438,11 @@ usnd string = "HeroPaladin"             # Unit Sound Set
 uawt string = "TRIGSTR_8380"
 utpr string = "TRIGSTR_8381"
 utub string = "TRIGSTR_13378"           # Tooltip - Extended
-ubpx int = 0                            # Button Position (X)
 uimz unreal = 80                        # Projectile Impact - Z
 ussc real = 1.3                         # Selection Scale
+ubpy int = 0                            # Button Position (Y)
+ubpx int = 0                            # Button Position (X)
+uhot string = "Q" @new                  # Hotkey
 
 [h03R : hfoo]
 utub string = "" @base                  # Tooltip - Extended
@@ -4529,7 +4516,6 @@ utip string = "TRIGSTR_6939"            # Tooltip - Basic
 utub string = "TRIGSTR_6940"            # Tooltip - Extended
 
 [O00X : Otch]
-uhot string = "TRIGSTR_1514"            # Hotkey
 utip string = "TRIGSTR_6363"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNTigerLook.blp" # Icon - Score Screen
 unam string = "TRIGSTR_6418"            # Name
@@ -4542,10 +4528,11 @@ umdl string = "HeroTigerianSlicer.mdl"  # Model File
 uico string = "ReplaceableTextures\\CommandButtons\\BTNTigerLook.blp" # Icon - Game Interface
 uhas string = ""                        # Hero Skin
 usnd string = "SpiritWolf"              # Unit Sound Set
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
+uhot string = "C" @new                  # Hotkey
 
 [H03U : Hpal]
-ubpx int = 1                            # Button Position (X)
-uhot string = "TRIGSTR_724"             # Hotkey
 utip string = "TRIGSTR_4363"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNRayofHope.blp" # Icon - Score Screen
 unam string = "TRIGSTR_4367"            # Name
@@ -4563,6 +4550,9 @@ usnd string = "Uther"                   # Unit Sound Set
 ua1m string = "Abilities\\Weapons\\FireBallMissile\\FireBallMissile.mdl" # Attack 1 - Projectile Art
 uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
 ulpz unreal = 20                        # Projectile Launch - Z
+ubpx int = 1 @new                       # Button Position (X)
+ubpy int = 2 @new                       # Button Position (Y)
+uhot string = "X" @new                  # Hotkey
 
 [n041 : necr]
 umdl string = "Abilities\\Weapons\\AncientProtectorMissile\\AncientProtectorMissile.mdl" # Model File
@@ -4683,37 +4673,13 @@ usnd string = "Proudmoore"              # Unit Sound Set
 ussi string = ""                        # Icon - Score Screen
 uico string = "ReplaceableTextures\\CommandButtons\\BTNGenericProtoss.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
-uhot string = "TRIGSTR_1790"            # Hotkey
 uhas string = ""                        # Hero Skin
 upru int = 1
 ua1m string = "Abilities\\Weapons\\LichMissile\\LichMissile.mdl" # Attack 1 - Projectile Art
 umdl string = "PNZealot.mdl"            # Model File
 ubpy int = 2                            # Button Position (Y)
-ubpx int = 2                            # Button Position (X)
-
-[h044 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "Gogota Goodness Ball.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_5906"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 4                           # Scaling Value
-
-[h045 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "EnergyShield_Full.mdl"   # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_6129"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 1.5                         # Scaling Value
+ubpx int = 1                            # Button Position (X)
+uhot string = "X" @new                  # Hotkey
 
 [n045 : ngme]
 unam string = "TRIGSTR_8172"            # Name
@@ -4759,43 +4725,7 @@ uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
 uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
 upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model File
 
-[u00H : uskm]
-utub string = "TRIGSTR_6749"            # Tooltip - Extended
-unsf string = "TRIGSTR_6737"            # Name - Editor Suffix
-usca real = 1.1                         # Scaling Value
-ussc real = 1.1                         # Selection Scale
-uclg int = 125                          # Tinting Color 2 (Green)
-uclb int = 235                          # Tinting Color 3 (Blue)
-uclr int = 75                           # Tinting Color 1 (Red)
-
-[h046 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "units\\nightelf\\Wisp\\Wisp.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_7495"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 2                           # Scaling Value
-
-[h047 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "PNZealot.mdl"            # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_7297"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 1.2                         # Scaling Value
-
 [H048 : Hmkg]
-ubpx int = 0                            # Button Position (X)
-ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2388"            # Hotkey
 utip string = "TRIGSTR_7248"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNMountainKing.blp" # Icon - Score Screen
 upru int = 1
@@ -4808,6 +4738,9 @@ usca real = 0.95                        # Scaling Value
 uico string = "ReplaceableTextures\\CommandButtons\\BTNMountainKing.blp" # Icon - Game Interface
 utub string = "TRIGSTR_10404"           # Tooltip - Extended
 ussc real = 1.7                         # Selection Scale
+ubpx int = 1                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+uhot string = "X" @new                  # Hotkey
 
 [h049 : hfoo]
 utub string = "" @base                  # Tooltip - Extended
@@ -4852,7 +4785,6 @@ ua1m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 1 - Projectile 
 uabs string = ""                        # Normal Skin
 
 [O010 : Oshd]
-uhot string = "TRIGSTR_466"             # Hotkey
 utip string = "TRIGSTR_5094"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroFemaleNecromancer.blp" # Icon - Score Screen
 umdl string = "FemaleNecromancer.mdl"   # Model File
@@ -4870,6 +4802,7 @@ ua1m string = "Abilities\\Weapons\\AvengerMissile\\AvengerMissile.mdl" # Attack 
 ussc real = 1.3                         # Selection Scale
 ubpx int = 3                            # Button Position (X)
 ubpy int = 0                            # Button Position (Y)
+uhot string = "R" @new                  # Hotkey
 
 [o011 : ohwd]
 unam string = "TRIGSTR_10119"           # Name
@@ -4880,21 +4813,20 @@ usca real = 0.8                         # Scaling Value
 upor string = ""                        # Portrait Model File
 
 [E00Y : Efur]
-end = base
-unam string = "TRIGSTR_10121"           # Name
-utub string = "TRIGSTR_10607"           # Tooltip - Extended
-utip string = "TRIGSTR_10123"           # Tooltip - Basic
-upro string = "TRIGSTR_9924"
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNStormforgerIcon.blp" @0 # Icon - Score Screen
-uhot string = "TRIGSTR_502"             # Hotkey
-uawt string = "TRIGSTR_10125"
-utpr string = "TRIGSTR_10126"
-umdl string = "PandaWukong_v3.mdl" @0   # Model File
-usca real = 0.85 @0                     # Scaling Value
-uico string = "ReplaceableTextures\\CommandButtons\\BTNStormforgerIcon.blp" @0 # Icon - Game Interface
-uabs string = "AInv" @0                 # Normal Skin
-usnd string = "HeroGoblinAlchemist" @0  # Unit Sound Set
-ubpx int = 3 @0                         # Button Position (X)
+unam string = "TRIGSTR_10121" @base     # Name
+utub string = "TRIGSTR_10607" @base     # Tooltip - Extended
+utip string = "TRIGSTR_10123" @base     # Tooltip - Basic
+upro string = "TRIGSTR_9924" @base
+ussi string = "ReplaceableTextures\\CommandButtons\\BTNStormforgerIcon.blp" # Icon - Score Screen
+uawt string = "TRIGSTR_10125" @base
+utpr string = "TRIGSTR_10126" @base
+umdl string = "PandaWukong_v3.mdl"      # Model File
+usca real = 0.85                        # Scaling Value
+uico string = "ReplaceableTextures\\CommandButtons\\BTNStormforgerIcon.blp" # Icon - Game Interface
+uabs string = "AInv"                    # Normal Skin
+usnd string = "HeroGoblinAlchemist"     # Unit Sound Set
+ubpx int = 3                            # Button Position (X)
+uhot string = "R" @new                  # Hotkey
 
 [n049 : ngz4]
 unsf string = "TRIGSTR_10166"           # Name - Editor Suffix
@@ -4918,8 +4850,6 @@ uawt string = "TRIGSTR_1527"
 utip string = "TRIGSTR_10356"           # Tooltip - Basic
 utpr string = "TRIGSTR_1528"
 utub string = "TRIGSTR_8246"            # Tooltip - Extended
-uhot string = "TRIGSTR_2389"            # Hotkey
-ubpy int = 1                            # Button Position (Y)
 upru int = 1
 usnd string = "Akama"                   # Unit Sound Set
 uabs string = "AInv"                    # Normal Skin
@@ -4927,6 +4857,8 @@ usca real = 1.2                         # Scaling Value
 ua1m string = "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl" # Attack 1 - Projectile Art
 uhas string = ""                        # Hero Skin
 upor string = "_.mdl"                   # Portrait Model File
+ubpy int = 2                            # Button Position (Y)
+uhot string = "X" @new                  # Hotkey
 
 [n04A : nqb3]
 end = base
@@ -4961,22 +4893,10 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNPestilantPrince.blp" # Ic
 uico string = "ReplaceableTextures\\CommandButtons\\BTNPestilantPrince.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
 upru int = 1
-uhot string = "TRIGSTR_4267"            # Hotkey
 umdl string = "PestilantPrince.mdl"     # Model File
 ua1m string = "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl" # Attack 1 - Projectile Art
 ubpx int = 3                            # Button Position (X)
-
-[h04A : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "OrbOfCorruption.mdl"     # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_10550"           # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 1.3                         # Scaling Value
+uhot string = "F" @new                  # Hotkey
 
 [h04B : hfoo]
 utub string = "TRIGSTR_10801" @base     # Tooltip - Extended
@@ -5009,9 +4929,9 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNBlackTemplar.blp" # Icon 
 upru int = 1
 uabs string = "AInv"                    # Normal Skin
 usca real = 1.5                         # Scaling Value
-uhot string = "TRIGSTR_441"             # Hotkey
 ubpx int = 2                            # Button Position (X)
 ubpy int = 0                            # Button Position (Y)
+uhot string = "E" @new                  # Hotkey
 
 [n04B : nnsw]
 unsf string = "TRIGSTR_10969"           # Name - Editor Suffix
@@ -5048,18 +4968,6 @@ uhot string = ""                        # Hotkey
 utip string = ""                        # Tooltip - Basic
 uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
 usca real = 2.5                         # Scaling Value
-
-[h04E : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "ChainElement.mdl"        # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_3368"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 4.5                         # Scaling Value
 
 [n04D : nsnp]
 uabs string = "" @base                  # Normal Skin
@@ -5193,21 +5101,6 @@ uclg int = 160                          # Tinting Color 2 (Green)
 usca real = 0.1                         # Scaling Value
 unsf string = "TRIGSTR_8036"            # Name - Editor Suffix
 ubpy int = 1                            # Button Position (Y)
-
-[h04K : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "Psionic Shot Green.mdl"  # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_10909"           # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 4.5                         # Scaling Value
-
-[n04Q : nwe1]
-unsf string = "TRIGSTR_11263"           # Name - Editor Suffix
 
 [n04R : nwe2]
 unsf string = "TRIGSTR_11551"           # Name - Editor Suffix
@@ -5572,19 +5465,6 @@ unsf string = "TRIGSTR_5082"            # Name - Editor Suffix
 end = base
 unsf string = "TRIGSTR_7085"            # Name - Editor Suffix
 
-[n05F : nske]
-end = base
-utip string = ""                        # Tooltip - Basic
-utub string = ""                        # Tooltip - Extended
-unsf string = "TRIGSTR_6719"            # Name - Editor Suffix
-usca real = 1.2                         # Scaling Value
-ussc real = 1.1                         # Selection Scale
-
-[n05G : nskg]
-unsf string = "TRIGSTR_10585"           # Name - Editor Suffix
-unam string = "TRIGSTR_10586"           # Name
-umdl string = "war3mapImported\\SkeletonKing.mdl" # Model File
-
 [H04T : Hblm]
 unam string = "TRIGSTR_12760"           # Name
 upro string = "TRIGSTR_736"
@@ -5596,27 +5476,27 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroKingTerenas.blp" # Ic
 uico string = "ReplaceableTextures\\CommandButtons\\BTNHeroKingTerenas.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
 upru int = 1
-uhot string = "TRIGSTR_784"             # Hotkey
 umdl string = "war3mapImported\\Zeus.mdl" # Model File
 ua1m string = "war3mapImported\\ZeusMissile.mdl" # Attack 1 - Projectile Art
 uhas string = "AIcl"                    # Hero Skin
 ulpz unreal = 120                       # Projectile Launch - Z
 usca real = 1.05                        # Scaling Value
 ussc real = 1.3                         # Selection Scale
-ubpy int = 2                            # Button Position (Y)
+ubpx int = 0 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
+uhot string = "A" @new                  # Hotkey
 
 [N05H : Nbrn]
-uhot string = "TRIGSTR_643"             # Hotkey
 utip string = "TRIGSTR_9351"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNBansheeRanger.blp" # Icon - Score Screen
 usca real = 1.3                         # Scaling Value
 uhas string = "ANsi,ANba,A06H,ANch"     # Hero Skin
 utub string = "TRIGSTR_6015"            # Tooltip - Extended
 unsf string = "TRIGSTR_12775"           # Name - Editor Suffix
-ubpy int = 0                            # Button Position (Y)
+ubpy int = 2                            # Button Position (Y)
+uhot string = "Z" @new                  # Hotkey
 
 [U00R : Ulic]
-uhot string = "TRIGSTR_800"             # Hotkey
 utip string = "TRIGSTR_9857"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\SSCWight.blp" # Icon - Score Screen
 upro string = "TRIGSTR_16481"
@@ -5635,11 +5515,11 @@ ulpy unreal = 20                        # Projectile Launch - Y
 utpr string = "TRIGSTR_13286"
 usca real = 0.8                         # Scaling Value
 uma1 unreal = 0.1                       # Attack 1 - Projectile Arc
-ubpx int = 1                            # Button Position (X)
+ubpx int = 2 @new                       # Button Position (X)
+ubpy int = 1 @new                       # Button Position (Y)
+uhot string = "D" @new                  # Hotkey
 
 [E011 : Emoo]
-ubpx int = 1                            # Button Position (X)
-uhot string = "TRIGSTR_2580"            # Hotkey
 utip string = "TRIGSTR_6194"            # Tooltip - Basic
 utub string = "TRIGSTR_16265"           # Tooltip - Extended
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNratling.blp" # Icon - Score Screen
@@ -5656,12 +5536,12 @@ utpr string = "TRIGSTR_13500"
 uawt string = "TRIGSTR_13501"
 upro string = "TRIGSTR_16082"
 upru int = 1
+ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
+uhot string = "S" @new                  # Hotkey
 
 [O016 : Obla]
-ubpy int = 0                            # Button Position (Y)
 utip string = "TRIGSTR_13421"           # Tooltip - Basic
-uhot string = "TRIGSTR_532"             # Hotkey
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNTrollConjurer.blp" # Icon - Score Screen
 upro string = "TRIGSTR_12094"
 upru int = 1
@@ -5681,7 +5561,9 @@ utpr string = "TRIGSTR_13424"
 uma1 unreal = 0.15                      # Attack 1 - Projectile Arc
 ua1m string = "war3mapImported\\Bandit Throwing Axe.mdl" # Attack 1 - Projectile Art
 unsf string = "TRIGSTR_6200"            # Name - Editor Suffix
+ubpy int = 0                            # Button Position (Y)
 ubpx int = 2                            # Button Position (X)
+uhot string = "E" @new                  # Hotkey
 
 [u00S : ugho]
 utub string = "" @base                  # Tooltip - Extended
@@ -5778,7 +5660,6 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNMedivh.blp" # Icon - Scor
 uico string = "ReplaceableTextures\\CommandButtons\\BTNMedivh.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
 upru int = 1
-uhot string = "TRIGSTR_664"             # Hotkey
 umdl string = "units\\creeps\\Medivh\\Medivh.mdl" # Model File
 ua1m string = "Abilities\\Weapons\\FireBallMissile\\FireBallMissile.mdl" # Attack 1 - Projectile Art
 usca real = 1.3                         # Scaling Value
@@ -5786,19 +5667,7 @@ ussc real = 1.6                         # Selection Scale
 uhas string = ""                        # Hero Skin
 ubpx int = 3                            # Button Position (X)
 ubpy int = 0                            # Button Position (Y)
-
-[h04V : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "TimberChainHead.mdl"     # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_12307"           # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 2                           # Scaling Value
-ulpy unreal = -50                       # Projectile Launch - Y
+uhot string = "R" @new                  # Hotkey
 
 [n05J : nggr]
 end = base
@@ -5815,7 +5684,6 @@ utub string = "TRIGSTR_3518" @base      # Tooltip - Extended
 utip string = "TRIGSTR_9742" @base      # Tooltip - Basic
 upro string = "TRIGSTR_9057" @base
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNDeadeye.BLP" # Icon - Score Screen
-uhot string = "TRIGSTR_2581" @base      # Hotkey
 uabs string = "AInv"                    # Normal Skin
 unam string = "TRIGSTR_11369"           # Name
 uawt string = "TRIGSTR_11792"
@@ -5829,13 +5697,13 @@ ushw real = 140                         # Shadow Image - Width
 ussc real = 1.6                         # Selection Scale
 ubpy int = 1                            # Button Position (Y)
 ubpx int = 1                            # Button Position (X)
+uhot string = "S" @new                  # Hotkey
 
 [H04X : Hvwd]
 utub string = "TRIGSTR_12101" @base     # Tooltip - Extended
 utip string = "TRIGSTR_12253" @base     # Tooltip - Basic
 upro string = "TRIGSTR_4417" @base
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNNerubianQueen.blp" # Icon - Score Screen
-uhot string = "TRIGSTR_683" @base       # Hotkey
 uabs string = "AInv"                    # Normal Skin
 uico string = "ReplaceableTextures\\CommandButtons\\BTNNerubianQueen.blp" # Icon - Game Interface
 umdl string = "units\\creeps\\NerubianQueen\\NerubianQueen.mdl" # Model File
@@ -5845,7 +5713,8 @@ utpr string = "TRIGSTR_12270"
 ua1m string = "Abilities\\Weapons\\CryptFiendMissile\\CryptFiendMissile.mdl" # Attack 1 - Projectile Art
 usnd string = "Demoness"                # Unit Sound Set
 uhas string = "A005,A0LB,A0LV,AEsf"     # Hero Skin
-ubpx int = 1                            # Button Position (X)
+ubpx int = 0                            # Button Position (X)
+uhot string = "Z" @new                  # Hotkey
 
 [H04Y : Hblm]
 unam string = "TRIGSTR_5846"            # Name
@@ -5858,11 +5727,11 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNWitchDoctor.blp" # Icon -
 uico string = "ReplaceableTextures\\CommandButtons\\BTNWitchDoctor.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
 upru int = 1
-uhot string = "TRIGSTR_4474"            # Hotkey
 umdl string = "WitchDoctor.mdl"         # Model File
 ua1m string = "Abilities\\Weapons\\WitchDoctorMissile\\WitchDoctorMissile.mdl" # Attack 1 - Projectile Art
 usnd string = "WitchDoctor"             # Unit Sound Set
 ubpx int = 3                            # Button Position (X)
+uhot string = "F" @new                  # Hotkey
 
 [E018 : Eevi]
 utub string = "TRIGSTR_3565" @base      # Tooltip - Extended
@@ -5882,6 +5751,7 @@ uble real = 0.2                         # Animation - Blend Time (seconds)
 unsf string = ""                        # Name - Editor Suffix
 ubpy int = 1                            # Button Position (Y)
 ubpx int = 2                            # Button Position (X)
+uhot string = "D" @new                  # Hotkey
 
 [u014 : ucry]
 end = base
@@ -5894,9 +5764,7 @@ ushx real = 50                          # Shadow Image - Center X
 ushy real = 50                          # Shadow Image - Center Y
 
 [O01B : Obla]
-ubpy int = 1                            # Button Position (Y)
 utip string = "TRIGSTR_4762"            # Tooltip - Basic
-uhot string = "TRIGSTR_2582"            # Hotkey
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNmonkeyking1.blp" # Icon - Score Screen
 unam string = "TRIGSTR_4764"            # Name
 upro string = "TRIGSTR_5391"
@@ -5910,19 +5778,9 @@ usnd string = "HeroGoblinAlchemist"     # Unit Sound Set
 upru int = 1
 usca real = 1.3                         # Scaling Value
 ussc real = 1.45                        # Selection Scale
+ubpy int = 1                            # Button Position (Y)
 ubpx int = 1                            # Button Position (X)
-
-[h050 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "war3mapImported\\Scepter of the Tides.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_9364"            # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-usca real = 1.8                         # Scaling Value
+uhot string = "S" @new                  # Hotkey
 
 [h051 : hhou]
 unsf string = "TRIGSTR_13592"           # Name - Editor Suffix
@@ -5981,23 +5839,6 @@ uclr int = 100                          # Tinting Color 1 (Red)
 uclb int = 100                          # Tinting Color 3 (Blue)
 uclg int = 100                          # Tinting Color 2 (Green)
 usca real = 0.7                         # Scaling Value
-
-[n05Q : nglm]
-unsf string = "TRIGSTR_13758"           # Name - Editor Suffix
-usca real = 0.8                         # Scaling Value
-ussc real = 0.85                        # Selection Scale
-
-[e01A : ewsp]
-unam string = "TRIGSTR_14212"           # Name
-unsf string = "TRIGSTR_14213"           # Name - Editor Suffix
-uspa string = ""                        # Special
-umdl string = ".mdl"                    # Model File
-
-[e01B : ewsp]
-unam string = "TRIGSTR_14214"           # Name
-unsf string = "TRIGSTR_14215"           # Name - Editor Suffix
-umdl string = ".mdl"                    # Model File
-uspa string = ""                        # Special
 
 [n05S : nqb1]
 unsf string = "TRIGSTR_14253" @base     # Name - Editor Suffix
@@ -6081,21 +5922,6 @@ uclr int = 200                          # Tinting Color 1 (Red)
 uclg int = 100                          # Tinting Color 2 (Green)
 uclb int = 100                          # Tinting Color 3 (Blue)
 
-[h056 : hfoo]
-unam string = "TRIGSTR_13538"           # Name
-umdl string = "Abilities\\Spells\\Human\\StormBolt\\StormBoltMissile.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-
-[h057 : hpea]
-unam string = "TRIGSTR_13678"           # Name
-usca real = 2                           # Scaling Value
-uclr int = 100                          # Tinting Color 1 (Red)
-uclg int = 100                          # Tinting Color 2 (Green)
-uclb int = 100                          # Tinting Color 3 (Blue)
-
-[h058 : hpea]
-unam string = "TRIGSTR_13679"           # Name
-
 [u015 : uloc]
 unam string = "TRIGSTR_14543"           # Name
 umdl string = "dummy.mdl"               # Model File
@@ -6103,32 +5929,6 @@ ushu string = ""                        # Shadow Image (Unit)
 umxp real = 0                           # Maximum Pitch Angle (degrees)
 umxr real = 0                           # Maximum Roll Angle (degrees)
 ushr int = 0                            # Has Water Shadow
-
-[u016 : uloc]
-unam string = "TRIGSTR_14557"           # Name
-umdl string = "dummy.mdl"               # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usca real = 3                           # Scaling Value
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-
-[h05A : hfoo]
-unam string = "TRIGSTR_14571"           # Name
-umdl string = "war3mapImported\\dummy.mdl" # Model File
-uico string = ""                        # Icon - Game Interface
-uerd real = 0                           # Elevation - Sample Radius
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-uimz unreal = 0                         # Projectile Impact - Z
-ulpz unreal = 0                         # Projectile Launch - Z
-ushu string = "ShadowFlyer"             # Shadow Image (Unit)
-uspa string = ""                        # Special
-ushh real = 160                         # Shadow Image - Height
-ushw real = 160                         # Shadow Image - Width
-ushy real = 80                          # Shadow Image - Center Y
-ushx real = 80                          # Shadow Image - Center X
-unsf string = "TRIGSTR_14572"           # Name - Editor Suffix
-usca real = 1.5                         # Scaling Value
 
 [n060 : nfac]
 umdl string = "war3mapImported\\BlackHoleSpell.mdl" # Model File
@@ -6148,17 +5948,6 @@ uico string = "ReplaceableTextures\\CommandButtons\\BTNDarkTroll.blp" # Icon - G
 ua1m string = "Abilities\\Weapons\\Axe\\AxeMissile.mdl" # Attack 1 - Projectile Art
 upor string = "_.mdl"                   # Portrait Model File
 
-[h05B : hpea]
-unam string = "TRIGSTR_14702"           # Name
-ushu string = ""                        # Shadow Image (Unit)
-umdl string = ".mdl"                    # Model File
-ulpz unreal = 40                        # Projectile Launch - Z
-utcc int = 1                            # Allow Custom Team Color
-uimz unreal = 25                        # Projectile Impact - Z
-uerd real = 0                           # Elevation - Sample Radius
-uble real = 0                           # Animation - Blend Time (seconds)
-unsf string = "TRIGSTR_14703"           # Name - Editor Suffix
-
 [h05C : hrif]
 
 [o01F : oeye]
@@ -6172,29 +5961,6 @@ ushw real = 100                         # Shadow Image - Width
 usnd string = ""                        # Unit Sound Set
 unam string = "TRIGSTR_14749"           # Name
 uico string = "ReplaceableTextures\\CommandButtons\\BTNBearTrap.blp" # Icon - Game Interface
-
-[h05D : hfoo]
-unam string = "TRIGSTR_14705"           # Name
-usnd string = ""                        # Unit Sound Set
-umdl string = "Abilities\\Spells\\Other\\Tornado\\Tornado_Target.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-utip string = ""                        # Tooltip - Basic
-utub string = ""                        # Tooltip - Extended
-uico string = "UI\\Minimap\\Minimap-Tower" # Icon - Game Interface
-
-[u01A : ushd]
-end = dumy
-uble real = 0                           # Animation - Blend Time (seconds)
-umdl string = "war3mapImported\\instantdummy.mdx" # Model File
-unam string = "TRIGSTR_14706"           # Name
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-ushu string = "None"                    # Shadow Image (Unit)
-
-[e01E : ewsp]
-unam string = "TRIGSTR_14532"           # Name
-umdl string = "war3mapImported\\DUMMY.mdl" # Model File
-umxp real = 0                           # Maximum Pitch Angle (degrees)
 
 [o01E : oeye]
 umdl string = "war3mapImported\\dummy.mdl" # Model File
@@ -6213,30 +5979,12 @@ uble real = 0                           # Animation - Blend Time (seconds)
 usnd string = ""                        # Unit Sound Set
 unsf string = "TRIGSTR_14898"           # Name - Editor Suffix
 
-[h059 : hfoo]
-utub string = "" @base                  # Tooltip - Extended
-ussc real = 0.1                         # Selection Scale
-umdl string = "Abilities\\Spells\\Other\\Tornado\\TornadoElemental.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-usnd string = ""                        # Unit Sound Set
-unam string = "TRIGSTR_14918"           # Name
-uhot string = ""                        # Hotkey
-utip string = ""                        # Tooltip - Basic
-uico string = "ReplaceableTextures\\WorldEditUI\\Editor-Force.blp" # Icon - Game Interface
-
-[e01F : ewsp]
-unam string = "TRIGSTR_14976"           # Name
-utub string = ""                        # Tooltip - Extended
-umdl string = "war3mapImported\\dummy.mdl" # Model File
-uspa string = ""                        # Special
-
 [E01G : Ewar]
 unam string = "TRIGSTR_12745"           # Name
 umdl string = "units\\orc\\Hellscream\\Hellscream.mdl" # Model File
 uspa string = "units\\orc\\Hellscream\\Hellscream.mdl" # Special
 usnd string = "Grom"                    # Unit Sound Set
 uico string = "ReplaceableTextures\\CommandButtons\\BTNHellScream.blp" # Icon - Game Interface
-uhot string = "TRIGSTR_5102"            # Hotkey
 upro string = "TRIGSTR_12931"
 uawt string = "TRIGSTR_12932"
 utip string = "TRIGSTR_12933"           # Tooltip - Basic
@@ -6247,6 +5995,7 @@ upru int = 1
 uabs string = "AInv"                    # Normal Skin
 unsf string = "TRIGSTR_6584"            # Name - Editor Suffix
 ubpx int = 3                            # Button Position (X)
+uhot string = "R" @new                  # Hotkey
 
 [H05E : Hblm]
 unam string = "TRIGSTR_14812"           # Name
@@ -6259,11 +6008,11 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNPestilantPrince.blp" # Ic
 uico string = "ReplaceableTextures\\CommandButtons\\BTNPestilantPrince.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
 upru int = 1
-uhot string = "TRIGSTR_5635"            # Hotkey
 umdl string = "PestilantPrince.mdl"     # Model File
 ua1m string = "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl" # Attack 1 - Projectile Art
 unsf string = "TRIGSTR_7082"            # Name - Editor Suffix
 ubpx int = 3                            # Button Position (X)
+uhot string = "R" @new                  # Hotkey
 
 [z004 : zcso]
 umdl string = "units\\creeps\\DarkTroll\\DarkTroll.mdl" # Model File
@@ -6441,12 +6190,12 @@ ussi string = "ReplaceableTextures\\CommandButtons\\BTNWitchDoctor.blp" # Icon -
 uico string = "ReplaceableTextures\\CommandButtons\\BTNWitchDoctor.blp" # Icon - Game Interface
 uabs string = "AInv"                    # Normal Skin
 upru int = 1
-uhot string = "TRIGSTR_5780"            # Hotkey
 umdl string = "WitchDoctor.mdl"         # Model File
 ua1m string = "Abilities\\Weapons\\WitchDoctorMissile\\WitchDoctorMissile.mdl" # Attack 1 - Projectile Art
 usnd string = "WitchDoctor"             # Unit Sound Set
 unsf string = "TRIGSTR_7316"            # Name - Editor Suffix
 ubpx int = 3                            # Button Position (X)
+uhot string = "R" @new                  # Hotkey
 
 [n06E : nfac]
 umdl string = "buildings\\undead\\BoneYard\\BoneYard.mdl" # Model File
@@ -6558,17 +6307,17 @@ uawt string = "TRIGSTR_17181"
 utip string = "TRIGSTR_17182"           # Tooltip - Basic
 utub string = "TRIGSTR_7696"            # Tooltip - Extended
 utpr string = "TRIGSTR_17189"
-uhot string = "TRIGSTR_609"             # Hotkey
 upro string = "TRIGSTR_17197"
 upru int = 1
 ushh real = 80                          # Shadow Image - Height
 ushw real = 80                          # Shadow Image - Width
 ushx real = 15                          # Shadow Image - Center X
 ushy real = 15                          # Shadow Image - Center Y
-ubpy int = 0                            # Button Position (Y)
 uhas string = ""                        # Hero Skin
 uaap string = ""                        # Required Animation Names - Attachments
+ubpy int = 0                            # Button Position (Y)
 ubpx int = 2                            # Button Position (X)
+uhot string = "E" @new                  # Hotkey
 
 [h05S : hfoo]
 utub string = "TRIGSTR_15214" @base     # Tooltip - Extended
@@ -6618,19 +6367,6 @@ uclg int = 125                          # Tinting Color 2 (Green)
 uclb int = 100                          # Tinting Color 3 (Blue)
 ussc real = 2.7                         # Selection Scale
 
-[h05V : hfoo]
-unam string = "TRIGSTR_15862"           # Name
-umdl string = "DummyCaster.mdl"         # Model File
-ushu string = ""                        # Shadow Image (Unit)
-
-[h05W : hfoo]
-unam string = "TRIGSTR_15863"           # Name
-umdl string = "Abilities\\Weapons\\FrostWyrmMissile\\FrostWyrmMissile.mdl" # Model File
-ushu string = ""                        # Shadow Image (Unit)
-uerd real = 0                           # Elevation - Sample Radius
-umxp real = 0                           # Maximum Pitch Angle (degrees)
-umxr real = 0                           # Maximum Roll Angle (degrees)
-
 [h055 : hfoo]
 unam string = "TRIGSTR_13537"           # Name
 umdl string = "none.mdl"                # Model File
@@ -6676,11 +6412,8 @@ uclb int = 60                           # Tinting Color 3 (Blue)
 uclg int = 100                          # Tinting Color 2 (Green)
 
 [O01L : Otch]
-ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2583"            # Hotkey
 utip string = "TRIGSTR_2194"            # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNSeaGiant.blp" # Icon - Score Screen
-ubpx int = 1                            # Button Position (X)
 utub string = "TRIGSTR_6750"            # Tooltip - Extended
 upro string = "TRIGSTR_1208"
 upru int = 1
@@ -6698,6 +6431,9 @@ uawt string = "TRIGSTR_6662"
 utpr string = "TRIGSTR_6710"
 uble real = 0.2                         # Animation - Blend Time (seconds)
 usnd string = "NagaMyrmidon"            # Unit Sound Set
+ubpy int = 1                            # Button Position (Y)
+ubpx int = 1                            # Button Position (X)
+uhot string = "S" @new                  # Hotkey
 
 [h01J : hfoo]
 unam string = "TRIGSTR_1283"            # Name
@@ -6741,37 +6477,6 @@ uclb int = 150                          # Tinting Color 3 (Blue)
 unam string = "TRIGSTR_6304"            # Name
 uico string = "ReplaceableTextures\\CommandButtons\\BTNLobstrokkRed.blp" # Icon - Game Interface
 uclg int = 150                          # Tinting Color 2 (Green)
-
-[o00J : osp1]
-umdl string = "Units\\Creeps\\ForgottenOne\\ForgottenOneTent.mdl" # Model File
-uico string = "ReplaceableTextures\\CommandButtons\\BTNTentacle.blp" # Icon - Game Interface
-upor string = "Units\\Creeps\\ForgottenOne\\ForgottenOneTent.mdl" # Portrait Model File
-unam string = "TRIGSTR_2996"            # Name
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNTentacle.blp" # Icon - Score Screen
-ua1m string = "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl" # Attack 1 - Projectile Art
-usca real = 1.5                         # Scaling Value
-unsf string = "TRIGSTR_17718"           # Name - Editor Suffix
-ussc real = 2                           # Selection Scale
-uclr int = 150                          # Tinting Color 1 (Red)
-uclg int = 200                          # Tinting Color 2 (Green)
-ua2m string = "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl" # Attack 2 - Projectile Art
-uma2 unreal = 0.15                      # Attack 2 - Projectile Arc
-
-[o017 : osp1]
-umdl string = "Units\\Creeps\\ForgottenOne\\ForgottenOneTent.mdl" # Model File
-uico string = "ReplaceableTextures\\CommandButtons\\BTNTentacle.blp" # Icon - Game Interface
-upor string = "Units\\Creeps\\ForgottenOne\\ForgottenOneTent.mdl" # Portrait Model File
-unam string = "TRIGSTR_11660"           # Name
-ussi string = "ReplaceableTextures\\CommandButtons\\BTNTentacle.blp" # Icon - Score Screen
-ua1m string = "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl" # Attack 1 - Projectile Art
-usca real = 1.7                         # Scaling Value
-unsf string = "TRIGSTR_13081"           # Name - Editor Suffix
-ussc real = 2                           # Selection Scale
-uclb int = 100                          # Tinting Color 3 (Blue)
-uclg int = 100                          # Tinting Color 2 (Green)
-uclr int = 100                          # Tinting Color 1 (Red)
-ua2m string = "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl" # Attack 2 - Projectile Art
-uma2 unreal = 0.15                      # Attack 2 - Projectile Arc
 
 [o018 : osp1]
 umdl string = "Units\\Creeps\\ForgottenOne\\ForgottenOneTent.mdl" # Model File
@@ -6894,7 +6599,6 @@ uma2 unreal = 0.1                       # Attack 2 - Projectile Arc
 unsf string = "TRIGSTR_7214"            # Name - Editor Suffix
 
 [N00H : Nbrn]
-uhot string = "TRIGSTR_883"             # Hotkey
 utip string = "TRIGSTR_588"             # Tooltip - Basic
 ussi string = "ReplaceableTextures\\CommandButtons\\BTNSylvanasWindrunner.blp" # Icon - Score Screen
 uhas string = ""                        # Hero Skin
@@ -6909,6 +6613,7 @@ unam string = "TRIGSTR_13469"           # Name
 uawt string = "TRIGSTR_1073"
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSylvanasWindrunner.blp" # Icon - Game Interface
 ubpy int = 0                            # Button Position (Y)
+uhot string = "W" @new                  # Hotkey
 
 [h01V : hphx]
 usca real = 1.8                         # Scaling Value
@@ -7424,6 +7129,7 @@ upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model 
 uclr int = 125                          # Tinting Color 1 (Red)
 uclg int = 125                          # Tinting Color 2 (Green)
 uclb int = 125                          # Tinting Color 3 (Blue)
+
 [nTDP : ntav]
 uubs string = ""
 ussc real = 2.5                         # Selection Scale
@@ -7431,6 +7137,7 @@ ushb string = ""                        # Shadow Texture (Building)
 uabs string = ""                        # Normal Skin
 umdl string = "buildings\\other\\PowerGenerator\\PowerGenerator.mdl" # Model File
 usca real = 0.6                         # Scaling Value
+
 [nTDC : ntav]
 uubs string = ""
 ussc real = 2.5                         # Selection Scale
@@ -7438,4 +7145,3 @@ ushb string = ""                        # Shadow Texture (Building)
 uabs string = ""                        # Normal Skin
 umdl string = "buildings\\other\\PowerGenerator\\PowerGenerator.mdl" # Model File
 usca real = 0.6                         # Scaling Value
-

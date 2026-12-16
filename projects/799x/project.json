@@ -8,7 +8,7 @@
     "credits": "Authors: |cffffff00{author}|r|nContributors: |cffffff00{contributors}|r"
   },
   "start_map": {
-    "name": "Reforged_Footmen_Frenzy_v7.9.9W-rc6"
+    "name": "Reforged_Footmen_Frenzy_v7.9.9W-rc6.w3x"
   },
   "settings": {
     "pooling": {
@@ -23,6 +23,9 @@
     "debug": {
       "vote_players": 4,
       "vote_window_s": 60
+    },
+    "taverns": {
+      "per_player": false
     }
   }
 }
