@@ -934,8 +934,8 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNOrbOfDeath.blp" # Interfa
 unam string = "TRIGSTR_6121"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_17708"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +600 health, +450 mana, +80 movement speed.|n|nRequires: RJE's Amulet of Power, Periapt of Vitality, Pendant of Mana.|nRecipe: 300 gold. Total acquisition cost: 1100 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +600 health, +450 mana, +80 movement speed.|n|nRequires: RJE's Amulet of Power, Periapt of Vitality, Pendant of Mana.|nRecipe: 300 gold. Total acquisition cost: 1100 gold (starting amulet is free when required)." # Description
+utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +600 health, +450 mana, +80 movement speed.|n|nRequires: miRaculix' Amulet of Power, Periapt of Vitality, Pendant of Mana.|nRecipe: 300 gold. Total acquisition cost: 1100 gold (starting amulet is free when required)." # Tooltip - Extended
+ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +600 health, +450 mana, +80 movement speed.|n|nRequires: miRaculix' Amulet of Power, Periapt of Vitality, Pendant of Mana.|nRecipe: 300 gold. Total acquisition cost: 1100 gold (starting amulet is free when required)." # Description
 ubpy int = 2                            # Button Position (Y)
 uhot string = "TRIGSTR_1363"            # Hotkey
 ubpx int = 1                            # Button Position (X)
@@ -1296,8 +1296,8 @@ ubpx int = 2 @base                      # Button Position (X)
 uhot string = "TRIGSTR_1590" @base      # Hotkey
 unam string = "TRIGSTR_13305"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNSentryAmuletTier3.blp" # Interface Icon
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +250 health, +200 mana, +80 movement speed. Reveals nearby invisible enemies in an 800 radius for 15 seconds; 20-second cooldown, no mana cost. No mana-regeneration bonus.|n|nRequires: RJE's Amulet of Power, Sobi Mask.|nRecipe: 100 gold. Total acquisition cost: 200 gold (starting amulet is free when required)." # Description
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +250 health, +200 mana, +80 movement speed. Reveals nearby invisible enemies in an 800 radius for 15 seconds; 20-second cooldown, no mana cost. No mana-regeneration bonus.|n|nRequires: RJE's Amulet of Power, Sobi Mask.|nRecipe: 100 gold. Total acquisition cost: 200 gold (starting amulet is free when required)." # Tooltip - Extended
+ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +250 health, +200 mana, +80 movement speed. Reveals nearby invisible enemies in an 800 radius for 15 seconds; 20-second cooldown, no mana cost. No mana-regeneration bonus.|n|nRequires: miRaculix' Amulet of Power, Sobi Mask.|nRecipe: 100 gold. Total acquisition cost: 200 gold (starting amulet is free when required)." # Description
+utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +250 health, +200 mana, +80 movement speed. Reveals nearby invisible enemies in an 800 radius for 15 seconds; 20-second cooldown, no mana cost. No mana-regeneration bonus.|n|nRequires: miRaculix' Amulet of Power, Sobi Mask.|nRecipe: 100 gold. Total acquisition cost: 200 gold (starting amulet is free when required)." # Tooltip - Extended
 utip string = "TRIGSTR_15701"           # Tooltip - Basic
 
 [I030 : frgd]
@@ -1308,18 +1308,18 @@ unam string = "TRIGSTR_12740"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNAmulet.blp" # Interface Icon
 
 [I02O : frgd]
-utub string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +200 mana, +80 movement speed. Rejuvenation restores 500 health and 50 mana over 10 seconds; 600 cast range, 40-second cooldown, no mana cost.|n|nRequires: RJE's Amulet of Power, Sobi Mask, Ring of regeneration.|nRecipe: 100 gold. Total acquisition cost: 300 gold (starting amulet is free when required)." # Tooltip - Extended
+utub string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +200 mana, +80 movement speed. Rejuvenation restores 500 health and 50 mana over 10 seconds; 600 cast range, 40-second cooldown, no mana cost.|n|nRequires: miRaculix' Amulet of Power, Sobi Mask, Ring of regeneration.|nRecipe: 100 gold. Total acquisition cost: 300 gold (starting amulet is free when required)." # Tooltip - Extended
 utip string = "TRIGSTR_16267"           # Tooltip - Basic
-ides string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +200 mana, +80 movement speed. Rejuvenation restores 500 health and 50 mana over 10 seconds; 600 cast range, 40-second cooldown, no mana cost.|n|nRequires: RJE's Amulet of Power, Sobi Mask, Ring of regeneration.|nRecipe: 100 gold. Total acquisition cost: 300 gold (starting amulet is free when required)." # Description
+ides string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +200 mana, +80 movement speed. Rejuvenation restores 500 health and 50 mana over 10 seconds; 600 cast range, 40-second cooldown, no mana cost.|n|nRequires: miRaculix' Amulet of Power, Sobi Mask, Ring of regeneration.|nRecipe: 100 gold. Total acquisition cost: 300 gold (starting amulet is free when required)." # Description
 unam string = "TRIGSTR_13211"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNAmulet.blp" # Interface Icon
 uhot string = "TRIGSTR_1561"            # Hotkey
 ubpx int = 1                            # Button Position (X)
 
 [I02W : frgd]
-utub string = "|cffffcc00Grants:|r\n+250 HP\n+200 Mana\nIncreased Movement speed\nItem carrier receives a Spell Shield (60s cooldown)\n\n|cffffcc00Requires:|r\nRJE's Amulet\nAmulet of Spell Shield\n|cffffcc00Recipe:|r |cff80dfff350 gold|r|n|cffffcc00Total acquisition cost:|r |cff80dfff1050 gold|r" # Tooltip - Extended
+utub string = "|cffffcc00Grants:|r\n+250 HP\n+200 Mana\nIncreased Movement speed\nItem carrier receives a Spell Shield (60s cooldown)\n\n|cffffcc00Requires:|r\nmiRaculix's Amulet\nAmulet of Spell Shield\n|cffffcc00Recipe:|r |cff80dfff350 gold|r|n|cffffcc00Total acquisition cost:|r |cff80dfff1050 gold|r" # Tooltip - Extended
 utip string = "TRIGSTR_16268"           # Tooltip - Basic
-ides string = "|cffffcc00Grants:|r\n+250 HP\n+200 Mana\nIncreased Movement speed\nItem carrier receives a Spell Shield (60s cooldown)\n\n|cffffcc00Requires:|r\nRJE's Amulet\nAmulet of Spell Shield\n|cffffcc00Recipe:|r |cff80dfff350 gold|r|n|cffffcc00Total acquisition cost:|r |cff80dfff1050 gold|r" # Description
+ides string = "|cffffcc00Grants:|r\n+250 HP\n+200 Mana\nIncreased Movement speed\nItem carrier receives a Spell Shield (60s cooldown)\n\n|cffffcc00Requires:|r\nmiRaculix's Amulet\nAmulet of Spell Shield\n|cffffcc00Recipe:|r |cff80dfff350 gold|r|n|cffffcc00Total acquisition cost:|r |cff80dfff1050 gold|r" # Description
 unam string = "TRIGSTR_13220"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNElemental Shield.blp" # Interface Icon
 ubpx int = 2                            # Button Position (X)
@@ -1365,9 +1365,9 @@ unam string = "TRIGSTR_15797"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNMoonAmulet.blp" # Interface Icon
 
 [I03Z : frgd]
-utub string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +300 mana, +4 armor, +80 movement speed. Speed Scroll grants maximum movement speed to friendly units within 1000 for 35 seconds; 35-second cooldown, no mana cost.|n|nRequires: RJE's Amulet of Power, Medaillon of Glim.|nRecipe: 350 gold. Total acquisition cost: 500 gold (starting amulet is free when required)." # Tooltip - Extended
+utub string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +300 mana, +4 armor, +80 movement speed. Speed Scroll grants maximum movement speed to friendly units within 1000 for 35 seconds; 35-second cooldown, no mana cost.|n|nRequires: miRaculix' Amulet of Power, Medaillon of Glim.|nRecipe: 350 gold. Total acquisition cost: 500 gold (starting amulet is free when required)." # Tooltip - Extended
 utip string = "TRIGSTR_15870"           # Tooltip - Basic
-ides string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +300 mana, +4 armor, +80 movement speed. Speed Scroll grants maximum movement speed to friendly units within 1000 for 35 seconds; 35-second cooldown, no mana cost.|n|nRequires: RJE's Amulet of Power, Medaillon of Glim.|nRecipe: 350 gold. Total acquisition cost: 500 gold (starting amulet is free when required)." # Description
+ides string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +300 mana, +4 armor, +80 movement speed. Speed Scroll grants maximum movement speed to friendly units within 1000 for 35 seconds; 35-second cooldown, no mana cost.|n|nRequires: miRaculix' Amulet of Power, Medaillon of Glim.|nRecipe: 350 gold. Total acquisition cost: 500 gold (starting amulet is free when required)." # Description
 unam string = "TRIGSTR_16151"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNMoonAmulet.blp" # Interface Icon
 uhot string = "TRIGSTR_1456"            # Hotkey
