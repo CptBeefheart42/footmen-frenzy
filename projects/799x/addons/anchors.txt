@@ -107,3 +107,8 @@ anchor call RemoveUnit(orb3)
 replace call IssueImmediateOrder(orb3, "stop")
 insert call ShowUnit(orb3, false)
 insert call UnitApplyTimedLife(orb3, 'BTLF', RMaxBJ(BlzGetAbilityRealLevelField(BlzGetUnitAbility(orb2, 'A064'), ABILITY_RLF_DURATION_NORMAL, lvl - 1), BlzGetAbilityRealLevelField(BlzGetUnitAbility(orb2, 'A064'), ABILITY_RLF_DURATION_HERO, lvl - 1)) + 1.00)
+
+# The Stats timer may create the panel after the Hotkeys timer has run.
+function DPS_Create
+anchor call BlzFrameSetLevel(DPS_Panel, 19)
+insert call DPS_AttachHotkeys()
