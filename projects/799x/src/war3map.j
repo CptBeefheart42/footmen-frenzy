@@ -24841,7 +24841,7 @@ endfunction
 // Whether a random draw may give team `team` hero `id`: a hero the team may pick, and outside Single Draft's pools
 // one nobody has yet.
 function HeroPick_Drawable takes integer team, integer id returns boolean
-    return HeroPick_Available(team, id) and (HeroPick_PoolRules() or not HeroPick_InUse(id))
+    return HeroPick_Available(team, id) and ((HeroPick_PoolRules() and udg_mode_mirror) or not HeroPick_InUse(id))
 endfunction
 
 // A random hero for team `team`, each drawable one equally likely; 0 when none is left.

@@ -30,7 +30,7 @@ A third, small part (`PickRecord_*`) writes every team's pool and picks into the
 | Single Draft: a team picks only from its own pool, each hero once per team. All Pick and All Random: any hero in play. | `HeroPick_HeroRefusal` |
 | At most one Support hero (category 5), one Transmute hero (category 11) and one Carry hero (categories 12-18) per team, on every path: own pick, Random Hero, ally pick, All Pick, All Random, computers. Only registered heroes (`udg_herO`) count; a debug-mode extra hero is checked against them like any pick but does not count itself. The admin's `-hero` gives the hero it names without the rules. | `HeroPick_HeroRefusal`, `HeroPick_KindOf`, `HeroPick_KindLimit` |
 | Random Hero is part of Public games only, not of Pro or Private games. Its taverns do not stock it there. | `FF_IsPublicGame`, `HeroPick_RandomRefusal` |
-| Random Hero draws from the team's pool (Single Draft) and only a hero the team may still take. A team shares 3 Random Hero uses. A Random Hero that finds nothing left is refused and keeps the use. | `HeroPick_Draw`, `HeroPick_RandomRefusal` |
+| Random Hero draws from the team's pool (Single Draft) and only a hero the team may still take. It skips heroes held by another team except in Mirror. A team shares 3 Random Hero uses. A Random Hero that finds nothing left is refused and keeps the use. | `HeroPick_Draw`, `HeroPick_RandomRefusal` |
 | Food and the hero limit never stop a tavern click. A hero costs 5 food, every player has 10 (room for one more click) and no hero limit, so every refusal comes from the core, with its reason. | `HeroPick_FOOD_CAP`, the map's player setup |
 
 Every picked hero goes through `HeroPick_Register`, whoever picked it and however: own pick, Random Hero, ally pick,
