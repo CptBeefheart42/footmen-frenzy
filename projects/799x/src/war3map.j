@@ -53934,22 +53934,26 @@ function Trig_Kill_units_of_inactive_player_Func001Func001C takes nothing return
 endfunction
 
 function Trig_Kill_units_of_inactive_player_Actions takes nothing returns nothing
+    local integer pn = 1
+    local group owned
     set SafeRemoval_GraceTicks=SafeRemoval_GraceTicks + 1
     if SafeRemoval_GraceTicks < 20 then
         return
     endif
-    set udg_X=1
+    // Disarm before death callbacks. A fresh elimination can safely arm another pass.
+    call DisableTrigger(gg_trg_Kill_units_of_inactive_player)
     loop
-        exitwhen udg_X > 12
-        if ( Trig_Kill_units_of_inactive_player_Func001Func001C() ) then
-            // Uncle: Some units shouldn't get removed:
-            set udg_unitgroup_kill=GetUnitsOfPlayerMatching(ConvertedPlayer(udg_X), Condition(function Trig_Kill_units_of_inactive_player_Func001Func001Func002002002))
-            call ForGroupBJ(udg_unitgroup_kill, function Trig_Kill_units_of_inactive_player_Func001Func001Func003002)
-            call DestroyGroup(udg_unitgroup_kill)
-        else
+        exitwhen pn > 12
+        // The old predicate reads udg_X. Keep the loop cursor local across unit death callbacks.
+        set udg_X = pn
+        if Trig_Kill_units_of_inactive_player_Func001Func001C() then
+            set owned = GetUnitsOfPlayerMatching(ConvertedPlayer(pn), Condition(function Trig_Kill_units_of_inactive_player_Func001Func001Func002002002))
+            call ForGroupBJ(owned, function Trig_Kill_units_of_inactive_player_Func001Func001Func003002)
+            call DestroyGroup(owned)
         endif
-        set udg_X=udg_X + 1
+        set pn = pn + 1
     endloop
+    set owned = null
 endfunction
 
 function InitTrig_Kill_units_of_inactive_player takes nothing returns nothing
