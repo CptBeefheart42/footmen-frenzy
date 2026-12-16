@@ -24845,7 +24845,7 @@ function HeroPick_Drawable takes integer team, integer id returns boolean
 endfunction
 
 // A random hero for team `team`, each drawable one equally likely; 0 when none is left.
-function HeroPick_Draw takes integer team returns integer
+function HeroPick_DrawExcept takes integer team, integer exceptId returns integer
     local integer i = 1
     local integer count = 0
     local integer pick = 0
@@ -24853,7 +24853,7 @@ function HeroPick_Draw takes integer team returns integer
     loop
         exitwhen i > HeroPick_CandidateCount(team)
         set id = HeroPick_Candidate(team, i)
-        if HeroPick_Drawable(team, id) then
+        if id != exceptId and HeroPick_Drawable(team, id) then
             set count = count + 1
             if GetRandomInt(1, count) == 1 then
                 set pick = id
@@ -24862,6 +24862,22 @@ function HeroPick_Draw takes integer team returns integer
         set i = i + 1
     endloop
     return pick
+endfunction
+
+function HeroPick_Draw takes integer team returns integer
+    return HeroPick_DrawExcept(team, 0)
+endfunction
+
+// No game events run during this synchronous draw. Omit the outgoing seat from the team's role count
+// while keeping its hero alive until we have a legal replacement.
+function HeroPick_DrawReplacement takes integer pn returns integer
+    local unit old = udg_herO[pn]
+    local integer id
+    set udg_herO[pn] = null
+    set id = HeroPick_DrawExcept(HeroPick_TeamOf(pn), GetUnitTypeId(old))
+    set udg_herO[pn] = old
+    set old = null
+    return id
 endfunction
 
 // Whether a random draw has anything left to give team `team`.
@@ -31363,15 +31379,23 @@ function Trig_repick_command_Func002Func006Func002Func001C takes nothing returns
 endfunction
 
 function Trig_repick_command_Func002Func006Func002A takes nothing returns nothing
+    local integer replacement = 0
     if ( Trig_repick_command_Func002Func006Func002Func001C() ) then
+        if Trig_repick_command_Func002Func006Func002Func001Func012C() then
+            set replacement = HeroPick_DrawReplacement(udg_temp_playernumber)
+            if replacement == 0 then
+                call DisplayTextToPlayer(udg_temp_player, 0, 0, "No other eligible hero. You keep your hero and repick.")
+                return
+            endif
+        endif
         set udg_tp_kill[udg_temp_playernumber]=false
         set udg_repicked[udg_temp_playernumber]=true
         set udg_herO[udg_temp_playernumber]=null
         call RemoveUnit(GetEnumUnit())
         call SetPlayerName(udg_temp_player, udg_orig_player_name[udg_temp_playernumber])
         // All Random: a repick is a new random hero.
-        if ( Trig_repick_command_Func002Func006Func002Func001Func012C() ) then
-            call HeroPick_Grant(udg_temp_playernumber, HeroPick_Draw(HeroPick_TeamOf(udg_temp_playernumber)))
+        if replacement != 0 then
+            call HeroPick_Grant(udg_temp_playernumber, replacement)
         endif
     else
         call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1692")
@@ -31402,15 +31426,23 @@ function Trig_repick_command_Func002Func006Func003Func001C takes nothing returns
 endfunction
 
 function Trig_repick_command_Func002Func006Func003A takes nothing returns nothing
+    local integer replacement = 0
     if ( Trig_repick_command_Func002Func006Func003Func001C() ) then
+        if Trig_repick_command_Func002Func006Func003Func001Func011C() then
+            set replacement = HeroPick_DrawReplacement(udg_temp_playernumber)
+            if replacement == 0 then
+                call DisplayTextToPlayer(udg_temp_player, 0, 0, "No other eligible hero. You keep your hero and repick.")
+                return
+            endif
+        endif
         set udg_tp_kill[udg_temp_playernumber]=false
         set udg_repicked[udg_temp_playernumber]=true
         set udg_herO[udg_temp_playernumber]=null
         call RemoveUnit(GetEnumUnit())
         call SetPlayerName(udg_temp_player, udg_orig_player_name[udg_temp_playernumber])
         // All Random: a repick is a new random hero.
-        if ( Trig_repick_command_Func002Func006Func003Func001Func011C() ) then
-            call HeroPick_Grant(udg_temp_playernumber, HeroPick_Draw(HeroPick_TeamOf(udg_temp_playernumber)))
+        if replacement != 0 then
+            call HeroPick_Grant(udg_temp_playernumber, replacement)
         endif
     else
         call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1693")
