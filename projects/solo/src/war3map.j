@@ -16124,6 +16124,14 @@ function Trig_KOTH_Reset_Hill_Func017C takes nothing returns boolean
 endfunction
 
 function Trig_KOTH_Reset_Hill_Actions takes nothing returns nothing
+    // Every neutral rebuild ends the previous hold, including timer-driven tier changes.
+    // The team's force is shared. Drop the reference without clearing its members.
+    if udg_KOTH_Player == Player(PLAYER_NEUTRAL_PASSIVE) then
+        call PauseTimer(udg_KOTH_Income_Timer)
+        set udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number] = 0
+        set udg_KOTH_Team_Number = 0
+        set udg_KOTH_Team = null
+    endif
     // If the hill is still alive then remove it:
     if ( Trig_KOTH_Reset_Hill_Func002C() ) then
         call RemoveUnit(udg_KOTH_Hill)
