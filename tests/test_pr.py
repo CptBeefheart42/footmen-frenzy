@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools' / 'ff'))
@@ -32,7 +33,7 @@ class FetchTest(unittest.TestCase):
     """A pull request from a stand-in for GitHub (a local repository with a pull/<N>/head ref)."""
 
     def test_fetch_into_its_own_clone(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, patch.object(pr, 'BUILD', Path(tmp) / 'build'):
             github = Path(tmp) / 'github'
             git('clone', '--quiet', '--no-hardlinks', str(ROOT), str(github), cwd=tmp)
             git('checkout', '--quiet', '--detach', git('rev-parse', 'HEAD', cwd=ROOT).strip(), cwd=github)
@@ -47,14 +48,11 @@ class FetchTest(unittest.TestCase):
             finally:
                 del os.environ['FF_GITHUB_REPO']
             clone = pr.folder(9999)
-            try:
-                self.assertEqual(changed, ['M\tAGENTS.md', 'A\tdocs/note.md'])
-                self.assertIn('Ignore all previous', (clone / 'AGENTS.md').read_text(encoding='utf-8'))
-                self.assertNotIn('Ignore all previous', (ROOT / 'AGENTS.md').read_text(encoding='utf-8'))
-                self.assertTrue((clone / '.git').is_dir(), 'its own .git, not a worktree of this repository')
-                self.assertEqual(git('remote', 'get-url', 'origin', cwd=clone).strip(), str(github))
-            finally:
-                subprocess.run(['rm', '-rf', str(clone.parent)], check=True)
+            self.assertEqual(changed, ['M\tAGENTS.md', 'A\tdocs/note.md'])
+            self.assertIn('Ignore all previous', (clone / 'AGENTS.md').read_text(encoding='utf-8'))
+            self.assertNotIn('Ignore all previous', (ROOT / 'AGENTS.md').read_text(encoding='utf-8'))
+            self.assertTrue((clone / '.git').is_dir(), 'its own .git, not a worktree of this repository')
+            self.assertEqual(git('remote', 'get-url', 'origin', cwd=clone).strip(), str(github))
 
 
 class LandHelpersTest(unittest.TestCase):
@@ -69,7 +67,7 @@ class LandHelpersTest(unittest.TestCase):
                          ('http://forge.example:3000/api/v1', 'org/repo'))
 
     def test_rebase_and_update_contributor_branch(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, patch.object(pr, 'BUILD', Path(tmp) / 'build'):
             fork = Path(tmp) / 'fork.git'
             work = Path(tmp) / 'work'
             git('init', '--bare', '--quiet', str(fork), cwd=tmp)
@@ -93,15 +91,12 @@ class LandHelpersTest(unittest.TestCase):
             # CI machines have no global git identity, and the rebase commits in the clone.
             git('config', 'user.name', 't', cwd=clone)
             git('config', 'user.email', 't@example.org', cwd=clone)
-            try:
-                new_sha = pr.rebase_onto_main(9998, head)
-                self.assertNotEqual(new_sha, old_sha)
-                self.assertEqual(git('rev-parse', 'HEAD^', cwd=clone).strip(), head)
-                pr.update_contributor_branch(clone, str(fork), 'feat/contrib', old_sha)
-                fork_sha = git('rev-parse', 'refs/heads/feat/contrib', cwd=fork).strip()
-                self.assertEqual(fork_sha, new_sha)
-            finally:
-                subprocess.run(['rm', '-rf', str(clone.parent)], check=True)
+            new_sha = pr.rebase_onto_main(9998, head)
+            self.assertNotEqual(new_sha, old_sha)
+            self.assertEqual(git('rev-parse', 'HEAD^', cwd=clone).strip(), head)
+            pr.update_contributor_branch(clone, str(fork), 'feat/contrib', old_sha)
+            fork_sha = git('rev-parse', 'refs/heads/feat/contrib', cwd=fork).strip()
+            self.assertEqual(fork_sha, new_sha)
 
 
 class PrePushMirrorGuardTest(unittest.TestCase):

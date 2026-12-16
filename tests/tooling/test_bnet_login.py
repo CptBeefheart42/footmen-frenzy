@@ -2,6 +2,7 @@
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from tests.e2e import bnet_login
@@ -23,10 +24,24 @@ class EnvFileTest(unittest.TestCase):
         os.chmod(f, mode)
         return f
 
+    def private_file(self, f):
+        # The runner uses POSIX mode bits. Windows chmod changes only the read-only flag.
+        # Keep testing the real fail-closed behavior and model 0600 just for the parsing path.
+        if os.name != "nt":
+            return bnet_login.creds(f)
+        self.assertTrue(f.stat().st_mode & 0o077)
+        with self.assertRaisesRegex(SystemExit, "readable by others"):
+            bnet_login.creds(f)
+        mode = f.stat()
+        private = os.stat_result((mode.st_mode & ~0o077, *mode[1:]))
+        original = Path.stat
+        with patch.object(Path, "stat", lambda p, **kw: private if p == f else original(p, **kw)):
+            return bnet_login.creds(f)
+
     def test_creds_from_a_private_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = self.write(tmp, "FF_E2E_BNET_EMAIL=a@b.c\nFF_E2E_BNET_PASSWORD=x\n", 0o600)
-            self.assertEqual(bnet_login.creds(f), ("a@b.c", "x"))
+            self.assertEqual(self.private_file(f), ("a@b.c", "x"))
 
     def test_refuses_a_file_others_can_read(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -38,8 +53,8 @@ class EnvFileTest(unittest.TestCase):
     def test_refuses_missing_values(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = self.write(tmp, "FF_E2E_BNET_EMAIL=a@b.c\n", 0o600)
-            with self.assertRaises(SystemExit):
-                bnet_login.creds(f)
+            with self.assertRaisesRegex(SystemExit, "no credentials in"):
+                self.private_file(f)
 
 
 if __name__ == "__main__":
