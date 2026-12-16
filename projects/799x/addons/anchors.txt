@@ -3,8 +3,7 @@
 # inside the named `function`, and a `replace` line takes the anchor line's place. The anchor must match a whole
 # line (whitespace-trimmed) EXACTLY ONCE in that function, or the build fails: a new base map that changes one of
 # these triggers has to be looked at, not shipped with silent zeros.
-#   function <name>   starts the hooks for that function (anchors are scoped by function: BASE destroy and
-#                     player destroyed share identical lines)
+#   function <name>   starts the hooks for that function (anchors are scoped by function)
 #   after <line>      optional, before an anchor: a line found exactly once in the function; the anchor is then the
 #                     first match after it (for a line the function repeats, e.g. in both branches of an if)
 #   anchor <line>     the base script's line to hook
@@ -28,46 +27,8 @@ insert     set FF_st_inhOut[senderId] = FF_st_inhOut[senderId] + amount
 insert     set FF_st_inhIn[targetId] = FF_st_inhIn[targetId] + amount
 insert endif
 
-# BASE collect gold (A08D on a leaver's base): the leaver's gold split over the active allies (ForForce callback).
-function Trig_BASE_collect_gold_Func012Func003A
-anchor call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / udg_activeplayersinteam ), GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD)
-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber] / udg_activeplayersinteam
-insert set FF_st_inhIn[GetConvertedPlayerId(GetEnumPlayer())] = FF_st_inhIn[GetConvertedPlayerId(GetEnumPlayer())] + udg_leaving_gold[udg_temp_playernumber] / udg_activeplayersinteam
-
-# BASE destroy (A06W) and player destroyed (base died, team alive): half to each living trio ally, or all to the
-# one left. Same four lines in both functions.
-function Trig_BASE_destroy_Actions
-anchor call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber] / 2
-insert set FF_st_inhIn[udg_temp_playernumber_ally_1] = FF_st_inhIn[udg_temp_playernumber_ally_1] + udg_leaving_gold[udg_temp_playernumber] / 2
-anchor call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber] / 2
-insert set FF_st_inhIn[udg_temp_playernumber_ally_2] = FF_st_inhIn[udg_temp_playernumber_ally_2] + udg_leaving_gold[udg_temp_playernumber] / 2
-anchor call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber]
-insert set FF_st_inhIn[udg_temp_playernumber_ally_1] = FF_st_inhIn[udg_temp_playernumber_ally_1] + udg_leaving_gold[udg_temp_playernumber]
-anchor call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber]
-insert set FF_st_inhIn[udg_temp_playernumber_ally_2] = FF_st_inhIn[udg_temp_playernumber_ally_2] + udg_leaving_gold[udg_temp_playernumber]
-
-function Trig_player_destroyed_Actions
-anchor call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber] / 2
-insert set FF_st_inhIn[udg_temp_playernumber_ally_1] = FF_st_inhIn[udg_temp_playernumber_ally_1] + udg_leaving_gold[udg_temp_playernumber] / 2
-anchor call AdjustPlayerStateBJ(( udg_leaving_gold[udg_temp_playernumber] / 2 ), ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber] / 2
-insert set FF_st_inhIn[udg_temp_playernumber_ally_2] = FF_st_inhIn[udg_temp_playernumber_ally_2] + udg_leaving_gold[udg_temp_playernumber] / 2
-anchor call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_1), PLAYER_STATE_RESOURCE_GOLD)
-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber]
-insert set FF_st_inhIn[udg_temp_playernumber_ally_1] = FF_st_inhIn[udg_temp_playernumber_ally_1] + udg_leaving_gold[udg_temp_playernumber]
-anchor call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], ConvertedPlayer(udg_temp_playernumber_ally_2), PLAYER_STATE_RESOURCE_GOLD)
-insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber]
-insert set FF_st_inhIn[udg_temp_playernumber_ally_2] = FF_st_inhIn[udg_temp_playernumber_ally_2] + udg_leaving_gold[udg_temp_playernumber]
-
-# King of the Hill income (every 3s, ForForce over the hill team): each player's actual payout.
-function Trig_KOTH_Income_Func014A
-anchor call AdjustPlayerStateBJ(( udg_KOTH_Gold_To_Add + udg_KOTH_Gold_Division_To_Add ), GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD)
-insert set FF_st_kothGold[GetConvertedPlayerId(GetEnumPlayer())] = FF_st_kothGold[GetConvertedPlayerId(GetEnumPlayer())] + udg_KOTH_Gold_To_Add + udg_KOTH_Gold_Division_To_Add
+# 799X capture, income and leaver/death payouts record actual credits in TG_Hill and TG_Inherit.
+# The separate autopool route above still needs its hook.
 
 # Spell dummies live until their spell's damage is over. A dummy that is gone when a later tick kills leaves no
 # killer at all, so the game gives no kill, XP or gold. Each life = the spell's duration at the cast level + 1 s.

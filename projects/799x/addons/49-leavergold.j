@@ -10,7 +10,7 @@
 // to the players of such a team, for one leaver or two, and hides once every leaver's base is gone. It waits for
 // pooling to open, like -pool and F3 (FFR4_PoolingAllowed), so in a No-Pool game it never shows. No building changes
 // owner, so upgrades, spawns and elimination stay the leaver's own; gold sent to a leaver arrives as always. The
-// Destroyer's "destroy" (A06W) and "collect gold" (A08D) keep working. Gold moved here counts as inherited (inh_out /
+// Destroyer can always destroy a base (A06W). Collect Gold (A08D) follows the bar's pooling lock. Gold moved here counts as inherited (inh_out /
 // inh_in, 15-stats.j).
 //
 // In debug mode, -leaver (50-debug.j) marks a player as a leaver for this bar only (FF_LG_testLeaver), so the bar can
@@ -56,7 +56,7 @@ endfunction
 
 // A player of slot `pn` (1-12) who plays on: still in the game and at the keyboard.
 function FF_LG_IsReceiver takes integer pn returns boolean
-    return udg_player_active[pn] and not udg_leave_or_votekick[pn] and not FF_LG_testLeaver[pn] and GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING
+    return TG_Eligible(pn)
 endfunction
 
 // The team (1-4) of the local player, 0 for an observer.
@@ -76,37 +76,7 @@ endfunction
 // Moves the gold of leaver `leaver` to the active players of its team in equal shares; what does not divide stays.
 // Returns the gold moved.
 function FF_LG_Pay takes integer leaver returns integer
-    local player from = ConvertedPlayer(leaver)
-    local integer team = udg_teamnumber[leaver]
-    local integer gold = GetPlayerState(from, PLAYER_STATE_RESOURCE_GOLD)
-    local integer count = 0
-    local integer share
-    local integer pn = 1
-    loop
-        exitwhen pn > 12
-        if pn != leaver and udg_teamnumber[pn] == team and FF_LG_IsReceiver(pn) then
-            set count = count + 1
-        endif
-        set pn = pn + 1
-    endloop
-    if count == 0 or gold < count then
-        set from = null
-        return 0
-    endif
-    set share = gold / count
-    set pn = 1
-    loop
-        exitwhen pn > 12
-        if pn != leaver and udg_teamnumber[pn] == team and FF_LG_IsReceiver(pn) then
-            call AdjustPlayerStateBJ(share, ConvertedPlayer(pn), PLAYER_STATE_RESOURCE_GOLD)
-            set FF_st_inhIn[pn] = FF_st_inhIn[pn] + share
-        endif
-        set pn = pn + 1
-    endloop
-    call SetPlayerState(from, PLAYER_STATE_RESOURCE_GOLD, gold - share * count)
-    set FF_st_inhOut[leaver] = FF_st_inhOut[leaver] + share * count
-    set from = null
-    return share * count
+    return TG_Inherit(leaver, false, false)
 endfunction
 
 // Moves the gold of every leaver of team `team`. Returns the gold moved.
