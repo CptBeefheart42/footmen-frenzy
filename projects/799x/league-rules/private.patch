@@ -1,0 +1,896 @@
+diff --git a/projects/799x/project.json b/projects/799x/project.json
+index 4178b929ffaef10e8a1b7a12d88d2ce44f8bbc6e..bb5893093bc13be66875cb84687db02198ccdb6b 100644
+--- a/projects/799x/project.json
++++ b/projects/799x/project.json
+@@ -19,7 +19,7 @@
+     "pooling": {
+       "pub_open_s": 230,
+       "pub_voted_open_s": 230,
+-      "pro_open_s": 230,
++      "pro_open_s": 0,
+       "pair_limit": 0
+     },
+     "modes": {
+@@ -29,8 +29,8 @@
+       "per_player": false
+     },
+     "ui": {
+-      "hotkeys_panel": false,
+-      "stats_panel": false
++      "hotkeys_panel": true,
++      "stats_panel": true
+     },
+     "heroes": {
+       "guardian": false
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index d4b55a8292a955e0959c5bf571c3bb0df51694cb..003fc2a7332ae1e6d42e352c452256f0e57ccba4 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -2124,6 +2124,7 @@ button array FFVoteBtnC
+ integer array FFVoteStep
+ integer array FFVotePoolChoice
+ integer array FFVoteHeroChoice
++button array FFPrivateWaveButton
+ integer array FFVoteColoChoice
+ button udg_dlg_btn_colossal_off=null
+ integer udg_voting_mode= 0
+@@ -21398,10 +21399,14 @@ endfunction
+ 
+ function FFVote_ShowProColo takes integer pn returns nothing
+     call DialogClear(FFVoteDlg[pn])
+-    call DialogSetMessage(FFVoteDlg[pn], "Colossal Waves? (10s, tie = 10)")
+-    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "10 Waves (Default)", 0)
+-    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "5 Waves", 0)
+-    set FFVoteBtnC[pn]=null
++    call DialogSetMessage(FFVoteDlg[pn], "Private: Colossal waves (10s, tie = 10)")
++    set FFPrivateWaveButton[pn*11+0]=DialogAddButton(FFVoteDlg[pn], "0 Waves (Off)", 0)
++    set FFPrivateWaveButton[pn*11+1]=DialogAddButton(FFVoteDlg[pn], "1 Wave", 0)
++    set FFPrivateWaveButton[pn*11+2]=DialogAddButton(FFVoteDlg[pn], "2 Waves", 0)
++    set FFPrivateWaveButton[pn*11+3]=DialogAddButton(FFVoteDlg[pn], "3 Waves", 0)
++    set FFPrivateWaveButton[pn*11+4]=DialogAddButton(FFVoteDlg[pn], "4 Waves", 0)
++    set FFPrivateWaveButton[pn*11+5]=DialogAddButton(FFVoteDlg[pn], "5 Waves", 0)
++    set FFPrivateWaveButton[pn*11+10]=DialogAddButton(FFVoteDlg[pn], "10 Waves (Default)", 0)
+     call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
+ endfunction
+ 
+@@ -21422,8 +21427,10 @@ function FFVote_Finish takes nothing returns nothing
+     local integer sdVotes=0
+     local integer apVotes=0
+     local integer arVotes=0
+-    local integer votes5=0
+-    local integer votes10=0
++    local integer option=0
++    local integer count=0
++    local integer best=0
++    local integer winner=10
+     if kind == 0 then
+         return
+     endif
+@@ -21466,7 +21473,7 @@ function FFVote_Finish takes nothing returns nothing
+         else
+             set FFR4NoPool=noPoolVotes > poolVotes
+         endif
+-        set udg_colossal_max_wave=0
++        set udg_colossal_max_wave=10
+         set udg_game_mode_display[1]=" Pub Mode"
+         if FFR4NoPool then
+             set udg_wmd[10]="|cff00ffffNo Pool:|r |cff00ff00On|r"
+@@ -21487,24 +21494,39 @@ function FFVote_Finish takes nothing returns nothing
+         call ConditionalTriggerExecute(gg_trg_Start_game)
+         call OD_ApplyBonusTavernGate()
+     elseif kind == 2 then
++        // A missing ballot is -1. A vote for zero disables Colossals.
+         loop
+-            exitwhen i > 12
+-            if FFVoteColoChoice[i] == 5 then
+-                set votes5=votes5 + 1
+-            elseif FFVoteColoChoice[i] == 10 then
+-                set votes10=votes10 + 1
++            exitwhen option > 10
++            set count=0
++            set i=1
++            loop
++                exitwhen i > 12
++                if FFVoteColoChoice[i] == option then
++                    set count=count+1
++                endif
++                set i=i+1
++            endloop
++            if count > best then
++                set best=count
++                set winner=option
++            elseif count == best then
++                set winner=10
+             endif
+-            set i=i + 1
++            set option=option+1
+         endloop
+         set FFR4Pro=true
+         set FFR4NoPool=false
+-        if votes5 > votes10 then
+-            set udg_colossal_max_wave=5
++        set udg_colossal_max_wave=winner
++        set udg_colossal_on=winner > 0
++        set udg_game_mode_display[1]=" Private Mode"
++        if winner == 0 then
++            set udg_wmd[2]="|cff00ffffColossals:|r |cffff0000Off|r"
++            call DisplayTextToForce(udg_all_players, "|cff32cd32Private Mode: Colossals off.|r")
++        elseif winner == 1 then
++            call DisplayTextToForce(udg_all_players, "|cff32cd32Private Mode: 1 Colossal wave.|r")
+         else
+-            set udg_colossal_max_wave=10
++            call DisplayTextToForce(udg_all_players, "|cff32cd32Private Mode: " + I2S(winner) + " Colossal waves.|r")
+         endif
+-        set udg_game_mode_display[1]=" Pro Mode"
+-        call DisplayTextToForce(udg_all_players, "|cff32cd32Pro Mode: " + I2S(udg_colossal_max_wave) + " colossal waves (" + I2S(votes5) + " for 5, " + I2S(votes10) + " for 10).|r")
+         call EnableTrigger(gg_trg_Start_SD)
+         call ConditionalTriggerExecute(gg_trg_Start_SD)
+         call ConditionalTriggerExecute(gg_trg_Start_game)
+@@ -21569,10 +21591,20 @@ function FFVote_OnClick takes nothing returns nothing
+         endif
+     elseif FFVoteKind == 2 then
+         if FFVoteStep[pn] == 1 then
+-            if b == FFVoteBtnA[pn] then
+-                set FFVoteColoChoice[pn]=10
+-            elseif b == FFVoteBtnB[pn] then
++            if b == FFPrivateWaveButton[pn*11+0] then
++                set FFVoteColoChoice[pn]=0
++            elseif b == FFPrivateWaveButton[pn*11+1] then
++                set FFVoteColoChoice[pn]=1
++            elseif b == FFPrivateWaveButton[pn*11+2] then
++                set FFVoteColoChoice[pn]=2
++            elseif b == FFPrivateWaveButton[pn*11+3] then
++                set FFVoteColoChoice[pn]=3
++            elseif b == FFPrivateWaveButton[pn*11+4] then
++                set FFVoteColoChoice[pn]=4
++            elseif b == FFPrivateWaveButton[pn*11+5] then
+                 set FFVoteColoChoice[pn]=5
++            elseif b == FFPrivateWaveButton[pn*11+10] then
++                set FFVoteColoChoice[pn]=10
+             else
+                 set p=null
+                 set b=null
+@@ -21638,7 +21670,7 @@ function FFVote_Start takes integer kind returns nothing
+         set FFVoteStep[i]=0
+         set FFVotePoolChoice[i]=0
+         set FFVoteHeroChoice[i]=0
+-        set FFVoteColoChoice[i]=0
++        set FFVoteColoChoice[i]=-1
+         if FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+             set FFVoteStep[i]=1
+             if kind == 1 or kind == 3 then
+@@ -21680,7 +21712,7 @@ function FFMode_ShowCustomMenu takes nothing returns nothing
+     local integer pn=GetConvertedPlayerId(p)
+     call DialogClear(udg_dlg_mode[pn])
+     call DialogSetMessage(udg_dlg_mode[pn],"Choose Custom Game (10 seconds)")
+-    set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn],"Private / Tournament Mode",0)
++    set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn],"Tournament Mode",0)
+     set udg_dlg_btn_mode_02[pn]=null
+     if FF_CFG_MODES_4K then
+         set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn],"4k Mode",0)
+@@ -21848,8 +21880,8 @@ function Trig_MODE_GUI_show_Actions takes nothing returns nothing
+     call DialogClear(udg_dlg_mode[pn])
+     call DialogSetMessage(udg_dlg_mode[pn], "Choose Game Type (10 seconds)")
+     set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn], "Public", 0)
+-    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Pro", 0)
+-    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Private / Tournament", 0)
++    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Private", 0)
++    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Tournament", 0)
+     set udg_dlg_btn_mode_04[pn]=null
+     call DialogDisplay(p, udg_dlg_mode[pn], true)
+     call FFMode_BeginCountdown(1)
+@@ -21958,7 +21990,7 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
+     set udg_mode_overdrive=false
+     set udg_mode_promode=false
+     if FFR4Pro then
+-        set udg_game_mode_display[1]=" Pro Mode"
++        set udg_game_mode_display[1]=" Private Mode"
+     else
+         set udg_game_mode_display[1]=" Pub Mode"
+         if FFR4NoPool then
+@@ -21972,11 +22004,7 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
+     //   
+     // ENABLE DEFAULT PUB MODES & COLOSSAL
+     set udg_colossal_on=true
+-    if FFR4Pro then
+-        set udg_colossal_max_wave=10
+-    else
+-        set udg_colossal_max_wave=0
+-    endif
++    set udg_colossal_max_wave=10
+     //   
+     call EnableTrigger(gg_trg_Start_SD)
+     call ConditionalTriggerExecute(gg_trg_Start_SD)
+@@ -22045,7 +22073,7 @@ function Trig_MODE_set_inhouse_Actions takes nothing returns nothing
+     set udg_mode_pub=false
+     set udg_mode_overdrive=false
+     set udg_mode_koth=true
+-    set udg_game_mode_display[1]=" Private"
++    set udg_game_mode_display[1]=" Tournament"
+     set udg_game_mode_display[2]=" Host"
+     call EnableTrigger(gg_trg_MODE_new)
+     // Hero selection now uses the host dialog.
+@@ -23793,7 +23821,10 @@ function Trig_Start_game_Actions takes nothing returns nothing
+         else
+             set udg_t_trading=I2R(FF_CFG_POOLING_PUB_VOTED_OPEN_S)
+         endif
+-        if not FFPool_PubClosed() and not FFR4NoPool then
++        if FFR4Pro and udg_t_trading <= 0.00 then
++            // Open allied trading and scripted pooling in this same start event.
++            call TriggerExecute(gg_trg_turn_trading_ON)
++        elseif not FFPool_PubClosed() and not FFR4NoPool then
+             call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
+             call CreateTimerDialogBJ(udg_timer_trading, "Pooling unlock")
+             set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+@@ -23853,7 +23884,9 @@ function Trig_Start_game_Actions takes nothing returns nothing
+     else
+         call ForForce(GetPlayersAll(), function Trig_Start_game_Func035Func001A)
+     endif
+-    if FFMode4K then
++    if FFR4Pro then
++        set udg_startgold=140
++    elseif FFMode4K then
+         set udg_startgold=4000
+     endif
+     call ForForce(udg_all_players, function Trig_Start_game_Func036A)
+diff --git a/tests/simulation/modes.lua b/tests/simulation/modes.lua
+index eb5e6017ded43ef96d64b64fa748d9f4626bac36..080c87e4cf52ec8586464c14c3a671757b1620c8 100644
+--- a/tests/simulation/modes.lua
++++ b/tests/simulation/modes.lua
+@@ -73,7 +73,7 @@ end
+ 
+ --- Pro Vote: `slot` votes for `waves` (5 or 10) colossal waves.
+ function M.voteProColos(slot, waves)
+-    T.click(slot, waves == 5 and "5 Waves" or "10 Waves (Default)")
++    T.click(slot, waves == 0 and "0 Waves (Off)" or waves == 1 and "1 Wave" or waves == 10 and "10 Waves (Default)" or tostring(waves) .. " Waves")
+     T.advance(0)
+ end
+ 
+@@ -366,7 +366,7 @@ function M.checkStart(gold, startGold, check)
+     end)
+ end
+ 
+---- Checks of pooling-enabled Pub/Pro gold rules: -pool and the autopool stay locked for 230 s, then open between
++--- Checks of pooling-enabled Pub gold rules: -pool and the autopool stay locked for 230 s, then open between
+ --- allies, and PBI is inactive.
+ function M.checkPoolAfter230()
+     T.check("pooling-enabled: PBI is inactive", function()
+diff --git a/tests/simulation/scenarios/799x_afk_kick_pro.lua b/tests/simulation/scenarios/799x_afk_kick_pro.lua
+index 40cfcf8e060006fb9b10d0b55ecc841589ef553e..4c6329b2e2cc8faa5c66cbf2cb67e57af7c8eff2 100644
+--- a/tests/simulation/scenarios/799x_afk_kick_pro.lua
++++ b/tests/simulation/scenarios/799x_afk_kick_pro.lua
+@@ -1,10 +1,7 @@
+--- The AFK kick when there is no pooling timer to wait for (No-Pool Pub / Private): a player who has done nothing is
+--- removed 15 s after the mass began, as on Solo (afk_kick: Pro waits for the 230 s pool timer). Slot 2 never picks a
+--- hero and never does anything.
++-- Pro has no pooling delay. Slot 2 stays idle and is removed 15 seconds after the mass begins.
+ local M = require("modes")
+ M.boot()
+-M.pick("inhouse")
+-M.pickPrivateColos("off")
++M.startPro()
+ T.advance(5)
+ T.pickHero(1)
+ T.pickHero(4)
+diff --git a/tests/simulation/scenarios/799x_debug_leaver.lua b/tests/simulation/scenarios/799x_debug_leaver.lua
+index 2b7e74f433a46615051630f76820e1d888cd3eac..156b057fc15366dfa4831dbfc1b59d7c87bbda4b 100644
+--- a/tests/simulation/scenarios/799x_debug_leaver.lua
++++ b/tests/simulation/scenarios/799x_debug_leaver.lua
+@@ -16,15 +16,15 @@ T.check("-leaver does nothing without debug mode", function()
+     T.ok(not FF_LG_show[1], "no bar")
+ end)
+ 
+--- the debug vote is open for the first 60 s; the bar itself waits for pooling to open
++-- Pro pooling is already open when a debug leaver is marked.
+ T.chat(1, "-debug")
+ T.advance(1)
+ T.chat(1, "-leaver")
+ T.advance(2)
+-T.check("in debug mode -leaver marks the teammate; the bar waits for pooling", function()
++T.check("in debug mode -leaver marks the teammate; the bar is available immediately", function()
+     T.ok(FF_DBG_on, "debug mode on")
+     T.ok(FF_LG_testLeaver[2], "slot 2 marked")
+-    T.ok(not FF_LG_show[1], "no bar while pooling is locked")
++    T.ok(FF_LG_show[1], "Pro leaver bar available")
+ end)
+ 
+ M.untilPoolOpen()
+diff --git a/tests/simulation/scenarios/799x_host_bot_nopool.lua b/tests/simulation/scenarios/799x_host_bot_nopool.lua
+index 921ff1d7ef8bd7bea9fc63c1ab4118b46659948f..b5731d5c382ed6879d97f3cfae7e42c1121c8540 100644
+--- a/tests/simulation/scenarios/799x_host_bot_nopool.lua
++++ b/tests/simulation/scenarios/799x_host_bot_nopool.lua
+@@ -1,6 +1,6 @@
+ -- Bot-hosted 799X game where a 2-1 majority votes No Pool: skips the game-type menu, shows only the Pooling vote
+ -- (no Hero Mode vote), fast-tracks immediately once all active humans click, and starts Pub No-Pool SD with PBI
+--- active and endless colossals.
++-- active and ten colossal waves.
+ local M = require("modes")
+ local lobby = T.defaultLobby()
+ lobby[13] = { name = "CoralShark#113567", observer = true }
+@@ -22,10 +22,10 @@ T.check("early-finish: bot-hosted game starts immediately once all active humans
+     T.eq(M.starts(), 1, "started without waiting for 10 s timer")
+     T.ok(udg_mode_pub, "udg_mode_pub")
+     T.eq(udg_selected_mode, 3, "udg_selected_mode (SD)")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
+ end)
+ M.checkStart(gold, 100)
+ M.checkTaverns("SD")
+ M.checkNoPool()
+ T.flush()
+-M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = -1 })
++M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = 10 })
+diff --git a/tests/simulation/scenarios/799x_leaver_gold.lua b/tests/simulation/scenarios/799x_leaver_gold.lua
+index 390cfc270b9c088be15c5ae4102d66b30e547a68..9be88c944c668e117bc886be5ccbba56cb8c0a99 100644
+--- a/tests/simulation/scenarios/799x_leaver_gold.lua
++++ b/tests/simulation/scenarios/799x_leaver_gold.lua
+@@ -7,7 +7,7 @@ T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = {
+           [4] = { name = "Delta#4444" } }, 1)
+ T.boot()
+ T.advance(2)
+-M.startPro()
++M.startPub(true, "SD")
+ T.advance(10)
+ T.pickHeroes()
+ T.advance(5)
+diff --git a/tests/simulation/scenarios/799x_mode_afk.lua b/tests/simulation/scenarios/799x_mode_afk.lua
+index ed1c3e3e076de3cbd9e3cd909d4491fa5b2f9fae..110c7fd41abd1522f7e0081a9953f5d9cc991ab2 100644
+--- a/tests/simulation/scenarios/799x_mode_afk.lua
++++ b/tests/simulation/scenarios/799x_mode_afk.lua
+@@ -1,5 +1,5 @@
+ -- The host picks no game type: after 10 s the map starts a Pub Pooling-ON SD game by itself, with PBI inactive and
+--- endless colossals.
++-- ten colossal waves.
+ local M = require("modes")
+ M.boot()
+ T.check("no game before the AFK default", function() T.eq(M.starts(), 0, "game starts") end)
+@@ -10,10 +10,15 @@ local gold = T.gold(1)
+ T.check("the AFK default starts the game", function() T.ok(started, "game started by 12 s") end)
+ T.advance(2)
+ M.checkStart(gold, 100)
+-T.check("endless colossals in Pub", function()
++T.check("ten colossal waves in Pub", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals (0)")
+-    T.eq(Trig_colossal_spawn_Func028C(), true, "next wave always scheduled")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
++    local previous = udg_colossal_wave
++    for wave = 1, 10 do
++        udg_colossal_wave = wave
++        T.eq(Trig_colossal_spawn_Func028C(), wave < 10, "schedule next wave at " .. wave)
++    end
++    udg_colossal_wave = previous
+ end)
+ M.checkTaverns("SD")
+ M.checkPoolAfter230()
+diff --git a/tests/simulation/scenarios/799x_mode_pro.lua b/tests/simulation/scenarios/799x_mode_pro.lua
+index ed7929fca4b0389a096768750574144692c56f1d..bf0b16beb8ef9ec1c1eee58d80e9066c13a91cd4 100644
+--- a/tests/simulation/scenarios/799x_mode_pro.lua
++++ b/tests/simulation/scenarios/799x_mode_pro.lua
+@@ -1,8 +1,9 @@
+--- Pro, the host's second button: all-player vote between 5 and 10 colossal waves (tie / default = 10), Single Draft,
+--- start gold 100, and pooling enabled after pro_open_s (230 s) with threshold support.
++-- Private, the host's second button: tied votes for 5 and 10 waves (tie / default = 10), Single Draft,
++-- 140 starting gold and immediate allied pooling with reserve support.
+ local M = require("modes")
+ M.boot()
+ M.pick("pro")
++T.check("seven wave choices", function() T.eq(#T.buttons(1), 7, "options") end)
+ M.voteProColos(1, 5)
+ M.voteProColos(2, 10)
+ -- slot 4 doesn't vote -> 1-1 tie resolves to 10 waves after 10 s
+@@ -10,15 +11,27 @@ local started = M.untilStarted(12)
+ local gold = T.gold(1)
+ 
+ T.check("Pro vote resolves on timer", function() T.ok(started, "game started") end)
+-M.checkStart(gold, 100)
++M.checkStart(gold, 140)
++T.check("Pro opens immediately for every player", function()
++    for _, slot in ipairs(M.activeHumans()) do
++        T.eq(T.gold(slot), 140, "gold for slot " .. slot)
++    end
++    T.eq(PBI_Active(), false, "items are not bound by No Pool")
++    T.ok(FFR4_PoolingAllowed(), "scripted pooling is enabled at start")
++    T.eq(udg_t_trading, 0, "no delay")
++    T.eq(udg_timer_window_trading, nil, "no unlock countdown")
++end)
++M.checkTradingOpen(true, "Pro start")
++M.checkAlliesOnly(true, "Pro start")
++M.checkPoolDialog(true, "Pro start")
++M.checkAutopool("Pro start")
+ T.check("tied colossal vote defaults to 10 waves", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+     T.eq(udg_colossal_max_wave, 10, "10 colossal waves")
+ end)
+ M.checkNoRandomHero()
+ M.checkTaverns("SD")
+-M.checkPoolAfter230()
+-T.check("after 230 s: the autopool keeps back the threshold the player set", function()
++T.check("Pro: the autopool keeps back the threshold the player set", function()
+     M.keep150(1)
+     local left, moved = M.autopool(1, 2, 1000)
+     T.eq(left, 150, "gold kept by slot 1")
+diff --git a/tests/simulation/scenarios/799x_mode_pro_5colos.lua b/tests/simulation/scenarios/799x_mode_pro_5colos.lua
+index f5bebdf9a20966ba1d2667685737e01996868364..865c5a861aa33fe4262b9b1ae769c52da814ab78 100644
+--- a/tests/simulation/scenarios/799x_mode_pro_5colos.lua
++++ b/tests/simulation/scenarios/799x_mode_pro_5colos.lua
+@@ -10,7 +10,18 @@ local gold = T.gold(1)
+ T.check("early-finish: Pro starts immediately once all active humans voted", function()
+     T.eq(M.starts(), 1, "started without waiting for 10 s timer")
+ end)
+-M.checkStart(gold, 100)
++M.checkStart(gold, 140)
++T.check("Pro opens immediately for every player", function()
++    for _, slot in ipairs(M.activeHumans()) do
++        T.eq(T.gold(slot), 140, "gold for slot " .. slot)
++    end
++    T.eq(PBI_Active(), false, "items are not bound by No Pool")
++    T.ok(FFR4_PoolingAllowed(), "scripted pooling is enabled at start")
++    T.eq(udg_t_trading, 0, "no delay")
++    T.eq(udg_timer_window_trading, nil, "no unlock countdown")
++end)
++M.checkTradingOpen(true, "Pro start")
++M.checkAlliesOnly(true, "Pro start")
+ T.check("5 colossal waves selected by vote", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+     T.eq(udg_colossal_max_wave, 5, "5 colossal waves")
+diff --git a/tests/simulation/scenarios/799x_mode_pub.lua b/tests/simulation/scenarios/799x_mode_pub.lua
+index 7a2e6335654fa9df2a754458559ec6ce401cbe49..47d9e9cd1d072155442215fc8aee5e0277e40a8f 100644
+--- a/tests/simulation/scenarios/799x_mode_pub.lua
++++ b/tests/simulation/scenarios/799x_mode_pub.lua
+@@ -1,7 +1,7 @@
+ -- Public with tied/default votes: host picks Public, slot 1 votes Allow Pooling while slot 2 votes No Pool (1-1 tie ->
+ -- Pooling ON) and hero mode ties SD vs AP (tie -> SD); slot 4 doesn't vote so the 10 s timer resolves it. Verifies
+ -- per-player immediate progression (slot 1 gets Hero Mode dialog immediately after clicking Pooling, without waiting
+--- for slot 2 or slot 4), Pooling ON + PBI inactive, SD taverns, and endless colossals.
++-- for slot 2 or slot 4), Pooling ON + PBI inactive, SD taverns, and ten colossal waves.
+ local M = require("modes")
+ M.boot()
+ M.pick("pub")
+@@ -30,11 +30,11 @@ local started = M.untilStarted(12)
+ local gold = T.gold(1)
+ T.check("vote timer starts the game", function() T.ok(started, "game started") end)
+ M.checkStart(gold, 100)
+-T.check("endless colossals in Pub", function()
++T.check("ten colossal waves in Pub", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals (0)")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
+ end)
+ M.checkTaverns("SD")
+ M.checkPoolAfter230()
+ T.flush()
+-M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = -1 })
++M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = 10 })
+diff --git a/tests/simulation/scenarios/799x_mode_pub_pool.lua b/tests/simulation/scenarios/799x_mode_pub_pool.lua
+index 18ae2aaf8a2c4a63b60025acdf60847d0c9397d1..d8d8874019a8d4fa0b40d48e0d9a123ed75f6168 100644
+--- a/tests/simulation/scenarios/799x_mode_pub_pool.lua
++++ b/tests/simulation/scenarios/799x_mode_pub_pool.lua
+@@ -1,5 +1,5 @@
+ -- Public where No Pool wins the majority (2-1) and every active human finishes both votes: tests early-finish
+--- (starts immediately without waiting for the 10 s timer), No-Pool + PBI active, and endless colossals.
++-- (starts immediately without waiting for the 10 s timer), No-Pool + PBI active, and ten colossal waves.
+ local M = require("modes")
+ M.boot()
+ M.pick("pub")
+@@ -13,9 +13,9 @@ T.check("early-finish: game starts immediately once all active humans have voted
+     T.eq(M.starts(), 1, "started without waiting for 10 s timer")
+ end)
+ M.checkStart(gold, 100)
+-T.check("endless colossals in Pub", function()
++T.check("ten colossal waves in Pub", function()
+     T.eq(udg_colossal_on, true, "colossals on")
+-    T.eq(udg_colossal_max_wave, 0, "endless colossals (0)")
++    T.eq(udg_colossal_max_wave, 10, "ten colossal waves")
+ end)
+ M.checkTaverns("SD")
+ M.checkNoPool()
+diff --git a/tests/simulation/scenarios/799x_pool_fallen.lua b/tests/simulation/scenarios/799x_pool_fallen.lua
+index 2d490e5c2c5da2b404d4e13ebbad9a6898414ae1..f82e0cb0929c50e7f9537a14830d655150db5183 100644
+--- a/tests/simulation/scenarios/799x_pool_fallen.lua
++++ b/tests/simulation/scenarios/799x_pool_fallen.lua
+@@ -9,7 +9,7 @@ T.advance(2)
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++T.advance(225)  -- Play until enemy Footmen are present for the base kill.
+ 
+ T.chat(2, "-pool"); T.click(2, "Alpha")
+ T.chat(3, "-pool"); T.click(3, "Alpha")
+diff --git a/tests/simulation/scenarios/799x_pool_leaver.lua b/tests/simulation/scenarios/799x_pool_leaver.lua
+index 1e88896026abef39820d8cbc463899282b89cd02..1be6084f9f4961c95527e8f23b98badc81a6abc2 100644
+--- a/tests/simulation/scenarios/799x_pool_leaver.lua
++++ b/tests/simulation/scenarios/799x_pool_leaver.lua
+@@ -8,7 +8,7 @@ T.advance(2)
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++M.checkTradingOpen(true, "Pro after selection")
+ 
+ T.chat(1, "-pool"); T.click(1, "Bravo")
+ T.gold(1, 0); T.gold(2, 0)
+diff --git a/tests/simulation/scenarios/799x_pool_net.lua b/tests/simulation/scenarios/799x_pool_net.lua
+index cf23f9d4094bf90cd0d02723fdf168b749085af0..8173b144886f493aeb2056887589c049e8050453 100644
+--- a/tests/simulation/scenarios/799x_pool_net.lua
++++ b/tests/simulation/scenarios/799x_pool_net.lua
+@@ -9,11 +9,12 @@ T.advance(2)
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++M.checkTradingOpen(true, "Pro after selection")
+ 
+ T.chat(1, "-pool"); T.click(1, "Bravo")
+ T.chat(2, "-pool"); T.click(2, "Alpha")
+ T.gold(1, 1000); T.gold(2, 0); T.gold(3, 0)
++T.advance(22)  -- Allow at least ten two-second transfers before reading the next stats report.
+ T.flush()
+ 
+ local function net(slot)
+diff --git a/tests/simulation/scenarios/799x_private_0.lua b/tests/simulation/scenarios/799x_private_0.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..64414c40bfe5afe7bff10bd854a4f47eb009f673
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_0.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(0)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 0,"waves")
++    T.eq(udg_colossal_on, 0 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 0 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_1.lua b/tests/simulation/scenarios/799x_private_1.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..c9f71faf4c64c2a6d223dc5d7744a72cc4732942
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_1.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(1)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 1,"waves")
++    T.eq(udg_colossal_on, 1 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 1 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_10.lua b/tests/simulation/scenarios/799x_private_10.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..2877df4d2ec85c7e438808ffda87ddc411d8ecbc
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_10.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(10)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 10,"waves")
++    T.eq(udg_colossal_on, 10 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 10 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_11.lua b/tests/simulation/scenarios/799x_private_11.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..fa7f295d49744ad92b202dfcee57f7e082b2d24c
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_11.lua
+@@ -0,0 +1,18 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.pick("pro")
++M.voteProColos(1, 0)
++M.untilStarted(12)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 0,"waves")
++    T.eq(udg_colossal_on, 0 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 0 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_12.lua b/tests/simulation/scenarios/799x_private_12.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..061ace3b4d27671d612630411b78a47996cfd5d6
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_12.lua
+@@ -0,0 +1,17 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.pick("pro")
++M.untilStarted(12)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 10,"waves")
++    T.eq(udg_colossal_on, 10 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 10 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_2.lua b/tests/simulation/scenarios/799x_private_2.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..4bc740412dda918fd5814a1fa32800e0aa0bfb0c
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_2.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(2)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 2,"waves")
++    T.eq(udg_colossal_on, 2 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 2 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_3.lua b/tests/simulation/scenarios/799x_private_3.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff63cf018c9f3f99a0da666a8b592035c88ad1d6
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_3.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(3)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 3,"waves")
++    T.eq(udg_colossal_on, 3 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 3 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_4.lua b/tests/simulation/scenarios/799x_private_4.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..3cb08a099e49b8fccbbf93e9b5cce0a58136bd56
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_4.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(4)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 4,"waves")
++    T.eq(udg_colossal_on, 4 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 4 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_private_5.lua b/tests/simulation/scenarios/799x_private_5.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..1100d186f766c82d04ce83dcb1fb2746d52ca377
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_private_5.lua
+@@ -0,0 +1,16 @@
++local M = require("modes")
++M.boot()
++T.check("Public, Private, Tournament menu", function()
++    local btns = T.buttons(1)
++    T.eq(btns[2], "Private", "second")
++    T.eq(btns[3], "Tournament", "third")
++end)
++M.startPro(5)
++T.check("Private wave count and economy", function()
++    T.eq(M.starts(),1,"starts")
++    T.eq(udg_colossal_max_wave, 5,"waves")
++    T.eq(udg_colossal_on, 5 > 0,"on/off")
++    T.eq(TimerGetRemaining(udg_timer_colossal) > 0, 5 > 0,"timer")
++    T.eq(T.gold(1),140,"gold")
++    T.ok(FFR4_PoolingAllowed(),"pool")
++end)
+diff --git a/tests/simulation/scenarios/799x_pro_opening.lua b/tests/simulation/scenarios/799x_pro_opening.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..8b330d2e681ee4c7b9e27e0e2494f4cbb4f4a83d
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_pro_opening.lua
+@@ -0,0 +1,35 @@
++-- Run the first transfer immediately after the last vote, before the first income tick.
++local M = require("modes")
++local lobby = {}
++for slot = 1, 12 do
++    lobby[slot] = { name = "Player_" .. slot .. "#1111" }
++end
++M.boot(lobby)
++M.startPro(10)
++M.checkTradingOpen(true, "Pro, twelve players")
++M.checkAlliesOnly(true, "Pro, twelve players")
++T.check("all twelve Pro slots start with 140 gold and no trading timer", function()
++    T.eq(M.starts(), 1, "one start")
++    T.eq(#M.activeHumans(), 12, "twelve humans")
++    for slot = 1, 12 do
++        T.eq(T.gold(slot), 140, "starting gold, slot " .. slot)
++    end
++    T.eq(TimerGetRemaining(udg_timer_trading), 0, "no trading timer")
++    T.eq(udg_timer_window_trading, nil, "no pooling countdown")
++    T.ok(FFR4_PoolingAllowed(), "pooling available")
++end)
++T.check("F3 sends the original 140 to an ally immediately", function()
++    T.key(1, OSKEY_F3)
++    T.advance(0)
++    T.click(1, GetPlayerName(T.player(2)))
++    T.advance(0)
++    T.key(1, OSKEY_F3)
++    T.advance(0)
++    T.eq(T.gold(1), 0, "sender")
++    T.eq(T.gold(2), 280, "ally")
++    T.eq(T.gold(4), 140, "enemy")
++end)
++M.checkPoolDialog(true, "Pro, opening -pool")
++T.advance(231)
++M.checkTradingOpen(true, "past the former Pro delay")
++M.checkAlliesOnly(true, "past the former Pro delay")
+diff --git a/tests/simulation/scenarios/799x_pub_wave_limit.lua b/tests/simulation/scenarios/799x_pub_wave_limit.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..6b6a6e8e4707fd6b3e83cdd79906bc1e9e0d1127
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_pub_wave_limit.lua
+@@ -0,0 +1,24 @@
++-- Exercise the real spawn handler: wave nine schedules wave ten, wave ten ends the sequence.
++local M = require("modes")
++M.boot()
++M.startPub(true, "SD")
++T.check("Public schedules wave 10 and never schedules 11", function()
++    local real = StartTimerBJ
++    local scheduled = 0
++    StartTimerBJ = function(timer, periodic, delay)
++        if timer == udg_timer_colossal then
++            scheduled = scheduled + 1
++            return
++        end
++        return real(timer, periodic, delay)
++    end
++    udg_colossal_wave = 9
++    udg_colossal_wave_id = 4
++    Trig_colossal_spawn_Actions()
++    T.eq(udg_colossal_wave, 10, "next wave")
++    T.eq(scheduled, 1, "one more timer")
++    Trig_colossal_spawn_Actions()
++    T.eq(udg_colossal_wave, 10, "final wave")
++    T.eq(scheduled, 1, "no eleventh timer")
++    StartTimerBJ = real
++end)
+diff --git a/tests/simulation/scenarios/799x_trade.lua b/tests/simulation/scenarios/799x_trade.lua
+index 4cfe47ae434f55147479f51147cd3769c99f475f..6f74c74e3bc704072c558a217a2a8ad2392eda64 100644
+--- a/tests/simulation/scenarios/799x_trade.lua
++++ b/tests/simulation/scenarios/799x_trade.lua
+@@ -9,7 +9,7 @@ T.advance(2)
+ M.startPro()
+ T.advance(10)
+ T.pickHeroes()
+-T.advance(225)                                     -- Pro opens the pool 230 s after its start
++M.checkTradingOpen(true, "Pro after selection")
+ 
+ local CANCEL = "TRIGSTR_1684"                      -- the pool dialog's cancel button (map strings stay unresolved)
+ 
+diff --git a/tests/simulation/scenarios/afk_kick.lua b/tests/simulation/scenarios/afk_kick.lua
+index e5266b9b51e95878f1ee97abada49b8932fd8fa2..a4552eb9524d9f106202b79c72e5639747d9d06e 100644
+--- a/tests/simulation/scenarios/afk_kick.lua
++++ b/tests/simulation/scenarios/afk_kick.lua
+@@ -30,7 +30,7 @@ T.boot()
+ if T.map == "799x" then
+     local M = require("modes")
+     T.advance(2)
+-    M.pick("pro")
++    M.startPub(true, "SD")
+     M.untilStarted(12)
+     T.advance(5)
+ else
+diff --git a/tests/simulation/scenarios/host_bot.lua b/tests/simulation/scenarios/host_bot.lua
+index 12efa51b10a3008ae33578a475bcd30364310211..7d488b03963d651c84dd59765de2e9f0160bf220 100644
+--- a/tests/simulation/scenarios/host_bot.lua
++++ b/tests/simulation/scenarios/host_bot.lua
+@@ -1,6 +1,6 @@
+ -- A lobby hosted by one of our bots (the bot watches from observer slot 13): the human host never gets the
+ -- game-type dialog. On Solo the map starts Pub immediately; on 799X it opens the fast-track Pooling vote (10 s,
+--- tie/timeout = Pooling ON) and starts Pub SD with endless colossals.
++-- tie/timeout = Pooling ON) and starts Pub SD with ten colossal waves.
+ local lobby = T.defaultLobby()
+ local bot = T.map == "799x" and "CoralShark#113567" or "OhNaahs#1537"
+ lobby[13] = { name = bot, observer = true }
+@@ -32,7 +32,7 @@ T.check("the map picked Pub mode by itself", function()
+     if T.map == "799x" then
+         T.ok(not FFR4NoPool, "bot-hosted Pub defaults to Pooling ON on timeout/tie")
+         T.ok(not PBI_Active(), "PBI is inactive when Pooling is ON")
+-        T.eq(udg_colossal_max_wave, 0, "endless colossals in bot-hosted Pub")
++        T.eq(udg_colossal_max_wave, 10, "ten colossal waves in bot-hosted Pub")
+     end
+ end)
+ 
+diff --git a/tests/test_ff.py b/tests/test_ff.py
+index c0ee8968101d07292ed5f3f175ef24f77907e163..0703114a5a4f1aa313ac10bd6eaa3309d9efa0b3 100644
+--- a/tests/test_ff.py
++++ b/tests/test_ff.py
+@@ -100,7 +100,7 @@ class SettingsTest(unittest.TestCase):
+         text = build.settings_addon(projects()['799x'])
+         self.assertIn('constant integer FF_CFG_POOLING_PUB_OPEN_S = 230', text)
+         self.assertIn('constant integer FF_CFG_POOLING_PUB_VOTED_OPEN_S = 230', text)
+-        self.assertIn('constant integer FF_CFG_POOLING_PRO_OPEN_S = 230', text)
++        self.assertIn('constant integer FF_CFG_POOLING_PRO_OPEN_S = 0', text)
+         self.assertIn('constant boolean FF_CFG_MODES_4K = false', text)
+         self.assertTrue(text.splitlines()[1] == 'globals' and text.rstrip().endswith('endglobals'))
+ 
+diff --git a/tests/simulation/scenarios/799x_ui_panels_off.lua b/tests/simulation/scenarios/799x_ui_panels_off.lua
+index c6b2378fb68c21a4c8c018fb97114b2b4b531446..ddd00b8194215c86e2eb03effefc8c31f432d275 100644
+--- a/tests/simulation/scenarios/799x_ui_panels_off.lua
++++ b/tests/simulation/scenarios/799x_ui_panels_off.lua
+@@ -1,21 +1,14 @@
+--- The Hotkeys and Stats panels are off by default (project settings ui.hotkeys_panel and ui.stats_panel): the zoom
+--- slider stands, but neither the Hotkeys button nor the Stats button is created, and no stats are collected for them.
++-- In the League ruleset both panels are enabled. The separate click test checks their relationship.
+ local M = require("modes")
+ M.boot()
+ M.startPub(true, "SD")
+ M.untilStarted(12)
+ T.advance(5)
+-
+-T.check("no Hotkeys panel", function()
+-    T.eq(FF_CFG_UI_HOTKEYS_PANEL, false, "ui.hotkeys_panel is off")
+-    T.ok(zoom__slider ~= nil, "the zoom slider stands")
+-    T.eq(spellKeysToggle, nil, "no Hotkeys button")
+-    T.eq(spellKeysPanel, nil, "no Hotkeys panel")
++T.check("League Hotkeys and zoom controls are initialized", function()
++    T.ok(FF_CFG_UI_HOTKEYS_PANEL and zoom__slider ~= nil, "Hotkeys and zoom")
++    T.ok(spellKeysToggle ~= nil and spellKeysPanel ~= nil, "editor controls")
+ end)
+-
+-T.check("no Stats panel", function()
+-    T.eq(FF_CFG_UI_STATS_PANEL, false, "ui.stats_panel is off")
+-    T.eq(DPS_Timer, nil, "no Stats refresh")
+-    T.eq(DPS_Button, nil, "no Stats button")
+-    T.eq(DPS_Panel, nil, "no Stats panel")
++T.check("League Stats panel refreshes", function()
++    T.ok(FF_CFG_UI_STATS_PANEL and DPS_Timer ~= nil, "Stats enabled")
++    T.ok(DPS_Button ~= nil and DPS_Panel ~= nil, "Stats controls")
+ end)
