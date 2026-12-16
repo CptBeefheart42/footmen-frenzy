@@ -2874,6 +2874,44 @@ integer f__arg_this
     constant real Tavern_PLAYER_FRONT = 320.
     integer T66_ViewCount = 0
     fogmodifier array T66_Views
+//! shared ff-config/globals.j
+    framehandle zoom__slider = null
+    framehandle zoom__sliderLabel = null
+    framehandle zoom__lockButton = null
+    framehandle zoom__lockLabel = null
+    boolean array zoom__sliderLocked
+    boolean array LGOLD_active
+    integer array LGOLD_ticks
+    integer LGOLD_PERIOD_SECONDS = 20
+    real LGOLD_SHOW_SECONDS = 10.00
+    timer LGOLD_timer = null
+    integer SafeRemoval_GraceTicks = 0
+    boolean FFR4Pro = false
+    boolean FFR4NoPool = true
+    integer FFModeStage = 0
+    boolean FFMode4K = false
+    boolean FFModePrivateVote = false
+    timer FFModeMenuTimer = null
+    integer FFVoteKind = 0
+    timer FFVoteTimer = null
+    trigger FFVoteTrigger = null
+    dialog array FFVoteDlg
+    button array FFVoteBtnA
+    button array FFVoteBtnB
+    button array FFVoteBtnC
+    integer array FFVoteStep
+    integer array FFVotePoolChoice
+    integer array FFVoteHeroChoice
+    integer array FFVoteColoChoice
+    button udg_dlg_btn_colossal_off = null
+    dialog FFStartDialog = null
+    button FFStartSD = null
+    button FFStartAR = null
+    button FFStartAP = null
+    integer array FFP_PairSent
+    boolean array FFP_f3Only
+    boolean array FFP_dialogFromF3
+    integer HeroPick_DrawNot = 0
 endglobals
 
 
@@ -3465,12 +3503,230 @@ endfunction
             // Read check
             set s__File_ReadEnabled=(s__File_readEx((s__File_write(s__File_open("FileTester.pld"),"FileIO_")),true)) == "FileIO_" // INLINED!!
         endfunction
-    function FileIO_Write takes string filename,string contents returns nothing
-        call s__File_close(s__File_write(s__File_open(filename),contents))
+
+function FileIO_Write takes string filename,string contents returns nothing
+        call s__File_close(s__File_write(s__File_open(filename) , contents))
     endfunction
-    function FileIO_Read takes string filename returns string
-        return s__File_readEx(s__File_open(filename),true)
+
+function FileIO_Read takes string filename returns string
+        return s__File_readEx(s__File_open(filename) , true)
     endfunction
+
+//! shared ff-config/functions.j
+
+function zoom__ApplyFog takes integer cameraDistance returns nothing
+    call SetCameraField(CAMERA_FIELD_FARZ, 10000.00, 0.00)
+    // Keep linear distance fog beyond the camera far plane, including default terrain fog.
+    call SetTerrainFogEx(0, 10000.00, 11000.00, 0.00, 0.00, 0.00, 0.00)
+endfunction
+
+function zoom__Zoom takes integer cameraDistance,boolean withMessaging returns integer
+    local boolean wasValid= false
+    local integer previousCameraDistance= R2I(GetCameraField(CAMERA_FIELD_TARGET_DISTANCE))
+    if ( previousCameraDistance == cameraDistance ) then
+        if ( withMessaging ) then
+            call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Already at target zoom level")
+        endif
+    else
+
+        if ( cameraDistance > zoom__gMaxDistance ) then
+            set cameraDistance=zoom__gMaxDistance
+        elseif ( cameraDistance < zoom__gMinDistance ) then
+            set cameraDistance=zoom__gMinDistance
+        else
+            set wasValid=true
+        endif
+
+        if ( withMessaging and not ( wasValid ) ) then
+            call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Valid zoom range: " + I2S(zoom__gMinDistance) + " up to " + I2S(zoom__gMaxDistance))
+        endif
+    
+        if ( withMessaging ) then
+            call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "New zoom level: " + I2S(cameraDistance))
+        endif
+        call SetCameraField(CAMERA_FIELD_TARGET_DISTANCE, cameraDistance, 0.00)
+    endif
+    call zoom__ApplyFog(cameraDistance)
+    return cameraDistance
+endfunction
+
+function zoom__UpdateSliderLabel takes integer cameraDistance returns nothing
+    call BlzFrameSetText(zoom__sliderLabel, I2S(cameraDistance))
+endfunction
+
+function zoom__UpdateLockButton takes player p returns nothing
+    local integer playerId= GetPlayerId(p)
+    if ( GetLocalPlayer() == p ) then
+        call BlzFrameSetEnable(zoom__slider, not zoom__sliderLocked[playerId])
+        if ( zoom__sliderLocked[playerId] ) then
+            call BlzFrameSetText(zoom__lockLabel, "|cffff3030X|r")
+        else
+            call BlzFrameSetText(zoom__lockLabel, "|cffffffffX|r")
+        endif
+    endif
+endfunction
+
+function zoom__handleLockButton takes nothing returns nothing
+    local player p= GetTriggerPlayer()
+    local integer playerId= GetPlayerId(p)
+    set zoom__sliderLocked[playerId]=not zoom__sliderLocked[playerId]
+    call zoom__UpdateLockButton(p)
+    if ( GetLocalPlayer() == p ) then
+        call BlzFrameSetEnable(zoom__lockButton, false)
+        call BlzFrameSetEnable(zoom__lockButton, true)
+    endif
+    set p=null
+endfunction
+
+function zoom__Save takes integer cameraDistance returns nothing
+    call FF_ConfigSave(false,I2S(cameraDistance))
+endfunction
+
+function zoom__handleSegment takes nothing returns nothing
+    local player p= GetTriggerPlayer()
+    local integer playerId= GetPlayerId(p)
+    local integer cameraDistance
+    if ( GetLocalPlayer() == p and not zoom__sliderLocked[playerId] ) then
+        set cameraDistance=R2I(BlzGetTriggerFrameValue())
+        set cameraDistance=zoom__Zoom(cameraDistance , false)
+        call zoom__UpdateSliderLabel(cameraDistance)
+        call zoom__Save(cameraDistance)
+    endif
+    set p=null
+endfunction
+
+function zoom__CreateSlider takes nothing returns nothing
+    local framehandle gameUI= BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI, 0)
+    local framehandle minimap=BlzGetOriginFrame(ORIGIN_FRAME_MINIMAP, 0)
+    local trigger sliderTrigger= CreateTrigger()
+    local trigger lockTrigger= CreateTrigger()
+    if ( not BlzLoadTOCFile("war3mapImported\\templates.toc") ) then
+        call BJDebugMsg("|cffff0000Zoom UI failed to load templates.toc.|r")
+    endif
+    call BlzLoadTOCFile("MiniFootsUI.toc")
+    set zoom__slider=BlzCreateFrame("MiniFootsZoomSlider", gameUI, 0, 0)
+    set zoom__sliderLabel=BlzCreateFrame("EscMenuLabelTextTemplate", zoom__slider, 0, 0)
+    call BlzFrameClearAllPoints(zoom__slider)
+    call BlzFrameSetPoint(zoom__slider, FRAMEPOINT_LEFT, minimap, FRAMEPOINT_RIGHT, 0.033, 0.0)
+    call BlzFrameSetSize(zoom__slider, 0.012, 0.095)
+    call BlzFrameSetLevel(zoom__slider, 20)
+    call BlzFrameSetPoint(zoom__sliderLabel, FRAMEPOINT_TOP, zoom__slider, FRAMEPOINT_BOTTOM, 0.0, -0.003)
+    call BlzFrameSetEnable(zoom__sliderLabel, false)
+    call BlzFrameSetTextColor(zoom__sliderLabel, 0xFFFFCC00)
+    call BlzFrameSetFont(zoom__sliderLabel, "Fonts\\FRIZQT__.TTF", 0.009, 0)
+    call BlzFrameSetSize(zoom__sliderLabel, 0.035, 0.012)
+    call BlzFrameSetMinMaxValue(zoom__slider, I2R(zoom__gMinDistance), I2R(zoom__gMaxDistance))
+    call BlzFrameSetStepSize(zoom__slider, 1.00)
+    call BlzFrameSetEnable(zoom__slider, true)
+    call BlzFrameSetVisible(zoom__slider, true)
+    set zoom__lockButton=BlzCreateFrame("ScriptDialogButton", gameUI, 0, 0)
+    call BlzFrameSetPoint(zoom__lockButton, FRAMEPOINT_BOTTOM, zoom__slider, FRAMEPOINT_TOP, 0.0, 0.003)
+    call BlzFrameSetSize(zoom__lockButton, 0.025, 0.020)
+    call BlzFrameSetLevel(zoom__lockButton, 21)
+    call BlzFrameSetVisible(zoom__lockButton, true)
+    call BlzFrameSetText(zoom__lockButton, "")
+    set zoom__lockLabel=BlzCreateFrameByType("TEXT", "", zoom__lockButton, "", 0)
+    call BlzFrameSetPoint(zoom__lockLabel, FRAMEPOINT_CENTER, zoom__lockButton, FRAMEPOINT_CENTER, 0.0, 0.0)
+    call BlzFrameSetEnable(zoom__lockLabel, false)
+    call BlzFrameSetSize(zoom__lockLabel, 0.010, 0.010)
+    call BlzFrameSetTextAlignment(zoom__lockLabel, TEXT_JUSTIFY_MIDDLE, TEXT_JUSTIFY_CENTER)
+    call BlzFrameSetScale(zoom__lockLabel, 0.55)
+    call BlzFrameSetLevel(zoom__lockLabel, 11)
+    call BlzFrameSetText(zoom__lockLabel, "|cffffffffX|r")
+    call BlzTriggerRegisterFrameEvent(sliderTrigger, zoom__slider, FRAMEEVENT_SLIDER_VALUE_CHANGED)
+    call TriggerAddAction(sliderTrigger, function zoom__handleSegment)
+    if false then
+
+    endif
+    call BlzTriggerRegisterFrameEvent(lockTrigger, zoom__lockButton, FRAMEEVENT_CONTROL_CLICK)
+    call TriggerAddAction(lockTrigger, function zoom__handleLockButton)
+    call BlzFrameSetValue(zoom__slider, GetCameraField(CAMERA_FIELD_TARGET_DISTANCE))
+    call zoom__UpdateSliderLabel(R2I(GetCameraField(CAMERA_FIELD_TARGET_DISTANCE)))
+    set minimap=null
+    set gameUI=null
+    set sliderTrigger=null
+    set lockTrigger=null
+endfunction
+
+function zoom__RestoreFromFile takes nothing returns nothing
+    local string input=FF_ConfigRead(false)
+    local integer cameraDistance= S2I(SubString(input, 0, 4))
+    // No saved file yet (S2I of an empty read is 0) means "leave the default camera alone".
+    // Passing 0 through clamped a first-time player all the way in to zoom__gMinDistance.
+    if ( cameraDistance > 0 ) then
+        call zoom__Zoom(cameraDistance , false)
+    endif
+endfunction
+
+function zoom__handleChatCommand takes nothing returns nothing
+    local string commandText= GetEventPlayerChatString()
+    local string cameraDistanceStr
+    local integer cameraDistance= 0
+    if ( SubString(commandText, 0, 3) == "-z " ) then
+        set cameraDistanceStr=SubString(commandText, 3, StringLength(commandText))
+    else
+        set cameraDistanceStr=SubString(commandText, 6, StringLength(commandText))
+    endif
+    if ( GetLocalPlayer() == GetTriggerPlayer() ) then
+        if ( cameraDistanceStr != " " ) then
+            set cameraDistance=S2I(cameraDistanceStr)
+        endif
+        if ( cameraDistance == 0 ) then
+            call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Invalid zoom command usage. Example: \"-z 2500\" or \"-zoom 2500\"")
+        else
+            set cameraDistance=zoom__Zoom(cameraDistance , true)
+            call BlzFrameSetValue(zoom__slider, I2R(cameraDistance))
+            call zoom__UpdateSliderLabel(cameraDistance)
+            call zoom__Save(cameraDistance)
+        endif
+    endif
+endfunction
+
+function zoom__handleInfoChatCommand takes nothing returns nothing
+    if ( GetLocalPlayer() == GetTriggerPlayer() ) then
+        call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Current zoom level: " + I2S(R2I(GetCameraField(CAMERA_FIELD_TARGET_DISTANCE))))
+    endif
+endfunction
+
+function zoom_RestoreFromCacheForPlayer takes player p returns nothing
+    if ( GetLocalPlayer() == p ) then
+        call zoom__RestoreFromFile()
+    endif
+endfunction
+
+function zoom_RestoreForAllPlayersFromCache takes nothing returns nothing
+    local integer i= 0
+    loop
+    exitwhen i >= 24
+        if ( GetPlayerSlotState(Player(i)) == PLAYER_SLOT_STATE_PLAYING ) then
+            if ( GetLocalPlayer() == Player(i) ) then
+                call zoom__RestoreFromFile()
+            endif
+        endif
+        set i=i + 1
+    endloop
+endfunction
+
+function zoom_Init takes nothing returns nothing
+    local integer i= 0
+    local trigger setTrigger= CreateTrigger()
+    local trigger infoTrigger= CreateTrigger()
+    loop
+    exitwhen i >= 24
+        call TriggerRegisterPlayerChatEvent(setTrigger, Player(i), "-zoom ", false)
+        call TriggerRegisterPlayerChatEvent(setTrigger, Player(i), "-z ", false)
+        call TriggerRegisterPlayerChatEvent(infoTrigger, Player(i), "-zoom", true)
+        call TriggerRegisterPlayerChatEvent(infoTrigger, Player(i), "-z", true)
+        set i=i + 1
+    endloop
+    call TriggerAddAction(setTrigger, function zoom__handleChatCommand)
+    call TriggerAddAction(infoTrigger, function zoom__handleInfoChatCommand)
+    call zoom__ApplyFog(R2I(GetCameraField(CAMERA_FIELD_TARGET_DISTANCE)))
+    call zoom_RestoreForAllPlayersFromCache()
+    call TimerStart(CreateTimer(), 0.50, false, function zoom__CreateSlider)
+endfunction
+
+
 
 //library FileIO ends
 //library GUISimpleTimers:
@@ -16111,118 +16367,28 @@ endfunction
 //===========================================================================
 
 // only call Zoom from local context!
-function zoom__Zoom takes integer cameraDistance,boolean withMessaging returns integer
-    local boolean wasValid= false
-    local integer previousCameraDistance= R2I(GetCameraField(CAMERA_FIELD_TARGET_DISTANCE))
-    if ( previousCameraDistance == cameraDistance ) then
-        if ( withMessaging ) then
-            call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Already at target zoom level")
-        endif
-    else
 
-	if ( GetPlayerId(GetTriggerPlayer()) > 11 ) then
-            set zoom__gMaxDistance=4500
-	else
-            set zoom__gMaxDistance=4500
-        endif
-
-
-        if ( cameraDistance > zoom__gMaxDistance ) then
-            set cameraDistance=zoom__gMaxDistance
-        elseif ( cameraDistance < zoom__gMinDistance ) then
-            set cameraDistance=zoom__gMinDistance
-        else
-            set wasValid=true
-        endif
-
-        if ( withMessaging and not ( wasValid ) ) then
-            call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Valid zoom range: " + I2S(zoom__gMinDistance) + " up to " + I2S(zoom__gMaxDistance))
-        endif
-    
-        if ( withMessaging ) then
-            call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "New zoom level: " + I2S(cameraDistance))
-        endif
-        call SetCameraField(CAMERA_FIELD_TARGET_DISTANCE, cameraDistance, 0.00)
-    endif
-    return cameraDistance
-endfunction
 
 //===========================================================================
 
 // only call RestoreFromFile from local context!
-function zoom__RestoreFromFile takes nothing returns nothing
-    local integer file= s__File_open(zoom__gFileName)
-    local string input= (s__File_readEx((file),false)) // INLINED!!
-    local integer cameraDistance= S2I(SubString(input, 0, 4))
-    call s__File_close(file)
-    call zoom__Zoom(cameraDistance , false)
-endfunction
+
 
 //===========================================================================
 
-function zoom__Save takes integer cameraDistance returns nothing
-    local integer file= s__File_open(zoom__gFileName)
-    call s__File_write(file,I2S(cameraDistance))
-    call s__File_close(file)
-endfunction
+
 
 //===========================================================================
 
-function zoom__handleChatCommand takes nothing returns nothing
-    local string cameraDistanceStr= SubString(GetEventPlayerChatString(), 6, StringLength(GetEventPlayerChatString()))
-    local integer cameraDistance= 0
-    if ( GetLocalPlayer() == GetTriggerPlayer() ) then
-        if ( cameraDistanceStr != " " ) then
-            set cameraDistance=S2I(cameraDistanceStr)
-        endif
-        if ( cameraDistance == 0 ) then
-            call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Invalid zoom command usage. Example usage: \"-zoom 2500\"")
-        else
-            set cameraDistance=zoom__Zoom(cameraDistance , true)
-            call zoom__Save(cameraDistance)
-        endif
-    endif
-endfunction
 
-function zoom__handleInfoChatCommand takes nothing returns nothing
-    if ( GetLocalPlayer() == GetTriggerPlayer() ) then
-        call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Current zoom level: " + I2S(R2I(GetCameraField(CAMERA_FIELD_TARGET_DISTANCE))))
-    endif
-endfunction
 
-function zoom_RestoreFromCacheForPlayer takes player p returns nothing
-    if ( GetLocalPlayer() == p ) then
-        call zoom__RestoreFromFile()
-    endif
-endfunction
 
-function zoom_RestoreForAllPlayersFromCache takes nothing returns nothing
-    local integer i= 0
-    loop
-    exitwhen i >= 24
-        if ( GetPlayerSlotState(Player(i)) == PLAYER_SLOT_STATE_PLAYING ) then
-            if ( GetLocalPlayer() == Player(i) ) then
-                call zoom__RestoreFromFile()
-            endif
-        endif
-        set i=i + 1
-    endloop
-endfunction
 
-function zoom_Init takes nothing returns nothing
-    local integer i= 0
-    local trigger setTrigger= CreateTrigger()
-    local trigger infoTrigger= CreateTrigger()
-    loop
-    exitwhen i >= 24
-        call TriggerRegisterPlayerChatEvent(setTrigger, Player(i), "-zoom ", false)
-        call TriggerRegisterPlayerChatEvent(infoTrigger, Player(i), "-zoom", true)
-        set i=i + 1
-    endloop
-    call TriggerAddAction(setTrigger, function zoom__handleChatCommand)
-    call TriggerAddAction(infoTrigger, function zoom__handleInfoChatCommand)
-    call zoom_RestoreForAllPlayersFromCache()
-endfunction
+
+
+
+
+
 
 // scope zoom ends
 
@@ -16266,6 +16432,14 @@ endfunction
 
 function MF_StockUnitBJ takes integer id, unit shop, integer current, integer maximum returns nothing
     call MF_StockUnit(shop, id, current, maximum)
+endfunction
+
+function FF_IsStandardPub takes nothing returns boolean
+    return udg_mode_pub and not FFR4Pro and not FFMode4K
+endfunction
+
+function FFPool_PubClosed takes nothing returns boolean
+    return FF_IsStandardPub() and FFR4NoPool
 endfunction
 
 function PBI_Active takes nothing returns boolean
@@ -16397,6 +16571,29 @@ function PBI_Init takes nothing returns nothing
     call PBI_BindAll()
     set pickup = null
     set pawn = null
+endfunction
+
+
+
+function FF_IsPublicGame takes nothing returns boolean
+    return udg_mode_pub and not (FFR4Pro or udg_mode_promode)
+endfunction
+
+
+
+
+
+
+
+function FFPool_Opens takes nothing returns boolean
+    return not FFPool_PubClosed() and not FFR4NoPool and not udg_mode_promode
+endfunction
+
+function FFPool_ClosedText takes nothing returns string
+    if FFPool_Opens() and TimerGetRemaining(udg_timer_trading) > 0.00 then
+        return "Pooling opens in " + I2S(R2I(TimerGetRemaining(udg_timer_trading) + 0.99)) + " seconds."
+    endif
+    return "Pooling is disabled in this mode."
 endfunction
 
 function FFR4_PoolingAllowed takes nothing returns boolean
@@ -16637,7 +16834,7 @@ function FFVote_Finish takes nothing returns nothing
             call ConditionalTriggerExecute(gg_trg_Start_SD)
         endif
         call ConditionalTriggerExecute(gg_trg_Start_game)
-        call OD_ApplyBonusTavernGate()
+
     elseif kind == 2 then
         loop
             exitwhen i > 12
@@ -16660,7 +16857,7 @@ function FFVote_Finish takes nothing returns nothing
         call EnableTrigger(gg_trg_Start_SD)
         call ConditionalTriggerExecute(gg_trg_Start_SD)
         call ConditionalTriggerExecute(gg_trg_Start_game)
-        call OD_ApplyBonusTavernGate()
+
     endif
 endfunction
 
@@ -16808,6 +17005,18 @@ function FFVote_Start takes integer kind returns nothing
     endif
 endfunction
 
+function FFMode_PrivateDefault takes nothing returns nothing
+    call FFMode_HideMenus()
+    set udg_colossal_on=true
+    set udg_colossal_max_wave=10
+    set udg_wmd[2]="|cff00ffffColossals:|r |cff00ff00On|r"
+    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "No choice was made in 10 seconds: Private Mode with 10 colossals.")
+    call FFMode_Resolve()
+    call EnableTrigger(gg_trg_Start_SD)
+    call ConditionalTriggerExecute(gg_trg_Start_SD)
+    call ConditionalTriggerExecute(gg_trg_Start_game)
+endfunction
+
 function FFMode_ForcePub takes nothing returns nothing
     call FFMode_HideMenus()
     call PauseTimer(udg_Host_AFK_Timer)
@@ -16874,6 +17083,76 @@ function FFMode_StartPrivateVote takes nothing returns nothing
     call EnableTrigger(gg_trg_Vote_AR_button)
     call EnableTrigger(gg_trg_Vote_AP_button)
     call EnableTrigger(gg_trg_Vote_Timer_Expires)
+endfunction
+
+
+
+function LGOLD_Stop takes integer pn returns nothing
+    set LGOLD_active[pn]=false
+    set LGOLD_ticks[pn]=0
+endfunction
+
+function LGOLD_TellOne takes player ally,string msg returns nothing
+    if ally == null then
+        return
+    endif
+    if not udg_player_active[GetConvertedPlayerId(ally)] then
+        return
+    endif
+    call DisplayTimedTextToPlayer(ally, 0, 0, LGOLD_SHOW_SECONDS, msg)
+endfunction
+
+function LGOLD_Tell takes integer pn returns nothing
+    local string msg
+    set msg="|cffffcc00" + GetPlayerName(ConvertedPlayer(pn)) + "|r left with |cffffcc00" + I2S(GetPlayerState(ConvertedPlayer(pn), PLAYER_STATE_RESOURCE_GOLD)) + "|r gold. Destroy their base to split it."
+    // the Leaver Gold bar comes with pooling (FFR4_PoolingAllowed), in every game where pooling opens
+    if not FFPool_PubClosed() and not FFR4NoPool and not udg_mode_promode then
+        set msg="|cffffcc00" + GetPlayerName(ConvertedPlayer(pn)) + "|r left with |cffffcc00" + I2S(GetPlayerState(ConvertedPlayer(pn), PLAYER_STATE_RESOURCE_GOLD)) + "|r gold. Once pooling is open, the |cffffcc00Leaver Gold|r bar can split it."
+    endif
+    call LGOLD_TellOne(udg_ally1[pn] , msg)
+    call LGOLD_TellOne(udg_ally2[pn] , msg)
+    set msg=null
+endfunction
+
+function LGOLD_Sweep takes nothing returns nothing
+    local integer pn= 1
+    loop
+        exitwhen pn > 12
+        if LGOLD_active[pn] then
+            // A base that is gone (destroyed by its Destroyer or by enemies) paid out its gold: nothing left to
+            // report. With the Leaver Gold bar (49-leavergold.j; every game but No-Pool) the allies are told once.
+            if udg_base[pn] == null or GetWidgetLife(udg_base[pn]) < 0.405 then
+                call LGOLD_Stop(pn)
+            else
+                set LGOLD_ticks[pn]=LGOLD_ticks[pn] - 1
+                if LGOLD_ticks[pn] <= 0 then
+                    set LGOLD_ticks[pn]=LGOLD_PERIOD_SECONDS
+                    call LGOLD_Tell(pn)
+                    if not FFR4NoPool then
+                        call LGOLD_Stop(pn)
+                    endif
+                endif
+            endif
+        endif
+        set pn=pn + 1
+    endloop
+endfunction
+
+function LGOLD_Watch takes integer pn returns nothing
+    set LGOLD_active[pn]=true
+    set LGOLD_ticks[pn]=1
+endfunction
+
+function LGOLD_Init takes nothing returns nothing
+    local integer i= 1
+    loop
+        exitwhen i > 12
+        set LGOLD_active[i]=false
+        set LGOLD_ticks[i]=0
+        set i=i + 1
+    endloop
+    set LGOLD_timer=CreateTimer()
+    call TimerStart(LGOLD_timer, 1.00, true, function LGOLD_Sweep)
 endfunction
 
 function Trig_AFK_Host_Setup_Actions takes nothing returns nothing
@@ -17168,7 +17447,7 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
     call EnableTrigger(gg_trg_Start_SD)
     call ConditionalTriggerExecute(gg_trg_Start_SD)
     call ConditionalTriggerExecute(gg_trg_Start_game)
-    call OD_ApplyBonusTavernGate()
+
 endfunction
 
 //===========================================================================
@@ -17217,7 +17496,7 @@ function Trig_MODE_set_pro_mode_Actions takes nothing returns nothing
     set udg_game_mode_display[2]=" Host"
     set udg_game_mode_display[3]=" SD"
     call DisplayTextToForce(udg_all_players,"|cff32cd324k Mode selected: every player starts with 4000 gold.|r")
-    call OD_ApplyBonusTavernGate()
+
     call EnableTrigger(gg_trg_Start_SD)
     call ConditionalTriggerExecute(gg_trg_Start_SD)
     call ConditionalTriggerExecute(gg_trg_Start_game)
@@ -17255,7 +17534,7 @@ function Trig_MODE_set_inhouse_Actions takes nothing returns nothing
     call EnableTrigger(gg_trg_MODE_new)
     // Hero selection now uses the host dialog.
     call DisplayTextToForce(udg_all_players,"|cff32cd32Private Mode selected.|r")
-    call OD_ApplyBonusTavernGate()
+
     set udg_colossal_on=true
     set udg_Host_Picked_A_Game_Mode=false
     call TimerStart(FFModeMenuTimer,0.01,false,function FFMode_ShowPrivateColoAmount)
@@ -18338,7 +18617,7 @@ function Trig_KOTH_Reset_Hill_Actions takes nothing returns nothing
     endif
     //                                                                                                     
     // Recreate the hill:
-    call CreateNUnitsAtLoc(1, 'koth', udg_KOTH_Player, udg_centermap, bj_UNIT_FACING)
+    call CreateNUnitsAtLoc(1, 'koth', Player(PLAYER_NEUTRAL_PASSIVE), udg_centermap, bj_UNIT_FACING)
     set udg_KOTH_Hill=GetLastCreatedUnit()
     call BlzSetUnitMaxHP(udg_KOTH_Hill, udg_KOTH_HP)
     call SetUnitLifePercentBJ(udg_KOTH_Hill, 100)
@@ -19256,6 +19535,24 @@ function Trig_Start_SD_Func022C takes nothing returns boolean
         return false
     endif
     return true
+endfunction
+
+function T66_StopViews takes nothing returns nothing
+    local integer i = 1
+    loop
+        exitwhen i > T66_ViewCount
+        call FogModifierStop(T66_Views[i])
+        call DestroyFogModifier(T66_Views[i])
+        set T66_Views[i] = null
+        set i = i + 1
+    endloop
+    set T66_ViewCount = 0
+    set i = 0
+    loop
+        exitwhen i > 23
+        call SetFogStateRect(Player(i), FOG_OF_WAR_FOGGED, gg_rct_TAVERN_AREA, false)
+        set i = i + 1
+    endloop
 endfunction
 
 function HeroPick_RosterSize takes nothing returns integer
@@ -20530,6 +20827,12 @@ function Tavern_Start takes nothing returns nothing
     call Tavern_Update()
     call TimerStart(CreateTimer(), 0.25, true, function Tavern_Update)
     set sales = null
+endfunction
+
+
+
+function Trig_Start_SD_SeeTaverns takes nothing returns nothing
+    call CreateFogModifierRectBJ(true, GetEnumPlayer(), FOG_OF_WAR_VISIBLE, gg_rct_TAVERN_AREA)
 endfunction
 
 function Trig_Start_SD_Actions takes nothing returns nothing
@@ -26292,10 +26595,27 @@ endfunction
 //
 // ok
 //===========================================================================
+function Commands_Line takes player p, string commands, string what returns nothing
+    call DisplayTimedTextToPlayer(p, 0, 0, 15.00, "|cffffff00" + commands + "|r: " + what)
+endfunction
+
 function Trig_show_commands_Actions takes nothing returns nothing
-    set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
-    call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1694")
-    call DestroyForce(udg_temp_playergroup)
+    local player p = GetTriggerPlayer()
+    call DisplayTimedTextToPlayer(p, 0, 0, 15.00, "|cff00ff00Commands and keys|r")
+    call Commands_Line(p, "-draft", "every team's heroes.  |cffffff00-pick|r: show the taverns you pick in.")
+    call Commands_Line(p, "-swap", "trade heroes with a teammate.  |cffffff00-repick|r: another hero (All Pick, All Random). Both until the mass.")
+    if FFPool_Opens() then
+        call Commands_Line(p, "F3", "send your gold to a teammate; it asks to whom the first time.")
+        call Commands_Line(p, "-pool / -p", "send gold automatically, set the reserve you keep, or turn it off.  |cffffff00Allies menu|r: send any amount.")
+    endif
+    call Commands_Line(p, "-zoom 2500", "camera height (or the slider next to the minimap).  |cffffff00-clear / -c / F2|r: clear the text.")
+    call Commands_Line(p, "-players / -kd / -time", "names, kills and deaths, game time.  |cffffff00-guided|r: tips while you play.")
+    if FF_hostBotGame or FF_IsPublicGame() then
+        call Commands_Line(p, "-killme / -forfeit", "give up your base.")
+    else
+        call Commands_Line(p, "-killme / -forfeit", "give up your base.  |cffffff00-votekick / -vk|r: vote to remove a teammate.")
+    endif
+    set p = null
 endfunction
 
 //===========================================================================
@@ -26425,6 +26745,31 @@ function Trig_repick_command_Func002C takes nothing returns boolean
         return false
     endif
     return true
+endfunction
+
+function HeroPick_ShowPlainName takes integer pn returns nothing
+    call SetPlayerName(ConvertedPlayer(pn), udg_orig_player_name[pn])
+    set udg_coloured_playername[pn] = udg_colour[pn] + udg_orig_player_name[pn] + "|r"
+endfunction
+
+function HeroPick_DrawOther takes integer team, integer other returns integer
+    local integer id
+    set HeroPick_DrawNot = other
+    set id = HeroPick_Draw(team)
+    set HeroPick_DrawNot = 0
+    return id
+endfunction
+
+function PBI_Rebind takes unit carrier returns nothing
+    local integer slot = 0
+    loop
+        exitwhen slot >= 6 or not PBI_Active()
+        if UnitItemInSlot(carrier, slot) != null then
+            call SetItemUserData(UnitItemInSlot(carrier, slot), 0)
+            call PBI_Bind(carrier, UnitItemInSlot(carrier, slot))
+        endif
+        set slot = slot + 1
+    endloop
 endfunction
 
 function Repick_HasStartItems takes unit hero returns boolean
@@ -26736,9 +27081,24 @@ function Trig_autopool_command_Func004C takes nothing returns boolean
     return FFR4_PoolingAllowed()
 endfunction
 
+
+
 function FFP_CanReceive takes integer pn returns boolean
     return pn >= 1 and pn <= 12 and udg_player_active[pn] and not udg_leave_or_votekick[pn] and GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING
 endfunction
+
+function FFP_TargetOk takes integer senderId, integer targetId returns boolean
+    return targetId != senderId and FFP_CanReceive(targetId) and IsPlayerAlly(ConvertedPlayer(targetId), ConvertedPlayer(senderId))
+endfunction
+
+function FFP_AddButton takes integer pn, player ally returns button
+    if not FFP_TargetOk(pn, GetConvertedPlayerId(ally)) then
+        return null
+    endif
+    return DialogAddButton(udg_dlg_pool[pn], GetPlayerName(ally), 0)
+endfunction
+
+
 
 function FFP_OpenPoolDialog takes player p, boolean fromF3 returns nothing
     local integer pn = GetConvertedPlayerId(p)
@@ -26842,9 +27202,7 @@ function FFP_Transfer takes integer senderId, integer targetId, integer requeste
     return amount
 endfunction
 
-function FFP_TargetOk takes integer senderId, integer targetId returns boolean
-    return targetId != senderId and FFP_CanReceive(targetId) and IsPlayerAlly(ConvertedPlayer(targetId), ConvertedPlayer(senderId))
-endfunction
+
 
 function FFP_SendNow takes player sender returns nothing
     local integer senderId = GetConvertedPlayerId(sender)
@@ -27004,6 +27362,12 @@ function Trig_autopool_time_Func001Func001C takes nothing returns boolean
         return false
     endif
     return true
+endfunction
+
+function FFP_DropTarget takes integer pn returns nothing
+    local string name = udg_orig_player_name[udg_autopoolto[pn]]
+    set udg_autopoolto[pn] = 0
+    call DisplayTextToPlayer(ConvertedPlayer(pn), 0, 0, "|cffffcc00" + name + "|r can no longer take gold: yours is not sent to them any more.")
 endfunction
 
 function Trig_autopool_time_Actions takes nothing returns nothing
@@ -44410,6 +44774,10 @@ function Trig_ITEM_packhorse_buy_Func011C takes nothing returns boolean
     return true
 endfunction
 
+function ItemLimit_WarnOwner takes player recipient, string message returns nothing
+    call DisplayTextToPlayer(recipient, 0.00, 0.00, message)
+endfunction
+
 function Trig_ITEM_packhorse_buy_Actions takes nothing returns nothing
     set udg_temp_playernumber=GetConvertedPlayerId(GetTriggerPlayer())
     set udg_temp_unit=GetBuyingUnit()
@@ -51460,7 +51828,18 @@ function Trig_player_leaves_Func020C takes nothing returns boolean
     return true
 endfunction
 
+function Leave_GiveDestroyer takes integer leaver, integer ally returns nothing
+    local integer start = GetPlayerStartLocation(ConvertedPlayer(leaver))
+    local unit destroyer
+    if udg_player_active[ally] then
+        set destroyer = CreateUnit(ConvertedPlayer(ally), 'h02Q', GetStartLocationX(start), GetStartLocationY(start), bj_UNIT_FACING)
+        set udg_Destroyer_Player_Number[GetUnitUserData(destroyer)] = leaver
+        set destroyer = null
+    endif
+endfunction
+
 function Trig_player_leaves_Actions takes nothing returns nothing
+    local boolean first
     if ( Trig_player_leaves_Func001C() ) then
         set udg_temp_player=udg_Votekick_Target_Player
         set udg_Votekick_Defeat_Kicked_Player=false
@@ -51471,13 +51850,14 @@ function Trig_player_leaves_Actions takes nothing returns nothing
     set udg_temp_playernumber=GetConvertedPlayerId(udg_temp_player)
     set udg_temp_playernumber_ally_1=GetConvertedPlayerId(udg_ally1[udg_temp_playernumber])
     set udg_temp_playernumber_ally_2=GetConvertedPlayerId(udg_ally2[udg_temp_playernumber])
+    set first=not udg_leave_or_votekick[udg_temp_playernumber]
     set udg_autopoolto[udg_temp_playernumber]=0
     //                                                                                                     
     // KOTH - Check if they owned the hill and reset it if necessary:
     if ( Trig_player_leaves_Func009C() ) then
         set udg_KOTH_Should_Reset_Hill=true
         //                                                                                                     
-        call ForForce(udg_team[udg_temp_playernumber], function Trig_player_leaves_Func009Func003A)
+        call ForForce(udg_team[udg_teamnumber[udg_temp_playernumber]], function Trig_player_leaves_Func009Func003A)
         //                                                                                                     
         if ( Trig_player_leaves_Func009Func005C() ) then
             call TriggerExecute(gg_trg_KOTH_Set_Neutral_Hill)
@@ -51489,7 +51869,9 @@ function Trig_player_leaves_Actions takes nothing returns nothing
     //                                                                                                     
     call SetPlayerAllianceStateBJ(udg_temp_player, udg_ally1[udg_temp_playernumber], bj_ALLIANCE_ALLIED_ADVUNITS)
     call SetPlayerAllianceStateBJ(udg_temp_player, udg_ally2[udg_temp_playernumber], bj_ALLIANCE_ALLIED_ADVUNITS)
-    call DisplayTimedTextToForce(udg_all_players, 3.00, ( GetPlayerName(ConvertedPlayer(udg_temp_playernumber)) + " has left the game.." ))
+    if first then
+        call DisplayTimedTextToForce(udg_all_players, 3.00, ( GetPlayerName(ConvertedPlayer(udg_temp_playernumber)) + " has left the game.." ))
+    endif
     //                                                                                                     
     // Uncle: Potential fix to leavers resources getting in the way:
     call MultiboardDisplayBJ(false, GetLastCreatedMultiboard())
@@ -51499,37 +51881,27 @@ function Trig_player_leaves_Actions takes nothing returns nothing
         set udg_player_active[udg_temp_playernumber]=false
         set udg_player_active[udg_temp_playernumber_ally_1]=false
         set udg_player_active[udg_temp_playernumber_ally_2]=false
+        set SafeRemoval_GraceTicks=0
         call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
         call ConditionalTriggerExecute(gg_trg_Kill_units_of_inactive_player)
         call EnableTrigger(gg_trg_Visibility)
         call ConditionalTriggerExecute(gg_trg_Visibility)
         call ConditionalTriggerExecute(gg_trg_END)
     else
-        call DestroyForce(udg_temp_playergroup)
+        // This trigger never assigns udg_temp_playergroup, so the force ops that used to sit
+        // here operated on another trigger's already-destroyed handle (and destroyed it twice).
+        // Nothing reads the force, so they are gone.
         set udg_leave_or_votekick[udg_temp_playernumber]=true
         call EnableTrigger(gg_trg_BASE_destroy)
         call EnableTrigger(gg_trg_BASE_collect_gold)
-        if ( Trig_player_leaves_Func020Func006C() ) then
-            call ForceAddPlayerSimple(udg_ally1[udg_temp_playernumber], udg_temp_playergroup)
-            set udg_temp_point=GetPlayerStartLocationLoc(ConvertedPlayer(udg_temp_playernumber))
-            call CreateNUnitsAtLoc(1, 'h02Q', udg_ally1[udg_temp_playernumber], udg_temp_point, bj_UNIT_FACING)
-            set udg_Destroyer_Player_Number[GetUnitUserData(GetLastCreatedUnit())]=udg_temp_playernumber
-            call RemoveLocation(udg_temp_point)
-        else
-            call DoNothing()
-        endif
-        if ( Trig_player_leaves_Func020Func007C() ) then
-            call ForceAddPlayerSimple(udg_ally2[udg_temp_playernumber], udg_temp_playergroup)
-            set udg_temp_point=GetPlayerStartLocationLoc(ConvertedPlayer(udg_temp_playernumber))
-            call CreateNUnitsAtLoc(1, 'h02Q', udg_ally2[udg_temp_playernumber], udg_temp_point, bj_UNIT_FACING)
-            set udg_Destroyer_Player_Number[GetUnitUserData(GetLastCreatedUnit())]=udg_temp_playernumber
-            call RemoveLocation(udg_temp_point)
-        else
-            call DoNothing()
+        if first and FF_UnitAlive(udg_base[udg_temp_playernumber]) then
+            // the base outlives its player: its gold waits there for the allies
+            call LGOLD_Watch(udg_temp_playernumber)
+            call Leave_GiveDestroyer(udg_temp_playernumber, udg_temp_playernumber_ally_1)
+            call Leave_GiveDestroyer(udg_temp_playernumber, udg_temp_playernumber_ally_2)
         endif
     endif
     call EnableTrigger(gg_trg_check_if_team_active)
-    call DestroyForce(udg_temp_playergroup)
 endfunction
 
 //===========================================================================
@@ -52527,6 +52899,8 @@ endfunction
 
 //===========================================================================
 function InitCustomTriggers takes nothing returns nothing
+    call zoom_Init()
+    call LGOLD_Init()
     call PBI_Init()
     call InitTrig_New_Shield_Spell()
     call InitTrig_Mute_Setup()
