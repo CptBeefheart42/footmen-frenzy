@@ -22,12 +22,12 @@ aub1.5.0 string = "TRIGSTR_10539"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_10540"       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_4142" @base  # Tooltip - Learn - Extended
 atat.0.0 string = "Abilities\\Spells\\Human\\HolyBolt\\HolyBoltSpecialArt.mdl" @base # Target
+ahky.0.0 string = "TRIGSTR_896" @base   # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_1523" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_3897" @base  # Editor Suffix
 aub1.1.0 string = "TRIGSTR_4137" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_10541"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_10549"       # Tooltip - Normal - Extended
-ahky.0.0 string = "Z" @base             # Hotkey - Normal
 
 [AHre]
 end = base
@@ -65,7 +65,7 @@ aub1.5.0 string = "TRIGSTR_2045"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_3002"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_3003" @base  # Tooltip - Learn - Extended
 alig.0.0 string = "DRAM" @base          # Lightning Effects
-ahky.0.0 string = "TRIGSTR_3808" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_3759" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_1876" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_3479" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_4028"        # Tooltip - Normal - Extended
@@ -84,7 +84,7 @@ arut.0.0 string = "TRIGSTR_4356"        # Tooltip - Learn - Extended
 aub1.2.0 string = "TRIGSTR_10614"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_10615"       # Tooltip - Normal - Extended
 aub1.1.0 string = "TRIGSTR_4362"        # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_3908"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_3808"        # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_2215"        # Hotkey - Learn
 
 [AEst]
@@ -152,7 +152,7 @@ aub1.4.0 string = "TRIGSTR_8080"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_8081"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_8141"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_2252" @base  # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_3909" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_3908" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_2276" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_8147"        # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_8148"        # Tooltip - Normal - Extended
@@ -282,12 +282,12 @@ aub1.4.0 string = "TRIGSTR_6355" @0     # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_6356" @0     # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_6357" @0     # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_3871"        # Tooltip - Learn - Extended
+ahky.0.0 string = "TRIGSTR_1006"        # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_2049"        # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_6359"        # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_6385"        # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_6386"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_2047"        # Editor Suffix
-ahky.0.0 string = "Z"                   # Hotkey - Normal
 
 [AHwe]
 atp1.4.0 string = "TRIGSTR_1009"        # Tooltip - Normal
@@ -339,7 +339,7 @@ aub1.6.0 string = "TRIGSTR_019"         # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_020" @base   # Tooltip - Learn - Extended
 atp1.2.0 string = "TRIGSTR_022"         # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_023"         # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_4226" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_3909" @base  # Hotkey - Normal
 ansf.0.0 string = "TRIGSTR_6206" @base  # Editor Suffix
 atp1.1.0 string = "TRIGSTR_5050" @base  # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_5160" @base  # Tooltip - Normal - Extended
@@ -380,7 +380,7 @@ aub1.4.0 string = "TRIGSTR_5061"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_5071"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_5080"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_5081"        # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_4291"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4226"        # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_3273"        # Hotkey - Learn
 
 [AHbz]
@@ -429,11 +429,11 @@ aub1.4.0 string = "TRIGSTR_072"         # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_073"         # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_074"         # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_3675" @base  # Tooltip - Learn - Extended
+ahky.0.0 string = "TRIGSTR_1220" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_2232" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_075"         # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_076"         # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_077"         # Tooltip - Normal - Extended
-ahky.0.0 string = "Z" @base             # Hotkey - Normal
 
 [AOhw]
 atp1.4.0 string = "TRIGSTR_5984"        # Tooltip - Normal
@@ -544,13 +544,13 @@ atp1.6.0 string = "TRIGSTR_8747"        # Tooltip - Normal
 aub1.4.0 string = "TRIGSTR_8748"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_8749"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_8750"        # Tooltip - Normal - Extended
+ahky.0.0 string = "TRIGSTR_1457" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_3585" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_3819" @base  # Editor Suffix
 arut.0.0 string = "TRIGSTR_8751" @base  # Tooltip - Learn - Extended
 aub1.1.0 string = "TRIGSTR_8752" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_8753"        # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_8754"        # Tooltip - Normal - Extended
-ahky.0.0 string = "Z" @base             # Hotkey - Normal
 
 [AUdp]
 atp1.4.0 string = "TRIGSTR_1381"        # Tooltip - Normal
@@ -586,7 +586,7 @@ arpx.0.0 int = 1                        # Button Position - Research (X)
 aub1.1.0 string = "TRIGSTR_8823"        # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_8824" @0     # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_8825" @0     # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14333"       # Name
+anam.0.0 string = "TRIGSTR_219"         # Name
 ansf.0.0 string = "TRIGSTR_4636" @0     # Editor Suffix
 
 [AUim]
@@ -695,12 +695,12 @@ aub1.4.0 string = "TRIGSTR_8918"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_8919"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_8920"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_8921" @base  # Tooltip - Learn - Extended
+ahky.0.0 string = "TRIGSTR_1524" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_3629" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_8922" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_8923" @base  # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_8924" @base  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_1459"        # Editor Suffix
-ahky.0.0 string = "Z" @base             # Hotkey - Normal
 
 [AEev]
 atp1.4.0 string = "TRIGSTR_322"         # Tooltip - Normal
@@ -768,12 +768,12 @@ aub1.4.0 string = "TRIGSTR_1925"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_1926"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_1927"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_1929" @base  # Tooltip - Learn - Extended
+ahky.0.0 string = "TRIGSTR_1532" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_3702" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_4637" @base  # Editor Suffix
 aub1.1.0 string = "TRIGSTR_8961" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_1930"        # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_1943"        # Tooltip - Normal - Extended
-ahky.0.0 string = "Z" @base             # Hotkey - Normal
 
 [AEme]
 atp1.2.0 string = "TRIGSTR_8985"        # Tooltip - Normal
@@ -822,7 +822,7 @@ aub1.4.0 string = "TRIGSTR_12559" @0    # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_12560" @0    # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_12561" @0    # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_9009"        # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_4386"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4291"        # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_3490"        # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_12562"       # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_12563"       # Tooltip - Normal - Extended
@@ -961,7 +961,7 @@ arut.0.0 string = "TRIGSTR_801" @base   # Tooltip - Learn - Extended
 aub1.1.0 string = "TRIGSTR_809" @base   # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_816"         # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_822"         # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_4436" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4386" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_3703" @base  # Hotkey - Learn
 
 [ANst]
@@ -1040,7 +1040,7 @@ aub1.4.0 string = "TRIGSTR_8531"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_8532"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_8533"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_10964" @base # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_4438" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4436" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_3794" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_12060"       # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_12061"       # Tooltip - Normal - Extended
@@ -1134,14 +1134,14 @@ ansf.0.0 string = "TRIGSTR_8551"        # Editor Suffix
 atp1.4.0 string = "TRIGSTR_684"         # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_685"         # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_686"         # Tooltip - Normal
-aub1.4.0 string = "Basic attacks also deal 60% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.5.0 string = "Basic attacks also deal 70% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.6.0 string = "Basic attacks also deal 80% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
+aub1.4.0 string = "TRIGSTR_255"         # Tooltip - Normal - Extended
+aub1.5.0 string = "TRIGSTR_256"         # Tooltip - Normal - Extended
+aub1.6.0 string = "TRIGSTR_257"         # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_258" @base   # Tooltip - Learn - Extended
 arhk.0.0 string = "TRIGSTR_3806" @base  # Hotkey - Learn
-aub1.1.0 string = "Basic attacks also deal 30% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.2.0 string = "Basic attacks also deal 40% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.3.0 string = "Basic attacks also deal 50% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
+aub1.1.0 string = "TRIGSTR_259"         # Tooltip - Normal - Extended
+aub1.2.0 string = "TRIGSTR_260"         # Tooltip - Normal - Extended
+aub1.3.0 string = "TRIGSTR_261"         # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_1464"        # Editor Suffix
 
 [ANdo]
@@ -1312,7 +1312,7 @@ atp1.1.0 string = "TRIGSTR_780"         # Tooltip - Normal
 [Adis]
 end = base
 abpx.0.0 int = 2                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_4468"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4438"        # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_782"         # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_7270"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_3343"        # Editor Suffix
@@ -1353,7 +1353,7 @@ ansf.0.0 string = "TRIGSTR_4880"        # Editor Suffix
 [AIev]
 end = base
 abpx.0.0 int = 3                        # Button Position - Normal (X)
-atp1.1.0 string = "TRIGSTR_5101" @0     # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_795" @0      # Tooltip - Normal
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNEvasion.blp" @0 # Icon - Normal
 ansf.0.0 string = "TRIGSTR_6137"        # Editor Suffix
 
@@ -1411,7 +1411,7 @@ ansf.0.0 string = "TRIGSTR_7968"        # Editor Suffix
 
 [ACen]
 end = base
-ahky.0.0 string = "TRIGSTR_4476"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4468"        # Hotkey - Normal
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 aub1.1.0 string = "TRIGSTR_9072"        # Tooltip - Normal - Extended
 
@@ -1431,8 +1431,8 @@ ansf.0.0 string = "TRIGSTR_4199"        # Editor Suffix
 [AIbk]
 end = base
 ahky.0.0 string = "TRIGSTR_2229"        # Hotkey - Normal
-anam.0.0 string = "TRIGSTR_1903"        # Name
-atp1.1.0 string = "TRIGSTR_5109" @0     # Tooltip - Normal
+anam.0.0 string = "TRIGSTR_818"         # Name
+atp1.1.0 string = "TRIGSTR_1903" @0     # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_820" @0      # Tooltip - Normal - Extended
 abpx.0.0 int = 0                        # Button Position - Normal (X)
 ansf.0.0 string = "TRIGSTR_6455"        # Editor Suffix
@@ -1634,7 +1634,7 @@ atp1.3.0 string = "TRIGSTR_8975" @0     # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_8976"        # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_8977" @0     # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_8978" @0     # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14344"       # Name
+anam.0.0 string = "TRIGSTR_915"         # Name
 ansf.0.0 string = "TRIGSTR_5363"        # Editor Suffix
 
 [Acpf]
@@ -1726,7 +1726,7 @@ aub1.4.0 string = "TRIGSTR_9089"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_9090"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_9091"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_5468" @base  # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_4504" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4476" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_3807" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_9093" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_9094" @base  # Tooltip - Normal - Extended
@@ -1783,11 +1783,11 @@ aub1.4.0 string = "TRIGSTR_1013"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_1014"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_1015"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_601" @base   # Tooltip - Learn - Extended
+ahky.0.0 string = "TRIGSTR_3718" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_4099" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_1017" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_1019" @base  # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_1025" @base  # Tooltip - Normal - Extended
-ahky.0.0 string = "Z" @base             # Hotkey - Normal
 
 [ANlm]
 atp1.4.0 string = "TRIGSTR_1034"        # Tooltip - Normal
@@ -1844,16 +1844,16 @@ aub1.1.0 string = "TRIGSTR_681"         # Tooltip - Normal - Extended
 
 [Ablo]
 end = base
-ahky.0.0 string = "TRIGSTR_4505"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_4584"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_4504"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_4505"        # Hotkey - Turn Off
 ansf.0.0 string = "TRIGSTR_3825"        # Editor Suffix
 
 [Alsh]
 
 [Ainf]
 end = base
-ahky.0.0 string = "TRIGSTR_4653"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_4660"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_4584"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_4653"        # Hotkey - Turn Off
 ansf.0.0 string = "TRIGSTR_6533" @0     # Editor Suffix
 
 [Afbb]
@@ -1876,8 +1876,8 @@ ansf.0.0 string = "TRIGSTR_5858" @0     # Editor Suffix
 [Ahrp]
 end = base
 auby.0.0 int = 2                        # Button Position - Turn Off (Y)
-ahky.0.0 string = "TRIGSTR_4710"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_4809"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_4660"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_4710"        # Hotkey - Turn Off
 abpy.0.0 int = 2                        # Button Position - Normal (Y)
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 aubx.0.0 int = 2                        # Button Position - Turn Off (X)
@@ -2072,8 +2072,8 @@ auhk.0.0 string = "TRIGSTR_3902"        # Hotkey - Turn Off
 end = base
 aub1.1.0 string = "TRIGSTR_12730"       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_5765"        # Editor Suffix
-anam.0.0 string = "TRIGSTR_5893"        # Name
-atp1.1.0 string = "TRIGSTR_5894" @0     # Tooltip - Normal
+anam.0.0 string = "TRIGSTR_5766"        # Name
+atp1.1.0 string = "TRIGSTR_5767" @0     # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_3911"        # Hotkey - Normal
 
 [ACd2]
@@ -2150,6 +2150,8 @@ ansf.0.0 string = "TRIGSTR_4178"        # Editor Suffix
 
 [Abur]
 end = base
+ahky.0.0 string = "TRIGSTR_5364"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_5370"        # Hotkey - Turn Off
 abpx.0.0 int = 1                        # Button Position - Normal (X)
 aubx.0.0 int = 1                        # Button Position - Turn Off (X)
 
@@ -2174,7 +2176,7 @@ ansf.0.0 string = "TRIGSTR_4376"        # Editor Suffix
 [ACdr]
 end = base
 ansf.0.0 string = "TRIGSTR_6919"        # Editor Suffix
-ahky.0.0 string = "TRIGSTR_4810"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4809"        # Hotkey - Normal
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 aubx.0.0 int = 2                        # Button Position - Turn Off (X)
 aub1.1.0 string = "TRIGSTR_10334"       # Tooltip - Normal - Extended
@@ -2182,7 +2184,7 @@ aub1.1.0 string = "TRIGSTR_10334"       # Tooltip - Normal - Extended
 [ACbn]
 end = base
 ansf.0.0 string = "TRIGSTR_1280"        # Editor Suffix
-ahky.0.0 string = "TRIGSTR_5364"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5427"        # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_9106"        # Tooltip - Normal - Extended
 
 [ACfn]
@@ -2196,13 +2198,13 @@ end = base
 ansf.0.0 string = "TRIGSTR_7087"        # Editor Suffix
 abpy.0.0 int = 2                        # Button Position - Normal (Y)
 auby.0.0 int = 2                        # Button Position - Turn Off (Y)
-ahky.0.0 string = "TRIGSTR_5370"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_5427"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_5490"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_5554"        # Hotkey - Turn Off
 
 [ACac]
 ansf.0.0 string = "TRIGSTR_7128" @base  # Editor Suffix
-atp1.2.0 string = "TRIGSTR_7130"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_14349"       # Tooltip - Normal
+atp1.2.0 string = "TRIGSTR_7129"        # Tooltip - Normal
+atp1.3.0 string = "TRIGSTR_7130"        # Tooltip - Normal
 aub1.2.0 string = "TRIGSTR_7131"        # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_7132"        # Tooltip - Normal - Extended
 abpx.0.0 int = 1 @base                  # Button Position - Normal (X)
@@ -2247,7 +2249,7 @@ aub1.6.0 string = "TRIGSTR_7355"        # Tooltip - Normal - Extended
 [Adsm]
 end = base
 ansf.0.0 string = "TRIGSTR_5235"        # Editor Suffix
-ahky.0.0 string = "TRIGSTR_5490"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5570"        # Hotkey - Normal
 abpx.0.0 int = 1                        # Button Position - Normal (X)
 
 [Aoar]
@@ -2259,7 +2261,7 @@ aub1.1.0 string = "TRIGSTR_4589"        # Tooltip - Normal - Extended
 [Adro]
 end = base
 ansf.0.0 string = "TRIGSTR_4799"        # Editor Suffix
-ahky.0.0 string = "TRIGSTR_5554"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5601"        # Hotkey - Normal
 
 [Arpl]
 end = base
@@ -2304,7 +2306,7 @@ ahky.0.0 string = "TRIGSTR_4341"        # Hotkey - Normal
 [Awrh]
 end = base
 ansf.0.0 string = "TRIGSTR_3990"        # Editor Suffix
-ahky.0.0 string = "TRIGSTR_4811"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4810"        # Hotkey - Normal
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 
 [ACdv]
@@ -2317,8 +2319,8 @@ end = base
 ansf.0.0 string = "TRIGSTR_6920"        # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 aubx.0.0 int = 2                        # Button Position - Turn Off (X)
-ahky.0.0 string = "TRIGSTR_4890"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_4891"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_4811"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_4890"        # Hotkey - Turn Off
 aub1.1.0 string = "TRIGSTR_2913"        # Tooltip - Normal - Extended
 
 [ANc2]
@@ -2342,7 +2344,7 @@ ansf.0.0 string = "TRIGSTR_9669"        # Editor Suffix
 [ACrj]
 end = base
 ansf.0.0 string = "TRIGSTR_8589"        # Editor Suffix
-ahky.0.0 string = "TRIGSTR_4999"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4891"        # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_7336"        # Tooltip - Normal - Extended
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 
@@ -2424,11 +2426,10 @@ aub1.1.0 string = "TRIGSTR_1395"        # Tooltip - Normal - Extended
 
 [ACba]
 ansf.0.0 string = "TRIGSTR_9902"        # Editor Suffix
-abpy.0.0 int = 1 @base                  # Button Position - Normal (Y)
 
 [AIau]
 end = base
-anam.0.0 string = "TRIGSTR_2902"        # Name
+anam.0.0 string = "TRIGSTR_2082"        # Name
 ansf.0.0 string = "TRIGSTR_11188"       # Editor Suffix
 
 [AIsl]
@@ -2579,15 +2580,8 @@ ahky.0.0 string = "TRIGSTR_4416"        # Hotkey - Normal
 end = base
 abpy.0.0 int = -11                      # Button Position - Normal (Y)
 
-[Andm]
-end = base
-ahky.0.0 string = "TRIGSTR_5570"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_5601"        # Hotkey - Turn Off
-abpx.0.0 int = 1                        # Button Position - Normal (X)
-aubx.0.0 int = 1                        # Button Position - Turn Off (X)
-
 [A007 : ACs7]
-anam.0.0 string = "TRIGSTR_13209"       # Name
+anam.0.0 string = "TRIGSTR_1056"        # Name
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNEnt.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNEnt.blp" # Icon - Research
 asat.0.0 string = ""                    # Special
@@ -2646,7 +2640,7 @@ aub1.1.0 string = "TRIGSTR_361"         # Tooltip - Normal - Extended
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
 arhk.0.0 string = "TRIGSTR_4133"        # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_5015"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_4999"        # Hotkey - Normal
 aret.0.0 string = "TRIGSTR_5735"        # Tooltip - Learn
 ansf.0.0 string = "TRIGSTR_10194"       # Editor Suffix
 
@@ -2720,8 +2714,8 @@ aret.0.0 string = "TRIGSTR_455"         # Tooltip - Learn
 arut.0.0 string = "TRIGSTR_15671"       # Tooltip - Learn - Extended
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBloodLust.blp" # Icon - Research
 arhk.0.0 string = "TRIGSTR_4273"        # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_5019"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_5135"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_5015"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_5019"        # Hotkey - Turn Off
 atp1.1.0 string = "TRIGSTR_2287"        # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_15848"       # Tooltip - Normal - Extended
 arpx.0.0 int = 2                        # Button Position - Research (X)
@@ -2729,7 +2723,7 @@ auar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBloodLust.blp" # Icon
 ansf.0.0 string = "TRIGSTR_3958"        # Editor Suffix
 
 [A00Y : ACs7]
-anam.0.0 string = "TRIGSTR_14300"       # Name
+anam.0.0 string = "TRIGSTR_1168"        # Name
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNDruidOfTheTalon.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNDruidOfTheTalon.blp" # Icon - Research
 asat.0.0 string = ""                    # Special
@@ -3108,14 +3102,14 @@ aub1.1.0 string = "TRIGSTR_1495"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_5338"        # Editor Suffix
 
 [A028 : AOfs]
-ahky.0.0 string = "TRIGSTR_5136"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5135"        # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_1497"        # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_11285"       # Tooltip - Normal - Extended
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 anam.0.0 string = "TRIGSTR_4618"        # Name
 
 [A029 : ACs7]
-anam.0.0 string = "TRIGSTR_14301"       # Name
+anam.0.0 string = "TRIGSTR_1499"        # Name
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCarrionScarabs.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCarrionScarabs.blp" # Icon - Research
 aub1.6.0 string = "TRIGSTR_5397"        # Tooltip - Normal - Extended
@@ -3138,7 +3132,7 @@ abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
 auar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCarrionScarabs.blp" # Icon - Turn Off
 asat.0.0 string = ""                    # Special
-ahky.0.0 string = "TRIGSTR_5143"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5136"        # Hotkey - Normal
 aret.0.0 string = "TRIGSTR_5424"        # Tooltip - Learn
 ansf.0.0 string = "TRIGSTR_4792"        # Editor Suffix
 
@@ -3229,7 +3223,7 @@ aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNRegenerationAura.b
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerationAura.blp" # Icon - Research
 atat.0.0 string = "Abilities\\Spells\\Human\\DevotionAura\\DevotionAura.mdl" # Target
 arhk.0.0 string = "TRIGSTR_4507"        # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_5232"        # Name
+anam.0.0 string = "TRIGSTR_1591"        # Name
 aret.0.0 string = "TRIGSTR_1386"        # Tooltip - Learn
 atp1.1.0 string = "TRIGSTR_1593"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_1594"        # Tooltip - Normal
@@ -3447,7 +3441,7 @@ atp1.3.0 string = "TRIGSTR_1448" @0     # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_1500"        # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_1501" @0     # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_1502" @0     # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14345" @0    # Name
+anam.0.0 string = "TRIGSTR_1707" @0     # Name
 ansf.0.0 string = "TRIGSTR_7115" @0     # Editor Suffix
 
 [A036 : Aprg]
@@ -3470,11 +3464,11 @@ arut.0.0 string = "TRIGSTR_1720"        # Tooltip - Learn - Extended
 ansf.0.0 string = "TRIGSTR_8214"        # Editor Suffix
 
 [A038 : AIsr]
-anam.0.0 string = "TRIGSTR_6763"        # Name
+anam.0.0 string = "TRIGSTR_1721"        # Name
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNResistantSkin.blp" # Icon - Normal
 ansf.0.0 string = "TRIGSTR_5683"        # Editor Suffix
 aub1.1.0 string = "TRIGSTR_6762"        # Tooltip - Normal - Extended
-atp1.1.0 string = "TRIGSTR_6764"        # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_6763"        # Tooltip - Normal
 abpy.0.0 int = 1                        # Button Position - Normal (Y)
 
 [A039 : AHpx]
@@ -3485,7 +3479,7 @@ aub1.3.0 string = "TRIGSTR_537"         # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_538" @base   # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_1727"        # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_543" @base   # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14302"       # Name
+anam.0.0 string = "TRIGSTR_1729"        # Name
 asat.0.0 string = "units\\nightelf\\Chimaera\\Chimaera.mdl" # Special
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNChimaera.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNChimaera.blp" # Icon - Research
@@ -3623,11 +3617,11 @@ aub1.4.0 string = "TRIGSTR_5507"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_5516"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_5534"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_5544" @base  # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_5150" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5143" @base  # Hotkey - Normal
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
 arhk.0.0 string = "TRIGSTR_4517"        # Hotkey - Learn
-auhk.0.0 string = "TRIGSTR_5173"        # Hotkey - Turn Off
+auhk.0.0 string = "TRIGSTR_5150"        # Hotkey - Turn Off
 ansf.0.0 string = "TRIGSTR_9570"        # Editor Suffix
 aub1.1.0 string = "TRIGSTR_5606"        # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_5607"        # Tooltip - Normal - Extended
@@ -3644,7 +3638,7 @@ arut.0.0 string = "TRIGSTR_638" @base   # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_1830"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_1831"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_1832"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_5244" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5173" @base  # Hotkey - Normal
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
 arhk.0.0 string = "TRIGSTR_4634"        # Hotkey - Learn
@@ -3692,7 +3686,7 @@ aub1.5.0 string = "TRIGSTR_12566"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_12567"       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_7977" @base  # Tooltip - Learn - Extended
 atat.0.0 string = "Abilities\\Spells\\Human\\HolyBolt\\HolyBoltSpecialArt.mdl" @base # Target
-ahky.0.0 string = "TRIGSTR_5287" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5244" @base  # Hotkey - Normal
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
 arhk.0.0 string = "TRIGSTR_4769"        # Hotkey - Learn
@@ -3740,10 +3734,10 @@ abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
 
 [A03T : AIsr]
-anam.0.0 string = "TRIGSTR_6765"        # Name
+anam.0.0 string = "TRIGSTR_6764"        # Name
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNResistantSkin.blp" # Icon - Normal
 ansf.0.0 string = "TRIGSTR_6756"        # Editor Suffix
-atp1.1.0 string = "TRIGSTR_6771"        # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_6765"        # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_6766"        # Tooltip - Normal - Extended
 abpy.0.0 int = 1                        # Button Position - Normal (Y)
 
@@ -3815,7 +3809,7 @@ alig.0.0 string = "DRAM" @base          # Lightning Effects
 atp1.1.0 string = "TRIGSTR_1970"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_1971"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_1972"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_5294" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5287" @base  # Hotkey - Normal
 anam.0.0 string = "TRIGSTR_1974"        # Name
 
 [A041 : AOmi]
@@ -3885,7 +3879,7 @@ atp1.2.0 string = "TRIGSTR_1857"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_1858"        # Tooltip - Normal
 arhk.0.0 string = "TRIGSTR_4736"        # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_3182"        # Editor Suffix
-anam.0.0 string = "TRIGSTR_14303"       # Name
+anam.0.0 string = "TRIGSTR_2017"        # Name
 
 [A045 : ANfd]
 end = base
@@ -4090,7 +4084,7 @@ aub1.3.0 string = "TRIGSTR_2011"        # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_2015"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_2076"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_2077"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_5301"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5294"        # Hotkey - Normal
 aret.0.0 string = "TRIGSTR_2078"        # Tooltip - Learn
 anam.0.0 string = "TRIGSTR_2214"        # Name
 arhk.0.0 string = "TRIGSTR_4824"        # Hotkey - Learn
@@ -4115,7 +4109,7 @@ ahky.0.0 string = "TRIGSTR_5202" @base  # Hotkey - Normal
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrbOfFire.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrbOfFire.blp" # Icon - Research
 amat.0.0 string = "Abilities\\Spells\\Human\\MarkOfChaos\\MarkOfChaosTarget.mdl" # Missile Art
-anam.0.0 string = "TRIGSTR_14304"       # Name
+anam.0.0 string = "TRIGSTR_2230"        # Name
 aret.0.0 string = "TRIGSTR_2231"        # Tooltip - Learn
 abpx.0.0 int = 0                        # Button Position - Normal (X)
 arpx.0.0 int = 0                        # Button Position - Research (X)
@@ -4169,7 +4163,7 @@ abpx.0.0 int = 1                        # Button Position - Normal (X)
 aub1.1.0 string = "TRIGSTR_823"         # Tooltip - Normal - Extended
 
 [A002 : AIav]
-anam.0.0 string = "TRIGSTR_3663"        # Name
+anam.0.0 string = "TRIGSTR_2277"        # Name
 atat.0.0 string = ""                    # Target
 ata0.0.0 string = ""                    # Target Attachment Point 1
 ansf.0.0 string = "TRIGSTR_3442"        # Editor Suffix
@@ -4205,7 +4199,7 @@ aub1.3.0 string = "TRIGSTR_9839" @base  # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_6792"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_6793"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_6794"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_5302" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5301" @base  # Hotkey - Normal
 anam.0.0 string = "TRIGSTR_2308"        # Name
 aret.0.0 string = "TRIGSTR_2309"        # Tooltip - Learn
 abpx.0.0 int = 2                        # Button Position - Normal (X)
@@ -4257,7 +4251,7 @@ aub1.1.0 string = "TRIGSTR_3622"        # Tooltip - Normal - Extended
 anam.0.0 string = "TRIGSTR_3379"        # Name
 acat.0.0 string = ""                    # Caster
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\AP.tga" # Icon - Normal
-ahky.0.0 string = "TRIGSTR_5305"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5302"        # Hotkey - Normal
 
 [A01T : ACt2]
 atp1.1.0 string = "TRIGSTR_3788"        # Tooltip - Normal
@@ -4301,8 +4295,8 @@ aret.0.0 string = "TRIGSTR_4266"        # Tooltip - Learn
 atp1.2.0 string = "TRIGSTR_4377"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_4446"        # Tooltip - Normal
 arhk.0.0 string = "TRIGSTR_4922"        # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_5517"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_5518"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_5305"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_5517"        # Hotkey - Turn Off
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
 aubx.0.0 int = 2                        # Button Position - Turn Off (X)
@@ -4355,7 +4349,7 @@ ansf.0.0 string = "TRIGSTR_4342"        # Editor Suffix
 ansf.0.0 string = "TRIGSTR_3654"        # Editor Suffix
 
 [A033 : AIav]
-anam.0.0 string = "TRIGSTR_7583"        # Name
+anam.0.0 string = "TRIGSTR_3663"        # Name
 atat.0.0 string = ""                    # Target
 ata0.0.0 string = ""                    # Target Attachment Point 1
 ansf.0.0 string = "TRIGSTR_3443"        # Editor Suffix
@@ -4686,16 +4680,16 @@ anam.0.0 string = "TRIGSTR_4478"        # Name
 atp1.4.0 string = "TRIGSTR_1953"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_1954"        # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_1955"        # Tooltip - Normal
-aub1.4.0 string = "Basic attacks also deal 60% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.5.0 string = "Basic attacks also deal 70% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.6.0 string = "Basic attacks also deal 80% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
+aub1.4.0 string = "TRIGSTR_2191"        # Tooltip - Normal - Extended
+aub1.5.0 string = "TRIGSTR_2224"        # Tooltip - Normal - Extended
+aub1.6.0 string = "TRIGSTR_2225"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_2226" @base  # Tooltip - Learn - Extended
 ansf.0.0 string = "TRIGSTR_9590"        # Editor Suffix
 arar.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNSeaGiantPulverize.blp" # Icon - Research
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNSeaGiantPulverize.blp" # Icon - Normal
-aub1.1.0 string = "Basic attacks also deal 30% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.2.0 string = "Basic attacks also deal 40% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.3.0 string = "Basic attacks also deal 50% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
+aub1.1.0 string = "TRIGSTR_2227"        # Tooltip - Normal - Extended
+aub1.2.0 string = "TRIGSTR_2228"        # Tooltip - Normal - Extended
+aub1.3.0 string = "TRIGSTR_2264"        # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_4497"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_4498"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_4499"        # Tooltip - Normal
@@ -4732,7 +4726,7 @@ arut.0.0 string = "TRIGSTR_973" @base   # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_974"         # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_975"         # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_976"         # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_5524" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5518" @base  # Hotkey - Normal
 ansf.0.0 string = "TRIGSTR_5072"        # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
@@ -4759,8 +4753,8 @@ atp1.1.0 string = "TRIGSTR_5726"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_6965"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_6967"        # Tooltip - Normal
 aut1.1.0 string = "TRIGSTR_6968"        # Tooltip - Turn Off
-ahky.0.0 string = "TRIGSTR_5525" @base  # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_5627" @base  # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_5524" @base  # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_5525" @base  # Hotkey - Turn Off
 arhk.0.0 string = "TRIGSTR_5139" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_6632"        # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
@@ -4923,9 +4917,9 @@ aub1.4.0 string = "TRIGSTR_7996"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_7997"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_7998"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_613" @base   # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_5628" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5627" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_5307" @base  # Hotkey - Learn
-auhk.0.0 string = "TRIGSTR_5806" @base  # Hotkey - Turn Off
+auhk.0.0 string = "TRIGSTR_5628" @base  # Hotkey - Turn Off
 ansf.0.0 string = "TRIGSTR_4812"        # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
@@ -5035,7 +5029,7 @@ ansf.0.0 string = "TRIGSTR_1453"        # Editor Suffix
 
 [A06Q : AIau]
 ansf.0.0 string = "TRIGSTR_2075"        # Editor Suffix
-anam.0.0 string = "TRIGSTR_2903"        # Name
+anam.0.0 string = "TRIGSTR_2902"        # Name
 atat.0.0 string = ""                    # Target
 
 [A06R : AUfn]
@@ -5163,7 +5157,7 @@ abpx.0.0 int = 1                        # Button Position - Normal (X)
 aubx.0.0 int = 1                        # Button Position - Turn Off (X)
 
 [A076 : AIbk]
-anam.0.0 string = "TRIGSTR_5807" @base  # Name
+anam.0.0 string = "TRIGSTR_5109" @base  # Name
 atp1.1.0 string = "TRIGSTR_846"         # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_5111"        # Tooltip - Normal - Extended
 abpx.0.0 int = 0 @base                  # Button Position - Normal (X)
@@ -5172,7 +5166,7 @@ ansf.0.0 string = "TRIGSTR_5112"        # Editor Suffix
 [A077 : Ahea]
 
 [A00H : Arej]
-ahky.0.0 string = "TRIGSTR_5857" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5806" @base  # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_5532" @base  # Tooltip - Normal
 arpx.0.0 int = 2                        # Button Position - Research (X)
 abpx.0.0 int = 2                        # Button Position - Normal (X)
@@ -5306,7 +5300,7 @@ aub1.3.0 string = "TRIGSTR_10387" @base # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_5284"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_5285"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_5286"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_5890" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5857" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_5884" @base  # Hotkey - Learn
 anam.0.0 string = "TRIGSTR_5204"        # Name
 ansf.0.0 string = "TRIGSTR_5279"        # Editor Suffix
@@ -5361,9 +5355,9 @@ atp1.3.0 string = "TRIGSTR_7963"        # Tooltip - Normal
 atp1.4.0 string = "TRIGSTR_8015"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_8016"        # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_8017"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_5935"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_5890"        # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_5428"        # Hotkey - Learn
-auhk.0.0 string = "TRIGSTR_5942"        # Hotkey - Turn Off
+auhk.0.0 string = "TRIGSTR_5935"        # Hotkey - Turn Off
 aret.0.0 string = "TRIGSTR_8061"        # Tooltip - Learn
 arut.0.0 string = "TRIGSTR_8146"        # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_8205"        # Tooltip - Normal
@@ -5416,11 +5410,11 @@ ansf.0.0 string = "TRIGSTR_5310"        # Editor Suffix
 
 [A07K : ACfs]
 ansf.0.0 string = "TRIGSTR_5375"        # Editor Suffix
-atp1.2.0 string = "TRIGSTR_5377"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_5378"        # Tooltip - Normal
-atp1.4.0 string = "TRIGSTR_5379"        # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_5380"        # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_14308"       # Tooltip - Normal
+atp1.2.0 string = "TRIGSTR_5376"        # Tooltip - Normal
+atp1.3.0 string = "TRIGSTR_5377"        # Tooltip - Normal
+atp1.4.0 string = "TRIGSTR_5378"        # Tooltip - Normal
+atp1.5.0 string = "TRIGSTR_5379"        # Tooltip - Normal
+atp1.6.0 string = "TRIGSTR_5380"        # Tooltip - Normal
 aub1.1.0 string = ""                    # Tooltip - Normal - Extended
 
 [A07L : Ablo]
@@ -5448,8 +5442,8 @@ aret.0.0 string = "TRIGSTR_2285"        # Tooltip - Learn
 arut.0.0 string = "TRIGSTR_2286"        # Tooltip - Learn - Extended
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBloodLust.blp" # Icon - Research
 arhk.0.0 string = "TRIGSTR_5472"        # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_6038"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_6098"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_5942"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_6038"        # Hotkey - Turn Off
 atp1.1.0 string = "TRIGSTR_11064"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_4962"        # Tooltip - Normal - Extended
 arpx.0.0 int = 2                        # Button Position - Research (X)
@@ -5501,7 +5495,7 @@ atp1.3.0 string = "TRIGSTR_5434"        # Tooltip - Normal
 aub1.2.0 string = "TRIGSTR_4461"        # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_4463"        # Tooltip - Normal - Extended
 arhk.0.0 string = "TRIGSTR_5654"        # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_14310"       # Name
+anam.0.0 string = "TRIGSTR_4501"        # Name
 
 [A07P : Advm]
 ahky.0.0 string = "TRIGSTR_6692" @base  # Hotkey - Normal
@@ -5610,8 +5604,8 @@ atp1.1.0 string = "TRIGSTR_9157"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_9158"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_9159"        # Tooltip - Normal
 aut1.1.0 string = "TRIGSTR_9160"        # Tooltip - Turn Off
-ahky.0.0 string = "TRIGSTR_6107" @base  # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_6138" @base  # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_6098" @base  # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_6107" @base  # Hotkey - Turn Off
 arhk.0.0 string = "TRIGSTR_5630" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_9629"        # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
@@ -5670,6 +5664,25 @@ arhk.0.0 string = "TRIGSTR_5962" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_9569"        # Editor Suffix
 abpx.0.0 int = 0                        # Button Position - Normal (X)
 arpx.0.0 int = 0                        # Button Position - Research (X)
+
+[A07V : AIh2]
+anam.0.0 string = "TRIGSTR_5688"        # Name
+atat.0.0 string = ""                    # Target
+ansf.0.0 string = "TRIGSTR_4888"        # Editor Suffix
+aart.0.0 string = "war3mapImported\\BTNSpeedUp.blp" # Icon - Normal
+
+[A082 : AOw2]
+aret.0.0 string = ""                    # Tooltip - Learn
+arut.0.0 string = ""                    # Tooltip - Learn - Extended
+atp1.1.0 string = "TRIGSTR_5694"        # Tooltip - Normal
+aub1.1.0 string = "TRIGSTR_3202"        # Tooltip - Normal - Extended
+anam.0.0 string = "TRIGSTR_5692"        # Name
+acat.0.0 string = ""                    # Caster
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSpeedUp.blp" # Icon - Normal
+ahky.0.0 string = "TRIGSTR_6055"        # Hotkey - Normal
+abpx.0.0 int = 0                        # Button Position - Normal (X)
+abpy.0.0 int = 0                        # Button Position - Normal (Y)
+aub1.2.0 string = "TRIGSTR_14062"       # Tooltip - Normal - Extended
 
 [A083 : AOws]
 atp1.4.0 string = "TRIGSTR_2051"        # Tooltip - Normal
@@ -5747,9 +5760,9 @@ ansf.0.0 string = "TRIGSTR_5728"        # Editor Suffix
 
 [A088 : AIbk]
 end = base
-ahky.0.0 string = "TRIGSTR_6143"        # Hotkey - Normal
-anam.0.0 string = "TRIGSTR_5963"        # Name
-atp1.1.0 string = "TRIGSTR_7112" @0     # Tooltip - Normal
+ahky.0.0 string = "TRIGSTR_6138"        # Hotkey - Normal
+anam.0.0 string = "TRIGSTR_5807"        # Name
+atp1.1.0 string = "TRIGSTR_5963" @0     # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_5809" @0     # Tooltip - Normal - Extended
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 ansf.0.0 string = "TRIGSTR_5810" @0     # Editor Suffix
@@ -5768,7 +5781,7 @@ aub1.4.0 string = "TRIGSTR_9182"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_9183"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_9184"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_9185" @base  # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_6210" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6143" @base  # Hotkey - Normal
 ansf.0.0 string = "TRIGSTR_7267"        # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
@@ -5876,7 +5889,7 @@ arhk.0.0 string = "TRIGSTR_6144" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_5960"        # Editor Suffix
 
 [A08I : AIbk]
-anam.0.0 string = "TRIGSTR_8885" @base  # Name
+anam.0.0 string = "TRIGSTR_7112" @base  # Name
 atp1.1.0 string = "TRIGSTR_850"         # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_5965"        # Tooltip - Normal - Extended
 abpx.0.0 int = 0 @base                  # Button Position - Normal (X)
@@ -5934,7 +5947,7 @@ aub1.3.0 string = "TRIGSTR_5709" @base  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_6037" @base  # Editor Suffix
 
 [A08J : AHta]
-ahky.0.0 string = "TRIGSTR_6276" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6210" @base  # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_9196" @base  # Tooltip - Normal
 arhk.0.0 string = "TRIGSTR_6053"        # Hotkey - Learn
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNReveal.blp" # Icon - Research
@@ -5969,7 +5982,7 @@ aub1.3.0 string = "TRIGSTR_7914"        # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_4703"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_4716"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_4760"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_6279" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6276" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_6141" @base  # Hotkey - Learn
 anam.0.0 string = "TRIGSTR_5000"        # Name
 aret.0.0 string = "TRIGSTR_5003"        # Tooltip - Learn
@@ -6041,7 +6054,7 @@ arut.0.0 string = "TRIGSTR_13524" @base # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_1812"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_1816"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_1817"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_6288" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6279" @base  # Hotkey - Normal
 aub1.2.0 string = "TRIGSTR_13525" @base # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_13526" @base # Tooltip - Normal - Extended
 aub1.1.0 string = "TRIGSTR_13527" @base # Tooltip - Normal - Extended
@@ -6054,7 +6067,7 @@ abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
 
 [A08T : Arej]
-ahky.0.0 string = "TRIGSTR_6342" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6288" @base  # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_4970" @base  # Tooltip - Normal
 arpx.0.0 int = 2                        # Button Position - Research (X)
 abpx.0.0 int = 2                        # Button Position - Normal (X)
@@ -6167,7 +6180,7 @@ aub1.1.0 string = "TRIGSTR_9221" @base  # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_9222"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_9223"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_9224"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_6343" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6342" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_6151" @base  # Hotkey - Learn
 anam.0.0 string = "TRIGSTR_6289"        # Name
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNGreenBook.blp" # Icon - Normal
@@ -6195,8 +6208,8 @@ aret.0.0 string = "TRIGSTR_6376"        # Tooltip - Learn
 arut.0.0 string = "TRIGSTR_10196"       # Tooltip - Learn - Extended
 
 [A090 : Ainf]
-ahky.0.0 string = "TRIGSTR_6389" @base  # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_6514" @base  # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_6343" @base  # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_6389" @base  # Hotkey - Turn Off
 atp1.1.0 string = "TRIGSTR_1041" @base  # Tooltip - Normal
 ansf.0.0 string = "TRIGSTR_4731"        # Editor Suffix
 atp1.2.0 string = "TRIGSTR_6344"        # Tooltip - Normal
@@ -6345,7 +6358,6 @@ ahky.0.0 string = "TRIGSTR_6364"        # Hotkey - Normal
 aefs.0.0 string = "MountainGiantWarcry" # Effect Sound
 
 [A09B : ANpr]
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNStaffOfPreservation.blp" # Icon - Research
 auar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNStaffOfPreservation.blp" # Icon - Turn Off
 aret.0.0 string = "TRIGSTR_6519"        # Tooltip - Learn
@@ -6357,6 +6369,8 @@ aub1.4.0 string = "TRIGSTR_8479"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_8480"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_8481"        # Tooltip - Normal - Extended
 arhk.0.0 string = "TRIGSTR_6462"        # Hotkey - Learn
+ahky.0.0 string = "TRIGSTR_6416"        # Hotkey - Normal
+abpy.0.0 int = 2                        # Button Position - Normal (Y)
 auby.0.0 int = 2                        # Button Position - Turn Off (Y)
 atp1.2.0 string = "TRIGSTR_7923"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_8008"        # Tooltip - Normal
@@ -6365,8 +6379,7 @@ atp1.5.0 string = "TRIGSTR_8010"        # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_8011"        # Tooltip - Normal
 ansf.0.0 string = "TRIGSTR_9787"        # Editor Suffix
 atp1.1.0 string = "TRIGSTR_7757"        # Tooltip - Normal
-anam.0.0 string = "TRIGSTR_14311"       # Name
-ahky.0.0 string = "Z"                   # Hotkey - Normal
+anam.0.0 string = "TRIGSTR_6518"        # Name
 
 [A07T : ACsi]
 ahky.0.0 string = "TRIGSTR_6900" @base  # Hotkey - Normal
@@ -6434,7 +6447,7 @@ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNPoisonTeeth.blp" # Ic
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
 arhk.0.0 string = "TRIGSTR_6290"        # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_6515"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6514"        # Hotkey - Normal
 aret.0.0 string = "TRIGSTR_5988"        # Tooltip - Learn
 arut.0.0 string = "TRIGSTR_5990"        # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_6023"        # Tooltip - Normal
@@ -6451,6 +6464,7 @@ aub1.5.0 string = "TRIGSTR_6096"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_6157"        # Tooltip - Normal - Extended
 
 [A099 : Aprg]
+ahky.0.0 string = "TRIGSTR_6483"        # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_4883"        # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_10702"       # Tooltip - Normal - Extended
 asat.0.0 string = ""                    # Special
@@ -6470,8 +6484,7 @@ aub1.3.0 string = "TRIGSTR_10704"       # Tooltip - Normal - Extended
 aub1.4.0 string = "TRIGSTR_10705"       # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_10706"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_4885"        # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_6448"        # Name
-ahky.0.0 string = "Z"                   # Hotkey - Normal
+anam.0.0 string = "TRIGSTR_2315"        # Name
 
 [A09G : ACsh]
 aub1.1.0 string = "TRIGSTR_4980"        # Tooltip - Normal - Extended
@@ -6481,16 +6494,17 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNGlaringBeam.blp" # Ic
 amat.0.0 string = "DeathWave.mdx"       # Missile Art
 
 [A09H : Amls]
-abpx.0.0 int = 1                        # Button Position - Normal (X)
 aub1.1.0 string = "TRIGSTR_614" @base   # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14312" @base # Name
+anam.0.0 string = "TRIGSTR_5893" @base  # Name
 atp1.1.0 string = "TRIGSTR_615"         # Tooltip - Normal
+ahky.0.0 string = "TRIGSTR_6903" @base  # Hotkey - Normal
 atp1.2.0 string = "TRIGSTR_616"         # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_632"         # Tooltip - Normal
 atp1.4.0 string = "TRIGSTR_633"         # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_634"         # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_639"         # Tooltip - Normal
 arhk.0.0 string = "TRIGSTR_6291"        # Hotkey - Learn
+abpx.0.0 int = 1                        # Button Position - Normal (X)
 arpx.0.0 int = 1                        # Button Position - Research (X)
 aret.0.0 string = "TRIGSTR_640"         # Tooltip - Learn
 arut.0.0 string = "TRIGSTR_641"         # Tooltip - Learn - Extended
@@ -6501,7 +6515,6 @@ aub1.5.0 string = "TRIGSTR_655"         # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_656"         # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_8682"        # Editor Suffix
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNMagicLariet.blp" # Icon - Research
-ahky.0.0 string = "X" @base             # Hotkey - Normal
 
 [A09I : AIcf]
 ansf.0.0 string = "TRIGSTR_6470"        # Editor Suffix
@@ -6532,7 +6545,7 @@ aub1.3.0 string = "TRIGSTR_9240"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_3549" @base  # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_6661"        # Tooltip - Normal
 aret.0.0 string = "TRIGSTR_9242" @base  # Tooltip - Learn
-ahky.0.0 string = "TRIGSTR_6552" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6515" @base  # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_9243" @base  # Tooltip - Normal - Extended
 anam.0.0 string = "TRIGSTR_6665"        # Name
 ansf.0.0 string = "TRIGSTR_8597"        # Editor Suffix
@@ -6549,9 +6562,9 @@ abpx.0.0 int = 2                        # Button Position - Normal (X)
 
 [A09L : Amls]
 aub1.1.0 string = "TRIGSTR_657" @base   # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14313" @base # Name
+anam.0.0 string = "TRIGSTR_5894" @base  # Name
 atp1.1.0 string = "TRIGSTR_658"         # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_6585" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6552" @base  # Hotkey - Normal
 atp1.2.0 string = "TRIGSTR_659"         # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_660"         # Tooltip - Normal
 atp1.4.0 string = "TRIGSTR_661"         # Tooltip - Normal
@@ -6570,7 +6583,7 @@ aub1.6.0 string = "TRIGSTR_675"         # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_8657"        # Editor Suffix
 
 [A09M : Aam2]
-ahky.0.0 string = "TRIGSTR_6628" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6585" @base  # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_9248" @base  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_8382" @base  # Editor Suffix
 aret.0.0 string = "TRIGSTR_9249"        # Tooltip - Learn
@@ -6637,10 +6650,10 @@ aub1.1.0 string = "TRIGSTR_5258"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_1507"        # Editor Suffix
 
 [A09R : AIsr]
-anam.0.0 string = "TRIGSTR_6773"        # Name
+anam.0.0 string = "TRIGSTR_6771"        # Name
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNResistantSkin.blp" # Icon - Normal
 ansf.0.0 string = "TRIGSTR_6772"        # Editor Suffix
-atp1.1.0 string = "TRIGSTR_6860"        # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_6773"        # Tooltip - Normal
 abpy.0.0 int = 1                        # Button Position - Normal (Y)
 
 [A09S : AOeq]
@@ -6652,7 +6665,7 @@ arut.0.0 string = "TRIGSTR_3659" @base  # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_4214"        # Tooltip - Normal
 aret.0.0 string = "TRIGSTR_3719" @base  # Tooltip - Learn
 arhk.0.0 string = "TRIGSTR_6306" @base  # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_6663" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6628" @base  # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_6780" @base  # Tooltip - Normal - Extended
 anam.0.0 string = "TRIGSTR_5236"        # Name
 ansf.0.0 string = "TRIGSTR_4728"        # Editor Suffix
@@ -6712,11 +6725,11 @@ aret.0.0 string = "TRIGSTR_6776"        # Tooltip - Learn
 arut.0.0 string = "TRIGSTR_6799"        # Tooltip - Learn - Extended
 
 [A09Z : AIsr]
-anam.0.0 string = "TRIGSTR_6863"        # Name
+anam.0.0 string = "TRIGSTR_6860"        # Name
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNResistantSkin.blp" # Icon - Normal
 ansf.0.0 string = "TRIGSTR_6861"        # Editor Suffix
 aub1.1.0 string = "TRIGSTR_6862"        # Tooltip - Normal - Extended
-atp1.1.0 string = "TRIGSTR_10209"       # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_6863"        # Tooltip - Normal
 abpy.0.0 int = 1                        # Button Position - Normal (Y)
 
 [A0A0 : Ansk]
@@ -6905,9 +6918,9 @@ aub1.3.0 string = "TRIGSTR_15882"       # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_12080"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_12081"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_12082"       # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_6675" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_6663" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_6541" @base  # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_14314"       # Name
+anam.0.0 string = "TRIGSTR_12152"       # Name
 aret.0.0 string = "TRIGSTR_12153"       # Tooltip - Learn
 ausk.0.0 string = ""                    # Unit Skin List
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNMr.Steampunk.blp" # Icon - Normal
@@ -6953,8 +6966,8 @@ aub1.3.0 string = "TRIGSTR_7158"        # Tooltip - Normal - Extended
 
 [A0AK : ACua]
 ansf.0.0 string = "TRIGSTR_7159"        # Editor Suffix
-atp1.2.0 string = "TRIGSTR_7160"        # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_7161"        # Tooltip - Normal
+atp1.2.0 string = "TRIGSTR_2903"        # Tooltip - Normal
+atp1.3.0 string = "TRIGSTR_7160"        # Tooltip - Normal
 aub1.2.0 string = "TRIGSTR_2904"        # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_2905"        # Tooltip - Normal - Extended
 aub1.1.0 string = "TRIGSTR_2906"        # Tooltip - Normal - Extended
@@ -7003,8 +7016,8 @@ atat.0.0 string = "Abilities\\Spells\\Orc\\FeralSpirit\\feralspirittarget.mdl" #
 aefs.0.0 string = "FeralSpiritDone"     # Effect Sound
 
 [A0AN : ANms]
-auhk.0.0 string = "TRIGSTR_6828" @base  # Hotkey - Turn Off
-ahky.0.0 string = "TRIGSTR_7102" @base  # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_6675" @base  # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_6828" @base  # Hotkey - Normal
 aut1.2.0 string = "TRIGSTR_3744"        # Tooltip - Turn Off
 aut1.3.0 string = "TRIGSTR_3745"        # Tooltip - Turn Off
 aut1.4.0 string = "TRIGSTR_3746"        # Tooltip - Turn Off
@@ -7161,7 +7174,7 @@ aefs.0.0 string = "FeralSpiritDone"     # Effect Sound
 [A0AV : Adis]
 end = base
 abpx.0.0 int = 2                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_7202"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_7102"        # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_4469"        # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_4470"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_7286"        # Editor Suffix
@@ -7292,14 +7305,14 @@ aut1.1.0 string = ""                    # Tooltip - Turn Off
 anam.0.0 string = "TRIGSTR_6156"        # Name
 
 [A0B6 : Ahwd]
-ahky.0.0 string = "TRIGSTR_7203" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_7202" @base  # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_445" @base   # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_8582"        # Editor Suffix
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHealingWard.blp" # Icon - Research
 auar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHealingWard.blp" # Icon - Turn Off
 arpx.0.0 int = 2                        # Button Position - Research (X)
 arhk.0.0 string = "TRIGSTR_6744"        # Hotkey - Learn
-auhk.0.0 string = "TRIGSTR_7276"        # Hotkey - Turn Off
+auhk.0.0 string = "TRIGSTR_7203"        # Hotkey - Turn Off
 atp1.2.0 string = "TRIGSTR_1819"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_1904"        # Tooltip - Normal
 atp1.4.0 string = "TRIGSTR_5092"        # Tooltip - Normal
@@ -7333,7 +7346,7 @@ ahky.0.0 string = "TRIGSTR_6854" @base  # Hotkey - Normal
 ansf.0.0 string = "TRIGSTR_7516"        # Editor Suffix
 
 [A0B9 : AIav]
-anam.0.0 string = "TRIGSTR_14339"       # Name
+anam.0.0 string = "TRIGSTR_7583"        # Name
 atat.0.0 string = ""                    # Target
 ata0.0.0 string = ""                    # Target Attachment Point 1
 ansf.0.0 string = "TRIGSTR_7584"        # Editor Suffix
@@ -7358,17 +7371,17 @@ aub1.3.0 string = "TRIGSTR_9678"        # Tooltip - Normal - Extended
 atp1.4.0 string = "TRIGSTR_5176"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_5395"        # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_5396"        # Tooltip - Normal
-aub1.4.0 string = "Basic attacks also deal 60% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.5.0 string = "Basic attacks also deal 70% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.6.0 string = "Basic attacks also deal 80% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
+aub1.4.0 string = "TRIGSTR_2304"        # Tooltip - Normal - Extended
+aub1.5.0 string = "TRIGSTR_2305"        # Tooltip - Normal - Extended
+aub1.6.0 string = "TRIGSTR_2306"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_3352" @base  # Tooltip - Learn - Extended
 ansf.0.0 string = "TRIGSTR_9910"        # Editor Suffix
 abpx.0.0 int = 1                        # Button Position - Normal (X)
 arpx.0.0 int = 1                        # Button Position - Research (X)
 arhk.0.0 string = "TRIGSTR_6634"        # Hotkey - Learn
-aub1.1.0 string = "Basic attacks also deal 30% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.2.0 string = "Basic attacks also deal 40% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
-aub1.3.0 string = "Basic attacks also deal 50% of the damage dealt to other eligible ground enemies within 250 range of the attacked unit." # Tooltip - Normal - Extended
+aub1.1.0 string = "TRIGSTR_3620"        # Tooltip - Normal - Extended
+aub1.2.0 string = "TRIGSTR_3636"        # Tooltip - Normal - Extended
+aub1.3.0 string = "TRIGSTR_3664"        # Tooltip - Normal - Extended
 
 [A0BB : Absk]
 ahky.0.0 string = "TRIGSTR_7683" @base  # Hotkey - Normal
@@ -7473,7 +7486,7 @@ aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNRegenerationAura.b
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerationAura.blp" # Icon - Research
 atat.0.0 string = "Abilities\\Spells\\Human\\DevotionAura\\DevotionAura.mdl" # Target
 arhk.0.0 string = "TRIGSTR_6791"        # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_12397"       # Name
+anam.0.0 string = "TRIGSTR_5232"        # Name
 aret.0.0 string = "TRIGSTR_1592"        # Tooltip - Learn
 atp1.1.0 string = "TRIGSTR_6127"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_6134"        # Tooltip - Normal
@@ -7540,8 +7553,8 @@ ahky.0.0 string = "TRIGSTR_8119"        # Hotkey - Normal
 
 [A0BP : Aadm]
 ansf.0.0 string = "TRIGSTR_7901"        # Editor Suffix
-ahky.0.0 string = "TRIGSTR_7323"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_7484"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_7276"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_7323"        # Hotkey - Turn Off
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 aubx.0.0 int = 2                        # Button Position - Turn Off (X)
 aub1.1.0 string = "TRIGSTR_7908"        # Tooltip - Normal - Extended
@@ -7566,7 +7579,7 @@ auu1.5.0 string = "TRIGSTR_5417"        # Tooltip - Turn Off - Extended
 auu1.6.0 string = "TRIGSTR_5418"        # Tooltip - Turn Off - Extended
 aub1.2.0 string = "TRIGSTR_9697" @base  # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_9698"        # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_7690" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_7484" @base  # Hotkey - Normal
 arpx.0.0 int = 2                        # Button Position - Research (X)
 aubx.0.0 int = 2                        # Button Position - Turn Off (X)
 arhk.0.0 string = "TRIGSTR_6795"        # Hotkey - Learn
@@ -7588,7 +7601,7 @@ aub1.4.0 string = "TRIGSTR_13228"       # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_13229"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_13230"       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_13591" @base # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_7896" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_7690" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_6802" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_13634" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_13666" @base # Tooltip - Normal - Extended
@@ -7674,7 +7687,7 @@ aub1.1.0 string = "TRIGSTR_8094"        # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_7979"        # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_7980"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_6921"        # Editor Suffix
-atp1.1.0 string = "TRIGSTR_14335"       # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_8098"        # Tooltip - Normal
 
 [A0BX : ACev]
 end = base
@@ -7767,7 +7780,7 @@ aub1.1.0 string = "TRIGSTR_16185" @base # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_8184"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_8185"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_8186"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_7897" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_7896" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_6888" @base  # Hotkey - Learn
 anam.0.0 string = "TRIGSTR_8187"        # Name
 aret.0.0 string = "TRIGSTR_8229"        # Tooltip - Learn
@@ -8051,7 +8064,7 @@ aub1.3.0 string = "TRIGSTR_774" @base   # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_8412"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_8413"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_8414"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_7906" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_7897" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_7167" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_2083" @base  # Editor Suffix
 anam.0.0 string = "TRIGSTR_8417"        # Name
@@ -8080,7 +8093,7 @@ anam.0.0 string = "TRIGSTR_8451"        # Name
 atp1.1.0 string = "TRIGSTR_8452"        # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_8453"        # Tooltip - Normal - Extended
 abpx.0.0 int = 2                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_8222"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_7906"        # Hotkey - Normal
 
 [A0CP : AIil]
 anam.0.0 string = "TRIGSTR_8455"        # Name
@@ -8193,7 +8206,7 @@ arut.0.0 string = "TRIGSTR_6257" @base  # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_10785"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_10786"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_10787"       # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_8353" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8222" @base  # Hotkey - Normal
 ansf.0.0 string = "TRIGSTR_9418" @base  # Editor Suffix
 anam.0.0 string = "TRIGSTR_8631"        # Name
 aret.0.0 string = "TRIGSTR_9841"        # Tooltip - Learn
@@ -8208,7 +8221,7 @@ amat.0.0 string = ""                    # Missile Art
 arhk.0.0 string = "TRIGSTR_7252"        # Hotkey - Learn
 
 [A0D4 : Aprg]
-ahky.0.0 string = "TRIGSTR_8415"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8353"        # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_4978"        # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_4981"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_8642"        # Editor Suffix
@@ -8235,7 +8248,7 @@ arut.0.0 string = "TRIGSTR_9809" @base  # Tooltip - Learn - Extended
 aub1.1.0 string = "TRIGSTR_9810" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_9811"        # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_9812"        # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_8454" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8415" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_7369" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_9788" @base  # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
@@ -8255,8 +8268,8 @@ aret.0.0 string = "TRIGSTR_8525"        # Tooltip - Learn
 atp1.1.0 string = "TRIGSTR_9814"        # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_9815"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_9816"        # Tooltip - Normal
-arhk.0.0 string = "TRIGSTR_8456"        # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_8548"        # Hotkey - Normal
+arhk.0.0 string = "TRIGSTR_8454"        # Hotkey - Learn
+ahky.0.0 string = "TRIGSTR_8456"        # Hotkey - Normal
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNMagicLariet.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNMagicLariet.blp" # Icon - Research
 atp1.4.0 string = "TRIGSTR_9817"        # Tooltip - Normal
@@ -8342,7 +8355,7 @@ atac.0.0 int = 1                        # Target Attachments
 [A0DF : Adis]
 end = base
 abpx.0.0 int = 2                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_8584"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8548"        # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_7278"        # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_7285"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_6768"        # Editor Suffix
@@ -8355,7 +8368,7 @@ aub1.4.0 string = "TRIGSTR_5131"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_5132"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_5133"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_5134" @base  # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_8585" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8584" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_7407" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_5144" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_5161"        # Tooltip - Normal - Extended
@@ -8552,8 +8565,8 @@ ansf.0.0 string = "TRIGSTR_043"         # Editor Suffix
 
 [A0DW : ACua]
 ansf.0.0 string = "TRIGSTR_7184"        # Editor Suffix
-atp1.2.0 string = "TRIGSTR_11149"       # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_12903"       # Tooltip - Normal
+atp1.2.0 string = "TRIGSTR_7161"        # Tooltip - Normal
+atp1.3.0 string = "TRIGSTR_11149"       # Tooltip - Normal
 aub1.2.0 string = "TRIGSTR_7162"        # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_7163"        # Tooltip - Normal - Extended
 aub1.1.0 string = "TRIGSTR_7164"        # Tooltip - Normal - Extended
@@ -8602,11 +8615,10 @@ aub1.6.0 string = "TRIGSTR_6728"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_6729" @base  # Tooltip - Learn - Extended
 arhk.0.0 string = "TRIGSTR_7978" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_2511"        # Editor Suffix
-atp1.1.0 string = "TRIGSTR_14315"       # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_7711"        # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_7712"        # Tooltip - Normal - Extended
 
 [A0DY : ANfb]
-abpx.0.0 int = 1                        # Button Position - Normal (X)
 atp1.2.0 string = "TRIGSTR_6751"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_6752"        # Tooltip - Normal
 atp1.4.0 string = "TRIGSTR_6753"        # Tooltip - Normal
@@ -8621,14 +8633,15 @@ arut.0.0 string = "TRIGSTR_6787"        # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_6788"        # Tooltip - Normal
 arhk.0.0 string = "TRIGSTR_7396" @base  # Hotkey - Learn
 aret.0.0 string = "TRIGSTR_6789"        # Tooltip - Learn
+ahky.0.0 string = "TRIGSTR_7681" @base  # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_6790" @base  # Tooltip - Normal - Extended
+abpx.0.0 int = 1                        # Button Position - Normal (X)
 arpx.0.0 int = 1                        # Button Position - Research (X)
 ansf.0.0 string = "TRIGSTR_10128"       # Editor Suffix
-anam.0.0 string = "TRIGSTR_14316"       # Name
+anam.0.0 string = "TRIGSTR_6819"        # Name
 amat.0.0 string = "war3mapImported\\BeamMissile.mdx" # Missile Art
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNThunderArrows.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNThunderArrows.blp" # Icon - Research
-ahky.0.0 string = "X" @base             # Hotkey - Normal
 
 [A0DZ : ANfa]
 atp1.4.0 string = "TRIGSTR_6664"        # Tooltip - Normal
@@ -8722,6 +8735,28 @@ atp1.1.0 string = "TRIGSTR_6219"        # Tooltip - Normal
 ansf.0.0 string = "TRIGSTR_15886" @0    # Editor Suffix
 aub1.1.0 string = "TRIGSTR_541" @0      # Tooltip - Normal - Extended
 
+[A0DL : ANrf]
+atp1.4.0 string = "TRIGSTR_6063"        # Tooltip - Normal
+atp1.5.0 string = "TRIGSTR_6064"        # Tooltip - Normal
+atp1.6.0 string = "TRIGSTR_6065"        # Tooltip - Normal
+aub1.5.0 string = "TRIGSTR_6100"        # Tooltip - Normal - Extended
+aub1.4.0 string = "TRIGSTR_6099"        # Tooltip - Normal - Extended
+aub1.6.0 string = "TRIGSTR_6128"        # Tooltip - Normal - Extended
+arut.0.0 string = "TRIGSTR_2031" @base  # Tooltip - Learn - Extended
+ahky.0.0 string = "TRIGSTR_7367" @base  # Hotkey - Normal
+arhk.0.0 string = "TRIGSTR_8242" @base  # Hotkey - Learn
+ansf.0.0 string = "TRIGSTR_9563"        # Editor Suffix
+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNPurification.blp" # Icon - Normal
+arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNPurification.blp" # Icon - Research
+anam.0.0 string = "TRIGSTR_5947"        # Name
+aret.0.0 string = "TRIGSTR_6061"        # Tooltip - Learn
+atp1.1.0 string = "TRIGSTR_6060"        # Tooltip - Normal
+atp1.2.0 string = "TRIGSTR_6041"        # Tooltip - Normal
+atp1.3.0 string = "TRIGSTR_6042"        # Tooltip - Normal
+aub1.1.0 string = "TRIGSTR_6062"        # Tooltip - Normal - Extended
+aub1.2.0 string = "TRIGSTR_6043"        # Tooltip - Normal - Extended
+aub1.3.0 string = "TRIGSTR_6044"        # Tooltip - Normal - Extended
+
 [A0EB : ANfb]
 atp1.2.0 string = "TRIGSTR_8038"        # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_8039"        # Tooltip - Normal
@@ -8743,7 +8778,7 @@ ansf.0.0 string = "TRIGSTR_8539"        # Editor Suffix
 amat.0.0 string = "Abilities\\Spells\\Human\\StormBolt\\StormBoltMissile.mdl" # Missile Art
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNdwarvenhammer3.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNdwarvenhammer3.blp" # Icon - Research
-anam.0.0 string = "TRIGSTR_14317"       # Name
+anam.0.0 string = "TRIGSTR_8540"        # Name
 
 [A0ED : ANfb]
 atp1.2.0 string = "TRIGSTR_8291"        # Tooltip - Normal
@@ -9085,7 +9120,7 @@ aub1.4.0 string = "TRIGSTR_9793"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_9794"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_9795"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_9800" @base  # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_8586" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8585" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_8333"        # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_9845"        # Editor Suffix
 aub1.1.0 string = "TRIGSTR_10027"       # Tooltip - Normal - Extended
@@ -9131,7 +9166,7 @@ arut.0.0 string = "TRIGSTR_13027" @base # Tooltip - Learn - Extended
 aub1.1.0 string = "TRIGSTR_13244" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_13309"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_13361"       # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_8588" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8586" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_8336" @base  # Hotkey - Learn
 anam.0.0 string = "TRIGSTR_10157"       # Name
 ansf.0.0 string = "TRIGSTR_9373"        # Editor Suffix
@@ -9159,7 +9194,7 @@ aub1.2.0 string = "TRIGSTR_10118" @base # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_10146" @base # Tooltip - Normal - Extended
 arhk.0.0 string = "TRIGSTR_7419" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_10147"       # Editor Suffix
-atp1.1.0 string = "TRIGSTR_14318"       # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_10148"       # Tooltip - Normal
 
 [A0F6 : AHtc]
 atp1.4.0 string = "TRIGSTR_5020"        # Tooltip - Normal
@@ -9206,28 +9241,28 @@ abpy.0.0 int = 0                        # Button Position - Normal (Y)
 abpx.0.0 int = 3                        # Button Position - Normal (X)
 
 [A0F9 : AIsr]
-anam.0.0 string = "TRIGSTR_10212"       # Name
+anam.0.0 string = "TRIGSTR_10209"       # Name
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNResistantSkin.blp" # Icon - Normal
 ansf.0.0 string = "TRIGSTR_10210"       # Editor Suffix
 aub1.1.0 string = "TRIGSTR_10211"       # Tooltip - Normal - Extended
-atp1.1.0 string = "TRIGSTR_10213"       # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_10212"       # Tooltip - Normal
 abpy.0.0 int = 1                        # Button Position - Normal (Y)
 aub1.2.0 string = "TRIGSTR_3369"        # Tooltip - Normal - Extended
 
 [A0FA : AIsr]
-anam.0.0 string = "TRIGSTR_10216"       # Name
+anam.0.0 string = "TRIGSTR_10213"       # Name
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNResistantSkin.blp" # Icon - Normal
 ansf.0.0 string = "TRIGSTR_10214"       # Editor Suffix
 aub1.1.0 string = "TRIGSTR_10215"       # Tooltip - Normal - Extended
-atp1.1.0 string = "TRIGSTR_10217"       # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_10216"       # Tooltip - Normal
 abpy.0.0 int = 1                        # Button Position - Normal (Y)
 
 [A0FB : AIsr]
-anam.0.0 string = "TRIGSTR_10220"       # Name
+anam.0.0 string = "TRIGSTR_10217"       # Name
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNResistantSkin.blp" # Icon - Normal
 ansf.0.0 string = "TRIGSTR_10218"       # Editor Suffix
 aub1.1.0 string = "TRIGSTR_10219"       # Tooltip - Normal - Extended
-atp1.1.0 string = "TRIGSTR_11002"       # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_10220"       # Tooltip - Normal
 abpy.0.0 int = 1                        # Button Position - Normal (Y)
 
 [A0FC : AUfu]
@@ -9267,9 +9302,9 @@ aub1.3.0 string = "TRIGSTR_706"         # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_12813" @base # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_10136"       # Tooltip - Normal
 aret.0.0 string = "TRIGSTR_10117" @base # Tooltip - Learn
-ahky.0.0 string = "TRIGSTR_8604" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8588" @base  # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_10138" @base # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_10159"       # Name
+anam.0.0 string = "TRIGSTR_10143"       # Name
 ansf.0.0 string = "TRIGSTR_11128"       # Editor Suffix
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNDeadProphetStaff.blp" # Icon - Research
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNDeadProphetStaff.blp" # Icon - Normal
@@ -9340,7 +9375,7 @@ atat.0.0 string = ""                    # Target
 
 [A0FH : Aams]
 ansf.0.0 string = "TRIGSTR_9340" @base  # Editor Suffix
-anam.0.0 string = "TRIGSTR_10271"       # Name
+anam.0.0 string = "TRIGSTR_9446"        # Name
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNPoisonTeeth.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNPoisonTeeth.blp" # Icon - Research
 abpx.0.0 int = 3                        # Button Position - Normal (X)
@@ -9372,7 +9407,7 @@ aub1.3.0 string = "TRIGSTR_10288"       # Tooltip - Normal - Extended
 [A0FL : ACrj]
 end = base
 ansf.0.0 string = "TRIGSTR_5515"        # Editor Suffix
-ahky.0.0 string = "TRIGSTR_8613"        # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8604"        # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_8592"        # Tooltip - Normal - Extended
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 
@@ -9583,7 +9618,7 @@ arut.0.0 string = "TRIGSTR_10563" @base # Tooltip - Learn - Extended
 aub1.1.0 string = "TRIGSTR_10582" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_10583"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_10584"       # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_8625" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8613" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_8366" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_9423"        # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
@@ -9716,8 +9751,8 @@ abpy.0.0 int = 1                        # Button Position - Normal (Y)
 [A0FF : AIcb]
 ansf.0.0 string = "TRIGSTR_11486"       # Editor Suffix
 arhk.0.0 string = "TRIGSTR_8397"        # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_8629"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_8685"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_8625"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_8629"        # Hotkey - Turn Off
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 abpy.0.0 int = 2                        # Button Position - Normal (Y)
 arpx.0.0 int = 2                        # Button Position - Research (X)
@@ -9766,8 +9801,8 @@ aub1.1.0 string = "TRIGSTR_10728"       # Tooltip - Normal - Extended
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrbOfCorruption.blp" # Icon - Research
 aret.0.0 string = "TRIGSTR_10729"       # Tooltip - Learn
 arhk.0.0 string = "TRIGSTR_8636"        # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_8744"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_8761"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_8685"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_8744"        # Hotkey - Turn Off
 arut.0.0 string = "TRIGSTR_10732"       # Tooltip - Learn - Extended
 atp1.2.0 string = "TRIGSTR_10733"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_10734"       # Tooltip - Normal
@@ -9794,7 +9829,7 @@ ahky.0.0 string = "TRIGSTR_10480" @base # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_10273" @base # Tooltip - Normal
 abpx.0.0 int = 3                        # Button Position - Normal (X)
 aub1.1.0 string = "TRIGSTR_9434"        # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14319"       # Name
+anam.0.0 string = "TRIGSTR_10271"       # Name
 ansf.0.0 string = "TRIGSTR_9929"        # Editor Suffix
 arhk.0.0 string = "TRIGSTR_7318"        # Hotkey - Learn
 atp1.2.0 string = "TRIGSTR_10274"       # Tooltip - Normal
@@ -9841,9 +9876,9 @@ auhk.0.0 string = "TRIGSTR_8102"        # Hotkey - Turn Off
 
 [A0GJ : AIbk]
 end = base
-ahky.0.0 string = "TRIGSTR_8884"        # Hotkey - Normal
-anam.0.0 string = "TRIGSTR_8886"        # Name
-atp1.1.0 string = "TRIGSTR_14321" @0    # Tooltip - Normal
+ahky.0.0 string = "TRIGSTR_8761"        # Hotkey - Normal
+anam.0.0 string = "TRIGSTR_8885"        # Name
+atp1.1.0 string = "TRIGSTR_8886" @0     # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_8890" @0     # Tooltip - Normal - Extended
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 ansf.0.0 string = "TRIGSTR_8891" @0     # Editor Suffix
@@ -9851,7 +9886,7 @@ ansf.0.0 string = "TRIGSTR_8891" @0     # Editor Suffix
 [A0GK : AIev]
 end = base
 abpx.0.0 int = 3                        # Button Position - Normal (X)
-atp1.1.0 string = "TRIGSTR_14322" @0    # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_5101" @0     # Tooltip - Normal
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNEvasion.blp" @0 # Icon - Normal
 ansf.0.0 string = "TRIGSTR_8609"        # Editor Suffix
 
@@ -9959,11 +9994,12 @@ atp1.4.0 string = "TRIGSTR_9989"        # Tooltip - Normal
 atp1.5.0 string = "TRIGSTR_10905"       # Tooltip - Normal
 atp1.6.0 string = "TRIGSTR_10910"       # Tooltip - Normal
 arut.0.0 string = "TRIGSTR_7204" @base  # Tooltip - Learn - Extended
+ahky.0.0 string = "TRIGSTR_8400" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_8695" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_10944" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_10945"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_10946"       # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14323"       # Name
+anam.0.0 string = "TRIGSTR_10911"       # Name
 ansf.0.0 string = "TRIGSTR_9936"        # Editor Suffix
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHookChain.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHookChain.blp" # Icon - Research
@@ -9976,7 +10012,6 @@ aret.0.0 string = "TRIGSTR_10915"       # Tooltip - Learn
 aub1.4.0 string = "TRIGSTR_10947"       # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_10958"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_10959"       # Tooltip - Normal - Extended
-ahky.0.0 string = "Z" @base             # Hotkey - Normal
 
 [A0GV : AOae]
 atp1.4.0 string = "TRIGSTR_6011"        # Tooltip - Normal
@@ -10075,7 +10110,7 @@ ansf.0.0 string = "TRIGSTR_11126"       # Editor Suffix
 ansf.0.0 string = "TRIGSTR_10823"       # Editor Suffix
 
 [A0H8 : Aivs]
-ahky.0.0 string = "TRIGSTR_8958" @base  # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_8884" @base  # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_4979" @base  # Tooltip - Normal - Extended
 abpx.0.0 int = 2 @base                  # Button Position - Normal (X)
 ansf.0.0 string = "TRIGSTR_9891" @base  # Editor Suffix
@@ -10109,8 +10144,8 @@ auu1.4.0 string = "TRIGSTR_7025"        # Tooltip - Turn Off - Extended
 auu1.5.0 string = "TRIGSTR_7301"        # Tooltip - Turn Off - Extended
 auu1.6.0 string = "TRIGSTR_7302"        # Tooltip - Turn Off - Extended
 atp1.1.0 string = "TRIGSTR_9098"        # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_9436" @base  # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_9469" @base  # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_8958" @base  # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_9436" @base  # Hotkey - Turn Off
 arhk.0.0 string = "TRIGSTR_8659" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_9988"        # Editor Suffix
 aub1.2.0 string = "TRIGSTR_7884"        # Tooltip - Normal - Extended
@@ -10132,7 +10167,7 @@ arpx.0.0 int = 2                        # Button Position - Research (X)
 [A0HA : ACt2]
 atp1.1.0 string = "TRIGSTR_11093"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_5355"        # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14324"       # Name
+anam.0.0 string = "TRIGSTR_11095"       # Name
 acat.0.0 string = ""                    # Caster
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAnimateDead.blp" # Icon - Normal
 ansf.0.0 string = "TRIGSTR_11096"       # Editor Suffix
@@ -10178,8 +10213,8 @@ aefs.0.0 string = "WayPoint"            # Effect Sound
 anam.0.0 string = "TRIGSTR_11150"       # Name
 ansf.0.0 string = ""                    # Editor Suffix
 aub1.1.0 string = "TRIGSTR_9085"        # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_9498"        # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_9802"        # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_9469"        # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_9498"        # Hotkey - Turn Off
 
 [A0HD : AItb]
 anam.0.0 string = "TRIGSTR_11164"       # Name
@@ -10217,7 +10252,7 @@ arut.0.0 string = "TRIGSTR_3684" @base  # Tooltip - Learn - Extended
 aub1.1.0 string = "TRIGSTR_11204" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_11205"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_11206"       # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_10102" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_9802" @base  # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_8669" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_10104"       # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
@@ -10261,7 +10296,7 @@ aub1.4.0 string = "TRIGSTR_10878"       # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_10879"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_10880"       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_10881" @base # Tooltip - Learn - Extended
-atp1.1.0 string = "TRIGSTR_14325"       # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_10882"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_10883"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_10884"       # Tooltip - Normal
 ahky.0.0 string = "TRIGSTR_8796" @base  # Hotkey - Normal
@@ -10506,7 +10541,7 @@ arut.0.0 string = "TRIGSTR_13071" @base # Tooltip - Learn - Extended
 aub1.1.0 string = "TRIGSTR_11561" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_11562"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_13082"       # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_10380" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_10102" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_8691"        # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_11564"       # Editor Suffix
 
@@ -10538,8 +10573,8 @@ aret.0.0 string = "TRIGSTR_11578"       # Tooltip - Learn
 arut.0.0 string = "TRIGSTR_15946"       # Tooltip - Learn - Extended
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBloodLust.blp" # Icon - Research
 arhk.0.0 string = "TRIGSTR_8692"        # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_10507"       # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_10513"       # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_10380"       # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_10507"       # Hotkey - Turn Off
 atp1.1.0 string = "TRIGSTR_11582"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_15947"       # Tooltip - Normal - Extended
 arpx.0.0 int = 2                        # Button Position - Research (X)
@@ -10678,7 +10713,7 @@ arhk.0.0 string = "TRIGSTR_8075" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_11889"       # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_11890"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_11891"       # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14326"       # Name
+anam.0.0 string = "TRIGSTR_11802"       # Name
 ansf.0.0 string = "TRIGSTR_11862"       # Editor Suffix
 atat.0.0 string = ""                    # Target
 amat.0.0 string = ""                    # Missile Art
@@ -10967,7 +11002,7 @@ aub1.4.0 string = "TRIGSTR_13561"       # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_13562"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_13919"       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_12261" @base # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_10514" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_10513" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_8828" @base  # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_12099"       # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_12100"       # Tooltip - Normal - Extended
@@ -11266,7 +11301,7 @@ ansf.0.0 string = "TRIGSTR_12191" @base # Editor Suffix
 atp1.2.0 string = "TRIGSTR_12192"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_12193"       # Tooltip - Normal
 arhk.0.0 string = "TRIGSTR_10448"       # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_6922"        # Name
+anam.0.0 string = "TRIGSTR_6448"        # Name
 ahky.0.0 string = "TRIGSTR_9940"        # Hotkey - Normal
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNNetherSwap.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNNetherSwap.blp" # Icon - Research
@@ -11289,7 +11324,7 @@ ansf.0.0 string = "TRIGSTR_16647" @base # Editor Suffix
 atp1.2.0 string = "TRIGSTR_12414"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_12415"       # Tooltip - Normal
 arhk.0.0 string = "TRIGSTR_10470"       # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_6932"        # Name
+anam.0.0 string = "TRIGSTR_6922"        # Name
 ahky.0.0 string = "TRIGSTR_11220"       # Hotkey - Normal
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNDarknessVersusLight.blp" # Icon - Normal
 abpx.0.0 int = 3                        # Button Position - Normal (X)
@@ -11299,11 +11334,11 @@ ansf.0.0 string = "TRIGSTR_12425" @base # Editor Suffix
 atp1.2.0 string = "TRIGSTR_12421"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_12422"       # Tooltip - Normal
 arhk.0.0 string = "TRIGSTR_10812"       # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_10333"       # Name
+anam.0.0 string = "TRIGSTR_6932"        # Name
 ahky.0.0 string = "TRIGSTR_11348"       # Hotkey - Normal
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNNetherSwap.blp" # Icon - Normal
 abpx.0.0 int = 3                        # Button Position - Normal (X)
-atp1.1.0 string = "TRIGSTR_12416"       # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_10333"       # Tooltip - Normal
 
 [A0A8 : AHav]
 end = base
@@ -11480,7 +11515,7 @@ aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNRegenerationAura.b
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerationAura.blp" # Icon - Research
 atat.0.0 string = "Abilities\\Spells\\Human\\DevotionAura\\DevotionAura.mdl" # Target
 arhk.0.0 string = "TRIGSTR_9996"        # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_14081"       # Name
+anam.0.0 string = "TRIGSTR_12397"       # Name
 aret.0.0 string = "TRIGSTR_12398"       # Tooltip - Learn
 atp1.1.0 string = "TRIGSTR_12399"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_12400"       # Tooltip - Normal
@@ -11511,7 +11546,7 @@ aani.0.0 string = "stand"               # Animation Names
 abpx.0.0 int = 1                        # Button Position - Normal (X)
 abpy.0.0 int = 2                        # Button Position - Normal (Y)
 arpx.0.0 int = 1                        # Button Position - Research (X)
-arhk.0.0 string = "TRIGSTR_10515"       # Hotkey - Learn
+arhk.0.0 string = "TRIGSTR_10514"       # Hotkey - Learn
 aret.0.0 string = "TRIGSTR_12381"       # Tooltip - Learn
 arut.0.0 string = "TRIGSTR_12437"       # Tooltip - Learn - Extended
 
@@ -11536,7 +11571,7 @@ ansf.0.0 string = "TRIGSTR_12424"       # Editor Suffix
 ansf.0.0 string = "TRIGSTR_12454"       # Editor Suffix
 
 [A0J5 : Aprg]
-ahky.0.0 string = "TRIGSTR_10519"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_10515"       # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_12471"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_12472"       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_12473"       # Editor Suffix
@@ -11743,7 +11778,7 @@ aub1.4.0 string = "TRIGSTR_9326"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_9345"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_9346"        # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_9355" @base  # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_10588" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_10519" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_10089" @base # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_9503" @base  # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_9614" @base  # Tooltip - Normal - Extended
@@ -11869,10 +11904,11 @@ ansf.0.0 string = "TRIGSTR_12699"       # Editor Suffix
 ansf.0.0 string = "TRIGSTR_5357"        # Editor Suffix
 
 [A0JX : Aprg]
-abpx.0.0 int = 2                        # Button Position - Normal (X)
+ahky.0.0 string = "TRIGSTR_10564"       # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_12759"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_17054"       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_12681"       # Editor Suffix
+abpx.0.0 int = 2                        # Button Position - Normal (X)
 atp1.2.0 string = "TRIGSTR_12761"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_12762"       # Tooltip - Normal
 atp1.4.0 string = "TRIGSTR_12763"       # Tooltip - Normal
@@ -11889,8 +11925,7 @@ arhk.0.0 string = "TRIGSTR_10468"       # Hotkey - Learn
 arut.0.0 string = "TRIGSTR_7844"        # Tooltip - Learn - Extended
 aret.0.0 string = "TRIGSTR_12772"       # Tooltip - Learn
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNElektroShock.blp" # Icon - Normal
-anam.0.0 string = "TRIGSTR_14338"       # Name
-ahky.0.0 string = "C"                   # Hotkey - Normal
+anam.0.0 string = "TRIGSTR_12773"       # Name
 
 [A0JY : AItb]
 anam.0.0 string = "TRIGSTR_12209"       # Name
@@ -12094,7 +12129,7 @@ aub1.1.0 string = "TRIGSTR_12961" @base # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_12962"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_12963"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_12964"       # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_10720" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_10588" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_10743" @base # Hotkey - Learn
 anam.0.0 string = "TRIGSTR_12966"       # Name
 aret.0.0 string = "TRIGSTR_12967"       # Tooltip - Learn
@@ -12281,7 +12316,7 @@ arhk.0.0 string = "TRIGSTR_11617" @base # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_16499" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_16500"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_16501"       # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_14327"       # Name
+anam.0.0 string = "TRIGSTR_13111"       # Name
 ansf.0.0 string = "TRIGSTR_1284"        # Editor Suffix
 amat.0.0 string = ""                    # Missile Art
 asat.0.0 string = ""                    # Special
@@ -12459,8 +12494,8 @@ auu1.6.0 string = "TRIGSTR_11068"       # Tooltip - Turn Off - Extended
 atp1.1.0 string = "TRIGSTR_13393"       # Tooltip - Normal
 arut.0.0 string = "TRIGSTR_13979"       # Tooltip - Learn - Extended
 aret.0.0 string = "TRIGSTR_13986"       # Tooltip - Learn
-ahky.0.0 string = "TRIGSTR_10730"       # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_10751"       # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_10720"       # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_10730"       # Hotkey - Turn Off
 aubx.0.0 int = 0                        # Button Position - Turn Off (X)
 auby.0.0 int = 0                        # Button Position - Turn Off (Y)
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNInnerFire.blp" # Icon - Research
@@ -12568,7 +12603,7 @@ atp1.3.0 string = "TRIGSTR_13468"       # Tooltip - Normal
 ansf.0.0 string = "TRIGSTR_12620"       # Editor Suffix
 arpx.0.0 int = 2                        # Button Position - Research (X)
 arar.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNHardenedSkin.blp" # Icon - Research
-ahky.0.0 string = "TRIGSTR_10780"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_10751"       # Hotkey - Normal
 atp1.2.0 string = "TRIGSTR_13564"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_13565"       # Tooltip - Normal
 atp1.4.0 string = "TRIGSTR_13566"       # Tooltip - Normal
@@ -12672,7 +12707,7 @@ arut.0.0 string = "TRIGSTR_12079"       # Tooltip - Learn - Extended
 atp1.1.0 string = "TRIGSTR_13925"       # Tooltip - Normal
 arhk.0.0 string = "TRIGSTR_11269" @base # Hotkey - Learn
 aret.0.0 string = "TRIGSTR_13926"       # Tooltip - Learn
-ahky.0.0 string = "TRIGSTR_10808" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_10780" @base # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_15275" @base # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_15049"       # Editor Suffix
 anam.0.0 string = "TRIGSTR_13928"       # Name
@@ -12733,7 +12768,7 @@ arut.0.0 string = "TRIGSTR_14520" @base # Tooltip - Learn - Extended
 aub1.1.0 string = "TRIGSTR_14521" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_14522"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_14523"       # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_10814" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_10808" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_11319" @base # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_13737" @base # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
@@ -12755,14 +12790,14 @@ aub1.2.0 string = "TRIGSTR_13747"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_13748"       # Tooltip - Normal - Extended
 
 [A0M2 : Ahwd]
-ahky.0.0 string = "TRIGSTR_10965" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_10814" @base # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_13799" @base # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_13800"       # Editor Suffix
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHealingWard.blp" # Icon - Research
 auar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHealingWard.blp" # Icon - Turn Off
 arpx.0.0 int = 2                        # Button Position - Research (X)
 arhk.0.0 string = "TRIGSTR_11407"       # Hotkey - Learn
-auhk.0.0 string = "TRIGSTR_10998"       # Hotkey - Turn Off
+auhk.0.0 string = "TRIGSTR_10965"       # Hotkey - Turn Off
 atp1.2.0 string = "TRIGSTR_13802"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_13803"       # Tooltip - Normal
 atp1.4.0 string = "TRIGSTR_13804"       # Tooltip - Normal
@@ -12957,7 +12992,7 @@ aub1.1.0 string = "TRIGSTR_16693" @base # Tooltip - Normal - Extended
 atp1.1.0 string = "TRIGSTR_13847"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_13866"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_13874"       # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_11037" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_10998" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_11516" @base # Hotkey - Learn
 anam.0.0 string = "TRIGSTR_13878"       # Name
 aret.0.0 string = "TRIGSTR_13879"       # Tooltip - Learn
@@ -12995,7 +13030,7 @@ ansf.0.0 string = "TRIGSTR_14307"       # Editor Suffix
 [A0MR : ACrj]
 end = base
 ansf.0.0 string = "TRIGSTR_14071"       # Editor Suffix
-ahky.0.0 string = "TRIGSTR_11506"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_11037"       # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_14073"       # Tooltip - Normal - Extended
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 
@@ -13011,7 +13046,7 @@ aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNRegenerationAura.b
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerationAura.blp" # Icon - Research
 atat.0.0 string = ""                    # Target
 arhk.0.0 string = "TRIGSTR_11983"       # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_14097"       # Name
+anam.0.0 string = "TRIGSTR_14081"       # Name
 aret.0.0 string = "TRIGSTR_14082"       # Tooltip - Learn
 atp1.1.0 string = "TRIGSTR_14083"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_14084"       # Tooltip - Normal
@@ -13034,7 +13069,7 @@ aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNRegenerationAura.b
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerationAura.blp" # Icon - Research
 atat.0.0 string = ""                    # Target
 arhk.0.0 string = "TRIGSTR_11984"       # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_14113"       # Name
+anam.0.0 string = "TRIGSTR_14097"       # Name
 aret.0.0 string = "TRIGSTR_14098"       # Tooltip - Learn
 atp1.1.0 string = "TRIGSTR_14099"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_14100"       # Tooltip - Normal
@@ -13057,7 +13092,7 @@ aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNRegenerationAura.b
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerationAura.blp" # Icon - Research
 atat.0.0 string = ""                    # Target
 arhk.0.0 string = "TRIGSTR_12032"       # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_14129"       # Name
+anam.0.0 string = "TRIGSTR_14113"       # Name
 aret.0.0 string = "TRIGSTR_14114"       # Tooltip - Learn
 atp1.1.0 string = "TRIGSTR_14115"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_14116"       # Tooltip - Normal
@@ -13080,7 +13115,7 @@ aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNRegenerationAura.b
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerationAura.blp" # Icon - Research
 atat.0.0 string = ""                    # Target
 arhk.0.0 string = "TRIGSTR_12033"       # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_14145"       # Name
+anam.0.0 string = "TRIGSTR_14129"       # Name
 aret.0.0 string = "TRIGSTR_14130"       # Tooltip - Learn
 atp1.1.0 string = "TRIGSTR_14131"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_14132"       # Tooltip - Normal
@@ -13103,7 +13138,7 @@ aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNRegenerationAura.b
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerationAura.blp" # Icon - Research
 atat.0.0 string = ""                    # Target
 arhk.0.0 string = "TRIGSTR_12042"       # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_14162"       # Name
+anam.0.0 string = "TRIGSTR_14145"       # Name
 aret.0.0 string = "TRIGSTR_14146"       # Tooltip - Learn
 atp1.1.0 string = "TRIGSTR_14147"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_14148"       # Tooltip - Normal
@@ -13126,7 +13161,7 @@ aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNRegenerationAura.b
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerationAura.blp" # Icon - Research
 atat.0.0 string = ""                    # Target
 arhk.0.0 string = "TRIGSTR_12095"       # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_14353"       # Name
+anam.0.0 string = "TRIGSTR_14162"       # Name
 aret.0.0 string = "TRIGSTR_14163"       # Tooltip - Learn
 atp1.1.0 string = "TRIGSTR_14164"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_14165"       # Tooltip - Normal
@@ -13448,7 +13483,7 @@ asat.0.0 string = "Abilities\\Weapons\\Bolt\\BoltImpact.mdl" # Special
 aani.0.0 string = "spell,throw"         # Animation Names
 
 [A0O6 : ACs7]
-anam.0.0 string = "TRIGSTR_14332"       # Name
+anam.0.0 string = "TRIGSTR_13209"       # Name
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNEnt.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNEnt.blp" # Icon - Research
 asat.0.0 string = ""                    # Special
@@ -13467,7 +13502,7 @@ aub1.4.0 string = "TRIGSTR_14194"       # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_14208"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_14507"       # Tooltip - Normal - Extended
 arhk.0.0 string = "TRIGSTR_12210"       # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_11512"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_11506"       # Hotkey - Normal
 ansf.0.0 string = "TRIGSTR_14509"       # Editor Suffix
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
@@ -13735,7 +13770,7 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCRFrostShock.blp" # I
 
 [A0P6 : ACen]
 end = base
-ahky.0.0 string = "TRIGSTR_11580"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_11512"       # Hotkey - Normal
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 aub1.1.0 string = "TRIGSTR_13088"       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_13089" @0    # Editor Suffix
@@ -13785,8 +13820,8 @@ atp1.1.0 string = "TRIGSTR_15244"       # Tooltip - Normal
 atp1.2.0 string = "TRIGSTR_14802"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_14803"       # Tooltip - Normal
 aut1.1.0 string = "TRIGSTR_13248"       # Tooltip - Turn Off
-ahky.0.0 string = "TRIGSTR_11581" @base # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_11907" @base # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_11580" @base # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_11581" @base # Hotkey - Turn Off
 arhk.0.0 string = "TRIGSTR_7736" @base  # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_14805" @base # Editor Suffix
 aub1.1.0 string = "TRIGSTR_15245" @base # Tooltip - Normal - Extended
@@ -13954,7 +13989,7 @@ atp1.2.0 string = "TRIGSTR_15039"       # Tooltip - Normal
 atp1.3.0 string = "TRIGSTR_15040"       # Tooltip - Normal
 arut.0.0 string = "TRIGSTR_15041"       # Tooltip - Learn - Extended
 arhk.0.0 string = "TRIGSTR_12369"       # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_11909"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_11907"       # Hotkey - Normal
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 arpx.0.0 int = 2                        # Button Position - Research (X)
 aub1.1.0 string = "TRIGSTR_15045"       # Tooltip - Normal - Extended
@@ -14085,7 +14120,7 @@ aub1.1.0 string = "TRIGSTR_15124"       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_15125" @0    # Editor Suffix
 
 [A0Q6 : Aprg]
-ahky.0.0 string = "TRIGSTR_12098"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_11909"       # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_14701"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_5764"        # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_14032"       # Editor Suffix
@@ -14202,7 +14237,7 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNElektroShock.blp" # I
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNElektroShock.blp" # Icon - Research
 arut.0.0 string = "TRIGSTR_17066"       # Tooltip - Learn - Extended
 arhk.0.0 string = "TRIGSTR_12531"       # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_12273"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_12098"       # Hotkey - Normal
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 asat.0.0 string = "Abilities\\Spells\\Other\\Monsoon\\MonsoonRain.mdl" # Special
 atat.0.0 string = "Abilities\\Spells\\Other\\Monsoon\\MonsoonBoltTarget.mdl" # Target
@@ -14211,7 +14246,7 @@ aret.0.0 string = "TRIGSTR_14495"       # Tooltip - Learn
 aani.0.0 string = "spell,channel"       # Animation Names
 
 [A0QE : Aprg]
-ahky.0.0 string = "TRIGSTR_12377"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_12273"       # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_15321"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_14744"       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_15323"       # Editor Suffix
@@ -14254,7 +14289,7 @@ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNElektroShock.blp" # I
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNElektroShock.blp" # Icon - Research
 arut.0.0 string = "TRIGSTR_17073"       # Tooltip - Learn - Extended
 arhk.0.0 string = "TRIGSTR_12533"       # Hotkey - Learn
-ahky.0.0 string = "TRIGSTR_12470"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_12377"       # Hotkey - Normal
 abpx.0.0 int = 2                        # Button Position - Normal (X)
 asat.0.0 string = "Abilities\\Spells\\Other\\Monsoon\\MonsoonRain.mdl" # Special
 atat.0.0 string = "Abilities\\Spells\\Other\\Monsoon\\MonsoonBoltTarget.mdl" # Target
@@ -14328,7 +14363,7 @@ aub1.3.0 string = "TRIGSTR_11350"       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_15419"       # Editor Suffix
 
 [A0QI : AOfs]
-ahky.0.0 string = "TRIGSTR_12503"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_12470"       # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_10992"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_13287"       # Tooltip - Normal - Extended
 abpx.0.0 int = 2                        # Button Position - Normal (X)
@@ -14394,7 +14429,7 @@ atat.0.0 string = "Abilities\\Spells\\Other\\Monsoon\\MonsoonBoltTarget.mdl" # T
 ata0.0.0 string = "origin"              # Target Attachment Point 1
 
 [A0QN : Aprg]
-ahky.0.0 string = "TRIGSTR_12651"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_12503"       # Hotkey - Normal
 atp1.1.0 string = "TRIGSTR_15361"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_15329"       # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_15346"       # Editor Suffix
@@ -14547,7 +14582,7 @@ aub1.4.0 string = "TRIGSTR_6622"        # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_7697"        # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_17079"       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_7699" @base  # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_12661" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_12651" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_12908" @base # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_14038" @base # Editor Suffix
 aub1.1.0 string = "TRIGSTR_17081" @base # Tooltip - Normal - Extended
@@ -14948,7 +14983,7 @@ anam.0.0 string = "TRIGSTR_16376"       # Name
 
 [A0SB : AIau]
 ansf.0.0 string = "TRIGSTR_16377"       # Editor Suffix
-anam.0.0 string = "TRIGSTR_12907"       # Name
+anam.0.0 string = "TRIGSTR_12903"       # Name
 atat.0.0 string = ""                    # Target
 
 [A0SC : AIar]
@@ -15102,9 +15137,9 @@ ansf.0.0 string = "TRIGSTR_16234"       # Editor Suffix
 
 [A0SQ : AIau]
 ansf.0.0 string = "TRIGSTR_16488"       # Editor Suffix
-anam.0.0 string = "TRIGSTR_12923"       # Name
+anam.0.0 string = "TRIGSTR_12907"       # Name
 atat.0.0 string = ""                    # Target
-atp1.1.0 string = "TRIGSTR_14356"       # Tooltip - Normal
+atp1.1.0 string = "TRIGSTR_12923"       # Tooltip - Normal
 aub1.1.0 string = "TRIGSTR_12902"       # Tooltip - Normal - Extended
 
 [A0SR : AIau]
@@ -15190,7 +15225,7 @@ ansf.0.0 string = "TRIGSTR_16556"       # Editor Suffix
 aub1.1.0 string = "TRIGSTR_16557" @0    # Tooltip - Normal - Extended
 
 [A0T0 : AIsr]
-anam.0.0 string = "TRIGSTR_14364"       # Name
+anam.0.0 string = "TRIGSTR_11002"       # Name
 aart.0.0 string = "ReplaceableTextures\\PassiveButtons\\PASBTNResistantSkin.blp" # Icon - Normal
 ansf.0.0 string = "TRIGSTR_11036"       # Editor Suffix
 atp1.1.0 string = "TRIGSTR_4944"        # Tooltip - Normal
@@ -15280,8 +15315,8 @@ aub1.1.0 string = "TRIGSTR_14006"       # Tooltip - Normal - Extended
 
 [A0TR : Ablo]
 end = base
-ahky.0.0 string = "TRIGSTR_12728"       # Hotkey - Normal
-auhk.0.0 string = "TRIGSTR_12784"       # Hotkey - Turn Off
+ahky.0.0 string = "TRIGSTR_12661"       # Hotkey - Normal
+auhk.0.0 string = "TRIGSTR_12728"       # Hotkey - Turn Off
 ansf.0.0 string = "TRIGSTR_14289"       # Editor Suffix
 
 [A0TS : Aste]
@@ -15418,7 +15453,7 @@ aub1.3.0 string = "TRIGSTR_7714" @base  # Tooltip - Normal - Extended
 ansf.0.0 string = "TRIGSTR_14971"       # Editor Suffix
 abpx.0.0 int = 3                        # Button Position - Normal (X)
 arpx.0.0 int = 3                        # Button Position - Research (X)
-anam.0.0 string = "TRIGSTR_14363"       # Name
+anam.0.0 string = "TRIGSTR_13408"       # Name
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHoly-Thunder.blp" # Icon - Normal
 arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHoly-Thunder.blp" # Icon - Research
 atp1.1.0 string = "TRIGSTR_17001"       # Tooltip - Normal
@@ -15597,7 +15632,7 @@ aub1.4.0 string = "TRIGSTR_15684"       # Tooltip - Normal - Extended
 aub1.5.0 string = "TRIGSTR_15685"       # Tooltip - Normal - Extended
 aub1.6.0 string = "TRIGSTR_15686"       # Tooltip - Normal - Extended
 arut.0.0 string = "TRIGSTR_16720" @base # Tooltip - Learn - Extended
-ahky.0.0 string = "TRIGSTR_12890" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_12784" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_13749" @base # Hotkey - Learn
 aub1.1.0 string = "TRIGSTR_15688" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_15689"       # Tooltip - Normal - Extended
@@ -15936,7 +15971,7 @@ acat.0.0 string = ""                    # Caster
 ansf.0.0 string = "TRIGSTR_15535"       # Editor Suffix
 
 [A0NV : ACfb]
-anam.0.0 string = "TRIGSTR_14367"       # Name
+anam.0.0 string = "TRIGSTR_14238"       # Name
 ansf.0.0 string = "TRIGSTR_14239"       # Editor Suffix
 amat.0.0 string = ""                    # Missile Art
 
@@ -16153,10 +16188,10 @@ arut.0.0 string = "TRIGSTR_15270"       # Tooltip - Learn - Extended
 
 [A0WS : Aivs]
 end = base
-ahky.0.0 string = "TRIGSTR_12965"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_12890"       # Hotkey - Normal
 aub1.1.0 string = "TRIGSTR_1946"        # Tooltip - Normal - Extended
 abpx.0.0 int = 2                        # Button Position - Normal (X)
-ansf.0.0 string = "TRIGSTR_15717"       # Editor Suffix
+ansf.0.0 string = "TRIGSTR_18057"       # Editor Suffix
 
 [A006 : AOcl]
 anam.0.0 string = "TRIGSTR_7839"        # Name
@@ -16566,7 +16601,7 @@ arut.0.0 string = "TRIGSTR_16884" @base # Tooltip - Learn - Extended
 aub1.1.0 string = "TRIGSTR_16885" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_16886" @base # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_16887" @base # Tooltip - Normal - Extended
-ahky.0.0 string = "TRIGSTR_13040" @base # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_12965" @base # Hotkey - Normal
 arhk.0.0 string = "TRIGSTR_14173" @base # Hotkey - Learn
 ansf.0.0 string = "TRIGSTR_14903"       # Editor Suffix
 aani.0.0 string = "spell"               # Animation Names
@@ -16903,7 +16938,7 @@ abpx.0.0 int = 1 @0                     # Button Position - Normal (X)
 ansf.0.0 string = "TRIGSTR_10179" @base # Editor Suffix
 anam.0.0 string = "TRIGSTR_9270"        # Name
 abpx.0.0 int = 2                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14368"       # Hotkey - Normal
+ahky.0.0 string = "TRIGSTR_13040"       # Hotkey - Normal
 auhk.0.0 string = ""                    # Hotkey - Turn Off
 arhk.0.0 string = "TRIGSTR_14175"       # Hotkey - Learn
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNNatureRestore.blp" # Icon - Normal
@@ -17086,7 +17121,7 @@ ansf.0.0 string = "TRIGSTR_13249" @base # Editor Suffix
 aub1.1.0 string = "TRIGSTR_17526" @base # Tooltip - Normal - Extended
 aub1.2.0 string = "TRIGSTR_17527"       # Tooltip - Normal - Extended
 aub1.3.0 string = "TRIGSTR_17528"       # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_13265"       # Name
+anam.0.0 string = "TRIGSTR_10159"       # Name
 aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNDeadProphetStaff.blp" # Icon - Normal
 
 [A0IU : ANcl]
@@ -17134,701 +17169,3 @@ ansf.0.0 string = "TRIGSTR_13488"       # Editor Suffix
 
 [A0KF : AItx]
 ansf.0.0 string = "TRIGSTR_13493"       # Editor Suffix
-
-[XT00 : ANcl]
-anam.0.0 string = "TRIGSTR_14369"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTreeOfLife.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14370"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14371"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13476"       # Hotkey - Normal
-
-[XT01 : ANcl]
-anam.0.0 string = "TRIGSTR_14372"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTreeOfLife.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14373"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14374"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_12864"       # Hotkey - Normal
-
-[XT02 : ANcl]
-anam.0.0 string = "TRIGSTR_14375"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAncientOfWar.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14376"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14379"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14415"       # Hotkey - Normal
-
-[XT03 : ANcl]
-anam.0.0 string = "TRIGSTR_14380"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14381"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14382"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13483"       # Hotkey - Normal
-
-[XT04 : ANcl]
-anam.0.0 string = "TRIGSTR_14383"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCrypt.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14384"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14385"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14386"       # Hotkey - Normal
-
-[XT05 : ANcl]
-anam.0.0 string = "TRIGSTR_14387"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14388"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14389"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13685"       # Hotkey - Normal
-
-[XT06 : ANcl]
-anam.0.0 string = "TRIGSTR_14390"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAncientOfWar.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14391"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14392"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13689"       # Hotkey - Normal
-
-[XT07 : ANcl]
-anam.0.0 string = "TRIGSTR_14393"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14394"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14395"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13703"       # Hotkey - Normal
-
-[XT08 : ANcl]
-anam.0.0 string = "TRIGSTR_14396"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14397"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14398"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_8514"        # Hotkey - Normal
-
-[XT09 : ANcl]
-anam.0.0 string = "TRIGSTR_14399"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCrypt.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14400"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14401"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14402"       # Hotkey - Normal
-
-[XT0A : ANcl]
-anam.0.0 string = "TRIGSTR_14416"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAncientOfWind.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14635"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14417"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14418"       # Hotkey - Normal
-
-[XT0B : ANcl]
-anam.0.0 string = "TRIGSTR_14419"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAncientOfLore.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14421"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14422"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14423"       # Hotkey - Normal
-
-[XT0C : ANcl]
-anam.0.0 string = "TRIGSTR_14424"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14425"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14426"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14427"       # Hotkey - Normal
-
-[XT0D : ANcl]
-anam.0.0 string = "TRIGSTR_14429"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCrypt.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14437"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14438"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14458"       # Hotkey - Normal
-
-[XT0E : ANcl]
-anam.0.0 string = "TRIGSTR_14459"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14461"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14462"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14463"       # Hotkey - Normal
-
-[XT0F : ANcl]
-anam.0.0 string = "TRIGSTR_14468"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNArcaneSanctum.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14474"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14475"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14476"       # Hotkey - Normal
-
-[XT0G : ANcl]
-anam.0.0 string = "TRIGSTR_14477"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14478"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14487"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14489"       # Hotkey - Normal
-
-[XT0H : ANcl]
-anam.0.0 string = "TRIGSTR_14490"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAncientOfLore.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14501"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14502"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14505"       # Hotkey - Normal
-
-[XT0I : ANcl]
-anam.0.0 string = "TRIGSTR_14508"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNNecropolis.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14514"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14515"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14530"       # Hotkey - Normal
-
-[XT0J : ANcl]
-anam.0.0 string = "TRIGSTR_14547"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14553"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14554"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14555"       # Hotkey - Normal
-
-[XT0K : ANcl]
-anam.0.0 string = "TRIGSTR_14558"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCrypt.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14559"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14560"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14561"       # Hotkey - Normal
-
-[XT0L : ANcl]
-anam.0.0 string = "TRIGSTR_14562"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14563"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14564"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14565"       # Hotkey - Normal
-
-[XT0M : ANcl]
-anam.0.0 string = "TRIGSTR_14567"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNWorkshop.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14573"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14574"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14575"       # Hotkey - Normal
-
-[XT0N : ANcl]
-anam.0.0 string = "TRIGSTR_14576"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNWorkshop.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14577"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14578"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_12957"       # Hotkey - Normal
-
-[XT0O : ANcl]
-anam.0.0 string = "TRIGSTR_14579"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAncientOfWar.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14580"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14581"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14491"       # Hotkey - Normal
-
-[XT0P : ANcl]
-anam.0.0 string = "TRIGSTR_14582"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14584"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14588"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14590"       # Hotkey - Normal
-
-[XT0Q : ANcl]
-anam.0.0 string = "TRIGSTR_14591"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14600"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14601"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13025"       # Hotkey - Normal
-
-[XT0R : ANcl]
-anam.0.0 string = "TRIGSTR_14603"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14615"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14616"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13235"       # Hotkey - Normal
-
-[XT0S : ANcl]
-anam.0.0 string = "TRIGSTR_14626"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14629"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14630"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14492"       # Hotkey - Normal
-
-[XT0T : ANcl]
-anam.0.0 string = "TRIGSTR_14632"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAncientOfWar.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14633"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14634"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_8515"        # Hotkey - Normal
-
-[XT0U : ANcl]
-anam.0.0 string = "TRIGSTR_14636"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAncientOfWind.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_15009"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14637"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_8516"        # Hotkey - Normal
-
-[XT0V : ANcl]
-anam.0.0 string = "TRIGSTR_14638"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAncientOfLore.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14640"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14641"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_8519"        # Hotkey - Normal
-
-[XT0W : ANcl]
-anam.0.0 string = "TRIGSTR_14644"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNAncientOfLore.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14645"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14648"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_11318"       # Hotkey - Normal
-
-[XT0X : ANcl]
-anam.0.0 string = "TRIGSTR_14649"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNOrcBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14650"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14651"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_12748"       # Hotkey - Normal
-
-[XT0Y : ANcl]
-anam.0.0 string = "TRIGSTR_14652"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14653"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14654"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13240"       # Hotkey - Normal
-
-[XT0Z : ANcl]
-anam.0.0 string = "TRIGSTR_14655"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNNecropolis.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14656"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14657"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14658"       # Hotkey - Normal
-
-[XT10 : ANcl]
-anam.0.0 string = "TRIGSTR_14659"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCrypt.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14660"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14661"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14662"       # Hotkey - Normal
-
-[XT11 : ANcl]
-anam.0.0 string = "TRIGSTR_14663"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCrypt.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14664"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14665"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14666"       # Hotkey - Normal
-
-[XT12 : ANcl]
-anam.0.0 string = "TRIGSTR_14667"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCrypt.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14668"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14669"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14670"       # Hotkey - Normal
-
-[XT13 : ANcl]
-anam.0.0 string = "TRIGSTR_14671"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCrypt.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14672"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14673"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14510"       # Hotkey - Normal
-
-[XT14 : ANcl]
-anam.0.0 string = "TRIGSTR_14674"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14678"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14681"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14589"       # Hotkey - Normal
-
-[XT15 : ANcl]
-anam.0.0 string = "TRIGSTR_14682"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNArcaneSanctum.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14683"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14685"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14686"       # Hotkey - Normal
-
-[XT16 : ANcl]
-anam.0.0 string = "TRIGSTR_14689"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14690"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14691"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14692"       # Hotkey - Normal
-
-[XT17 : ANcl]
-anam.0.0 string = "TRIGSTR_14693"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBarracks.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14694"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14698"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13280"       # Hotkey - Normal
-
-[XT18 : ANcl]
-anam.0.0 string = "TRIGSTR_14699"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNWorkshop.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14700"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14707"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13290"       # Hotkey - Normal
-
-[XT19 : ANcl]
-anam.0.0 string = "TRIGSTR_14710"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNWorkshop.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14712"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14713"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14717"       # Hotkey - Normal
-
-[XT1A : ANcl]
-anam.0.0 string = "TRIGSTR_14718"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNShrine.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14736"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14737"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14738"       # Hotkey - Normal
-
-[XT1B : ANcl]
-anam.0.0 string = "TRIGSTR_14739"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNShrine.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14740"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14741"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13255"       # Hotkey - Normal
-
-[XT1C : ANcl]
-anam.0.0 string = "TRIGSTR_14742"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCrypt.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14743"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14745"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_13511"       # Hotkey - Normal
-
-[XT1D : ANcl]
-anam.0.0 string = "TRIGSTR_14746"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCrypt.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14748"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14750"       # Tooltip - Normal - Extended
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-ahky.0.0 string = "TRIGSTR_14751"       # Hotkey - Normal
-
-[XT1E : Aspb]
-anam.0.0 string = "TRIGSTR_14752"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14753"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14754"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12655"       # Hotkey - Normal
-
-[XT1F : Aspb]
-anam.0.0 string = "TRIGSTR_14755"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14756"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14757"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12729"       # Hotkey - Normal
-
-[XT1G : Aspb]
-anam.0.0 string = "TRIGSTR_14758"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14759"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14763"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12756"       # Hotkey - Normal
-
-[XT1H : Aspb]
-anam.0.0 string = "TRIGSTR_14774"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14776"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14777"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12830"       # Hotkey - Normal
-
-[XT1I : Aspb]
-anam.0.0 string = "TRIGSTR_14778"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14779"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14780"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12914"       # Hotkey - Normal
-
-[XT1J : Aspb]
-anam.0.0 string = "TRIGSTR_14785"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14786"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14787"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12915"       # Hotkey - Normal
-
-[XT1K : Aspb]
-anam.0.0 string = "TRIGSTR_14788"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14790"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14807"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12916"       # Hotkey - Normal
-
-[XT1L : Aspb]
-anam.0.0 string = "TRIGSTR_14808"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14810"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14814"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12917"       # Hotkey - Normal
-
-[XT1M : Aspb]
-anam.0.0 string = "TRIGSTR_14815"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14816"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14817"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12918"       # Hotkey - Normal
-
-[XT1N : Aspb]
-anam.0.0 string = "TRIGSTR_14819"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14820"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14821"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12970"       # Hotkey - Normal
-
-[XT1O : Aspb]
-anam.0.0 string = "TRIGSTR_14822"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14823"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14824"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12977"       # Hotkey - Normal
-
-[XT1P : Aspb]
-anam.0.0 string = "TRIGSTR_14828"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14829"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14830"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_12981"       # Hotkey - Normal
-
-[XT1Q : Aspb]
-anam.0.0 string = "TRIGSTR_14831"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14832"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14833"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13065"       # Hotkey - Normal
-
-[XT1R : Aspb]
-anam.0.0 string = "TRIGSTR_14834"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14835"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14836"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13085"       # Hotkey - Normal
-
-[XT1S : Aspb]
-anam.0.0 string = "TRIGSTR_14837"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14851"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14856"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13098"       # Hotkey - Normal
-
-[XT1T : Aspb]
-anam.0.0 string = "TRIGSTR_14857"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14858"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14859"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13112"       # Hotkey - Normal
-
-[XT1U : Aspb]
-anam.0.0 string = "TRIGSTR_14860"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14874"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14875"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13130"       # Hotkey - Normal
-
-[XT1V : Aspb]
-anam.0.0 string = "TRIGSTR_14876"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14877"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14889"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13156"       # Hotkey - Normal
-
-[XT1W : Aspb]
-anam.0.0 string = "TRIGSTR_14890"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14891"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14892"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13159"       # Hotkey - Normal
-
-[XT1X : Aspb]
-anam.0.0 string = "TRIGSTR_14893"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14894"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14896"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13182"       # Hotkey - Normal
-
-[XT1Y : Aspb]
-anam.0.0 string = "TRIGSTR_14909"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14910"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14911"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13195"       # Hotkey - Normal
-
-[XT1Z : Aspb]
-anam.0.0 string = "TRIGSTR_14914"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14916"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14936"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13288"       # Hotkey - Normal
-
-[XT20 : Aspb]
-anam.0.0 string = "TRIGSTR_14938"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14939"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14940"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13333"       # Hotkey - Normal
-
-[XT21 : Aspb]
-anam.0.0 string = "TRIGSTR_14941"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14942"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14944"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13334"       # Hotkey - Normal
-
-[XT22 : Aspb]
-anam.0.0 string = "TRIGSTR_14945"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14946"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14950"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13447"       # Hotkey - Normal
-
-[XT23 : Aspb]
-anam.0.0 string = "TRIGSTR_14951"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14969"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14970"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_13484"       # Hotkey - Normal
-
-[XT24 : Aspb]
-anam.0.0 string = "TRIGSTR_14975"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14977"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14986"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_14988"       # Hotkey - Normal
-
-[XT25 : Aspb]
-anam.0.0 string = "TRIGSTR_14989"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNTownHall.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_14990"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_14994"       # Tooltip - Normal - Extended
-abpy.0.0 int = 2                        # Button Position - Normal (Y)
-ahky.0.0 string = "TRIGSTR_14996"       # Hotkey - Normal
-
-[A0Z1 : A09Q]
-anam.0.0 string = "TRIGSTR_15000"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBash.blp" # Icon - Normal
-
-[A0Z2 : A09P]
-anam.0.0 string = "TRIGSTR_15002"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBash.blp" # Icon - Normal
-
-[A0Z4 : A0D9]
-anam.0.0 string = "TRIGSTR_15003"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNArcher.blp" # Icon - Normal
-atp1.1.0 string = "TRIGSTR_15005"       # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_15006"       # Tooltip - Normal - Extended
-
-[A0Z5 : ACbh]
-anam.0.0 string = "TRIGSTR_15007"       # Name
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCleavingAttack.blp" # Icon - Normal
-
-[A0KG : Amls]
-end = base
-aub1.1.0 string = "TRIGSTR_15712"       # Tooltip - Normal - Extended
-ansf.0.0 string = "TRIGSTR_15713"       # Editor Suffix
-anam.0.0 string = "TRIGSTR_15714"       # Name
-atp1.1.0 string = "TRIGSTR_15715" @0    # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_14646"       # Hotkey - Normal
-abpx.0.0 int = 3 @0                     # Button Position - Normal (X)
-
-[A0KH : ANwk]
-aub1.1.0 string = "TRIGSTR_15716" @base # Tooltip - Normal - Extended
-ansf.0.0 string = "TRIGSTR_18057"       # Editor Suffix
-ahky.0.0 string = "TRIGSTR_15012"       # Hotkey - Normal
-
-[A0KJ : ANsw]
-atp1.4.0 string = "TRIGSTR_372"         # Tooltip - Normal
-atp1.5.0 string = "TRIGSTR_539"         # Tooltip - Normal
-atp1.6.0 string = "TRIGSTR_1077"        # Tooltip - Normal
-aub1.4.0 string = "TRIGSTR_1694"        # Tooltip - Normal - Extended
-aub1.5.0 string = "TRIGSTR_8435"        # Tooltip - Normal - Extended
-aub1.6.0 string = "TRIGSTR_8503"        # Tooltip - Normal - Extended
-arut.0.0 string = "TRIGSTR_8507" @base  # Tooltip - Learn - Extended
-aub1.1.0 string = "TRIGSTR_8510" @base  # Tooltip - Normal - Extended
-aub1.2.0 string = "TRIGSTR_11520"       # Tooltip - Normal - Extended
-aub1.3.0 string = "TRIGSTR_11521"       # Tooltip - Normal - Extended
-atp1.1.0 string = "TRIGSTR_11522"       # Tooltip - Normal
-atp1.2.0 string = "TRIGSTR_11624"       # Tooltip - Normal
-atp1.3.0 string = "TRIGSTR_11625"       # Tooltip - Normal
-ahky.0.0 string = "TRIGSTR_12861" @base # Hotkey - Normal
-arhk.0.0 string = "TRIGSTR_15058" @base # Hotkey - Learn
-anam.0.0 string = "TRIGSTR_12893"       # Name
-aret.0.0 string = "TRIGSTR_13253"       # Tooltip - Learn
-ausk.0.0 string = ""                    # Unit Skin List
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNMr.Steampunk.blp" # Icon - Normal
-arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNMr.Steampunk.blp" # Icon - Research
-ansf.0.0 string = "TRIGSTR_13254"       # Editor Suffix
-
-[AFv1 : AIav]
-anam.0.0 string = "TRIGSTR_14339"       # Name
-atat.0.0 string = ""                    # Target
-ata0.0.0 string = ""                    # Target Attachment Point 1
-ansf.0.0 string = "TRIGSTR_7584"        # Editor Suffix
-
-[A082 : AOw2]
-aret.0.0 string = ""                    # Tooltip - Learn
-arut.0.0 string = ""                    # Tooltip - Learn - Extended
-atp1.1.0 string = "TRIGSTR_5694"        # Tooltip - Normal
-aub1.1.0 string = "TRIGSTR_3202"        # Tooltip - Normal - Extended
-anam.0.0 string = "TRIGSTR_5692"        # Name
-acat.0.0 string = ""                    # Caster
-aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSpeedUp.blp" # Icon - Normal
-ahky.0.0 string = "TRIGSTR_6055"        # Hotkey - Normal
-abpx.0.0 int = 0                        # Button Position - Normal (X)
-abpy.0.0 int = 0                        # Button Position - Normal (Y)
-aub1.2.0 string = "TRIGSTR_14062"       # Tooltip - Normal - Extended

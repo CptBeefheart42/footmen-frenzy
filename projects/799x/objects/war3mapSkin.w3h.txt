@@ -5,7 +5,7 @@ format v3
 fube string = "TRIGSTR_4251"            # Tooltip - Extended
 ftat string = "Abilities\\Spells\\Undead\\Sleep\\SleepTarget.mdl" # Target
 fnsf string = "TRIGSTR_4079"            # Editor Suffix
-fnam string = "TRIGSTR_15008"           # Name (Editor Only)
+fnam string = "TRIGSTR_6229"            # Name (Editor Only)
 fefl string = "CreepSleepSnoreLoop"     # Effect Sound (Looping)
 fta0 string = "overhead"                # Target Attachment Point 1
 
@@ -264,7 +264,7 @@ fart string = "ReplaceableTextures\\CommandButtons\\BTNDeathCurse.blp" # Icon
 ftat string = ""                        # Target
 
 [B01B : Bhwd]
-ftip string = "TRIGSTR_13266"           # Tooltip
+ftip string = "TRIGSTR_13265"           # Tooltip
 fube string = "TRIGSTR_10160"           # Tooltip - Extended
 fart string = "ReplaceableTextures\\CommandButtons\\BTNDeadProphetStaff.blp" # Icon
 
@@ -407,7 +407,7 @@ fube string = "TRIGSTR_12297"           # Tooltip - Extended
 fart string = "ReplaceableTextures\\CommandButtons\\BTNMagicalSentry.blp" # Icon
 
 [BINC : Bcri]
-ftip string = "TRIGSTR_15010"           # Tooltip
+ftip string = "TRIGSTR_12416"           # Tooltip
 fnsf string = "TRIGSTR_12418"           # Editor Suffix
 fube string = ""                        # Tooltip - Extended
 ftat string = ""                        # Target
@@ -629,7 +629,7 @@ fart string = "ReplaceableTextures\\CommandButtons\\BTNArcaniteMelee.blp" # Icon
 fube string = "TRIGSTR_11503"           # Tooltip - Extended
 
 [B02C : BEim]
-ftip string = "TRIGSTR_15011"           # Tooltip
+ftip string = "TRIGSTR_13266"           # Tooltip
 fube string = "TRIGSTR_13267"           # Tooltip - Extended
 fart string = "ReplaceableTextures\\CommandButtons\\BTNDeadProphetStaff.blp" # Icon
 

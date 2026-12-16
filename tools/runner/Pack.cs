@@ -261,6 +261,8 @@ static class Pack
     /// </summary>
     public static int Run(string[] args)
     {
+        if (args.Length > 0 && args[0] == "export-seed")
+            return ExportSeed(args.Skip(1).ToArray());
         if (args.Length < 3)
         {
             Console.WriteLine("usage: pack <start.w3x> <src dir> <out.w3x> [--binaries json] [--blobs dir] [--script war3map.j] [--missing file] [--drop a,b]");
@@ -379,4 +381,75 @@ static class Pack
     }
 
     static string Sha256(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+
+    static readonly HashSet<string> ObjectFiles = new(ObjectText.Files.Select(f => f.File), StringComparer.OrdinalIgnoreCase);
+
+    static readonly HashSet<string> TextExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".j", ".wts", ".txt", ".fdf", ".toc", ".slk", ".json", ".html", ".xml", ".lua",
+    };
+
+    static int ExportSeed(string[] args)
+    {
+        if (args.Length < 3)
+        {
+            Console.WriteLine("usage: pack export-seed <map.w3x> <src dir> <binaries.json>");
+            return 2;
+        }
+        string mapPath = args[0], srcDir = args[1], binariesPath = args[2];
+        var startBytes = StartMap.Readable(File.ReadAllBytes(mapPath));
+        if (startBytes == null)
+            return 1;
+        var readable = Path.GetTempFileName();
+        File.WriteAllBytes(readable, startBytes);
+        try
+        {
+            using var archive = MpqArchive.Open(readable, true);
+            var names = new SortedSet<string>(StringComparer.Ordinal);
+            if (archive.FileExists("(listfile)"))
+            {
+                var listText = Encoding.UTF8.GetString(ReadAll(archive.OpenFile("(listfile)")));
+                foreach (var raw in listText.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    var n = raw.Trim();
+                    if (n.Length > 0 && n is not ("(listfile)" or "(attributes)" or "(signature)"))
+                        names.Add(n);
+                }
+            }
+            var binaries = new SortedDictionary<string, object>(StringComparer.Ordinal);
+            int textCount = 0, objCount = 0;
+            foreach (var name in names)
+            {
+                if (!archive.FileExists(name))
+                    continue;
+                if (ObjectFiles.Contains(name))
+                {
+                    objCount++;
+                    continue;
+                }
+                var data = ReadAll(archive.OpenFile(name));
+                var rel = name.Replace('\\', '/');
+                bool isText = TextExtensions.Contains(Path.GetExtension(rel)) && !data.Contains((byte)0);
+                if (isText)
+                {
+                    var dest = Path.Combine(srcDir, rel);
+                    Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+                    File.WriteAllBytes(dest, data);
+                    textCount++;
+                }
+                else
+                {
+                    binaries[rel] = new { sha256 = Sha256(data), size = data.Length };
+                }
+            }
+            var json = JsonSerializer.Serialize(binaries, new JsonSerializerOptions { WriteIndented = true }) + "\n";
+            File.WriteAllText(binariesPath, json);
+            Console.WriteLine($"SEED: {textCount} text, {objCount} object, {binaries.Count} binary entries exported.");
+            return 0;
+        }
+        finally
+        {
+            File.Delete(readable);
+        }
+    }
 }

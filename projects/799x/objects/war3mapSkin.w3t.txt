@@ -13,8 +13,7 @@ end = base
 uhot string = "TRIGSTR_890"             # Hotkey
 ifil string = "Items\\ScrollOfHealing.mdl" # Model Used
 ubpx int = 1                            # Button Position (X)
-utub string = "Grants the carrier and allied ground/air units within 1000 +500% movement speed for 35 seconds, subject to the game movement-speed cap.|n3 charge(s). Scroll of Haste: cooldown 38 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Grants the carrier and allied ground/air units within 1000 +500% movement speed for 35 seconds, subject to the game movement-speed cap.|n3 charge(s). Scroll of Haste: cooldown 38 seconds; mana cost 0." # Description
+utub string = "TRIGSTR_11231"           # Tooltip - Extended
 
 [pgma]
 end = base
@@ -22,8 +21,6 @@ ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_6648"            # Hotkey
 ifil string = "Items\\PotionBlue.mdl"   # Model Used
-utub string = "Instantly restores 600 mana to the carrier.|n1 charge(s). Item Mana Regain: cooldown 40 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Instantly restores 600 mana to the carrier.|n1 charge(s). Item Mana Regain: cooldown 40 seconds; mana cost 0." # Description
 
 [pghe]
 end = base
@@ -31,153 +28,134 @@ ubpx int = 2                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_1635"            # Hotkey
 ifil string = "Items\\PotionGreen.mdl"  # Model Used
-utub string = "Instantly restores 750 health to the carrier.|n1 charge(s). Item Healing: cooldown 40 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Instantly restores 750 health to the carrier.|n1 charge(s). Item Healing: cooldown 40 seconds; mana cost 0." # Description
 
 [whwd]
 end = base
 uhot string = "TRIGSTR_594"             # Hotkey
-utub string = "Summons a Healing Ward for 30 seconds. The ward has 50 health and heals eligible organic allies and neutrals within 500 for 1.5% of their maximum health per second.|n4 charge(s)." # Tooltip - Extended
-ides string = "Summons a Healing Ward for 30 seconds. The ward has 50 health and heals eligible organic allies and neutrals within 500 for 1.5% of their maximum health per second.|n4 charge(s)." # Description
+utub string = "TRIGSTR_15315"           # Tooltip - Extended
 
 [dust]
 end = base
 ubpx int = 0                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 uhot string = "TRIGSTR_828"             # Hotkey
-utub string = "Reveals invisible enemies in a 750 radius for 15 seconds. Does not create vision outside the detection effect.|n6 charge(s). Dust of Appearance: cooldown 20 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Reveals invisible enemies in a 750 radius for 15 seconds. Does not create vision outside the detection effect.|n6 charge(s). Dust of Appearance: cooldown 20 seconds; mana cost 0." # Description
 
 [sror]
 end = base
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_2390"            # Hotkey
 utip string = "TRIGSTR_3397" @0         # Tooltip - Basic
-utub string = "Roar grants friendly ground/air units within 1000 +75% attack damage for 45 seconds.|n3 charge(s). Roar: cooldown 1 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Roar grants friendly ground/air units within 1000 +75% attack damage for 45 seconds.|n3 charge(s). Roar: cooldown 1 seconds; mana cost 0." # Description
+utub string = "TRIGSTR_11232"           # Tooltip - Extended
 
 [frhg]
 end = base
 uhot string = "TRIGSTR_2769"            # Hotkey
-utub string = "+15 armor and +15% attack speed. Incinerate has a bonus-damage multiplier of 3 and a 2-second effect duration. On target death, deals 100 damage within 150 and 50 damage in the outer area up to 230, after a 0.2-second delay. Targets enemy or neutral organic non-ancient units." # Tooltip - Extended
-ides string = "+15 armor and +15% attack speed. Incinerate has a bonus-damage multiplier of 3 and a 2-second effect duration. On target death, deals 100 damage within 150 and 50 damage in the outer area up to 230, after a 0.2-second delay. Targets enemy or neutral organic non-ancient units." @0 # Description
+utub string = "TRIGSTR_16515"           # Tooltip - Extended
+ides string = "TRIGSTR_16516" @0        # Description
 ubpx int = 2                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 
 [tret]
 end = base
 uhot string = "TRIGSTR_2391"            # Hotkey
-utub string = "Resets the carrier hero's learned skills through the native Tome of Retraining ability. Also removes the hero from the Guardian Energy Chamber tracking group when applicable.|n1 charge(s).|n|nCannot be carried by: YETI (H02I), Tinker (N00Z), Hydralisk (H01H), Mountain King (H00A).|n|nScripted effects: Use while tracked by Guardian Energy Chamber removes the unit from that tracked group. Packhorses cannot pick this up." # Tooltip - Extended
+utub string = "TRIGSTR_16517"           # Tooltip - Extended
 ubpy int = 1                            # Button Position (Y)
-ides string = "Resets the carrier hero's learned skills through the native Tome of Retraining ability. Also removes the hero from the Guardian Energy Chamber tracking group when applicable.|n1 charge(s).|n|nCannot be carried by: YETI (H02I), Tinker (N00Z), Hydralisk (H01H), Mountain King (H00A).|n|nScripted effects: Use while tracked by Guardian Energy Chamber removes the unit from that tracked group. Packhorses cannot pick this up." # Description
+ides string = "TRIGSTR_16532"           # Description
 
 [pinv]
 end = base
 uhot string = "TRIGSTR_631"             # Hotkey
 ifil string = "Items\\PotionPurple.mdl" # Model Used
-utub string = "Makes the carrier invisible for 30 seconds. Attacking or casting ends the invisibility.|n1 charge(s). Item Temporary Invisibility: cooldown 1 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Makes the carrier invisible for 30 seconds. Attacking or casting ends the invisibility.|n1 charge(s). Item Temporary Invisibility: cooldown 1 seconds; mana cost 0." # Description
 
 [ankh]
 end = base
 uhot string = "TRIGSTR_905"             # Hotkey
 ubpx int = 3                            # Button Position (X)
-utub string = "Automatically resurrects its hero carrier 12 seconds after death, restoring up to 2500 health and 2500 mana. Consumed on resurrection.|n1 charge(s)." # Tooltip - Extended
-ides string = "Automatically resurrects its hero carrier 12 seconds after death, restoring up to 2500 health and 2500 mana. Consumed on resurrection.|n1 charge(s)." # Description
+utub string = "TRIGSTR_16912"           # Tooltip - Extended
 
 [pnvu]
 end = base
 uhot string = "TRIGSTR_908"             # Hotkey
 ubpx int = 1                            # Button Position (X)
 ifil string = "Items\\PotionOfInvulnerability.mdl" # Model Used
-utub string = "Makes the carrier invulnerable for 11 seconds.|n1 charge(s). Item Temporary Invulnerability: cooldown 45 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Makes the carrier invulnerable for 11 seconds.|n1 charge(s). Item Temporary Invulnerability: cooldown 45 seconds; mana cost 0." # Description
 
 [brac]
 end = base
-utub string = "33% spell-damage reduction." # Tooltip - Extended
+utub string = "TRIGSTR_6158"            # Tooltip - Extended
 ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_691"             # Hotkey
-ides string = "33% spell-damage reduction." # Description
 
 [clsd]
 end = base
 uhot string = "TRIGSTR_2770"            # Hotkey
 ubpx int = 2                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-utub string = "Shadow Meld grants invisibility while stationary at night; 1.5-second fade duration. Moving, attacking, or casting breaks concealment." # Tooltip - Extended
-ides string = "Shadow Meld grants invisibility while stationary at night; 1.5-second fade duration. Moving, attacking, or casting breaks concealment." # Description
 
 [crys]
 end = base
-ides string = "+100 maximum mana. Brilliance Aura restores 1.5 mana per second to friendly units within 1000." # Description
+ides string = "TRIGSTR_16448"           # Description
 uhot string = "TRIGSTR_2392"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
-utub string = "+100 maximum mana. Brilliance Aura restores 1.5 mana per second to friendly units within 1000." @0 # Tooltip - Extended
+utub string = "TRIGSTR_14687" @0        # Tooltip - Extended
 
 [ssil]
 end = base
 ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2583"            # Hotkey
-utub string = "Silences enemy organic ground/air units in a 225 target radius: 12 seconds on normal units and 6 seconds on heroes; cast range 700.|n1 charge(s). Item Silence: cooldown 20 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Silences enemy organic ground/air units in a 225 target radius: 12 seconds on normal units and 6 seconds on heroes; cast range 700.|n1 charge(s). Item Silence: cooldown 20 seconds; mana cost 0." # Description
+uhot string = "TRIGSTR_2584"            # Hotkey
 
 [cnob]
 end = base
-ides string = "+25 strength, agility, and intelligence; +20% attack speed.|n|nMaximum 1 per hero." # Description
-utub string = "+25 strength, agility, and intelligence; +20% attack speed.|n|nMaximum 1 per hero." @0 # Tooltip - Extended
+ides string = "TRIGSTR_6375"            # Description
+utub string = "TRIGSTR_8892" @0         # Tooltip - Extended
 ubpx int = 3                            # Button Position (X)
 uhot string = "TRIGSTR_986"             # Hotkey
 
 [rin1]
 end = base
 unam string = "TRIGSTR_3453"            # Name
-utub string = "+25 intelligence. Brilliance Aura restores 3.5 mana per second to friendly units within 900." # Tooltip - Extended
+utub string = "TRIGSTR_11113"           # Tooltip - Extended
 ubpx int = 1                            # Button Position (X)
 uhot string = "TRIGSTR_950"             # Hotkey
 utip string = "TRIGSTR_1749"            # Tooltip - Basic
-ides string = "+25 intelligence. Brilliance Aura restores 3.5 mana per second to friendly units within 900." # Description
+ides string = "TRIGSTR_11114"           # Description
 
 [rst1]
 end = base
-utub string = "+30 strength and +15 health regeneration per second." # Tooltip - Extended
+utub string = "TRIGSTR_3512"            # Tooltip - Extended
 ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_963"             # Hotkey
 unam string = "TRIGSTR_3699"            # Name
 utip string = "TRIGSTR_3792"            # Tooltip - Basic
-ides string = "+30 strength and +15 health regeneration per second." # Description
+ides string = "TRIGSTR_5044"            # Description
 
 [prvt]
 end = base
 ubpy int = 1                            # Button Position (Y)
-utub string = "+400 maximum health."    # Tooltip - Extended
+utub string = "TRIGSTR_3641"            # Tooltip - Extended
 uhot string = "TRIGSTR_2393"            # Hotkey
 ubpx int = 0                            # Button Position (X)
-ides string = "+400 maximum health."    # Description
 
 [rag1]
 end = base
 utip string = "TRIGSTR_3642"            # Tooltip - Basic
-utub string = "+25 agility and 20% evasion. 20% bash chance against ground targets: 2-second stun on normal units, 1 second on heroes, and no bonus bash damage.|n|nCannot be combined with Soldier's Mask, Talisman of Evasion." # Tooltip - Extended
+utub string = "TRIGSTR_16913"           # Tooltip - Extended
 uhot string = "TRIGSTR_713"             # Hotkey
-ides string = "+25 agility and 20% evasion. 20% bash chance against ground targets: 2-second stun on normal units, 1 second on heroes, and no bonus bash damage.|n|nCannot be combined with Soldier's Mask, Talisman of Evasion." @0 # Description
+ides string = "TRIGSTR_16914" @0        # Description
 unam string = "TRIGSTR_5074"            # Name
 
 [nspi]
 end = base
 ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2584"            # Hotkey
+uhot string = "TRIGSTR_2585"            # Hotkey
 ubpx int = 1                            # Button Position (X)
-utub string = "Grants spell immunity. The native spell-immunity ability controls which spells can affect the carrier.|n|nMaximum 1 per hero. Cannot be carried by: Blademaster (O003)." # Tooltip - Extended
-ides string = "Grants spell immunity. The native spell-immunity ability controls which spells can affect the carrier.|n|nMaximum 1 per hero. Cannot be carried by: Blademaster (O003)." # Description
+utub string = "TRIGSTR_10152"           # Tooltip - Extended
 
 [clfm]
 end = base
-utub string = "+200 maximum health, +4 armor, +5 health regeneration per second. Permanent Immolation deals 4 damage every 0.1 seconds (40 per second) to enemy/neutral ground units within 260." # Tooltip - Extended
+utub string = "TRIGSTR_895"             # Tooltip - Extended
 ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2585"            # Hotkey
-ides string = "+200 maximum health, +4 armor, +5 health regeneration per second. Permanent Immolation deals 4 damage every 0.1 seconds (40 per second) to enemy/neutral ground units within 260." # Description
+uhot string = "TRIGSTR_2586"            # Hotkey
 
 [hval]
 end = base
@@ -185,89 +163,84 @@ ubpx int = 2                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 utip string = "TRIGSTR_6233"            # Tooltip - Basic
 unam string = "TRIGSTR_3693" @0         # Name
-ides string = "15% evasion. 15% bash chance against organic ground targets: +25 damage and a 2-second stun, including heroes.|n|nCannot be combined with Slippers of Agility +25, Talisman of Evasion." @0 # Description
+ides string = "TRIGSTR_7393" @0         # Description
 uhot string = "TRIGSTR_1942"            # Hotkey
-utub string = "15% evasion. 15% bash chance against organic ground targets: +25 damage and a 2-second stun, including heroes.|n|nCannot be combined with Slippers of Agility +25, Talisman of Evasion." @0 # Tooltip - Extended
+utub string = "TRIGSTR_7394" @0         # Tooltip - Extended
 
 [ckng]
 end = base
 uhot string = "TRIGSTR_779"             # Hotkey
-ides string = "+11 strength and +11 intelligence.|n|nMaximum 1 per hero." # Description
+ides string = "TRIGSTR_4763"            # Description
 unam string = "TRIGSTR_5356"            # Name
-utub string = "+11 strength and +11 intelligence.|n|nMaximum 1 per hero." # Tooltip - Extended
+utub string = "TRIGSTR_16916"           # Tooltip - Extended
 
 [bgst]
 end = base
 ubpx int = 1                            # Button Position (X)
-utub string = "+10 strength.|n|nMaximum 1 per hero." # Tooltip - Extended
+utub string = "TRIGSTR_16453"           # Tooltip - Extended
 utip string = "TRIGSTR_3367" @0         # Tooltip - Basic
 uhot string = "TRIGSTR_1071"            # Hotkey
 unam string = "TRIGSTR_3674"            # Name
-ides string = "+10 strength.|n|nMaximum 1 per hero." # Description
 
 [belv]
 end = base
 ubpx int = 2                            # Button Position (X)
-utub string = "+7 agility.|n|nMaximum 1 per hero." # Tooltip - Extended
+utub string = "TRIGSTR_16457"           # Tooltip - Extended
 utip string = "TRIGSTR_4685"            # Tooltip - Basic
 unam string = "TRIGSTR_8689"            # Name
-ides string = "+7 agility.|n|nMaximum 1 per hero." # Description
 
 [ciri]
 end = base
-utub string = "+10 intelligence (4 + 6 from two stat abilities).|n|nMaximum 1 per hero." # Tooltip - Extended
+utub string = "TRIGSTR_16917"           # Tooltip - Extended
 ubpx int = 3                            # Button Position (X)
 utip string = "TRIGSTR_11030"           # Tooltip - Basic
 unam string = "TRIGSTR_1742"            # Name
-ides string = "+10 intelligence (4 + 6 from two stat abilities).|n|nMaximum 1 per hero." # Description
 
 [rlif]
 end = base
 ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_6703"            # Hotkey
-utub string = "+5 health regeneration per second.|n|nMaximum 1 per hero." # Tooltip - Extended
-ides string = "+5 health regeneration per second.|n|nMaximum 1 per hero." # Description
+utub string = "TRIGSTR_16918"           # Tooltip - Extended
 
 [pmna]
 end = base
 ubpx int = 2                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_2771"            # Hotkey
-utub string = "+300 maximum mana."      # Tooltip - Extended
-ides string = "+300 maximum mana."      # Description
+utub string = "TRIGSTR_11117"           # Tooltip - Extended
 
 [rwiz]
 end = base
 ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2586"            # Hotkey
-utub string = "+125% mana regeneration and +50 maximum mana.|n|nMaximum 1 per hero." # Tooltip - Extended
-ides string = "+125% mana regeneration and +50 maximum mana.|n|nMaximum 1 per hero." @0 # Description
+uhot string = "TRIGSTR_2587"            # Hotkey
+utub string = "TRIGSTR_16919"           # Tooltip - Extended
+ides string = "TRIGSTR_16920" @0        # Description
 
 [rde3]
 end = base
-utub string = "+5 armor and +4 strength.|n|nMaximum 1 per hero." # Tooltip - Extended
+utub string = "TRIGSTR_16921"           # Tooltip - Extended
 uhot string = "TRIGSTR_2394"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
 unam string = "TRIGSTR_11111"           # Name
-ides string = "+5 armor and +4 strength.|n|nMaximum 1 per hero." @0 # Description
+ides string = "TRIGSTR_11112" @0        # Description
 utip string = "TRIGSTR_4200"            # Tooltip - Basic
 
 [evtl]
 end = base
 ubpy int = 2                            # Button Position (Y)
 uhot string = "TRIGSTR_830"             # Hotkey
-utub string = "25% chance to evade attacks.|n|nCannot be carried by: Shere-Khan (O00X), Blademaster (O003), Demon Hunter (E00F), Sea Witch (N00C), Brewmaster (N00I). Cannot be combined with Slippers of Agility +25, Soldier's Mask." # Tooltip - Extended
-ides string = "25% chance to evade attacks.|n|nCannot be carried by: Shere-Khan (O00X), Blademaster (O003), Demon Hunter (E00F), Sea Witch (N00C), Brewmaster (N00I). Cannot be combined with Slippers of Agility +25, Soldier's Mask." @0 # Description
+utub string = "TRIGSTR_4420"            # Tooltip - Extended
+ides string = "TRIGSTR_4421" @0         # Description
 
 [mcou]
 end = base
 uhot string = "TRIGSTR_836"             # Hotkey
 unam string = "TRIGSTR_3681"            # Name
 utip string = "TRIGSTR_3682" @0         # Tooltip - Basic
-utub string = "+4 armor and +100 maximum mana.|n|nMaximum 1 per hero." # Tooltip - Extended
-ides string = "+4 armor and +100 maximum mana.|n|nMaximum 1 per hero." @0 # Description
+utub string = "TRIGSTR_16459"           # Tooltip - Extended
+ides string = "TRIGSTR_11288" @0        # Description
 ubpx int = 1                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 
@@ -275,7 +248,7 @@ ubpy int = 2                            # Button Position (Y)
 end = base
 ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2587"            # Hotkey
+uhot string = "TRIGSTR_2588"            # Hotkey
 utub string = "TRIGSTR_11053"           # Tooltip - Extended
 ides string = "TRIGSTR_11054"           # Description
 
@@ -287,8 +260,6 @@ uhot string = "TRIGSTR_2395"            # Hotkey
 [pres]
 end = base
 ubpx int = 3                            # Button Position (X)
-utub string = "Instantly restores 1500 health and 1250 mana to the carrier.|n1 charge(s). Item Heal/Mana Regain: cooldown 40 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Instantly restores 1500 health and 1250 mana to the carrier.|n1 charge(s). Item Heal/Mana Regain: cooldown 40 seconds; mana cost 0." # Description
 
 [wneg]
 end = base
@@ -296,8 +267,7 @@ ubpx int = 1                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 uhot string = "TRIGSTR_837"             # Hotkey
 iico string = "ReplaceableTextures\\CommandButtons\\BTNRodOfNecromancy.blp" # Interface Icon
-utub string = "Dispels magical effects in a 500 target radius and deals 800 damage to summoned units. Cast range 650. This is an area dispel, not a single-target Purge.|n2 charge(s)." # Tooltip - Extended
-ides string = "Dispels magical effects in a 500 target radius and deals 800 damage to summoned units. Cast range 650. This is an area dispel, not a single-target Purge.|n2 charge(s)." # Description
+utub string = "TRIGSTR_11233"           # Tooltip - Extended
 
 [will]
 end = base
@@ -308,30 +278,29 @@ utub string = "TRIGSTR_11234"           # Tooltip - Extended
 end = base
 uhot string = "TRIGSTR_833"             # Hotkey
 ubpy int = 2                            # Button Position (Y)
-ides string = "Attacks steal 40% of damage dealt as health. Allowed targets include enemy ground, air, and structures.|n|nCannot be carried by: Ranger (H02D)." # Description
-utub string = "Attacks steal 40% of damage dealt as health. Allowed targets include enemy ground, air, and structures.|n|nCannot be carried by: Ranger (H02D)." # Tooltip - Extended
+ides string = "TRIGSTR_3913"            # Description
+utub string = "TRIGSTR_12824"           # Tooltip - Extended
 
 [ofro]
 end = base
 uhot string = "TRIGSTR_995"             # Hotkey
-utub string = "+10 attack damage. Frost attack marks targets for 3 seconds (1 second on heroes). Attacks against an already marked target trigger a zero-damage Frost Nova in 175 radius, with a 1-second slow duration. Enables the secondary attack against air targets.|n|nMaximum 1 per hero.|n|nScripted effects: Whenever a unit already carrying buff B00L is attacked, a dummy casts A06R Frost Nova: 0 primary and 0 area damage; 175 radius and 1-second normal/hero slow duration.|nThis supplementary trigger checks the target buff, not whether the attacker currently carries Orb of Frost. Direct AIob cold values remain separate." # Tooltip - Extended
+utub string = "TRIGSTR_16925"           # Tooltip - Extended
 ubpx int = 2                            # Button Position (X)
-ides string = "+10 attack damage. Frost attack marks targets for 3 seconds (1 second on heroes). Attacks against an already marked target trigger a zero-damage Frost Nova in 175 radius, with a 1-second slow duration. Enables the secondary attack against air targets.|n|nMaximum 1 per hero.|n|nScripted effects: Whenever a unit already carrying buff B00L is attacked, a dummy casts A06R Frost Nova: 0 primary and 0 area damage; 175 radius and 1-second normal/hero slow duration.|nThis supplementary trigger checks the target buff, not whether the attacker currently carries Orb of Frost. Direct AIob cold values remain separate." # Description
 
 [olig]
 end = base
 ubpx int = 3                            # Button Position (X)
 ubpy int = 0                            # Button Position (Y)
 uhot string = "TRIGSTR_1032"            # Hotkey
-utub string = "+1 attack damage. Attacks apply Purge: removes dispellable magic, slows for 3 seconds (0.3 seconds on heroes), and deals 250 damage to summoned units. Enables the secondary attack against air targets." # Tooltip - Extended
-ides string = "+1 attack damage. Attacks apply Purge: removes dispellable magic, slows for 3 seconds (0.3 seconds on heroes), and deals 250 damage to summoned units. Enables the secondary attack against air targets." @0 # Description
+utub string = "TRIGSTR_085"             # Tooltip - Extended
+ides string = "TRIGSTR_1111" @0         # Description
 
 [ratf]
 end = base
 uhot string = "TRIGSTR_6891"            # Hotkey
 unam string = "TRIGSTR_9670"            # Name
-ides string = "+25 attack damage.|n|nMaximum 1 per hero." @0 # Description
-utub string = "+25 attack damage.|n|nMaximum 1 per hero." @0 # Tooltip - Extended
+ides string = "TRIGSTR_9778" @0         # Description
+utub string = "TRIGSTR_13947" @0        # Tooltip - Extended
 utip string = "TRIGSTR_9780" @0         # Tooltip - Basic
 ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
@@ -340,17 +309,16 @@ ubpy int = 1                            # Button Position (Y)
 end = base
 ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2588"            # Hotkey
-utub string = "Vampiric Aura grants friendly organic melee units within 1250 life steal equal to 20% of attack damage dealt. Does not stack with another Vampiric Aura." # Tooltip - Extended
-ides string = "Vampiric Aura grants friendly organic melee units within 1250 life steal equal to 20% of attack damage dealt. Does not stack with another Vampiric Aura." # Description
+uhot string = "TRIGSTR_2589"            # Hotkey
+utub string = "TRIGSTR_6777"            # Tooltip - Extended
 
 [tmmt]
 end = base
 uhot string = "TRIGSTR_841"             # Hotkey
 utip string = "TRIGSTR_3710"            # Tooltip - Basic
 unam string = "TRIGSTR_3711" @0         # Name
-ides string = "+10 agility and +5 attack damage.|n|nMaximum 1 per hero." # Description
-utub string = "+10 agility and +5 attack damage.|n|nMaximum 1 per hero." @0 # Tooltip - Extended
+ides string = "TRIGSTR_3712"            # Description
+utub string = "TRIGSTR_16926" @0        # Tooltip - Extended
 ubpy int = 2                            # Button Position (Y)
 
 [ward]
@@ -358,8 +326,7 @@ end = base
 ubpx int = 1                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 uhot string = "TRIGSTR_882"             # Hotkey
-utub string = "Command Aura grants friendly melee and ranged units within 900 +15% attack damage. Does not stack with another Command Aura." # Tooltip - Extended
-ides string = "Command Aura grants friendly melee and ranged units within 900 +15% attack damage. Does not stack with another Command Aura." # Description
+utub string = "TRIGSTR_6778"            # Tooltip - Extended
 
 [spro]
 end = base
@@ -370,16 +337,16 @@ ifil string = "Items\\ScrolRed.mdl" @0  # Model Used
 
 [spre]
 end = base
-uhot string = "TRIGSTR_2589"            # Hotkey
+uhot string = "TRIGSTR_2590"            # Hotkey
 ubpx int = 1                            # Button Position (X)
 
 [desc]
 end = base
-uhot string = "TRIGSTR_2590"            # Hotkey
+uhot string = "TRIGSTR_2591"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
-utub string = "Blinks the carrier up to 1000 distance, with a 200 minimum-distance field.|nReusable; no charge consumption. Blink: cooldown 30 seconds; mana cost 0.|n|nCannot be carried by: Jaina (H01I), Warden (E005), Edge (E007), Pirate (H02G), The Craziest Cat Ever (E00U), Shadow Shifter (N01L), Akama (E00Z)." # Tooltip - Extended
+utub string = "TRIGSTR_775"             # Tooltip - Extended
 ubpx int = 1                            # Button Position (X)
-ides string = "Blinks the carrier up to 1000 distance, with a 200 minimum-distance field.|nReusable; no charge consumption. Blink: cooldown 30 seconds; mana cost 0.|n|nCannot be carried by: Jaina (H01I), Warden (E005), Edge (E007), Pirate (H02G), The Craziest Cat Ever (E00U), Shadow Shifter (N01L), Akama (E00Z)." # Description
+ides string = "TRIGSTR_16928"           # Description
 
 [wswd]
 end = base
@@ -390,8 +357,8 @@ uhot string = "TRIGSTR_893"             # Hotkey
 [stwa]
 end = base
 unam string = "TRIGSTR_5727"            # Name
-ides string = "Melee attacks cleave 60% damage to enemy/neutral ground units within 200.|n|nMaximum 1 per hero. Cannot be carried by: Blademaster (O003), Shere-Khan (O00X)." # Description
-utub string = "Melee attacks cleave 60% damage to enemy/neutral ground units within 200.|n|nMaximum 1 per hero. Cannot be carried by: Blademaster (O003), Shere-Khan (O00X)." @0 # Tooltip - Extended
+ides string = "TRIGSTR_1089"            # Description
+utub string = "TRIGSTR_13489" @0        # Tooltip - Extended
 utip string = "TRIGSTR_5730" @0         # Tooltip - Basic
 uhot string = "TRIGSTR_2772"            # Hotkey
 ubpx int = 2                            # Button Position (X)
@@ -402,8 +369,8 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNHornedSword.blp" # Interf
 end = base
 iico string = "ReplaceableTextures\\CommandButtons\\BTNRWall.blp" @0 # Interface Icon
 utip string = "TRIGSTR_3668"            # Tooltip - Basic
-utub string = "Builds the / orientation of a wall with 3000 health and 15 fortified armor. The wall lasts 40 seconds after construction completes; its taunt orders enemies within 550 to attack it.|n2 charge(s).|n|nScripted effects: Constructs the selected wall orientation. After construction completes, wall lives for 40 seconds. Wall taunt orders enemy units within 550 to attack the wall." # Tooltip - Extended
-ides string = "Builds the / orientation of a wall with 3000 health and 15 fortified armor. The wall lasts 40 seconds after construction completes; its taunt orders enemies within 550 to attack it.|n2 charge(s).|n|nScripted effects: Constructs the selected wall orientation. After construction completes, wall lives for 40 seconds. Wall taunt orders enemy units within 550 to attack the wall." # Description
+utub string = "TRIGSTR_5877"            # Tooltip - Extended
+ides string = "TRIGSTR_3669"            # Description
 uhot string = "TRIGSTR_2773"            # Hotkey
 unam string = "TRIGSTR_3670" @0         # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
@@ -414,8 +381,8 @@ ubpy int = 1                            # Button Position (Y)
 end = base
 unam string = "TRIGSTR_3554"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNKatana.blp" # Interface Icon
-ides string = "+20% attack speed and a 15% chance for a critical strike dealing 2x attack damage.|n|nMaximum 1 per hero. Cannot be carried by: Blademaster (O003)." # Description
-utub string = "+20% attack speed and a 15% chance for a critical strike dealing 2x attack damage.|n|nMaximum 1 per hero. Cannot be carried by: Blademaster (O003)." @0 # Tooltip - Extended
+ides string = "TRIGSTR_776"             # Description
+utub string = "TRIGSTR_1064" @0         # Tooltip - Extended
 uhot string = "TRIGSTR_6892"            # Hotkey
 utip string = "TRIGSTR_5526"            # Tooltip - Basic
 ubpx int = 3                            # Button Position (X)
@@ -426,9 +393,9 @@ end = base
 unam string = "TRIGSTR_5527"            # Name
 utip string = "TRIGSTR_5528"            # Tooltip - Basic
 iico string = "ReplaceableTextures\\CommandButtons\\BTNForkOfLightning.blp" # Interface Icon
-ides string = "+20% attack speed. On each hero attack start against a non-building, non-magic-immune target: 25% chance to cast Forked Lightning for 250 damage on up to 8 targets; 10-second triggered cooldown. Trigger creates a dummy at the player hero; cast range 900. This trigger does not wait for an attack to hit.|n|nScripted effects: On an attack-start event by a hero carrying Forked Fury against a nonstructure, non-magic-immune target, rolls 1..16; 3,7,12,15 trigger (25%). Requires A0HZ cooldown expired. Proc casts ACfl forked lightning for 250 damage to up to 8 targets; 900 cast range, 945 maximum length, 400 maximum spread, 165 area field. Starts a 10-second A0HZ cooldown.|nTrigger uses EVENT_PLAYER_UNIT_ATTACKED, so proc does not require attack damage to land.|n|nTotal acquisition cost: 1500 gold." # Description
-utub string = "+20% attack speed. On each hero attack start against a non-building, non-magic-immune target: 25% chance to cast Forked Lightning for 250 damage on up to 8 targets; 10-second triggered cooldown. Trigger creates a dummy at the player hero; cast range 900. This trigger does not wait for an attack to hit.|n|nScripted effects: On an attack-start event by a hero carrying Forked Fury against a nonstructure, non-magic-immune target, rolls 1..16; 3,7,12,15 trigger (25%). Requires A0HZ cooldown expired. Proc casts ACfl forked lightning for 250 damage to up to 8 targets; 900 cast range, 945 maximum length, 400 maximum spread, 165 area field. Starts a 10-second A0HZ cooldown.|nTrigger uses EVENT_PLAYER_UNIT_ATTACKED, so proc does not require attack damage to land.|n|nTotal acquisition cost: 1500 gold." @0 # Tooltip - Extended
-uhot string = "TRIGSTR_2591"            # Hotkey
+ides string = "TRIGSTR_11623"           # Description
+utub string = "TRIGSTR_12058" @0        # Tooltip - Extended
+uhot string = "TRIGSTR_2592"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
 ubpx int = 1                            # Button Position (X)
 
@@ -436,10 +403,10 @@ ubpx int = 1                            # Button Position (X)
 end = base
 uhot string = "TRIGSTR_6893"            # Hotkey
 iico string = "ReplaceableTextures\\CommandButtons\\BTNStasisTrap.blp" # Interface Icon
-ides string = "Places a Stasis Trap with a 60-second lifetime. Arms after 4 seconds; detection radius 300, detonation radius 450, detonation delay 1 second. Stuns normal units for 3 seconds and heroes for 1.5 seconds. Cast range 500.|n3 charge(s)." # Description
+ides string = "TRIGSTR_6815"            # Description
 unam string = "TRIGSTR_6816"            # Name
 utip string = "TRIGSTR_6817"            # Tooltip - Basic
-utub string = "Places a Stasis Trap with a 60-second lifetime. Arms after 4 seconds; detection radius 300, detonation radius 450, detonation delay 1 second. Stuns normal units for 3 seconds and heroes for 1.5 seconds. Cast range 500.|n3 charge(s)." @0 # Tooltip - Extended
+utub string = "TRIGSTR_936" @0          # Tooltip - Extended
 ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 
@@ -457,30 +424,27 @@ end = base
 ubpy int = 1                            # Button Position (Y)
 iico string = "ReplaceableTextures\\CommandButtons\\BTNLWall.blp" @0 # Interface Icon
 unam string = "TRIGSTR_3671" @0         # Name
-ides string = "Builds the \\ orientation of a wall with 3000 health and 15 fortified armor. The wall lasts 40 seconds after construction completes; its taunt orders enemies within 550 to attack it.|n2 charge(s).|n|nScripted effects: Constructs the selected wall orientation. After construction completes, wall lives for 40 seconds. Wall taunt orders enemy units within 550 to attack the wall." @0 # Description
+ides string = "TRIGSTR_4565" @0         # Description
 uhot string = "TRIGSTR_6937"            # Hotkey
 utip string = "TRIGSTR_5514"            # Tooltip - Basic
-utub string = "Builds the \\ orientation of a wall with 3000 health and 15 fortified armor. The wall lasts 40 seconds after construction completes; its taunt orders enemies within 550 to attack it.|n2 charge(s).|n|nScripted effects: Constructs the selected wall orientation. After construction completes, wall lives for 40 seconds. Wall taunt orders enemy units within 550 to attack the wall." # Tooltip - Extended
+utub string = "TRIGSTR_5878"            # Tooltip - Extended
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" @0 # Model Used
 
 [stel]
 end = base
 ubpy int = 0                            # Button Position (Y)
 uhot string = "TRIGSTR_1134"            # Hotkey
-utub string = "Teleports the carrier to a targeted allied ground unit or structure after a 3-second casting delay. Long-range cast; only the carrier is transported.|nReusable; no charge consumption. Staff of Teleportation: cooldown 45 seconds; mana cost 0.|n|nScripted effects: Nonhero purchases are removed from the buyer and recreated on the ground. Packhorses cannot pick this up; an attempted pickup within integer distance 200 removes the ground item." # Tooltip - Extended
-ides string = "Teleports the carrier to a targeted allied ground unit or structure after a 3-second casting delay. Long-range cast; only the carrier is transported.|nReusable; no charge consumption. Staff of Teleportation: cooldown 45 seconds; mana cost 0.|n|nScripted effects: Nonhero purchases are removed from the buyer and recreated on the ground. Packhorses cannot pick this up; an attempted pickup within integer distance 200 removes the ground item." # Description
 
 [oven]
 end = base
 uhot string = "TRIGSTR_1973"            # Hotkey
 ubpx int = 2                            # Button Position (X)
-utub string = "+10 attack damage. Poison deals 15 damage per second for 2 seconds (1 second on heroes) and reduces movement speed by 60%. Affects organic ground and air targets. Enables the secondary attack against air targets." # Tooltip - Extended
-ides string = "+10 attack damage. Poison deals 15 damage per second for 2 seconds (1 second on heroes) and reduces movement speed by 60%. Affects organic ground and air targets. Enables the secondary attack against air targets." # Description
+utub string = "TRIGSTR_6741"            # Tooltip - Extended
 
 [sres]
 end = base
-ides string = "Restores 300 health to friendly organic ground/air units within 700.|n2 charge(s). Item Area Heal/Mana Regain: cooldown 45 seconds; mana cost 0." # Description
-utub string = "Restores 300 health to friendly organic ground/air units within 700.|n2 charge(s). Item Area Heal/Mana Regain: cooldown 45 seconds; mana cost 0." # Tooltip - Extended
+ides string = "TRIGSTR_6527"            # Description
+utub string = "TRIGSTR_5985"            # Tooltip - Extended
 ubpx int = 3                            # Button Position (X)
 utip string = "TRIGSTR_11362"           # Tooltip - Basic
 unam string = "TRIGSTR_11365"           # Name
@@ -499,8 +463,7 @@ end = base
 ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_2774"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
-utub string = "Resurrects up to 50 friendly ground/air corpses within 1200. Returned units are not invulnerable.|n1 charge(s)." # Tooltip - Extended
-ides string = "Resurrects up to 50 friendly ground/air corpses within 1200. Returned units are not invulnerable.|n1 charge(s)." # Description
+utub string = "TRIGSTR_11238"           # Tooltip - Extended
 
 [spsh]
 end = base
@@ -512,8 +475,7 @@ end = base
 uhot string = "TRIGSTR_7670"            # Hotkey
 ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-utub string = "Raises up to 40 corpses within 1200 as temporary units for 40 seconds. Raised units are not invulnerable and do not inherit upgrades.|n1 charge(s). Animate Dead: cooldown 100 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Raises up to 40 corpses within 1200 as temporary units for 40 seconds. Raised units are not invulnerable and do not inherit upgrades.|n1 charge(s). Animate Dead: cooldown 100 seconds; mana cost 0." # Description
+utub string = "TRIGSTR_11239"           # Tooltip - Extended
 
 [oli2]
 end = base
@@ -532,8 +494,8 @@ end = base
 ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_8558"            # Hotkey
-utub string = "Unholy Aura grants +20% movement speed and +3 health regeneration per second to friendly units within 900. Does not stack with another Unholy Aura." # Tooltip - Extended
-ides string = "Unholy Aura grants +20% movement speed and +3 health regeneration per second to friendly units within 900. Does not stack with another Unholy Aura." # Description
+utub string = "TRIGSTR_11129"           # Tooltip - Extended
+ides string = "TRIGSTR_11475"           # Description
 
 [sreg]
 end = base
@@ -541,8 +503,7 @@ ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_2396"            # Hotkey
 ifil string = "Items\\ScrolRed.mdl" @0  # Model Used
 isca real = 1.1                         # Scaling Value
-utub string = "Restores 600 health over 12 seconds to friendly organic ground/air units within 1200. Non-combat regeneration is dispelled on attack.|n3 charge(s). Scroll of Regeneration: cooldown 8 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Restores 600 health over 12 seconds to friendly organic ground/air units within 1200. Non-combat regeneration is dispelled on attack.|n3 charge(s). Scroll of Regeneration: cooldown 8 seconds; mana cost 0." # Description
+utub string = "TRIGSTR_11240"           # Tooltip - Extended
 
 [pnvl]
 end = base
@@ -550,8 +511,6 @@ ifil string = "Items\\PotionOfInvulnerability.mdl" @0 # Model Used
 uhot string = "TRIGSTR_2397"            # Hotkey
 ubpx int = 0                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-utub string = "Makes the carrier invulnerable for 3 seconds.|n1 charge(s). Item Temporary Invulnerability: cooldown 45 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Makes the carrier invulnerable for 3 seconds.|n1 charge(s). Item Temporary Invulnerability: cooldown 45 seconds; mana cost 0." # Description
 
 [sman]
 end = base
@@ -622,35 +581,23 @@ utub string = "TRIGSTR_957"             # Tooltip - Extended
 
 [penr]
 
-[tgxp]
-end = base
-utub string = "Grants the hero 800 experience.|n1 charge(s).|n|nScripted effects: Nonhero purchases are removed from the buyer and recreated on the ground. Packhorses cannot pick this up; an attempted pickup within integer distance 200 removes the ground item." # Tooltip - Extended
-ides string = "Grants the hero 800 experience.|n1 charge(s).|n|nScripted effects: Nonhero purchases are removed from the buyer and recreated on the ground. Packhorses cannot pick this up; an attempted pickup within integer distance 200 removes the ground item." # Description
-
-[tkno]
-end = base
-utub string = "Grants one hero level. Pickup automatically uses it below hero level 18; at level 18 or above, it is dropped.|n1 charge(s).|n|nScripted effects: Pickup automatically uses the Tome of Power only below hero level 18. At level 18 or above the item is dropped. Nonhero purchases are replaced with a ground item." # Tooltip - Extended
-ides string = "Grants one hero level. Pickup automatically uses it below hero level 18; at level 18 or above, it is dropped.|n1 charge(s).|n|nScripted effects: Pickup automatically uses the Tome of Power only below hero level 18. At level 18 or above the item is dropped. Nonhero purchases are replaced with a ground item." # Description
-
 [I000 : stwp]
 ubpy int = 0                            # Button Position (Y)
 unam string = "TRIGSTR_3698"            # Name
 uhot string = "TRIGSTR_1061"            # Hotkey
-utub string = "Teleports the carrier to a friendly town hall. Casting-time field: 0.5 seconds. Passenger pickup radius is 0, so this is not an area troop-recall scroll. Using it also cancels the carrier's active hook.|n1 charge(s)." @new # Tooltip - Extended
-ides string = "Teleports the carrier to a friendly town hall. Casting-time field: 0.5 seconds. Passenger pickup radius is 0, so this is not an area troop-recall scroll. Using it also cancels the carrier's active hook.|n1 charge(s)." @new # Description
 
 [I001 : evtl]
-utub string = "+150 health, +100 mana and +80 movement speed." # Tooltip - Extended
+utub string = "TRIGSTR_6119"            # Tooltip - Extended
 utip string = "TRIGSTR_6059"            # Tooltip - Basic
 unam string = "TRIGSTR_6120"            # Name
-ides string = "+150 health, +100 mana and +80 movement speed." # Description
+ides string = ""                        # Description
 iico string = "ReplaceableTextures\\CommandButtons\\BTNHeartAmulet.blp" # Interface Icon
 
 [I002 : ram4]
 unam string = "TRIGSTR_042"             # Name
 utip string = "TRIGSTR_8177"            # Tooltip - Basic
-utub string = "+1000 strength, agility, and intelligence; invulnerability; 70% melee cleave against enemy/neutral ground units within 200." # Tooltip - Extended
-ides string = "+1000 strength, agility, and intelligence; invulnerability; 70% melee cleave against enemy/neutral ground units within 200." # Description
+utub string = "TRIGSTR_8542"            # Tooltip - Extended
+ides string = ""                        # Description
 uhot string = "TRIGSTR_1234"            # Hotkey
 ubpx int = 1                            # Button Position (X)
 
@@ -658,16 +605,16 @@ ubpx int = 1                            # Button Position (X)
 unam string = "TRIGSTR_111"             # Name
 uhot string = "TRIGSTR_2398"            # Hotkey
 utip string = "TRIGSTR_17701"           # Tooltip - Basic
-utub string = "+100 attack damage."     # Tooltip - Extended
-ides string = "+100 attack damage."     # Description
+utub string = "TRIGSTR_3371"            # Tooltip - Extended
+ides string = "TRIGSTR_3372"            # Description
 iico string = "ReplaceableTextures\\CommandButtons\\BTNGoldClaw.blp" # Interface Icon
 ubpy int = 1                            # Button Position (Y)
 
 [I004 : wneg]
 unam string = "TRIGSTR_3380"            # Name
 utip string = "TRIGSTR_8178"            # Tooltip - Basic
-utub string = "Puts a target hero other than the caster to sleep for 120 seconds. The protected-sleep field is also 120 seconds; cast range 800.|n1 charge(s). Sleep: cooldown 120 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Puts a target hero other than the caster to sleep for 120 seconds. The protected-sleep field is also 120 seconds; cast range 800.|n1 charge(s). Sleep: cooldown 120 seconds; mana cost 0." # Description
+utub string = "TRIGSTR_13043"           # Tooltip - Extended
+ides string = "TRIGSTR_13045"           # Description
 ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_2775"            # Hotkey
 iico string = "ReplaceableTextures\\CommandButtons\\BTNRodofEnvy.blp" # Interface Icon
@@ -679,48 +626,53 @@ utip string = "TRIGSTR_6640"            # Tooltip - Basic
 uhot string = "TRIGSTR_1235"            # Hotkey
 ubpx int = 1                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
-utub string = "Summons one Healing Ward of the Gods for 90 seconds: 4000 health, 75 fortified armor, and an aura healing eligible organic allies and neutrals within 1600 for 30% of maximum health per second. Cast range 1000.|n3 charge(s). Healing Ward of the Gods: cooldown 30 seconds; mana cost 0.|n|nScripted effects: Creates one o002 Healing Ward of the Gods for 90 seconds: 4000 HP, 75 fortified armor. Regeneration aura heals 30% maximum HP per second within 1600, targeting organic ground/air allies and neutrals." # Tooltip - Extended
-ides string = "Summons one Healing Ward of the Gods for 90 seconds: 4000 health, 75 fortified armor, and an aura healing eligible organic allies and neutrals within 1600 for 30% of maximum health per second. Cast range 1000.|n3 charge(s). Healing Ward of the Gods: cooldown 30 seconds; mana cost 0.|n|nScripted effects: Creates one o002 Healing Ward of the Gods for 90 seconds: 4000 HP, 75 fortified armor. Regeneration aura heals 30% maximum HP per second within 1600, targeting organic ground/air allies and neutrals." # Description
+utub string = "TRIGSTR_9052"            # Tooltip - Extended
+ides string = "TRIGSTR_9053"            # Description
 ifil string = "Objects\\InventoryItems\\BattleStandard\\BattleStandard.mdl" # Model Used
 
 [I006 : klmm]
 unam string = "TRIGSTR_3417"            # Name
 utip string = "TRIGSTR_8179"            # Tooltip - Basic
-utub string = "+20 strength, +20 agility, and +20% movement speed. Self-only auras reduce health regeneration by 6 per second and mana regeneration by 6 per second.|n|nMaximum 2 per hero." # Tooltip - Extended
-ides string = "+20 strength, +20 agility, and +20% movement speed. Self-only auras reduce health regeneration by 6 per second and mana regeneration by 6 per second.|n|nMaximum 2 per hero." # Description
+utub string = "TRIGSTR_11563"           # Tooltip - Extended
+ides string = "TRIGSTR_11592"           # Description
 uhot string = "TRIGSTR_849"             # Hotkey
 ubpy int = 2                            # Button Position (Y)
+
+[I007 : sand]
+unam string = "TRIGSTR_3476"            # Name
+ubpx int = 2                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+uhot string = "TRIGSTR_1328"            # Hotkey
+utub string = "TRIGSTR_3632"            # Tooltip - Extended
 
 [I008 : sror]
 unam string = "TRIGSTR_3477"            # Name
 ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-uhot string = "TRIGSTR_2592"            # Hotkey
-utub string = "Roar grants friendly ground/air units within 1200 +150% attack damage for 180 seconds.|n2 charge(s)." # Tooltip - Extended
+uhot string = "TRIGSTR_2593"            # Hotkey
+utub string = "TRIGSTR_11242"           # Tooltip - Extended
 utip string = "TRIGSTR_4078"            # Tooltip - Basic
-ides string = "Roar grants friendly ground/air units within 1200 +150% attack damage for 180 seconds.|n2 charge(s)." @new # Description
 
 [I009 : woms]
 unam string = "TRIGSTR_3484"            # Name
 uhot string = "TRIGSTR_1007"            # Hotkey
 utip string = "TRIGSTR_8180"            # Tooltip - Basic
-utub string = "Casts Shockwave for 500 damage along a 1200-distance line, with initial area 150 and final area 300. Targets ground units; cast range 700.|n1 charge(s).|n|nMaximum 2 per hero." # Tooltip - Extended
-ides string = "Casts Shockwave for 500 damage along a 1200-distance line, with initial area 150 and final area 300. Targets ground units; cast range 700.|n1 charge(s).|n|nMaximum 2 per hero." # Description
+utub string = "TRIGSTR_3940"            # Tooltip - Extended
+ides string = "TRIGSTR_4583"            # Description
 iico string = "ReplaceableTextures\\CommandButtons\\BTNScepterOfMastery.blp" # Interface Icon
 
 [I00A : rnsp]
 unam string = "TRIGSTR_3592"            # Name
-utub string = "Vampiric Aura: 40% melee life steal, 1200 radius. Endurance Aura: +17% attack speed and +15% movement speed, 1200 radius. Command Aura: +15% attack damage for melee and ranged units, 900 radius. Trueshot Aura: +25% ranged attack damage, 1200 radius." # Tooltip - Extended
+utub string = "TRIGSTR_16667"           # Tooltip - Extended
 utip string = "TRIGSTR_4217"            # Tooltip - Basic
-ides string = "Vampiric Aura: 40% melee life steal, 1200 radius. Endurance Aura: +17% attack speed and +15% movement speed, 1200 radius. Command Aura: +15% attack damage for melee and ranged units, 900 radius. Trueshot Aura: +25% ranged attack damage, 1200 radius." @new # Description
 
 [I00B : anfg]
 iico string = "ReplaceableTextures\\CommandButtons\\BTNImprovedUnholyStrength.blp" # Interface Icon
 unam string = "TRIGSTR_3539"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_16251"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +30 strength, +20 intelligence, +7 armor, +25 attack damage, +10 health regeneration per second.|n|nRequires: Belt of Giant Strength +10, Ring of regeneration, Crown of Kings.|nRecipe: 1650 gold. Total acquisition cost: 2500 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +30 strength, +20 intelligence, +7 armor, +25 attack damage, +10 health regeneration per second.|n|nRequires: Belt of Giant Strength +10, Ring of regeneration, Crown of Kings.|nRecipe: 1650 gold. Total acquisition cost: 2500 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_1086"            # Tooltip - Extended
+ides string = "TRIGSTR_1087"            # Description
 uhot string = "TRIGSTR_2307"            # Hotkey
 ubpy int = 2                            # Button Position (Y)
 ubpx int = 2                            # Button Position (X)
@@ -728,43 +680,42 @@ ubpx int = 2                            # Button Position (X)
 [I00C : ward]
 unam string = "TRIGSTR_3495"            # Name
 utip string = "TRIGSTR_3720"            # Tooltip - Basic
-ides string = "Endurance Aura grants friendly units within 1100 +15% attack speed and +10% movement speed. Does not stack with another Endurance Aura." # Description
+ides string = "TRIGSTR_11186"           # Description
 iico string = "ReplaceableTextures\\CommandButtons\\BTNUsedSoulGem.blp" # Interface Icon
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 ubpx int = 2                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_2776"            # Hotkey
-utub string = "Endurance Aura grants friendly units within 1100 +15% attack speed and +10% movement speed. Does not stack with another Endurance Aura." # Tooltip - Extended
+utub string = "TRIGSTR_11187"           # Tooltip - Extended
 
 [I00D : shhn]
 unam string = "TRIGSTR_3496"            # Name
 utip string = "TRIGSTR_8181"            # Tooltip - Basic
-utub string = "+300 maximum health and +8 armor." # Tooltip - Extended
-ides string = "+300 maximum health and +8 armor." # Description
+utub string = "TRIGSTR_3639"            # Tooltip - Extended
+ides string = "TRIGSTR_16252"           # Description
 uhot string = "TRIGSTR_1051"            # Hotkey
 iico string = "ReplaceableTextures\\CommandButtons\\BTNThoriumArmor.blp" # Interface Icon
 
 [I00E : mlst]
 unam string = "TRIGSTR_3516"            # Name
 utip string = "TRIGSTR_8182"            # Tooltip - Basic
-uhot string = "TRIGSTR_2593"            # Hotkey
+uhot string = "TRIGSTR_2594"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
 ubpx int = 1                            # Button Position (X)
-ides string = "+10 attack damage. Attacks reduce armor by 5 for 3 seconds on normal units and heroes. Enables the secondary attack against air targets." # Description
-utub string = "+10 attack damage. Attacks reduce armor by 5 for 3 seconds on normal units and heroes. Enables the secondary attack against air targets." # Tooltip - Extended
+ides string = "TRIGSTR_1538"            # Description
+utub string = "TRIGSTR_1543"            # Tooltip - Extended
 
 [I00F : spsh]
 ubpx int = 1                            # Button Position (X)
 uhot string = "TRIGSTR_1266"            # Hotkey
 ifil string = "Items\\SpellShieldAmulet.mdl" # Model Used
-utub string = "Spell Shield blocks one hostile targeted spell every 75 seconds." # Tooltip - Extended
-ides string = "Spell Shield blocks one hostile targeted spell every 75 seconds." @new # Description
+utub string = "TRIGSTR_13049"           # Tooltip - Extended
 
 [I00G : totw]
 uhot string = "TRIGSTR_851"             # Hotkey
 unam string = "TRIGSTR_3520"            # Name
-ides string = "Summons one Siege Engine for 40 seconds: 1300 health, 50 fortified armor, 275 movement speed, and 151-161 siege damage every 1 second at 250 range against structures/debris.|n1 charge(s). Item Siege Engine Summon: cooldown 20 seconds; mana cost 0." # Description
-utub string = "Summons one Siege Engine for 40 seconds: 1300 health, 50 fortified armor, 275 movement speed, and 151-161 siege damage every 1 second at 250 range against structures/debris.|n1 charge(s). Item Siege Engine Summon: cooldown 20 seconds; mana cost 0." # Tooltip - Extended
+ides string = "TRIGSTR_3521"            # Description
+utub string = "TRIGSTR_3522"            # Tooltip - Extended
 utip string = "TRIGSTR_7327"            # Tooltip - Basic
 iico string = "ReplaceableTextures\\CommandButtons\\BTNSeigeEngineWithMissles.blp" # Interface Icon
 ubpy int = 2                            # Button Position (Y)
@@ -772,16 +723,16 @@ ubpy int = 2                            # Button Position (Y)
 [I00H : wneg]
 unam string = "TRIGSTR_3524"            # Name
 utip string = "TRIGSTR_8265"            # Tooltip - Basic
-utub string = "Deals 99999 damage to a targeted organic enemy or neutral hero. Cast range 1200. It is a damage effect, not an unconditional scripted kill.|n1 charge(s). Kill Hero: cooldown 330 seconds; mana cost 0." # Tooltip - Extended
-ides string = "Deals 99999 damage to a targeted organic enemy or neutral hero. Cast range 1200. It is a damage effect, not an unconditional scripted kill.|n1 charge(s). Kill Hero: cooldown 330 seconds; mana cost 0." # Description
+utub string = "TRIGSTR_3526"            # Tooltip - Extended
+ides string = "TRIGSTR_3527"            # Description
 uhot string = "TRIGSTR_8598"            # Hotkey
 iico string = "ReplaceableTextures\\CommandButtons\\BTNSkullWand.blp" # Interface Icon
 
 [I00I : totw]
 unam string = "TRIGSTR_3543"            # Name
 utip string = "TRIGSTR_3544"            # Tooltip - Basic
-ides string = "Summons 12 Penguins of Chaos for 120 seconds. Each has 15000 health, 35 fortified armor and 500 movement speed; 101-108 chaos damage every 0.5 seconds versus ground targets and 51-58 every 2 seconds versus structures. Penguins have 70% cleave in 200, spell immunity, resistant skin, and an enemy aura with -80% movement/attack speed within 900.|n1 charge(s). Item Penguin Summon Chaos: cooldown 20 seconds; mana cost 0." # Description
-utub string = "Summons 12 Penguins of Chaos for 120 seconds. Each has 15000 health, 35 fortified armor and 500 movement speed; 101-108 chaos damage every 0.5 seconds versus ground targets and 51-58 every 2 seconds versus structures. Penguins have 70% cleave in 200, spell immunity, resistant skin, and an enemy aura with -80% movement/attack speed within 900.|n1 charge(s). Item Penguin Summon Chaos: cooldown 20 seconds; mana cost 0." # Tooltip - Extended
+ides string = "TRIGSTR_3545"            # Description
+utub string = "TRIGSTR_3546"            # Tooltip - Extended
 uhot string = "TRIGSTR_1203"            # Hotkey
 
 [I00K : anfg]
@@ -789,8 +740,8 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNShamanMaster.blp" # Inter
 unam string = "TRIGSTR_3551"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_16253"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +160 attack damage (150 damage ability plus 10 from frost orb), +20% attack speed, 50% melee life steal. Frost attack marks targets for 3 seconds (1 second on heroes); attacks against a marked target trigger a zero-damage Frost Nova with 175 radius and 1-second slow duration.|n|nRequires: Claws of Ultimate Devastation, Claws of Attack +25, Gloves of Haste.|nRecipe: 950 gold. Total acquisition cost: 4000 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +160 attack damage (150 damage ability plus 10 from frost orb), +20% attack speed, 50% melee life steal. Frost attack marks targets for 3 seconds (1 second on heroes); attacks against a marked target trigger a zero-damage Frost Nova with 175 radius and 1-second slow duration.|n|nRequires: Claws of Ultimate Devastation, Claws of Attack +25, Gloves of Haste.|nRecipe: 950 gold. Total acquisition cost: 4000 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_13486"           # Tooltip - Extended
+ides string = "TRIGSTR_13490"           # Description
 uhot string = "TRIGSTR_2399"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
 
@@ -799,8 +750,8 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNGhostMage.blp" # Interfac
 unam string = "TRIGSTR_3555"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_16254"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +750 health, +15 armor, +15 health regeneration per second.|n|nRequires: Ring of Protection +5, Ring of regeneration, Periapt of Vitality.|nRecipe: 1500 gold. Total acquisition cost: 2300 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +750 health, +15 armor, +15 health regeneration per second.|n|nRequires: Ring of Protection +5, Ring of regeneration, Periapt of Vitality.|nRecipe: 1500 gold. Total acquisition cost: 2300 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_12643"           # Tooltip - Extended
+ides string = "TRIGSTR_12659"           # Description
 uhot string = "TRIGSTR_855"             # Hotkey
 ubpy int = 2                            # Button Position (Y)
 
@@ -809,8 +760,8 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNWirtsLeg.blp" # Interface
 unam string = "TRIGSTR_1966"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_16255"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +30 agility, +35 attack damage (25 damage ability plus 10 from corruption orb). Attacks reduce target armor by 5 for 3 seconds.|n|nRequires: Boots of Quel'Thalas +7, Maul of Corruption, Totem of Might.|nRecipe: 1350 gold. Total acquisition cost: 2850 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +30 agility, +35 attack damage (25 damage ability plus 10 from corruption orb). Attacks reduce target armor by 5 for 3 seconds.|n|nRequires: Boots of Quel'Thalas +7, Maul of Corruption, Totem of Might.|nRecipe: 1350 gold. Total acquisition cost: 2850 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_1173"            # Tooltip - Extended
+ides string = "TRIGSTR_2187"            # Description
 ubpx int = 3                            # Button Position (X)
 uhot string = "TRIGSTR_1177"            # Hotkey
 
@@ -819,8 +770,8 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNPriestAdept.blp" # Interf
 unam string = "TRIGSTR_13496"           # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_16110"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +750 mana, +30 intelligence, +150% mana regeneration. Brilliance Aura restores 2 mana per second to friendly units within 900.|n|nRequires: Sobi Mask, Robe of the Magi +10, Crystal Ball.|nRecipe: 600 gold. Total acquisition cost: 1000 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +750 mana, +30 intelligence, +150% mana regeneration. Brilliance Aura restores 2 mana per second to friendly units within 900.|n|nRequires: Sobi Mask, Robe of the Magi +10, Crystal Ball.|nRecipe: 600 gold. Total acquisition cost: 1000 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_6464"            # Tooltip - Extended
+ides string = "TRIGSTR_12045"           # Description
 ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_8717"            # Hotkey
@@ -830,8 +781,8 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNGoldRing.blp" # Interface
 unam string = "TRIGSTR_3568"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_16257"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: Vampiric Aura: 40% melee life steal, 1200 radius. Endurance Aura: +17% attack speed and +15% movement speed, 1200 radius. Command Aura: +15% attack damage for melee and ranged units, 900 radius. Trueshot Aura: +25% ranged attack damage, 1200 radius.|n|nRequires: Scourge Bone Chimes, Warsong Battle Drums, Undead Frenzy Soul.|nRecipe: 1000 gold. Total acquisition cost: 2500 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: Vampiric Aura: 40% melee life steal, 1200 radius. Endurance Aura: +17% attack speed and +15% movement speed, 1200 radius. Command Aura: +15% attack damage for melee and ranged units, 900 radius. Trueshot Aura: +25% ranged attack damage, 1200 radius.|n|nRequires: Scourge Bone Chimes, Warsong Battle Drums, Undead Frenzy Soul.|nRecipe: 1000 gold. Total acquisition cost: 2500 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_17050"           # Tooltip - Extended
+ides string = "TRIGSTR_17076"           # Description
 ubpx int = 2                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_2777"            # Hotkey
@@ -841,8 +792,8 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNAmuletOftheWild.blp" # In
 unam string = "TRIGSTR_3572"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_16258"           # Tooltip - Basic
-utub string = "|cffffcc00Grants:|r\n20% Attack Speed bonus\n+30 on all Stats\nPermanent Invisibility|n\n|cffffcc00Requires:|r\nPotion of Invisibility\nCloak of shadows\nCirclet of Nobility\n|cffffcc00Recipe:|r |cff80dfff2475 gold|r|n|cffffcc00Total acquisition cost:|r |cff80dfff6000 gold|r" # Tooltip - Extended
-ides string = "|cffffcc00Grants:|r\n20% Attack Speed bonus\n+30 on all Stats\nPermanent Invisibility|n\n|cffffcc00Requires:|r\nPotion of Invisibility\nCloak of shadows\nCirclet of Nobility\n|cffffcc00Recipe:|r |cff80dfff2475 gold|r|n|cffffcc00Total acquisition cost:|r |cff80dfff6000 gold|r" # Description
+utub string = "TRIGSTR_17102"           # Tooltip - Extended
+ides string = "TRIGSTR_17204"           # Description
 ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_1102"            # Hotkey
 
@@ -851,8 +802,8 @@ iico string = "ReplaceableTextures\\PassiveButtons\\PASBTNElunesBlessing.blp" # 
 unam string = "TRIGSTR_3576"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_2208"            # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +350 health, +25 armor, 33% spell-damage reduction.|n|nRequires: Runed Bracers, Ring of Protection +5, Shield of the Gods.|nRecipe: 950 gold. Total acquisition cost: 2750 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +350 health, +25 armor, 33% spell-damage reduction.|n|nRequires: Runed Bracers, Ring of Protection +5, Shield of the Gods.|nRecipe: 950 gold. Total acquisition cost: 2750 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_4477"            # Tooltip - Extended
+ides string = "TRIGSTR_4479"            # Description
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_2400"            # Hotkey
 
@@ -861,8 +812,8 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNStaffOfPreservation.blp" 
 unam string = "TRIGSTR_3580"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_3581"            # Tooltip - Basic
-utub string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: Spell Shield blocks one hostile targeted spell every 15 seconds; 50% spell-damage reduction.|n|nRequires: Amulet of Spell Shield, Runed Bracers, Ring of Resilience.|nRecipe: 950 gold. Total acquisition cost: 3000 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: Spell Shield blocks one hostile targeted spell every 15 seconds; 50% spell-damage reduction.|n|nRequires: Amulet of Spell Shield, Runed Bracers, Ring of Resilience.|nRecipe: 950 gold. Total acquisition cost: 3000 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_12835"           # Tooltip - Extended
+ides string = "TRIGSTR_12942"           # Description
 uhot string = "TRIGSTR_1338"            # Hotkey
 ubpx int = 3                            # Button Position (X)
 
@@ -876,51 +827,51 @@ ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_1112"            # Hotkey
 
 [I00T : frgd]
-utub string = "+350 health, +25 armor, 33% spell-damage reduction.|n|nTotal acquisition cost: 2750 gold." # Tooltip - Extended
+utub string = "TRIGSTR_17011"           # Tooltip - Extended
 utip string = "TRIGSTR_4224"            # Tooltip - Basic
-ides string = "+350 health, +25 armor, 33% spell-damage reduction.|n|nTotal acquisition cost: 2750 gold." # Description
+ides string = "TRIGSTR_17012"           # Description
 unam string = "TRIGSTR_3603"            # Name
 iico string = "ReplaceableTextures\\PassiveButtons\\PASBTNElunesBlessing.blp" # Interface Icon
 
 [I00U : frgd]
-utub string = "+30 agility, +35 attack damage (25 damage ability plus 10 from corruption orb). Attacks reduce target armor by 5 for 3 seconds.|n|nTotal acquisition cost: 2850 gold." # Tooltip - Extended
+utub string = "TRIGSTR_16717"           # Tooltip - Extended
 utip string = "TRIGSTR_6475"            # Tooltip - Basic
-ides string = "+30 agility, +35 attack damage (25 damage ability plus 10 from corruption orb). Attacks reduce target armor by 5 for 3 seconds.|n|nTotal acquisition cost: 2850 gold." # Description
+ides string = ""                        # Description
 unam string = "TRIGSTR_6658"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNWirtsLeg.blp" # Interface Icon
 
 [I00V : frgd]
-utub string = "+750 health, +15 armor, +15 health regeneration per second.|n|nTotal acquisition cost: 2300 gold." # Tooltip - Extended
+utub string = "TRIGSTR_17013"           # Tooltip - Extended
 utip string = "TRIGSTR_4232"            # Tooltip - Basic
-ides string = "+750 health, +15 armor, +15 health regeneration per second.|n|nTotal acquisition cost: 2300 gold." # Description
+ides string = "TRIGSTR_17014"           # Description
 unam string = "TRIGSTR_3607"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNGhostMage.blp" # Interface Icon
 
 [I00W : frgd]
-utub string = "+160 attack damage (150 damage ability plus 10 from frost orb), +20% attack speed, 50% melee life steal. Frost attack marks targets for 3 seconds (1 second on heroes); attacks against a marked target trigger a zero-damage Frost Nova with 175 radius and 1-second slow duration.|n|nTotal acquisition cost: 4000 gold." # Tooltip - Extended
+utub string = "TRIGSTR_13491"           # Tooltip - Extended
 utip string = "TRIGSTR_4210"            # Tooltip - Basic
-ides string = "+160 attack damage (150 damage ability plus 10 from frost orb), +20% attack speed, 50% melee life steal. Frost attack marks targets for 3 seconds (1 second on heroes); attacks against a marked target trigger a zero-damage Frost Nova with 175 radius and 1-second slow duration.|n|nTotal acquisition cost: 4000 gold." # Description
+ides string = ""                        # Description
 unam string = "TRIGSTR_3609"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNShamanMaster.blp" # Interface Icon
 
 [I00X : frgd]
-utub string = "+30 strength, +20 intelligence, +7 armor, +25 attack damage, +10 health regeneration per second.|n|nTotal acquisition cost: 2500 gold." # Tooltip - Extended
+utub string = "TRIGSTR_17015"           # Tooltip - Extended
 utip string = "TRIGSTR_4212"            # Tooltip - Basic
-ides string = "+30 strength, +20 intelligence, +7 armor, +25 attack damage, +10 health regeneration per second.|n|nTotal acquisition cost: 2500 gold." # Description
+ides string = "TRIGSTR_17016"           # Description
 unam string = "TRIGSTR_3611"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNImprovedUnholyStrength.blp" # Interface Icon
 
 [I00Y : frgd]
-utub string = "+750 mana, +30 intelligence, +150% mana regeneration. Brilliance Aura restores 2 mana per second to friendly units within 900." # Tooltip - Extended
+utub string = "TRIGSTR_16718"           # Tooltip - Extended
 utip string = "TRIGSTR_4237"            # Tooltip - Basic
-ides string = "+750 mana, +30 intelligence, +150% mana regeneration. Brilliance Aura restores 2 mana per second to friendly units within 900." # Description
+ides string = "TRIGSTR_8651"            # Description
 unam string = "TRIGSTR_3613"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNPriestAdept.blp" # Interface Icon
 
 [I010 : frgd]
-utub string = "Spell Shield blocks one hostile targeted spell every 15 seconds; 50% spell-damage reduction.|n|nTotal acquisition cost: 3000 gold." # Tooltip - Extended
+utub string = "TRIGSTR_13005"           # Tooltip - Extended
 utip string = "TRIGSTR_4245"            # Tooltip - Basic
-ides string = "Spell Shield blocks one hostile targeted spell every 15 seconds; 50% spell-damage reduction.|n|nTotal acquisition cost: 3000 gold." # Description
+ides string = "TRIGSTR_13008"           # Description
 unam string = "TRIGSTR_3615"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNStaffOfPreservation.blp" # Interface Icon
 ubpx int = 2                            # Button Position (X)
@@ -934,16 +885,16 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNOrbOfDeath.blp" # Interfa
 unam string = "TRIGSTR_6121"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_17708"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +600 health, +450 mana, +80 movement speed.|n|nRequires: RJE's Amulet of Power, Periapt of Vitality, Pendant of Mana.|nRecipe: 300 gold. Total acquisition cost: 1100 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +600 health, +450 mana, +80 movement speed.|n|nRequires: RJE's Amulet of Power, Periapt of Vitality, Pendant of Mana.|nRecipe: 300 gold. Total acquisition cost: 1100 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_13028"           # Tooltip - Extended
+ides string = "TRIGSTR_13029"           # Description
 ubpy int = 2                            # Button Position (Y)
 uhot string = "TRIGSTR_1363"            # Hotkey
 ubpx int = 1                            # Button Position (X)
 
 [I012 : frgd]
-utub string = "+600 health, +450 mana, +80 movement speed." # Tooltip - Extended
+utub string = "TRIGSTR_13030"           # Tooltip - Extended
 utip string = "TRIGSTR_6125"            # Tooltip - Basic
-ides string = "+600 health, +450 mana, +80 movement speed." # Description
+ides string = ""                        # Description
 unam string = "TRIGSTR_6126"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNOrbOfDeath.blp" # Interface Icon
 
@@ -977,10 +928,10 @@ ubpx int = 3                            # Button Position (X)
 unam string = "TRIGSTR_5731" @base      # Name
 utip string = "TRIGSTR_5732"            # Tooltip - Basic
 uhot string = "TRIGSTR_1219"            # Hotkey
-ides string = "Attempts invisibility on non-enemy organic ground/air units within 500 of the target point. Duration: 55 seconds on normal units, 50 seconds on heroes; cast range 800. Attacking or casting breaks invisibility.|n1 charge(s).|n|nScripted effects: Selects non-enemies within 500 of the target point and attempts level-2 A06B invisibility: 55 seconds on normal units, 50 seconds on heroes. Organic allied/neutral ground and air target filter applies." # Description
+ides string = "TRIGSTR_1714"            # Description
 ifil string = "Objects\\InventoryItems\\Glyph\\Glyph.mdl" # Model Used
 isca real = 0.7                         # Scaling Value
-utub string = "Attempts invisibility on non-enemy organic ground/air units within 500 of the target point. Duration: 55 seconds on normal units, 50 seconds on heroes; cast range 800. Attacking or casting breaks invisibility.|n1 charge(s).|n|nScripted effects: Selects non-enemies within 500 of the target point and attempts level-2 A06B invisibility: 55 seconds on normal units, 50 seconds on heroes. Organic allied/neutral ground and air target filter applies." # Tooltip - Extended
+utub string = "TRIGSTR_11243"           # Tooltip - Extended
 
 [I018 : shas]
 end = base
@@ -992,6 +943,14 @@ end = base
 uhot string = ""                        # Hotkey
 unam string = "TRIGSTR_4771" @0         # Name
 
+[I01A : rsps]
+unam string = "TRIGSTR_4774"            # Name
+
+[I01B : shas]
+uhot string = "TRIGSTR_1294" @base      # Hotkey
+unam string = "TRIGSTR_4601"            # Name
+ifil string = "Items\\ScrollOfHealing.mdl" # Model Used
+
 [I01C : sror]
 end = base
 ubpy int = 1                            # Button Position (Y)
@@ -999,6 +958,14 @@ uhot string = "TRIGSTR_2401"            # Hotkey
 utip string = "TRIGSTR_4613" @0         # Tooltip - Basic
 utub string = "TRIGSTR_3444"            # Tooltip - Extended
 unam string = "TRIGSTR_4615" @0         # Name
+
+[I01E : pghe]
+end = base
+ubpx int = 2                            # Button Position (X)
+ubpy int = 1                            # Button Position (Y)
+uhot string = "TRIGSTR_2778"            # Hotkey
+unam string = "TRIGSTR_5660" @0         # Name
+iico string = "ReplaceableTextures\\CommandButtons\\BTNSpeedUp.blp" @0 # Interface Icon
 
 [I01F : shas]
 end = base
@@ -1016,9 +983,9 @@ ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_2779"            # Hotkey
 
 [I01H : frgd]
-utub string = "+15 strength. Blink up to 1000 range, 200 minimum range, 60-second cooldown, no mana cost. Blink triggers Flame Strike at the requested target point (350 radius): 17 damage every 0.1 seconds in its full-damage phase and 10 damage every 0.25 seconds in its residual phase. Ability duration fields are 4 seconds normal and 2 seconds hero; dummy lasts 5 seconds.|n|nCannot be carried by: Jaina (H01I), Warden (E005), Edge (E007), Pirate (H02G), The Craziest Cat Ever (E00U), Shadow Shifter (N01L), Akama (E00Z).|n|nScripted effects: Casting A08I also creates a dummy Flame Strike A08H at the target point: 350 radius, 17 full damage per 0.1-second interval, 2-second full-damage duration; 10 half damage per 0.25-second interval with 4-second duration field; building damage factor 0.1; maximum-damage cap 0. Dummy exists for 5 seconds. Ground enemies and neutrals only.|n|nTotal acquisition cost: 2750 gold." # Tooltip - Extended
+utub string = "TRIGSTR_11860"           # Tooltip - Extended
 utip string = "TRIGSTR_3948"            # Tooltip - Basic
-ides string = "+15 strength. Blink up to 1000 range, 200 minimum range, 60-second cooldown, no mana cost. Blink triggers Flame Strike at the requested target point (350 radius): 17 damage every 0.1 seconds in its full-damage phase and 10 damage every 0.25 seconds in its residual phase. Ability duration fields are 4 seconds normal and 2 seconds hero; dummy lasts 5 seconds.|n|nCannot be carried by: Jaina (H01I), Warden (E005), Edge (E007), Pirate (H02G), The Craziest Cat Ever (E00U), Shadow Shifter (N01L), Akama (E00Z).|n|nScripted effects: Casting A08I also creates a dummy Flame Strike A08H at the target point: 350 radius, 17 full damage per 0.1-second interval, 2-second full-damage duration; 10 half damage per 0.25-second interval with 4-second duration field; building damage factor 0.1; maximum-damage cap 0. Dummy exists for 5 seconds. Ground enemies and neutrals only.|n|nTotal acquisition cost: 2750 gold." # Description
+ides string = "TRIGSTR_12822"           # Description
 unam string = "TRIGSTR_4538"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNfireStaff.blp" # Interface Icon
 
@@ -1027,8 +994,8 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNfireStaff.blp" # Interfac
 unam string = "TRIGSTR_5917"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_16260"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +15 strength. Blink up to 1000 range, 200 minimum range, 60-second cooldown, no mana cost. Blink triggers Flame Strike at the requested target point (350 radius): 17 damage every 0.1 seconds in its full-damage phase and 10 damage every 0.25 seconds in its residual phase. Ability duration fields are 4 seconds normal and 2 seconds hero; dummy lasts 5 seconds.|n|nRequires: Belt of Giant Strength +10, Dagger of Escape.|nRecipe: 1000 gold. Total acquisition cost: 2750 gold (starting amulet is free when required).|n|n|cffff0000Banned on:|r|n|cffffdc00Jaina, Warden, Edge, Pirate, Craziest Cat Ever, Warlock, Akama & Shadow Shifter|r" # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +15 strength. Blink up to 1000 range, 200 minimum range, 60-second cooldown, no mana cost. Blink triggers Flame Strike at the requested target point (350 radius): 17 damage every 0.1 seconds in its full-damage phase and 10 damage every 0.25 seconds in its residual phase. Ability duration fields are 4 seconds normal and 2 seconds hero; dummy lasts 5 seconds.|n|nRequires: Belt of Giant Strength +10, Dagger of Escape.|nRecipe: 1000 gold. Total acquisition cost: 2750 gold (starting amulet is free when required).|n|n|cffff0000Banned on:|r|n|cffffdc00Jaina, Warden, Edge, Pirate, Craziest Cat Ever, Warlock, Akama & Shadow Shifter|r" # Description
+utub string = "TRIGSTR_11593"           # Tooltip - Extended
+ides string = "TRIGSTR_11600"           # Description
 uhot string = "TRIGSTR_1362"            # Hotkey
 ubpx int = 1                            # Button Position (X)
 
@@ -1045,23 +1012,23 @@ end = base
 unam string = "TRIGSTR_6368"            # Name
 
 [I01O : hslv]
+uhot string = "TRIGSTR_2339"            # Hotkey
 ubpx int = 2                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
-ides string = "Restores 600 health and 200 mana to an allied organic target over 20 seconds. Non-combat regeneration is dispelled on attack; cast range 500.|n1 charge(s)." # Description
+ides string = "TRIGSTR_7725"            # Description
 unam string = "TRIGSTR_7726"            # Name
 utip string = "TRIGSTR_7727"            # Tooltip - Basic
-utub string = "Restores 600 health and 200 mana to an allied organic target over 20 seconds. Non-combat regeneration is dispelled on attack; cast range 500.|n1 charge(s)." # Tooltip - Extended
+utub string = "TRIGSTR_10455"           # Tooltip - Extended
 iico string = "ReplaceableTextures\\CommandButtons\\BTNEnergyPotion.blp" # Interface Icon
 ifil string = "Items\\PotionBlue.mdl"   # Model Used
-uhot string = "C"                       # Hotkey
 
 [I01P : spro]
 unam string = "TRIGSTR_6337" @base      # Name
 utip string = "TRIGSTR_8702"            # Tooltip - Basic
-ides string = "Attempts to shield up to 26 randomly selected non-enemy units within 400 of the target point. Each successful Anti-Magic Shell absorbs 200 spell damage and lasts up to 40 seconds; cast range 800.|n3 charge(s). AoE Anti-Magic: cooldown 5 seconds; mana cost 0.|n|nScripted effects: Randomly selects up to 26 non-enemy units within 400 of the target point and attempts Anti-Magic Shell on each. Shell lasts 40 seconds and has a 200 spell-damage absorption field." # Description
+ides string = "TRIGSTR_6531"            # Description
 ifil string = "Objects\\InventoryItems\\Glyph\\Glyph.mdl" # Model Used
 isca real = 0.7                         # Scaling Value
-utub string = "Attempts to shield up to 26 randomly selected non-enemy units within 400 of the target point. Each successful Anti-Magic Shell absorbs 200 spell damage and lasts up to 40 seconds; cast range 800.|n3 charge(s). AoE Anti-Magic: cooldown 5 seconds; mana cost 0.|n|nScripted effects: Randomly selects up to 26 non-enemy units within 400 of the target point and attempts Anti-Magic Shell on each. Shell lasts 40 seconds and has a 200 spell-damage absorption field." # Tooltip - Extended
+utub string = "TRIGSTR_11244"           # Tooltip - Extended
 ubpx int = 1                            # Button Position (X)
 uhot string = "TRIGSTR_1483"            # Hotkey
 iico string = "ReplaceableTextures\\CommandButtons\\BTNGebo.BLP" # Interface Icon
@@ -1069,29 +1036,28 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNGebo.BLP" # Interface Ico
 [I01Q : woms]
 unam string = "TRIGSTR_1043"            # Name
 utip string = "TRIGSTR_8266"            # Tooltip - Basic
-utub string = "Casts Shockwave for 1400 damage along a 1300-distance line, with initial area 150 and final area 300. Targets ground units; cast range 700.|n1 charge(s)." # Tooltip - Extended
-ides string = "Casts Shockwave for 1400 damage along a 1300-distance line, with initial area 150 and final area 300. Targets ground units; cast range 700.|n1 charge(s)." # Description
+utub string = "TRIGSTR_11038"           # Tooltip - Extended
+ides string = "TRIGSTR_11039"           # Description
 iico string = "ReplaceableTextures\\CommandButtons\\BTNGlaringBeam.blp" # Interface Icon
 ubpx int = 1                            # Button Position (X)
 
 [I01R : clfm]
 end = base
-utub string = "+30 strength, +10 armor, +15 health regeneration per second. Permanent Immolation deals 6 damage every 0.1 seconds (60 per second) to enemy/neutral ground units within 275.|n|nTotal acquisition cost: 3350 gold." # Tooltip - Extended
+utub string = "TRIGSTR_7215"            # Tooltip - Extended
 ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 uhot string = "TRIGSTR_8722"            # Hotkey
 unam string = "TRIGSTR_6469" @0         # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNCoD.blp" @0 # Interface Icon
 utip string = "TRIGSTR_16723" @0        # Tooltip - Basic
-ides string = "+30 strength, +10 armor, +15 health regeneration per second. Permanent Immolation deals 6 damage every 0.1 seconds (60 per second) to enemy/neutral ground units within 275.|n|nTotal acquisition cost: 3350 gold." @new # Description
 
 [I01S : anfg]
 iico string = "ReplaceableTextures\\CommandButtons\\BTNCoD.blp" # Interface Icon
 unam string = "TRIGSTR_6474"            # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_16261"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +30 strength, +10 armor, +15 health regeneration per second. Permanent Immolation deals 6 damage every 0.1 seconds (60 per second) to enemy/neutral ground units within 275.|n|nRequires: Gauntlets of Ogre Strength +30, Cloak of Flames.|nRecipe: 550 gold. Total acquisition cost: 3350 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +30 strength, +10 armor, +15 health regeneration per second. Permanent Immolation deals 6 damage every 0.1 seconds (60 per second) to enemy/neutral ground units within 275.|n|nRequires: Gauntlets of Ogre Strength +30, Cloak of Flames.|nRecipe: 550 gold. Total acquisition cost: 3350 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_12862"           # Tooltip - Extended
+ides string = "TRIGSTR_12884"           # Description
 uhot string = "TRIGSTR_1250"            # Hotkey
 
 [I01T : sres]
@@ -1118,17 +1084,17 @@ unam string = "TRIGSTR_5595"            # Name
 uhot string = "TRIGSTR_1163" @base      # Hotkey
 unam string = "TRIGSTR_5511"            # Name
 utip string = "TRIGSTR_5512"            # Tooltip - Basic
-ides string = "Roots an enemy unit for 6 seconds, or 1 second on heroes. Ensnared flying units can be attacked from the ground; cast range 800.|n2 charge(s). Ensnare: cooldown 8 seconds; mana cost 0." # Description
-utub string = "Roots an enemy unit for 6 seconds, or 1 second on heroes. Ensnared flying units can be attacked from the ground; cast range 800.|n2 charge(s). Ensnare: cooldown 8 seconds; mana cost 0." # Tooltip - Extended
+ides string = "TRIGSTR_5513"            # Description
+utub string = "TRIGSTR_5358"            # Tooltip - Extended
 iico string = "ReplaceableTextures\\CommandButtons\\BTNEnsnare.blp" # Interface Icon
 ubpx int = 2                            # Button Position (X)
 
 [I01Z : rde3]
 end = base
-utub string = "+100 strength, agility, and intelligence. No separate flat attack-damage ability; the +100 primary attribute supplies +100 attack damage as part of these stat bonuses." # Tooltip - Extended
+utub string = "TRIGSTR_10744"           # Tooltip - Extended
 uhot string = "TRIGSTR_1309"            # Hotkey
 unam string = "TRIGSTR_2333"            # Name
-ides string = "+100 strength, agility, and intelligence. No separate flat attack-damage ability; the +100 primary attribute supplies +100 attack damage as part of these stat bonuses." @0 # Description
+ides string = "TRIGSTR_10996" @0        # Description
 utip string = "TRIGSTR_2334"            # Tooltip - Basic
 iico string = "ReplaceableTextures\\CommandButtons\\BTNNobleSword.blp" @0 # Interface Icon
 ubpx int = 2 @0                         # Button Position (X)
@@ -1138,8 +1104,8 @@ uhot string = "TRIGSTR_3481" @base      # Hotkey
 unam string = "TRIGSTR_2089"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNMassTeleport.blp" # Interface Icon
 utip string = "TRIGSTR_8224"            # Tooltip - Basic
-ides string = "Teleports the carrier and up to 24 units from an 800 radius to a friendly town hall. Casting-time field: 1.25 seconds.|n1 charge(s)." # Description
-utub string = "Teleports the carrier and up to 24 units from an 800 radius to a friendly town hall. Casting-time field: 1.25 seconds.|n1 charge(s)." # Tooltip - Extended
+ides string = "TRIGSTR_13430"           # Description
+utub string = "TRIGSTR_7009"            # Tooltip - Extended
 ifil string = "Items\\ScrolRed.mdl"     # Model Used
 ubpy int = 2                            # Button Position (Y)
 
@@ -1170,6 +1136,15 @@ end = base
 uhot string = "TRIGSTR_1272"            # Hotkey
 unam string = "TRIGSTR_8674" @0         # Name
 
+[I026 : mort]
+unam string = "TRIGSTR_5910"            # Name
+utip string = "TRIGSTR_5920"            # Tooltip - Basic
+ides string = ""                        # Description
+uhot string = ""                        # Hotkey
+utub string = "TRIGSTR_16902"           # Tooltip - Extended
+iico string = "ReplaceableTextures\\CommandButtons\\BTNWarriorStrength.blp" # Interface Icon
+ubpy int = 1                            # Button Position (Y)
+
 [I00J : hslv]
 end = base
 unam string = "TRIGSTR_10452"           # Name
@@ -1191,6 +1166,36 @@ uhot string = "TRIGSTR_1432" @base      # Hotkey
 unam string = "TRIGSTR_10457"           # Name
 ifil string = "Items\\ScrollOfHealing.mdl" # Model Used
 
+[I029 : will]
+uhot string = "TRIGSTR_1379" @base      # Hotkey
+unam string = "TRIGSTR_10458"           # Name
+ubpx int = 3                            # Button Position (X)
+
+[I02A : pams]
+end = base
+utub string = "TRIGSTR_6913"            # Tooltip - Extended
+ides string = "TRIGSTR_10459" @0        # Description
+ubpy int = 1                            # Button Position (Y)
+ubpx int = 0                            # Button Position (X)
+unam string = "TRIGSTR_10461" @0        # Name
+
+[I02B : whwd]
+uhot string = "TRIGSTR_2595" @base      # Hotkey
+unam string = "TRIGSTR_10462"           # Name
+ubpx int = 1                            # Button Position (X)
+ubpy int = 1                            # Button Position (Y)
+
+[I02C : gobm]
+end = base
+uhot string = "TRIGSTR_2780"            # Hotkey
+iico string = "ReplaceableTextures\\CommandButtons\\BTNStasisTrap.blp" # Interface Icon
+ides string = "TRIGSTR_10463"           # Description
+unam string = "TRIGSTR_10464"           # Name
+utip string = "TRIGSTR_10465"           # Tooltip - Basic
+utub string = "TRIGSTR_11246" @0        # Tooltip - Extended
+ubpx int = 2                            # Button Position (X)
+ubpy int = 1                            # Button Position (Y)
+
 [I01J : rhe3]
 unam string = "TRIGSTR_5362"            # Name
 utub string = "TRIGSTR_3472"            # Tooltip - Extended
@@ -1198,17 +1203,33 @@ ides string = "TRIGSTR_3473"            # Description
 uhot string = ""                        # Hotkey
 ifil string = "Illusion.mdl"            # Model Used
 
+[I02D : whwd]
+uhot string = "TRIGSTR_2596" @base      # Hotkey
+unam string = "TRIGSTR_5078"            # Name
+ubpx int = 1                            # Button Position (X)
+ubpy int = 1                            # Button Position (Y)
+
+[I02E : shas]
+uhot string = "TRIGSTR_1551" @base      # Hotkey
+unam string = "TRIGSTR_5154"            # Name
+ifil string = "Items\\ScrollOfHealing.mdl" # Model Used
+
 [I02F : will]
 uhot string = "TRIGSTR_2403" @base      # Hotkey
 ubpx int = 3                            # Button Position (X)
 unam string = "TRIGSTR_4229"            # Name
-utub string = "Creates an illusion of an allied target for 60 seconds. The illusion deals no damage and takes twice normal damage; cast range 500.|n1 charge(s).|n|nScripted effects: AIil cast-finish handler checks whether the caster carries rat6 (Forked Fury). If so, kills all nonhero units owned by that player with the caster's unit type.|nThis anti-illusion handler matches AIil, not custom A0PP. It does not expressly test IsUnitIllusion; it kills matching nonheroes." @new # Tooltip - Extended
-ides string = "Creates an illusion of an allied target for 60 seconds. The illusion deals no damage and takes twice normal damage; cast range 500.|n1 charge(s).|n|nScripted effects: AIil cast-finish handler checks whether the caster carries rat6 (Forked Fury). If so, kills all nonhero units owned by that player with the caster's unit type.|nThis anti-illusion handler matches AIil, not custom A0PP. It does not expressly test IsUnitIllusion; it kills matching nonheroes." @new # Description
+
+[I02G : dust]
+end = base
+ubpx int = 0                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+uhot string = "TRIGSTR_858"             # Hotkey
+unam string = "TRIGSTR_11163" @0        # Name
 
 [nams : pams]
 end = base
-utub string = "Shields a friendly target against 750 spell damage for up to 45 seconds. Does not grant spell immunity; cast range 500.|n1 charge(s)." # Tooltip - Extended
-ides string = "Shields a friendly target against 750 spell damage for up to 45 seconds. Does not grant spell immunity; cast range 500.|n1 charge(s)." @0 # Description
+utub string = "TRIGSTR_11248"           # Tooltip - Extended
+ides string = "TRIGSTR_10460" @0        # Description
 uhot string = "TRIGSTR_2597"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
 unam string = "TRIGSTR_10604" @0        # Name
@@ -1231,12 +1252,26 @@ uhot string = ""                        # Hotkey
 iclg int = 165                          # Tinting Color 2 (Green)
 iclb int = 0                            # Tinting Color 3 (Blue)
 
+[I02H : rre1]
+unam string = "TRIGSTR_12429"           # Name
+iclg int = 215                          # Tinting Color 2 (Green)
+iclb int = 0                            # Tinting Color 3 (Blue)
+utip string = ""                        # Tooltip - Basic
+utub string = "TRIGSTR_12433"           # Tooltip - Extended
+
+[I02I : wswd]
+end = base
+ubpx int = 1                            # Button Position (X)
+ubpy int = 1                            # Button Position (Y)
+uhot string = "TRIGSTR_2598"            # Hotkey
+unam string = "TRIGSTR_7292" @0         # Name
+
 [I02J : rde3]
 end = base
-utub string = "+100 maximum health and 10% spell-damage reduction.|n|nMaximum 1 per hero." # Tooltip - Extended
+utub string = "TRIGSTR_11661"           # Tooltip - Extended
 uhot string = "TRIGSTR_1558"            # Hotkey
 unam string = "TRIGSTR_1057"            # Name
-ides string = "+100 maximum health and 10% spell-damage reduction.|n|nMaximum 1 per hero." @0 # Description
+ides string = "TRIGSTR_11662" @0        # Description
 utip string = "TRIGSTR_12624"           # Tooltip - Basic
 iico string = "ReplaceableTextures\\CommandButtons\\BTNRing.blp" @0 # Interface Icon
 ubpx int = 1 @0                         # Button Position (X)
@@ -1246,16 +1281,16 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNSpell_Nature_SpiritArmor.
 unam string = "TRIGSTR_12703"           # Name
 ifil string = "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl" # Model Used
 utip string = "TRIGSTR_16262"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +650 health, +12 armor, +4 health regeneration per second, 20% spell-damage reduction.|n|nRequires: Shield of the Gods, Ring of Resilience.|nRecipe: 1100 gold. Total acquisition cost: 2100 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +650 health, +12 armor, +4 health regeneration per second, 20% spell-damage reduction.|n|nRequires: Shield of the Gods, Ring of Resilience.|nRecipe: 1100 gold. Total acquisition cost: 2100 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_7029"            # Tooltip - Extended
+ides string = "TRIGSTR_7030"            # Description
 uhot string = "TRIGSTR_2599"            # Hotkey
 ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 
 [I02M : frgd]
-utub string = "+650 health, +12 armor, +4 health regeneration per second, 20% spell-damage reduction.|n|nTotal acquisition cost: 2100 gold." # Tooltip - Extended
+utub string = "TRIGSTR_11806"           # Tooltip - Extended
 utip string = "TRIGSTR_12705"           # Tooltip - Basic
-ides string = "+650 health, +12 armor, +4 health regeneration per second, 20% spell-damage reduction.|n|nTotal acquisition cost: 2100 gold." # Description
+ides string = "TRIGSTR_11831"           # Description
 unam string = "TRIGSTR_12706"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNSpell_Nature_SpiritArmor.blp" # Interface Icon
 ubpx int = 1                            # Button Position (X)
@@ -1267,28 +1302,61 @@ ubpy int = 1 @base                      # Button Position (Y)
 uhot string = "TRIGSTR_2404" @base      # Hotkey
 unam string = "TRIGSTR_7828"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNSentryAmuletTier3.blp" # Interface Icon
-ides string = "+250 health, +200 mana, +80 movement speed. Reveals nearby invisible enemies in an 800 radius for 15 seconds; 20-second cooldown, no mana cost. No mana-regeneration bonus." # Description
-utub string = "+250 health, +200 mana, +80 movement speed. Reveals nearby invisible enemies in an 800 radius for 15 seconds; 20-second cooldown, no mana cost. No mana-regeneration bonus." # Tooltip - Extended
+ides string = "TRIGSTR_8979"            # Description
+utub string = "TRIGSTR_16649"           # Tooltip - Extended
 utip string = "TRIGSTR_12607"           # Tooltip - Basic
+
+[I02K : hslv]
+uhot string = "TRIGSTR_3514"            # Hotkey
+ubpx int = 2                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+ides string = "TRIGSTR_12166"           # Description
+unam string = "TRIGSTR_12187"           # Name
+utip string = "TRIGSTR_12443"           # Tooltip - Basic
+utub string = "TRIGSTR_12481"           # Tooltip - Extended
+iico string = "ReplaceableTextures\\CommandButtons\\BTNEnergyPotion.blp" # Interface Icon
+ifil string = "Items\\PotionBlue.mdl"   # Model Used
 
 [I02P : spro]
 unam string = "TRIGSTR_13624" @base     # Name
 utip string = "TRIGSTR_13625"           # Tooltip - Basic
-ides string = "Nearby eligible allies within 1000 gain +150% movement speed and +150% attack speed for 20 seconds. A separate effect heals eligible organic allies within 600 for 200 health. The activating ability also applies a caster Berserk with +200% movement speed, +300% attack speed and +10% damage taken for 30 seconds. These are separate native effects, not a promise that the bonuses add together. The scroll is removed on use.|n1 charge(s). Unholy Frenzy: cooldown 200 seconds; mana cost 0.|n|nScripted effects: Gives living allied nonmechanical, nonstructure, non-magic-immune units within 1000 +150% movement speed and +150% attack speed for 20 seconds; damage-taken bonus is 0%. Separately heals eligible allied organic units within 600 for 200 HP through a dummy item. No mana restoration. Removes the scroll on cast, regardless of remaining displayed charges. Starts A07C cooldown for 25 seconds on the caster." # Description
+ides string = "TRIGSTR_17403"           # Description
 ifil string = "Objects\\InventoryItems\\Glyph\\Glyph.mdl" # Model Used
 isca real = 0.9                         # Scaling Value
-utub string = "Nearby eligible allies within 1000 gain +150% movement speed and +150% attack speed for 20 seconds. A separate effect heals eligible organic allies within 600 for 200 health. The activating ability also applies a caster Berserk with +200% movement speed, +300% attack speed and +10% damage taken for 30 seconds. These are separate native effects, not a promise that the bonuses add together. The scroll is removed on use.|n1 charge(s). Unholy Frenzy: cooldown 200 seconds; mana cost 0.|n|nScripted effects: Gives living allied nonmechanical, nonstructure, non-magic-immune units within 1000 +150% movement speed and +150% attack speed for 20 seconds; damage-taken bonus is 0%. Separately heals eligible allied organic units within 600 for 200 HP through a dummy item. No mana restoration. Removes the scroll on cast, regardless of remaining displayed charges. Starts A07C cooldown for 25 seconds on the caster." # Tooltip - Extended
+utub string = "TRIGSTR_11249"           # Tooltip - Extended
 ubpx int = 2                            # Button Position (X)
 uhot string = "TRIGSTR_1513"            # Hotkey
 iico string = "ReplaceableTextures\\CommandButtons\\BTNBerserkForTrolls.blp" # Interface Icon
+
+[I02Q : pinv]
+end = base
+uhot string = "TRIGSTR_1323"            # Hotkey
+ifil string = "Items\\PotionPurple.mdl" # Model Used
+
+[I02R : pinv]
+uhot string = "TRIGSTR_2600" @base      # Hotkey
+ifil string = "Items\\PotionPurple.mdl" @base # Model Used
+unam string = "TRIGSTR_12886"           # Name
+iico string = "ReplaceableTextures\\CommandButtons\\BTNGreaterInvisibility.blp" # Interface Icon
+utub string = "TRIGSTR_12887"           # Tooltip - Extended
+ubpx int = 1                            # Button Position (X)
+ubpy int = 1                            # Button Position (Y)
+utip string = "TRIGSTR_13379"           # Tooltip - Basic
+
+[I02S : infs]
+ides string = "TRIGSTR_14024"           # Description
+utub string = "TRIGSTR_14025"           # Tooltip - Extended
+uhot string = "TRIGSTR_1484"            # Hotkey
+ubpx int = 1                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
 
 [I02T : wneg]
 uhot string = "TRIGSTR_1044" @base      # Hotkey
 unam string = "TRIGSTR_14811"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNPurify.blp" # Interface Icon
 utip string = "TRIGSTR_14818"           # Tooltip - Basic
-utub string = "Corpse-purge item with 750 ability-area and 800 scripted search radius. The corpse filter incorrectly reads the enumerated unit instead of the filtered unit, so corpse removal is unreliable. No building damage or slow is configured. Cast range 500.|n1 charge(s). Purge the Dead: cooldown 1 seconds; mana cost 0.|n|nScripted effects: Attempts to remove dead nonhero nonstructure corpses within 800 of the target point.|nThe GroupEnum filter uses GetEnumUnit() rather than GetFilterUnit(). Its result depends on unrelated enumeration context; intended corpse cleanup is not reliable from static analysis. Gameplay code is unchanged." # Tooltip - Extended
-ides string = "Corpse-purge item with 750 ability-area and 800 scripted search radius. The corpse filter incorrectly reads the enumerated unit instead of the filtered unit, so corpse removal is unreliable. No building damage or slow is configured. Cast range 500.|n1 charge(s). Purge the Dead: cooldown 1 seconds; mana cost 0.|n|nScripted effects: Attempts to remove dead nonhero nonstructure corpses within 800 of the target point.|nThe GroupEnum filter uses GetEnumUnit() rather than GetFilterUnit(). Its result depends on unrelated enumeration context; intended corpse cleanup is not reliable from static analysis. Gameplay code is unchanged." # Description
+utub string = "TRIGSTR_11250"           # Tooltip - Extended
+ides string = "TRIGSTR_14516"           # Description
 ubpy int = 2                            # Button Position (Y)
 
 [I02X : dust]
@@ -1296,30 +1364,30 @@ ubpx int = 2 @base                      # Button Position (X)
 uhot string = "TRIGSTR_1590" @base      # Hotkey
 unam string = "TRIGSTR_13305"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNSentryAmuletTier3.blp" # Interface Icon
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +250 health, +200 mana, +80 movement speed. Reveals nearby invisible enemies in an 800 radius for 15 seconds; 20-second cooldown, no mana cost. No mana-regeneration bonus.|n|nRequires: RJE's Amulet of Power, Sobi Mask.|nRecipe: 100 gold. Total acquisition cost: 200 gold (starting amulet is free when required)." # Description
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +250 health, +200 mana, +80 movement speed. Reveals nearby invisible enemies in an 800 radius for 15 seconds; 20-second cooldown, no mana cost. No mana-regeneration bonus.|n|nRequires: RJE's Amulet of Power, Sobi Mask.|nRecipe: 100 gold. Total acquisition cost: 200 gold (starting amulet is free when required)." # Tooltip - Extended
+ides string = "TRIGSTR_203"             # Description
+utub string = "TRIGSTR_456"             # Tooltip - Extended
 utip string = "TRIGSTR_15701"           # Tooltip - Basic
 
 [I030 : frgd]
-utub string = "+200 health, +200 mana, +80 movement speed. Rejuvenation restores 500 health and 50 mana over 10 seconds; 600 cast range, 40-second cooldown, no mana cost." # Tooltip - Extended
+utub string = "TRIGSTR_11530"           # Tooltip - Extended
 utip string = "TRIGSTR_12144"           # Tooltip - Basic
-ides string = "+200 health, +200 mana, +80 movement speed. Rejuvenation restores 500 health and 50 mana over 10 seconds; 600 cast range, 40-second cooldown, no mana cost." # Description
+ides string = "TRIGSTR_11532"           # Description
 unam string = "TRIGSTR_12740"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNAmulet.blp" # Interface Icon
 
 [I02O : frgd]
-utub string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +200 mana, +80 movement speed. Rejuvenation restores 500 health and 50 mana over 10 seconds; 600 cast range, 40-second cooldown, no mana cost.|n|nRequires: RJE's Amulet of Power, Sobi Mask, Ring of regeneration.|nRecipe: 100 gold. Total acquisition cost: 300 gold (starting amulet is free when required)." # Tooltip - Extended
+utub string = "TRIGSTR_11627"           # Tooltip - Extended
 utip string = "TRIGSTR_16267"           # Tooltip - Basic
-ides string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +200 mana, +80 movement speed. Rejuvenation restores 500 health and 50 mana over 10 seconds; 600 cast range, 40-second cooldown, no mana cost.|n|nRequires: RJE's Amulet of Power, Sobi Mask, Ring of regeneration.|nRecipe: 100 gold. Total acquisition cost: 300 gold (starting amulet is free when required)." # Description
+ides string = "TRIGSTR_11640"           # Description
 unam string = "TRIGSTR_13211"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNAmulet.blp" # Interface Icon
 uhot string = "TRIGSTR_1561"            # Hotkey
 ubpx int = 1                            # Button Position (X)
 
 [I02W : frgd]
-utub string = "|cffffcc00Grants:|r\n+250 HP\n+200 Mana\nIncreased Movement speed\nItem carrier receives a Spell Shield (60s cooldown)\n\n|cffffcc00Requires:|r\nRJE's Amulet\nAmulet of Spell Shield\n|cffffcc00Recipe:|r |cff80dfff350 gold|r|n|cffffcc00Total acquisition cost:|r |cff80dfff1050 gold|r" # Tooltip - Extended
+utub string = "TRIGSTR_17509"           # Tooltip - Extended
 utip string = "TRIGSTR_16268"           # Tooltip - Basic
-ides string = "|cffffcc00Grants:|r\n+250 HP\n+200 Mana\nIncreased Movement speed\nItem carrier receives a Spell Shield (60s cooldown)\n\n|cffffcc00Requires:|r\nRJE's Amulet\nAmulet of Spell Shield\n|cffffcc00Recipe:|r |cff80dfff350 gold|r|n|cffffcc00Total acquisition cost:|r |cff80dfff1050 gold|r" # Description
+ides string = "TRIGSTR_17510"           # Description
 unam string = "TRIGSTR_13220"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNElemental Shield.blp" # Interface Icon
 ubpx int = 2                            # Button Position (X)
@@ -1343,10 +1411,29 @@ iico string = "ReplaceableTextures\\CommandButtons\\BTNPenguin.blp" # Interface 
 ubpx int = 3                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 
+[I03A : woms]
+unam string = "TRIGSTR_12161"           # Name
+uhot string = "TRIGSTR_885"             # Hotkey
+utip string = "TRIGSTR_17875"           # Tooltip - Basic
+utub string = "TRIGSTR_3276"            # Tooltip - Extended
+ides string = "TRIGSTR_3390"            # Description
+iico string = "ReplaceableTextures\\CommandButtons\\BTNCarrionSwarm1.blp" # Interface Icon
+ubpy int = 2                            # Button Position (Y)
+
 [I03C : gcel]
 uhot string = "TRIGSTR_1412"            # Hotkey
-utub string = "+20% attack speed.|n|nMaximum 1 per hero." # Tooltip - Extended
-ides string = "+20% attack speed.|n|nMaximum 1 per hero." @new # Description
+utub string = "TRIGSTR_16934"           # Tooltip - Extended
+
+[I03H : shar]
+
+[I03M : wlsd]
+unam string = "TRIGSTR_1132"            # Name
+utip string = "TRIGSTR_4211"            # Tooltip - Basic
+ides string = "TRIGSTR_6977"            # Description
+ubpx int = 1                            # Button Position (X)
+ubpy int = 1                            # Button Position (Y)
+uhot string = "TRIGSTR_2601"            # Hotkey
+utub string = "TRIGSTR_13711"           # Tooltip - Extended
 
 [I03N : kpin]
 ides string = "TRIGSTR_16467"           # Description
@@ -1355,22 +1442,75 @@ uhot string = "TRIGSTR_8774"            # Hotkey
 ubpx int = 3                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
 
+[I03P : bspd]
+utub string = "TRIGSTR_16732"           # Tooltip - Extended
+ides string = "TRIGSTR_16733"           # Description
+ubpx int = 1                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+uhot string = "TRIGSTR_1485"            # Hotkey
+
+[I03Q : manh]
+ides string = ""                        # Description
+unam string = "TRIGSTR_3738"            # Name
+utip string = "TRIGSTR_15198"           # Tooltip - Basic
+utub string = "TRIGSTR_15294"           # Tooltip - Extended
+iico string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Interface Icon
+ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
+
+[I03S : manh]
+ides string = ""                        # Description
+unam string = "TRIGSTR_15295"           # Name
+utip string = "TRIGSTR_15296"           # Tooltip - Basic
+utub string = "TRIGSTR_15297"           # Tooltip - Extended
+iico string = "ReplaceableTextures\\PassiveButtons\\PASBTNCriticalStrike.blp" # Interface Icon
+ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
+
+[I03T : manh]
+ides string = ""                        # Description
+unam string = "TRIGSTR_15311"           # Name
+utip string = "TRIGSTR_15312"           # Tooltip - Basic
+utub string = "TRIGSTR_15313"           # Tooltip - Extended
+iico string = "ReplaceableTextures\\PassiveButtons\\PASBTNFeedBack.blp" # Interface Icon
+ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
+
+[I03U : manh]
+ides string = ""                        # Description
+unam string = "TRIGSTR_15316"           # Name
+utip string = "TRIGSTR_15854"           # Tooltip - Basic
+utub string = "TRIGSTR_15855"           # Tooltip - Extended
+iico string = "ReplaceableTextures\\CommandButtons\\BTNWarStomp.blp" # Interface Icon
+ifil string = "Abilities\\Spells\\Items\\AIam\\AIamTarget.mdl" # Model Used
+
+[I03V : pgin]
+unam string = "TRIGSTR_17140"           # Name
+
 [I03X : gold]
 
 [I03Y : frgd]
-utub string = "+200 health, +300 mana, +4 armor, +80 movement speed. Speed Scroll grants maximum movement speed to friendly units within 1000 for 35 seconds; 35-second cooldown, no mana cost." # Tooltip - Extended
+utub string = "TRIGSTR_17671"           # Tooltip - Extended
 utip string = "TRIGSTR_15707"           # Tooltip - Basic
-ides string = "+200 health, +300 mana, +4 armor, +80 movement speed. Speed Scroll grants maximum movement speed to friendly units within 1000 for 35 seconds; 35-second cooldown, no mana cost." # Description
+ides string = "TRIGSTR_17672"           # Description
 unam string = "TRIGSTR_15797"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNMoonAmulet.blp" # Interface Icon
 
 [I03Z : frgd]
-utub string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +300 mana, +4 armor, +80 movement speed. Speed Scroll grants maximum movement speed to friendly units within 1000 for 35 seconds; 35-second cooldown, no mana cost.|n|nRequires: RJE's Amulet of Power, Medaillon of Glim.|nRecipe: 350 gold. Total acquisition cost: 500 gold (starting amulet is free when required)." # Tooltip - Extended
+utub string = "TRIGSTR_2091"            # Tooltip - Extended
 utip string = "TRIGSTR_15870"           # Tooltip - Basic
-ides string = "Recipe only. +1 armor while carried before combining.|n|nCrafted item: +200 health, +300 mana, +4 armor, +80 movement speed. Speed Scroll grants maximum movement speed to friendly units within 1000 for 35 seconds; 35-second cooldown, no mana cost.|n|nRequires: RJE's Amulet of Power, Medaillon of Glim.|nRecipe: 350 gold. Total acquisition cost: 500 gold (starting amulet is free when required)." # Description
+ides string = "TRIGSTR_2178"            # Description
 unam string = "TRIGSTR_16151"           # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNMoonAmulet.blp" # Interface Icon
 uhot string = "TRIGSTR_1456"            # Hotkey
+
+[I040 : will]
+uhot string = "TRIGSTR_3530" @base      # Hotkey
+unam string = "TRIGSTR_3405"            # Name
+ides string = "TRIGSTR_4247"            # Description
+utub string = "TRIGSTR_4252"            # Tooltip - Extended
+utip string = "TRIGSTR_4864"            # Tooltip - Basic
+ubpx int = 2                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+
+[I041 : scav]
 
 [I042 : rhth]
 end = base
@@ -1379,6 +1519,14 @@ uhot string = "TRIGSTR_3732"            # Hotkey
 ubpy int = 2                            # Button Position (Y)
 ides string = "TRIGSTR_15891"           # Description
 utub string = "TRIGSTR_16507"           # Tooltip - Extended
+
+[I046 : stwp]
+ubpy int = 2                            # Button Position (Y)
+uhot string = "TRIGSTR_1135"            # Hotkey
+ubpx int = 3                            # Button Position (X)
+
+[I034 : lmbr]
+unam string = "TRIGSTR_17888"           # Name
 
 [I048 : rde3]
 end = base
@@ -1390,22 +1538,27 @@ utip string = "TRIGSTR_17919"           # Tooltip - Basic
 iico string = "ReplaceableTextures\\CommandButtons\\BTNNobleSword.blp" @0 # Interface Icon
 ubpx int = 2 @0                         # Button Position (X)
 
+[I049 : nspi]
+end = base
+ubpy int = 2                            # Button Position (Y)
+uhot string = "TRIGSTR_886"             # Hotkey
+
 [I04A : dust]
 ubpx int = 0 @base                      # Button Position (X)
 ubpy int = 1 @base                      # Button Position (Y)
 uhot string = "TRIGSTR_2405" @base      # Hotkey
 unam string = "TRIGSTR_4424"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNWindWalkOn.blp" # Interface Icon
-ides string = "+30 to all attributes, +20% attack speed, +250 health, +200 mana, +80 movement speed. Wind Walk lasts 20 seconds, grants +10% movement speed and 50 backstab damage, has a 0.6-second transition and 45-second cooldown, and costs no mana.|n|nCannot be carried by: Shere-Khan (O00X), Blademaster (O003), Jaood (E00A), The Craziest Cat Ever (E00U), Shadow (E00O), Soviet Sniper (H036).|n|nTotal acquisition cost: 4000 gold." # Description
-utub string = "+30 to all attributes, +20% attack speed, +250 health, +200 mana, +80 movement speed. Wind Walk lasts 20 seconds, grants +10% movement speed and 50 backstab damage, has a 0.6-second transition and 45-second cooldown, and costs no mana.|n|nCannot be carried by: Shere-Khan (O00X), Blademaster (O003), Jaood (E00A), The Craziest Cat Ever (E00U), Shadow (E00O), Soviet Sniper (H036).|n|nTotal acquisition cost: 4000 gold." # Tooltip - Extended
+ides string = "TRIGSTR_4398"            # Description
+utub string = "TRIGSTR_4399"            # Tooltip - Extended
 utip string = "TRIGSTR_4489"            # Tooltip - Basic
 
 [I04B : dust]
 uhot string = "TRIGSTR_1834" @base      # Hotkey
 unam string = "TRIGSTR_4491"            # Name
 iico string = "ReplaceableTextures\\CommandButtons\\BTNWindWalkOn.blp" # Interface Icon
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +30 to all attributes, +20% attack speed, +250 health, +200 mana, +80 movement speed. Wind Walk lasts 20 seconds, grants +10% movement speed and 50 backstab damage, has a 0.6-second transition and 45-second cooldown, and costs no mana.|n|nRequires: Circlet of Nobility.|nRecipe: 750 gold. Total acquisition cost: 4000 gold (starting amulet is free when required).|n|n|cffff0000Banned on:|r|n|cffffdc00Blademaster, Shere-Khan, Jaood, Shadow, Soviet Sniper & Crazy Cat|r" # Description
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +30 to all attributes, +20% attack speed, +250 health, +200 mana, +80 movement speed. Wind Walk lasts 20 seconds, grants +10% movement speed and 50 backstab damage, has a 0.6-second transition and 45-second cooldown, and costs no mana.|n|nRequires: Circlet of Nobility.|nRecipe: 750 gold. Total acquisition cost: 4000 gold (starting amulet is free when required).|n|n|cffff0000Banned on:|r|n|cffffdc00Blademaster, Shere-Khan, Jaood, Shadow, Soviet Sniper & Crazy Cat|r" # Tooltip - Extended
+ides string = "TRIGSTR_586"             # Description
+utub string = "TRIGSTR_6627"            # Tooltip - Extended
 utip string = "TRIGSTR_4588"            # Tooltip - Basic
 ubpx int = 2                            # Button Position (X)
 
@@ -1426,11 +1579,21 @@ ubpx int = 3                            # Button Position (X)
 uhot string = "TRIGSTR_8775"            # Hotkey
 ubpy int = 1                            # Button Position (Y)
 
+[I01K : rnsp]
+unam string = "TRIGSTR_11505"           # Name
+ides string = "TRIGSTR_11507"           # Description
+utub string = "TRIGSTR_11508"           # Tooltip - Extended
+utip string = "TRIGSTR_11509"           # Tooltip - Basic
+iico string = "ReplaceableTextures\\CommandButtons\\BTNOneRing.blp" # Interface Icon
+ubpx int = 2                            # Button Position (X)
+uhot string = "TRIGSTR_3758"            # Hotkey
+ubpy int = 2                            # Button Position (Y)
+
 [I024 : wneg]
 unam string = "TRIGSTR_12120"           # Name
 utip string = "TRIGSTR_12137"           # Tooltip - Basic
-utub string = "Puts a nonhero enemy to sleep for 90 seconds; the protected-sleep field is also 90 seconds. Cast range 800. The trigger removes ACmi spell immunity before casting and restores it only on Night Terror and Granite Golem unit types.|n1 charge(s).|n|nScripted effects: Applies a 90-second Sleep to a nonhero enemy; Sleep invulnerability field is also 90 seconds. Removes ACmi spell immunity before the cast; restores ACmi only for unit types n01P and n00U." # Tooltip - Extended
-ides string = "Puts a nonhero enemy to sleep for 90 seconds; the protected-sleep field is also 90 seconds. Cast range 800. The trigger removes ACmi spell immunity before casting and restores it only on Night Terror and Granite Golem unit types.|n1 charge(s).|n|nScripted effects: Applies a 90-second Sleep to a nonhero enemy; Sleep invulnerability field is also 90 seconds. Removes ACmi spell immunity before the cast; restores ACmi only for unit types n01P and n00U." # Description
+utub string = "TRIGSTR_13067"           # Tooltip - Extended
+ides string = "TRIGSTR_13070"           # Description
 uhot string = "TRIGSTR_889"             # Hotkey
 iico string = "ReplaceableTextures\\CommandButtons\\BTN_CR_GREENstaf.blp" # Interface Icon
 ubpy int = 2                            # Button Position (Y)
@@ -1440,10 +1603,8 @@ ubpx int = 0                            # Button Position (X)
 iico string = "ReplaceableTextures\\CommandButtons\\BTNForkOfLightning.blp" # Interface Icon
 unam string = "TRIGSTR_12885"           # Name
 utip string = "TRIGSTR_12888"           # Tooltip - Basic
-utub string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +20% attack speed. On each hero attack start against a non-building, non-magic-immune target: 25% chance to cast Forked Lightning for 250 damage on up to 8 targets; 10-second triggered cooldown. Trigger creates a dummy at the player hero; cast range 900. This trigger does not wait for an attack to hit.|n|nRequires: Claws of Attack +25, Gloves of Haste.|nRecipe: 950 gold. Total acquisition cost: 1500 gold (starting amulet is free when required)." # Tooltip - Extended
-ides string = "Recipe only. No stat bonuses before combining.|n|nCrafted item: +20% attack speed. On each hero attack start against a non-building, non-magic-immune target: 25% chance to cast Forked Lightning for 250 damage on up to 8 targets; 10-second triggered cooldown. Trigger creates a dummy at the player hero; cast range 900. This trigger does not wait for an attack to hit.|n|nRequires: Claws of Attack +25, Gloves of Haste.|nRecipe: 950 gold. Total acquisition cost: 1500 gold (starting amulet is free when required)." # Description
+utub string = "TRIGSTR_13116"           # Tooltip - Extended
+ides string = "TRIGSTR_13120"           # Description
 uhot string = "TRIGSTR_2602"            # Hotkey
 ubpx int = 1                            # Button Position (X)
 ubpy int = 1                            # Button Position (Y)
-
-[I02V : will]

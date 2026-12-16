@@ -8,13 +8,8 @@
     "credits": "Authors: |cffffff00{author}|r|nContributors: |cffffff00{contributors}|r"
   },
   "start_map": {
-    "name": "Reforged_Footmen_Frenzy_v7.9.9X-T19.w3x"
+    "name": "Reforged_Footmen_Frenzy_v7.9.9W-rc6"
   },
-  "drop_entries": [
-    "FF_SOURCE_MANIFEST.json",
-    "source_roundtrip/FF_Runtime.j",
-    "source_roundtrip/globals.j"
-  ],
   "settings": {
     "pooling": {
       "pub_open_s": 230,
@@ -22,28 +17,12 @@
       "pro_open_s": 230,
       "pair_limit": 0
     },
-    "modes": {
-      "4k": false
-    },
-    "taverns": {
-      "per_player": false
-    },
-    "ui": {
-      "hotkeys_panel": false,
-      "stats_panel": false
-    },
     "heroes": {
       "guardian": false
-    },
-    "bounty": {
-      "pub_gold_catchup": false
     },
     "debug": {
       "vote_players": 4,
       "vote_window_s": 60
-    },
-    "mass": {
-      "center_wall": false
     }
   }
 }

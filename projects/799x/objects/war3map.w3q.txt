@@ -271,6 +271,14 @@ gtim.0.0 int = 0                        # Time Increment
 glvl.0.0 int = 2                        # Levels
 gco1.0.0 string = "halt"                # Effect 1 - %s
 
+[R009 : Rhpm]
+gglb.0.0 int = 500                      # Gold Base
+greq.1.0 string = "R00F"                # Requirements
+glmb.0.0 int = 0                        # Lumber Base
+gtib.0.0 int = 0                        # Time Base
+greq.2.0 string = "R00J"                # Requirements
+grqc.1.0 string = "1"                   # Requirements - Levels
+
 [R00C : Rhpm]
 gglb.0.0 int = 600                      # Gold Base
 greq.1.0 string = ""                    # Requirements
@@ -491,13 +499,4 @@ greq.1.0 string = ""                    # Requirements
 glmb.0.0 int = 0                        # Lumber Base
 gtib.0.0 int = 0                        # Time Base
 greq.2.0 string = "R00J"                # Requirements
-grqc.1.0 string = "1"                   # Requirements - Levels
-
-[R0TC : Rhfl]
-
-[R009 : Rhpm]
-gglb.0.0 int = 500                      # Gold Base
-greq.1.0 string = "R00F"                # Requirements
-glmb.0.0 int = 0                        # Lumber Base
-gtib.0.0 int = 0                        # Time Base
 grqc.1.0 string = "1"                   # Requirements - Levels
