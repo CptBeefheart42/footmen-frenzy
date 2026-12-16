@@ -21120,6 +21120,20 @@ function SpellKeysInit takes framehandle ui returns nothing
     set input = null
 endfunction
 
+function DPS_AttachHotkeys takes nothing returns nothing
+    if not FF_CFG_UI_STATS_PANEL or spellKeysToggle == null then
+        return
+    endif
+    if DPS_Panel == null then
+        call BlzFrameSetVisible(spellKeysToggle, false)
+        return
+    endif
+    call BlzFrameSetParent(spellKeysToggle, DPS_Panel)
+    call BlzFrameClearAllPoints(spellKeysToggle)
+    call BlzFrameSetPoint(spellKeysToggle, FRAMEPOINT_TOPRIGHT, DPS_Panel, FRAMEPOINT_TOPRIGHT, -0.060, -0.012)
+    call BlzFrameSetVisible(spellKeysToggle, true)
+endfunction
+
 function zoom__CreateSlider takes nothing returns nothing
     local framehandle gameUI= BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI, 0)
     local framehandle minimap=BlzGetOriginFrame(ORIGIN_FRAME_MINIMAP, 0)
@@ -21162,6 +21176,7 @@ function zoom__CreateSlider takes nothing returns nothing
     call TriggerAddAction(sliderTrigger, function zoom__handleSegment)
     if FF_CFG_UI_HOTKEYS_PANEL then
         call SpellKeysInit(gameUI)
+        call DPS_AttachHotkeys()
     endif
     call BlzTriggerRegisterFrameEvent(lockTrigger, zoom__lockButton, FRAMEEVENT_CONTROL_CLICK)
     call TriggerAddAction(lockTrigger, function zoom__handleLockButton)
