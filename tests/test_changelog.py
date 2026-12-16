@@ -100,7 +100,7 @@ class ReleaseChangelogTest(unittest.TestCase):
         """The changelog of `version` at the current commit."""
         return changelog.changelog(self.pulls, self.releases, version, self.clone)[0]
 
-    def test_a_candidate_continues_the_last_release_and_a_full_release_the_last_full_one(self):
+    def test_both_candidates_and_full_releases_list_all_changes_since_the_last_full_release(self):
         self.merge(1, '799X: Hero: Lich: new')
         self.assertEqual(self.changes('7.9.0'), '')
         self.release('7.9.0')
@@ -109,11 +109,11 @@ class ReleaseChangelogTest(unittest.TestCase):
         self.merge(3, 'Both: Gold: more per kill')
         self.pulls.append({'number': 4, 'title': '799X: closed, not merged', 'merged': False, 'merge_commit_sha': None})
         self.releases.append({'tag_name': 'blobs', 'created_at': '2026-12-30'})
-        self.assertEqual(self.changes('7.10.0-rc2'), '### Changes since 7.10.0-rc1\n\n#### Both maps\n\n**Gold**\n\n'
-                                                     '- more per kill')
-        self.assertEqual(self.changes('7.10.0'), '### Changes since 7.9.0\n\n#### Both maps\n\n**Gold**\n\n'
-                                                 '- more per kill\n\n#### 799X\n\n**Heroes**\n\n'
-                                                 '- **Lich:** mana 100 -> 90')
+        expected = ('### Changes since 7.9.0\n\n#### Both maps\n\n**Gold**\n\n'
+                    '- more per kill\n\n#### 799X\n\n**Heroes**\n\n'
+                    '- **Lich:** mana 100 -> 90')
+        self.assertEqual(self.changes('7.10.0-rc2'), expected)
+        self.assertEqual(self.changes('7.10.0'), expected)
 
     def test_a_rerun_lists_the_same_changes(self):
         self.merge(1, '799X: Hero: Lich: new')

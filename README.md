@@ -34,10 +34,11 @@ is the `release` block of its `project.json`. Solo is numbered on its own, `<bas
 counts up only when the Solo map changed since the previous release, which the manifest in that release's notes says.
 The text in `docs/release-notes/<tag>.md`, when it exists, goes into the notes.
 
-The notes' changelog comes from the pull requests merged since the previous release: the lines under `## Changelog` in
+The notes' changelog comes from the pull requests merged since the previous full release: the lines under `## Changelog` in
 their descriptions (`- <map>: <area>: <what>: <change>`, see `AGENTS.md`), or the title when that section is missing and
-the title starts with a map. A candidate (`-rc`) lists what is new since the release before it; a full release lists
-everything since the previous full release. The build's log names the lines it left out.
+the title starts with a map. Both candidates (`-rc`) and full releases list everything since the previous full release
+(or the oldest release when none exists yet). If `docs/release-notes/<tag>.md` already includes a `### Changes since`
+section, it replaces the generated list. The build's log names any PR lines it left out.
 
 The public GitHub mirror gets a release with the same zips and notes, without the title and text typed on the forge, and
 with each map as a single `.w3x` file too. The forge keeps to the zips: the bots read the one zip of maps there.

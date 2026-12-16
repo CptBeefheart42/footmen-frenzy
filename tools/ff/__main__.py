@@ -264,7 +264,11 @@ def release(version: str, releases_file: Path | None = None, pull_files: list[Pa
             z.write(folder / path.name, path.name)
     print(f'release {version}: ' + ', '.join(p.name for p in built) + f' -> {archive}')
     text_file = RELEASE_NOTES / f'{version}.md'
-    text = '\n\n'.join([text_file.read_text(encoding='utf-8').strip() if text_file.is_file() else '', changes])
+    curated = text_file.read_text(encoding='utf-8').strip() if text_file.is_file() else ''
+    if re.search(r'^###\s+Changes\s+since\b', curated, re.M | re.I):
+        text = curated
+    else:
+        text = '\n\n'.join(part for part in (curated, changes) if part)
     (folder / 'notes.md').write_text(releases.notes(version, archive.name, released, text), encoding='utf-8')
     pack = wiki.stock_pack()
     if pack is None:

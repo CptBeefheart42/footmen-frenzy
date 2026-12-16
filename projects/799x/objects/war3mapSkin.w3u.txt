@@ -5216,7 +5216,7 @@ uani string = "upgrade,third"           # Required Animation Names
 [u00O : ufro]
 usca real = 1.4                         # Scaling Value
 ussc real = 2.4                         # Selection Scale
-umdl string = "FrostWyrmV2.01.mdl"      # Model File
+umdl string = "FrostWyrmV201.mdl"       # Model File
 unsf string = "TRIGSTR_11812"           # Name - Editor Suffix
 utub string = "TRIGSTR_7277"            # Tooltip - Extended
 umxp real = 100                         # Maximum Pitch Angle (degrees)

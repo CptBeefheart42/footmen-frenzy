@@ -101,8 +101,8 @@ def is_final(version: str) -> bool:
 def base_release(releases: list[dict], version: str) -> str:
     """The release a version's changelog starts from; empty when there is no earlier one.
 
-    A candidate continues the newest release. A full release continues the previous full one, so it repeats what its
-    candidates brought; when there is none, it starts from the oldest release.
+    Every release — both a candidate (`-rc`) and a full release — lists all changes since the previous full release;
+    when there is no full release yet, it starts from the oldest release.
 
     Args:
         releases: The forge's release list (GET /releases), any order.
@@ -110,8 +110,6 @@ def base_release(releases: list[dict], version: str) -> str:
     """
     tags = [r['tag_name'] for r in sorted(releases, key=lambda r: r.get('created_at') or '')
             if not r.get('draft') and r['tag_name'] != version and r['tag_name'][:1].isdigit()]
-    if not is_final(version):
-        return tags[-1] if tags else ''
     return next((tag for tag in reversed(tags) if is_final(tag)), tags[0] if tags else '')
 
 
