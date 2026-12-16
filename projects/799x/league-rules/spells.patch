@@ -1,0 +1,582 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index 3d12a73195eb6b38f8b39d9e826fa05c2af7e697..4e0b0e7ab762034325b6448fcb3051a2d5eb20f3 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -9132,10 +9132,10 @@ atar.5.0 string = "ground,structure,debris,tree" # Targets Allowed
+ atar.6.0 string = "ground,structure,debris,tree" # Targets Allowed
+ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                     # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                     # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                     # Units Slowed (%)
++Oeq3.6.3 unreal = 0                     # Units Slowed (%)
+ 
+ [A04C : AOws]
+ alsk.0.0 int = 5 @base                  # Level Skip Requirement
+@@ -14348,18 +14348,18 @@ atar.4.0 string = "none"                # Targets Allowed
+ atar.5.0 string = "none"                # Targets Allowed
+ atar.6.0 string = "none"                # Targets Allowed
+ aher.0.0 int = 0                        # Hero Ability
+-aare.5.0 unreal = 125                   # Area of Effect
+-aare.6.0 unreal = 125                   # Area of Effect
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
+ abuf.5.0 string = "BOsh"                # Buffs
+ abuf.6.0 string = "BOsh"                # Buffs
+-Osh1.5.1 unreal = 200                   # Damage
+-Osh1.6.1 unreal = 200                   # Damage
+-Osh2.5.2 unreal = 2400                  # Maximum Damage
+-Osh2.6.2 unreal = 2400                  # Maximum Damage
+-Osh3.5.3 unreal = 800                   # Distance
+-Osh3.6.3 unreal = 800                   # Distance
+-Osh4.5.4 unreal = 125                   # Final Area
+-Osh4.6.4 unreal = 125                   # Final Area
++Osh1.5.1 unreal = 0                     # Damage
++Osh1.6.1 unreal = 0                     # Damage
++Osh2.5.2 unreal = 0                     # Maximum Damage
++Osh2.6.2 unreal = 0                     # Maximum Damage
++Osh3.5.3 unreal = 0                     # Distance
++Osh3.6.3 unreal = 0                     # Distance
++Osh4.5.4 unreal = 0                     # Final Area
++Osh4.6.4 unreal = 0                     # Final Area
+ 
+ [A0AQ : AOsh]
+ end = base
+@@ -14630,10 +14630,10 @@ atar.5.0 string = "ground,structure,debris,tree" # Targets Allowed
+ atar.6.0 string = "ground,structure,debris,tree" # Targets Allowed
+ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                     # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                     # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                     # Units Slowed (%)
++Oeq3.6.3 unreal = 0                     # Units Slowed (%)
+ 
+ [A067 : Ahea]
+ Hea1.1.1 unreal = 175                   # Hit Points Gained
+@@ -18406,10 +18406,10 @@ atar.5.0 string = "ground,structure,debris,tree" # Targets Allowed
+ atar.6.0 string = "ground,structure,debris,tree" # Targets Allowed
+ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                     # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                     # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                     # Units Slowed (%)
++Oeq3.6.3 unreal = 0                     # Units Slowed (%)
+ 
+ [A0F0 : AOae]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -19250,10 +19250,10 @@ abuf.5.0 string = "BOeq,BOea"           # Buffs
+ abuf.6.0 string = "BOeq,BOea"           # Buffs
+ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                     # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                     # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                     # Units Slowed (%)
++Oeq3.6.3 unreal = 0                     # Units Slowed (%)
+ 
+ [A0FZ : AHtc]
+ aare.5.0 unreal = 140 @base             # Area of Effect
+@@ -20162,6 +20162,16 @@ atar.5.0 string = "ground"              # Targets Allowed
+ atar.6.0 string = "ground"              # Targets Allowed
+ arac.0.0 string = "creeps"              # Race
+ arlv.0.0 int = 6                        # Required Level
++Osh1.5.1 unreal = 0                     # Damage
++Osh1.6.1 unreal = 0                     # Damage
++Osh2.5.2 unreal = 0                     # Maximum Damage
++Osh2.6.2 unreal = 0                     # Maximum Damage
++Osh3.5.3 unreal = 0                     # Distance
++Osh3.6.3 unreal = 0                     # Distance
++Osh4.5.4 unreal = 0                     # Final Area
++Osh4.6.4 unreal = 0                     # Final Area
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
+ 
+ [A0HC : Afa2]
+ end = base
+@@ -22177,8 +22187,8 @@ amcs.3.0 int = 75                       # Mana Cost
+ amcs.4.0 int = 75                       # Mana Cost
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Ncl1.5.1 unreal = 180                   # Follow Through Time
+-Ncl1.6.1 unreal = 180                   # Follow Through Time
++Ncl1.5.1 unreal = 0                     # Follow Through Time
++Ncl1.6.1 unreal = 0                     # Follow Through Time
+ Ncl5.5.5 int = 1                        # Disable Other Abilities
+ Ncl5.6.5 int = 1                        # Disable Other Abilities
+ 
+@@ -22379,8 +22389,8 @@ amcs.5.0 int = 90                       # Mana Cost
+ amcs.6.0 int = 90                       # Mana Cost
+ abuf.5.0 string = "BPSE"                # Buffs
+ abuf.6.0 string = "BPSE"                # Buffs
+-aare.5.0 unreal = 350                   # Area of Effect
+-aare.6.0 unreal = 350                   # Area of Effect
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
+ Wrs1.5.1 unreal = 100                   # Damage
+ Wrs1.6.1 unreal = 100                   # Damage
+ 
+@@ -23685,16 +23695,16 @@ amcs.4.0 int = 85                       # Mana Cost
+ amcs.5.0 int = 90                       # Mana Cost
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-aare.5.0 unreal = 100                   # Area of Effect
+-aare.6.0 unreal = 100                   # Area of Effect
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs3.5.3 unreal = 800                   # Distance
+-Ucs3.6.3 unreal = 800                   # Distance
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
++Ucs1.5.1 unreal = 0                     # Damage
++Ucs1.6.1 unreal = 0                     # Damage
++Ucs2.5.2 unreal = 0                     # Max Damage
++Ucs2.6.2 unreal = 0                     # Max Damage
++Ucs3.5.3 unreal = 0                     # Distance
++Ucs3.6.3 unreal = 0                     # Distance
++Ucs4.5.4 unreal = 0                     # Final Area
++Ucs4.6.4 unreal = 0                     # Final Area
+ 
+ [A0JN : ANso]
+ end = base
+@@ -23902,18 +23912,18 @@ atar.6.0 string = "none"                # Targets Allowed
+ arac.0.0 string = "creeps"              # Race
+ acdn.1.0 unreal = 15                    # Cooldown
+ acdn.2.0 unreal = 10                    # Cooldown
+-aare.5.0 unreal = 125                   # Area of Effect
+-aare.6.0 unreal = 125                   # Area of Effect
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
+ abuf.5.0 string = "BOsh"                # Buffs
+ abuf.6.0 string = "BOsh"                # Buffs
+-Osh1.5.1 unreal = 200                   # Damage
+-Osh1.6.1 unreal = 200                   # Damage
+-Osh2.5.2 unreal = 2400                  # Maximum Damage
+-Osh2.6.2 unreal = 2400                  # Maximum Damage
+-Osh3.5.3 unreal = 800                   # Distance
+-Osh3.6.3 unreal = 800                   # Distance
+-Osh4.5.4 unreal = 125                   # Final Area
+-Osh4.6.4 unreal = 125                   # Final Area
++Osh1.5.1 unreal = 0                     # Damage
++Osh1.6.1 unreal = 0                     # Damage
++Osh2.5.2 unreal = 0                     # Maximum Damage
++Osh2.6.2 unreal = 0                     # Maximum Damage
++Osh3.5.3 unreal = 0                     # Distance
++Osh3.6.3 unreal = 0                     # Distance
++Osh4.5.4 unreal = 0                     # Final Area
++Osh4.6.4 unreal = 0                     # Final Area
+ 
+ [A0JP : ANbh]
+ Hbh1.1.1 unreal = 10                    # Chance to Bash
+@@ -24826,16 +24836,16 @@ amcs.6.0 int = 60                       # Mana Cost
+ amcs.5.0 int = 70                       # Mana Cost
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-aare.5.0 unreal = 100                   # Area of Effect
+-aare.6.0 unreal = 100                   # Area of Effect
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs3.5.3 unreal = 800                   # Distance
+-Ucs3.6.3 unreal = 800                   # Distance
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
++Ucs1.5.1 unreal = 0                     # Damage
++Ucs1.6.1 unreal = 0                     # Damage
++Ucs2.5.2 unreal = 0                     # Max Damage
++Ucs2.6.2 unreal = 0                     # Max Damage
++Ucs3.5.3 unreal = 0                     # Distance
++Ucs3.6.3 unreal = 0                     # Distance
++Ucs4.5.4 unreal = 0                     # Final Area
++Ucs4.6.4 unreal = 0                     # Final Area
+ 
+ [A0L1 : AHtb]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -24977,16 +24987,16 @@ atar.6.0 string = "ground,air,organic"  # Targets Allowed
+ acdn.6.0 unreal = 10                    # Cooldown
+ amcs.5.0 int = 110                      # Mana Cost
+ amcs.6.0 int = 110                      # Mana Cost
+-aare.5.0 unreal = 100                   # Area of Effect
+-aare.6.0 unreal = 100                   # Area of Effect
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++Ucs1.5.1 unreal = 0                     # Damage
++Ucs1.6.1 unreal = 0                     # Damage
++Ucs2.5.2 unreal = 0                     # Max Damage
++Ucs2.6.2 unreal = 0                     # Max Damage
++Ucs4.5.4 unreal = 0                     # Final Area
++Ucs4.6.4 unreal = 0                     # Final Area
+ 
+ [A0L4 : AIha]
+ Ihpg.1.1 int = 300                      # Hit Points Gained
+@@ -26037,16 +26047,16 @@ acdn.4.0 unreal = 12                    # Cooldown
+ acdn.3.0 unreal = 12                    # Cooldown
+ atar.5.0 string = "ground,air,organic"  # Targets Allowed
+ atar.6.0 string = "ground,air,organic"  # Targets Allowed
+-aare.5.0 unreal = 100                   # Area of Effect
+-aare.6.0 unreal = 100                   # Area of Effect
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++Ucs1.5.1 unreal = 0                     # Damage
++Ucs1.6.1 unreal = 0                     # Damage
++Ucs2.5.2 unreal = 0                     # Max Damage
++Ucs2.6.2 unreal = 0                     # Max Damage
++Ucs4.5.4 unreal = 0                     # Final Area
++Ucs4.6.4 unreal = 0                     # Final Area
+ 
+ [A0MA : Apig]
+ Eim1.1.1 unreal = 59 @base              # Damage per Interval
+@@ -28496,14 +28506,14 @@ amcs.5.0 int = 140                      # Mana Cost
+ amcs.4.0 int = 130                      # Mana Cost
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-aare.5.0 unreal = 100                   # Area of Effect
+-aare.6.0 unreal = 100                   # Area of Effect
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
++Ucs1.5.1 unreal = 0                     # Damage
++Ucs1.6.1 unreal = 0                     # Damage
++Ucs2.5.2 unreal = 0                     # Max Damage
++Ucs2.6.2 unreal = 0                     # Max Damage
++Ucs4.5.4 unreal = 0                     # Final Area
++Ucs4.6.4 unreal = 0                     # Final Area
+ 
+ [AJTD : AHtb]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -28819,16 +28829,16 @@ amcs.1.0 int = 80                       # Mana Cost
+ acdn.1.0 unreal = 7                     # Cooldown
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-aare.5.0 unreal = 100                   # Area of Effect
+-aare.6.0 unreal = 100                   # Area of Effect
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs3.5.3 unreal = 800                   # Distance
+-Ucs3.6.3 unreal = 800                   # Distance
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
++Ucs1.5.1 unreal = 0                     # Damage
++Ucs1.6.1 unreal = 0                     # Damage
++Ucs2.5.2 unreal = 0                     # Max Damage
++Ucs2.6.2 unreal = 0                     # Max Damage
++Ucs3.5.3 unreal = 0                     # Distance
++Ucs3.6.3 unreal = 0                     # Distance
++Ucs4.5.4 unreal = 0                     # Final Area
++Ucs4.6.4 unreal = 0                     # Final Area
+ 
+ [A0Q5 : Absk]
+ achd.0.0 int = 0 @base                  # Check Dependencies
+@@ -29883,12 +29893,12 @@ amcs.5.0 int = 100                      # Mana Cost
+ amcs.6.0 int = 100                      # Mana Cost
+ abuf.5.0 string = "BOsh"                # Buffs
+ abuf.6.0 string = "BOsh"                # Buffs
+-Osh1.5.1 unreal = 200                   # Damage
+-Osh1.6.1 unreal = 200                   # Damage
+-Osh2.5.2 unreal = 2400                  # Maximum Damage
+-Osh2.6.2 unreal = 2400                  # Maximum Damage
+-Osh3.5.3 unreal = 800                   # Distance
+-Osh3.6.3 unreal = 800                   # Distance
++Osh1.5.1 unreal = 0                     # Damage
++Osh1.6.1 unreal = 0                     # Damage
++Osh2.5.2 unreal = 0                     # Maximum Damage
++Osh2.6.2 unreal = 0                     # Maximum Damage
++Osh3.5.3 unreal = 0                     # Distance
++Osh3.6.3 unreal = 0                     # Distance
+ 
+ [A0RA : Ahea]
+ Hea1.1.1 unreal = 175                   # Hit Points Gained
+@@ -29968,16 +29978,16 @@ acdn.5.0 unreal = 13                    # Cooldown
+ acdn.6.0 unreal = 13                    # Cooldown
+ atar.5.0 string = "ground,air,organic"  # Targets Allowed
+ atar.6.0 string = "ground,air,organic"  # Targets Allowed
+-aare.5.0 unreal = 100                   # Area of Effect
+-aare.6.0 unreal = 100                   # Area of Effect
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++Ucs1.5.1 unreal = 0                     # Damage
++Ucs1.6.1 unreal = 0                     # Damage
++Ucs2.5.2 unreal = 0                     # Max Damage
++Ucs2.6.2 unreal = 0                     # Max Damage
++Ucs4.5.4 unreal = 0                     # Final Area
++Ucs4.6.4 unreal = 0                     # Final Area
+ 
+ [A0RE : AHtc]
+ aare.5.0 unreal = 275 @base             # Area of Effect
+@@ -31058,18 +31068,18 @@ atar.4.0 string = "none"                # Targets Allowed
+ atar.5.0 string = "none"                # Targets Allowed
+ atar.6.0 string = "none"                # Targets Allowed
+ arac.0.0 string = "creeps"              # Race
+-aare.5.0 unreal = 125                   # Area of Effect
+-aare.6.0 unreal = 125                   # Area of Effect
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
+ abuf.5.0 string = "BOsh"                # Buffs
+ abuf.6.0 string = "BOsh"                # Buffs
+-Osh1.5.1 unreal = 200                   # Damage
+-Osh1.6.1 unreal = 200                   # Damage
+-Osh2.5.2 unreal = 2400                  # Maximum Damage
+-Osh2.6.2 unreal = 2400                  # Maximum Damage
+-Osh3.5.3 unreal = 800                   # Distance
+-Osh3.6.3 unreal = 800                   # Distance
+-Osh4.5.4 unreal = 125                   # Final Area
+-Osh4.6.4 unreal = 125                   # Final Area
++Osh1.5.1 unreal = 0                     # Damage
++Osh1.6.1 unreal = 0                     # Damage
++Osh2.5.2 unreal = 0                     # Maximum Damage
++Osh2.6.2 unreal = 0                     # Maximum Damage
++Osh3.5.3 unreal = 0                     # Distance
++Osh3.6.3 unreal = 0                     # Distance
++Osh4.5.4 unreal = 0                     # Final Area
++Osh4.6.4 unreal = 0                     # Final Area
+ 
+ [A0SU : ANcl]
+ Ncl4.1.4 unreal = 0.01                  # Art Duration
+@@ -32952,8 +32962,8 @@ atar.5.0 string = "air,allies,enemies,friend,ground,neutral,nonancient,notself,o
+ atar.6.0 string = "air,allies,enemies,friend,ground,neutral,nonancient,notself,organic,player" # Targets Allowed
+ acdn.3.0 unreal = 8                     # Cooldown
+ acdn.4.0 unreal = 8                     # Cooldown
+-Ocl1.5.1 unreal = 180                   # Damage per Target
+-Ocl1.6.1 unreal = 180                   # Damage per Target
++Ocl1.5.1 unreal = 0                     # Damage per Target
++Ocl1.6.1 unreal = 0                     # Damage per Target
+ Ocl3.5.3 unreal = 0.15                  # Damage Reduction per Target
+ Ocl3.6.3 unreal = 0.15                  # Damage Reduction per Target
+ 
+@@ -33661,14 +33671,14 @@ amcs.3.0 int = 120                      # Mana Cost
+ amcs.2.0 int = 115                      # Mana Cost
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-aare.5.0 unreal = 100                   # Area of Effect
+-aare.6.0 unreal = 100                   # Area of Effect
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
++Ucs1.5.1 unreal = 0                     # Damage
++Ucs1.6.1 unreal = 0                     # Damage
++Ucs2.5.2 unreal = 0                     # Max Damage
++Ucs2.6.2 unreal = 0                     # Max Damage
++Ucs4.5.4 unreal = 0                     # Final Area
++Ucs4.6.4 unreal = 0                     # Final Area
+ 
+ [A0OJ : AIx1]
+ Iint.1.2 int = 30                       # Intelligence Bonus
+@@ -34019,10 +34029,10 @@ acdn.6.0 unreal = 35                    # Cooldown
+ amcs.1.0 int = 100                      # Mana Cost
+ abuf.5.0 string = "BNht"                # Buffs
+ abuf.6.0 string = "BNht"                # Buffs
+-aare.5.0 unreal = 500                   # Area of Effect
+-aare.6.0 unreal = 500                   # Area of Effect
+-Roa1.5.1 unreal = 0.45                  # Damage Increase (%)
+-Roa1.6.1 unreal = 0.45                  # Damage Increase (%)
++aare.5.0 unreal = 0                     # Area of Effect
++aare.6.0 unreal = 0                     # Area of Effect
++Roa1.5.1 unreal = 0                     # Damage Increase (%)
++Roa1.6.1 unreal = 0                     # Damage Increase (%)
+ 
+ [A08L : ANst]
+ end = base
+@@ -34200,10 +34210,10 @@ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+ Oeq1.5.1 unreal = 0.5                   # Effect Delay
+ Oeq1.6.1 unreal = 0.5                   # Effect Delay
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                     # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                     # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                     # Units Slowed (%)
++Oeq3.6.3 unreal = 0                     # Units Slowed (%)
+ 
+ [A07N : Aams]
+ Ams3.1.3 int = 1 @base                  # Shield Life
+diff --git a/tests/test_799x_recovery_native.py b/tests/test_799x_recovery_native.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c4d9ed6281480b4e9f2270465c600c55f434b5f1
+--- /dev/null
++++ b/tests/test_799x_recovery_native.py
+@@ -0,0 +1,124 @@
++"""Check the 799X native changes against the reviewed values."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++MAP = ROOT / 'projects' / '799x'
++
++
++class RecoveryTest(unittest.TestCase):
++    def test_fields(self):
++        actual = {}
++        for ext in ('w3u', 'w3a'):
++            for suffix in ('', 'Skin'):
++                for obj in read(MAP / 'objects' / f'war3map{suffix}.{ext}.txt'):
++                    for cell in obj.cells:
++                        actual[obj.code, cell.field, cell.level] = cell.value
++        expected = [
++            ('A006', 'Ocl1', {5: 0.0, 6: 0.0}),
++            ('A03B', 'Oeq2', {5: 0.0, 6: 0.0}),
++            ('A03B', 'Oeq3', {5: 0.0, 6: 0.0}),
++            ('A04S', 'Oeq2', {5: 0.0, 6: 0.0}),
++            ('A04S', 'Oeq3', {5: 0.0, 6: 0.0}),
++            ('A06T', 'Oeq2', {5: 0.0, 6: 0.0}),
++            ('A06T', 'Oeq3', {5: 0.0, 6: 0.0}),
++            ('A06T', 'adur', {5: 0.0, 6: 0.0}),
++            ('A06T', 'ahdu', {5: 0.0, 6: 0.0}),
++            ('A08G', 'Osh1', {5: 0.0, 6: 0.0}),
++            ('A08G', 'Osh2', {5: 0.0, 6: 0.0}),
++            ('A08G', 'Osh3', {5: 0.0, 6: 0.0}),
++            ('A08G', 'Osh4', {5: 0.0, 6: 0.0}),
++            ('A08G', 'aare', {5: 0.0, 6: 0.0}),
++            ('A09D', 'Roa1', {5: 0.0, 6: 0.0}),
++            ('A09D', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0AP', 'Osh1', {5: 0.0, 6: 0.0}),
++            ('A0AP', 'Osh2', {5: 0.0, 6: 0.0}),
++            ('A0AP', 'Osh3', {5: 0.0, 6: 0.0}),
++            ('A0AP', 'Osh4', {5: 0.0, 6: 0.0}),
++            ('A0AP', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0B1', 'Oeq2', {5: 0.0, 6: 0.0}),
++            ('A0B1', 'Oeq3', {5: 0.0, 6: 0.0}),
++            ('A0CK', 'Oeq2', {5: 0.0, 6: 0.0}),
++            ('A0CK', 'Oeq3', {5: 0.0, 6: 0.0}),
++            ('A0CK', 'adur', {5: 0.0, 6: 0.0}),
++            ('A0CK', 'ahdu', {5: 0.0, 6: 0.0}),
++            ('A0EC', 'Ucs1', {5: 0.0, 6: 0.0}),
++            ('A0EC', 'Ucs2', {5: 0.0, 6: 0.0}),
++            ('A0EC', 'Ucs4', {5: 0.0, 6: 0.0}),
++            ('A0EC', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0FD', 'Oeq2', {5: 0.0, 6: 0.0}),
++            ('A0FD', 'Oeq3', {5: 0.0, 6: 0.0}),
++            ('A0G8', 'Oeq2', {5: 0.0, 6: 0.0}),
++            ('A0G8', 'Oeq3', {5: 0.0, 6: 0.0}),
++            ('A0GU', 'Ucs1', {5: 0.0, 6: 0.0}),
++            ('A0GU', 'Ucs2', {5: 0.0, 6: 0.0}),
++            ('A0GU', 'Ucs4', {5: 0.0, 6: 0.0}),
++            ('A0GU', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0HB', 'Osh1', {5: 0.0, 6: 0.0}),
++            ('A0HB', 'Osh2', {5: 0.0, 6: 0.0}),
++            ('A0HB', 'Osh3', {5: 0.0, 6: 0.0}),
++            ('A0HB', 'Osh4', {5: 0.0, 6: 0.0}),
++            ('A0HB', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0JO', 'Osh1', {5: 0.0, 6: 0.0}),
++            ('A0JO', 'Osh2', {5: 0.0, 6: 0.0}),
++            ('A0JO', 'Osh3', {5: 0.0, 6: 0.0}),
++            ('A0JO', 'Osh4', {5: 0.0, 6: 0.0}),
++            ('A0JO', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0L0', 'Ucs1', {5: 0.0, 6: 0.0}),
++            ('A0L0', 'Ucs2', {5: 0.0, 6: 0.0}),
++            ('A0L0', 'Ucs3', {5: 0.0, 6: 0.0}),
++            ('A0L0', 'Ucs4', {5: 0.0, 6: 0.0}),
++            ('A0L0', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0L3', 'Ucs1', {5: 0.0, 6: 0.0}),
++            ('A0L3', 'Ucs2', {5: 0.0, 6: 0.0}),
++            ('A0L3', 'Ucs4', {5: 0.0, 6: 0.0}),
++            ('A0L3', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0LO', 'Ucs1', {5: 0.0, 6: 0.0}),
++            ('A0LO', 'Ucs2', {5: 0.0, 6: 0.0}),
++            ('A0LO', 'Ucs4', {5: 0.0, 6: 0.0}),
++            ('A0LO', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0M9', 'Ucs1', {5: 0.0, 6: 0.0}),
++            ('A0M9', 'Ucs2', {5: 0.0, 6: 0.0}),
++            ('A0M9', 'Ucs4', {5: 0.0, 6: 0.0}),
++            ('A0M9', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0NN', 'Ucs1', {5: 0.0, 6: 0.0}),
++            ('A0NN', 'Ucs2', {5: 0.0, 6: 0.0}),
++            ('A0NN', 'Ucs4', {5: 0.0, 6: 0.0}),
++            ('A0NN', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0Q4', 'Ucs1', {5: 0.0, 6: 0.0}),
++            ('A0Q4', 'Ucs2', {5: 0.0, 6: 0.0}),
++            ('A0Q4', 'Ucs3', {5: 0.0, 6: 0.0}),
++            ('A0Q4', 'Ucs4', {5: 0.0, 6: 0.0}),
++            ('A0Q4', 'aare', {5: 0.0, 6: 0.0}),
++            ('A0R7', 'Osh1', {5: 0.0, 6: 0.0}),
++            ('A0R7', 'Osh2', {5: 0.0, 6: 0.0}),
++            ('A0R7', 'Osh3', {5: 0.0, 6: 0.0}),
++            ('A0ST', 'Osh1', {5: 0.0, 6: 0.0}),
++            ('A0ST', 'Osh2', {5: 0.0, 6: 0.0}),
++            ('A0ST', 'Osh3', {5: 0.0, 6: 0.0}),
++            ('A0ST', 'Osh4', {5: 0.0, 6: 0.0}),
++            ('A0ST', 'aare', {5: 0.0, 6: 0.0}),
++            ('AHES', 'Ncl1', {5: 0.0, 6: 0.0}),
++            ('ANSP', 'Ucs1', {5: 0.0, 6: 0.0}),
++            ('ANSP', 'Ucs2', {5: 0.0, 6: 0.0}),
++            ('ANSP', 'Ucs3', {5: 0.0, 6: 0.0}),
++            ('ANSP', 'Ucs4', {5: 0.0, 6: 0.0}),
++            ('ANSP', 'aare', {5: 0.0, 6: 0.0}),
++            ('AREA', 'aare', {5: 0.0, 6: 0.0}),
++            ('ATOR', 'Ucs1', {5: 0.0, 6: 0.0}),
++            ('ATOR', 'Ucs2', {5: 0.0, 6: 0.0}),
++            ('ATOR', 'Ucs4', {5: 0.0, 6: 0.0}),
++            ('ATOR', 'aare', {5: 0.0, 6: 0.0}),
++        ]
++        for code, field, ranks in expected:
++            for level, value in ranks.items():
++                with self.subTest(code=code, field=field, level=level):
++                    result = actual[code, field, level]
++                    if isinstance(value, float):
++                        self.assertAlmostEqual(result, value, places=5)
++                    else:
++                        self.assertEqual(result, value)
