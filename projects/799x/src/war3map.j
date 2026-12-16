@@ -2891,7 +2891,7 @@ integer f__arg_this
     integer FFModeStage = 0
     boolean FFMode4K = false
     boolean FFModePrivateVote = false
-    timer FFModeMenuTimer = null
+    timer FFModeMenuTimer = CreateTimer()
     integer FFVoteKind = 0
     timer FFVoteTimer = null
     trigger FFVoteTrigger = null
@@ -14192,7 +14192,7 @@ function Trig_init_Actions takes nothing returns nothing
     loop
         exitwhen udg_X > 12
         if ( Trig_init_Func031Func001C() ) then
-            call SetPlayerMaxHeroesAllowed(2, ConvertedPlayer(udg_X))
+            call SetPlayerMaxHeroesAllowed(-1, ConvertedPlayer(udg_X))
             call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_RESOURCE_FOOD_CAP, HeroPick_FOOD_CAP)
             call SetPlayerFlagBJ(PLAYER_STATE_GIVES_BOUNTY, true, ConvertedPlayer(udg_X))
             call ForceAddPlayerSimple(ConvertedPlayer(udg_X), udg_Active_PlayGroup)
@@ -17081,16 +17081,7 @@ endfunction
 // CHECK #2 - OK
 //===========================================================================
 function Trig_MODE_GUI_show_Func001C takes nothing returns boolean
-    if ( ( udg_version_W3C == false ) ) then
-        return true
-    endif
-    if ( ( udg_autohost == false ) ) then
-        return true
-    endif
-    if ( ( udg_mode_1v1 == false ) ) then
-        return true
-    endif
-    return false
+    return true
 endfunction
 
 function Trig_MODE_GUI_show_Conditions takes nothing returns boolean
@@ -17387,10 +17378,8 @@ endfunction
 // Trigger: MODE set inhouse
 //===========================================================================
 function Trig_MODE_set_inhouse_Func010C takes nothing returns boolean
-    if ( not ( udg_mode_1v1 == true ) ) then
-        return false
-    endif
-    return true
+    // v53: no 1v1 mode, so inhouse always shows the normal mode display.
+    return false
 endfunction
 
 function Trig_MODE_set_inhouse_Actions takes nothing returns nothing
@@ -21140,8 +21129,7 @@ endfunction
 function InitTrig_TP_hero takes nothing returns nothing
     set gg_trg_TP_hero=CreateTrigger()
     call TriggerRegisterEnterRectSimple(gg_trg_TP_hero, gg_rct_TAVERN_AREA)
-    call TriggerAddCondition(gg_trg_TP_hero, Condition(function Trig_TP_hero_Conditions))
-    call TriggerAddAction(gg_trg_TP_hero, function Trig_TP_hero_Actions)
+    call TriggerAddAction(gg_trg_TP_hero, function HeroPick_OnArrival)
 endfunction
 
 //===========================================================================
@@ -24193,6 +24181,9 @@ function Trig_Overdrive_Func004C takes nothing returns boolean
 endfunction
 
 function Trig_Overdrive_Actions takes nothing returns nothing
+    call DisplayTextToForce(udg_all_players, "TRIGSTR_912")
+    call ForForce(udg_all_players, function Trig_Overdrive_Func003A)
+    call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
 //===========================================================================
@@ -24462,7 +24453,7 @@ function Trig_change_Revive_time_based_on_level_Func003C takes nothing returns b
 endfunction
 
 function Trig_change_Revive_time_based_on_level_Actions takes nothing returns nothing
-    call SetPlayerMaxHeroesAllowed(1, GetOwningPlayer(GetDyingUnit()))
+    call SetPlayerMaxHeroesAllowed(-1, GetOwningPlayer(GetDyingUnit()))
     // Level 1-3
     if ( Trig_change_Revive_time_based_on_level_Func003C() ) then
         call SetPlayerHandicapReviveTimeBJ(GetOwningPlayer(GetDyingUnit()), 10.00)
@@ -25026,7 +25017,7 @@ function Trig_colossal_spawn_Func028Func005C takes nothing returns boolean
 endfunction
 
 function Trig_colossal_spawn_Func028C takes nothing returns boolean
-    if ( not ( udg_colossal_wave < udg_colossal_max_wave ) ) then
+    if not ( udg_colossal_max_wave <= 0 or udg_colossal_wave < udg_colossal_max_wave ) then
         return false
     endif
     return true
@@ -26728,9 +26719,6 @@ endfunction
 // ok REWORK!
 //===========================================================================
 function Trig_autopool_command_Conditions takes nothing returns boolean
-    if ( not ( udg_mode_promode == false ) ) then
-        return false
-    endif
     return true
 endfunction
 
@@ -26819,18 +26807,20 @@ function InitTrig_autopool_command takes nothing returns nothing
     call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(9), "-pool", false)
     call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(10), "-pool", false)
     call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(11), "-pool", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(0), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(1), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(2), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(3), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(4), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(5), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(6), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(7), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(8), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(9), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(10), "-p", false)
-    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(11), "-p", false)
+    // "-p" is the short alias for "-pool". Registered as a prefix it also swallowed "-players"
+    // (and made "-pool" match twice on this same trigger, firing it twice); exact match instead.
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(0), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(1), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(2), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(3), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(4), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(5), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(6), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(7), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(8), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(9), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(10), "-p", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_autopool_command, Player(11), "-p", true)
     call TriggerAddCondition(gg_trg_autopool_command, Condition(function Trig_autopool_command_Conditions))
     call TriggerAddAction(gg_trg_autopool_command, function Trig_autopool_command_Actions)
 endfunction

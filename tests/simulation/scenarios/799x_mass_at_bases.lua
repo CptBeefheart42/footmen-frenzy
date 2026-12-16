@@ -18,10 +18,7 @@ T.check("before the mass: footmen spawn at their bases, none is held for the cen
     T.eq(udg_mass_active, false, "the mass has not begun")
     T.ok(#T.unitsOf(1, T.footman()) > 0, "slot 1 has footmen")
     T.eq(staged(1), 0, "no footman of slot 1 hidden or paused")
-    T.eq(F35_MassPoolCount, 0, "no footman staged for the centre")
-    for team = 0, 3 do
-        T.eq(F35_TeamSpawnSlot[team] or 0, 0, "no centre wall spot used by team " .. team)
-    end
+    T.eq(F35_MassEnabled, nil, "no F35 centre wall code on RC6 base")
     -- A unit created on its base is pushed out of the building, so "at the base" allows a short distance; the
     -- centre wall's spots are farther from every base.
     local bx, by = GetUnitX(udg_base[1]), GetUnitY(udg_base[1])
@@ -39,7 +36,5 @@ end
 T.advance(0.5)
 T.check("the centre wall is off in Pub", function()
     T.ok(udg_mass_active, "the mass began")
-    T.eq(FF_CFG_MASS_CENTER_WALL, false, "mass.center_wall is off")
-    T.eq(F35_MassEnabled(), false, "no centre wall")
-    T.eq(F35_MassPoolCount, 0, "no footman staged for the centre")
+    T.eq(F35_MassEnabled, nil, "no F35 centre wall")
 end)

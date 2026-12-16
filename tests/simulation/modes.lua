@@ -367,8 +367,9 @@ function M.checkStart(gold, startGold, check)
 end
 
 --- Checks of pooling-enabled Pub/Pro gold rules: -pool and the autopool stay locked for 230 s, then open between
---- allies, and PBI is inactive.
+--- allies, and PBI is inactive. The players pick heroes first: without one they are removed before pooling opens.
 function M.checkPoolAfter230()
+    T.pickHeroes()
     T.check("pooling-enabled: PBI is inactive", function()
         T.eq(PBI_Active(), false, "PBI_Active")
     end)
