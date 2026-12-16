@@ -1,0 +1,1214 @@
+diff --git a/projects/799x/hotkeys.csv b/projects/799x/hotkeys.csv
+index 2fd86b75c79218fde2291531fb95b10f44d46206..3cf2d38541209c7545d65468661f78dcbfb9db6e 100644
+--- a/projects/799x/hotkeys.csv
++++ b/projects/799x/hotkeys.csv
+@@ -2526,6 +2526,9 @@ A,Abof,abpy,0
+ A,Absk,ahky,Z
+ A,Abur,abpx,1
+ A,Abur,aubx,1
++A,AcAb,abpx,2
++A,AcAb,abpy,2
++A,AcAb,ahky,C
+ A,Acan,abpx,2
+ A,Acht,abpx,1
+ A,Acht,ahky,X
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+index 3d12a73195eb6b38f8b39d9e826fa05c2af7e697..c92381d0af64f33a9a5562bc0454d0df1243410c 100644
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -5602,6 +5602,19 @@ Isx1.1.1 unreal = 0.2                   # Attack Speed Increase
+ 
+ [Andm]
+ 
++[AcAb : Acan]
++end = new
++Can1.1.1 unreal = 48                    # Hit Points per Second
++Can2.1.2 unreal = 1200                  # Max Hit Points
++areq.0.0 string = ""                    # Requirements
++ahdu.1.0 unreal = 25                    # Duration - Hero
++adur.1.0 unreal = 25                    # Duration - Normal
++aran.1.0 unreal = 100                   # Cast Range
++achd.0.0 int = 0                        # Check Dependencies
++alev.0.0 int = 1                        # Levels
++acdn.1.0 unreal = 120                   # Cooldown
++amcs.1.0 int = 0                        # Mana Cost
++
+ [A007 : ACs7]
+ alsk.0.0 int = 3                        # Level Skip Requirement
+ alev.0.0 int = 6                        # Levels
+@@ -22968,6 +22981,8 @@ Gho1.1.1 int = 0                        # Auto-Acquire Attack Targets
+ 
+ [ADEV : AHad]
+ end = base
++Had1.1.1 unreal = 4.5                   # Armor Bonus
++aare.1.0 unreal = 1000                  # Area of Effect
+ Had1.4.1 unreal = 8                     # Armor Bonus
+ Had1.5.1 unreal = 11                    # Armor Bonus
+ aare.5.0 unreal = 1400                  # Area of Effect
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index 9278ed87e9bd0be35269ef757aaabf78471ff83a..62a1b3dcb03b011d723ba631ba0d888574a2f697 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -58,7 +58,7 @@ udef int = 9                            # Defense Base
+ uhpm int = 3750                         # Hit Points Maximum (Base)
+ utra string = ""
+ urev int = 1
+-uabi string = "A05N"                    # Normal
++uabi string = "ADEV,A05N"               # Normal
+ ulur int = 0                            # Repair Lumber Cost
+ utyp string = "mechanical,townhall"     # Unit Classification
+ ubld int = 30                           # Build Time
+@@ -382,7 +382,7 @@ upri int = 3                            # Priority
+ end = base
+ upgr string = "Rhar,Rhme"               # Upgrades Used
+ ufoo int = 0                            # Food Cost
+-ua1c unreal = 1.6                       # Attack 1 - Cooldown Time
++ua1c unreal = 1.15                      # Attack 1 - Cooldown Time
+ uhrt string = "day" @0                  # Hit Points Regeneration Type
+ uabi string = "A0C0,Aotr,A0HG,Absk,A0BZ" # Normal
+ ua1b int = 25                           # Attack 1 - Damage Base
+@@ -418,7 +418,7 @@ uabi string = "A0D9,A0A2,A07U,Afbk,A071" # Normal
+ ubui string = ""                        # Structures Built
+ upri int = 0                            # Priority
+ ufoo int = 0                            # Food Cost
+-uhpm int = 900                          # Hit Points Maximum (Base)
++uhpm int = 950                          # Hit Points Maximum (Base)
+ ua1b int = 19                           # Attack 1 - Damage Base
+ ua1c unreal = 1.2222222                 # Attack 1 - Cooldown Time
+ ubba int = 33                           # Gold Bounty Awarded - Base
+@@ -523,7 +523,7 @@ upri int = 4                            # Priority
+ end = base
+ uhrt string = "always"                  # Hit Points Regeneration Type
+ upgr string = "Rugf,Rhme,Rhar" @0       # Upgrades Used
+-uabi string = "A017,A00L,A071,A0A2,A0HI" # Normal
++uabi string = "A017,A00L,A071,A0A2,A0HI,AcAb" # Normal
+ ubba int = 65                           # Gold Bounty Awarded - Base
+ ua1b int = 45                           # Attack 1 - Damage Base
+ ufoo int = 0                            # Food Cost
+@@ -1704,7 +1704,7 @@ ulur int = 0                            # Repair Lumber Cost
+ udaa string = "A0GM"                    # Default Active Ability
+ ugol int = 170                          # Gold Cost
+ ubba int = 33                           # Gold Bounty Awarded - Base
+-umpr unreal = 2                         # Mana Regeneration
++umpr unreal = 1                         # Mana Regeneration
+ ucpt unreal = 0                         # Animation - Cast Point
+ ucbs unreal = 0                         # Animation - Cast Backswing
+ udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
+@@ -2793,7 +2793,7 @@ ureq string = "R00G"                    # Requirements
+ ucol unreal = 165                       # Collision Size
+ 
+ [h00H : hkee]
+-uabi string = "" @base                  # Normal
++uabi string = "ADEV" @base              # Normal
+ uupt string = "h00C,h02N,h02O,h022,u011" @base
+ ures string = "Rhme,Rhar" @base
+ urev int = 1 @base
+@@ -2827,7 +2827,7 @@ uaen int = 1                            # Attacks Enabled
+ uhpr unreal = 2                         # Hit Points Regeneration Rate
+ unam string = "Orc Tier 1"              # Name
+ utip string = "Upgrade to Orc Tier 1"   # Tooltip - Basic
+-utub string = "|cffffff00Spawned Units:|r Headhunter |cff808080Range:|r 600 |cff808080Damage Type:|r Normal |cff808080Armor Type:|r Medium  |cff808080Health:|r 540 |cff808080Spawn Interval:|r 9s" # Tooltip - Extended
++utub string = "|cffffff00Spawned Units:|r Headhunter |cff808080Range:|r 600 |cff808080Damage Type:|r Normal |cff808080Armor Type:|r Medium  |cff808080Health:|r 540 |cff808080Spawn Interval:|r 7s" # Tooltip - Extended
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNGreatHall.blp" # Icon - Game Interface
+ 
+ [h00I : hcas]
+@@ -3765,7 +3765,7 @@ ureq string = "R00E"                    # Requirements
+ end = base
+ urev int = 1
+ ures string = "Rhme,Rhar"
+-uabi string = ""                        # Normal
++uabi string = "ADEV"                    # Normal
+ udef int = 13                           # Defense Base
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+ ua1b int = 55                           # Attack 1 - Damage Base
+@@ -3802,7 +3802,7 @@ uhrt string = "always" @0               # Hit Points Regeneration Type
+ end = base
+ urev int = 1
+ ures string = "Rhme,Rhar"
+-uabi string = ""                        # Normal
++uabi string = "ADEV"                    # Normal
+ udef int = 13                           # Defense Base
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+ ua1b int = 55                           # Attack 1 - Damage Base
+@@ -3835,7 +3835,7 @@ uhpr unreal = 2 @0                      # Hit Points Regeneration Rate
+ uhrt string = "always" @0               # Hit Points Regeneration Type
+ unam string = "Undead Tier 1" @0        # Name
+ utip string = "Upgrade to Undead Tier 1" @0 # Tooltip - Basic
+-utub string = "|cffffff00Spawned Units:|r Burning Archer |cff808080Range:|r 640 |cff808080Damage Type:|r Piercing |cff808080Armor Type:|r Medium  |cff808080Health:|r 570 |cff808080Spawn Interval:|r 6.5s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows" @0 # Tooltip - Extended
++utub string = "|cffffff00Spawned Units:|r Burning Archer |cff808080Range:|r 640 |cff808080Damage Type:|r Piercing |cff808080Armor Type:|r Medium  |cff808080Health:|r 570 |cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows" @0 # Tooltip - Extended
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNNecropolis.blp" @0 # Icon - Game Interface
+ 
+ [h00B : hcas]
+@@ -3907,7 +3907,7 @@ uhpm int = 5000 @base                   # Hit Points Maximum (Base)
+ udef int = 13 @base                     # Defense Base
+ uhrt string = "always" @base            # Hit Points Regeneration Type
+ uhpr unreal = 3 @base                   # Hit Points Regeneration Rate
+-uabi string = "" @base                  # Normal
++uabi string = "ADEV" @base              # Normal
+ ufma int = 0 @base                      # Food Produced
+ ulur int = 0 @base                      # Repair Lumber Cost
+ ulum int = 0 @base                      # Lumber Cost
+@@ -4879,7 +4879,7 @@ upri int = 5                            # Priority
+ [u009 : uabo]
+ uhrt string = "always" @base            # Hit Points Regeneration Type
+ upgr string = "Rugf,Rhme,Rhar"          # Upgrades Used
+-uabi string = "A0GQ,A00L,A0A3,A03T,Aap1" @base # Normal
++uabi string = "A0GQ,A00L,A0A3,A03T,Aap1,AcAb" @base # Normal
+ ubba int = 64 @base                     # Gold Bounty Awarded - Base
+ ua1b int = 100 @base                    # Attack 1 - Damage Base
+ ufoo int = 0 @base                      # Food Cost
+@@ -14373,7 +14373,7 @@ uhpm int = 5000 @base                   # Hit Points Maximum (Base)
+ udef int = 13 @base                     # Defense Base
+ uhrt string = "always" @base            # Hit Points Regeneration Type
+ uhpr unreal = 3 @base                   # Hit Points Regeneration Rate
+-uabi string = "" @base                  # Normal
++uabi string = "ADEV" @base              # Normal
+ ufma int = 0 @base                      # Food Produced
+ ulur int = 0 @base                      # Repair Lumber Cost
+ ulum int = 0 @base                      # Lumber Cost
+@@ -14402,7 +14402,7 @@ ua1t string = "chaos"                   # Attack 1 - Attack Type
+ uaen int = 1                            # Attacks Enabled
+ 
+ [h023 : hkee]
+-uabi string = "" @base                  # Normal
++uabi string = "ADEV" @base              # Normal
+ uupt string = "h00C,h02N,h02O,h022,u011" @base
+ ures string = "Rhme,Rhar" @base
+ urev int = 1 @base
+@@ -14436,7 +14436,7 @@ uaen int = 1                            # Attacks Enabled
+ uhpr unreal = 2                         # Hit Points Regeneration Rate
+ unam string = "Orc Tier 1"              # Name
+ utip string = "Upgrade to Orc Tier 1"   # Tooltip - Basic
+-utub string = "|cffffff00Spawned Units:|r Headhunter |cff808080Range:|r 600 |cff808080Damage Type:|r Normal |cff808080Armor Type:|r Medium  |cff808080Health:|r 540 |cff808080Spawn Interval:|r 9s" # Tooltip - Extended
++utub string = "|cffffff00Spawned Units:|r Headhunter |cff808080Range:|r 600 |cff808080Damage Type:|r Normal |cff808080Armor Type:|r Medium  |cff808080Health:|r 540 |cff808080Spawn Interval:|r 7s" # Tooltip - Extended
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNGreatHall.blp" # Icon - Game Interface
+ 
+ [h024 : hkee]
+@@ -14728,7 +14728,7 @@ ubba int = 1100                         # Gold Bounty Awarded - Base
+ end = base
+ urev int = 1
+ ures string = "Rhme,Rhar"
+-uabi string = ""                        # Normal
++uabi string = "ADEV"                    # Normal
+ udef int = 13                           # Defense Base
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+ ua1b int = 55                           # Attack 1 - Damage Base
+@@ -14765,7 +14765,7 @@ uhrt string = "always" @0               # Hit Points Regeneration Type
+ end = base
+ urev int = 1
+ ures string = "Rhme,Rhar"
+-uabi string = ""                        # Normal
++uabi string = "ADEV"                    # Normal
+ udef int = 13                           # Defense Base
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+ ua1b int = 55                           # Attack 1 - Damage Base
+@@ -14798,7 +14798,7 @@ uhpr unreal = 2 @0                      # Hit Points Regeneration Rate
+ uhrt string = "always" @0               # Hit Points Regeneration Type
+ unam string = "Undead Tier 1" @0        # Name
+ utip string = "Upgrade to Undead Tier 1" @0 # Tooltip - Basic
+-utub string = "|cffffff00Spawned Units:|r Burning Archer |cff808080Range:|r 640 |cff808080Damage Type:|r Piercing |cff808080Armor Type:|r Medium  |cff808080Health:|r 570 |cff808080Spawn Interval:|r 6.5s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows" @0 # Tooltip - Extended
++utub string = "|cffffff00Spawned Units:|r Burning Archer |cff808080Range:|r 640 |cff808080Damage Type:|r Piercing |cff808080Armor Type:|r Medium  |cff808080Health:|r 570 |cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows" @0 # Tooltip - Extended
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNNecropolis.blp" @0 # Icon - Game Interface
+ 
+ [h03J : hcas]
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+index c8cd63234cacf8289e7a5c8b2dff867acca3a73c..6f06e28f98f7accc1d5af5957a112bc9b9d12f2f 100644
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -2586,6 +2586,17 @@ auhk.0.0 string = "TRIGSTR_5601"        # Hotkey - Turn Off
+ abpx.0.0 int = 1                        # Button Position - Normal (X)
+ aubx.0.0 int = 1                        # Button Position - Turn Off (X)
+ 
++[AcAb : Acan]
++end = new
++ansf.0.0 string = "TRIGSTR_10382"       # Editor Suffix
++abpx.0.0 int = 2                        # Button Position - Normal (X)
++anam.0.0 string = "Cannibalize"         # Name
++ahky.0.0 string = "C"                   # Hotkey - Normal
++abpy.0.0 int = 2                        # Button Position - Normal (Y)
++aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCannibalize.blp" # Icon - Normal
++atp1.1.0 string = "|cffffcc00C|r Cannibalize" # Tooltip - Normal
++aub1.1.0 string = "Consume a nearby corpse to heal 48 HP per second for up to 25 seconds (up to 1,200 HP).|nCooldown: 120 seconds." # Tooltip - Normal - Extended
++
+ [A007 : ACs7]
+ anam.0.0 string = "TRIGSTR_13209"       # Name
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNEnt.blp" # Icon - Normal
+@@ -10233,6 +10244,7 @@ ansf.0.0 string = "TRIGSTR_11189"       # Editor Suffix
+ anam.0.0 string = "TRIGSTR_11203"       # Name
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerate.blp" # Icon - Normal
+ atp1.1.0 string = "TRIGSTR_11575"       # Tooltip - Normal
++aub1.1.0 string = "This Berserker's passive health regeneration includes an extra 0.5 HP per second." # Tooltip - Normal - Extended
+ 
+ [A0HH : AItp]
+ anam.0.0 string = "TRIGSTR_9396"        # Name
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+index 95269b32b8218e2f03f11f423eb60ec3a3ad6433..d2b84ba4952b7c421bdb92a4e8f201a297d85b86 100644
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -1091,7 +1091,7 @@ unam string = "Orc Tier 1"              # Name
+ uhot string = "TRIGSTR_363"             # Hotkey
+ utip string = "Upgrade to Orc Tier 1"   # Tooltip - Basic
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNGreatHall.blp" # Icon - Game Interface
+-utub string = "|cffffff00Spawned Units:|r Headhunter |cff808080Range:|r 600 |cff808080Damage Type:|r Normal |cff808080Armor Type:|r Medium  |cff808080Health:|r 540 |cff808080Spawn Interval:|r 9s" # Tooltip - Extended
++utub string = "|cffffff00Spawned Units:|r Headhunter |cff808080Range:|r 600 |cff808080Damage Type:|r Normal |cff808080Armor Type:|r Medium  |cff808080Health:|r 540 |cff808080Spawn Interval:|r 7s" # Tooltip - Extended
+ usnd string = "Stronghold"              # Unit Sound Set
+ ubpx int = 1 @0                         # Button Position (X)
+ usca real = 1.2 @0                      # Scaling Value
+@@ -1501,7 +1501,7 @@ uubs string = ""
+ unam string = "Undead Tier 1"           # Name
+ uhot string = "TRIGSTR_1037"            # Hotkey
+ utip string = "Upgrade to Undead Tier 1" # Tooltip - Basic
+-utub string = "|cffffff00Spawned Units:|r Burning Archer |cff808080Range:|r 640 |cff808080Damage Type:|r Piercing |cff808080Armor Type:|r Medium  |cff808080Health:|r 570 |cff808080Spawn Interval:|r 6.5s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows" # Tooltip - Extended
++utub string = "|cffffff00Spawned Units:|r Burning Archer |cff808080Range:|r 640 |cff808080Damage Type:|r Piercing |cff808080Armor Type:|r Medium  |cff808080Health:|r 570 |cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows" # Tooltip - Extended
+ usnd string = "Necropolis"              # Unit Sound Set
+ ubpx int = 2 @0                         # Button Position (X)
+ ua1m string = "Abilities\\Weapons\\ZigguratMissile\\ZigguratMissile.mdl" @0 # Attack 1 - Projectile Art
+@@ -6723,7 +6723,7 @@ unam string = "Orc Tier 1"              # Name
+ uhot string = "TRIGSTR_811"             # Hotkey
+ utip string = "Upgrade to Orc Tier 1"   # Tooltip - Basic
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNGreatHall.blp" # Icon - Game Interface
+-utub string = "|cffffff00Spawned Units:|r Headhunter |cff808080Range:|r 600 |cff808080Damage Type:|r Normal |cff808080Armor Type:|r Medium  |cff808080Health:|r 540 |cff808080Spawn Interval:|r 9s" # Tooltip - Extended
++utub string = "|cffffff00Spawned Units:|r Headhunter |cff808080Range:|r 600 |cff808080Damage Type:|r Normal |cff808080Armor Type:|r Medium  |cff808080Health:|r 540 |cff808080Spawn Interval:|r 7s" # Tooltip - Extended
+ usnd string = "Stronghold"              # Unit Sound Set
+ ubpx int = 1 @0                         # Button Position (X)
+ usca real = 1.2 @0                      # Scaling Value
+@@ -6887,7 +6887,7 @@ uubs string = ""
+ unam string = "Undead Tier 1"           # Name
+ uhot string = "TRIGSTR_1820"            # Hotkey
+ utip string = "Upgrade to Undead Tier 1" # Tooltip - Basic
+-utub string = "|cffffff00Spawned Units:|r Burning Archer |cff808080Range:|r 640 |cff808080Damage Type:|r Piercing |cff808080Armor Type:|r Medium  |cff808080Health:|r 570 |cff808080Spawn Interval:|r 6.5s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows" # Tooltip - Extended
++utub string = "|cffffff00Spawned Units:|r Burning Archer |cff808080Range:|r 640 |cff808080Damage Type:|r Piercing |cff808080Armor Type:|r Medium  |cff808080Health:|r 570 |cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows" # Tooltip - Extended
+ usnd string = "Necropolis"              # Unit Sound Set
+ ubpx int = 2 @0                         # Button Position (X)
+ ua1m string = "Abilities\\Weapons\\ZigguratMissile\\ZigguratMissile.mdl" @0 # Attack 1 - Projectile Art
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 6318d5f91cd9609a9bf6557dd3561b40203afb80..c38f7fb9c471f0b737933a17fa6bd18b9110bf88 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -1091,6 +1091,7 @@ real udg_KOTH_Percentage= 0
+ boolean udg_KOTH_Should_Reset_Hill= false
+ boolean array udg_KOTH_25_Percent_Gold_Check
+ integer array udg_KOTH_25_Percent_Gold_Amount
++group FFBerserkerRegenUnits = null
+ boolean udg_UnitIndexerEnabled= false
+ integer udg_UDexGen= 0
+ integer udg_UDexRecycle= 0
+@@ -7844,19 +7845,19 @@ function FFGS_InitSettings takes nothing returns nothing
+     set ffgs_spawn_enabled[49]=true
+     set ffgs_spawn_enabled[50]=true
+     set ffgs_spawn_interval[0]=8.00
+-    set ffgs_spawn_interval[1]=8.00
++    set ffgs_spawn_interval[1]=7.50
+     set ffgs_spawn_interval[2]=8.00
+-    set ffgs_spawn_interval[3]=8.00
+-    set ffgs_spawn_interval[4]=8.00
++    set ffgs_spawn_interval[3]=6.25
++    set ffgs_spawn_interval[4]=7.50
+     set ffgs_spawn_interval[5]=8.00
+-    set ffgs_spawn_interval[6]=8.00
+-    set ffgs_spawn_interval[7]=8.00
++    set ffgs_spawn_interval[6]=7.00
++    set ffgs_spawn_interval[7]=7.50
+     set ffgs_spawn_interval[8]=8.00
+-    set ffgs_spawn_interval[9]=8.00
+-    set ffgs_spawn_interval[10]=8.00
+-    set ffgs_spawn_interval[11]=8.00
++    set ffgs_spawn_interval[9]=6.25
++    set ffgs_spawn_interval[10]=7.00
++    set ffgs_spawn_interval[11]=7.50
+     set ffgs_spawn_interval[12]=8.00
+-    set ffgs_spawn_interval[13]=8.00
++    set ffgs_spawn_interval[13]=6.50
+     set ffgs_spawn_interval[14]=6.25
+     set ffgs_spawn_interval[15]=6.25
+     set ffgs_spawn_interval[16]=6.25
+@@ -7864,29 +7865,29 @@ function FFGS_InitSettings takes nothing returns nothing
+     set ffgs_spawn_interval[18]=6.25
+     set ffgs_spawn_interval[19]=6.25
+     set ffgs_spawn_interval[20]=6.25
+-    set ffgs_spawn_interval[21]=8.75
+-    set ffgs_spawn_interval[22]=8.75
+-    set ffgs_spawn_interval[23]=8.75
+-    set ffgs_spawn_interval[24]=8.75
+-    set ffgs_spawn_interval[25]=8.75
+-    set ffgs_spawn_interval[26]=8.75
+-    set ffgs_spawn_interval[27]=8.75
+-    set ffgs_spawn_interval[28]=8.75
+-    set ffgs_spawn_interval[29]=8.75
+-    set ffgs_spawn_interval[30]=8.75
+-    set ffgs_spawn_interval[31]=8.00
+-    set ffgs_spawn_interval[32]=8.00
++    set ffgs_spawn_interval[21]=7.00
++    set ffgs_spawn_interval[22]=7.00
++    set ffgs_spawn_interval[23]=7.00
++    set ffgs_spawn_interval[24]=8.00
++    set ffgs_spawn_interval[25]=8.50
++    set ffgs_spawn_interval[26]=7.00
++    set ffgs_spawn_interval[27]=7.00
++    set ffgs_spawn_interval[28]=7.00
++    set ffgs_spawn_interval[29]=8.00
++    set ffgs_spawn_interval[30]=8.50
++    set ffgs_spawn_interval[31]=6.25
++    set ffgs_spawn_interval[32]=7.50
+     set ffgs_spawn_interval[33]=8.00
+-    set ffgs_spawn_interval[34]=8.00
++    set ffgs_spawn_interval[34]=7.50
+     set ffgs_spawn_interval[35]=8.00
+-    set ffgs_spawn_interval[36]=8.00
+-    set ffgs_spawn_interval[37]=8.00
++    set ffgs_spawn_interval[36]=6.50
++    set ffgs_spawn_interval[37]=7.50
+     set ffgs_spawn_interval[38]=8.00
+-    set ffgs_spawn_interval[39]=8.00
+-    set ffgs_spawn_interval[40]=8.00
+-    set ffgs_spawn_interval[41]=8.00
++    set ffgs_spawn_interval[39]=6.25
++    set ffgs_spawn_interval[40]=7.00
++    set ffgs_spawn_interval[41]=7.50
+     set ffgs_spawn_interval[42]=8.00
+-    set ffgs_spawn_interval[43]=8.00
++    set ffgs_spawn_interval[43]=7.00
+     set ffgs_spawn_interval[44]=6.25
+     set ffgs_spawn_interval[45]=6.25
+     set ffgs_spawn_interval[46]=6.25
+@@ -17459,6 +17460,28 @@ function Trig_Unit_Indexer_Actions takes nothing returns nothing
+         call ExecuteFunc("InitializeUnitIndexer")
+     endfunction
+ 
++function FFBerserkerRegenTick takes nothing returns nothing
++    local integer index = BlzGroupGetSize(FFBerserkerRegenUnits) - 1
++    local unit u
++    local real life
++    local real maximum
++    loop
++        exitwhen index < 0
++        set u = BlzGroupUnitAt(FFBerserkerRegenUnits, index)
++        if GetUnitTypeId(u) == 0 then
++            call GroupRemoveUnit(FFBerserkerRegenUnits, u)
++        elseif GetUnitTypeId(u) == 'otbk' and GetUnitAbilityLevel(u, 'A0HG') > 0 then
++            set life = GetWidgetLife(u)
++            set maximum = GetUnitState(u, UNIT_STATE_MAX_LIFE)
++            if life > 0.405 and life < maximum then
++                call SetWidgetLife(u, RMinBJ(life + 0.25, maximum))
++            endif
++        endif
++        set index = index - 1
++    endloop
++    set u = null
++endfunction
++
+ function IndexUnit takes nothing returns boolean
+         local integer pdex= udg_UDex
+     //  
+@@ -17486,6 +17509,9 @@ function IndexUnit takes nothing returns boolean
+         //  
+         set udg_UDexUnits[udg_UDex]=GetFilterUnit()
+         call SetUnitUserData(udg_UDexUnits[udg_UDex], udg_UDex)
++        if GetUnitTypeId(GetFilterUnit()) == 'otbk' and not IsUnitIllusion(GetFilterUnit()) then
++            call GroupAddUnit(FFBerserkerRegenUnits, GetFilterUnit())
++        endif
+         //  
+         // Use a doubly-linked list to store all active indexes
+         //  
+@@ -17557,6 +17583,10 @@ function InitializeUnitIndexer takes nothing returns nothing
+         local integer i= 0
+         local region re= CreateRegion()
+         local rect r= GetWorldBounds()
++    if FFBerserkerRegenUnits == null then
++        set FFBerserkerRegenUnits=CreateGroup()
++        call TimerStart(CreateTimer(), 0.50, true, function FFBerserkerRegenTick)
++    endif
+     set udg_UnitIndexerEnabled=true
+         call RegionAddRect(re, r)
+         call TriggerRegisterEnterRegion(CreateTrigger(), re, Filter(function IndexNewUnit))
+@@ -49584,7 +49614,7 @@ set udg_unit_armor[16]=0
+ set udg_unit_att_base[16]=41
+ set udg_unit_att_num_dice[16]=1
+ set udg_unit_att_dice_sides[16]=3
+-set udg_unit_att_CD[16]=1.2
++set udg_unit_att_CD[16]=1.15
+ set udg_unit_bounty_base[16]=39
+ set udg_unit_bounty_num_dice[16]=1
+ set udg_unit_bounty_dice_sides[16]=3
+@@ -49608,7 +49638,7 @@ set udg_unit_level[17]=2
+ 
+ // Milita
+ set udg_spawn_unit[18]='hmil'
+-set udg_unit_HP[18]=900
++set udg_unit_HP[18]=950
+ set udg_unit_armor_type[18]=2
+ set udg_unit_armor[18]=0
+ set udg_unit_att_base[18]=34
+@@ -50059,7 +50089,7 @@ set udg_unit_level[47]=3
+ 
+ // [48] Militia (from 18)
+ set udg_spawn_unit[48]='hmil'
+-set udg_unit_HP[48]=900
++set udg_unit_HP[48]=950
+ set udg_unit_armor_type[48]=2
+ set udg_unit_armor[48]=0
+ set udg_unit_att_base[48]=34
+@@ -50095,7 +50125,7 @@ set udg_unit_armor[50]=0
+ set udg_unit_att_base[50]=41
+ set udg_unit_att_num_dice[50]=1
+ set udg_unit_att_dice_sides[50]=3
+-set udg_unit_att_CD[50]=1.2
++set udg_unit_att_CD[50]=1.15
+ set udg_unit_bounty_base[50]=39
+ set udg_unit_bounty_num_dice[50]=1
+ set udg_unit_bounty_dice_sides[50]=3
+diff --git a/projects/799x/src/war3map.wts b/projects/799x/src/war3map.wts
+index 3e04881bba4eb51c378c2e35c817dcd404360e25..ca2133e9043330fa5c4bbae37375514223534c6c 100644
+--- a/projects/799x/src/war3map.wts
++++ b/projects/799x/src/war3map.wts
+@@ -7273,7 +7273,7 @@ STRING 1175
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium 
+ |cff808080Health:|r 670
+-|cff808080Spawn Interval:|r 6.5s
++|cff808080Spawn Interval:|r 7s
+ |cff808080Abilities:|r|cffffff00 Phase Shift, 10% MR
+ }
+ 
+@@ -26163,7 +26163,7 @@ STRING 4262
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium (10% Magic Resistance)
+ |cff808080Health:|r 720
+-|cff808080Spawn Interval:|r 6s
++|cff808080Spawn Interval:|r 6.25s
+ |cff808080Racial Upgrade:|r |cffffff00Improved Range|r (+Attack Range)
+ |cff808080Abilities:|r|cffffff00 Phase Shift
+ }
+@@ -27015,7 +27015,7 @@ STRING 4393
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium 
+ |cff808080Health:|r 670
+-|cff808080Spawn Interval:|r 6.5s
++|cff808080Spawn Interval:|r 7s
+ |cff808080Abilities:|r|cffffff00 Phase Shift, 10% MR
+ }
+ 
+@@ -27026,8 +27026,8 @@ STRING 4394
+ |cff808080Range:|r Melee
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Heavy (10% Magic Resistance)
+-|cff808080Health:|r 900
+-|cff808080Spawn Interval:|r 6s 
++|cff808080Health:|r 950
++|cff808080Spawn Interval:|r 6.25s
+ |cff808080Abilities:|r Feedback, Evasion, Bash (10%, units only for 1.5s)
+ }
+ 
+@@ -27039,7 +27039,7 @@ STRING 4395
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium (15% Magic Resistance)
+ |cff808080Health:|r 900
+-|cff808080Spawn Interval:|r 6.5s
++|cff808080Spawn Interval:|r 7.5s
+ |cff808080Racial Upgrade:|r |cffffff00Improved Range|r (+Attack Range)
+ |cff808080Abilities:|r|cffffff00 Phase Shift,|cffffff00 Poison Attack, 15% MR
+ }
+@@ -38418,7 +38418,7 @@ STRING 6236
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium (10% Magic Resistance)
+ |cff808080Health:|r 725
+-|cff808080Spawn Interval:|r 6s
++|cff808080Spawn Interval:|r 6.25s
+ |cff808080Spawn Racial Update:|r Undead Frenzy (+Attack Speed & +Movement Speed)
+ |cff808080Abilities:|r Unholy Frenzy
+ }
+@@ -40849,7 +40849,7 @@ STRING 6621
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium (10% Magic Resistance)
+ |cff808080Health:|r 720
+-|cff808080Spawn Interval:|r 6s
++|cff808080Spawn Interval:|r 6.25s
+ |cff808080Racial Upgrade:|r |cffffff00Improved Range|r (+Attack Range)
+ |cff808080Abilities:|r|cffffff00 Phase Shift
+ }
+@@ -48555,7 +48555,7 @@ STRING 7838
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (15% Magic Resistance)
+ |cff808080Health:|r 1350
+-|cff808080Spawn Interval:|r 6.5s 
++|cff808080Spawn Interval:|r 7.5s
+ |cff808080Spawn Racial Update:|r Animal War Training (+HP & +Attack Speed)
+ |cff808080Abilities:|r Charge, Bash(15%), Evasion(10%), and Sundering Blades
+ }
+@@ -48770,7 +48770,7 @@ STRING 7870
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (15% Magic Resistance)
+ |cff808080Health:|r 820
+-|cff808080Spawn Interval:|r 6.25s 
++|cff808080Spawn Interval:|r 7s
+ |cff808080Racial Upgrade:|r |cffffff00Berserker Strength|r (+HP & Damage)
+ |cff808080Abilities:|r |cffffff00Ensnare|r, |cffffff00Plate Armor|r, |cffffff00Sundering Blades|r & |cffffff00Berserk|r
+ 
+@@ -57435,7 +57435,7 @@ Flying heavy assault creature with splashing attack and Freezing Breath
+ STRING 9265
+ // Units: otbk (Berserker), Ubertip (Tooltip - Extended)
+ {
+-Versatile spear-thrower, effective against air units. Has the Berserk ability, which allows it to deal more damage, but take more damage when attacked.|n|n|cffffcc00Attacks land and air units.|r 
++Versatile spear-thrower, effective against air units. Has the Berserk ability, which allows it to deal more damage, but take more damage when attacked.|n|n|cffffcc00Attacks land and air units.|r|n|nTroll Regeneration gains a +0.5 HP/sec passive bonus.
+ }
+ 
+ STRING 9266
+@@ -57471,7 +57471,7 @@ Ancient Ritual
+ STRING 9271
+ // Units: uabo (Abomination), Ubertip (Tooltip - Extended)
+ {
+-Heavy melee unit. Has the Cannibalize ability. |n|n|cffffcc00Attacks land units.|r
++Heavy melee unit. |n|n|cffffcc00Attacks land units.|r|n|n|cffffcc00C|r Cannibalize heals 48 HP/s from a nearby corpse for up to 25 seconds (1,200 HP maximum). Cooldown 120s.
+ }
+ 
+ STRING 9272
+@@ -61669,7 +61669,7 @@ STRING 9928
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium (15% Magic Resistance)
+ |cff808080Health:|r 900
+-|cff808080Spawn Interval:|r 6.5s
++|cff808080Spawn Interval:|r 7.5s
+ |cff808080Racial Upgrade:|r |cffffff00Improved Range|r (+Attack Range)
+ |cff808080Abilities:|r|cffffff00 Phase Shift,|cffffff00 Poison Attack, 15% MR
+ }
+@@ -64052,7 +64052,7 @@ STRING 10303
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium (25% Magic Resistance)
+ |cff808080Health:|r 1600
+-|cff808080Spawn Interval:|r 6.5s
++|cff808080Spawn Interval:|r 8s
+ |cff808080Racial Upgrade:|r |cffffff00Improved Range|r (+Attack Range)
+ |cff808080Abilities:|r|cffffff00 Phase Shift,|cffffff00 Poison Attack
+ }
+@@ -64089,7 +64089,7 @@ STRING 10308
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (25% Magic Resistance)
+ |cff808080Health:|r 2000
+-|cff808080Spawn Interval:|r 7s 
++|cff808080Spawn Interval:|r 8.5s
+ |cff808080Spawn Racial Update:|r Berserker Strength (+HP & Damage)
+ |cff808080Abilities:|r Berserk & Pulverize
+ }
+@@ -64120,7 +64120,7 @@ STRING 10312
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium 
+ |cff808080Health:|r 530
+-|cff808080Spawn Interval:|r 6.25s
++|cff808080Spawn Interval:|r 7s
+ }
+ 
+ STRING 10313
+@@ -64415,7 +64415,7 @@ STRING 10358
+ |cff808080Damage Type:|r Piercing
+ |cff808080Armor Type:|r Medium 
+ |cff808080Health:|r 685
+-|cff808080Spawn Interval:|r 6s|n|cff808080Abilities:|r Unholy Frenzy & Burrow
++|cff808080Spawn Interval:|r 6.5s|n|cff808080Abilities:|r Unholy Frenzy & Burrow
+ }
+ 
+ STRING 10359
+@@ -64819,7 +64819,7 @@ STRING 10401
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium (10% Magic Resistance)
+ |cff808080Health:|r 725
+-|cff808080Spawn Interval:|r 6s
++|cff808080Spawn Interval:|r 6.25s
+ |cff808080Spawn Racial Update:|r Undead Frenzy (+Attack Speed & +Movement Speed)
+ |cff808080Abilities:|r Unholy Frenzy
+ }
+@@ -64991,9 +64991,9 @@ STRING 10423
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy
+ |cff808080Health:|r 1600
+-|cff808080Spawn Interval:|r 6.5s 
++|cff808080Spawn Interval:|r 7.5s
+ |cff808080Spawn Racial Update:|r Undead Frenzy (+Attack Speed & +Movement Speed)
+-|cff808080Abilities:|r Unholy Frenzy, Cannabilize, Disease Cloud, Critical Strike & Cleaving Attack
++|cff808080Abilities:|r Unholy Frenzy, Cannibalize, Disease Cloud, Critical Strike & Cleaving Attack|n|n|cffffcc00C|r Cannibalize heals 48 HP/s from a nearby corpse for up to 25 seconds (1,200 HP maximum). Cooldown 120s.
+ }
+ 
+ STRING 10424
+@@ -65095,9 +65095,9 @@ STRING 10440
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (25% Magic Resistance)
+ |cff808080Health:|r 2150 
+-|cff808080Spawn Interval:|r 7s 
++|cff808080Spawn Interval:|r 8s
+ |cff808080Spawn Racial Update:|r Undead Frenzy (+Attack Speed & +Movement Speed)
+-|cff808080Abilities:|r Unholy Frenzy, Cleaving attack, Cannabilize & Disease Cloud
++|cff808080Abilities:|r Unholy Frenzy, Cleaving attack, Cannibalize & Disease Cloud|n|n|cffffcc00C|r Cannibalize heals 48 HP/s from a nearby corpse for up to 25 seconds (1,200 HP maximum). Cooldown 120s.
+ }
+ 
+ STRING 10441
+@@ -65137,8 +65137,8 @@ STRING 10446
+ |cff808080Range:|r Melee
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Heavy (10% Magic Resistance)
+-|cff808080Health:|r 900
+-|cff808080Spawn Interval:|r 6s 
++|cff808080Health:|r 950
++|cff808080Spawn Interval:|r 6.25s
+ |cff808080Abilities:|r Feedback, Evasion, Bash (10%, units only for 1.5s)
+ }
+ 
+@@ -65318,7 +65318,7 @@ STRING 10474
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Unarmored (15% Magic Resistance)
+ |cff808080Health:|r 650
+-|cff808080Spawn Interval:|r 6s 
++|cff808080Spawn Interval:|r 6.25s
+ |cff808080Spawn Racial Update:|r Animal War Training (+HP & +Attack Speed)
+ |cff808080Abilities:|r Feedback
+ }
+@@ -65705,7 +65705,7 @@ STRING 10538
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (15% Magic Resistance)
+ |cff808080Health:|r 1350
+-|cff808080Spawn Interval:|r 6.5s 
++|cff808080Spawn Interval:|r 7.5s
+ |cff808080Spawn Racial Update:|r Animal War Training (+HP & +Attack Speed)
+ |cff808080Abilities:|r Bash(15%), Evasion(10%), and Sundering Blades
+ }
+@@ -65953,7 +65953,7 @@ STRING 10577
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (25% Magic Resistance)
+ |cff808080Health:|r 1900
+-|cff808080Spawn Interval:|r 7s 
++|cff808080Spawn Interval:|r 8s
+ |cff808080Spawn Racial Update:|r Animal War Training (+HP & +Attack Speed)
+ |cff808080Abilities:|r Bash(20%), Sundering Blades, Feedback & Evasion(15%)
+ }
+@@ -66279,7 +66279,7 @@ STRING 10625
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (15% Magic Resistance)
+ |cff808080Health:|r 660
+-|cff808080Spawn Interval:|r 6.5s 
++|cff808080Spawn Interval:|r 7.5s
+ |cff808080Spawn Racial Update:|r Berserker Strength (+HP & Damage)
+ |cff808080Abilities:|r Unholy Frenzy
+ }
+@@ -66325,7 +66325,7 @@ STRING 10631
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (25% Magic Resistance)
+ |cff808080Health:|r 1600
+-|cff808080Spawn Interval:|r 6.5s 
++|cff808080Spawn Interval:|r 8s
+ |cff808080Spawn Racial Update:|r Berserker Strength (+HP & Damage)
+ |cff808080Abilities:|r Unholy Frenzy
+ }
+@@ -66435,7 +66435,7 @@ STRING 10648
+ |cff808080Damage Type:|r Magic
+ |cff808080Armor Type:|r Unarmored (15% Magic Resistance)
+ |cff808080Health:|r 535
+-|cff808080Spawn Interval:|r 6s|n|cff808080Abilities:|r Slow & Evasion(5%)
++|cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Slow & Evasion(5%)
+ }
+ 
+ STRING 10649
+@@ -66555,7 +66555,7 @@ STRING 10666
+ |cff808080Damage Type:|r Magic
+ |cff808080Armor Type:|r Unarmored (10% Magic Resistance)
+ |cff808080Health:|r 640
+-|cff808080Spawn Interval:|r 6s|n|cff808080Abilities:|r Slow
++|cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Slow
+ }
+ 
+ STRING 10667
+@@ -66866,7 +66866,7 @@ STRING 10714
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Medium (15% Magic Resistance)
+ |cff808080Health:|r 575
+-|cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Unholy Frenzy
++|cff808080Spawn Interval:|r 7s|n|cff808080Abilities:|r Unholy Frenzy
+ |cff808080Racial Upgrade:|r |cffffff00Berserker Strength|r (+HP & Damage)
+ 
+ }
+@@ -71188,7 +71188,7 @@ Fortification Aura
+ STRING 11420
+ // Abilities: ADEV (Fortification Aura), Ubertip (Tooltip - Normal - Extended)
+ {
+-Gives 2 additional armor to nearby friendly units.
++Grants friendly units within 1,000 range +4.5 armor until 5:30 after the game starts.
+ }
+ 
+ STRING 11421
+@@ -72181,7 +72181,7 @@ Increases hit point regeneration rate by 2 HP per second
+ STRING 11575
+ // Abilities: A0HG (Troll Regeneration), Tip (Tooltip - Normal)
+ {
+-This unit regenerates an additional 2 hit points per second
++Troll Regeneration
+ }
+ 
+ STRING 11576
+@@ -80606,7 +80606,7 @@ STRING 12880
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (25% Magic Resistance)
+ |cff808080Health:|r 1900
+-|cff808080Spawn Interval:|r 7s 
++|cff808080Spawn Interval:|r 8s
+ |cff808080Spawn Racial Update:|r Animal War Training (+HP & +Attack Speed)
+ |cff808080Abilities:|r Bash(20%), Sundering Blades, Feedback & Evasion(15%)
+ }
+@@ -80619,7 +80619,7 @@ STRING 12881
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium (25% Magic Resistance)
+ |cff808080Health:|r 1600
+-|cff808080Spawn Interval:|r 6.5s
++|cff808080Spawn Interval:|r 8s
+ |cff808080Racial Upgrade:|r |cffffff00Improved Range|r (+Attack Range)
+ |cff808080Abilities:|r|cffffff00 Phase Shift,|cffffff00 Poison Attack
+ }
+@@ -80632,7 +80632,7 @@ STRING 12882
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (25% Magic Resistance)
+ |cff808080Health:|r 2000
+-|cff808080Spawn Interval:|r 7s 
++|cff808080Spawn Interval:|r 8.5s
+ |cff808080Spawn Racial Update:|r Berserker Strength (+HP & Damage)
+ |cff808080Abilities:|r Berserk & Pulverize
+ }
+@@ -80719,9 +80719,9 @@ STRING 12894
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (25% Magic Resistance)
+ |cff808080Health:|r 2150 
+-|cff808080Spawn Interval:|r 7s 
++|cff808080Spawn Interval:|r 8s
+ |cff808080Spawn Racial Update:|r Undead Frenzy (+Attack Speed & +Movement Speed)
+-|cff808080Abilities:|r Unholy Frenzy, Cleaving attack, Cannabilize & Disease Cloud
++|cff808080Abilities:|r Unholy Frenzy, Cleaving attack, Cannibalize & Disease Cloud|n|n|cffffcc00C|r Cannibalize heals 48 HP/s from a nearby corpse for up to 25 seconds (1,200 HP maximum). Cooldown 120s.
+ }
+ 
+ STRING 12895
+@@ -80732,7 +80732,7 @@ STRING 12895
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (25% Magic Resistance)
+ |cff808080Health:|r 1600
+-|cff808080Spawn Interval:|r 6.5s 
++|cff808080Spawn Interval:|r 8s
+ |cff808080Spawn Racial Update:|r Berserker Strength (+HP & Damage)
+ |cff808080Abilities:|r Unholy Frenzy
+ }
+@@ -81245,12 +81245,14 @@ STRING 12975
+ // Units: h00C (Orc Tier 2), Ubertip (Tooltip - Extended)
+ {
+ |cffffff00Spawned Units:|r Berserker
+-|cff808080Range:|r 660
++|cff808080Range:|r 680
+ |cff808080Damage Type:|r Piercing
+ |cff808080Armor Type:|r Medium 
+-|cff808080Health:|r 660
+-|cff808080Spawn Interval:|r 6s
++|cff808080Health:|r 690
++|cff808080Spawn Interval:|r 6.25s
++|cff808080Attack Interval:|r 1.15s
+ |cff808080Abilities:|r |cffffff00Berserk, Troll Regeneration|r
++Troll Regeneration grants an extra 0.5 HP per second.
+ }
+ 
+ STRING 12976
+@@ -85770,7 +85772,7 @@ STRING 13686
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (15% Magic Resistance)
+ |cff808080Health:|r 660
+-|cff808080Spawn Interval:|r 6.5s 
++|cff808080Spawn Interval:|r 7.5s
+ |cff808080Spawn Racial Update:|r Berserker Strength (+HP & Damage)
+ |cff808080Abilities:|r Unholy Frenzy
+ }
+@@ -86512,7 +86514,7 @@ STRING 13798
+ |cff808080Damage Type:|r Piercing
+ |cff808080Armor Type:|r Medium 
+ |cff808080Health:|r 530
+-|cff808080Spawn Interval:|r 6s|n|cff808080Abilities:|r Elune's Grace (15% Magic Resistance & 20 Piercing Resistance)
++|cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Elune's Grace (15% Magic Resistance & 20 Piercing Resistance)
+ }
+ 
+ STRING 13799
+@@ -86758,12 +86760,14 @@ STRING 13838
+ // Units: h024 (Orc Tier 2), Ubertip (Tooltip - Extended)
+ {
+ |cffffff00Spawned Units:|r Berserker
+-|cff808080Range:|r 660
++|cff808080Range:|r 680
+ |cff808080Damage Type:|r Piercing
+ |cff808080Armor Type:|r Medium 
+-|cff808080Health:|r 660
+-|cff808080Spawn Interval:|r 6s
++|cff808080Health:|r 690
++|cff808080Spawn Interval:|r 6.25s
++|cff808080Attack Interval:|r 1.15s
+ |cff808080Abilities:|r |cffffff00Berserk, Troll Regeneration|r
++Troll Regeneration grants an extra 0.5 HP per second.
+ }
+ 
+ STRING 13839
+@@ -86855,7 +86859,7 @@ STRING 13850
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (15% Magic Resistance)
+ |cff808080Health:|r 820
+-|cff808080Spawn Interval:|r 6.25s 
++|cff808080Spawn Interval:|r 7s
+ |cff808080Racial Upgrade:|r |cffffff00Berserker Strength|r (+HP & Damage)
+ |cff808080Abilities:|r |cffffff00Ensnare|r, |cffffff00Plate Armor|r, |cffffff00Sundering Blades|r & |cffffff00Berserk|r
+ 
+@@ -86917,7 +86921,7 @@ STRING 13859
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (15% Magic Resistance)
+ |cff808080Health:|r 1475
+-|cff808080Spawn Interval:|r 7s 
++|cff808080Spawn Interval:|r 8s
+ |cff808080Racial Upgrade:|r |cffffff00Berserker Strength|r (+HP & Damage)
+ |cff808080Abilities:|r |cffffff00Pulverize|r & |cffffff00Berserk|r
+ }
+@@ -99160,9 +99164,8 @@ STRING 15915
+ // Units: u009 (Dark Abomination), Ubertip (Tooltip - Extended)
+ {
+ |cff808080Spawned Units:|r Dark Abomination (|cffffcc00Melee|r Normal / |cffffcc00Heavy|r)|n|cff808080Health:|r 2150
+-|cff808080Spawn Interval:|r 8s 
+-|cff808080Abilities:|r Unholy Frenzy, Cannabilize & Disease Cloud
+-
++|cff808080Spawn Interval:|r 8s
++|cff808080Abilities:|r Unholy Frenzy, Cannibalize & Disease Cloud|n|n|cffffcc00C|r Cannibalize heals 48 HP/s from a nearby corpse for up to 25 seconds (1,200 HP maximum). Cooldown 120s.
+ }
+ 
+ STRING 15923
+@@ -103532,7 +103535,7 @@ STRING 17362
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy (15% Magic Resistance)
+ |cff808080Health:|r 1475
+-|cff808080Spawn Interval:|r 7s 
++|cff808080Spawn Interval:|r 8s
+ |cff808080Racial Upgrade:|r |cffffff00Berserker Strength|r (+HP & Damage)
+ |cff808080Abilities:|r |cffffff00Pulverize|r & |cffffff00Berserk|r
+ }
+@@ -105244,7 +105247,7 @@ STRING 17812
+ |cff808080Damage Type:|r Magic
+ |cff808080Armor Type:|r Unarmored (10% Magic Resistance)
+ |cff808080Health:|r 640
+-|cff808080Spawn Interval:|r 6s|n|cff808080Abilities:|r Slow
++|cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Slow
+ }
+ 
+ STRING 17818
+@@ -105317,9 +105320,9 @@ STRING 17862
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Heavy
+ |cff808080Health:|r 1600
+-|cff808080Spawn Interval:|r 6.5s 
++|cff808080Spawn Interval:|r 7.5s
+ |cff808080Spawn Racial Update:|r Undead Frenzy (+Attack Speed & +Movement Speed)
+-|cff808080Abilities:|r Unholy Frenzy, Cannabilize, Disease Cloud, Critical Strike & Cleaving Attack
++|cff808080Abilities:|r Unholy Frenzy, Cannibalize, Disease Cloud, Critical Strike & Cleaving Attack|n|n|cffffcc00C|r Cannibalize heals 48 HP/s from a nearby corpse for up to 25 seconds (1,200 HP maximum). Cooldown 120s.
+ }
+ 
+ STRING 17863
+@@ -105330,7 +105333,7 @@ STRING 17863
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Unarmored (15% Magic Resistance)
+ |cff808080Health:|r 650
+-|cff808080Spawn Interval:|r 6s 
++|cff808080Spawn Interval:|r 6.25s
+ |cff808080Spawn Racial Update:|r Animal War Training (+HP & +Attack Speed)
+ |cff808080Abilities:|r Feedback
+ }
+@@ -105343,7 +105346,7 @@ STRING 17864
+ |cff808080Damage Type:|r Normal
+ |cff808080Armor Type:|r Medium 
+ |cff808080Health:|r 530
+-|cff808080Spawn Interval:|r 6.25s
++|cff808080Spawn Interval:|r 7s
+ }
+ 
+ STRING 17865
+@@ -105365,7 +105368,7 @@ STRING 17866
+ |cff808080Damage Type:|r Piercing
+ |cff808080Armor Type:|r Medium 
+ |cff808080Health:|r 685
+-|cff808080Spawn Interval:|r 6s|n|cff808080Abilities:|r Unholy Frenzy & Burrow
++|cff808080Spawn Interval:|r 6.5s|n|cff808080Abilities:|r Unholy Frenzy & Burrow
+ }
+ 
+ STRING 17867
+@@ -105376,7 +105379,7 @@ STRING 17867
+ |cff808080Damage Type:|r Piercing
+ |cff808080Armor Type:|r Medium 
+ |cff808080Health:|r 530
+-|cff808080Spawn Interval:|r 6s|n|cff808080Abilities:|r Elune's Grace (15% Magic Resistance & 20 Piercing Resistance)
++|cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Elune's Grace (15% Magic Resistance & 20 Piercing Resistance)
+ }
+ 
+ STRING 17869
+@@ -105387,7 +105390,7 @@ STRING 17869
+ |cff808080Damage Type:|r Magic
+ |cff808080Armor Type:|r Unarmored (15% Magic Resistance)
+ |cff808080Health:|r 535
+-|cff808080Spawn Interval:|r 6s|n|cff808080Abilities:|r Slow & Evasion(5%)
++|cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Slow & Evasion(5%)
+ }
+ 
+ STRING 17872
+@@ -105452,7 +105455,7 @@ STRING 17913
+ |cff808080Damage Type:|r Normal 
+ |cff808080Armor Type:|r Medium (15% Magic Resistance)
+ |cff808080Health:|r 575
+-|cff808080Spawn Interval:|r 6.25s|n|cff808080Abilities:|r Unholy Frenzy
++|cff808080Spawn Interval:|r 7s|n|cff808080Abilities:|r Unholy Frenzy
+ |cff808080Racial Upgrade:|r |cffffff00Berserker Strength|r (+HP & Damage)
+ 
+ }
+diff --git a/tests/simulation/scenarios/799x_berserker_regen.lua b/tests/simulation/scenarios/799x_berserker_regen.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..78d3a45091ce7f2007e46a40095e752af14d5164
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_berserker_regen.lua
+@@ -0,0 +1,57 @@
++-- Exercise the actual index hook and its half-second callback, without native passive healing.
++local starts, tick = 0, nil
++local original = TimerStart
++TimerStart = function(t, period, repeating, callback)
++    if callback == FFBerserkerRegenTick then
++        starts, tick = starts + 1, callback
++        T.eq(period, 0.50, "tick period")
++        T.eq(repeating, true, "repeating")
++    else
++        original(t, period, repeating, callback)
++    end
++end
++
++T.check("index setup starts exactly one regeneration timer", function()
++    InitializeUnitIndexer()
++    InitializeUnitIndexer()
++    T.eq(starts, 1, "single timer")
++    T.ok(tick ~= nil, "registered callback")
++end)
++TimerStart = original
++
++local function indexed(code, hp, passive, illusion)
++    local unit = {typeId = T.id(code), life = hp, maxLife = 100, alive = true,
++                  abilities = {}, abilityLevel = {}, illusion = illusion}
++    if passive then UnitAddAbility(unit, T.id("A0HG")) end
++    local previous = GetFilterUnit
++    GetFilterUnit = function() return unit end
++    IndexUnit()
++    GetFilterUnit = previous
++    return unit
++end
++
++T.check("only eligible Berserkers gain half a hit point per second", function()
++    local hurt = indexed("otbk", 60, true)
++    local almost = indexed("otbk", 99.9, true)
++    local dead = indexed("otbk", 0, true)
++    local missing = indexed("otbk", 50, false)
++    local fake = indexed("otbk", 50, true, true)
++    local other = indexed("ogru", 50, true)
++    local gone = indexed("otbk", 50, true)
++    T.eq(BlzGroupGetSize(FFBerserkerRegenUnits), 5, "only real Berserkers tracked")
++    gone.typeId = 0
++    tick()
++    T.eq(hurt.life, 60.25, "one tick")
++    T.eq(almost.life, 100, "maximum life cap")
++    T.eq(BlzGroupGetSize(FFBerserkerRegenUnits), 4, "removed unit discarded")
++    tick()
++    T.eq(hurt.life, 60.50, "one second")
++    T.eq(almost.life, 100, "no overhealing")
++    T.eq(dead.life, 0, "no resurrection")
++    T.eq(missing.life, 50, "missing A0HG")
++    T.eq(fake.life, 50, "illusion")
++    T.eq(other.life, 50, "different troop")
++    UnitRemoveAbility(hurt, T.id("A0HG"))
++    tick()
++    T.eq(hurt.life, 60.50, "losing the passive stops healing")
++end)
+diff --git a/tests/simulation/scenarios/799x_fort_militia.lua b/tests/simulation/scenarios/799x_fort_militia.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..69702ab2416b6a68093c0548dfcd094e1af72332
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_fort_militia.lua
+@@ -0,0 +1,45 @@
++-- Verify the game-time cutoff and both Human Tier 2 spawn paths.
++local M = require("modes")
++local disabled = {}
++local original = SetPlayerAbilityAvailableBJ
++function SetPlayerAbilityAvailableBJ(available, ability, player)
++    if ability == FourCC("ADEV") and not available then
++        disabled[GetPlayerId(player)+1] = true
++    end
++    return original(available, ability, player)
++end
++M.boot()
++M.startPub(true, "SD")
++T.check("Fortification starts with a 330 second lifetime", function()
++    local left = TimerGetRemaining(udg_Fortification_Aura_Timer)
++    T.ok(left > 329.9 and left <= 330, "timer at game start " .. left)
++end)
++T.check("both unupgraded Militia paths apply 950 HP with existing armor and cooldown", function()
++    for _, idx in ipairs({18,48}) do
++        T.eq(udg_spawn_unit[idx], FourCC("hmil"), "Militia")
++        FFGS_ComputeStats(idx, 1)
++        T.eq(udg_unit_HP_actual[idx], 950, "computed HP slot " .. idx)
++        T.eq(udg_unit_armor_actual[idx], 0, "unmodified armor")
++        T.ok(math.abs(udg_unit_att_CD[idx] - 1.222222222) < 0.00001, "attack cooldown")
++        local u = T.unit(1,"hmil")
++        local native = BlzSetUnitMaxHP
++        local applied
++        BlzSetUnitMaxHP = function(target, hp)
++            if target == u then applied = hp end
++            return native(target, hp)
++        end
++        FFGS_ApplyUnit(u, idx, 1)
++        BlzSetUnitMaxHP = native
++        T.eq(applied, 950, "applied HP slot " .. idx)
++        RemoveUnit(u)
++    end
++end)
++T.pickHeroes()
++T.advance(TimerGetRemaining(udg_Fortification_Aura_Timer) - 0.1)
++T.check("Fortification still available before 5:30", function()
++    T.eq(next(disabled), nil, "early disable")
++end)
++T.advance(0.2)
++T.check("Fortification disabled for all participants at 5:30", function()
++    for _, slot in ipairs({1,2,4}) do T.ok(disabled[slot], "slot " .. slot) end
++end)
+diff --git a/tests/test_799x_archer.py b/tests/test_799x_archer.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..57c403f69df0e3c73058e3f2d610e07c1e4f829f
+--- /dev/null
++++ b/tests/test_799x_archer.py
+@@ -0,0 +1,12 @@
++"""The 799X Burning Archer keeps its full starting pool and regenerates one mana per second."""
++import unittest
++from pathlib import Path
++from tools.ff import objectdata
++
++
++class BurningArcherTest(unittest.TestCase):
++    def test_mana(self):
++        root = Path(__file__).resolve().parents[1]
++        archer, = (o for o in objectdata.read(root / 'projects/799x/objects/war3map.w3u.txt') if o.code == 'nskf')
++        mana = {c.field: c.value for c in archer.cells if c.field in ('umpm', 'umpi', 'umpr')}
++        self.assertEqual(mana, {'umpm': 150, 'umpi': 150, 'umpr': 1.0})
+diff --git a/tests/test_799x_berserker.py b/tests/test_799x_berserker.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a4259d8bc5e2b1374bf936ae7e9d68dafe2dd6e5
+--- /dev/null
++++ b/tests/test_799x_berserker.py
+@@ -0,0 +1,26 @@
++"""The 799X Berserker object and both spawn paths must agree."""
++from pathlib import Path
++import re
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++from objectdata import read
++
++
++class Berserker799xTest(unittest.TestCase):
++    def test_attack_and_passive(self):
++        project = ROOT / 'projects' / '799x'
++        rows = read(project / 'objects/war3map.w3u.txt')
++        unit = next(row for row in rows if row.code == 'otbk')
++        fields = {cell.field: cell.value for cell in unit.cells}
++        self.assertEqual(fields['ua1c'], 1.15)
++        self.assertIn('A0HG', fields['uabi'].split(','))
++        script = (project / 'src/war3map.j').read_text(encoding='utf-8')
++        slots = re.findall(r"set udg_spawn_unit\[(\d+)\]\s*=\s*'otbk'", script)
++        self.assertCountEqual(slots, ['16', '50'])
++        for slot in slots:
++            with self.subTest(slot=slot):
++                intervals = re.findall(rf'set udg_unit_att_CD\[{slot}\]\s*=\s*([\d.]+)', script)
++                self.assertEqual([float(value) for value in intervals], [1.15])
+diff --git a/tests/test_799x_cannibalize.py b/tests/test_799x_cannibalize.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c26ced7279f97400c9555bea6e5da5e75181fe6a
+--- /dev/null
++++ b/tests/test_799x_cannibalize.py
+@@ -0,0 +1,55 @@
++"""Recovery Cannibalize belongs only to both 799X Abominations."""
++from pathlib import Path
++import re
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools' / 'ff'))
++import hotkeys
++import objectdata
++from repo import project
++
++
++class CannibalizeTest(unittest.TestCase):
++    def test_recovery_ability(self):
++        p = project('799x')
++        for name, expected in [
++            ('war3map.w3a.txt', {
++                ('Can1', 1, 1): 48, ('Can2', 1, 2): 1200, ('areq', 0, 0): '',
++                ('ahdu', 1, 0): 25, ('adur', 1, 0): 25, ('aran', 1, 0): 100,
++                ('achd', 0, 0): 0, ('alev', 0, 0): 1, ('acdn', 1, 0): 120, ('amcs', 1, 0): 0,
++            }),
++            ('war3mapSkin.w3a.txt', {
++                ('ansf', 0, 0): 'TRIGSTR_10382', ('abpx', 0, 0): 2, ('abpy', 0, 0): 2,
++                ('anam', 0, 0): 'Cannibalize', ('ahky', 0, 0): 'C',
++                ('aart', 0, 0): r'ReplaceableTextures\CommandButtons\BTNCannibalize.blp',
++                ('atp1', 1, 0): '|cffffcc00C|r Cannibalize',
++                ('aub1', 1, 0): 'Consume a nearby corpse to heal 48 HP per second for up to '
++                                 '25 seconds (up to 1,200 HP).|nCooldown: 120 seconds.',
++            }),
++        ]:
++            ability, = [item for item in objectdata.read(p.objects / name) if item.code == 'AcAb']
++            self.assertEqual(ability.parent, 'Acan')
++            self.assertEqual(len(ability.cells), len(expected))
++            self.assertEqual({(c.field, c.level, c.pointer): c.value for c in ability.cells}, expected)
++
++    def test_users_hotkeys_and_tips(self):
++        p = project('799x')
++        strings = hotkeys.read_strings(p.src / 'war3map.wts')
++        self.assertEqual(strings[10382], '(Abom)')
++        units = hotkeys.merged(p, 'w3u', strings)
++        kits = {u: cells['uabi'] for u, cells in units.items() if 'AcAb' in cells.get('uabi', '').split(';')}
++        self.assertEqual(kits, {'uabo': 'A017;A00L;A071;A0A2;A0HI;AcAb', 'u009': 'A0GQ;A00L;A0A3;A03T;Aap1;AcAb'})
++        self.assertEqual(hotkeys.differences(p), [])
++        self.assertFalse(any(line.startswith(('C,uabo,', 'C,u009,')) and 'AcAb' in line for line in hotkeys.rows(p)))
++        script = (p.src / 'war3map.j').read_text(encoding='utf-8-sig')
++        def ids(field):
++            return dict(re.findall(rf"set udg_{field}\[(\d+)\]\s*=\s*'(.{{4}})'", script))
++        base = ids('base_type')
++        panels = {base[slot] for slot, unit in ids('spawn_unit').items() if unit in kits}
++        self.assertEqual(len(panels), 4)
++        for unit in panels | set(kits):
++            self.assertIn('|cffffcc00C|r Cannibalize', units[unit]['utub'])
++            self.assertIn('Cooldown 120s', units[unit]['utub'])
++            self.assertNotIn('Cannabilize', units[unit]['utub'])
+diff --git a/tests/test_troop_waves.py b/tests/test_troop_waves.py
+index 0961f910f566ef6102a7a215567bd97c6b4bab77..fb121872d560957055f1393cd3641690bb0a93a6 100644
+--- a/tests/test_troop_waves.py
++++ b/tests/test_troop_waves.py
+@@ -1,4 +1,4 @@
+-"""799X's troops spawn at the RC6 pace; its Tier 1 ranged troops pay 3 gold less per kill than in RC6."""
++"""League 799X troop intervals and bounty bases."""
+ from pathlib import Path
+ import re
+ import unittest
+@@ -6,11 +6,14 @@ import unittest
+ SCRIPT = Path(__file__).resolve().parents[1] / 'projects' / '799x' / 'src' / 'war3map.j'
+ 
+ # Spawn slots -> seconds between two waves.
+-INTERVALS = {
+-    **{slot: 8.00 for slot in [*range(0, 14), *range(31, 44)]},
+-    **{slot: 6.25 for slot in [*range(14, 21), *range(44, 51)]},
+-    **{slot: 8.75 for slot in range(21, 31)},
+-}
++INTERVALS = dict(enumerate(map(float, (
++    '8.00 7.50 8.00 6.25 7.50 8.00 7.00 7.50 8.00 6.25 '
++    '7.00 7.50 8.00 6.50 6.25 6.25 6.25 6.25 6.25 6.25 '
++    '6.25 7.00 7.00 7.00 8.00 8.50 7.00 7.00 7.00 8.00 '
++    '8.50 6.25 7.50 8.00 7.50 8.00 6.50 7.50 8.00 6.25 '
++    '7.00 7.50 8.00 7.00 6.25 6.25 6.25 6.25 6.25 6.25 '
++    '6.25 '
++).split())))
+ 
+ # Spawn slot -> the gold bounty bases the script assigns to it, in script order.
+ BOUNTIES = {
