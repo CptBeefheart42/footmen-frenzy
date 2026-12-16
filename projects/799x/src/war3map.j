@@ -9015,7 +9015,7 @@ function LGOLD_Sweep takes nothing returns nothing
         if LGOLD_active[pn] then
             // A base that is gone (destroyed by its Destroyer or by enemies) paid out its gold: nothing left to
             // report. With the Leaver Gold bar (49-leavergold.j; every game but No-Pool) the allies are told once.
-            if udg_base[pn] == null or GetWidgetLife(udg_base[pn]) < 0.405 then
+            if udg_base[pn] == null or GetWidgetLife(udg_base[pn]) <= 0.405 or IsUnitType(udg_base[pn], UNIT_TYPE_DEAD) then
                 call LGOLD_Stop(pn)
             else
                 set LGOLD_ticks[pn]=LGOLD_ticks[pn] - 1
