@@ -1,0 +1,43 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index fffc1a6e53904ac4ab8b536dc175a9b31a3a9f79..c73ed2bdd893add81b0f82cb12b11ba1a8a07c0a 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -24888,9 +24888,6 @@ function Tavern_StockAllPick takes nothing returns nothing
+         endif
+         set i = i + 1
+     endloop
+-    if FF_IsPublicGame() then
+-        call AddUnitToStock(udg_real_shop[Tavern_ALL_PICK_LAST], Tavern_RANDOM_HERO, 1, 1)
+-    endif
+ endfunction
+ 
+ // Restocks every tavern that stands, from the pools and the rules as they are now.
+diff --git a/tests/simulation/modes.lua b/tests/simulation/modes.lua
+index 080c87e4cf52ec8586464c14c3a671757b1620c8..230e10356e7f3f205ce78c6562f227fe74fc0df2 100644
+--- a/tests/simulation/modes.lua
++++ b/tests/simulation/modes.lua
+@@ -177,7 +177,7 @@ function M.checkTaverns(kind, check)
+                 if HeroPick_InPlay(udg_hero_type[i]) then inPlay = inPlay + 1 end
+             end
+             T.eq(heroes, inPlay, "every hero in play for sale at once")
+-            T.eq(M.stocks(udg_real_shop[21], "hTRZ"), FF_IsPublicGame(), "Random Hero on the last tavern in Public games")
++            T.eq(M.stocks(udg_real_shop[21], "hTRZ"), false, "League reserves Random Hero for the Carry Tavern")
+         else
+             T.ok(#taverns > 0, "a Hero Tavern stands")
+             T.eq(#M.neutral("nTDC"), #taverns, "a Carry Tavern next to each")
+diff --git a/tests/simulation/scenarios/799x_random_stock.lua b/tests/simulation/scenarios/799x_random_stock.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..29df9066ca7ecd2502f94eed7f5b3bbecbe990b8
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_random_stock.lua
+@@ -0,0 +1,10 @@
++local M = require("modes")
++M.boot()
++M.startPub(false, "AP")
++M.untilStarted(12)
++T.advance(1)
++T.check("Random Hero is reserved for the Carry Tavern in Single Draft", function()
++    for i = Tavern_ALL_PICK_FIRST, Tavern_ALL_PICK_LAST do
++        T.ok(not M.stocks(udg_real_shop[i], "hTRZ"), "All Pick shop "..i)
++    end
++end)
