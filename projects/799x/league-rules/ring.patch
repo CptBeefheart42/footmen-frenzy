@@ -1,0 +1,39 @@
+diff --git a/projects/799x/objects/war3map.w3t.txt b/projects/799x/objects/war3map.w3t.txt
+index 15663d72b1300bccff6e5a5cdf70b2be1503d029..20e4018fb8cda99be97c0ccc1bbd0214e36ec247 100644
+--- a/projects/799x/objects/war3map.w3t.txt
++++ b/projects/799x/objects/war3map.w3t.txt
+@@ -536,7 +536,7 @@ icla string = "Miscellaneous"           # Classification
+ 
+ [I002 : ram4]
+ iabi string = "A02E,Avul,A01G"          # Abilities
+-igol int = 30000                        # Gold Cost
++igol int = 40000                        # Gold Cost
+ istr int = 0                            # Stock Replenish Interval
+ 
+ [I003 : ratf]
+diff --git a/tests/test_799x_ring.py b/tests/test_799x_ring.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1356ccefae7fd305d17019d6f9510ebbdf770b0d
+--- /dev/null
++++ b/tests/test_799x_ring.py
+@@ -0,0 +1,20 @@
++"""Check the price in the same item and shop records used by the 799X build."""
++from pathlib import Path
++import unittest
++from tools.ff import objectdata
++
++OBJECTS = Path(__file__).resolve().parents[1] / 'projects' / '799x' / 'objects'
++
++
++def values(file, code, field):
++    return [c.value for obj in objectdata.read(OBJECTS / file) if obj.code == code
++            for c in obj.cells if c.field == field]
++
++
++class RingPriceTest(unittest.TestCase):
++    def test_ring_costs_forty_thousand(self):
++        self.assertEqual(values('war3map.w3t.txt', 'I002', 'igol'), [40000])
++
++    def test_shop_still_sells_ring(self):
++        stock, = values('war3map.w3u.txt', 'n012', 'usei')
++        self.assertIn('I002', stock.split(','))
