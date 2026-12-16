@@ -1,0 +1,20 @@
+{
+  "fields": [
+    ["A0CT", "Ocr2", 2, {"4": 5.5, "5": 6.0, "6": 6.5}],
+    ["A0CT", "Ocr4", 4, {"1": 0.1, "2": 0.2, "3": 0.3, "4": 0.4, "5": 0.5, "6": 0.6}],
+    ["A0DG", "amcs", 0, {"5": 100, "6": 100}],
+    ["O00X", "uagi", 0, {"0": 20}],
+    ["O00X", "uagp", 0, {"0": 2.6}],
+    ["O00X", "uinp", 0, {"0": 1.2}],
+    ["O00X", "ustp", 0, {"0": 2.2}],
+    ["O00X", "ustr", 0, {"0": 18}]
+  ],
+  "script": [
+    "set udg_hero_STR_base[71]=19",
+    "set udg_hero_STR_inc[71]=1.8",
+    "set udg_hero_AGI_base[71]=20",
+    "set udg_hero_AGI_inc[71]=2.4",
+    "set udg_hero_INT_base[71]=17",
+    "set udg_hero_INT_inc[71]=1.7"
+  ]
+}
