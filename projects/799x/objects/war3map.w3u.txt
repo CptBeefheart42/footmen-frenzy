@@ -2974,10 +2974,14 @@ ubui string = ""                        # Structures Built
 upgr string = ""                        # Upgrades Used
 utyp string = ""                        # Unit Classification
 ubld int = 1                            # Build Time
-ugol int = 1900                         # Gold Cost
-usrg int = 2                            # Stock Replenish Interval
+ugol int = 0                            # Gold Cost
 ufoo int = 0                            # Food Cost
 urac string = "other"                   # Race
+ulum int = 0 @new                       # Lumber Cost
+usrg int = 999999                       # Stock Replenish Interval
+usma int = 3                            # Stock Maximum
+usst int = 0                            # Stock Start Delay
+utub string = "Random Hero: 3 shared uses per team. Draws from the full eligible roster, respecting team carry/category limits. Available only at your team Carry Tavern." # Tooltip - Extended
 
 [n005 : nwzg]
 uabi string = "ACsl,A0BS,A040,A036,A01S,A0CE" # Normal
@@ -15917,3 +15921,76 @@ ua1t string = "normal"                  # Attack 1 - Attack Type
 ua1w string = "normal"                  # Attack 1 - Weapon Type
 ucs1 string = "MetalHeavySlice"         # Attack 1 - Weapon Sound
 ucbs unreal = 0.2                       # Animation - Cast Backswing
+[nTDP : ntav]
+uacq unreal = 550                       # Acquisition Range
+upat string = ""
+utco int = 8                            # Team Color
+usid int = 0                            # Sight Radius (Day)
+usin int = 0                            # Sight Radius (Night)
+unam string = "Hero Tavern" @new        # Name
+utip string = "Hero Tavern" @new        # Tooltip - Basic
+uabi string = "A05T,Avul,Asud" @new     # Normal
+useu string = "" @new                   # Units Sold
+
+[nTDC : ntav]
+uacq unreal = 550                       # Acquisition Range
+upat string = ""
+utco int = 8                            # Team Color
+usid int = 0                            # Sight Radius (Day)
+usin int = 0                            # Sight Radius (Night)
+unam string = "Carry Tavern |cffff8000(MAX 1)|r" @new # Name
+utip string = "Carry Tavern |cffff8000(MAX 1)|r" @new # Tooltip - Basic
+uabi string = "A05T,Avul,Asud" @new     # Normal
+useu string = "" @new                   # Units Sold
+
+[hTRZ : hfoo]
+end = new
+ufoo int = 0                            # Food Cost
+uabi string = "Aloc,A00O"               # Normal
+uhrt string = "day"                     # Hit Points Regeneration Type
+ubba int = 0                            # Gold Bounty Awarded - Base
+upgr string = ""                        # Upgrades Used
+ugol int = 0                            # Gold Cost
+umvs int = 0                            # Speed Base
+umvh unreal = 20                        # Height
+umvf unreal = 20                        # Height Minimum
+umvt string = "fly"                     # Type
+ucs1 string = ""                        # Attack 1 - Weapon Sound
+ua1g string = ""                        # Attack 1 - Targets Allowed
+ucol unreal = 0                         # Collision Size
+ubsi int = 0                            # Gold Bounty Awarded - Sides per Die
+ubdi int = 0                            # Gold Bounty Awarded - Number of Dice
+uhpm int = 500000                       # Hit Points Maximum (Base)
+uhom int = 1                            # Hide Minimap Display
+udea int = 1                            # Death Type
+umvr unreal = 3                         # Turn Rate
+ucpt unreal = 0                         # Animation - Cast Point
+ucbs unreal = 0                         # Animation - Cast Backswing
+uaen int = 0                            # Attacks Enabled
+usid int = 0                            # Sight Radius (Day)
+usin int = 0                            # Sight Radius (Night)
+udtm unreal = 0.1                       # Death Time (seconds)
+usma int = 1                            # Stock Maximum
+usrg int = 0                            # Stock Replenish Interval
+ureq string = ""                        # Requirements
+ulum int = 0                            # Lumber Cost
+ussc real = 0                           # Selection Scale
+usst int = 0                            # Stock Start Delay
+unam string = "Random Hero"             # Name
+utip string = "Random Hero [Z]"         # Tooltip - Basic
+utub string = "Choose a random eligible hero." # Tooltip - Extended
+uhot string = "Z"                       # Hotkey
+ubpx int = 0                            # Button Position (X)
+ubpy int = 2                            # Button Position (Y)
+uico string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp" # Icon - Game Interface
+
+[eTWP : ewsp]
+end = new
+unam string = "Hero Selection Wisp"     # Name
+uabi string = "Avul"                    # Normal
+ubui string = ""                        # Structures Built
+ucol unreal = 0                         # Collision Size
+umvs int = 0                            # Speed Base
+ufoo int = 0                            # Food Cost
+usid int = 400                          # Sight Radius (Day)
+usin int = 400                          # Sight Radius (Night)

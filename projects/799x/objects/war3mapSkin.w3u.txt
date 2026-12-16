@@ -1152,10 +1152,10 @@ unam string = "TRIGSTR_9400"            # Name
 uico string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp" # Icon - Game Interface
 uhot string = "TRIGSTR_183"             # Hotkey
 utip string = "TRIGSTR_9402"            # Tooltip - Basic
-utub string = "TRIGSTR_9403"            # Tooltip - Extended
 ubpx int = 3                            # Button Position (X)
 ubpy int = 2                            # Button Position (Y)
 usnd string = "Penguin"                 # Unit Sound Set
+utub string = "Random Hero: 3 shared uses per team. Draws from the full eligible roster, respecting team carry/category limits. Available only at your team Carry Tavern." # Tooltip - Extended
 
 [n005 : nwzg]
 utub string = "TRIGSTR_9075"            # Tooltip - Extended
@@ -7424,3 +7424,18 @@ upor string = "units\\undead\\Skeleton\\Skeleton_portrait.mdl" # Portrait Model 
 uclr int = 125                          # Tinting Color 1 (Red)
 uclg int = 125                          # Tinting Color 2 (Green)
 uclb int = 125                          # Tinting Color 3 (Blue)
+[nTDP : ntav]
+uubs string = ""
+ussc real = 2.5                         # Selection Scale
+ushb string = ""                        # Shadow Texture (Building)
+uabs string = ""                        # Normal Skin
+umdl string = "buildings\\other\\PowerGenerator\\PowerGenerator.mdl" # Model File
+usca real = 0.6                         # Scaling Value
+[nTDC : ntav]
+uubs string = ""
+ussc real = 2.5                         # Selection Scale
+ushb string = ""                        # Shadow Texture (Building)
+uabs string = ""                        # Normal Skin
+umdl string = "buildings\\other\\PowerGenerator\\PowerGenerator.mdl" # Model File
+usca real = 0.6                         # Scaling Value
+

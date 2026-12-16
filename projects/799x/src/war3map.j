@@ -2822,6 +2822,58 @@ trigger st__Missiles_move
 trigger array st___prototype4
 integer f__arg_this
 
+    integer array HeroPick_Pool
+    integer array HeroPick_PoolSize
+    integer array HeroPick_RandomLeft
+    integer array HeroPick_Deck
+    boolean HeroPick_AllyPickOpen = false
+    boolean HeroPick_ExtraHeroes = false
+    unit HeroPick_Last = null
+    group HeroPick_Extras = CreateGroup()
+    group HeroPick_Arrivals = CreateGroup()
+    timer HeroPick_ArrivalTimer = CreateTimer()
+    constant integer HeroPick_RANDOM = 0
+    constant integer HeroPick_RANDOM_USES = 3
+    constant integer HeroPick_SUPPORT_CATEGORY = 5
+    constant integer HeroPick_TRANSMUTE_CATEGORY = 11
+    constant integer HeroPick_CARRY_FIRST_CATEGORY = 12
+    constant integer HeroPick_CARRY_LAST_CATEGORY = 18
+    constant integer HeroPick_MAX_TRANSMUTES = 1
+    constant integer HeroPick_MAX_CARRIES = 1
+    constant integer HeroPick_MAX_SUPPORTS = 1
+    constant integer HeroPick_KIND_NONE = 0
+    constant integer HeroPick_KIND_TRANSMUTE = 1
+    constant integer HeroPick_KIND_CARRY = 2
+    constant integer HeroPick_KIND_SUPPORT = 3
+    constant integer HeroPick_POOL_SPAN = 256
+    constant integer HeroPick_FOOD_CAP = 10
+    unit array Tavern_HeroShop
+    unit array Tavern_CarryShop
+    real array Tavern_X
+    real array Tavern_Y
+    unit array Tavern_Wisp
+    fogmodifier array Tavern_Vision
+    integer array Tavern_PendingHero
+    boolean array Tavern_Pending
+    dialog array Tavern_AllyDialog
+    button array Tavern_AllyButton
+    integer array Tavern_AllySlot
+    unit Tavern_LastBuyer = null
+    boolean Tavern_Started = false
+    timer Tavern_SaleTimer = CreateTimer()
+    quest array PickRecord_Quest
+    constant integer Tavern_HERO_TAVERN = 'nTDP'
+    constant integer Tavern_CARRY_TAVERN = 'nTDC'
+    constant integer Tavern_ALL_PICK_TAVERN = 'n01A'
+    constant integer Tavern_RANDOM_HERO = 'hTRZ'
+    constant integer Tavern_WISP = 'eTWP'
+    constant integer Tavern_ALL_PICK_FIRST = 13
+    constant integer Tavern_ALL_PICK_LAST = 21
+    constant real Tavern_CARRY_APART = 192.
+    constant real Tavern_WISP_APART = 40.
+    constant real Tavern_PLAYER_FRONT = 320.
+    integer T66_ViewCount = 0
+    fogmodifier array T66_Views
 endglobals
 
 
@@ -12233,7 +12285,9 @@ function CreateNeutralPassive takes nothing returns nothing
     set u=BlzCreateUnitWithSkin(p, 'H04U', - 642.5, - 988.0, 180.786, 'H04U')
     set u=BlzCreateUnitWithSkin(p, 'O00X', - 558.3, - 1692.9, 269.332, 'O00X')
     call SetHeroLevel(u, 18, false)
-    set u=BlzCreateUnitWithSkin(p, 'H043', - 318.5, - 1694.8, 267.746, 'H043')
+    if FF_CFG_HEROES_GUARDIAN then
+        set u=BlzCreateUnitWithSkin(p, 'H043', - 318.5, - 1694.8, 267.746, 'H043')
+    endif
     set u=BlzCreateUnitWithSkin(p, 'O00T', - 341.2, - 1269.1, 261.869, 'O00T')
     set u=BlzCreateUnitWithSkin(p, 'H03U', - 440.9, - 1688.6, 257.578, 'H03U')
     set u=BlzCreateUnitWithSkin(p, 'H048', - 668.5, - 1693.5, 258.262, 'H048')
@@ -13880,7 +13934,7 @@ function Trig_init_Actions takes nothing returns nothing
         exitwhen udg_X > 12
         if ( Trig_init_Func031Func001C() ) then
             call SetPlayerMaxHeroesAllowed(2, ConvertedPlayer(udg_X))
-            call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_RESOURCE_FOOD_CAP, 5)
+            call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_RESOURCE_FOOD_CAP, HeroPick_FOOD_CAP)
             call SetPlayerFlagBJ(PLAYER_STATE_GIVES_BOUNTY, true, ConvertedPlayer(udg_X))
             call ForceAddPlayerSimple(ConvertedPlayer(udg_X), udg_Active_PlayGroup)
             set udg_orig_player_name[udg_X]=GetPlayerName(ConvertedPlayer(udg_X))
@@ -14662,7 +14716,7 @@ set udg_hero_move_base[1]=310
 set udg_hero_turnrate[1]=0.6
 
 //Archmage
-set udg_hero_category[2]=11
+set udg_hero_category[2]=16
 set udg_hero_STR_base[2]=17
 set udg_hero_STR_inc[2]=1.7
 set udg_hero_AGI_base[2]=17
@@ -14673,7 +14727,7 @@ set udg_hero_move_base[2]=320
 set udg_hero_turnrate[2]=0.6
 
 //Mountain King
-set udg_hero_category[3]=10
+set udg_hero_category[3]=15
 set udg_hero_STR_base[3]=22
 set udg_hero_STR_inc[3]=2.7
 set udg_hero_AGI_base[3]=18
@@ -14684,7 +14738,7 @@ set udg_hero_move_base[3]=320
 set udg_hero_turnrate[3]=0.6
 
 //Blood Mage
-set udg_hero_category[4]=11
+set udg_hero_category[4]=16
 set udg_hero_STR_base[4]=18
 set udg_hero_STR_inc[4]=2.1
 set udg_hero_AGI_base[4]=18
@@ -14695,7 +14749,7 @@ set udg_hero_move_base[4]=320
 set udg_hero_turnrate[4]=0.6
 
 //Blademaster 
-set udg_hero_category[5]=5
+set udg_hero_category[5]=6
 set udg_hero_STR_base[5]=18
 set udg_hero_STR_inc[5]=2
 set udg_hero_AGI_base[5]=22
@@ -14706,7 +14760,7 @@ set udg_hero_move_base[5]=320
 set udg_hero_turnrate[5]=0.7
 
 //Far Seer
-set udg_hero_category[6]=10
+set udg_hero_category[6]=14
 set udg_hero_STR_base[6]=18
 set udg_hero_STR_inc[6]=1.8
 set udg_hero_AGI_base[6]=18
@@ -14717,7 +14771,7 @@ set udg_hero_move_base[6]=320
 set udg_hero_turnrate[6]=0.6
 
 //Tauren Chieftain
-set udg_hero_category[7]=9
+set udg_hero_category[7]=13
 set udg_hero_STR_base[7]=22
 set udg_hero_STR_inc[7]=2.6
 set udg_hero_AGI_base[7]=18
@@ -14728,7 +14782,7 @@ set udg_hero_move_base[7]=310
 set udg_hero_turnrate[7]=0.6
 
 //Shadow Hunter
-set udg_hero_category[8]=4
+set udg_hero_category[8]=5
 set udg_hero_STR_base[8]=17
 set udg_hero_STR_inc[8]=1.9
 set udg_hero_AGI_base[8]=20
@@ -14750,7 +14804,7 @@ set udg_hero_move_base[9]=320
 set udg_hero_turnrate[9]=0.6
 
 //Lich King
-set udg_hero_category[10]=9
+set udg_hero_category[10]=12
 set udg_hero_STR_base[10]=17
 set udg_hero_STR_inc[10]=1.7
 set udg_hero_AGI_base[10]=17
@@ -14761,7 +14815,7 @@ set udg_hero_move_base[10]=310
 set udg_hero_turnrate[10]=0.6
 
 //Dread Lord
-set udg_hero_category[11]=9
+set udg_hero_category[11]=12
 set udg_hero_STR_base[11]=19
 set udg_hero_STR_inc[11]=2.4
 set udg_hero_AGI_base[11]=17
@@ -14772,7 +14826,7 @@ set udg_hero_move_base[11]=320
 set udg_hero_turnrate[11]=0.6
 
 //Crypt Lord
-set udg_hero_category[12]=9
+set udg_hero_category[12]=12
 set udg_hero_STR_base[12]=21
 set udg_hero_STR_inc[12]=2.5
 set udg_hero_AGI_base[12]=16
@@ -14783,7 +14837,7 @@ set udg_hero_move_base[12]=320
 set udg_hero_turnrate[12]=0.6
 
 //Keeper of the Groove
-set udg_hero_category[13]=3
+set udg_hero_category[13]=4
 set udg_hero_STR_base[13]=17
 set udg_hero_STR_inc[13]=1.8
 set udg_hero_AGI_base[13]=18
@@ -14805,7 +14859,7 @@ set udg_hero_move_base[14]=320
 set udg_hero_turnrate[14]=0.6
 
 //Demon Hunter
-set udg_hero_category[15]=6
+set udg_hero_category[15]=9
 set udg_hero_STR_base[15]=19
 set udg_hero_STR_inc[15]=1.9
 set udg_hero_AGI_base[15]=21
@@ -14816,7 +14870,7 @@ set udg_hero_move_base[15]=320
 set udg_hero_turnrate[15]=0.7
 
 //Warden
-set udg_hero_category[16]=9
+set udg_hero_category[16]=14
 set udg_hero_STR_base[16]=18
 set udg_hero_STR_inc[16]=1.8
 set udg_hero_AGI_base[16]=18
@@ -14827,7 +14881,7 @@ set udg_hero_move_base[16]=320
 set udg_hero_turnrate[16]=0.6
 
 //Brewmaster
-set udg_hero_category[17]=10
+set udg_hero_category[17]=14
 set udg_hero_STR_base[17]=22
 set udg_hero_STR_inc[17]=2.5
 set udg_hero_AGI_base[17]=18
@@ -14838,7 +14892,7 @@ set udg_hero_move_base[17]=320
 set udg_hero_turnrate[17]=0.6
 
 //Falcon
-set udg_hero_category[18]=8
+set udg_hero_category[18]=11
 set udg_hero_STR_base[18]=18
 set udg_hero_STR_inc[18]=2.2
 set udg_hero_AGI_base[18]=18
@@ -14849,7 +14903,7 @@ set udg_hero_move_base[18]=320
 set udg_hero_turnrate[18]=0.6
 
 //Dino Din
-set udg_hero_category[19]=1
+set udg_hero_category[19]=3
 set udg_hero_STR_base[19]=18
 set udg_hero_STR_inc[19]=2
 set udg_hero_AGI_base[19]=20
@@ -14860,7 +14914,7 @@ set udg_hero_move_base[19]=320
 set udg_hero_turnrate[19]=0.6
 
 //Heavenly Death Healer
-set udg_hero_category[20]=4
+set udg_hero_category[20]=5
 set udg_hero_STR_base[20]=17
 set udg_hero_STR_inc[20]=1.8
 set udg_hero_AGI_base[20]=16
@@ -14871,7 +14925,7 @@ set udg_hero_move_base[20]=320
 set udg_hero_turnrate[20]=0.6
 
 //Alchemist
-set udg_hero_category[21]=8
+set udg_hero_category[21]=11
 set udg_hero_STR_base[21]=18
 set udg_hero_STR_inc[21]=2.2
 set udg_hero_AGI_base[21]=17
@@ -14882,7 +14936,7 @@ set udg_hero_move_base[21]=310
 set udg_hero_turnrate[21]=0.6
 
 //Pit Lord
-set udg_hero_category[22]=11
+set udg_hero_category[22]=16
 set udg_hero_STR_base[22]=22
 set udg_hero_STR_inc[22]=2.6
 set udg_hero_AGI_base[22]=20
@@ -14893,7 +14947,7 @@ set udg_hero_move_base[22]=320
 set udg_hero_turnrate[22]=0.6
 
 //The Craziest Cat
-set udg_hero_category[23]=11
+set udg_hero_category[23]=18
 set udg_hero_STR_base[23]=17
 set udg_hero_STR_inc[23]=1.8
 set udg_hero_AGI_base[23]=17
@@ -14904,7 +14958,7 @@ set udg_hero_move_base[23]=310
 set udg_hero_turnrate[23]=0.6
 
 //Edge
-set udg_hero_category[24]=9
+set udg_hero_category[24]=13
 set udg_hero_STR_base[24]=17
 set udg_hero_STR_inc[24]=1.6
 set udg_hero_AGI_base[24]=16
@@ -14915,7 +14969,7 @@ set udg_hero_move_base[24]=320
 set udg_hero_turnrate[24]=0.6
 
 //Monkey King
-set udg_hero_category[25]=6
+set udg_hero_category[25]=8
 set udg_hero_STR_base[25]=19
 set udg_hero_STR_inc[25]=2
 set udg_hero_AGI_base[25]=17
@@ -14926,7 +14980,7 @@ set udg_hero_move_base[25]=310
 set udg_hero_turnrate[25]=0.6
 
 //Avalanche
-set udg_hero_category[26]=11
+set udg_hero_category[26]=17
 set udg_hero_STR_base[26]=21
 set udg_hero_STR_inc[26]=2.6
 set udg_hero_AGI_base[26]=18
@@ -14937,7 +14991,7 @@ set udg_hero_move_base[26]=320
 set udg_hero_turnrate[26]=0.6
 
 //Jaood
-set udg_hero_category[27]=5
+set udg_hero_category[27]=6
 set udg_hero_STR_base[27]=20
 set udg_hero_STR_inc[27]=1.8
 set udg_hero_AGI_base[27]=21
@@ -14948,7 +15002,7 @@ set udg_hero_move_base[27]=320
 set udg_hero_turnrate[27]=0.6
 
 //Fox
-set udg_hero_category[28]=11
+set udg_hero_category[28]=18
 set udg_hero_STR_base[28]=21
 set udg_hero_STR_inc[28]=2.5
 set udg_hero_AGI_base[28]=18
@@ -14959,7 +15013,7 @@ set udg_hero_move_base[28]=320
 set udg_hero_turnrate[28]=0.6
 
 //HatoUP
-set udg_hero_category[29]=1
+set udg_hero_category[29]=3
 set udg_hero_STR_base[29]=18
 set udg_hero_STR_inc[29]=1.9
 set udg_hero_AGI_base[29]=20
@@ -14970,7 +15024,7 @@ set udg_hero_move_base[29]=310
 set udg_hero_turnrate[29]=0.6
 
 //Shadow
-set udg_hero_category[30]=5
+set udg_hero_category[30]=6
 set udg_hero_STR_base[30]=17
 set udg_hero_STR_inc[30]=1.8
 set udg_hero_AGI_base[30]=19
@@ -14992,7 +15046,7 @@ set udg_hero_move_base[31]=310
 set udg_hero_turnrate[31]=0.6
 
 //Tinker
-set udg_hero_category[32]=10
+set udg_hero_category[32]=12
 set udg_hero_STR_base[32]=21
 set udg_hero_STR_inc[32]=2
 set udg_hero_AGI_base[32]=17
@@ -15003,7 +15057,7 @@ set udg_hero_move_base[32]=320
 set udg_hero_turnrate[32]=0.6
 
 //Shadow Shifter
-set udg_hero_category[33]=11
+set udg_hero_category[33]=16
 set udg_hero_STR_base[33]=21
 set udg_hero_STR_inc[33]=2.1
 set udg_hero_AGI_base[33]=22
@@ -15014,7 +15068,7 @@ set udg_hero_move_base[33]=320
 set udg_hero_turnrate[33]=0.6
 
 //Firelord
-set udg_hero_category[34]=7
+set udg_hero_category[34]=10
 set udg_hero_STR_base[34]=19
 set udg_hero_STR_inc[34]=1.9
 set udg_hero_AGI_base[34]=21
@@ -15036,7 +15090,7 @@ set udg_hero_move_base[35]=320
 set udg_hero_turnrate[35]=0.6
 
 //Angel of Doom
-set udg_hero_category[36]=2
+set udg_hero_category[36]=3
 set udg_hero_STR_base[36]=20
 set udg_hero_STR_inc[36]=2.5
 set udg_hero_AGI_base[36]=20
@@ -15058,7 +15112,7 @@ set udg_hero_move_base[37]=320
 set udg_hero_turnrate[37]=0.6
 
 //Sea Witch
-set udg_hero_category[38]=10
+set udg_hero_category[38]=14
 set udg_hero_STR_base[38]=17
 set udg_hero_STR_inc[38]=1.7
 set udg_hero_AGI_base[38]=20
@@ -15069,7 +15123,7 @@ set udg_hero_move_base[38]=320
 set udg_hero_turnrate[38]=0.6
 
 //Elemental Spirit
-set udg_hero_category[39]=11
+set udg_hero_category[39]=15
 set udg_hero_STR_base[39]=21
 set udg_hero_STR_inc[39]=2
 set udg_hero_AGI_base[39]=20
@@ -15080,7 +15134,7 @@ set udg_hero_move_base[39]=320
 set udg_hero_turnrate[39]=0.6
 
 //Dark Ranger
-set udg_hero_category[40]=2
+set udg_hero_category[40]=3
 set udg_hero_STR_base[40]=18
 set udg_hero_STR_inc[40]=1.8
 set udg_hero_AGI_base[40]=22
@@ -15091,7 +15145,7 @@ set udg_hero_move_base[40]=330
 set udg_hero_turnrate[40]=0.6
 
 //Beastmaster
-set udg_hero_category[41]=7
+set udg_hero_category[41]=10
 set udg_hero_STR_base[41]=20
 set udg_hero_STR_inc[41]=2.4
 set udg_hero_AGI_base[41]=15
@@ -15102,7 +15156,7 @@ set udg_hero_move_base[41]=320
 set udg_hero_turnrate[41]=0.6
 
 //Cattle Bruiser
-set udg_hero_category[42]=5
+set udg_hero_category[42]=6
 set udg_hero_STR_base[42]=18
 set udg_hero_STR_inc[42]=2.3
 set udg_hero_AGI_base[42]=16
@@ -15135,7 +15189,7 @@ set udg_hero_move_base[44]=320
 set udg_hero_turnrate[44]=0.6
 
 //Warrior Mage
-set udg_hero_category[45]=10
+set udg_hero_category[45]=13
 set udg_hero_STR_base[45]=18
 set udg_hero_STR_inc[45]=2.2
 set udg_hero_AGI_base[45]=17
@@ -15146,7 +15200,7 @@ set udg_hero_move_base[45]=320
 set udg_hero_turnrate[45]=0.6
 
 //Jaina
-set udg_hero_category[46]=10
+set udg_hero_category[46]=17
 set udg_hero_STR_base[46]=17
 set udg_hero_STR_inc[46]=1.7
 set udg_hero_AGI_base[46]=17
@@ -15157,7 +15211,7 @@ set udg_hero_move_base[46]=320
 set udg_hero_turnrate[46]=0.6
 
 //Hydralisk
-set udg_hero_category[47]=9
+set udg_hero_category[47]=12
 set udg_hero_STR_base[47]=17
 set udg_hero_STR_inc[47]=1.9
 set udg_hero_AGI_base[47]=18
@@ -15168,7 +15222,7 @@ set udg_hero_move_base[47]=320
 set udg_hero_turnrate[47]=0.6
 
 //Mad Wizard
-set udg_hero_category[48]=4
+set udg_hero_category[48]=5
 set udg_hero_STR_base[48]=18
 set udg_hero_STR_inc[48]=1.8
 set udg_hero_AGI_base[48]=15
@@ -15179,7 +15233,7 @@ set udg_hero_move_base[48]=320
 set udg_hero_turnrate[48]=0.6
 
 //Myrmidon Warrior
-set udg_hero_category[49]=9
+set udg_hero_category[49]=17
 set udg_hero_STR_base[49]=19
 set udg_hero_STR_inc[49]=2.5
 set udg_hero_AGI_base[49]=16
@@ -15190,7 +15244,7 @@ set udg_hero_move_base[49]=320
 set udg_hero_turnrate[49]=0.6
 
 //Thrall
-set udg_hero_category[50]=3
+set udg_hero_category[50]=4
 set udg_hero_STR_base[50]=18
 set udg_hero_STR_inc[50]=2.5
 set udg_hero_AGI_base[50]=17
@@ -15212,7 +15266,7 @@ set udg_hero_move_base[51]=320
 set udg_hero_turnrate[51]=0.6
 
 //Pander Prospero
-set udg_hero_category[52]=8
+set udg_hero_category[52]=11
 set udg_hero_STR_base[52]=17
 set udg_hero_STR_inc[52]=1.7
 set udg_hero_AGI_base[52]=17
@@ -15223,7 +15277,7 @@ set udg_hero_move_base[52]=310
 set udg_hero_turnrate[52]=0.6
 
 //Expohate
-set udg_hero_category[53]=7
+set udg_hero_category[53]=9
 set udg_hero_STR_base[53]=20
 set udg_hero_STR_inc[53]=2.3
 set udg_hero_AGI_base[53]=16
@@ -15234,7 +15288,7 @@ set udg_hero_move_base[53]=330
 set udg_hero_turnrate[53]=0.6
 
 //W-a-r-l-o-c-k
-set udg_hero_category[54]=10
+set udg_hero_category[54]=13
 set udg_hero_STR_base[54]=18
 set udg_hero_STR_inc[54]=1.9
 set udg_hero_AGI_base[54]=17
@@ -15245,7 +15299,7 @@ set udg_hero_move_base[54]=320
 set udg_hero_turnrate[54]=0.6
 
 //Pirate
-set udg_hero_category[55]=8
+set udg_hero_category[55]=11
 set udg_hero_STR_base[55]=17
 set udg_hero_STR_inc[55]=1.7
 set udg_hero_AGI_base[55]=17
@@ -15256,7 +15310,7 @@ set udg_hero_move_base[55]=310
 set udg_hero_turnrate[55]=0.6
 
 //Tactician
-set udg_hero_category[56]=4
+set udg_hero_category[56]=5
 set udg_hero_STR_base[56]=17
 set udg_hero_STR_inc[56]=1.8
 set udg_hero_AGI_base[56]=16
@@ -15267,7 +15321,7 @@ set udg_hero_move_base[56]=320
 set udg_hero_turnrate[56]=0.6
 
 //YETI
-set udg_hero_category[57]=11
+set udg_hero_category[57]=18
 set udg_hero_STR_base[57]=22
 set udg_hero_STR_inc[57]=2.3
 set udg_hero_AGI_base[57]=19
@@ -15278,7 +15332,7 @@ set udg_hero_move_base[57]=320
 set udg_hero_turnrate[57]=0.6
 
 //Soviet Sniper
-set udg_hero_category[58]=6
+set udg_hero_category[58]=8
 set udg_hero_STR_base[58]=16
 set udg_hero_STR_inc[58]=1.7
 set udg_hero_AGI_base[58]=19
@@ -15289,7 +15343,7 @@ set udg_hero_move_base[58]=320
 set udg_hero_turnrate[58]=0.6
 
 //Lawyer
-set udg_hero_category[59]=7
+set udg_hero_category[59]=9
 set udg_hero_STR_base[59]=18
 set udg_hero_STR_inc[59]=2
 set udg_hero_AGI_base[59]=18
@@ -15300,7 +15354,7 @@ set udg_hero_move_base[59]=320
 set udg_hero_turnrate[59]=0.6
 
 //Reptile
-set udg_hero_category[60]=11
+set udg_hero_category[60]=18
 set udg_hero_STR_base[60]=18
 set udg_hero_STR_inc[60]=1.9
 set udg_hero_AGI_base[60]=20
@@ -15311,7 +15365,7 @@ set udg_hero_move_base[60]=330
 set udg_hero_turnrate[60]=0.6
 
 //Footgirl
-set udg_hero_category[61]=9
+set udg_hero_category[61]=15
 set udg_hero_STR_base[61]=19
 set udg_hero_STR_inc[61]=2.1
 set udg_hero_AGI_base[61]=18
@@ -15322,7 +15376,7 @@ set udg_hero_move_base[61]=320
 set udg_hero_turnrate[61]=0.6
 
 //Ship's Doctor
-set udg_hero_category[62]=2
+set udg_hero_category[62]=3
 set udg_hero_STR_base[62]=19
 set udg_hero_STR_inc[62]=2.1
 set udg_hero_AGI_base[62]=15
@@ -15333,7 +15387,7 @@ set udg_hero_move_base[62]=320
 set udg_hero_turnrate[62]=0.6
 
 //Architect
-set udg_hero_category[63]=7
+set udg_hero_category[63]=9
 set udg_hero_STR_base[63]=19
 set udg_hero_STR_inc[63]=2
 set udg_hero_AGI_base[63]=18
@@ -15344,7 +15398,7 @@ set udg_hero_move_base[63]=320
 set udg_hero_turnrate[63]=0.6
 
 //Wheelchair Warlock
-set udg_hero_category[64]=5
+set udg_hero_category[64]=7
 set udg_hero_STR_base[64]=17
 set udg_hero_STR_inc[64]=2
 set udg_hero_AGI_base[64]=17
@@ -15355,7 +15409,7 @@ set udg_hero_move_base[64]=320
 set udg_hero_turnrate[64]=0.6
 
 //Dragon Tamer
-set udg_hero_category[65]=11
+set udg_hero_category[65]=17
 set udg_hero_STR_base[65]=18
 set udg_hero_STR_inc[65]=2
 set udg_hero_AGI_base[65]=18
@@ -15377,7 +15431,7 @@ set udg_hero_move_base[66]=320
 set udg_hero_turnrate[66]=0.6
 
 //Wooj
-set udg_hero_category[67]=5
+set udg_hero_category[67]=7
 set udg_hero_STR_base[67]=19
 set udg_hero_STR_inc[67]=1.8
 set udg_hero_AGI_base[67]=17
@@ -15388,7 +15442,7 @@ set udg_hero_move_base[67]=310
 set udg_hero_turnrate[67]=0.6
 
 //Dark Necromancer
-set udg_hero_category[68]=7
+set udg_hero_category[68]=10
 set udg_hero_STR_base[68]=18
 set udg_hero_STR_inc[68]=2.1
 set udg_hero_AGI_base[68]=17
@@ -15421,7 +15475,7 @@ set udg_hero_move_base[70]=320
 set udg_hero_turnrate[70]=0.6
 
 //Shere-Khan
-set udg_hero_category[71]=11
+set udg_hero_category[71]=18
 set udg_hero_STR_base[71]=19
 set udg_hero_STR_inc[71]=1.8
 set udg_hero_AGI_base[71]=20
@@ -15432,18 +15486,18 @@ set udg_hero_move_base[71]=320
 set udg_hero_turnrate[71]=0.6
 
 //Guardian
-set udg_hero_category[72]=0
-set udg_hero_STR_base[72]=18
-set udg_hero_STR_inc[72]=2
-set udg_hero_AGI_base[72]=18
-set udg_hero_AGI_inc[72]=1.5
-set udg_hero_INT_base[72]=21
-set udg_hero_INT_inc[72]=2.5
-set udg_hero_move_base[72]=320
-set udg_hero_turnrate[72]=0.6
+set udg_hero_category[91]=15
+set udg_hero_STR_base[91]=18
+set udg_hero_STR_inc[91]=2
+set udg_hero_AGI_base[91]=18
+set udg_hero_AGI_inc[91]=1.5
+set udg_hero_INT_base[91]=21
+set udg_hero_INT_inc[91]=2.5
+set udg_hero_move_base[91]=320
+set udg_hero_turnrate[91]=0.6
 
 //Archangel
-set udg_hero_category[73]=10
+set udg_hero_category[73]=15
 set udg_hero_STR_base[73]=19
 set udg_hero_STR_inc[73]=2.2
 set udg_hero_AGI_base[73]=17
@@ -15454,7 +15508,7 @@ set udg_hero_move_base[73]=320
 set udg_hero_turnrate[73]=0.6
 
 //Thor
-set udg_hero_category[74]=5
+set udg_hero_category[74]=7
 set udg_hero_STR_base[74]=21
 set udg_hero_STR_inc[74]=2.5
 set udg_hero_AGI_base[74]=17
@@ -15465,7 +15519,7 @@ set udg_hero_move_base[74]=320
 set udg_hero_turnrate[74]=0.6
 
 //Dark Sorceress
-set udg_hero_category[75]=4
+set udg_hero_category[75]=5
 set udg_hero_STR_base[75]=17
 set udg_hero_STR_inc[75]=1.8
 set udg_hero_AGI_base[75]=16
@@ -15476,7 +15530,7 @@ set udg_hero_move_base[75]=320
 set udg_hero_turnrate[75]=0.6
 
 //Drunken Templar
-set udg_hero_category[76]=4
+set udg_hero_category[76]=5
 set udg_hero_STR_base[76]=19
 set udg_hero_STR_inc[76]=1.9
 set udg_hero_AGI_base[76]=17
@@ -15487,7 +15541,7 @@ set udg_hero_move_base[76]=320
 set udg_hero_turnrate[76]=0.6
 
 //Akama
-set udg_hero_category[77]=5
+set udg_hero_category[77]=7
 set udg_hero_STR_base[77]=20
 set udg_hero_STR_inc[77]=2.2
 set udg_hero_AGI_base[77]=20
@@ -15498,7 +15552,7 @@ set udg_hero_move_base[77]=320
 set udg_hero_turnrate[77]=0.6
 
 //Corruptor
-set udg_hero_category[78]=8
+set udg_hero_category[78]=11
 set udg_hero_STR_base[78]=18
 set udg_hero_STR_inc[78]=2
 set udg_hero_AGI_base[78]=18
@@ -15509,7 +15563,7 @@ set udg_hero_move_base[78]=310
 set udg_hero_turnrate[78]=0.6
 
 //The Guard
-set udg_hero_category[79]=3
+set udg_hero_category[79]=4
 set udg_hero_STR_base[79]=20
 set udg_hero_STR_inc[79]=2.4
 set udg_hero_AGI_base[79]=17
@@ -15520,7 +15574,7 @@ set udg_hero_move_base[79]=320
 set udg_hero_turnrate[79]=0.6
 
 //Zeus
-set udg_hero_category[80]=9
+set udg_hero_category[80]=13
 set udg_hero_STR_base[80]=17
 set udg_hero_STR_inc[80]=1.8
 set udg_hero_AGI_base[80]=16
@@ -15531,7 +15585,7 @@ set udg_hero_move_base[80]=320
 set udg_hero_turnrate[80]=0.6
 
 //Reaper
-set udg_hero_category[81]=10
+set udg_hero_category[81]=14
 set udg_hero_STR_base[81]=17
 set udg_hero_STR_inc[81]=2
 set udg_hero_AGI_base[81]=17
@@ -15542,7 +15596,7 @@ set udg_hero_move_base[81]=320
 set udg_hero_turnrate[81]=0.6
 
 //Troll
-set udg_hero_category[82]=3
+set udg_hero_category[82]=4
 set udg_hero_STR_base[82]=17
 set udg_hero_STR_inc[82]=2
 set udg_hero_AGI_base[82]=19
@@ -15553,7 +15607,7 @@ set udg_hero_move_base[82]=320
 set udg_hero_turnrate[82]=0.6
 
 //Ratling Gunner
-set udg_hero_category[83]=6
+set udg_hero_category[83]=8
 set udg_hero_STR_base[83]=17
 set udg_hero_STR_inc[83]=1.8
 set udg_hero_AGI_base[83]=21
@@ -15564,7 +15618,7 @@ set udg_hero_move_base[83]=320
 set udg_hero_turnrate[83]=0.6
 
 //Shredder
-set udg_hero_category[84]=7
+set udg_hero_category[84]=10
 set udg_hero_STR_base[84]=18
 set udg_hero_STR_inc[84]=2.2
 set udg_hero_AGI_base[84]=18
@@ -15575,7 +15629,7 @@ set udg_hero_move_base[84]=320
 set udg_hero_turnrate[84]=0.6
 
 //Medivh
-set udg_hero_category[85]=4
+set udg_hero_category[85]=5
 set udg_hero_STR_base[85]=16
 set udg_hero_STR_inc[85]=1.9
 set udg_hero_AGI_base[85]=17
@@ -15586,7 +15640,7 @@ set udg_hero_move_base[85]=320
 set udg_hero_turnrate[85]=0.6
 
 //Deadeye
-set udg_hero_category[86]=6
+set udg_hero_category[86]=8
 set udg_hero_STR_base[86]=17
 set udg_hero_STR_inc[86]=1.9
 set udg_hero_AGI_base[86]=21
@@ -15597,7 +15651,7 @@ set udg_hero_move_base[86]=320
 set udg_hero_turnrate[86]=0.6
 
 //Queen
-set udg_hero_category[87]=2
+set udg_hero_category[87]=3
 set udg_hero_STR_base[87]=18
 set udg_hero_STR_inc[87]=1.8
 set udg_hero_AGI_base[87]=20
@@ -15608,7 +15662,7 @@ set udg_hero_move_base[87]=310
 set udg_hero_turnrate[87]=0.6
 
 //Witch Doctor
-set udg_hero_category[88]=8
+set udg_hero_category[88]=11
 set udg_hero_STR_base[88]=18
 set udg_hero_STR_inc[88]=2
 set udg_hero_AGI_base[88]=16
@@ -15619,7 +15673,7 @@ set udg_hero_move_base[88]=310
 set udg_hero_turnrate[88]=0.6
 
 //Chieftan's Companion
-set udg_hero_category[89]=3
+set udg_hero_category[89]=4
 set udg_hero_STR_base[89]=17
 set udg_hero_STR_inc[89]=2
 set udg_hero_AGI_base[89]=20
@@ -15630,7 +15684,7 @@ set udg_hero_move_base[89]=310
 set udg_hero_turnrate[89]=0.6
 
 //Sea Giant
-set udg_hero_category[90]=6
+set udg_hero_category[90]=8
 set udg_hero_STR_base[90]=18
 set udg_hero_STR_inc[90]=2.5
 set udg_hero_AGI_base[90]=17
@@ -15641,17 +15695,57 @@ set udg_hero_move_base[90]=310
 set udg_hero_turnrate[90]=0.6
 
 //Sylvanus
-set udg_hero_category[91]=2
-set udg_hero_STR_base[91]=17
-set udg_hero_STR_inc[91]=1.8
-set udg_hero_AGI_base[91]=20
-set udg_hero_AGI_inc[91]=2.2
-set udg_hero_INT_base[91]=17
-set udg_hero_INT_inc[91]=1.9
-set udg_hero_move_base[91]=320
-set udg_hero_turnrate[91]=0.6
+set udg_hero_category[72]=2
+set udg_hero_STR_base[72]=17
+set udg_hero_STR_inc[72]=1.8
+set udg_hero_AGI_base[72]=20
+set udg_hero_AGI_inc[72]=2.2
+set udg_hero_INT_base[72]=17
+set udg_hero_INT_inc[72]=1.9
+set udg_hero_move_base[72]=320
+set udg_hero_turnrate[72]=0.6
 
 
+
+// Demon Knight: same SD category as Monkey King.
+set udg_hero_category[94]=0
+set udg_hero_STR_base[94]=24
+set udg_hero_STR_inc[94]=2.8
+set udg_hero_AGI_base[94]=udg_hero_AGI_base[66]
+set udg_hero_AGI_inc[94]=udg_hero_AGI_inc[66]
+set udg_hero_INT_base[94]=17
+set udg_hero_INT_inc[94]=1.8
+set udg_hero_move_base[94]=310
+set udg_hero_turnrate[94]=0.6
+
+// Classic Mundo: middle Carry category.
+set udg_hero_category[95]=15
+set udg_hero_STR_base[95]=20
+set udg_hero_STR_inc[95]=2.5
+set udg_hero_AGI_base[95]=udg_hero_AGI_base[66]
+set udg_hero_AGI_inc[95]=udg_hero_AGI_inc[66]
+set udg_hero_INT_base[95]=1
+set udg_hero_INT_inc[95]=0
+set udg_hero_move_base[95]=320
+set udg_hero_turnrate[95]=0.6
+    set udg_hero_category[94]=16
+    set udg_hero_STR_base[94]=18
+    set udg_hero_STR_inc[94]=1.8
+    set udg_hero_AGI_base[94]=udg_hero_AGI_base[68]
+    set udg_hero_AGI_inc[94]=udg_hero_AGI_inc[68]
+    set udg_hero_INT_base[94]=19
+    set udg_hero_INT_inc[94]=1.9
+    set udg_hero_move_base[94]=330
+    set udg_hero_turnrate[94]=0.6
+    set udg_hero_category[97]=6
+    set udg_hero_STR_base[97]=15
+    set udg_hero_STR_inc[97]=1.5
+    set udg_hero_AGI_base[97]=udg_hero_AGI_base[70]
+    set udg_hero_AGI_inc[97]=udg_hero_AGI_inc[70]
+    set udg_hero_INT_base[97]=20
+    set udg_hero_INT_inc[97]=3.0
+    set udg_hero_move_base[97]=270
+    set udg_hero_turnrate[97]=0.6
 call DestroyTrigger(GetTriggeringTrigger())
 
 endfunction
@@ -16141,6 +16235,39 @@ endfunction
 //
 // Give red 30s to choose pub/priv and if that choice isn't made it defaults to PUB -> SD
 //===========================================================================
+function MF_InitHeroPolicy takes nothing returns nothing
+    local integer i = 0
+    loop
+        exitwhen i >= 12
+        call SetPlayerTechMaxAllowed(Player(i), 'H00K', 0)
+        call SetPlayerTechMaxAllowed(Player(i), 'H00U', 0)
+        call SetPlayerTechMaxAllowed(Player(i), 'H02W', 0)
+        call SetPlayerTechMaxAllowed(Player(i), 'HDk1', 0)
+        call SetPlayerTechMaxAllowed(Player(i), 'N03J', 0)
+        call SetPlayerTechMaxAllowed(Player(i), 'O00G', 0)
+        call SetPlayerTechMaxAllowed(Player(i), 'U00F', 0)
+        call SetPlayerTechMaxAllowed(Player(i), 'test', 0)
+        set i = i + 1
+    endloop
+endfunction
+
+function MF_HeroDisabled takes integer id returns boolean
+    if id == 'HMu1' or id == 'HVg1' or id == 'HTf1' or id == 'HOr1' or id == 'HGr1' or (id == 'H043' and not FF_CFG_HEROES_GUARDIAN) then
+        return true
+    endif
+    return id == 'E000' or id == 'E001' or id == 'E008' or id == 'E009' or id == 'E00J' or id == 'E00K' or id == 'E00L' or id == 'E01G' or id == 'Edmm' or id == 'H00E' or id == 'H00K' or id == 'H00U' or id == 'H01Q' or id == 'H02W' or id == 'H05E' or id == 'H05N' or id == 'HDk1' or id == 'Hpal' or id == 'N017' or id == 'N018' or id == 'N01G' or id == 'N01H' or id == 'N01I' or id == 'N03J' or id == 'Naka' or id == 'Nal2' or id == 'Nal3' or id == 'Nalc' or id == 'Nalm' or id == 'Nbrn' or id == 'Nfir' or id == 'Nngs' or id == 'Npbm' or id == 'Nswt' or id == 'O00G' or id == 'U00F' or id == 'hSHC' or id == 'test'
+endfunction
+
+function MF_StockUnit takes unit shop, integer id, integer current, integer maximum returns nothing
+    if not MF_HeroDisabled(id) then
+        call AddUnitToStock(shop, id, current, maximum)
+    endif
+endfunction
+
+function MF_StockUnitBJ takes integer id, unit shop, integer current, integer maximum returns nothing
+    call MF_StockUnit(shop, id, current, maximum)
+endfunction
+
 function PBI_Active takes nothing returns boolean
     return FFPool_PubClosed() or FFR4NoPool
 endfunction
@@ -18987,6 +19114,8 @@ function Trig_Start_game_Actions takes nothing returns nothing
     call DestroyGroup(udg_temp_unitgroup)
     call DestroyTrigger(GetTriggeringTrigger())
     call FFR4_LockPooling()
+    call MF_InitHeroPolicy()
+    call ExecuteFunc("Tavern_Start")
 endfunction
 
 //===========================================================================
@@ -19129,6 +19258,1280 @@ function Trig_Start_SD_Func022C takes nothing returns boolean
     return true
 endfunction
 
+function HeroPick_RosterSize takes nothing returns integer
+    return udg_total_hero_count
+endfunction
+
+function HeroPick_RosterHero takes integer i returns integer
+    return udg_hero_type[i]
+endfunction
+
+function HeroPick_RosterIndex takes integer id returns integer
+    local integer i = 1
+    loop
+        exitwhen i > HeroPick_RosterSize()
+        if HeroPick_RosterHero(i) == id then
+            return i
+        endif
+        set i = i + 1
+    endloop
+    return 0
+endfunction
+
+function HeroPick_RosterCategory takes integer i returns integer
+    return udg_hero_category[i]
+endfunction
+
+function HeroPick_EntryInPlay takes integer i returns boolean
+    return HeroPick_RosterHero(i) != 0 and not MF_HeroDisabled(HeroPick_RosterHero(i)) and HeroPick_RosterCategory(i) > 0
+endfunction
+
+function HeroPick_Category takes integer id returns integer
+    local integer index = HeroPick_RosterIndex(id)
+    if index == 0 then
+        return 0
+    endif
+    return HeroPick_RosterCategory(index)
+endfunction
+
+function HeroPick_InPlay takes integer id returns boolean
+    local integer index = HeroPick_RosterIndex(id)
+    return id != 0 and index > 0 and HeroPick_EntryInPlay(index)
+endfunction
+
+function HeroPick_BountyFactor takes integer id returns real
+    if id == 'H00U' then
+        return 0.50
+    elseif id == 'H00T' then
+        return 1.50
+    elseif id == 'E00V' or id == 'N00O' then
+        return 1.10
+    elseif id == 'E00O' then
+        return 1.25
+    endif
+    return 1.00
+endfunction
+
+function HeroPick_KindOf takes integer id returns integer
+    local integer category = HeroPick_Category(id)
+    if category >= HeroPick_CARRY_FIRST_CATEGORY and category <= HeroPick_CARRY_LAST_CATEGORY then
+        return HeroPick_KIND_CARRY
+    elseif category == HeroPick_TRANSMUTE_CATEGORY then
+        return HeroPick_KIND_TRANSMUTE
+    elseif category == HeroPick_SUPPORT_CATEGORY then
+        return HeroPick_KIND_SUPPORT
+    endif
+    return HeroPick_KIND_NONE
+endfunction
+
+function HeroPick_IsCarry takes integer id returns boolean
+    return HeroPick_KindOf(id) == HeroPick_KIND_CARRY
+endfunction
+
+function HeroPick_KindLimit takes integer kind returns integer
+    if kind == HeroPick_KIND_CARRY then
+        return HeroPick_MAX_CARRIES
+    elseif kind == HeroPick_KIND_TRANSMUTE then
+        return HeroPick_MAX_TRANSMUTES
+    elseif kind == HeroPick_KIND_SUPPORT then
+        return HeroPick_MAX_SUPPORTS
+    endif
+    return HeroPick_RosterSize()
+endfunction
+
+function HeroPick_KindName takes integer kind returns string
+    if kind == HeroPick_KIND_CARRY then
+        return "Carry"
+    elseif kind == HeroPick_KIND_TRANSMUTE then
+        return "Transmute"
+    endif
+    return "Support"
+endfunction
+
+function HeroPick_TeamOf takes integer pn returns integer
+    if pn < 1 or pn > 12 or udg_teamnumber[pn] < 1 or udg_teamnumber[pn] > 4 then
+        return 0
+    endif
+    return udg_teamnumber[pn]
+endfunction
+
+function HeroPick_HeroOf takes integer pn returns integer
+    if udg_herO[pn] == null then
+        return 0
+    endif
+    return GetUnitTypeId(udg_herO[pn])
+endfunction
+
+function HeroPick_TeamKindCount takes integer team, integer kind returns integer
+    local integer pn = 1
+    local integer count = 0
+    loop
+        exitwhen pn > 12
+        if HeroPick_TeamOf(pn) == team and HeroPick_HeroOf(pn) != 0 and HeroPick_KindOf(HeroPick_HeroOf(pn)) == kind then
+            set count = count + 1
+        endif
+        set pn = pn + 1
+    endloop
+    return count
+endfunction
+
+function HeroPick_TeamHas takes integer team, integer id returns boolean
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if HeroPick_TeamOf(pn) == team and HeroPick_HeroOf(pn) == id then
+            return true
+        endif
+        set pn = pn + 1
+    endloop
+    return false
+endfunction
+
+function HeroPick_InUse takes integer id returns boolean
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if HeroPick_HeroOf(pn) == id then
+            return true
+        endif
+        set pn = pn + 1
+    endloop
+    return false
+endfunction
+
+function HeroPick_PoolRules takes nothing returns boolean
+    return udg_selected_mode == 3
+endfunction
+
+function HeroPick_PoolSlot takes integer team, integer id returns integer
+    local integer i = 1
+    loop
+        exitwhen i > HeroPick_PoolSize[team]
+        if HeroPick_Pool[team*HeroPick_POOL_SPAN + i] == id then
+            return i
+        endif
+        set i = i + 1
+    endloop
+    return 0
+endfunction
+
+function HeroPick_PoolHero takes integer team, integer i returns integer
+    return HeroPick_Pool[team*HeroPick_POOL_SPAN + i]
+endfunction
+
+function HeroPick_AddToPool takes integer team, integer id returns nothing
+    if team < 1 or team > 4 or id == 0 or HeroPick_PoolSize[team] >= HeroPick_POOL_SPAN - 1 or HeroPick_PoolSlot(team, id) > 0 then
+        return
+    endif
+    set HeroPick_PoolSize[team] = HeroPick_PoolSize[team] + 1
+    set HeroPick_Pool[team*HeroPick_POOL_SPAN + HeroPick_PoolSize[team]] = id
+endfunction
+
+function HeroPick_AddToEveryPool takes integer id returns nothing
+    local integer team = 1
+    loop
+        exitwhen team > 4
+        call HeroPick_AddToPool(team, id)
+        set team = team + 1
+    endloop
+endfunction
+
+function HeroPick_ShuffleDeck takes integer n returns nothing
+    local integer i = n
+    local integer j
+    local integer card
+    loop
+        exitwhen i < 2
+        set j = GetRandomInt(1, i)
+        set card = HeroPick_Deck[i]
+        set HeroPick_Deck[i] = HeroPick_Deck[j]
+        set HeroPick_Deck[j] = card
+        set i = i - 1
+    endloop
+endfunction
+
+function HeroPick_DealCategory takes integer category returns nothing
+    local integer array heroes
+    local integer count = 0
+    local integer i = 1
+    loop
+        exitwhen i > HeroPick_RosterSize()
+        if HeroPick_EntryInPlay(i) and HeroPick_RosterCategory(i) == category then
+            set count = count + 1
+            set HeroPick_Deck[count] = HeroPick_RosterHero(i)
+        endif
+        set i = i + 1
+    endloop
+    call HeroPick_ShuffleDeck(count)
+    set i = 1
+    loop
+        exitwhen i > count
+        set heroes[i] = HeroPick_Deck[i]
+        set i = i + 1
+    endloop
+    set i = 1
+    loop
+        exitwhen i > 4
+        set HeroPick_Deck[i] = i
+        set i = i + 1
+    endloop
+    call HeroPick_ShuffleDeck(4)
+    set i = 1
+    loop
+        exitwhen i > 4 or i > count
+        call HeroPick_AddToPool(HeroPick_Deck[i], heroes[i])
+        set i = i + 1
+    endloop
+endfunction
+
+function HeroPick_DealPools takes nothing returns nothing
+    local integer category = 1
+    loop
+        exitwhen category > HeroPick_CARRY_LAST_CATEGORY
+        call HeroPick_DealCategory(category)
+        set category = category + 1
+    endloop
+endfunction
+
+function HeroPick_HeroRefusal takes integer team, integer id returns string
+    local integer kind = HeroPick_KindOf(id)
+    if not HeroPick_InPlay(id) then
+        return "this hero is not in play in this game."
+    elseif HeroPick_PoolRules() and HeroPick_PoolSlot(team, id) == 0 then
+        return "this hero is not in your team's pool."
+    elseif HeroPick_PoolRules() and HeroPick_TeamHas(team, id) then
+        return "your team has already picked this hero."
+    elseif HeroPick_TeamKindCount(team, kind) >= HeroPick_KindLimit(kind) then
+        return "your team already has its " + HeroPick_KindName(kind) + " hero (" + I2S(HeroPick_KindLimit(kind)) + " per team)."
+    endif
+    return ""
+endfunction
+
+function HeroPick_DebugMode takes nothing returns boolean
+    return udg_mode_debugmode or HeroPick_ExtraHeroes
+endfunction
+
+function HeroPick_Available takes integer team, integer id returns boolean
+    return HeroPick_HeroRefusal(team, id) == ""
+endfunction
+
+function HeroPick_Candidate takes integer team, integer i returns integer
+    if HeroPick_PoolRules() then
+        return HeroPick_PoolHero(team, i)
+    endif
+    return HeroPick_RosterHero(i)
+endfunction
+
+function HeroPick_CandidateCount takes integer team returns integer
+    if HeroPick_PoolRules() then
+        return HeroPick_PoolSize[team]
+    endif
+    return HeroPick_RosterSize()
+endfunction
+
+function HeroPick_Drawable takes integer team, integer id returns boolean
+    return HeroPick_Available(team, id) and (HeroPick_PoolRules() or not HeroPick_InUse(id))
+endfunction
+
+function HeroPick_Draw takes integer team returns integer
+    local integer i = 1
+    local integer count = 0
+    local integer pick = 0
+    local integer id
+    loop
+        exitwhen i > HeroPick_CandidateCount(team)
+        set id = HeroPick_Candidate(team, i)
+        if HeroPick_Drawable(team, id) then
+            set count = count + 1
+            if GetRandomInt(1, count) == 1 then
+                set pick = id
+            endif
+        endif
+        set i = i + 1
+    endloop
+    return pick
+endfunction
+
+function HeroPick_CanDraw takes integer team returns boolean
+    local integer i = 1
+    loop
+        exitwhen i > HeroPick_CandidateCount(team)
+        if HeroPick_Drawable(team, HeroPick_Candidate(team, i)) then
+            return true
+        endif
+        set i = i + 1
+    endloop
+    return false
+endfunction
+
+function HeroPick_IsHumanInGame takes integer pn returns boolean
+    local player p = ConvertedPlayer(pn)
+    local boolean human = GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(p) == MAP_CONTROL_USER
+    set p = null
+    return human and udg_player_active[pn]
+endfunction
+
+function HeroPick_HasHumanAlly takes integer pn returns boolean
+    local integer i = 1
+    loop
+        exitwhen i > 12
+        if i != pn and HeroPick_TeamOf(i) == HeroPick_TeamOf(pn) and HeroPick_IsHumanInGame(i) then
+            return true
+        endif
+        set i = i + 1
+    endloop
+    return false
+endfunction
+
+function HeroPick_NeedsAllyPick takes integer pn returns boolean
+    if not HeroPick_AllyPickOpen or HeroPick_TeamOf(pn) == 0 or udg_selected_mode == 1 then
+        return false
+    elseif not udg_player_active[pn] or udg_herO[pn] != null or udg_tp_kill[pn] then
+        return false
+    elseif udg_base[pn] == null or GetWidgetLife(udg_base[pn]) < 0.405 then
+        return false
+    endif
+    return GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING
+endfunction
+
+function HeroPick_AlliesInNeed takes integer picker returns integer
+    local integer i = 1
+    local integer count = 0
+    loop
+        exitwhen i > 12
+        if i != picker and HeroPick_TeamOf(i) == HeroPick_TeamOf(picker) and HeroPick_NeedsAllyPick(i) then
+            set count = count + 1
+        endif
+        set i = i + 1
+    endloop
+    return count
+endfunction
+
+function HeroPick_AllyInNeed takes integer picker, integer nth returns integer
+    local integer i = 1
+    loop
+        exitwhen i > 12
+        if i != picker and HeroPick_TeamOf(i) == HeroPick_TeamOf(picker) and HeroPick_NeedsAllyPick(i) then
+            set nth = nth - 1
+            if nth == 0 then
+                return i
+            endif
+        endif
+        set i = i + 1
+    endloop
+    return 0
+endfunction
+
+function HeroPick_TargetOf takes integer picker returns integer
+    if udg_herO[picker] == null or HeroPick_AlliesInNeed(picker) == 0 then
+        return picker
+    elseif HeroPick_AlliesInNeed(picker) == 1 then
+        return HeroPick_AllyInNeed(picker, 1)
+    endif
+    return 0
+endfunction
+
+function HeroPick_PlayerRefusal takes integer picker, integer target returns string
+    local integer team = HeroPick_TeamOf(picker)
+    if team == 0 then
+        return "you are not on a team."
+    elseif not udg_player_active[picker] then
+        return "you are not in the game."
+    elseif target == picker and udg_herO[picker] != null and not HeroPick_DebugMode() then
+        return "you already have a hero."
+    elseif target == picker then
+        return ""
+    elseif HeroPick_TeamOf(target) != team then
+        return "you can pick only for a teammate."
+    elseif udg_herO[picker] == null then
+        return "choose your own hero first."
+    elseif not HeroPick_NeedsAllyPick(target) then
+        return udg_orig_player_name[target] + " cannot get a hero now."
+    endif
+    return ""
+endfunction
+
+function HeroPick_RandomRefusal takes integer picker returns string
+    local integer team = HeroPick_TeamOf(picker)
+    if not FF_IsPublicGame() then
+        return "Random Hero is only part of Public games."
+    elseif HeroPick_RandomLeft[team] <= 0 then
+        return "your team has used its " + I2S(HeroPick_RANDOM_USES) + " Random Hero picks."
+    elseif not HeroPick_CanDraw(team) then
+        return "no hero your team may pick is left; your team keeps its Random Hero use."
+    endif
+    return ""
+endfunction
+
+function HeroPick_Refusal takes integer picker, integer target, integer id returns string
+    local string reason = HeroPick_PlayerRefusal(picker, target)
+    if reason != "" then
+        return reason
+    elseif id == HeroPick_RANDOM then
+        return HeroPick_RandomRefusal(picker)
+    endif
+    return HeroPick_HeroRefusal(HeroPick_TeamOf(picker), id)
+endfunction
+
+function HeroPick_Receiver takes integer pn returns integer
+    if not udg_mode_madness then
+        return pn
+    elseif pn <= 6 then
+        return pn + 6
+    endif
+    return pn - 6
+endfunction
+
+function HeroPick_HomeX takes integer pn returns real
+    return GetStartLocationX(GetPlayerStartLocation(ConvertedPlayer(pn)))
+endfunction
+
+function HeroPick_HomeY takes integer pn returns real
+    return GetStartLocationY(GetPlayerStartLocation(ConvertedPlayer(pn)))
+endfunction
+
+function HeroPick_SetStats takes unit hero returns nothing
+    local integer index = HeroPick_RosterIndex(GetUnitTypeId(hero))
+    local integer ahead = 0
+    if index == 0 then
+        return
+    elseif udg_mode_no_mass then
+        set ahead = 5
+    endif
+    call BlzSetUnitIntegerField(hero, UNIT_IF_STRENGTH, R2I(udg_hero_STR_base[index]) + R2I(udg_hero_STR_inc[index]) * ahead)
+    call BlzSetUnitIntegerField(hero, UNIT_IF_AGILITY, R2I(udg_hero_AGI_base[index]) + R2I(udg_hero_AGI_inc[index]) * ahead)
+    call BlzSetUnitIntegerField(hero, UNIT_IF_INTELLIGENCE, R2I(udg_hero_INT_base[index]) + R2I(udg_hero_INT_inc[index]) * ahead)
+    call BlzSetUnitRealField(hero, UNIT_RF_STRENGTH_PER_LEVEL, udg_hero_STR_inc[index])
+    call BlzSetUnitRealField(hero, UNIT_RF_AGILITY_PER_LEVEL, udg_hero_AGI_inc[index])
+    call BlzSetUnitRealField(hero, UNIT_RF_INTELLIGENCE_PER_LEVEL, udg_hero_INT_inc[index])
+    call SetUnitMoveSpeed(hero, udg_hero_move_base[index])
+    call BlzSetUnitRealField(hero, UNIT_RF_TURN_RATE, udg_hero_turnrate[index])
+endfunction
+
+function HeroPick_GiveStartItems takes unit hero returns nothing
+    call UnitAddItemById(hero, 'stwp')
+    call UnitAddItemById(hero, 'I001')
+    call UnitAddItemById(hero, 'pinv')
+    call UnitAddItemById(hero, 'hslv')
+    if not udg_mode_inhouse then
+        call UnitAddItemById(hero, 'I01C')
+    endif
+    if udg_mode_no_mass then
+        call AddHeroXP(hero, 1700, false)
+    endif
+endfunction
+
+function HeroPick_SetBounty takes unit hero returns nothing
+    call BlzSetUnitIntegerField(hero, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(I2R(udg_hero_bounty_base[1]) * HeroPick_BountyFactor(GetUnitTypeId(hero))))
+    call BlzSetUnitIntegerField(hero, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
+    call BlzSetUnitIntegerField(hero, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
+endfunction
+
+function HeroPick_ShowName takes integer pn, unit hero returns nothing
+    local player p = ConvertedPlayer(pn)
+    call SetPlayerName(p, "(" + GetUnitName(hero) + ") " + udg_orig_player_name[pn])
+    set udg_coloured_playername[pn] = udg_colour[pn] + GetPlayerName(p) + "|r"
+    set p = null
+endfunction
+
+function HeroPick_RefreshAdmin takes nothing returns nothing
+    local integer x = udg_X
+    call ConditionalTriggerExecute(gg_trg_admin_level)
+    set udg_X = x
+endfunction
+
+function HeroPick_DebugReady takes unit hero returns nothing
+    if udg_mode_debugmode then
+        if GetHeroLevel(hero) < 18 then
+            call SetHeroLevel(hero, 18, false)
+        endif
+    endif
+endfunction
+
+function HeroPick_RegisterExtra takes unit hero, integer pn returns nothing
+    local player p = ConvertedPlayer(pn)
+    call GroupAddUnit(HeroPick_Extras, hero)
+    call SetUnitUseFood(hero, false)
+    call SetUnitPosition(hero, HeroPick_HomeX(pn), HeroPick_HomeY(pn))
+    call HeroPick_SetStats(hero)
+    call HeroPick_GiveStartItems(hero)
+    call SelectUnitForPlayerSingle(hero, p)
+    call HeroPick_DebugReady(hero)
+    set p = null
+endfunction
+
+function HeroPick_Register takes unit hero, integer pn returns boolean
+    local player p
+    if hero == null or GetUnitTypeId(hero) == 0 or pn < 1 or pn > 12 then
+        return false
+    elseif HeroPick_DebugMode() and udg_herO[pn] != null then
+        call HeroPick_RegisterExtra(hero, pn)
+        return false
+    endif
+    set pn = HeroPick_Receiver(pn)
+    set p = ConvertedPlayer(pn)
+    call SetUnitOwner(hero, p, true)
+    if udg_tp_kill[pn] then
+        if GetUnitTypeId(hero) != HeroPick_HeroOf(pn) then
+            call RemoveUnit(hero)
+        endif
+        set p = null
+        return false
+    endif
+    set udg_tp_kill[pn] = true
+    set udg_herO[pn] = hero
+    set udg_picked_hero[pn] = HeroPick_RosterIndex(GetUnitTypeId(hero))
+    call SetUnitPosition(hero, HeroPick_HomeX(pn), HeroPick_HomeY(pn))
+    call HeroPick_SetStats(hero)
+    call HeroPick_GiveStartItems(hero)
+    call HeroPick_SetBounty(hero)
+    call HeroPick_ShowName(pn, hero)
+    call HeroPick_RefreshAdmin()
+    call PanCameraToTimedForPlayer(p, HeroPick_HomeX(pn), HeroPick_HomeY(pn), 1.00)
+    call zoom_RestoreFromCacheForPlayer(p)
+    call HeroPick_DebugReady(hero)
+    set p = null
+    return true
+endfunction
+
+function HeroPick_Grant takes integer pn, integer id returns unit
+    if pn < 1 or pn > 12 or id == 0 then
+        return null
+    endif
+    set HeroPick_Last = CreateUnit(ConvertedPlayer(pn), id, HeroPick_HomeX(pn), HeroPick_HomeY(pn), bj_UNIT_FACING)
+    call HeroPick_Register(HeroPick_Last, pn)
+    return HeroPick_Last
+endfunction
+
+function HeroPick_AnnounceAllyPick takes integer picker, integer target, integer id, boolean random returns nothing
+    local string what = GetObjectName(id)
+    if random then
+        set what = "a Random Hero (" + what + ")"
+    endif
+    call DisplayTimedTextToForce(udg_team[HeroPick_TeamOf(target)], 10.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[picker] + " chose " + what + " for " + udg_orig_player_name[target] + ".")
+endfunction
+
+function HeroPick_Give takes integer picker, integer target, integer id returns unit
+    local integer team = HeroPick_TeamOf(target)
+    local boolean random = id == HeroPick_RANDOM
+    if random then
+        set id = HeroPick_Draw(team)
+        set HeroPick_RandomLeft[team] = HeroPick_RandomLeft[team] - 1
+    endif
+    call HeroPick_Grant(target, id)
+    if target != picker then
+        call HeroPick_AnnounceAllyPick(picker, target, id, random)
+    endif
+    return HeroPick_Last
+endfunction
+
+function HeroPick_Try takes integer picker, integer target, integer id returns string
+    local string reason = HeroPick_Refusal(picker, target, id)
+    if reason == "" then
+        call HeroPick_Give(picker, target, id)
+    endif
+    return reason
+endfunction
+
+function HeroPick_GiveComputerHeroes takes nothing returns nothing
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if GetPlayerController(ConvertedPlayer(pn)) == MAP_CONTROL_COMPUTER and HeroPick_NeedsAllyPick(pn) and not HeroPick_HasHumanAlly(pn) then
+            call HeroPick_Grant(pn, HeroPick_Draw(HeroPick_TeamOf(pn)))
+        endif
+        set pn = pn + 1
+    endloop
+endfunction
+
+function HeroPick_ResetRandomUses takes nothing returns nothing
+    local integer team = 1
+    loop
+        exitwhen team > 4
+        set HeroPick_RandomLeft[team] = HeroPick_RANDOM_USES
+        set team = team + 1
+    endloop
+endfunction
+
+function HeroPick_AdoptArrival takes nothing returns nothing
+    local unit u = GetEnumUnit()
+    local integer pn = GetConvertedPlayerId(GetOwningPlayer(u))
+    if GetUnitTypeId(u) != 0 and not IsUnitIllusion(u) and pn >= 1 and pn <= 12 and u != udg_herO[pn] and not IsUnitInGroup(u, HeroPick_Extras) then
+        call HeroPick_Register(u, pn)
+    endif
+    set u = null
+endfunction
+
+function HeroPick_AdoptArrivals takes nothing returns nothing
+    call ForGroup(HeroPick_Arrivals, function HeroPick_AdoptArrival)
+    call GroupClear(HeroPick_Arrivals)
+endfunction
+
+function HeroPick_OnArrival takes nothing returns nothing
+    if IsUnitType(GetTriggerUnit(), UNIT_TYPE_HERO) then
+        call GroupAddUnit(HeroPick_Arrivals, GetTriggerUnit())
+        call TimerStart(HeroPick_ArrivalTimer, 0.00, false, function HeroPick_AdoptArrivals)
+    endif
+endfunction
+
+function Tavern_Index takes integer pn returns integer
+    if false then
+        return 4 + pn
+    endif
+    return udg_teamnumber[pn]
+endfunction
+
+function Tavern_Spot takes integer team returns rect
+    if team == 2 then
+        return gg_rct_SD_TAVERN2
+    elseif team == 3 then
+        return gg_rct_SD_TAVERN3
+    elseif team == 4 then
+        return gg_rct_SD_TAVERN4
+    endif
+    return gg_rct_SD_TAVERN1
+endfunction
+
+function Tavern_CarrySide takes integer index returns real
+    if index == 1 or index == 4 then
+        return -Tavern_CARRY_APART
+    endif
+    return Tavern_CARRY_APART
+endfunction
+
+function Tavern_WispSide takes integer index, integer pn returns real
+    local real away = ModuloInteger(pn - 1, 3)*Tavern_WISP_APART
+    if index == 1 or index == 2 then
+        return away
+    endif
+    return -away
+endfunction
+
+function Tavern_Facing takes integer index returns real
+    if index == 1 or index == 2 then
+        return 130.
+    elseif index <= 4 then
+        return 310.
+    endif
+    return 270.
+endfunction
+
+function Tavern_BaseAngle takes integer pn returns real
+    local integer start = GetPlayerStartLocation(ConvertedPlayer(pn))
+    return Atan2(-256.0 - GetStartLocationY(start), -GetStartLocationX(start))
+endfunction
+
+function Tavern_Place takes integer index returns nothing
+    local integer pn = index - 4
+    local integer start
+    if index <= 4 then
+        set Tavern_X[index] = GetRectCenterX(Tavern_Spot(index))
+        set Tavern_Y[index] = GetRectCenterY(Tavern_Spot(index))
+        return
+    endif
+    set start = GetPlayerStartLocation(ConvertedPlayer(pn))
+    set Tavern_X[index] = GetStartLocationX(start) + Tavern_PLAYER_FRONT*Cos(Tavern_BaseAngle(pn)) - Tavern_CARRY_APART/2.
+    set Tavern_Y[index] = GetStartLocationY(start) + Tavern_PLAYER_FRONT*Sin(Tavern_BaseAngle(pn))
+endfunction
+
+function Tavern_TeamOf takes unit shop returns integer
+    local integer i = 1
+    loop
+        exitwhen i > 16 or shop == null
+        if shop == Tavern_HeroShop[i] or shop == Tavern_CarryShop[i] then
+            if i <= 4 then
+                return i
+            endif
+            return udg_teamnumber[i - 4]
+        endif
+        set i = i + 1
+    endloop
+    return 0
+endfunction
+
+function Tavern_IsAllPick takes unit shop returns boolean
+    local integer i = Tavern_ALL_PICK_FIRST
+    loop
+        exitwhen i > Tavern_ALL_PICK_LAST
+        if shop == udg_real_shop[i] then
+            return true
+        endif
+        set i = i + 1
+    endloop
+    return false
+endfunction
+
+function Tavern_SellsTo takes unit shop, integer pn returns boolean
+    if shop == null or HeroPick_TeamOf(pn) == 0 then
+        return false
+    elseif udg_selected_mode == 2 then
+        return Tavern_IsAllPick(shop)
+    endif
+    return shop == Tavern_HeroShop[Tavern_Index(pn)] or shop == Tavern_CarryShop[Tavern_Index(pn)]
+endfunction
+
+function Tavern_IsTavern takes unit shop returns boolean
+    local integer kind = GetUnitTypeId(shop)
+    return kind == Tavern_HERO_TAVERN or kind == Tavern_CARRY_TAVERN or kind == Tavern_ALL_PICK_TAVERN
+endfunction
+
+function Tavern_Cell takes integer category returns integer
+    if category == 1 or category == 12 then
+        return 0
+    elseif category == 2 or category == 16 then
+        return 1
+    elseif category == 4 or category == 17 then
+        return 2
+    elseif category == 5 then
+        return 3
+    elseif category == 6 or category == 13 then
+        return 4
+    elseif category == 8 then
+        return 5
+    elseif category == 10 or category == 14 then
+        return 6
+    elseif category == 11 then
+        return 7
+    elseif category == 3 then
+        return 8
+    elseif category == 7 or category == 15 then
+        return 9
+    elseif category == 9 or category == 18 then
+        return 10
+    endif
+    return 11
+endfunction
+
+function Tavern_Restock takes integer index, integer team returns nothing
+    local integer i = 1
+    local integer id
+    loop
+        exitwhen i > HeroPick_PoolSize[team]
+        set id = HeroPick_PoolHero(team, i)
+        call RemoveUnitFromStock(Tavern_HeroShop[index], id)
+        call RemoveUnitFromStock(Tavern_CarryShop[index], id)
+        if HeroPick_Available(team, id) and HeroPick_IsCarry(id) then
+            call AddUnitToStock(Tavern_CarryShop[index], id, 1, 1)
+        elseif HeroPick_Available(team, id) then
+            call AddUnitToStock(Tavern_HeroShop[index], id, 1, 1)
+        endif
+        set i = i + 1
+    endloop
+    call RemoveUnitFromStock(Tavern_CarryShop[index], Tavern_RANDOM_HERO)
+    if FF_IsPublicGame() then
+        call AddUnitToStock(Tavern_CarryShop[index], Tavern_RANDOM_HERO, 1, 1)
+    endif
+endfunction
+
+function Tavern_StockAllPick takes nothing returns nothing
+    local integer array used
+    local integer shop = Tavern_ALL_PICK_FIRST
+    local integer i
+    local integer id
+    local integer cell
+    loop
+        exitwhen shop > Tavern_ALL_PICK_LAST
+        set i = 1
+        loop
+            exitwhen i > HeroPick_RosterSize()
+            call RemoveUnitFromStock(udg_real_shop[shop], HeroPick_RosterHero(i))
+            set i = i + 1
+        endloop
+        call RemoveUnitFromStock(udg_real_shop[shop], Tavern_RANDOM_HERO)
+        set shop = shop + 1
+    endloop
+    set i = 1
+    loop
+        exitwhen i > HeroPick_RosterSize()
+        set id = HeroPick_RosterHero(i)
+        set cell = Tavern_Cell(HeroPick_Category(id))
+        if HeroPick_InPlay(id) and used[cell] < Tavern_ALL_PICK_LAST - Tavern_ALL_PICK_FIRST + 1 then
+            set used[cell] = used[cell] + 1
+            call AddUnitToStock(udg_real_shop[Tavern_ALL_PICK_FIRST - 1 + used[cell]], id, 1, 1)
+        endif
+        set i = i + 1
+    endloop
+    if FF_IsPublicGame() then
+        call AddUnitToStock(udg_real_shop[Tavern_ALL_PICK_LAST], Tavern_RANDOM_HERO, 1, 1)
+    endif
+endfunction
+
+function Tavern_RestockAll takes nothing returns nothing
+    local integer index = 1
+    if udg_selected_mode == 2 then
+        call Tavern_StockAllPick()
+        return
+    endif
+    loop
+        exitwhen index > 16
+        if Tavern_HeroShop[index] != null then
+            if index <= 4 then
+                call Tavern_Restock(index, index)
+            else
+                call Tavern_Restock(index, udg_teamnumber[index - 4])
+            endif
+        endif
+        set index = index + 1
+    endloop
+endfunction
+
+function Tavern_Build takes integer index, string owner returns nothing
+    set Tavern_HeroShop[index] = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), Tavern_HERO_TAVERN, Tavern_X[index], Tavern_Y[index], Tavern_Facing(index))
+    set Tavern_CarryShop[index] = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), Tavern_CARRY_TAVERN, Tavern_X[index] + Tavern_CarrySide(index), Tavern_Y[index], Tavern_Facing(index))
+    call BlzSetUnitName(Tavern_HeroShop[index], owner + " - Hero Tavern")
+    call BlzSetUnitName(Tavern_CarryShop[index], owner + " - Carry Tavern |cffff8000(MAX 1)|r")
+    call BlzUnitHideAbility(Tavern_HeroShop[index], 'A05T', true)
+    call BlzUnitHideAbility(Tavern_CarryShop[index], 'A05T', true)
+    call SetUnitTypeSlots(Tavern_HeroShop[index], 12)
+    call SetUnitTypeSlots(Tavern_CarryShop[index], 12)
+    if index > 4 then
+        call SetUnitScale(Tavern_HeroShop[index], 0.70, 0.70, 0.70)
+        call SetUnitScale(Tavern_CarryShop[index], 0.70, 0.70, 0.70)
+        call BlzSetUnitRealField(Tavern_HeroShop[index], UNIT_RF_SELECTION_SCALE, 0.9*BlzGetUnitRealField(Tavern_HeroShop[index], UNIT_RF_SELECTION_SCALE))
+        call BlzSetUnitRealField(Tavern_CarryShop[index], UNIT_RF_SELECTION_SCALE, 0.9*BlzGetUnitRealField(Tavern_CarryShop[index], UNIT_RF_SELECTION_SCALE))
+    endif
+endfunction
+
+function Tavern_Open takes integer index, integer team, string owner returns nothing
+    if Tavern_HeroShop[index] == null then
+        call Tavern_Build(index, owner)
+        call Tavern_Restock(index, team)
+    endif
+endfunction
+
+function Tavern_Close takes integer index returns nothing
+    if Tavern_HeroShop[index] != null then
+        call RemoveUnit(Tavern_HeroShop[index])
+        call RemoveUnit(Tavern_CarryShop[index])
+        set Tavern_HeroShop[index] = null
+        set Tavern_CarryShop[index] = null
+    endif
+endfunction
+
+function Tavern_CreateBuyer takes player p, real x, real y returns unit
+    local unit buyer = CreateUnit(p, 'h01G', x, y, 0.0)
+    call UnitRemoveAbility(buyer, 'A01R')
+    call UnitRemoveAbility(buyer, 'A01F')
+    call UnitRemoveAbility(buyer, 'A01T')
+    call SetUnitUseFood(buyer, false)
+    call SetUnitPathing(buyer, false)
+    call SetUnitX(buyer, x)
+    call SetUnitY(buyer, y)
+    call SetUnitInvulnerable(buyer, true)
+    call SetUnitScale(buyer, 0.01, 0.01, 0.01)
+    call SetUnitVertexColor(buyer, 255, 255, 255, 0)
+    call BlzSetUnitName(buyer, "Hero hiring access")
+    set Tavern_LastBuyer = buyer
+    set buyer = null
+    return Tavern_LastBuyer
+endfunction
+
+function Tavern_Show takes integer pn, integer index returns nothing
+    local player p = ConvertedPlayer(pn)
+    call SelectUnitForPlayerSingle(Tavern_HeroShop[index], p)
+    call PanCameraToTimedForPlayer(p, Tavern_X[index] + Tavern_CarrySide(index)/2., Tavern_Y[index], 0.25)
+    set p = null
+endfunction
+
+function Tavern_GiveWisp takes integer pn, integer index returns nothing
+    local real x = Tavern_X[index] + Tavern_CarrySide(index)/2.
+    local real y = Tavern_Y[index] + Tavern_WispSide(index, pn)
+    if Tavern_Wisp[pn] == null then
+        set Tavern_Wisp[pn] = CreateUnit(ConvertedPlayer(pn), Tavern_WISP, x, y, 90.)
+        call SetUnitPathing(Tavern_Wisp[pn], false)
+        call SetUnitX(Tavern_Wisp[pn], x)
+        call SetUnitY(Tavern_Wisp[pn], y)
+        if udg_herO[pn] == null then
+            call Tavern_Show(pn, index)
+        endif
+    endif
+endfunction
+
+function Tavern_TakeWisp takes integer pn returns nothing
+    if Tavern_Wisp[pn] != null then
+        call RemoveUnit(Tavern_Wisp[pn])
+        set Tavern_Wisp[pn] = null
+    endif
+endfunction
+
+function Tavern_UpdateAllPick takes integer pn, boolean wants returns nothing
+    local player p = ConvertedPlayer(pn)
+    if wants and Tavern_Wisp[pn] == null then
+        set Tavern_Wisp[pn] = Tavern_CreateBuyer(p, GetRectCenterX(gg_rct_TAVERN_AREA), GetRectCenterY(gg_rct_TAVERN_AREA))
+        if Tavern_Vision[pn] == null then
+            set Tavern_Vision[pn] = CreateFogModifierRect(p, FOG_OF_WAR_VISIBLE, gg_rct_TAVERN_AREA, true, false)
+        endif
+        call FogModifierStart(Tavern_Vision[pn])
+        if udg_herO[pn] == null then
+            call SelectUnitForPlayerSingle(udg_real_shop[Tavern_ALL_PICK_FIRST], p)
+            call PanCameraToTimedForPlayer(p, GetRectCenterX(gg_rct_TAVERN_AREA), GetRectCenterY(gg_rct_TAVERN_AREA), 0.25)
+        endif
+    elseif not wants and Tavern_Wisp[pn] != null then
+        call Tavern_TakeWisp(pn)
+        call FogModifierStop(Tavern_Vision[pn])
+    endif
+    set p = null
+endfunction
+
+function Tavern_UpdatePlayer takes integer pn, boolean wants returns nothing
+    if wants then
+        call Tavern_Open(4 + pn, udg_teamnumber[pn], GetPlayerName(ConvertedPlayer(pn)))
+        call Tavern_GiveWisp(pn, 4 + pn)
+    else
+        call Tavern_TakeWisp(pn)
+        call Tavern_Close(4 + pn)
+    endif
+endfunction
+
+function Tavern_Wants takes integer pn returns boolean
+    if HeroPick_TeamOf(pn) == 0 or not udg_player_active[pn] or GetPlayerSlotState(ConvertedPlayer(pn)) != PLAYER_SLOT_STATE_PLAYING then
+        return false
+    endif
+    return udg_herO[pn] == null or HeroPick_DebugMode() or HeroPick_AlliesInNeed(pn) > 0
+endfunction
+
+function Tavern_Update takes nothing returns nothing
+    local integer pn = 1
+    local integer team
+    local integer array waiting
+    loop
+        exitwhen pn > 12
+        set team = HeroPick_TeamOf(pn)
+        if udg_selected_mode == 2 then
+            call Tavern_UpdateAllPick(pn, Tavern_Wants(pn))
+        elseif false then
+            call Tavern_UpdatePlayer(pn, Tavern_Wants(pn))
+        elseif Tavern_Wants(pn) then
+            set waiting[team] = waiting[team] + 1
+            call Tavern_Open(team, team, "Team " + I2S(team))
+            call Tavern_GiveWisp(pn, team)
+        else
+            call Tavern_TakeWisp(pn)
+        endif
+        set pn = pn + 1
+    endloop
+    set team = 1
+    loop
+        exitwhen team > 4 or udg_selected_mode == 2 or false
+        if waiting[team] == 0 then
+            call Tavern_Close(team)
+        endif
+        set team = team + 1
+    endloop
+endfunction
+
+function Tavern_Refusal takes unit shop, integer pn returns string
+    local integer owner = Tavern_TeamOf(shop)
+    if Tavern_SellsTo(shop, pn) then
+        return ""
+    elseif owner > 0 and owner != HeroPick_TeamOf(pn) then
+        return "this tavern belongs to another team. Pick from your own team's taverns."
+    endif
+    return "this tavern does not sell to you."
+endfunction
+
+function Tavern_AfterSale takes nothing returns nothing
+    call Tavern_Update()
+    call Tavern_RestockAll()
+endfunction
+
+function Tavern_Pick takes integer picker, integer target, integer id returns nothing
+    local string reason = HeroPick_Try(picker, target, id)
+    if reason != "" then
+        call DisplayTimedTextToPlayer(ConvertedPlayer(picker), 0, 0, 8.00, "|cffffcc00Hero Pick:|r " + reason)
+    endif
+    call TimerStart(Tavern_SaleTimer, 0.00, false, function Tavern_AfterSale)
+endfunction
+
+function Tavern_AskWhichAlly takes integer picker, integer id returns nothing
+    local integer first = HeroPick_AllyInNeed(picker, 1)
+    local integer second = HeroPick_AllyInNeed(picker, 2)
+    set Tavern_Pending[picker] = true
+    set Tavern_PendingHero[picker] = id
+    call DialogClear(Tavern_AllyDialog[picker])
+    call DialogSetMessage(Tavern_AllyDialog[picker], "Who is this hero for?")
+    set Tavern_AllySlot[picker*4 + 1] = first
+    set Tavern_AllySlot[picker*4 + 2] = second
+    set Tavern_AllyButton[picker*4 + 1] = DialogAddButton(Tavern_AllyDialog[picker], udg_orig_player_name[first], 0)
+    set Tavern_AllyButton[picker*4 + 2] = DialogAddButton(Tavern_AllyDialog[picker], udg_orig_player_name[second], 0)
+    call DialogAddButton(Tavern_AllyDialog[picker], "Cancel", 0)
+    call DialogDisplay(ConvertedPlayer(picker), Tavern_AllyDialog[picker], true)
+endfunction
+
+function Tavern_OnAllyDialog takes nothing returns nothing
+    local integer picker = GetConvertedPlayerId(GetTriggerPlayer())
+    local button clicked = GetClickedButton()
+    local integer target = 0
+    if clicked == Tavern_AllyButton[picker*4 + 1] then
+        set target = Tavern_AllySlot[picker*4 + 1]
+    elseif clicked == Tavern_AllyButton[picker*4 + 2] then
+        set target = Tavern_AllySlot[picker*4 + 2]
+    endif
+    if Tavern_Pending[picker] and target != 0 then
+        call Tavern_Pick(picker, target, Tavern_PendingHero[picker])
+    endif
+    set Tavern_Pending[picker] = false
+    set clicked = null
+endfunction
+
+function Tavern_OnSale takes nothing returns nothing
+    local unit shop = GetSellingUnit()
+    local unit sold = GetSoldUnit()
+    local integer id = GetUnitTypeId(sold)
+    local integer pn = GetConvertedPlayerId(GetOwningPlayer(sold))
+    local string reason
+    if Tavern_IsTavern(shop) and (id == Tavern_RANDOM_HERO or IsHeroUnitId(id)) then
+        call RemoveUnit(sold)
+        if id == Tavern_RANDOM_HERO then
+            set id = HeroPick_RANDOM
+        endif
+        set reason = Tavern_Refusal(shop, pn)
+        if reason != "" then
+            call DisplayTimedTextToPlayer(ConvertedPlayer(pn), 0, 0, 8.00, "|cffffcc00Hero Pick:|r " + reason)
+            call TimerStart(Tavern_SaleTimer, 0.00, false, function Tavern_AfterSale)
+        elseif HeroPick_TargetOf(pn) == 0 then
+            call Tavern_AskWhichAlly(pn, id)
+            // the hero stays for sale while the buyer decides, and when they cancel
+            call TimerStart(Tavern_SaleTimer, 0.00, false, function Tavern_AfterSale)
+        else
+            call Tavern_Pick(pn, HeroPick_TargetOf(pn), id)
+        endif
+    endif
+    set shop = null
+    set sold = null
+endfunction
+
+function Tavern_TellTarget takes integer pn returns nothing
+    local integer count = HeroPick_AlliesInNeed(pn)
+    local string text = ""
+    if count == 1 then
+        set text = "your purchase picks a hero for " + udg_orig_player_name[HeroPick_AllyInNeed(pn, 1)] + "."
+    elseif count == 2 then
+        set text = "your purchase picks a hero for " + udg_orig_player_name[HeroPick_AllyInNeed(pn, 1)] + " or " + udg_orig_player_name[HeroPick_AllyInNeed(pn, 2)] + " (you choose after buying)."
+    elseif HeroPick_DebugMode() then
+        set text = "debug mode: your purchase is an extra hero for you."
+    endif
+    if text != "" then
+        call DisplayTimedTextToPlayer(ConvertedPlayer(pn), 0, 0, 6.00, "|cffffcc00Hero Pick:|r " + text)
+    endif
+endfunction
+
+function Tavern_OnPickChat takes nothing returns nothing
+    local integer pn = GetConvertedPlayerId(GetTriggerPlayer())
+    if pn >= 1 and pn <= 12 and HeroPick_TeamOf(pn) > 0 and Tavern_HeroShop[Tavern_Index(pn)] != null then
+        call Tavern_Show(pn, Tavern_Index(pn))
+    endif
+    if pn >= 1 and pn <= 12 and udg_herO[pn] != null then
+        call Tavern_TellTarget(pn)
+    endif
+endfunction
+
+function Tavern_OnSelect takes nothing returns nothing
+    local player p = GetTriggerPlayer()
+    local integer pn = GetConvertedPlayerId(p)
+    local unit u = GetTriggerUnit()
+    if pn >= 1 and pn <= 12 and udg_herO[pn] != null and (Tavern_SellsTo(u, pn) or Tavern_TeamOf(u) == HeroPick_TeamOf(pn)) then
+        call Tavern_TellTarget(pn)
+    endif
+    if false and pn >= 1 and pn <= 12 and Tavern_HeroShop[4 + pn] != null and GetUnitTypeId(u) == Tavern_HERO_TAVERN and u != Tavern_HeroShop[4 + pn] then
+        call SelectUnitForPlayerSingle(Tavern_HeroShop[4 + pn], p)
+    elseif false and pn >= 1 and pn <= 12 and Tavern_CarryShop[4 + pn] != null and GetUnitTypeId(u) == Tavern_CARRY_TAVERN and u != Tavern_CarryShop[4 + pn] then
+        call SelectUnitForPlayerSingle(Tavern_CarryShop[4 + pn], p)
+    endif
+    set u = null
+    set p = null
+endfunction
+
+function Tavern_OpenAllyPick takes nothing returns nothing
+    local integer pn = 1
+    if HeroPick_AllyPickOpen then
+        return
+    endif
+    set HeroPick_AllyPickOpen = true
+    call HeroPick_GiveComputerHeroes()
+    loop
+        exitwhen pn > 12
+        if HeroPick_NeedsAllyPick(pn) then
+            call DisplayTimedTextToForce(udg_team[HeroPick_TeamOf(pn)], 12.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[pn] + " has no hero. A teammate with a hero picks one for them by buying in the team's taverns (-pick shows them).")
+        endif
+        set pn = pn + 1
+    endloop
+    call Tavern_Update()
+endfunction
+
+function Tavern_InitAllyPick takes nothing returns nothing
+    local trigger dialogs = CreateTrigger()
+    local trigger chat = CreateTrigger()
+    local trigger selects = CreateTrigger()
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        set Tavern_AllyDialog[pn] = DialogCreate()
+        call TriggerRegisterDialogEvent(dialogs, Tavern_AllyDialog[pn])
+        call TriggerRegisterPlayerChatEvent(chat, ConvertedPlayer(pn), "-pick", true)
+        set pn = pn + 1
+    endloop
+    call TriggerAddAction(dialogs, function Tavern_OnAllyDialog)
+    call TriggerAddAction(chat, function Tavern_OnPickChat)
+    call TriggerRegisterAnyUnitEventBJ(selects, EVENT_PLAYER_UNIT_SELECTED)
+    call TriggerAddAction(selects, function Tavern_OnSelect)
+    set dialogs = null
+    set chat = null
+    set selects = null
+endfunction
+
+function PickRecord_PoolText takes integer team returns string
+    local string text = "Pool:"
+    local integer i = 1
+    local integer id
+    if udg_selected_mode == 2 then
+        return "All Pick: every hero in play, in the nine taverns of the tavern area."
+    elseif not HeroPick_PoolRules() then
+        return "All Random: every player gets a random hero."
+    endif
+    loop
+        exitwhen i > HeroPick_PoolSize[team]
+        set id = HeroPick_PoolHero(team, i)
+        set text = text + "|n" + GetObjectName(id)
+        if HeroPick_TeamHas(team, id) then
+            set text = text + " (picked)"
+        endif
+        set i = i + 1
+    endloop
+    return text
+endfunction
+
+function PickRecord_PicksText takes integer team returns string
+    local string text = "Picks:"
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if HeroPick_TeamOf(pn) == team and GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING then
+            if HeroPick_HeroOf(pn) != 0 then
+                set text = text + "|n" + udg_orig_player_name[pn] + ": " + GetUnitName(udg_herO[pn])
+            else
+                set text = text + "|n" + udg_orig_player_name[pn] + ": choosing"
+            endif
+        endif
+        set pn = pn + 1
+    endloop
+    return text
+endfunction
+
+function PickRecord_Text takes integer team returns string
+    local string text = PickRecord_PoolText(team) + "|n|n" + PickRecord_PicksText(team)
+    if FF_IsPublicGame() then
+        set text = text + "|n|nRandom Hero uses left: " + I2S(HeroPick_RandomLeft[team]) + "/" + I2S(HeroPick_RANDOM_USES) + " (shared by the team)."
+    endif
+    return text
+endfunction
+
+function PickRecord_Update takes nothing returns nothing
+    local integer team = 1
+    loop
+        exitwhen team > 4
+        call QuestSetDescription(PickRecord_Quest[team], PickRecord_Text(team))
+        set team = team + 1
+    endloop
+endfunction
+
+function PickRecord_Show takes nothing returns nothing
+    local integer team = 1
+    loop
+        exitwhen team > 4
+        call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 30, "Team " + I2S(team) + ": " + PickRecord_Text(team))
+        set team = team + 1
+    endloop
+endfunction
+
+function PickRecord_Start takes nothing returns nothing
+    local trigger chat = CreateTrigger()
+    local integer team = 1
+    local integer pn = 0
+    loop
+        exitwhen team > 4
+        set PickRecord_Quest[team] = CreateQuest()
+        call QuestSetTitle(PickRecord_Quest[team], "Team " + I2S(team) + " - Draft Record")
+        call QuestSetIconPath(PickRecord_Quest[team], "ReplaceableTextures\\CommandButtons\\BTNAltarOfKings.blp")
+        call QuestSetRequired(PickRecord_Quest[team], false)
+        call QuestSetDiscovered(PickRecord_Quest[team], true)
+        set team = team + 1
+    endloop
+    loop
+        exitwhen pn > 23
+        call TriggerRegisterPlayerChatEvent(chat, Player(pn), "-draft", true)
+        set pn = pn + 1
+    endloop
+    call TriggerAddAction(chat, function PickRecord_Show)
+    call PickRecord_Update()
+    call TimerStart(CreateTimer(), 1.00, true, function PickRecord_Update)
+    call DisplayTextToForce(GetPlayersAll(), "Every team's hero pool and picks are in the Quests (F9), or type -draft.")
+    set chat = null
+endfunction
+
+function Tavern_ClearModeSelection takes nothing returns nothing
+    local group g = CreateGroup()
+    local unit u
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if udg_Tavern_Visibility[pn] != null then
+            call FogModifierStop(udg_Tavern_Visibility[pn])
+        endif
+        set pn = pn + 1
+    endloop
+    call GroupEnumUnitsInRect(g, gg_rct_TAVERN_AREA, null)
+    loop
+        set u = FirstOfGroup(g)
+        exitwhen u == null
+        call GroupRemoveUnit(g, u)
+        if GetUnitTypeId(u) == 'h01G' or GetUnitTypeId(u) == 'h03Y' then
+            call RemoveUnit(u)
+        endif
+    endloop
+    call DestroyGroup(g)
+    call T66_StopViews()
+    set g = null
+endfunction
+
+function Tavern_SetUpAllPick takes nothing returns nothing
+    local integer shop = Tavern_ALL_PICK_FIRST
+    loop
+        exitwhen shop > Tavern_ALL_PICK_LAST
+        call SetUnitTypeSlots(udg_real_shop[shop], 12)
+        call BlzUnitHideAbility(udg_real_shop[shop], 'Ane2', true)
+        call ShowUnit(udg_real_shop[shop], true)
+        set shop = shop + 1
+    endloop
+    call Tavern_StockAllPick()
+endfunction
+
+function Tavern_Start takes nothing returns nothing
+    local trigger sales = CreateTrigger()
+    local integer index = 1
+    if Tavern_Started then
+        return
+    endif
+    set Tavern_Started = true
+    call HeroPick_ResetRandomUses()
+    call Tavern_ClearModeSelection()
+    loop
+        exitwhen index > 16
+        call Tavern_Place(index)
+        set index = index + 1
+    endloop
+    if udg_selected_mode == 2 then
+        call Tavern_SetUpAllPick()
+    endif
+    call TriggerRegisterAnyUnitEventBJ(sales, EVENT_PLAYER_UNIT_SELL)
+    call TriggerAddAction(sales, function Tavern_OnSale)
+    call Tavern_InitAllyPick()
+    call PickRecord_Start()
+    call Tavern_Update()
+    call TimerStart(CreateTimer(), 0.25, true, function Tavern_Update)
+    set sales = null
+endfunction
+
 function Trig_Start_SD_Actions takes nothing returns nothing
     set udg_Host_Picked_A_Game_Mode=true
     //                                                                                                                                     
@@ -19144,7 +20547,9 @@ function Trig_Start_SD_Actions takes nothing returns nothing
         call DisplayTextToForce(udg_all_players, "TRIGSTR_13416")
     endif
     call EnableSelect(true, true)
-    call TimerDialogDisplayBJ(false, udg_timer_window_voting)
+    if udg_timer_window_voting != null then
+        call TimerDialogDisplayBJ(false, udg_timer_window_voting)
+    endif
     call StartTimerBJ(udg_timer_repick, false, 220.00)
     call CreateTimerDialogBJ(udg_timer_repick, "TRIGSTR_13432")
     set udg_timer_window_repick=GetLastCreatedTimerDialogBJ()
@@ -19156,140 +20561,24 @@ function Trig_Start_SD_Actions takes nothing returns nothing
         call FogModifierStop(udg_Tavern_Visibility[udg_X])
         set udg_X=udg_X + 1
     endloop
-    call ForForce(udg_team[1], function Trig_Start_SD_Func015A)
-    call ForForce(udg_team[2], function Trig_Start_SD_Func016A)
-    call ForForce(udg_team[3], function Trig_Start_SD_Func017A)
-    call ForForce(udg_team[4], function Trig_Start_SD_Func018A)
-    // ADD HEROS INTO TAVERNS
-    set udg_temp_int=GetRandomInt(1, 2)
-    if ( Trig_Start_SD_Func021C() ) then
+    call ForForce(udg_all_players, function Trig_Start_SD_SeeTaverns)
+    // One of two heroes sits out each game.
+    if GetRandomInt(1, 2) == 1 then
         set udg_hero_category[90]=0
     else
         set udg_hero_category[85]=0
     endif
-    if ( Trig_Start_SD_Func022C() ) then
-        // CHANGE SOME OF THE HEROS CATEGORIES IF PRIV MODE
-        if ( Trig_Start_SD_Func022Func029C() ) then
-            set udg_numberofSDcategories=6
-        else
-            set udg_numberofSDcategories=11
-        endif
-        set udg_X=1
-        loop
-            exitwhen udg_X > udg_total_hero_count
-            call ForGroupBJ(GetUnitsOfTypeIdAll(udg_hero_type[udg_X]), function Trig_Start_SD_Func022Func030Func001A)
-            set udg_X=udg_X + 1
-        endloop
-        // Real Shops
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[1], 130.00)
-        set udg_real_shop[1]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[2], 130.00)
-        set udg_real_shop[2]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[3], 310.00)
-        set udg_real_shop[3]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[4], 310.00)
-        set udg_real_shop[4]=GetLastCreatedUnit()
-        // ADD HEROS INTO TAVERNS
-        if ( Trig_Start_SD_Func022Func041C() ) then
-            set udg_mm_combo_id=GetRandomInt(0, udg_mm_max)
-            set udg_X=1
-            loop
-                exitwhen udg_X > 4
-                call AddUnitToStockBJ(udg_hero_type[udg_mm_hero_1[udg_mm_combo_id]], udg_real_shop[udg_X], 1, 1)
-                call AddUnitToStockBJ(udg_hero_type[udg_mm_hero_2[udg_mm_combo_id]], udg_real_shop[udg_X], 1, 1)
-                call AddUnitToStockBJ(udg_hero_type[udg_mm_hero_3[udg_mm_combo_id]], udg_real_shop[udg_X], 1, 1)
-                set udg_X=udg_X + 1
-            endloop
-        else
-            set udg_temp_int=1
-            loop
-                exitwhen udg_temp_int > 4
-                set udg_X_category=1
-                loop
-                    exitwhen udg_X_category > udg_numberofSDcategories
-                    call ForGroupBJ(GetRandomSubGroup(1, udg_hero_category_group[udg_X_category]), function Trig_Start_SD_Func022Func041Func001Func001Func001A)
-                    set udg_X_category=udg_X_category + 1
-                endloop
-                set udg_temp_int=udg_temp_int + 1
-            endloop
-        endif
-        set udg_temp_unitgroup=GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_Start_SD_Func022Func043A)
-        call DestroyGroup(udg_temp_unitgroup)
-        set udg_X=1
-        loop
-            exitwhen udg_X > udg_numberofSDcategories
-            call DestroyGroup(udg_hero_category_group[udg_X])
-            set udg_X=udg_X + 1
-        endloop
-        call DestroyGroup(udg_temp_unitgroup)
-        call DestroyTrigger(GetTriggeringTrigger())
+    if udg_mode_mirror then
+        set udg_mm_combo_id=GetRandomInt(0, udg_mm_max)
+        call HeroPick_AddToEveryPool(udg_hero_type[udg_mm_hero_1[udg_mm_combo_id]])
+        call HeroPick_AddToEveryPool(udg_hero_type[udg_mm_hero_2[udg_mm_combo_id]])
+        call HeroPick_AddToEveryPool(udg_hero_type[udg_mm_hero_3[udg_mm_combo_id]])
     else
-        call ForGroupBJ(GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE)), function Trig_Start_SD_Func022Func002A)
-        set udg_X=1
-        loop
-            exitwhen udg_X > udg_total_hero_count
-            call CreateNUnitsAtLoc(1, udg_hero_type[udg_X], Player(PLAYER_NEUTRAL_PASSIVE), GetRectCenter(gg_rct_EXILE), bj_UNIT_FACING)
-            set udg_X=udg_X + 1
-        endloop
-        set udg_all_heros=GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE))
-        set udg_total_hero_count=CountUnitsInGroup(udg_all_heros)
-        set udg_X=1
-        loop
-            exitwhen udg_X > udg_total_hero_count
-            call ForGroupBJ(GetRandomSubGroup(1, udg_all_heros), function Trig_Start_SD_Func022Func006Func001A)
-            set udg_X=udg_X + 1
-        endloop
-        // Real Shops
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[1], 130.00)
-        set udg_real_shop[1]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[2], 130.00)
-        set udg_real_shop[2]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[3], 310.00)
-        set udg_real_shop[3]=GetLastCreatedUnit()
-        call CreateNUnitsAtLoc(1, 'n02I', Player(PLAYER_NEUTRAL_PASSIVE), udg_SDtavern[4], 310.00)
-        set udg_real_shop[4]=GetLastCreatedUnit()
-        set udg_X=1
-        loop
-            exitwhen udg_X > 4
-            call GroupAddUnitSimple(udg_real_shop[udg_X], udg_realshops)
-            set udg_X=udg_X + 1
-        endloop
-        // Team 1
-        set udg_X=1
-        loop
-            exitwhen udg_X > 11
-            call AddUnitToStockBJ(udg_hero[udg_X], udg_real_shop[1], 1, 1)
-            set udg_X=udg_X + 1
-        endloop
-        // Team 2
-        set udg_X=12
-        loop
-            exitwhen udg_X > 23
-            call AddUnitToStockBJ(udg_hero[udg_X], udg_real_shop[2], 1, 1)
-            set udg_X=udg_X + 1
-        endloop
-        // Team 3
-        set udg_X=24
-        loop
-            exitwhen udg_X > 35
-            call AddUnitToStockBJ(udg_hero[udg_X], udg_real_shop[3], 1, 1)
-            set udg_X=udg_X + 1
-        endloop
-        // Team 4
-        set udg_X=36
-        loop
-            exitwhen udg_X > 47
-            call AddUnitToStockBJ(udg_hero[udg_X], udg_real_shop[4], 1, 1)
-            set udg_X=udg_X + 1
-        endloop
-        // delete heros
-        set udg_temp_unitgroup=GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE))
-        call ForGroupBJ(udg_temp_unitgroup, function Trig_Start_SD_Func022Func027A)
+        call HeroPick_DealPools()
     endif
+    set udg_temp_unitgroup=GetUnitsInRectOfPlayer(gg_rct_ALL_HERO, Player(PLAYER_NEUTRAL_PASSIVE))
+    call ForGroupBJ(udg_temp_unitgroup, function Trig_Start_SD_Func022Func043A)
     call DestroyGroup(udg_temp_unitgroup)
-    call DestroyGroup(udg_temp_unitgroup2)
-    call DestroyGroup(udg_temp_unitgroup3)
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
@@ -19364,7 +20653,9 @@ function Trig_Start_AP_Actions takes nothing returns nothing
     call RemoveLocation(udg_temp_point)
     set udg_selected_mode=2
     set udg_game_mode_display[3]=" AP"
-    call TimerDialogDisplayBJ(false, udg_timer_window_voting)
+    if udg_timer_window_voting != null then
+        call TimerDialogDisplayBJ(false, udg_timer_window_voting)
+    endif
     call DisplayTextToForce(GetPlayersAll(), "TRIGSTR_11525")
     // START REPICK TIMER
     call StartTimerBJ(udg_timer_repick, false, 150.00)
@@ -19405,7 +20696,7 @@ function Trig_Start_AP_Actions takes nothing returns nothing
     set udg_real_shop[21]=GetLastCreatedUnit()
     set udg_X=1
     loop
-        exitwhen udg_X > 8
+        exitwhen udg_X > 9
         call CreateTextTagUnitBJ(( "#" + I2S(udg_X) ), udg_real_shop[( 12 + udg_X )], 0, 10, 100, 100, 100, 0)
         set udg_X=udg_X + 1
     endloop
@@ -19413,60 +20704,6 @@ function Trig_Start_AP_Actions takes nothing returns nothing
     loop
         exitwhen udg_X > 21
         call GroupAddUnitSimple(udg_real_shop[udg_X], udg_realshops)
-        set udg_X=udg_X + 1
-    endloop
-    set udg_X=1
-    loop
-        exitwhen udg_X > 11
-        call AddUnitToStockBJ(udg_hero_type[udg_X], udg_real_shop[13], 3, udg_ap_number_of_heros)
-        set udg_X=udg_X + 1
-    endloop
-    set udg_X=12
-    loop
-        exitwhen udg_X > 22
-        call AddUnitToStockBJ(udg_hero_type[udg_X], udg_real_shop[14], 3, udg_ap_number_of_heros)
-        set udg_X=udg_X + 1
-    endloop
-    set udg_X=23
-    loop
-        exitwhen udg_X > 33
-        call AddUnitToStockBJ(udg_hero_type[udg_X], udg_real_shop[15], 3, udg_ap_number_of_heros)
-        set udg_X=udg_X + 1
-    endloop
-    set udg_X=34
-    loop
-        exitwhen udg_X > 44
-        call AddUnitToStockBJ(udg_hero_type[udg_X], udg_real_shop[16], 3, udg_ap_number_of_heros)
-        set udg_X=udg_X + 1
-    endloop
-    set udg_X=45
-    loop
-        exitwhen udg_X > 55
-        call AddUnitToStockBJ(udg_hero_type[udg_X], udg_real_shop[17], 3, udg_ap_number_of_heros)
-        set udg_X=udg_X + 1
-    endloop
-    set udg_X=56
-    loop
-        exitwhen udg_X > 66
-        call AddUnitToStockBJ(udg_hero_type[udg_X], udg_real_shop[18], 3, udg_ap_number_of_heros)
-        set udg_X=udg_X + 1
-    endloop
-    set udg_X=67
-    loop
-        exitwhen udg_X > 77
-        call AddUnitToStockBJ(udg_hero_type[udg_X], udg_real_shop[19], 3, udg_ap_number_of_heros)
-        set udg_X=udg_X + 1
-    endloop
-    set udg_X=78
-    loop
-        exitwhen udg_X > 88
-        call AddUnitToStockBJ(udg_hero_type[udg_X], udg_real_shop[20], 3, udg_ap_number_of_heros)
-        set udg_X=udg_X + 1
-    endloop
-    set udg_X=89
-    loop
-        exitwhen udg_X > 93
-        call AddUnitToStockBJ(udg_hero_type[udg_X], udg_real_shop[21], 3, udg_ap_number_of_heros)
         set udg_X=udg_X + 1
     endloop
     call EnableSelect(true, true)
@@ -19553,7 +20790,9 @@ function Trig_Start_AR_Actions takes nothing returns nothing
     set udg_selected_mode=1
     set udg_game_mode_display[3]=" AR"
     call EnableSelect(true, true)
-    call TimerDialogDisplayBJ(false, udg_timer_window_voting)
+    if udg_timer_window_voting != null then
+        call TimerDialogDisplayBJ(false, udg_timer_window_voting)
+    endif
     call StartTimerBJ(udg_timer_repick, false, 150.00)
     call CreateTimerDialogBJ(udg_timer_repick, "TRIGSTR_11523")
     set udg_timer_window_repick=GetLastCreatedTimerDialogBJ()
@@ -19571,12 +20810,7 @@ function Trig_Start_AR_Actions takes nothing returns nothing
     loop
         exitwhen udg_X > 12
         if ( Trig_Start_AR_Func022Func001C() ) then
-            call CreateNUnitsAtLoc(1, GetUnitTypeId(GroupPickRandomUnit(udg_temp_unitgroup)), ConvertedPlayer(udg_X), udg_loc_tavern, bj_UNIT_FACING)
-            set udg_temp_unit=GetLastCreatedUnit()
-            call GroupRemoveUnitSimple(udg_temp_unit, udg_temp_unitgroup)
-            set udg_random_hero[udg_X]=GetUnitTypeId(GroupPickRandomUnit(udg_temp_unitgroup))
-            call ForGroupBJ(GetUnitsOfTypeIdAll(udg_random_hero[udg_X]), function Trig_Start_AR_Func022Func001Func005A)
-        else
+            call HeroPick_Grant(udg_X, HeroPick_Draw(HeroPick_TeamOf(udg_X)))
         endif
         set udg_X=udg_X + 1
     endloop
@@ -21226,6 +22460,7 @@ function Trig_Mass_START_Actions takes nothing returns nothing
         call ConditionalTriggerExecute(gg_trg_Destroy_Triggers_2)
         call DestroyTrigger(GetTriggeringTrigger())
     endif
+    call Tavern_OpenAllyPick()
 endfunction
 
 //===========================================================================
@@ -25192,23 +26427,70 @@ function Trig_repick_command_Func002C takes nothing returns boolean
     return true
 endfunction
 
-function Trig_repick_command_Actions takes nothing returns nothing
-    set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
-    if ( Trig_repick_command_Func002C() ) then
-        set udg_temp_unitgroup=GetUnitsOfPlayerMatching(GetTriggerPlayer(), Condition(function Trig_repick_command_Func002Func003002002))
-        set udg_temp_playernumber=GetConvertedPlayerId(GetTriggerPlayer())
-        set udg_temp_player=ConvertedPlayer(udg_temp_playernumber)
-        if ( Trig_repick_command_Func002Func006C() ) then
-            call ForGroupBJ(udg_temp_unitgroup, function Trig_repick_command_Func002Func006Func003A)
-        else
-            call ForGroupBJ(udg_temp_unitgroup, function Trig_repick_command_Func002Func006Func002A)
-        endif
-        call DestroyGroup(udg_temp_unitgroup)
-        call DestroyForce(udg_temp_playergroup)
-    else
-        call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1691")
+function Repick_HasStartItems takes unit hero returns boolean
+    if not UnitHasItemOfTypeBJ(hero, 'stwp') or not UnitHasItemOfTypeBJ(hero, 'I001') then
+        return false
+    elseif not UnitHasItemOfTypeBJ(hero, 'pinv') or not UnitHasItemOfTypeBJ(hero, 'hslv') then
+        return false
     endif
-    call DestroyForce(udg_temp_playergroup)
+    return udg_mode_inhouse or UnitHasItemOfTypeBJ(hero, 'I01C')
+endfunction
+
+function Repick_Do takes integer pn returns nothing
+    local integer id = HeroPick_HeroOf(pn)
+    local unit hero = udg_herO[pn]
+    set udg_repicked[pn] = true
+    set udg_tp_kill[pn] = false
+    set udg_herO[pn] = null
+    call RemoveUnit(hero)
+    call HeroPick_ShowPlainName(pn)
+    if udg_selected_mode == 1 then
+        call HeroPick_Grant(pn, HeroPick_DrawOther(HeroPick_TeamOf(pn), id))
+    endif
+    set hero = null
+endfunction
+
+function Swap_Ready takes integer pn returns boolean
+    return udg_player_active[pn] and not udg_leave_or_votekick[pn] and HeroPick_HeroOf(pn) != 0 and not udg_swapped[pn]
+endfunction
+
+function Swap_AddButton takes integer pn, player ally returns button
+    if not Swap_Ready(GetConvertedPlayerId(ally)) then
+        return null
+    endif
+    return DialogAddButton(udg_dlg_swap[pn], GetPlayerName(ally), 0)
+endfunction
+
+function Swap_TakeHero takes integer pn, unit hero returns nothing
+    call SetUnitOwner(hero, ConvertedPlayer(pn), true)
+    set udg_herO[pn] = hero
+    set udg_picked_hero[pn] = HeroPick_RosterIndex(GetUnitTypeId(hero))
+    set udg_swapped[pn] = true
+    set udg_swapto[pn] = 0
+    call PBI_Rebind(hero)
+    call HeroPick_ShowName(pn, hero)
+endfunction
+
+function Swap_Do takes integer a, integer b returns nothing
+    local unit heroA = udg_herO[a]
+    call Swap_TakeHero(a, udg_herO[b])
+    call Swap_TakeHero(b, heroA)
+    call HeroPick_RefreshAdmin()
+    call DisplayTextToForce(udg_team[HeroPick_TeamOf(a)], udg_orig_player_name[a] + " and " + udg_orig_player_name[b] + " swapped heroes.")
+    set heroA = null
+endfunction
+
+function Trig_repick_command_Actions takes nothing returns nothing
+    local integer pn = GetConvertedPlayerId(GetTriggerPlayer())
+    if udg_repicked[pn] then
+        call DisplayTextToPlayer(GetTriggerPlayer(), 0, 0, "TRIGSTR_1691")
+    elseif HeroPick_HeroOf(pn) == 0 then
+        call DisplayTextToPlayer(GetTriggerPlayer(), 0, 0, "-repick: you have no hero yet.")
+    elseif not Repick_HasStartItems(udg_herO[pn]) then
+        call DisplayTextToPlayer(GetTriggerPlayer(), 0, 0, "TRIGSTR_1692")
+    else
+        call Repick_Do(pn)
+    endif
 endfunction
 
 //===========================================================================
@@ -25273,30 +26555,23 @@ function Trig_swap_command_Func001C takes nothing returns boolean
 endfunction
 
 function Trig_swap_command_Actions takes nothing returns nothing
-    if ( Trig_swap_command_Func001C() ) then
-        set udg_temp_playernumber=GetConvertedPlayerId(GetTriggerPlayer())
-        call DialogClearBJ(udg_dlg_swap[udg_temp_playernumber])
-        set udg_temp_unitgroup=GetUnitsOfPlayerMatching(udg_ally1[udg_temp_playernumber], Condition(function Trig_swap_command_Func001Func006002002))
-        set udg_temp_unitgroup2=GetUnitsOfPlayerMatching(udg_ally2[udg_temp_playernumber], Condition(function Trig_swap_command_Func001Func007002002))
-        call DialogSetMessageBJ(udg_dlg_swap[udg_temp_playernumber], "TRIGSTR_1687")
-        if ( Trig_swap_command_Func001Func009C() ) then
-            call DialogAddButtonBJ(udg_dlg_swap[udg_temp_playernumber], GetPlayerName(udg_ally1[udg_temp_playernumber]))
-            set udg_dlg_swap_btn_1[udg_temp_playernumber]=GetLastCreatedButtonBJ()
-        else
-        endif
-        if ( Trig_swap_command_Func001Func010C() ) then
-            call DialogAddButtonBJ(udg_dlg_swap[udg_temp_playernumber], GetPlayerName(udg_ally2[udg_temp_playernumber]))
-            set udg_dlg_swap_btn_2[udg_temp_playernumber]=GetLastCreatedButtonBJ()
-        else
-        endif
-        call DialogAddButtonBJ(udg_dlg_swap[udg_temp_playernumber], "TRIGSTR_1688")
-        set udg_dlg_swap_btn_3[udg_temp_playernumber]=GetLastCreatedButtonBJ()
-        call DialogDisplayBJ(true, udg_dlg_swap[udg_temp_playernumber], GetTriggerPlayer())
+    local player p = GetTriggerPlayer()
+    local integer pn = GetConvertedPlayerId(p)
+    if udg_swapped[pn] then
+        call DisplayTextToPlayer(p, 0, 0, "TRIGSTR_1686")
+    elseif HeroPick_HeroOf(pn) == 0 then
+        call DisplayTextToPlayer(p, 0, 0, "-swap: you have no hero yet.")
+    elseif not Swap_Ready(GetConvertedPlayerId(udg_ally1[pn])) and not Swap_Ready(GetConvertedPlayerId(udg_ally2[pn])) then
+        call DisplayTextToPlayer(p, 0, 0, "-swap: no teammate with a hero can swap now.")
     else
-        set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
-        call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1686")
-        call DestroyForce(udg_temp_playergroup)
+        call DialogClear(udg_dlg_swap[pn])
+        call DialogSetMessage(udg_dlg_swap[pn], "TRIGSTR_1687")
+        set udg_dlg_swap_btn_1[pn] = Swap_AddButton(pn, udg_ally1[pn])
+        set udg_dlg_swap_btn_2[pn] = Swap_AddButton(pn, udg_ally2[pn])
+        set udg_dlg_swap_btn_3[pn] = DialogAddButton(udg_dlg_swap[pn], "Cancel", 0)
+        call DialogDisplay(p, udg_dlg_swap[pn], true)
     endif
+    set p = null
 endfunction
 
 //===========================================================================
@@ -25391,59 +26666,25 @@ function Trig_swap_execute_Func007C takes nothing returns boolean
 endfunction
 
 function Trig_swap_execute_Actions takes nothing returns nothing
-    set udg_temp_player=GetTriggerPlayer()
-    set udg_temp_playernumber=GetConvertedPlayerId(GetTriggerPlayer())
-    set udg_temp_playernumber_ally_1=GetConvertedPlayerId(udg_ally1[udg_temp_playernumber])
-    set udg_temp_playernumber_ally_2=GetConvertedPlayerId(udg_ally2[udg_temp_playernumber])
-    call DialogDisplayBJ(false, udg_dlg_swap[udg_temp_playernumber], udg_temp_player)
-    if ( Trig_swap_execute_Func006C() ) then
-        call DisplayTextToForce(GetForceOfPlayer(GetTriggerPlayer()), ( "You´ve selected to swap heros with " + ( GetPlayerName(udg_ally1[udg_temp_playernumber]) + " - awaiting response." ) ))
-        call DisplayTextToForce(GetForceOfPlayer(udg_ally1[udg_temp_playernumber]), ( GetPlayerName(GetTriggerPlayer()) + " wants to swap heros with you!" ))
-        set udg_swapto[udg_temp_playernumber]=udg_temp_playernumber_ally_1
-        if ( Trig_swap_execute_Func006Func004C() ) then
-            // changing swapped = true, no double swap
-            set udg_swapped[udg_temp_playernumber]=true
-            set udg_swapped[udg_temp_playernumber_ally_1]=true
-            // change ownershop of units
-            call SetUnitOwner(udg_herO[udg_temp_playernumber], udg_ally1[udg_temp_playernumber], true)
-            call SetUnitOwner(udg_herO[udg_temp_playernumber_ally_1], udg_temp_player, true)
-            // change names of players
-            call ForGroupBJ(GetUnitsOfPlayerMatching(udg_temp_player, Condition(function Trig_swap_execute_Func006Func004Func010001002)), function Trig_swap_execute_Func006Func004Func010A)
-            call SetPlayerName(udg_temp_player, ( ( "(" + ( GetUnitName(udg_herO[udg_temp_playernumber]) + ") " ) ) + udg_orig_player_name[udg_temp_playernumber] ))
-            call ForGroupBJ(GetUnitsOfPlayerMatching(ConvertedPlayer(udg_temp_playernumber_ally_1), Condition(function Trig_swap_execute_Func006Func004Func012001002)), function Trig_swap_execute_Func006Func004Func012A)
-            call SetPlayerName(udg_ally1[udg_temp_playernumber], ( ( "(" + GetUnitName(udg_herO[udg_temp_playernumber_ally_1]) ) + ( ")" + udg_orig_player_name[udg_temp_playernumber_ally_1] ) ))
-            // swap hero #
-            set udg_temp_int=udg_picked_hero[udg_temp_playernumber]
-            set udg_picked_hero[udg_temp_playernumber]=udg_picked_hero[udg_temp_playernumber_ally_1]
-            set udg_picked_hero[udg_temp_playernumber_ally_1]=udg_temp_int
-        else
-        endif
-    else
+    local player p = GetTriggerPlayer()
+    local integer pn = GetConvertedPlayerId(p)
+    local integer ally = 0
+    if GetClickedButton() == udg_dlg_swap_btn_1[pn] then
+        set ally = GetConvertedPlayerId(udg_ally1[pn])
+    elseif GetClickedButton() == udg_dlg_swap_btn_2[pn] then
+        set ally = GetConvertedPlayerId(udg_ally2[pn])
     endif
-    if ( Trig_swap_execute_Func007C() ) then
-        call DisplayTextToForce(GetForceOfPlayer(GetTriggerPlayer()), ( "You´ve selected to swap heros with " + ( GetPlayerName(udg_ally2[udg_temp_playernumber]) + " - awaiting response." ) ))
-        call DisplayTextToForce(GetForceOfPlayer(udg_ally2[udg_temp_playernumber]), ( GetPlayerName(GetTriggerPlayer()) + " wants to swap heros with you!" ))
-        set udg_swapto[udg_temp_playernumber]=GetConvertedPlayerId(udg_ally2[udg_temp_playernumber])
-        if ( Trig_swap_execute_Func007Func005C() ) then
-            // changing swapped = true, no double swap
-            set udg_swapped[udg_temp_playernumber]=true
-            set udg_swapped[udg_temp_playernumber_ally_2]=true
-            // change ownershop of units
-            call SetUnitOwner(udg_herO[udg_temp_playernumber], udg_ally2[udg_temp_playernumber], true)
-            call SetUnitOwner(udg_herO[udg_temp_playernumber_ally_2], udg_temp_player, true)
-            // change names of players
-            call ForGroupBJ(GetUnitsOfPlayerMatching(ConvertedPlayer(udg_temp_playernumber), Condition(function Trig_swap_execute_Func007Func005Func008001002)), function Trig_swap_execute_Func007Func005Func008A)
-            call SetPlayerName(udg_temp_player, ( ( "(" + ( GetUnitName(udg_herO[udg_temp_playernumber]) + ") " ) ) + udg_orig_player_name[udg_temp_playernumber] ))
-            call ForGroupBJ(GetUnitsOfPlayerMatching(ConvertedPlayer(udg_temp_playernumber_ally_2), Condition(function Trig_swap_execute_Func007Func005Func010001002)), function Trig_swap_execute_Func007Func005Func010A)
-            call SetPlayerName(udg_ally2[udg_temp_playernumber], ( ( "(" + GetUnitName(udg_herO[udg_temp_playernumber_ally_2]) ) + ( ")" + udg_orig_player_name[udg_temp_playernumber_ally_2] ) ))
-            // swap hero #
-            set udg_temp_int=udg_picked_hero[udg_temp_playernumber]
-            set udg_picked_hero[udg_temp_playernumber]=udg_picked_hero[udg_temp_playernumber_ally_2]
-            set udg_picked_hero[udg_temp_playernumber_ally_2]=udg_temp_int
-        else
-        endif
-    else
+    set udg_swapto[pn] = 0
+    if ally != 0 and not (Swap_Ready(pn) and Swap_Ready(ally)) then
+        call DisplayTextToPlayer(p, 0, 0, "That swap is no longer possible.")
+    elseif ally != 0 and udg_swapto[ally] == pn then
+        call Swap_Do(pn, ally)
+    elseif ally != 0 then
+        set udg_swapto[pn] = ally
+        call DisplayTextToPlayer(p, 0, 0, "You asked to swap heroes with " + GetPlayerName(ConvertedPlayer(ally)) + ". They accept by choosing you in -swap.")
+        call DisplayTextToPlayer(ConvertedPlayer(ally), 0, 0, GetPlayerName(p) + " wants to swap heroes with you. Type |cffffcc00-swap|r and choose them to accept.")
     endif
+    set p = null
 endfunction
 
 //===========================================================================
@@ -39356,46 +40597,75 @@ function Trig_HERO_Jaina_Ulti_Func030003001003 takes nothing returns boolean
 endfunction
 
 function Trig_HERO_Jaina_Ulti_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    set udg_temp_point_caster=GetSpellTargetLoc()
-    set udg_tripple_level=GetUnitAbilityLevelSwapped('A048', udg_temp_unit)
+    // The three orbs and both points used to live in globals across 4s of waits, so a second
+    // Jaina ult in that window made this thread order and remove the OTHER cast's orbs and free
+    // its locations. udg_orb[3] is still published because the enum filter below reads it.
+    // Two of the three creation points were also overwritten without being removed.
+    local unit caster= GetTriggerUnit()
+    local player owner= GetOwningPlayer(caster)
+    local location center= GetSpellTargetLoc()
+    local integer lvl= GetUnitAbilityLevelSwapped('A048', caster)
+    local unit orb1
+    local unit orb2
+    local unit orb3
+    local location pt
+    local group targets
+    set udg_temp_unit=caster
+    set udg_temp_player=owner
+    set udg_tripple_level=lvl
     // create ORBs
-    set udg_temp_point=PolarProjectionBJ(udg_temp_point_caster, 80.00, 0)
-    call CreateNUnitsAtLoc(1, 'h01L', udg_temp_player, udg_temp_point, bj_UNIT_FACING)
-    set udg_orb[1]=GetLastCreatedUnit()
-    set udg_temp_point=PolarProjectionBJ(udg_temp_point_caster, 80.00, 120.00)
-    call CreateNUnitsAtLoc(1, 'h01M', udg_temp_player, udg_temp_point, bj_UNIT_FACING)
-    set udg_orb[2]=GetLastCreatedUnit()
-    set udg_temp_point=PolarProjectionBJ(udg_temp_point_caster, 80.00, 240.00)
-    call CreateNUnitsAtLoc(1, 'h01N', udg_temp_player, udg_temp_point, bj_UNIT_FACING)
-    set udg_orb[3]=GetLastCreatedUnit()
+    set pt=PolarProjectionBJ(center, 80.00, 0)
+    call CreateNUnitsAtLoc(1, 'h01L', owner, pt, bj_UNIT_FACING)
+    set orb1=GetLastCreatedUnit()
+    call RemoveLocation(pt)
+    set pt=PolarProjectionBJ(center, 80.00, 120.00)
+    call CreateNUnitsAtLoc(1, 'h01M', owner, pt, bj_UNIT_FACING)
+    set orb2=GetLastCreatedUnit()
+    call RemoveLocation(pt)
+    set pt=PolarProjectionBJ(center, 80.00, 240.00)
+    call CreateNUnitsAtLoc(1, 'h01N', owner, pt, bj_UNIT_FACING)
+    set orb3=GetLastCreatedUnit()
+    call RemoveLocation(pt)
+    set udg_orb[1]=orb1
+    set udg_orb[2]=orb2
+    set udg_orb[3]=orb3
     // add abilities
-    call UnitAddAbilityBJ('A063', udg_orb[1])
-    call UnitAddAbilityBJ('A064', udg_orb[2])
-    call UnitAddAbilityBJ('A065', udg_orb[3])
+    call UnitAddAbilityBJ('A063', orb1)
+    call UnitAddAbilityBJ('A064', orb2)
+    call UnitAddAbilityBJ('A065', orb3)
     // set levels
-    call SetUnitAbilityLevelSwapped('A063', udg_orb[1], udg_tripple_level)
-    call SetUnitAbilityLevelSwapped('A064', udg_orb[2], udg_tripple_level)
-    call SetUnitAbilityLevelSwapped('A065', udg_orb[3], udg_tripple_level)
+    call SetUnitAbilityLevelSwapped('A063', orb1, lvl)
+    call SetUnitAbilityLevelSwapped('A064', orb2, lvl)
+    call SetUnitAbilityLevelSwapped('A065', orb3, lvl)
     // Frost ORB
-    call IssueImmediateOrderBJ(udg_orb[1], "stomp")
+    call IssueImmediateOrderBJ(orb1, "stomp")
     call TriggerSleepAction(1.00)
     // Fire ORB
-    call IssuePointOrderLocBJ(udg_orb[2], "rainoffire", GetUnitLoc(udg_orb[2]))
+    set pt=GetUnitLoc(orb2)
+    call IssuePointOrderLocBJ(orb2, "rainoffire", pt)
+    call RemoveLocation(pt)
     call TriggerSleepAction(1.00)
     // Lightning ORB
-    call IssueTargetOrderBJ(udg_orb[3], "chainlightning", GroupPickRandomUnit(GetUnitsInRangeOfLocMatching(512, GetUnitLoc(udg_orb[3]), Condition(function Trig_HERO_Jaina_Ulti_Func030003001003))))
+    set udg_orb[3]=orb3
+    set pt=GetUnitLoc(orb3)
+    set targets=GetUnitsInRangeOfLocMatching(512, pt, Condition(function Trig_HERO_Jaina_Ulti_Func030003001003))
+    call IssueTargetOrderBJ(orb3, "chainlightning", GroupPickRandomUnit(targets))
+    call DestroyGroup(targets)
+    call RemoveLocation(pt)
     call TriggerSleepAction(2.00)
     // remove ORBs
-    set udg_X=1
-    loop
-        exitwhen udg_X > 3
-        call RemoveUnit(udg_orb[udg_X])
-        set udg_X=udg_X + 1
-    endloop
-    call RemoveLocation(udg_temp_point)
-    call RemoveLocation(udg_temp_point_caster)
+    call RemoveUnit(orb1)
+    call RemoveUnit(orb2)
+    call RemoveUnit(orb3)
+    call RemoveLocation(center)
+    set caster=null
+    set owner=null
+    set center=null
+    set orb1=null
+    set orb2=null
+    set orb3=null
+    set pt=null
+    set targets=null
 endfunction
 
 //===========================================================================
