@@ -22818,6 +22818,7 @@ function Trig_KOTH_Setup_Actions takes nothing returns nothing
     // Starts timers for each level of the hill
     call StartTimerBJ(udg_KOTH_Second_Hill_Timer, false, 900.00)
     call StartTimerBJ(udg_KOTH_Third_Hill_Timer, false, 1800.00)
+    call StartTimerBJ(udg_KOTH_Fourth_Hill_Timer, false, 2700.00)
 endfunction
 
 function InitTrig_KOTH_Setup takes nothing returns nothing
@@ -23291,7 +23292,7 @@ function Trig_KOTH_Second_Hill_Actions takes nothing returns nothing
     else
     endif
     //                                                                                                     
-    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "TRIGSTR_6706")
+    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "The second hill has spawned at a rate of " + I2S(udg_KOTH_Gold_Rewarded) + "g per team every 3 seconds!")
     //                                                                                                     
     // Reset the hill (creates a new second hill using the new gold values):
     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
@@ -23314,7 +23315,7 @@ endfunction
 function Trig_KOTH_Third_Hill_Actions takes nothing returns nothing
     // THIS TIMER IS STARTED IN: Game mode/King Of The Hill/KOTH Setup
     //                                                                                                     
-    // Update the second hill gold:
+    // Update the third hill gold:
     set udg_KOTH_Level=4
     set udg_KOTH_HP=1300
     set udg_KOTH_Gold_Starting_Total=99999
@@ -23328,9 +23329,9 @@ function Trig_KOTH_Third_Hill_Actions takes nothing returns nothing
     else
     endif
     //                                                                                                     
-    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "TRIGSTR_3643")
+    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "The third hill has spawned at a rate of " + I2S(udg_KOTH_Gold_Rewarded) + "g per team every 3 seconds!")
     //                                                                                                     
-    // Reset the hill (creates a new second hill using the new gold values):
+    // Reset the hill (creates a new third hill using the new gold values):
     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
     call TriggerExecute(gg_trg_KOTH_Reset_Hill)
 endfunction
@@ -23351,7 +23352,7 @@ endfunction
 function Trig_KOTH_Fourth_Hill_Actions takes nothing returns nothing
     // THIS TIMER IS STARTED IN: Game mode/King Of The Hill/KOTH Setup
     //                                                                                                     
-    // Update the second hill gold:
+    // Update the fourth hill gold:
     set udg_KOTH_Level=5
     set udg_KOTH_HP=1750
     set udg_KOTH_Gold_Starting_Total=99999
@@ -23365,9 +23366,9 @@ function Trig_KOTH_Fourth_Hill_Actions takes nothing returns nothing
     else
     endif
     //                                                                                                     
-    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "TRIGSTR_1156")
+    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "The fourth hill has spawned at a rate of " + I2S(udg_KOTH_Gold_Rewarded) + "g per team every 3 seconds!")
     //                                                                                                     
-    // Reset the hill (creates a new second hill using the new gold values):
+    // Reset the hill (creates a new fourth hill using the new gold values):
     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
     call TriggerExecute(gg_trg_KOTH_Reset_Hill)
 endfunction
