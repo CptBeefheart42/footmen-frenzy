@@ -1,0 +1,2763 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+index dec60b5ce1070a5d6be6b4bc9d2d6eff113f92a8..9278ed87e9bd0be35269ef757aaabf78471ff83a 100644
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -3003,7 +3003,7 @@ umpr unreal = 5                         # Mana Regeneration
+ ua1b int = 100                          # Attack 1 - Damage Base
+ upgr string = ""                        # Upgrades Used
+ ubba int = 2000                         # Gold Bounty Awarded - Base
+-ulev int = 20                           # Level
++ulev int = 15                           # Level
+ util string = "*"                       # Tilesets
+ udup int = 1                            # Defense Upgrade Bonus
+ umpi int = 1500                         # Mana Initial Amount
+@@ -5224,7 +5224,7 @@ umpr unreal = 15                        # Mana Regeneration
+ ua1b int = 225                          # Attack 1 - Damage Base
+ upgr string = "R00K,R00M,Rhar,Rhme,R001,R002,R003" # Upgrades Used
+ ubba int = 3000                         # Gold Bounty Awarded - Base
+-ulev int = 50                           # Level
++ulev int = 20                           # Level
+ util string = "*"                       # Tilesets
+ umpi int = 5000                         # Mana Initial Amount
+ umpm int = 5000                         # Mana Maximum
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+index 6bf42424eb41310f080f217b4ee4f5ae604b17a8..d4b55a8292a955e0959c5bf571c3bb0df51694cb 100644
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -3244,49 +3244,6 @@ integer array FFP_PairSent
+ // F3's teammate was chosen through F3 (no autopool), and whether the open pooling question came from F3
+ boolean array FFP_f3Only
+ boolean array FFP_dialogFromF3
+-constant real P67_POST7_RATE = 70.00
+-constant real P67_CATCHUP_RATE = 200.00
+-constant real P67_APPROACH6_RATE = 150.00
+-boolean P67_Running = false
+-boolean P67_Reached4 = false
+-boolean P67_Reached6 = false
+-boolean P78_Reached10 = false
+-constant real P80_FREE_LEAD = 1.00
+-constant real P80_REDUCTION_PER_LEVEL = 0.15
+-constant real P80_MAX_REDUCTION = 0.60
+-constant integer P80_MIN_LEVEL = 7
+-boolean P80_Running = false
+-boolean P80_Initialized = false
+-hashtable P80_Rewards = null
+-integer P80_Sequence = 0
+-boolean array P80_BountyWasOn
+-real array P80_GoldRemainder
+-real array P80_XPRemainder
+-unit array P80_LastHero
+-constant real P79_LAG_SECONDS = 90.00
+-constant real P79_MIN_GAP = 1.00
+-constant real P79_BONUS_PER_LEVEL = 0.40
+-constant real P79_MAX_SHARE_BONUS = 1.00
+-constant real P79_WAVE_LEVEL_CAP = 0.50
+-timer P79_Clock = null
+-hashtable P79_Table = null
+-unit array P79_Hero
+-integer array P79_Target
+-boolean array P79_Waiting
+-boolean array P79_Active
+-real array P79_Since
+-integer array P79_WaveBonus
+-integer array P79_WaveCap
+-constant real P78_BONUS_PER_LEVEL = 40.00
+-constant integer P78_XP_LEVEL7 = 2700
+-constant integer P78_XP_LEVEL8 = 3500
+-constant integer P78_XP_LEVEL9 = 4400
+-constant integer P78_XP_LEVEL10 = 5400
+-boolean P67_MassEnded = false
+-boolean P67_FirstColo = false
+-real array P67_Remainder
+-unit array P67_LastHero
+-
+ hashtable MW_Hash = null
+ group sf_sinkhole_enum_group=null
+ real array sf_glaive_x
+@@ -8179,7 +8136,12 @@ function FFGS_ApplyUnit takes unit u, integer idx, integer pn returns nothing
+     call BlzSetUnitDiceSides(u, udg_unit_att_dice_sides[idx], 0)
+     call BlzSetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[idx])
+     call MF_SetAttackRange(u, udg_unit_range_actual[idx])
+-    call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[idx])
++    // W-RC6 eight-second spawn paths end at level two regardless of the configured tier.
++    if (idx >= 1 and idx <= 2) or (idx >= 4 and idx <= 8) or (idx >= 10 and idx <= 13) or (idx >= 32 and idx <= 38) or (idx >= 40 and idx <= 43) then
++        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 2)
++    else
++        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[idx])
++    endif
+     if udg_mode_overdrive then
+ 
+     endif
+@@ -22353,13 +22315,13 @@ function Trig_MODE_set_bounties_Actions takes nothing returns nothing
+ set udg_unit_bounty_base[0]=25
+ set udg_unit_bounty_base[1]=55
+ set udg_unit_bounty_base[2]=102
+-set udg_unit_bounty_base[3]=31
++set udg_unit_bounty_base[3]=34
+ set udg_unit_bounty_base[4]=63
+ set udg_unit_bounty_base[5]=125
+ set udg_unit_bounty_base[6]=51
+ set udg_unit_bounty_base[7]=54
+ set udg_unit_bounty_base[8]=105
+-set udg_unit_bounty_base[9]=35
++set udg_unit_bounty_base[9]=38
+ set udg_unit_bounty_base[10]=49
+ set udg_unit_bounty_base[11]=63
+ set udg_unit_bounty_base[12]=125
+@@ -22367,13 +22329,13 @@ set udg_unit_bounty_base[13]=42
+ set udg_unit_bounty_base[14]=49
+ set udg_unit_bounty_base[15]=53
+ set udg_unit_bounty_base[16]=39
+-set udg_unit_bounty_base[17]=20
++set udg_unit_bounty_base[17]=23
+ set udg_unit_bounty_base[18]=39
+ set udg_unit_bounty_base[19]=51
+ set udg_unit_bounty_base[20]=39
+-set udg_unit_bounty_base[21]=38
++set udg_unit_bounty_base[21]=41
+ set udg_unit_bounty_base[22]=44
+-set udg_unit_bounty_base[23]=35
++set udg_unit_bounty_base[23]=38
+ set udg_unit_bounty_base[24]=58
+ set udg_unit_bounty_base[25]=105
+ 
+@@ -23719,711 +23681,13 @@ endfunction
+ 
+ // The dialog startup removes h01G/h03Y selectors. Neutral taverns still need
+ // a nearby owned unit, so supply inert buyers without restoring the old menu.
+-// Pub early progression. All rewards still originate from kills.
++// The 799W-RC6 native experience and bounty rules apply to every mode.
++// Kept as an explicit compatibility check for tools that inspect the public XP override.
+ function P67_Enabled takes nothing returns boolean
+-    return udg_mode_pub and not FFR4Pro and not udg_mode_promode and not FFMode4K and not FFModePrivateVote and not udg_mode_inhouse and not udg_mode_overdrive and not udg_mode_no_mass and udg_colossal_on
+-endfunction
+-
+-function P67_ValidHero takes unit u returns boolean
+-    local integer pn
+-    if u == null or GetUnitTypeId(u) == 0 or not IsUnitType(u, UNIT_TYPE_HERO) or IsUnitIllusion(u) then
+-        return false
+-    endif
+-    set pn = GetPlayerId(GetOwningPlayer(u)) + 1
+-    if pn < 1 or pn > 12 then
+-        return false
+-    endif
+-    return udg_player_active[pn] and udg_herO[pn] == u
+-endfunction
+-
+-// Percent, not a multiplier. Kept pure for boundary tests and tuning.
+-function P67_Rate takes integer level, boolean reached4, boolean reached6, boolean massEnded, boolean firstColo returns real
+-    if level >= 7 then
+-        return P67_POST7_RATE
+-    endif
+-    if firstColo or (level < 4 and reached4) then
+-        return P67_CATCHUP_RATE
+-    endif
+-    if level < 6 and (massEnded or reached6) then
+-        return P67_APPROACH6_RATE
+-    endif
+-    return 100.00
+-endfunction
+-
+-// Percentage points added to the existing 70% rate. No XP is granted here.
+-function P78_Rate takes integer level, integer xp, boolean unlocked, real baseRate returns real
+-    local integer lower
+-    local integer upper
+-    local real progress
+-    if not unlocked or level < 7 or level >= 10 then
+-        return baseRate
+-    endif
+-    if level == 7 then
+-        set lower = P78_XP_LEVEL7
+-        set upper = P78_XP_LEVEL8
+-    else
+-        if level == 8 then
+-            set lower = P78_XP_LEVEL8
+-            set upper = P78_XP_LEVEL9
+-        else
+-            set lower = P78_XP_LEVEL9
+-            set upper = P78_XP_LEVEL10
+-        endif
+-    endif
+-    set progress = RMaxBJ(0.00, RMinBJ(1.00, I2R(xp - lower) / I2R(upper - lower)))
+-    return baseRate + P78_BONUS_PER_LEVEL * (10.00 - I2R(level) - progress)
+-endfunction
+-
+-function P67_HeroRate takes unit u returns real
+-    local integer pn = GetPlayerId(GetOwningPlayer(u)) + 1
+-    // Keep the existing anti-cheat XP penalty authoritative.
+-    if udg_maphack[pn] then
+-        return 25.00
+-    endif
+-    return P78_Rate(GetHeroLevel(u), GetHeroXP(u), P78_Reached10, P67_Rate(GetHeroLevel(u), P67_Reached4, P67_Reached6, P67_MassEnded, P67_FirstColo))
+-endfunction
+-
+-// Stock cumulative XP thresholds, verified against this map's gameplay constants.
+-function P79_LevelXP takes integer level returns integer
+-    if level <= 1 then
+-        return 0
+-    endif
+-    return 50 * level * (level + 1) - 100
+-endfunction
+-
+-function P79_FractionalLevel takes unit u returns real
+-    local integer level = GetHeroLevel(u)
+-    local integer lower = P79_LevelXP(level)
+-    local integer upper = P79_LevelXP(level + 1)
+-    return I2R(level) + RMaxBJ(0.00, RMinBJ(1.00, I2R(GetHeroXP(u) - lower) / I2R(upper - lower)))
+-endfunction
+-
+-function P79_NextTarget takes integer level returns integer
+-    if level < 10 then
+-        return 10
+-    endif
+-    if level < 13 then
+-        return 13
+-    endif
+-    if level < 16 then
+-        return 16
+-    endif
+-    return 0
+-endfunction
+-
+-// A strict majority prevents one fed carry from qualifying an entire team.
+-function P79_TeamReached takes integer team, integer target returns boolean
+-    local integer pn = 1
+-    local integer count = 0
+-    local integer reached = 0
+-    local unit u
+-    if udg_force_defeat[team] then
+-        return false
+-    endif
+-    loop
+-        exitwhen pn > 12
+-        set u = udg_herO[pn]
+-        if udg_teamnumber[pn] == team and P67_ValidHero(u) then
+-            set count = count + 1
+-            if GetHeroLevel(u) >= target then
+-                set reached = reached + 1
+-            endif
+-        endif
+-        set pn = pn + 1
+-    endloop
+-    set u = null
+-    return count > 0 and reached * 2 > count
+-endfunction
+-
+-function P79_TeamPresent takes integer team returns boolean
+-    local integer pn = 1
+-    if udg_force_defeat[team] then
+-        return false
+-    endif
+-    loop
+-        exitwhen pn > 12
+-        if udg_teamnumber[pn] == team and P67_ValidHero(udg_herO[pn]) then
+-            return true
+-        endif
+-        set pn = pn + 1
+-    endloop
+     return false
+ endfunction
+ 
+-function P79_FieldAhead takes integer ownTeam, integer target returns boolean
+-    local integer team = 1
+-    local integer count = 0
+-    local integer opponents = 0
+-    loop
+-        exitwhen team > 4
+-        if team != ownTeam and P79_TeamPresent(team) then
+-            set opponents = opponents + 1
+-            if P79_TeamReached(team, target) then
+-                set count = count + 1
+-            endif
+-        endif
+-        set team = team + 1
+-    endloop
+-    return opponents > 0 and count * 2 > opponents
+-endfunction
+-
+-function P79_Refresh takes nothing returns nothing
+-    local integer pn = 1
+-    local integer target
+-    local real now
+-    local real gap
+-    local unit u
+-    if not P67_Enabled() then
+-        return
+-    endif
+-    if P79_Clock == null then
+-        set P79_Clock = CreateTimer()
+-        call TimerStart(P79_Clock, 1000000.00, false, null)
+-    endif
+-    set now = TimerGetElapsed(P79_Clock)
+-    loop
+-        exitwhen pn > 12
+-        set u = udg_herO[pn]
+-        set target = 0
+-        if P67_ValidHero(u) and not udg_maphack[pn] and not udg_force_defeat[udg_teamnumber[pn]] then
+-            set target = P79_NextTarget(GetHeroLevel(u))
+-        endif
+-        if P79_Hero[pn] != u or P79_Target[pn] != target then
+-            set P79_Hero[pn] = u
+-            set P79_Target[pn] = target
+-            set P79_Active[pn] = false
+-            set P79_Waiting[pn] = false
+-        endif
+-        if target > 0 then
+-            set gap = I2R(target) - P79_FractionalLevel(u)
+-            if P79_FieldAhead(udg_teamnumber[pn], target) and (P79_Active[pn] or gap >= P79_MIN_GAP) then
+-                if not P79_Waiting[pn] then
+-                    set P79_Since[pn] = now
+-                    set P79_Waiting[pn] = true
+-                endif
+-                if now - P79_Since[pn] >= P79_LAG_SECONDS then
+-                    set P79_Active[pn] = true
+-                endif
+-            else
+-                set P79_Active[pn] = false
+-                set P79_Waiting[pn] = false
+-            endif
+-        else
+-            set P79_Active[pn] = false
+-            set P79_Waiting[pn] = false
+-        endif
+-        set pn = pn + 1
+-    endloop
+-    set u = null
+-endfunction
+-
+-function P79_Extra takes real baseXP, integer sharers, real gap, integer missing, integer allowance returns integer
+-    local real bonusRate
+-    if sharers <= 0 or missing <= 0 or allowance <= 0 then
+-        return 0
+-    endif
+-    set bonusRate = RMinBJ(P79_MAX_SHARE_BONUS, RMaxBJ(0.00, gap * P79_BONUS_PER_LEVEL))
+-    return IMinBJ(missing, IMinBJ(allowance, R2I(baseXP * bonusRate / I2R(sharers))))
+-endfunction
+-
+-
+-// Multiplicative reward factor. Fractional levels make the transition smooth.
+-function P80_Curve takes real ownLevel, real opposingLevel returns real
+-    if ownLevel < I2R(P80_MIN_LEVEL) or opposingLevel <= 0.00 then
+-        return 1.00
+-    endif
+-    return 1.00 - RMinBJ(P80_MAX_REDUCTION, RMaxBJ(0.00, ownLevel - opposingLevel - P80_FREE_LEAD) * P80_REDUCTION_PER_LEVEL)
+-endfunction
+-
+-function P80_TeamLevel takes integer team returns real
+-    local integer pn = 1
+-    local integer count = 0
+-    local real total = 0.00
+-    if team < 1 or team > 4 then
+-        return 0.00
+-    endif
+-    loop
+-        exitwhen pn > 12
+-        // Dead heroes count: dying must not lower the team's protection baseline.
+-        if udg_teamnumber[pn] == team and P67_ValidHero(udg_herO[pn]) then
+-            set total = total + P79_FractionalLevel(udg_herO[pn])
+-            set count = count + 1
+-        endif
+-        set pn = pn + 1
+-    endloop
+-    if count == 0 then
+-        return 0.00
+-    endif
+-    return total / I2R(count)
+-endfunction
+-
+-function P80_Factor takes unit hero, unit victim returns real
+-    local integer pn
+-    local real baseline
+-    if not P67_Enabled() or not P67_ValidHero(hero) or victim == null then
+-        return 1.00
+-    endif
+-    set pn = GetPlayerId(GetOwningPlayer(victim)) + 1
+-    if pn < 1 or pn > 12 or not IsUnitEnemy(victim, GetOwningPlayer(hero)) or IsUnitType(victim, UNIT_TYPE_STRUCTURE) then
+-        return 1.00
+-    endif
+-    set baseline = P80_TeamLevel(udg_teamnumber[pn])
+-    if baseline <= 0.00 then
+-        return 1.00
+-    endif
+-    if IsUnitType(victim, UNIT_TYPE_HERO) then
+-        set baseline = RMaxBJ(baseline, P79_FractionalLevel(victim))
+-    endif
+-    return P80_Curve(P79_FractionalLevel(hero), baseline)
+-endfunction
+-
+-function P80_Gold takes player recipient, unit victim, integer amount returns integer
+-    local integer pn = GetPlayerId(recipient) + 1
+-    local real total
+-    local integer earned
+-    if pn < 1 or pn > 12 or amount <= 0 or not P80_Running or not P67_Enabled() or not FF_CFG_BOUNTY_PUB_GOLD_CATCHUP then
+-        return amount
+-    endif
+-    set total = I2R(amount) * P80_Factor(udg_herO[pn], victim) + P80_GoldRemainder[pn]
+-    set earned = R2I(total)
+-    set P80_GoldRemainder[pn] = total - I2R(earned)
+-    return earned
+-endfunction
+-
+-// Map's GrantHeroXP table and native GrantNormalXP recurrence.
+-function FF_IsTierOne takes integer id returns boolean
+-    return id == 'hrif' or id == 'ohun' or id == 'nskf' or id == 'earc' or id == 'uban'
+-endfunction
+-
+-function P80_BaseXP takes integer level, boolean hero returns integer
+-    if level < 1 then
+-        return 0
+-    endif
+-    if not hero then
+-        return (5 * level * level + 15 * level + 30) / 2
+-    endif
+-    if level == 1 then
+-        return 100
+-    endif
+-    if level == 2 then
+-        return 120
+-    endif
+-    if level == 3 then
+-        return 160
+-    endif
+-    if level == 4 then
+-        return 220
+-    endif
+-    if level == 5 then
+-        return 300
+-    endif
+-    if level <= 14 then
+-        return (level - 2) * 100
+-    endif
+-    if level == 15 then
+-        return 1400
+-    endif
+-    if level == 16 then
+-        return 1800
+-    endif
+-    if level == 17 then
+-        return 2000
+-    endif
+-    return 2200
+-endfunction
+-
+-function P80_Receiver takes unit hero, player killer returns boolean
+-    return P67_ValidHero(hero) and IsUnitAliveBJ(hero) and GetHeroLevel(hero) < 18 and not IsSuspendedXP(hero) and IsUnitAlly(hero, killer)
+-endfunction
+-
+-// Native XP is replaced in normal Pub so the discount is applied BEFORE XP
+-// can level a hero. No post-kill XP removal or skill-point rollback.
+-// The spawn tag keeps surviving Colossals on their own wave's XP curve.
+-function FF_ColoBaseXP takes unit victim, real ordinaryXP returns real
+-    local integer key = GetHandleId(victim)
+-    local integer wave = LoadInteger(P79_Table, key, 0)
+-    if wave == 0 or LoadUnitHandle(P79_Table, key, 1) != victim then
+-        return ordinaryXP
+-    endif
+-    if LoadBoolean(P79_Table, key, 2) then
+-        return 75.00 + 18.75 * I2R(IMinBJ(4, (wave - 1) / 2))
+-    endif
+-    if wave >= 3 then
+-        return ordinaryXP * 0.90
+-    endif
+-    return ordinaryXP
+-endfunction
+-
+-function P80_OnDeath takes nothing returns nothing
+-    local unit victim = GetTriggerUnit()
+-    local unit killer = GetKillingUnit()
+-    local player owner
+-    local integer vp
+-    local integer kp
+-    local integer pn = 1
+-    local integer count = 0
+-    local integer nearby = 0
+-    local integer id
+-    local integer bounty
+-    local integer dice
+-    local integer sides
+-    local real baseXP
+-    local real amount
+-    local real total
+-    local integer earned
+-    local real dx
+-    local real dy
+-    local unit hero
+-    local texttag tag
+-    if not P80_Running or not P67_Enabled() or killer == null or IsUnitIllusion(victim) then
+-        set victim = null
+-        set killer = null
+-        return
+-    endif
+-    set owner = GetOwningPlayer(killer)
+-    set kp = GetPlayerId(owner) + 1
+-    set vp = GetPlayerId(GetOwningPlayer(victim)) + 1
+-    if kp < 1 or kp > 12 or not IsUnitEnemy(victim, owner) then
+-        set victim = null
+-        set killer = null
+-        set owner = null
+-        return
+-    endif
+-    // Neutral bounty stays native. Player victims use the same authored dice.
+-    if vp >= 1 and vp <= 12 and P80_BountyWasOn[vp] then
+-        set bounty = BlzGetUnitIntegerField(victim, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE)
+-        set dice = BlzGetUnitIntegerField(victim, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE)
+-        set sides = BlzGetUnitIntegerField(victim, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE)
+-        loop
+-            exitwhen dice <= 0 or sides <= 0
+-            set bounty = bounty + GetRandomInt(1, sides)
+-            set dice = dice - 1
+-        endloop
+-        set bounty = P80_Gold(owner, victim, bounty)
+-        if bounty > 0 then
+-            call SetPlayerState(owner, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(owner, PLAYER_STATE_RESOURCE_GOLD) + bounty)
+-            set tag = CreateTextTag()
+-            call SetTextTagText(tag, "+" + I2S(bounty), 0.024)
+-            call SetTextTagPosUnit(tag, victim, 0.00)
+-            call SetTextTagColor(tag, 255, 220, 0, 255)
+-            call SetTextTagVelocity(tag, 0.00, 0.03)
+-            call SetTextTagPermanent(tag, false)
+-            call SetTextTagLifespan(tag, 2.00)
+-            call SetTextTagFadepoint(tag, 1.50)
+-            call SetTextTagVisibility(tag, GetLocalPlayer() == owner)
+-            set tag = null
+-        endif
+-    endif
+-    set baseXP = FF_ColoBaseXP(victim, I2R(P80_BaseXP(GetUnitLevel(victim), IsUnitType(victim, UNIT_TYPE_HERO))))
+-    if FF_IsTierOne(GetUnitTypeId(victim)) then
+-        set baseXP = baseXP - 10.00
+-    endif
+-    if IsUnitType(killer, UNIT_TYPE_STRUCTURE) or (IsUnitType(victim, UNIT_TYPE_STRUCTURE) and not BlzGetUnitWeaponBooleanField(victim, UNIT_WEAPON_BF_ATTACKS_ENABLED, 0) and not BlzGetUnitWeaponBooleanField(victim, UNIT_WEAPON_BF_ATTACKS_ENABLED, 1)) or GetUnitAbilityLevel(victim, 'Aloc') > 0 then
+-        set baseXP = 0.00
+-    endif
+-    if IsUnitType(victim, UNIT_TYPE_SUMMONED) then
+-        set baseXP = baseXP * 0.75
+-    endif
+-    set P80_Sequence = P80_Sequence + 1
+-    set id = P80_Sequence
+-    // Snapshot recipients, rates and penalties before any level-up callbacks.
+-    loop
+-        exitwhen pn > 12
+-        set hero = udg_herO[pn]
+-        if baseXP > 0.00 and P80_Receiver(hero, owner) then
+-            set dx = GetUnitX(hero) - GetUnitX(victim)
+-            set dy = GetUnitY(hero) - GetUnitY(victim)
+-            if dx * dx + dy * dy <= 1440000.00 then
+-                call SaveBoolean(P80_Rewards, id, pn + 24, true)
+-                set nearby = nearby + 1
+-            endif
+-            call SaveUnitHandle(P80_Rewards, id, pn, hero)
+-            call SaveReal(P80_Rewards, id, pn + 12, baseXP * P67_HeroRate(hero) * 0.01 * P80_Factor(hero, victim))
+-            set count = count + 1
+-        endif
+-        set pn = pn + 1
+-    endloop
+-    if nearby > 0 then
+-        set count = nearby
+-    endif
+-    set pn = 1
+-    loop
+-        exitwhen pn > 12
+-        set hero = LoadUnitHandle(P80_Rewards, id, pn)
+-        if hero != null and count > 0 and (nearby == 0 or LoadBoolean(P80_Rewards, id, pn + 24)) then
+-            if P80_LastHero[pn] != hero then
+-                set P80_LastHero[pn] = hero
+-                set P80_XPRemainder[pn] = 0.00
+-            endif
+-            set amount = LoadReal(P80_Rewards, id, pn + 12) / I2R(count)
+-            set total = P80_XPRemainder[pn] + amount
+-            set earned = R2I(total)
+-            set P80_XPRemainder[pn] = total - I2R(earned)
+-            if earned > 0 then
+-                call SetHeroXP(hero, GetHeroXP(hero) + earned, true)
+-            endif
+-        endif
+-        set pn = pn + 1
+-    endloop
+-    call FlushChildHashtable(P80_Rewards, id)
+-    set victim = null
+-    set killer = null
+-    set owner = null
+-    set hero = null
+-endfunction
+-
+-function P80_Init takes nothing returns nothing
+-    if not P80_Initialized then
+-        set P80_Initialized = true
+-        set P80_Rewards = InitHashtable()
+-        set P79_Table = InitHashtable()
+-    endif
+-endfunction
+-
+-function P80_Start takes nothing returns nothing
+-    local integer pn = 1
+-    if P80_Running or not P67_Enabled() then
+-        return
+-    endif
+-    call P80_Init()
+-    set P80_Running = true
+-    loop
+-        exitwhen pn > 12
+-        set P80_BountyWasOn[pn] = GetPlayerState(Player(pn - 1), PLAYER_STATE_GIVES_BOUNTY) != 0
+-        call SetPlayerState(Player(pn - 1), PLAYER_STATE_GIVES_BOUNTY, 0)
+-        call SetPlayerHandicapXPBJ(Player(pn - 1), 0.00)
+-        set pn = pn + 1
+-    endloop
+-endfunction
+-
+-function P80_Sync takes nothing returns nothing
+-    local integer pn = 1
+-    if P67_Enabled() then
+-        call P80_Start()
+-    elseif P80_Running then
+-        set P80_Running = false
+-        loop
+-            exitwhen pn > 12
+-            if P80_BountyWasOn[pn] then
+-                call SetPlayerState(Player(pn - 1), PLAYER_STATE_GIVES_BOUNTY, 1)
+-            endif
+-            if udg_maphack[pn] then
+-                call SetPlayerHandicapXPBJ(Player(pn - 1), 25.00)
+-            else
+-                call SetPlayerHandicapXPBJ(Player(pn - 1), 100.00)
+-            endif
+-            set pn = pn + 1
+-        endloop
+-    endif
+-endfunction
+-
+-function P67_Refresh takes nothing returns nothing
+-    local integer pn = 1
+-    local unit u
+-    call P80_Sync()
+-    if not P67_Running or not P67_Enabled() then
+-        return
+-    endif
+-    // Discover all milestones before calculating anyone's rate. Slot order
+-    // must not affect catch-up, and a skipped level must still unlock it.
+-    loop
+-        exitwhen pn > 12
+-        set u = udg_herO[pn]
+-        if P67_ValidHero(u) then
+-            if GetHeroLevel(u) >= 4 then
+-                set P67_Reached4 = true
+-            endif
+-            if GetHeroLevel(u) >= 6 then
+-                set P67_Reached6 = true
+-            endif
+-            if GetHeroLevel(u) >= 10 and not P78_Reached10 then
+-                set P78_Reached10 = true
+-                call DisplayTextToForce(GetPlayersAll(), "|cff00ffffPub XP:|r Level 10 reached. Heroes below 10 now earn catch-up XP based on their own level progress.")
+-            endif
+-        endif
+-        set pn = pn + 1
+-    endloop
+-    set pn = 1
+-    loop
+-        exitwhen pn > 12
+-        set u = udg_herO[pn]
+-        if P67_ValidHero(u) then
+-            call SetPlayerHandicapXPBJ(Player(pn - 1), 0.00)
+-        endif
+-        set pn = pn + 1
+-    endloop
+-    call P79_Refresh()
+-    set u = null
+-endfunction
+-
+-function P67_OnLevel takes nothing returns nothing
+-    if P67_ValidHero(GetTriggerUnit()) then
+-        call P67_Refresh()
+-    endif
+-endfunction
+-
+-function P67_AddSupplement takes unit u, real amount, unit victim returns nothing
+-    local integer pn
+-    local integer earned
+-    local real total
+-    if not P67_ValidHero(u) or amount <= 0.00 then
+-        return
+-    endif
+-    set pn = GetPlayerId(GetOwningPlayer(u)) + 1
+-    if P67_LastHero[pn] != u then
+-        set P67_LastHero[pn] = u
+-        set P67_Remainder[pn] = 0.00
+-    endif
+-    // These scripted supplements use SetHeroXP, so native handicap alone
+-    // cannot slow them. Preserve fractional XP from sharing and scaling.
+-    set total = P67_Remainder[pn] + amount * P67_HeroRate(u) * 0.01 * P80_Factor(u, victim)
+-    set earned = R2I(total)
+-    set P67_Remainder[pn] = total - I2R(earned)
+-    if earned > 0 then
+-        call SetHeroXP(u, GetHeroXP(u) + earned, true)
+-    endif
+-endfunction
+-
+-function P67_MassFinished takes nothing returns nothing
+-    if P67_Enabled() then
+-        set P67_MassEnded = true
+-        call P67_Refresh()
+-    endif
+-endfunction
+-
+-function P67_ColoSpawn takes nothing returns nothing
+-    if P67_Enabled() and udg_colossal_wave == 1 then
+-        // Activate before any of the first wave's kills can award XP.
+-        set P67_FirstColo = true
+-        call P67_Refresh()
+-    endif
+-endfunction
+-
+-function P67_Start takes nothing returns nothing
+-    if P67_Running or not P67_Enabled() then
+-        return
+-    endif
+-    call P80_Start()
+-    set P67_Running = true
+-    call P67_Refresh()
+-    // Covers hiring, repicks, substitutions and revives. This only sets the
+-    // rate: no timer, milestone or wave event awards any experience.
+-    call TimerStart(CreateTimer(), 1.00, true, function P67_Refresh)
+-    call DisplayTextToForce(GetPlayersAll(), "|cff00ffffPub XP:|r Earn boosted kill XP while catching up to level 7. Level 7+ kill XP is 70%; once a hero reaches 10, heroes at levels 7-9 gain proportional catch-up until 10.")
+-endfunction
+-
+-// Run after normal death XP; only the extra grant is clamped to the milestone.
+-function P79_Pay takes nothing returns nothing
+-    local timer t = GetExpiredTimer()
+-    local integer key = GetHandleId(t)
+-    local integer wave = LoadInteger(P79_Table, key, 0)
+-    local real baseXP = LoadReal(P79_Table, key, 1)
+-    local integer sharers = LoadInteger(P79_Table, key, 2)
+-    local integer pn = 1
+-    local integer target
+-    local integer budget
+-    local integer amount
+-    local integer level
+-    local unit u
+-    if P67_Enabled() then
+-        loop
+-            exitwhen pn > 12
+-            set u = LoadUnitHandle(P79_Table, key, 100 + pn)
+-            set target = LoadInteger(P79_Table, key, 200 + pn)
+-            if P67_ValidHero(u) and IsUnitAliveBJ(u) and P79_Active[pn] and P79_Target[pn] == target and not udg_maphack[pn] then
+-                set budget = wave * 16 + pn
+-                set level = GetHeroLevel(u)
+-                if P79_WaveCap[budget] == 0 then
+-                    set P79_WaveCap[budget] = R2I(I2R(P79_LevelXP(level + 1) - P79_LevelXP(level)) * P79_WAVE_LEVEL_CAP)
+-                endif
+-                set amount = P79_Extra(baseXP, sharers, I2R(target) - P79_FractionalLevel(u), P79_LevelXP(target) - GetHeroXP(u), P79_WaveCap[budget] - P79_WaveBonus[budget])
+-                if amount > 0 then
+-                    set P79_WaveBonus[budget] = P79_WaveBonus[budget] + amount
+-                    call SetHeroXP(u, GetHeroXP(u) + amount, true)
+-                endif
+-            endif
+-            set pn = pn + 1
+-        endloop
+-        call P67_Refresh()
+-    endif
+-    call FlushChildHashtable(P79_Table, key)
+-    call DestroyTimer(t)
+-    set u = null
+-    set t = null
+-endfunction
+-
+-function P79_OnDeath takes nothing returns nothing
+-    local unit dying = GetTriggerUnit()
+-    local unit killer = GetKillingUnit()
+-    local integer key = GetHandleId(dying)
+-    local integer wave = LoadInteger(P79_Table, key, 0)
+-    local integer pn = 1
+-    local integer killerSlot
+-    local integer team
+-    local real baseXP
+-    local integer sharers = 0
+-    local integer timerKey
+-    local unit u
+-    local timer t
+-    if wave == 0 or LoadUnitHandle(P79_Table, key, 1) != dying then
+-        set dying = null
+-        set killer = null
+-        return
+-    endif
+-    // Consume the tag even if there is no eligible killer or this mode is disabled.
+-    set baseXP = FF_ColoBaseXP(dying, I2R(P80_BaseXP(GetUnitLevel(dying), false)))
+-    call FlushChildHashtable(P79_Table, key)
+-    if not P67_Enabled() or killer == null then
+-        set dying = null
+-        set killer = null
+-        return
+-    endif
+-    set killerSlot = GetPlayerId(GetOwningPlayer(killer)) + 1
+-    if killerSlot < 1 or killerSlot > 12 or not udg_player_active[killerSlot] then
+-        set dying = null
+-        set killer = null
+-        return
+-    endif
+-    set team = udg_teamnumber[killerSlot]
+-    call P79_Refresh()
+-    set t = CreateTimer()
+-    set timerKey = GetHandleId(t)
+-    call SaveInteger(P79_Table, timerKey, 0, wave)
+-    call SaveReal(P79_Table, timerKey, 1, baseXP)
+-    loop
+-        exitwhen pn > 12
+-        set u = udg_herO[pn]
+-        if udg_teamnumber[pn] == team and P67_ValidHero(u) and IsUnitAliveBJ(u) and IsUnitInRange(u, dying, 1200.00) then
+-            set sharers = sharers + 1
+-            if P79_Active[pn] then
+-                call SaveUnitHandle(P79_Table, timerKey, 100 + pn, u)
+-                call SaveInteger(P79_Table, timerKey, 200 + pn, P79_Target[pn])
+-            endif
+-        endif
+-        set pn = pn + 1
+-    endloop
+-    call SaveInteger(P79_Table, timerKey, 2, sharers)
+-    call TimerStart(t, 0.00, false, function P79_Pay)
+-    set dying = null
+-    set killer = null
+-    set u = null
+-    set t = null
+-endfunction
+-
+-function P79_Tag takes unit u, integer wave, boolean centerBoss returns nothing
+-    local integer key
+-    if not P67_Enabled() or wave < 1 or wave > 10 then
+-        return
+-    endif
+-    set key = GetHandleId(u)
+-    call SaveInteger(P79_Table, key, 0, wave)
+-    call SaveUnitHandle(P79_Table, key, 1, u)
+-    call SaveBoolean(P79_Table, key, 2, centerBoss)
+-endfunction
+-
+-
+ function Trig_Start_game_Actions takes nothing returns nothing
+-    call P67_Start()
+     call ExecuteFunc("Tavern_Start")
+     call EnableTrigger(gg_trg_Update_Game_Time)
+     if ( Trig_Start_game_Func001C() ) then
+@@ -26819,10 +26083,10 @@ function Trig_Multiboard_Update_Actions takes nothing returns nothing
+             if ( Trig_Multiboard_Update_Func005Func007Func002C() ) then
+                 set udg_TeamNumber=GetPlayerTeam(ConvertedPlayer(udg_pn_die))
+                 if ( Trig_Multiboard_Update_Func005Func007Func002Func003C() ) then
+-                    call AdjustPlayerStateBJ(P80_Gold(ConvertedPlayer(udg_pn_killer), udg_temp_dying_unit, R2I(( I2R(BlzGetUnitIntegerField(udg_temp_dying_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE)) * udg_Team1stPlaceBountyMultiplier ))), ConvertedPlayer(udg_pn_killer), PLAYER_STATE_RESOURCE_GOLD)
++                    call AdjustPlayerStateBJ(R2I(( I2R(BlzGetUnitIntegerField(udg_temp_dying_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE)) * udg_Team1stPlaceBountyMultiplier )), ConvertedPlayer(udg_pn_killer), PLAYER_STATE_RESOURCE_GOLD)
+                 else
+                     if ( Trig_Multiboard_Update_Func005Func007Func002Func003Func002C() ) then
+-                        call AdjustPlayerStateBJ(P80_Gold(ConvertedPlayer(udg_pn_killer), udg_temp_dying_unit, R2I(( I2R(BlzGetUnitIntegerField(udg_temp_dying_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE)) * udg_Team2ndPlaceBountyMultiplier ))), ConvertedPlayer(udg_pn_killer), PLAYER_STATE_RESOURCE_GOLD)
++                        call AdjustPlayerStateBJ(R2I(( I2R(BlzGetUnitIntegerField(udg_temp_dying_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE)) * udg_Team2ndPlaceBountyMultiplier )), ConvertedPlayer(udg_pn_killer), PLAYER_STATE_RESOURCE_GOLD)
+                     else
+                     endif
+                 endif
+@@ -26881,10 +26145,10 @@ function Trig_Multiboard_Update_Actions takes nothing returns nothing
+             if ( Trig_Multiboard_Update_Func005Func009Func002C() ) then
+                 set udg_TeamNumber=GetPlayerTeam(ConvertedPlayer(udg_pn_die))
+                 if ( Trig_Multiboard_Update_Func005Func009Func002Func003C() ) then
+-                    call AdjustPlayerStateBJ(P80_Gold(ConvertedPlayer(udg_pn_killer), udg_temp_dying_unit, R2I(( I2R(BlzGetUnitIntegerField(udg_temp_dying_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE)) * udg_Team1stPlaceBountyMultiplier ))), ConvertedPlayer(udg_pn_killer), PLAYER_STATE_RESOURCE_GOLD)
++                    call AdjustPlayerStateBJ(R2I(( I2R(BlzGetUnitIntegerField(udg_temp_dying_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE)) * udg_Team1stPlaceBountyMultiplier )), ConvertedPlayer(udg_pn_killer), PLAYER_STATE_RESOURCE_GOLD)
+                 else
+                     if ( Trig_Multiboard_Update_Func005Func009Func002Func003Func002C() ) then
+-                        call AdjustPlayerStateBJ(P80_Gold(ConvertedPlayer(udg_pn_killer), udg_temp_dying_unit, R2I(( I2R(BlzGetUnitIntegerField(udg_temp_dying_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE)) * udg_Team2ndPlaceBountyMultiplier ))), ConvertedPlayer(udg_pn_killer), PLAYER_STATE_RESOURCE_GOLD)
++                        call AdjustPlayerStateBJ(R2I(( I2R(BlzGetUnitIntegerField(udg_temp_dying_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE)) * udg_Team2ndPlaceBountyMultiplier )), ConvertedPlayer(udg_pn_killer), PLAYER_STATE_RESOURCE_GOLD)
+                     else
+                     endif
+                 endif
+@@ -26965,525 +26229,7 @@ function InitTrig_Update_Game_Time takes nothing returns nothing
+     call TriggerAddAction(gg_trg_Update_Game_Time, function Trig_Update_Game_Time_Actions)
+ endfunction
+ 
+-function Trig_Footy_Bounty_Increase_Delay_Actions takes nothing returns nothing
+-    // Pub recovery follows individual levels instead of map-load time.
+-    if not P67_Enabled() then
+-        call DisableTrigger(gg_trg_Foot_Exp_system)
+-    endif
+-    call DestroyTrigger(GetTriggeringTrigger())
+-endfunction
+-
+-function InitTrig_Footy_Bounty_Increase_Delay takes nothing returns nothing
+-    set gg_trg_Footy_Bounty_Increase_Delay=CreateTrigger()
+-    call TriggerRegisterTimerEventSingle(gg_trg_Footy_Bounty_Increase_Delay, 480.00)
+-    call TriggerAddAction(gg_trg_Footy_Bounty_Increase_Delay, function Trig_Footy_Bounty_Increase_Delay_Actions)
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func004Func009002003001 takes nothing returns boolean
+-    return ( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true )
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func004Func009002003002 takes nothing returns boolean
+-    return ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_Copy) == true )
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func004Func009002003 takes nothing returns boolean
+-    return GetBooleanAnd(( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true ), ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_Copy) == true )) // INLINED!!
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func004Func012Func001C takes nothing returns boolean
+-    if ( not ( GetUnitLevel(GetEnumUnit()) < udg_exp_sys_level_Copy ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func004Func012A takes nothing returns nothing
+-    if ( Trig_Unit_Experience_System_Func004Func012Func001C() ) then
+-        if P67_Enabled() then
+-            if udg_ExpInt_Copy[0] > 0 then
+-                call P67_AddSupplement(GetEnumUnit(), I2R(udg_exp_sys_high_Copy - udg_exp_sys_low_Copy) / I2R(udg_ExpInt_Copy[0]), GetDyingUnit())
+-            endif
+-        else
+-            set udg_ExpInt_Copy[1]=GetHeroXP(GetEnumUnit())
+-            set udg_ExpInt_Copy[1]=( udg_ExpInt_Copy[1] + ( ( udg_exp_sys_high_Copy - udg_exp_sys_low_Copy ) / udg_ExpInt_Copy[0] ) )
+-            call SetHeroXP(GetEnumUnit(), udg_ExpInt_Copy[1], true)
+-        endif
+-    elseif not P67_Enabled() and GetHeroLevel(GetEnumUnit()) < 18 and IsUnitAliveBJ(GetEnumUnit()) and not IsSuspendedXP(GetEnumUnit()) and not IsUnitType(GetKillingUnit(), UNIT_TYPE_STRUCTURE) then
+-        call SetHeroXP(GetEnumUnit(), IMaxBJ(0, GetHeroXP(GetEnumUnit()) - 10 / udg_ExpInt_Copy[0]), false)
+-    endif
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func004Func014C takes nothing returns boolean
+-    return FF_IsTierOne(GetUnitTypeId(udg_ExpDeadUnit_Copy))
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func004C takes nothing returns boolean
+-    if ( not ( IsUnitEnemy(udg_ExpDeadUnit_Copy, GetOwningPlayer(GetKillingUnitBJ())) == true ) ) then
+-        return false
+-    endif
+-    if ( not Trig_Unit_Experience_System_Func004Func014C() ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func005Func009002003001 takes nothing returns boolean
+-    return ( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true )
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func005Func009002003002 takes nothing returns boolean
+-    return ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer) == true )
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func005Func009002003 takes nothing returns boolean
+-    return GetBooleanAnd(( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true ), ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer) == true )) // INLINED!!
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func005Func012Func001C takes nothing returns boolean
+-    if ( not ( GetUnitLevel(GetEnumUnit()) < udg_exp_sys_level ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func005Func012A takes nothing returns nothing
+-    if ( Trig_Unit_Experience_System_Func005Func012Func001C() ) then
+-        if P67_Enabled() then
+-            if udg_ExpInt[0] > 0 then
+-                call P67_AddSupplement(GetEnumUnit(), I2R(udg_exp_sys_high - udg_exp_sys_low) / I2R(udg_ExpInt[0]), GetDyingUnit())
+-            endif
+-        else
+-            set udg_ExpInt[1]=GetHeroXP(GetEnumUnit())
+-            set udg_ExpInt[1]=( udg_ExpInt[1] + ( ( udg_exp_sys_high - udg_exp_sys_low ) / udg_ExpInt[0] ) )
+-            call SetHeroXP(GetEnumUnit(), udg_ExpInt[1], true)
+-        endif
+-    endif
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func005Func014C takes nothing returns boolean
+-    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'hspt' ) ) then
+-        return true
+-    endif
+-    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'orai' ) ) then
+-        return true
+-    endif
+-    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'n04X' ) ) then
+-        return true
+-    endif
+-    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'uskm' ) ) then
+-        return true
+-    endif
+-    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'e00H' ) ) then
+-        return true
+-    endif
+-    return false
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func005C takes nothing returns boolean
+-    if ( not ( IsUnitEnemy(udg_ExpDeadUnit, GetOwningPlayer(GetKillingUnitBJ())) == true ) ) then
+-        return false
+-    endif
+-    if ( not Trig_Unit_Experience_System_Func005Func014C() ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func006Func009002003001 takes nothing returns boolean
+-    return ( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true )
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func006Func009002003002 takes nothing returns boolean
+-    return ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_T2) == true )
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func006Func009002003 takes nothing returns boolean
+-    return GetBooleanAnd(( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true ), ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_T2) == true )) // INLINED!!
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func006Func012Func001C takes nothing returns boolean
+-    if ( not ( GetUnitLevel(GetEnumUnit()) < udg_exp_sys_level_T2 ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func006Func012A takes nothing returns nothing
+-    if ( Trig_Unit_Experience_System_Func006Func012Func001C() ) then
+-        if P67_Enabled() then
+-            if udg_ExpInt_T2[0] > 0 then
+-                call P67_AddSupplement(GetEnumUnit(), I2R(udg_exp_sys_high_T2 - udg_exp_sys_low_T2) / I2R(udg_ExpInt_T2[0]), GetDyingUnit())
+-            endif
+-        else
+-            set udg_ExpInt_T2[1]=GetHeroXP(GetEnumUnit())
+-            set udg_ExpInt_T2[1]=( udg_ExpInt_T2[1] + ( ( udg_exp_sys_high_T2 - udg_exp_sys_low_T2 ) / udg_ExpInt_T2[0] ) )
+-            call SetHeroXP(GetEnumUnit(), udg_ExpInt_T2[1], true)
+-        endif
+-    endif
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func006Func014C takes nothing returns boolean
+-    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'esen' ) ) then
+-        return true
+-    endif
+-    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'u014' ) ) then
+-        return true
+-    endif
+-    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'otbk' ) ) then
+-        return true
+-    endif
+-    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'ngh2' ) ) then
+-        return true
+-    endif
+-    return false
+-endfunction
+-
+-function Trig_Unit_Experience_System_Func006C takes nothing returns boolean
+-    if ( not ( IsUnitEnemy(udg_ExpDeadUnit_T2, GetOwningPlayer(GetKillingUnitBJ())) == true ) ) then
+-        return false
+-    endif
+-    if ( not Trig_Unit_Experience_System_Func006Func014C() ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Unit_Experience_System_Actions takes nothing returns nothing
+-    set udg_ExpDeadUnit_Copy=GetDyingUnit()
+-    set udg_ExpDeadUnit=GetDyingUnit()
+-    set udg_ExpDeadUnit_T2=GetDyingUnit()
+-    if ( Trig_Unit_Experience_System_Func004C() ) then
+-        set udg_ExpKillingUnit_Copy=GetKillingUnitBJ()
+-        set udg_ExpPlayer_Copy=GetOwningPlayer(udg_ExpKillingUnit_Copy)
+-        set udg_exp_sys_high_Copy=72
+-        if not P67_Enabled() then
+-            set udg_exp_sys_high_Copy=62
+-        endif
+-        set udg_exp_sys_low_Copy=57
+-        set udg_exp_sys_level_Copy=13
+-        set udg_ExpPoint_Copy=GetUnitLoc(udg_ExpDeadUnit_Copy)
+-        set udg_ExpGroup_Copy=GetUnitsInRangeOfLocMatching(1200.00, udg_ExpPoint_Copy, Condition(function Trig_Unit_Experience_System_Func004Func009002003))
+-        call RemoveLocation(udg_ExpPoint_Copy)
+-        set udg_ExpInt_Copy[0]=CountUnitsInGroup(udg_ExpGroup_Copy)
+-        call ForGroupBJ(udg_ExpGroup_Copy, function Trig_Unit_Experience_System_Func004Func012A)
+-        call DestroyGroup(udg_ExpGroup_Copy)
+-    else
+-        call DoNothing()
+-    endif
+-    if ( Trig_Unit_Experience_System_Func005C() ) then
+-        set udg_ExpKillingUnit=GetKillingUnitBJ()
+-        set udg_ExpPlayer=GetOwningPlayer(udg_ExpKillingUnit)
+-        set udg_exp_sys_high=26
+-        set udg_exp_sys_low=21
+-        set udg_exp_sys_level=13
+-        set udg_ExpPoint=GetUnitLoc(udg_ExpDeadUnit)
+-        set udg_ExpGroup=GetUnitsInRangeOfLocMatching(1200.00, udg_ExpPoint, Condition(function Trig_Unit_Experience_System_Func005Func009002003))
+-        call RemoveLocation(udg_ExpPoint)
+-        set udg_ExpInt[0]=CountUnitsInGroup(udg_ExpGroup)
+-        call ForGroupBJ(udg_ExpGroup, function Trig_Unit_Experience_System_Func005Func012A)
+-        call DestroyGroup(udg_ExpGroup)
+-    else
+-        call DoNothing()
+-    endif
+-    if ( Trig_Unit_Experience_System_Func006C() ) then
+-        set udg_ExpKillingUnit_T2=GetKillingUnitBJ()
+-        set udg_ExpPlayer_T2=GetOwningPlayer(udg_ExpKillingUnit_T2)
+-        set udg_exp_sys_high_T2=22
+-        set udg_exp_sys_low_T2=19
+-        set udg_exp_sys_level_T2=13
+-        set udg_ExpPoint_T2=GetUnitLoc(udg_ExpDeadUnit_T2)
+-        set udg_ExpGroup_T2=GetUnitsInRangeOfLocMatching(1200.00, udg_ExpPoint_T2, Condition(function Trig_Unit_Experience_System_Func006Func009002003))
+-        call RemoveLocation(udg_ExpPoint_T2)
+-        set udg_ExpInt_T2[0]=CountUnitsInGroup(udg_ExpGroup_T2)
+-        call ForGroupBJ(udg_ExpGroup_T2, function Trig_Unit_Experience_System_Func006Func012A)
+-        call DestroyGroup(udg_ExpGroup_T2)
+-    else
+-        call DoNothing()
+-    endif
+-endfunction
+-
+-function InitTrig_Unit_Experience_System takes nothing returns nothing
+-    set gg_trg_Unit_Experience_System=CreateTrigger()
+-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Unit_Experience_System, EVENT_PLAYER_UNIT_DEATH)
+-    call TriggerAddAction(gg_trg_Unit_Experience_System, function Trig_Unit_Experience_System_Actions)
+-endfunction
+-
+-function Trig_Foot_Exp_system_Func002Func005C takes nothing returns boolean
+-    if ( not ( udg_mode_inhouse == true ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Foot_Exp_system_Func002Func008002003001 takes nothing returns boolean
+-    return ( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true )
+-endfunction
+-
+-function Trig_Foot_Exp_system_Func002Func008002003002 takes nothing returns boolean
+-    return ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_Foot) == true )
+-endfunction
+-
+-function Trig_Foot_Exp_system_Func002Func008002003 takes nothing returns boolean
+-    return GetBooleanAnd(( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true ), ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_Foot) == true )) // INLINED!!
+-endfunction
+-
+-function Trig_Foot_Exp_system_Func002Func011Func001C takes nothing returns boolean
+-    if ( not ( GetUnitLevel(GetEnumUnit()) < udg_exp_sys_level_Foot ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Foot_Exp_system_Func002Func011A takes nothing returns nothing
+-    if ( Trig_Foot_Exp_system_Func002Func011Func001C() ) then
+-        if P67_Enabled() then
+-            if udg_ExpInt_Foot[0] > 0 then
+-                call P67_AddSupplement(GetEnumUnit(), I2R(udg_exp_sys_high_Foot - udg_exp_sys_low_Foot) / I2R(udg_ExpInt_Foot[0]), GetDyingUnit())
+-            endif
+-        else
+-            set udg_ExpInt_Foot[1]=GetHeroXP(GetEnumUnit())
+-            set udg_ExpInt_Foot[1]=( udg_ExpInt_Foot[1] + ( ( udg_exp_sys_high_Foot - udg_exp_sys_low_Foot ) / udg_ExpInt_Foot[0] ) )
+-            call SetHeroXP(GetEnumUnit(), udg_ExpInt_Foot[1], true)
+-        endif
+-    endif
+-endfunction
+-
+-function Trig_Foot_Exp_system_Func002Func013C takes nothing returns boolean
+-    if ( ( GetUnitTypeId(udg_ExpDeadUnit_Foot) == 'hfoo' or GetUnitTypeId(udg_ExpDeadUnit_Foot) == 'h060' ) ) then
+-        return true
+-    endif
+-    return false
+-endfunction
+-
+-function Trig_Foot_Exp_system_Func002C takes nothing returns boolean
+-    if ( not ( IsUnitEnemy(udg_ExpDeadUnit_Foot, GetOwningPlayer(GetKillingUnitBJ())) == true ) ) then
+-        return false
+-    endif
+-    if ( not Trig_Foot_Exp_system_Func002Func013C() ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Foot_Exp_system_Actions takes nothing returns nothing
+-    set udg_ExpDeadUnit_Foot=GetDyingUnit()
+-    if ( Trig_Foot_Exp_system_Func002C() ) then
+-        set udg_ExpKillingUnit_Foot=GetKillingUnitBJ()
+-        set udg_ExpPlayer_Foot=GetOwningPlayer(udg_ExpKillingUnit_Foot)
+-        if ( Trig_Foot_Exp_system_Func002Func005C() ) then
+-            set udg_exp_sys_high_Foot=32
+-            set udg_exp_sys_low_Foot=26
+-        else
+-            set udg_exp_sys_high_Foot=32
+-            set udg_exp_sys_low_Foot=26
+-        endif
+-        set udg_exp_sys_level_Foot=6
+-        if P67_Enabled() and P67_FirstColo then
+-            set udg_exp_sys_level_Foot=7
+-        endif
+-        set udg_ExpPoint_Foot=GetUnitLoc(udg_ExpDeadUnit_Foot)
+-        set udg_ExpGroup_Foot=GetUnitsInRangeOfLocMatching(1500.00, udg_ExpPoint_Foot, Condition(function Trig_Foot_Exp_system_Func002Func008002003))
+-        call RemoveLocation(udg_ExpPoint_Foot)
+-        set udg_ExpInt_Foot[0]=CountUnitsInGroup(udg_ExpGroup_Foot)
+-        call ForGroupBJ(udg_ExpGroup_Foot, function Trig_Foot_Exp_system_Func002Func011A)
+-        call DestroyGroup(udg_ExpGroup_Foot)
+-    else
+-        call DoNothing()
+-    endif
+-endfunction
+-
+-function InitTrig_Foot_Exp_system takes nothing returns nothing
+-    set gg_trg_Foot_Exp_system=CreateTrigger()
+-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Foot_Exp_system, EVENT_PLAYER_UNIT_DEATH)
+-    call TriggerAddAction(gg_trg_Foot_Exp_system, function Trig_Foot_Exp_system_Actions)
+-endfunction
+-
+-function Trig_set_hero_bounty_Conditions takes nothing returns boolean
+-    if ( not ( IsUnitType(GetTriggerUnit(), UNIT_TYPE_HERO) == true ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_set_hero_bounty_Func004001 takes nothing returns boolean
+-    return ( GetUnitTypeId(udg_BountyHero) == 'H00U' )
+-endfunction
+-
+-function Trig_set_hero_bounty_Func005001 takes nothing returns boolean
+-    return ( GetUnitTypeId(udg_BountyHero) == 'N00O' )
+-endfunction
+-
+-function Trig_set_hero_bounty_Func006001 takes nothing returns boolean
+-    return ( GetUnitTypeId(udg_BountyHero) == 'H00T' )
+-endfunction
+-
+-function Trig_set_hero_bounty_Func007001 takes nothing returns boolean
+-    return ( GetUnitTypeId(udg_BountyHero) == 'E00V' )
+-endfunction
+-
+-function Trig_set_hero_bounty_Actions takes nothing returns nothing
+-    set udg_BountyHero=GetTriggerUnit()
+-    set udg_temp_level=GetHeroLevel(udg_BountyHero)
+-    set udg_hero_bounty_multiplier=1.00
+-    if ( ( GetUnitTypeId(udg_BountyHero) == 'H00U' ) ) then // INLINED!!
+-        set udg_hero_bounty_multiplier=0.50
+-    else
+-        call DoNothing()
+-    endif
+-    if ( ( GetUnitTypeId(udg_BountyHero) == 'N00O' ) ) then // INLINED!!
+-        set udg_hero_bounty_multiplier=1.25
+-    else
+-        call DoNothing()
+-    endif
+-    if ( ( GetUnitTypeId(udg_BountyHero) == 'H00T' ) ) then // INLINED!!
+-        set udg_hero_bounty_multiplier=1.50
+-    else
+-        call DoNothing()
+-    endif
+-    if ( ( GetUnitTypeId(udg_BountyHero) == 'E00V' ) ) then // INLINED!!
+-        set udg_hero_bounty_multiplier=1.10
+-    else
+-        call DoNothing()
+-    endif
+-    set udg_temp_real=( I2R(udg_hero_bounty_base[udg_temp_level]) * udg_hero_bounty_multiplier )
+-    call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_temp_real))
+-    call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
+-    call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
+-endfunction
+-
+-function InitTrig_set_hero_bounty takes nothing returns nothing
+-    set gg_trg_set_hero_bounty=CreateTrigger()
+-    call TriggerRegisterAnyUnitEventBJ(gg_trg_set_hero_bounty, EVENT_PLAYER_HERO_LEVEL)
+-    call TriggerAddCondition(gg_trg_set_hero_bounty, Condition(function Trig_set_hero_bounty_Conditions))
+-    call TriggerAddAction(gg_trg_set_hero_bounty, function Trig_set_hero_bounty_Actions)
+-endfunction
+-
+-function Trig_set_hero_bounty_update_Func003Func004001 takes nothing returns boolean
+-    return ( GetUnitTypeId(udg_BountyHero) == 'H00U' )
+-endfunction
+-
+-function Trig_set_hero_bounty_update_Func003Func005001 takes nothing returns boolean
+-    return ( GetUnitTypeId(udg_BountyHero) == 'N00O' )
+-endfunction
+-
+-function Trig_set_hero_bounty_update_Func003Func006001 takes nothing returns boolean
+-    return ( GetUnitTypeId(udg_BountyHero) == 'H00T' )
+-endfunction
+-
+-function Trig_set_hero_bounty_update_Func003Func007001 takes nothing returns boolean
+-    return ( GetUnitTypeId(udg_BountyHero) == 'E00V' )
+-endfunction
+-
+-function Trig_set_hero_bounty_update_Actions takes nothing returns nothing
+-    // Just in case these values aren't applied let's apply them later on
+-    set udg_X=1
+-    loop
+-        exitwhen udg_X > 12
+-        set udg_BountyHero=udg_herO[udg_X]
+-        set udg_temp_level=GetHeroLevel(udg_BountyHero)
+-        set udg_hero_bounty_multiplier=1.00
+-        if ( ( GetUnitTypeId(udg_BountyHero) == 'H00U' ) ) then // INLINED!!
+-            set udg_hero_bounty_multiplier=0.50
+-        else
+-            call DoNothing()
+-        endif
+-        if ( ( GetUnitTypeId(udg_BountyHero) == 'N00O' ) ) then // INLINED!!
+-            set udg_hero_bounty_multiplier=1.25
+-        else
+-            call DoNothing()
+-        endif
+-        if ( ( GetUnitTypeId(udg_BountyHero) == 'H00T' ) ) then // INLINED!!
+-            set udg_hero_bounty_multiplier=1.50
+-        else
+-            call DoNothing()
+-        endif
+-        if ( ( GetUnitTypeId(udg_BountyHero) == 'E00V' ) ) then // INLINED!!
+-            set udg_hero_bounty_multiplier=1.10
+-        else
+-            call DoNothing()
+-        endif
+-        set udg_temp_real=( I2R(udg_hero_bounty_base[udg_temp_level]) * udg_hero_bounty_multiplier )
+-        call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_temp_real))
+-        call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
+-        call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
+-        set udg_X=udg_X + 1
+-    endloop
+-endfunction
+-
+-function InitTrig_set_hero_bounty_update takes nothing returns nothing
+-    set gg_trg_set_hero_bounty_update=CreateTrigger()
+-    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 1.00)
+-    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 60.00)
+-    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 120.00)
+-    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 180.00)
+-    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 240.00)
+-    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 300.00)
+-    call TriggerAddAction(gg_trg_set_hero_bounty_update, function Trig_set_hero_bounty_update_Actions)
+-endfunction
+-
+-function Trig_Set_Exp_Bonus_Rate_Variables_Actions takes nothing returns nothing
+-    // These are used in the Exp Bonus Rate Upon Leveling trigger to determine the experience rate for players.
+-    // A value of 100.00 is equal to 100% experience rate (default). A value of 200.00 is equal to 200% experience rate (double exp).
+-    set udg_Exp_Level=4
+-    loop
+-        exitwhen udg_Exp_Level > 35
+-        set udg_Exp_Rate[udg_Exp_Level]=100.00
+-        set udg_Exp_Level=udg_Exp_Level + 1
+-    endloop
+-    set udg_Exp_Rate[4]=200.00
+-endfunction
+-
+-function InitTrig_Set_Exp_Bonus_Rate_Variables takes nothing returns nothing
+-    set gg_trg_Set_Exp_Bonus_Rate_Variables=CreateTrigger()
+-    call TriggerRegisterTimerEventSingle(gg_trg_Set_Exp_Bonus_Rate_Variables, 0.00)
+-    call TriggerAddAction(gg_trg_Set_Exp_Bonus_Rate_Variables, function Trig_Set_Exp_Bonus_Rate_Variables_Actions)
+-endfunction
+-
+-function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002Func002C takes nothing returns boolean
+-    if ( not ( GetHeroLevel(udg_herO[udg_Exp_PN]) < udg_Exp_Level ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A takes nothing returns nothing
+-    set udg_Exp_PN=GetConvertedPlayerId(GetEnumPlayer())
+-    if ( Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002Func002C() ) then
+-        call SetPlayerHandicapXPBJ(GetEnumPlayer(), udg_Exp_Rate[udg_Exp_Level])
+-    else
+-        call SetPlayerHandicapXPBJ(GetEnumPlayer(), 100.00)
+-    endif
+-endfunction
+-
+-function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002C takes nothing returns boolean
+-    if ( not ( udg_Exp_Level >= 4 ) ) then
+-        return false
+-    endif
+-    if ( not ( udg_Exp_Level_Was_Reached[udg_Exp_Level] == false ) ) then
+-        return false
+-    endif
+-    return true
+-endfunction
+-
+-function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Actions takes nothing returns nothing
+-    if P67_Enabled() then
+-        call P67_OnLevel()
+-        return
+-    endif
+-    set udg_Exp_Level=GetUnitLevel(GetTriggerUnit())
+-    if ( Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002C() ) then
+-        set udg_Exp_Level_Was_Reached[udg_Exp_Level]=true
+-        call ForForce(GetPlayersAll(), function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A)
+-    else
+-    endif
+-endfunction
+-
+-function InitTrig_Set_Exp_Bonus_Rate_Upon_Leveling takes nothing returns nothing
+-    set gg_trg_Set_Exp_Bonus_Rate_Upon_Leveling=CreateTrigger()
+-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Set_Exp_Bonus_Rate_Upon_Leveling, EVENT_PLAYER_HERO_LEVEL)
+-    call TriggerAddAction(gg_trg_Set_Exp_Bonus_Rate_Upon_Leveling, function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Actions)
+-endfunction
++//! shared 799x-w-rc6-rewards/functions.j
+ 
+ function Trig_MASS_timer_Func004C takes nothing returns boolean
+     if ( not ( udg_mode_inhouse == true ) ) then
+@@ -27801,7 +26547,6 @@ function InitTrig_Mass_START takes nothing returns nothing
+ endfunction
+ 
+ function Trig_Mass_END_Actions takes nothing returns nothing
+-    call P67_MassFinished()
+     call TimerDialogDisplayBJ(false, udg_timer_window_mass)
+     call EnableTrigger(gg_trg_move_unit_hero_showroom)
+     set udg_mass_active=false
+@@ -28425,11 +27170,7 @@ function Trig_MH_shop_click_Actions takes nothing returns nothing
+         call DisplayTextToForce(udg_all_players, ( ( "oopsie daisy, looks like " + GetPlayerName(GetTriggerPlayer()) ) + " is using a maphack!" ))
+         call SetPlayerName(GetTriggerPlayer(), ( GetPlayerName(GetTriggerPlayer()) + "  [MAPHACKER]" ))
+         set udg_maphack[GetConvertedPlayerId(GetTriggerPlayer())]=true
+-        if P80_Running and P67_Enabled() then
+-            call SetPlayerHandicapXPBJ(GetTriggerPlayer(), 0.00)
+-        else
+-            call SetPlayerHandicapXPBJ(GetTriggerPlayer(), 25.00)
+-        endif
++        call SetPlayerHandicapXPBJ(GetTriggerPlayer(), 25.00)
+     endif
+     set udg_MH_player_clicks[GetConvertedPlayerId(GetTriggerPlayer())]=( udg_MH_player_clicks[GetConvertedPlayerId(GetTriggerPlayer())] + 1 )
+ endfunction
+@@ -29353,24 +28094,24 @@ function Trig_Bounty_Timer_1_Actions takes nothing returns nothing
+     call DisplayTextToForce(GetPlayersAll(), "TRIGSTR_3460")
+     set udg_unit_bounty_base[0]=30
+     set udg_unit_bounty_base[1]=55
+-    set udg_unit_bounty_base[3]=37
++    set udg_unit_bounty_base[3]=40
+     set udg_unit_bounty_base[4]=58
+     set udg_unit_bounty_base[6]=45
+     set udg_unit_bounty_base[7]=55
+-    set udg_unit_bounty_base[9]=37
++    set udg_unit_bounty_base[9]=40
+     set udg_unit_bounty_base[10]=46
+     set udg_unit_bounty_base[11]=57
+     set udg_unit_bounty_base[13]=42
+     set udg_unit_bounty_base[14]=45
+     set udg_unit_bounty_base[15]=46
+     set udg_unit_bounty_base[16]=42
+-    set udg_unit_bounty_base[17]=35
++    set udg_unit_bounty_base[17]=38
+     set udg_unit_bounty_base[18]=40
+     set udg_unit_bounty_base[19]=46
+     set udg_unit_bounty_base[20]=42
+-    set udg_unit_bounty_base[21]=37
++    set udg_unit_bounty_base[21]=40
+     set udg_unit_bounty_base[22]=42
+-    set udg_unit_bounty_base[23]=37
++    set udg_unit_bounty_base[23]=40
+     set udg_unit_bounty_base[24]=58
+     call DestroyTrigger(GetTriggeringTrigger())
+ endfunction
+@@ -30033,203 +28774,7 @@ function Trig_colossal_spawn_Func028C takes nothing returns boolean
+     return udg_colossal_max_wave <= 0 or udg_colossal_wave < udg_colossal_max_wave
+ endfunction
+ 
+-// Per-spawn XP levels; base-pack targets exclude the separate center boss.
+-function C77_ColoLevel takes integer wave, integer slot, integer original returns integer
+-    if slot == 1 or slot == 2 then
+-        return 5 + (IMaxBJ(1, wave) - 1) / 2
+-    endif
+-    if wave == 3 then
+-        if slot == 5 then
+-            return 5
+-        endif
+-        if slot == 10 then
+-            return 4
+-        endif
+-        if slot == 15 then
+-            return 5
+-        endif
+-        if slot == 20 then
+-            return 7
+-        endif
+-        if slot == 23 then
+-            return 8
+-        endif
+-        if slot == 24 then
+-            return 7
+-        endif
+-    endif
+-    if wave == 4 then
+-        if slot == 6 then
+-            return 4
+-        endif
+-        if slot == 11 then
+-            return 5
+-        endif
+-        if slot == 16 then
+-            return 4
+-        endif
+-        if slot == 21 then
+-            return 5
+-        endif
+-        if slot == 23 then
+-            return 9
+-        endif
+-        if slot == 24 then
+-            return 7
+-        endif
+-        if slot == 25 then
+-            return 8
+-        endif
+-    endif
+-    if wave == 5 then
+-        if slot == 7 then
+-            return 4
+-        endif
+-        if slot == 12 then
+-            return 5
+-        endif
+-        if slot == 17 then
+-            return 6
+-        endif
+-        if slot == 22 then
+-            return 5
+-        endif
+-        if slot == 23 then
+-            return 10
+-        endif
+-        if slot == 24 then
+-            return 7
+-        endif
+-        if slot == 25 then
+-            return 7
+-        endif
+-    endif
+-    if wave == 6 then
+-        if slot == 3 then
+-            return 4
+-        endif
+-        if slot == 8 then
+-            return 7
+-        endif
+-        if slot == 13 then
+-            return 9
+-        endif
+-        if slot == 18 then
+-            return 5
+-        endif
+-        if slot == 23 then
+-            return 9
+-        endif
+-        if slot == 24 then
+-            return 6
+-        endif
+-        if slot == 25 then
+-            return 6
+-        endif
+-    endif
+-    if wave == 7 then
+-        if slot == 4 then
+-            return 5
+-        endif
+-        if slot == 9 then
+-            return 5
+-        endif
+-        if slot == 14 then
+-            return 5
+-        endif
+-        if slot == 19 then
+-            return 5
+-        endif
+-        if slot == 23 then
+-            return 10
+-        endif
+-        if slot == 24 then
+-            return 7
+-        endif
+-        if slot == 25 then
+-            return 8
+-        endif
+-    endif
+-    if wave == 8 then
+-        if slot == 5 then
+-            return 5
+-        endif
+-        if slot == 10 then
+-            return 5
+-        endif
+-        if slot == 15 then
+-            return 5
+-        endif
+-        if slot == 20 then
+-            return 6
+-        endif
+-        if slot == 23 then
+-            return 10
+-        endif
+-        if slot == 24 then
+-            return 8
+-        endif
+-        if slot == 25 then
+-            return 8
+-        endif
+-    endif
+-    if wave == 9 then
+-        if slot == 6 then
+-            return 5
+-        endif
+-        if slot == 11 then
+-            return 5
+-        endif
+-        if slot == 16 then
+-            return 5
+-        endif
+-        if slot == 21 then
+-            return 7
+-        endif
+-        if slot == 23 then
+-            return 10
+-        endif
+-        if slot == 24 then
+-            return 8
+-        endif
+-        if slot == 25 then
+-            return 9
+-        endif
+-    endif
+-    if wave == 10 then
+-        if slot == 7 then
+-            return 5
+-        endif
+-        if slot == 12 then
+-            return 5
+-        endif
+-        if slot == 17 then
+-            return 8
+-        endif
+-        if slot == 22 then
+-            return 5
+-        endif
+-        if slot == 23 then
+-            return 10
+-        endif
+-        if slot == 24 then
+-            return 9
+-        endif
+-        if slot == 25 then
+-            return 9
+-        endif
+-    endif
+-    return original
+-endfunction
+-
+-function C77_ApplyColoLevel takes unit u, integer slot returns nothing
+-    if P67_Enabled() then
+-        call BlzSetUnitIntegerFieldBJ(u, UNIT_IF_LEVEL, C77_ColoLevel(udg_colossal_wave, slot, GetUnitLevel(u)))
+-    endif
+-endfunction
+-
+ function Trig_colossal_spawn_Actions takes nothing returns nothing
+-    call P67_ColoSpawn()
+     call DestroyTimerDialogBJ(udg_timer_window_colossal)
+     // SPAWN MID
+     // Colossal
+@@ -30259,8 +28804,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
+     call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
+     call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
+     call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[udg_colossal_unit_id[udg_X_colo]])
+-    call C77_ApplyColoLevel(udg_spawned_colo, udg_X_colo)
+-    call P79_Tag(udg_spawned_colo, udg_colossal_wave, true)
+     call RemoveLocation(udg_temp_point)
+     // SPAWN BASES
+     set udg_colossal_aggro_range=250.00
+@@ -30292,8 +28835,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
+                         call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
+                         call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
+                         call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[udg_colossal_unit_id[udg_X_colo]])
+-    call C77_ApplyColoLevel(udg_spawned_colo, udg_X_colo)
+-    call P79_Tag(udg_spawned_colo, udg_colossal_wave, false)
+                         set udg_X=udg_X + 1
+                     endloop
+                 else
+@@ -30323,8 +28864,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
+                         call BlzSetUnitArmor(udg_spawned_colo, udg_colossal_unit_armor[udg_colossal_unit_id[udg_X_colo]])
+                         call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
+                         call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
+-    call C77_ApplyColoLevel(udg_spawned_colo, udg_X_colo)
+-    call P79_Tag(udg_spawned_colo, udg_colossal_wave, false)
+                         set udg_X=udg_X + 1
+                     endloop
+                 else
+@@ -43496,11 +42035,7 @@ function Trig_HERO_Blademaster_Illusions_Actions takes nothing returns nothing
+         set udg_temp_level=GetUnitLevel(udg_herO[GetConvertedPlayerId(GetOwningPlayer(GetDyingUnit()))])
+         set udg_abilitylevel=GetUnitAbilityLevelSwapped('A041', udg_herO[GetConvertedPlayerId(GetOwningPlayer(GetDyingUnit()))])
+         set udg_temp_int=( 15 + ( 1 * udg_temp_level ) )
+-        if P67_Enabled() then
+-            call P67_AddSupplement(udg_herO[udg_temp_playernumber], I2R(udg_temp_int), GetDyingUnit())
+-        else
+-            call AddHeroXPSwapped(udg_temp_int, udg_herO[udg_temp_playernumber], true)
+-        endif
++        call AddHeroXPSwapped(udg_temp_int, udg_herO[udg_temp_playernumber], true)
+     else
+         call DoNothing()
+     endif
+@@ -50802,7 +49337,7 @@ set udg_unit_att_base[3]=35
+ set udg_unit_att_num_dice[3]=1
+ set udg_unit_att_dice_sides[3]=4
+ set udg_unit_att_CD[3]=1.2
+-set udg_unit_bounty_base[3]=35
++set udg_unit_bounty_base[3]=38
+ set udg_unit_bounty_num_dice[3]=1
+ set udg_unit_bounty_dice_sides[3]=3
+ set udg_unit_range[3]=655
+@@ -50893,7 +49428,7 @@ set udg_unit_att_base[9]=34
+ set udg_unit_att_num_dice[9]=1
+ set udg_unit_att_dice_sides[9]=4
+ set udg_unit_att_CD[9]=1.2
+-set udg_unit_bounty_base[9]=35
++set udg_unit_bounty_base[9]=38
+ set udg_unit_bounty_num_dice[9]=1
+ set udg_unit_bounty_dice_sides[9]=3
+ set udg_unit_range[9]=640
+@@ -51013,7 +49548,7 @@ set udg_unit_att_base[17]=36
+ set udg_unit_att_num_dice[17]=1
+ set udg_unit_att_dice_sides[17]=3
+ set udg_unit_att_CD[17]=1.1
+-set udg_unit_bounty_base[17]=34
++set udg_unit_bounty_base[17]=37
+ set udg_unit_bounty_num_dice[17]=1
+ set udg_unit_bounty_dice_sides[17]=3
+ set udg_unit_range[17]=640
+@@ -51073,7 +49608,7 @@ set udg_unit_att_base[21]=23
+ set udg_unit_att_num_dice[21]=3
+ set udg_unit_att_dice_sides[21]=3
+ set udg_unit_att_CD[21]=1.2
+-set udg_unit_bounty_base[21]=36
++set udg_unit_bounty_base[21]=39
+ set udg_unit_bounty_num_dice[21]=1
+ set udg_unit_bounty_dice_sides[21]=3
+ set udg_unit_range[21]=590
+@@ -51103,7 +49638,7 @@ set udg_unit_att_base[23]=24
+ set udg_unit_att_num_dice[23]=2
+ set udg_unit_att_dice_sides[23]=3
+ set udg_unit_att_CD[23]=1.10
+-set udg_unit_bounty_base[23]=35
++set udg_unit_bounty_base[23]=38
+ set udg_unit_bounty_num_dice[23]=1
+ set udg_unit_bounty_dice_sides[23]=3
+ set udg_unit_range[23]=600
+@@ -51149,7 +49684,7 @@ set udg_unit_att_base[26]=23
+ set udg_unit_att_num_dice[26]=3
+ set udg_unit_att_dice_sides[26]=3
+ set udg_unit_att_CD[26]=1.2
+-set udg_unit_bounty_base[26]=36
++set udg_unit_bounty_base[26]=39
+ set udg_unit_bounty_num_dice[26]=1
+ set udg_unit_bounty_dice_sides[26]=3
+ set udg_unit_range[26]=590
+@@ -51164,7 +49699,7 @@ set udg_unit_att_base[27]=24
+ set udg_unit_att_num_dice[27]=2
+ set udg_unit_att_dice_sides[27]=3
+ set udg_unit_att_CD[27]=1.10
+-set udg_unit_bounty_base[27]=35
++set udg_unit_bounty_base[27]=38
+ set udg_unit_bounty_num_dice[27]=1
+ set udg_unit_bounty_dice_sides[27]=3
+ set udg_unit_range[27]=600
+@@ -51224,7 +49759,7 @@ set udg_unit_att_base[31]=35
+ set udg_unit_att_num_dice[31]=1
+ set udg_unit_att_dice_sides[31]=4
+ set udg_unit_att_CD[31]=1.2
+-set udg_unit_bounty_base[31]=35
++set udg_unit_bounty_base[31]=38
+ set udg_unit_bounty_num_dice[31]=1
+ set udg_unit_bounty_dice_sides[31]=3
+ set udg_unit_range[31]=655
+@@ -51344,7 +49879,7 @@ set udg_unit_att_base[39]=34
+ set udg_unit_att_num_dice[39]=1
+ set udg_unit_att_dice_sides[39]=4
+ set udg_unit_att_CD[39]=1.2
+-set udg_unit_bounty_base[39]=35
++set udg_unit_bounty_base[39]=38
+ set udg_unit_bounty_num_dice[39]=1
+ set udg_unit_bounty_dice_sides[39]=3
+ set udg_unit_range[39]=640
+@@ -51419,7 +49954,7 @@ set udg_unit_att_base[44]=36
+ set udg_unit_att_num_dice[44]=1
+ set udg_unit_att_dice_sides[44]=3
+ set udg_unit_att_CD[44]=1.1
+-set udg_unit_bounty_base[44]=34
++set udg_unit_bounty_base[44]=37
+ set udg_unit_bounty_num_dice[44]=1
+ set udg_unit_bounty_dice_sides[44]=3
+ set udg_unit_range[44]=640
+@@ -56835,17 +55370,7 @@ function FF_CompactHeroTooltips_Init takes nothing returns nothing
+     call BlzSetAbilityResearchExtendedTooltip('ATfg', "Requires hero level 16|n|nRoll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 5)
+ endfunction
+ 
+-function FF_RewardDeath takes nothing returns nothing
+-    call P80_OnDeath()
+-    call P79_OnDeath()
+-endfunction
+-
+ function InitTrig_FF_Runtime takes nothing returns nothing
+-    local trigger rewardDeath = CreateTrigger()
+-    call P80_Init()
+-    call TriggerRegisterAnyUnitEventBJ(rewardDeath, EVENT_PLAYER_UNIT_DEATH)
+-    call TriggerAddAction(rewardDeath, function FF_RewardDeath)
+-    set rewardDeath = null
+     call ExecuteFunc("FF_Editor_InitStructs")
+     call ExecuteFunc("MMD__init")
+     call ExecuteFunc("TimerUtils___init")
+diff --git a/shared/799x-w-rc6-rewards/functions.j b/shared/799x-w-rc6-rewards/functions.j
+new file mode 100644
+index 0000000000000000000000000000000000000000..25bd0ea6d74683eaca72d56df6459d573758d6e1
+--- /dev/null
++++ b/shared/799x-w-rc6-rewards/functions.j
+@@ -0,0 +1,508 @@
++function Trig_Footy_Bounty_Increase_Delay_Actions takes nothing returns nothing
++    call DisableTrigger(gg_trg_Foot_Exp_system)
++    call DestroyTrigger(GetTriggeringTrigger())
++endfunction
++
++function InitTrig_Footy_Bounty_Increase_Delay takes nothing returns nothing
++    set gg_trg_Footy_Bounty_Increase_Delay=CreateTrigger()
++    call TriggerRegisterTimerEventSingle(gg_trg_Footy_Bounty_Increase_Delay, 480.00)
++    call TriggerAddAction(gg_trg_Footy_Bounty_Increase_Delay, function Trig_Footy_Bounty_Increase_Delay_Actions)
++endfunction
++
++function Trig_Unit_Experience_System_Func004Func009002003001 takes nothing returns boolean
++    return ( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true )
++endfunction
++
++function Trig_Unit_Experience_System_Func004Func009002003002 takes nothing returns boolean
++    return ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_Copy) == true )
++endfunction
++
++function Trig_Unit_Experience_System_Func004Func009002003 takes nothing returns boolean
++    return GetBooleanAnd(( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true ), ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_Copy) == true )) // INLINED!!
++endfunction
++
++function Trig_Unit_Experience_System_Func004Func012Func001C takes nothing returns boolean
++    if ( not ( GetUnitLevel(GetEnumUnit()) < udg_exp_sys_level_Copy ) ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Unit_Experience_System_Func004Func012A takes nothing returns nothing
++    if ( Trig_Unit_Experience_System_Func004Func012Func001C() ) then
++        set udg_ExpInt_Copy[1]=GetHeroXP(GetEnumUnit())
++        set udg_ExpInt_Copy[1]=( udg_ExpInt_Copy[1] + ( ( udg_exp_sys_high_Copy - udg_exp_sys_low_Copy ) / udg_ExpInt_Copy[0] ) )
++        call SetHeroXP(GetEnumUnit(), udg_ExpInt_Copy[1], true)
++    else
++    endif
++endfunction
++
++function Trig_Unit_Experience_System_Func004Func014C takes nothing returns boolean
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit_Copy) == 'hrif' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit_Copy) == 'ohun' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit_Copy) == 'nskf' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit_Copy) == 'earc' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit_Copy) == 'uban' ) ) then
++        return true
++    endif
++    return false
++endfunction
++
++function Trig_Unit_Experience_System_Func004C takes nothing returns boolean
++    if ( not ( IsUnitEnemy(udg_ExpDeadUnit_Copy, GetOwningPlayer(GetKillingUnitBJ())) == true ) ) then
++        return false
++    endif
++    if ( not Trig_Unit_Experience_System_Func004Func014C() ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Unit_Experience_System_Func005Func009002003001 takes nothing returns boolean
++    return ( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true )
++endfunction
++
++function Trig_Unit_Experience_System_Func005Func009002003002 takes nothing returns boolean
++    return ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer) == true )
++endfunction
++
++function Trig_Unit_Experience_System_Func005Func009002003 takes nothing returns boolean
++    return GetBooleanAnd(( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true ), ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer) == true )) // INLINED!!
++endfunction
++
++function Trig_Unit_Experience_System_Func005Func012Func001C takes nothing returns boolean
++    if ( not ( GetUnitLevel(GetEnumUnit()) < udg_exp_sys_level ) ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Unit_Experience_System_Func005Func012A takes nothing returns nothing
++    if ( Trig_Unit_Experience_System_Func005Func012Func001C() ) then
++        set udg_ExpInt[1]=GetHeroXP(GetEnumUnit())
++        set udg_ExpInt[1]=( udg_ExpInt[1] + ( ( udg_exp_sys_high - udg_exp_sys_low ) / udg_ExpInt[0] ) )
++        call SetHeroXP(GetEnumUnit(), udg_ExpInt[1], true)
++    else
++    endif
++endfunction
++
++function Trig_Unit_Experience_System_Func005Func014C takes nothing returns boolean
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'hspt' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'orai' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'n04X' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'uskm' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit) == 'e00H' ) ) then
++        return true
++    endif
++    return false
++endfunction
++
++function Trig_Unit_Experience_System_Func005C takes nothing returns boolean
++    if ( not ( IsUnitEnemy(udg_ExpDeadUnit, GetOwningPlayer(GetKillingUnitBJ())) == true ) ) then
++        return false
++    endif
++    if ( not Trig_Unit_Experience_System_Func005Func014C() ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Unit_Experience_System_Func006Func009002003001 takes nothing returns boolean
++    return ( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true )
++endfunction
++
++function Trig_Unit_Experience_System_Func006Func009002003002 takes nothing returns boolean
++    return ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_T2) == true )
++endfunction
++
++function Trig_Unit_Experience_System_Func006Func009002003 takes nothing returns boolean
++    return GetBooleanAnd(( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true ), ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_T2) == true )) // INLINED!!
++endfunction
++
++function Trig_Unit_Experience_System_Func006Func012Func001C takes nothing returns boolean
++    if ( not ( GetUnitLevel(GetEnumUnit()) < udg_exp_sys_level_T2 ) ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Unit_Experience_System_Func006Func012A takes nothing returns nothing
++    if ( Trig_Unit_Experience_System_Func006Func012Func001C() ) then
++        set udg_ExpInt_T2[1]=GetHeroXP(GetEnumUnit())
++        set udg_ExpInt_T2[1]=( udg_ExpInt_T2[1] + ( ( udg_exp_sys_high_T2 - udg_exp_sys_low_T2 ) / udg_ExpInt_T2[0] ) )
++        call SetHeroXP(GetEnumUnit(), udg_ExpInt_T2[1], true)
++    else
++    endif
++endfunction
++
++function Trig_Unit_Experience_System_Func006Func014C takes nothing returns boolean
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'esen' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'u014' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'otbk' ) ) then
++        return true
++    endif
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit_T2) == 'ngh2' ) ) then
++        return true
++    endif
++    return false
++endfunction
++
++function Trig_Unit_Experience_System_Func006C takes nothing returns boolean
++    if ( not ( IsUnitEnemy(udg_ExpDeadUnit_T2, GetOwningPlayer(GetKillingUnitBJ())) == true ) ) then
++        return false
++    endif
++    if ( not Trig_Unit_Experience_System_Func006Func014C() ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Unit_Experience_System_Actions takes nothing returns nothing
++    set udg_ExpDeadUnit_Copy=GetDyingUnit()
++    set udg_ExpDeadUnit=GetDyingUnit()
++    set udg_ExpDeadUnit_T2=GetDyingUnit()
++    if ( Trig_Unit_Experience_System_Func004C() ) then
++        set udg_ExpKillingUnit_Copy=GetKillingUnitBJ()
++        set udg_ExpPlayer_Copy=GetOwningPlayer(udg_ExpKillingUnit_Copy)
++        set udg_exp_sys_high_Copy=72
++        set udg_exp_sys_low_Copy=57
++        set udg_exp_sys_level_Copy=13
++        set udg_ExpPoint_Copy=GetUnitLoc(udg_ExpDeadUnit_Copy)
++        set udg_ExpGroup_Copy=GetUnitsInRangeOfLocMatching(1200.00, udg_ExpPoint_Copy, Condition(function Trig_Unit_Experience_System_Func004Func009002003))
++        call RemoveLocation(udg_ExpPoint_Copy)
++        set udg_ExpInt_Copy[0]=CountUnitsInGroup(udg_ExpGroup_Copy)
++        call ForGroupBJ(udg_ExpGroup_Copy, function Trig_Unit_Experience_System_Func004Func012A)
++        call DestroyGroup(udg_ExpGroup_Copy)
++    else
++        call DoNothing()
++    endif
++    if ( Trig_Unit_Experience_System_Func005C() ) then
++        set udg_ExpKillingUnit=GetKillingUnitBJ()
++        set udg_ExpPlayer=GetOwningPlayer(udg_ExpKillingUnit)
++        set udg_exp_sys_high=26
++        set udg_exp_sys_low=21
++        set udg_exp_sys_level=13
++        set udg_ExpPoint=GetUnitLoc(udg_ExpDeadUnit)
++        set udg_ExpGroup=GetUnitsInRangeOfLocMatching(1200.00, udg_ExpPoint, Condition(function Trig_Unit_Experience_System_Func005Func009002003))
++        call RemoveLocation(udg_ExpPoint)
++        set udg_ExpInt[0]=CountUnitsInGroup(udg_ExpGroup)
++        call ForGroupBJ(udg_ExpGroup, function Trig_Unit_Experience_System_Func005Func012A)
++        call DestroyGroup(udg_ExpGroup)
++    else
++        call DoNothing()
++    endif
++    if ( Trig_Unit_Experience_System_Func006C() ) then
++        set udg_ExpKillingUnit_T2=GetKillingUnitBJ()
++        set udg_ExpPlayer_T2=GetOwningPlayer(udg_ExpKillingUnit_T2)
++        set udg_exp_sys_high_T2=22
++        set udg_exp_sys_low_T2=19
++        set udg_exp_sys_level_T2=13
++        set udg_ExpPoint_T2=GetUnitLoc(udg_ExpDeadUnit_T2)
++        set udg_ExpGroup_T2=GetUnitsInRangeOfLocMatching(1200.00, udg_ExpPoint_T2, Condition(function Trig_Unit_Experience_System_Func006Func009002003))
++        call RemoveLocation(udg_ExpPoint_T2)
++        set udg_ExpInt_T2[0]=CountUnitsInGroup(udg_ExpGroup_T2)
++        call ForGroupBJ(udg_ExpGroup_T2, function Trig_Unit_Experience_System_Func006Func012A)
++        call DestroyGroup(udg_ExpGroup_T2)
++    else
++        call DoNothing()
++    endif
++endfunction
++
++function InitTrig_Unit_Experience_System takes nothing returns nothing
++    set gg_trg_Unit_Experience_System=CreateTrigger()
++    call TriggerRegisterAnyUnitEventBJ(gg_trg_Unit_Experience_System, EVENT_PLAYER_UNIT_DEATH)
++    call TriggerAddAction(gg_trg_Unit_Experience_System, function Trig_Unit_Experience_System_Actions)
++endfunction
++
++function Trig_Foot_Exp_system_Func002Func005C takes nothing returns boolean
++    if ( not ( udg_mode_inhouse == true ) ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Foot_Exp_system_Func002Func008002003001 takes nothing returns boolean
++    return ( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true )
++endfunction
++
++function Trig_Foot_Exp_system_Func002Func008002003002 takes nothing returns boolean
++    return ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_Foot) == true )
++endfunction
++
++function Trig_Foot_Exp_system_Func002Func008002003 takes nothing returns boolean
++    return GetBooleanAnd(( IsUnitType(GetFilterUnit(), UNIT_TYPE_HERO) == true ), ( IsUnitAlly(GetFilterUnit(), udg_ExpPlayer_Foot) == true )) // INLINED!!
++endfunction
++
++function Trig_Foot_Exp_system_Func002Func011Func001C takes nothing returns boolean
++    if ( not ( GetUnitLevel(GetEnumUnit()) < udg_exp_sys_level_Foot ) ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Foot_Exp_system_Func002Func011A takes nothing returns nothing
++    if ( Trig_Foot_Exp_system_Func002Func011Func001C() ) then
++        set udg_ExpInt_Foot[1]=GetHeroXP(GetEnumUnit())
++        set udg_ExpInt_Foot[1]=( udg_ExpInt_Foot[1] + ( ( udg_exp_sys_high_Foot - udg_exp_sys_low_Foot ) / udg_ExpInt_Foot[0] ) )
++        call SetHeroXP(GetEnumUnit(), udg_ExpInt_Foot[1], true)
++    else
++    endif
++endfunction
++
++function Trig_Foot_Exp_system_Func002Func013C takes nothing returns boolean
++    if ( ( GetUnitTypeId(udg_ExpDeadUnit_Foot) == 'hfoo' or GetUnitTypeId(udg_ExpDeadUnit_Foot) == 'h060' ) ) then
++        return true
++    endif
++    return false
++endfunction
++
++function Trig_Foot_Exp_system_Func002C takes nothing returns boolean
++    if ( not ( IsUnitEnemy(udg_ExpDeadUnit_Foot, GetOwningPlayer(GetKillingUnitBJ())) == true ) ) then
++        return false
++    endif
++    if ( not Trig_Foot_Exp_system_Func002Func013C() ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Foot_Exp_system_Actions takes nothing returns nothing
++    set udg_ExpDeadUnit_Foot=GetDyingUnit()
++    if ( Trig_Foot_Exp_system_Func002C() ) then
++        set udg_ExpKillingUnit_Foot=GetKillingUnitBJ()
++        set udg_ExpPlayer_Foot=GetOwningPlayer(udg_ExpKillingUnit_Foot)
++        if ( Trig_Foot_Exp_system_Func002Func005C() ) then
++            set udg_exp_sys_high_Foot=32
++            set udg_exp_sys_low_Foot=26
++        else
++            set udg_exp_sys_high_Foot=32
++            set udg_exp_sys_low_Foot=26
++        endif
++        set udg_exp_sys_level_Foot=6
++        set udg_ExpPoint_Foot=GetUnitLoc(udg_ExpDeadUnit_Foot)
++        set udg_ExpGroup_Foot=GetUnitsInRangeOfLocMatching(1500.00, udg_ExpPoint_Foot, Condition(function Trig_Foot_Exp_system_Func002Func008002003))
++        call RemoveLocation(udg_ExpPoint_Foot)
++        set udg_ExpInt_Foot[0]=CountUnitsInGroup(udg_ExpGroup_Foot)
++        call ForGroupBJ(udg_ExpGroup_Foot, function Trig_Foot_Exp_system_Func002Func011A)
++        call DestroyGroup(udg_ExpGroup_Foot)
++    else
++        call DoNothing()
++    endif
++endfunction
++
++function InitTrig_Foot_Exp_system takes nothing returns nothing
++    set gg_trg_Foot_Exp_system=CreateTrigger()
++    call TriggerRegisterAnyUnitEventBJ(gg_trg_Foot_Exp_system, EVENT_PLAYER_UNIT_DEATH)
++    call TriggerAddAction(gg_trg_Foot_Exp_system, function Trig_Foot_Exp_system_Actions)
++endfunction
++
++function Trig_set_hero_bounty_Conditions takes nothing returns boolean
++    if ( not ( IsUnitType(GetTriggerUnit(), UNIT_TYPE_HERO) == true ) ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_set_hero_bounty_Func004001 takes nothing returns boolean
++    return ( GetUnitTypeId(udg_BountyHero) == 'H00U' )
++endfunction
++
++function Trig_set_hero_bounty_Func005001 takes nothing returns boolean
++    return ( GetUnitTypeId(udg_BountyHero) == 'N00O' )
++endfunction
++
++function Trig_set_hero_bounty_Func006001 takes nothing returns boolean
++    return ( GetUnitTypeId(udg_BountyHero) == 'H00T' )
++endfunction
++
++function Trig_set_hero_bounty_Func007001 takes nothing returns boolean
++    return ( GetUnitTypeId(udg_BountyHero) == 'E00V' )
++endfunction
++
++function Trig_set_hero_bounty_Actions takes nothing returns nothing
++    set udg_BountyHero=GetTriggerUnit()
++    set udg_temp_level=GetHeroLevel(udg_BountyHero)
++    set udg_hero_bounty_multiplier=1.00
++    if ( ( GetUnitTypeId(udg_BountyHero) == 'H00U' ) ) then // INLINED!!
++        set udg_hero_bounty_multiplier=0.50
++    else
++        call DoNothing()
++    endif
++    if ( ( GetUnitTypeId(udg_BountyHero) == 'N00O' ) ) then // INLINED!!
++        set udg_hero_bounty_multiplier=1.25
++    else
++        call DoNothing()
++    endif
++    if ( ( GetUnitTypeId(udg_BountyHero) == 'H00T' ) ) then // INLINED!!
++        set udg_hero_bounty_multiplier=1.50
++    else
++        call DoNothing()
++    endif
++    if ( ( GetUnitTypeId(udg_BountyHero) == 'E00V' ) ) then // INLINED!!
++        set udg_hero_bounty_multiplier=1.10
++    else
++        call DoNothing()
++    endif
++    set udg_temp_real=( I2R(udg_hero_bounty_base[udg_temp_level]) * udg_hero_bounty_multiplier )
++    call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_temp_real))
++    call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
++    call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
++endfunction
++
++function InitTrig_set_hero_bounty takes nothing returns nothing
++    set gg_trg_set_hero_bounty=CreateTrigger()
++    call TriggerRegisterAnyUnitEventBJ(gg_trg_set_hero_bounty, EVENT_PLAYER_HERO_LEVEL)
++    call TriggerAddCondition(gg_trg_set_hero_bounty, Condition(function Trig_set_hero_bounty_Conditions))
++    call TriggerAddAction(gg_trg_set_hero_bounty, function Trig_set_hero_bounty_Actions)
++endfunction
++
++function Trig_set_hero_bounty_update_Func003Func004001 takes nothing returns boolean
++    return ( GetUnitTypeId(udg_BountyHero) == 'H00U' )
++endfunction
++
++function Trig_set_hero_bounty_update_Func003Func005001 takes nothing returns boolean
++    return ( GetUnitTypeId(udg_BountyHero) == 'N00O' )
++endfunction
++
++function Trig_set_hero_bounty_update_Func003Func006001 takes nothing returns boolean
++    return ( GetUnitTypeId(udg_BountyHero) == 'H00T' )
++endfunction
++
++function Trig_set_hero_bounty_update_Func003Func007001 takes nothing returns boolean
++    return ( GetUnitTypeId(udg_BountyHero) == 'E00V' )
++endfunction
++
++function Trig_set_hero_bounty_update_Actions takes nothing returns nothing
++    // Just in case these values aren't applied let's apply them later on
++    set udg_X=1
++    loop
++        exitwhen udg_X > 12
++        set udg_BountyHero=udg_herO[udg_X]
++        set udg_temp_level=GetHeroLevel(udg_BountyHero)
++        set udg_hero_bounty_multiplier=1.00
++        if ( ( GetUnitTypeId(udg_BountyHero) == 'H00U' ) ) then // INLINED!!
++            set udg_hero_bounty_multiplier=0.50
++        else
++            call DoNothing()
++        endif
++        if ( ( GetUnitTypeId(udg_BountyHero) == 'N00O' ) ) then // INLINED!!
++            set udg_hero_bounty_multiplier=1.25
++        else
++            call DoNothing()
++        endif
++        if ( ( GetUnitTypeId(udg_BountyHero) == 'H00T' ) ) then // INLINED!!
++            set udg_hero_bounty_multiplier=1.50
++        else
++            call DoNothing()
++        endif
++        if ( ( GetUnitTypeId(udg_BountyHero) == 'E00V' ) ) then // INLINED!!
++            set udg_hero_bounty_multiplier=1.10
++        else
++            call DoNothing()
++        endif
++        set udg_temp_real=( I2R(udg_hero_bounty_base[udg_temp_level]) * udg_hero_bounty_multiplier )
++        call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_temp_real))
++        call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
++        call BlzSetUnitIntegerFieldBJ(udg_BountyHero, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
++        set udg_X=udg_X + 1
++    endloop
++endfunction
++
++function InitTrig_set_hero_bounty_update takes nothing returns nothing
++    set gg_trg_set_hero_bounty_update=CreateTrigger()
++    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 1.00)
++    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 60.00)
++    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 120.00)
++    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 180.00)
++    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 240.00)
++    call TriggerRegisterTimerEventSingle(gg_trg_set_hero_bounty_update, 300.00)
++    call TriggerAddAction(gg_trg_set_hero_bounty_update, function Trig_set_hero_bounty_update_Actions)
++endfunction
++
++function Trig_Set_Exp_Bonus_Rate_Variables_Actions takes nothing returns nothing
++    // These are used in the Exp Bonus Rate Upon Leveling trigger to determine the experience rate for players.
++    // A value of 100.00 is equal to 100% experience rate (default). A value of 200.00 is equal to 200% experience rate (double exp).
++    set udg_Exp_Level=4
++    loop
++        exitwhen udg_Exp_Level > 35
++        set udg_Exp_Rate[udg_Exp_Level]=100.00
++        set udg_Exp_Level=udg_Exp_Level + 1
++    endloop
++    set udg_Exp_Rate[4]=200.00
++endfunction
++
++function InitTrig_Set_Exp_Bonus_Rate_Variables takes nothing returns nothing
++    set gg_trg_Set_Exp_Bonus_Rate_Variables=CreateTrigger()
++    call TriggerRegisterTimerEventSingle(gg_trg_Set_Exp_Bonus_Rate_Variables, 0.00)
++    call TriggerAddAction(gg_trg_Set_Exp_Bonus_Rate_Variables, function Trig_Set_Exp_Bonus_Rate_Variables_Actions)
++endfunction
++
++function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002Func002C takes nothing returns boolean
++    if ( not ( GetHeroLevel(udg_herO[udg_Exp_PN]) < udg_Exp_Level ) ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A takes nothing returns nothing
++    local player p=GetEnumPlayer()
++    local integer pn=GetConvertedPlayerId(p)
++    local unit hero=udg_herO[pn]
++    if udg_maphack[pn] then
++        call SetPlayerHandicapXPBJ(p,25.00)
++    elseif udg_Exp_Level_Was_Reached[4] and (hero==null or GetHeroLevel(hero)<4) then
++        call SetPlayerHandicapXPBJ(p,200.00)
++    else
++        call SetPlayerHandicapXPBJ(p,100.00)
++    endif
++    set hero=null
++    set p=null
++endfunction
++
++function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002C takes nothing returns boolean
++    if ( not ( udg_Exp_Level >= 4 ) ) then
++        return false
++    endif
++    if ( not ( udg_Exp_Level_Was_Reached[udg_Exp_Level] == false ) ) then
++        return false
++    endif
++    return true
++endfunction
++
++function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Actions takes nothing returns nothing
++    local unit hero=GetTriggerUnit()
++    local integer pn=GetConvertedPlayerId(GetOwningPlayer(hero))
++    if hero==udg_herO[pn] and not IsUnitIllusion(hero) then
++        if GetHeroLevel(hero)>=4 then
++            set udg_Exp_Level_Was_Reached[4]=true
++        endif
++        call ForForce(GetPlayersAll(),function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A)
++    endif
++    set hero=null
++endfunction
++
++function InitTrig_Set_Exp_Bonus_Rate_Upon_Leveling takes nothing returns nothing
++    set gg_trg_Set_Exp_Bonus_Rate_Upon_Leveling=CreateTrigger()
++    call TriggerRegisterAnyUnitEventBJ(gg_trg_Set_Exp_Bonus_Rate_Upon_Leveling, EVENT_PLAYER_HERO_LEVEL)
++    call TriggerAddAction(gg_trg_Set_Exp_Bonus_Rate_Upon_Leveling, function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Actions)
++endfunction
+diff --git a/shared/duplicates-baseline.json b/shared/duplicates-baseline.json
+index d4de9cdca25437fa3db7cb326c0916c0c7485235..085ac2b77ddceb86b723b75be9d3af81e06f584e 100644
+--- a/shared/duplicates-baseline.json
++++ b/shared/duplicates-baseline.json
+@@ -1,4 +1,4 @@
+ {
+-  "copied": 2035,
+-  "in_all": 2035
++  "copied": 2003,
++  "in_all": 2003
+ }
+diff --git a/tests/simulation/scenarios/799x_legacy_xp.lua b/tests/simulation/scenarios/799x_legacy_xp.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..f867e85feea8d1a82d2732aef4bbbad7dbc7fa88
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_legacy_xp.lua
+@@ -0,0 +1,66 @@
++-- RC6 level rules, with the one intentional correction: recompute on each real hero level.
++local level = Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Actions
++local trigger, slot, rates, first, late
++GetTriggerUnit = function() return trigger end
++GetOwningPlayer = function(u) return u.owner end
++GetConvertedPlayerId = function(p) return p end
++GetHeroLevel = function(u) return u and u.level or 0 end
++GetUnitLevel = GetHeroLevel
++IsUnitIllusion = function(u) return u.illusion or false end
++GetPlayersAll = function() return {1, 2, 3, 4} end
++ForForce = function(players, visit)
++    for _, p in ipairs(players) do slot = p visit() end
++end
++GetEnumPlayer = function() return slot end
++SetPlayerHandicapXPBJ = function(p, pct) rates[p] = pct end
++local function reset(pub)
++    udg_mode_pub, udg_colossal_on, udg_mode_inhouse = pub, true, not pub
++    FFR4Pro, udg_mode_promode, FFMode4K, FFModePrivateVote = false, false, false, false
++    udg_mode_overdrive, udg_mode_no_mass = false, false
++    rates, first, late = {}, {owner=1,level=3}, {owner=2,level=2}
++    trigger = first
++    udg_herO = {first, late, nil, {owner=4, level=1}}
++    udg_maphack = {[4]=true}
++    udg_Exp_Level_Was_Reached = {}
++    udg_Exp_Rate = {}
++    Trig_Set_Exp_Bonus_Rate_Variables_Actions()
++end
++T.check("W rates are 200 at four and 100 at five through 35", function()
++    reset(true)
++    T.eq(udg_Exp_Rate[4], 200, "level four rate")
++    for i=5,35 do T.eq(udg_Exp_Rate[i], 100, "level "..i) end
++end)
++T.check("unregistered and illusory heroes do not unlock catch-up", function()
++    reset(true)
++    trigger = {owner=1, level=5}
++    level()
++    T.eq(next(rates), nil, "unregistered hero ignored")
++    trigger, first.level, first.illusion = first, 4, true
++    level()
++    T.ok(not udg_Exp_Level_Was_Reached[4], "illusion ignored")
++    T.eq(next(rates), nil, "no rate writes")
++end)
++for _,pub in ipairs({true,false}) do
++    T.check((pub and "Public" or "Inhouse").." catch-up is per player until that player's own level four", function()
++        reset(pub)
++        level()
++        T.eq(rates[2], 100, "before anyone reaches four")
++        T.eq(rates[4], 25, "penalty before catch-up")
++        first.level = 4
++        level()
++        T.eq(rates[1], 100, "first four")
++        T.eq(rates[2], 200, "trailing hero")
++        T.eq(rates[3], 200, "late pick")
++        for _,n in ipairs({5,6,7,9,10,13,18}) do
++            first.level = n
++            level()
++            T.eq(rates[1], 100, "no high-level discount at "..n)
++            T.eq(rates[2], 200, "still trailing at "..n)
++            T.eq(rates[4], 25, "penalty has priority at "..n)
++        end
++        trigger, late.level = late, 4
++        level()
++        T.eq(rates[2], 100, "second hero catches up")
++        T.eq(rates[3], 200, "late pick retains bonus")
++    end)
++end
+diff --git a/tests/simulation/scenarios/799x_pub_kill_gold.lua b/tests/simulation/scenarios/799x_pub_kill_gold.lua
+index 2375fc3c7182ca0f106fbc76be08df3d23800902..4ac8fd21e8ea0c5e9d9b67d4b7f20933a6a39beb 100644
+--- a/tests/simulation/scenarios/799x_pub_kill_gold.lua
++++ b/tests/simulation/scenarios/799x_pub_kill_gold.lua
+@@ -1,4 +1,5 @@
+--- Public kill gold: a hero far ahead of the victim's team is paid the unit's full bounty, footmen included.
++-- The simulator dispatches death triggers only. It does not implement Warcraft's native gold roll.
++-- Check both halves of native ownership: the engine flag is on and the script never pays a duplicate.
+ local M = require("modes")
+ M.boot()
+ M.pick("pub")
+@@ -6,21 +7,48 @@ M.untilStarted(30)
+ T.advance(2)
+ T.pickHeroes()
+ T.advance(2)
+-
+-local killer = T.unit(1, T.footman())
+-local hero = udg_herO[1]
+-hero.level = 12
+-
+-local function goldFor(bounty)
+-    local victim = T.unit(4, T.footman())
+-    BlzSetUnitIntegerField(victim, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, bounty)
++local killer = T.unit(1,T.footman())
++udg_herO[1].level = 12
++local function delta(slot, code, source)
++    local victim = T.unit(slot,code)
++    BlzSetUnitIntegerField(victim, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, 25)
+     BlzSetUnitIntegerField(victim, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
+-    local before = T.gold(1)
+-    T.kill(victim, killer)
+-    return T.gold(1) - before
++    local before=T.gold(1)
++    T.kill(victim,source)
++    return T.gold(1)-before
+ end
+ 
+-T.check("a level 12 hero is paid the full footman bounty", function()
+-    T.ok(P80_Running, "Public games pay kill gold through the map's own handler")
+-    T.eq(goldFor(25), 25, "gold for one footman")
++T.check("ordinary Public gives native bounties and never starts modern rewards", function()
++    T.ok(udg_mode_pub, "ordinary Public selected")
++    if P67_Enabled then T.eq(P67_Enabled(),false,"P67 disabled") end
++    T.ok(not P67_Running and not P80_Running, "no custom XP or bounty runtime")
++    for _,slot in ipairs({1,2,4}) do
++        T.eq(GetPlayerState(Player(slot-1),PLAYER_STATE_GIVES_BOUNTY),1,"native reward slot "..slot)
++    end
++end)
++
++T.check("a real enemy kill increments W statistics without a second scripted payout", function()
++    udg_Team1stPlace, udg_Team2ndPlace = -1,-1
++    local before = udg_unit_kills[1]
++    local previous = P80_Sequence or 0
++    T.eq(delta(4,T.footman(),killer),0,"no scripted base bounty")
++    T.eq(udg_unit_kills[1]-before,1,"kill credited once")
++    T.eq(P80_Sequence or 0,previous,"no modern XP snapshot")
++end)
++T.check("neutral, friendly and killerless deaths produce no duplicate bounty", function()
++    udg_Team1stPlace,udg_Team2ndPlace = -1,-1
++    T.eq(delta(25,"n000",killer),0,"neutral bounty stays native")
++    T.eq(delta(2,T.footman(),killer),0,"ally")
++    T.eq(delta(4,T.footman(),nil),0,"no killer")
++end)
++T.check("W rank bonuses use the victim's team, truncate and pay only once", function()
++    local foe, us = GetPlayerTeam(Player(3)),GetPlayerTeam(Player(0))
++    T.ok(foe~=us,"opposing teams")
++    udg_Team1stPlaceBountyMultiplier, udg_Team2ndPlaceBountyMultiplier = 0.50,0.25
++    udg_Team1stPlace,udg_Team2ndPlace = foe,-1
++    T.eq(delta(4,T.footman(),killer),12,"first-place victim")
++    udg_Team1stPlace,udg_Team2ndPlace = 99,foe
++    T.eq(delta(4,T.footman(),killer),6,"second-place victim")
++    udg_Team1stPlace,udg_Team2ndPlace = us,foe
++    T.eq(delta(4,T.footman(),killer),0,"leader gets no bonus")
+ end)
+diff --git a/tests/simulation/scenarios/799x_spawn_xp.lua b/tests/simulation/scenarios/799x_spawn_xp.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..c0c075bbcb813c4ce44cd6d3d580093b30fcef22
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_spawn_xp.lua
+@@ -0,0 +1,20 @@
++local M=require("modes")
++M.boot()
++M.startPro()
++local levels={1,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,2,2,3,3,2,3,2,4,6,2,2,3,4,6,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,2,3,3}
++T.check("all 51 final spawn levels match W-RC6",function()
++    local native=BlzSetUnitIntegerField
++    for idx=0,50 do
++        local u=T.unit(1,"hfoo")
++        local level
++        BlzSetUnitIntegerField=function(target,key,value)
++            if target==u and key==UNIT_IF_LEVEL then level=value end
++            return native(target,key,value)
++        end
++        FFGS_ComputeStats(idx,1)
++        FFGS_ApplyUnit(u,idx,1)
++        BlzSetUnitIntegerField=native
++        T.eq(level,levels[idx+1],"spawn slot "..idx)
++        RemoveUnit(u)
++    end
++end)
+diff --git a/tests/simulation/scenarios/799x_w_bounty.lua b/tests/simulation/scenarios/799x_w_bounty.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..7e2b8b0f6785915380be5fc5d91efc2ae804a416
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_w_bounty.lua
+@@ -0,0 +1,68 @@
++-- Literal 799W-RC6 tables. Source script SHA-256 b0fc17e90961e481825c05e53ca6724784ffebb354602f354b4827d66538e985.
++local base = {19,55,95,38,57,108,42,53,95,38,42,55,95,40,42,42,39,37,40,42,39,39,40,38,56,95,39,38,40,56,95,38,57,105,55,95,40,53,95,38,42,55,95,42,37,42,42,39,40,42,39}
++local dice = {1,1,2,1,1,2,1,1,2,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,2,1,1,2,1,2,1,1,2,1,1,1,2,1,1,1,1,1,1,1,1}
++local sides = {2,4,6,3,5,6,3,5,6,3,3,6,6,3,3,3,3,3,2,3,3,3,3,3,4,6,3,3,3,4,6,3,5,6,4,6,3,5,6,3,3,6,6,3,3,3,3,3,2,3,3}
++local mode = {25,55,102,34,63,125,51,54,105,38,49,63,125,42,49,53,39,23,39,51,39,41,44,38,58,105}
++local heroes = {100,120,140,150,160,185,200,220,240,250,260,275,295,300,310,400,450,500}
++local M = require("modes")
++M.boot()
++M.pick("pub")
++M.untilStarted(30)
++T.advance(2)
++T.pickHeroes()
++T.advance(2)
++
++T.check("all 51 W troop bounties retain their base, dice count and sides", function()
++    Trig_set_spawn_variables_Actions()
++    for i=0,50 do
++        T.eq(udg_unit_bounty_base[i],base[i+1],"base slot "..i)
++        T.eq(udg_unit_bounty_num_dice[i],dice[i+1],"dice slot "..i)
++        T.eq(udg_unit_bounty_dice_sides[i],sides[i+1],"sides slot "..i)
++    end
++end)
++T.check("all 26 W mode overrides preserve dice and leave the other slots alone", function()
++    Trig_set_spawn_variables_Actions()
++    Trig_MODE_set_bounties_Actions()
++    for i=0,50 do
++        T.eq(udg_unit_bounty_base[i],mode[i+1] or base[i+1],"mode slot "..i)
++        T.eq(udg_unit_bounty_num_dice[i],dice[i+1],"mode dice "..i)
++        T.eq(udg_unit_bounty_dice_sides[i],sides[i+1],"mode sides "..i)
++    end
++end)
++local baseField = UNIT_IF_GOLD_BOUNTY_AWARDED_BASE
++local diceField = UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE
++local sidesField = UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE
++local function checkHero(u,expected,label)
++    T.eq(BlzGetUnitIntegerField(u,baseField),expected,label.." base")
++    T.eq(BlzGetUnitIntegerField(u,diceField),0,label.." dice")
++    T.eq(BlzGetUnitIntegerField(u,sidesField),0,label.." sides")
++end
++local classes = {{"H005",1.00},{"H00U",0.50},{"N00O",1.25},{"H00T",1.50},{"E00V",1.10}}
++T.check("all 18 hero levels and four W hero-specific multipliers", function()
++    local old = GetTriggerUnit
++    for _,case in ipairs(classes) do
++        local u=T.unit(1,case[1])
++        GetTriggerUnit=function() return u end
++        for level,amount in ipairs(heroes) do
++            u.level=level
++            BlzSetUnitIntegerField(u,diceField,3)
++            BlzSetUnitIntegerField(u,sidesField,9)
++            T.eq(udg_hero_bounty_base[level],amount,"level "..level)
++            Trig_set_hero_bounty_Actions()
++            checkHero(u,math.floor(amount*case[2]),case[1].." level "..level)
++        end
++    end
++    GetTriggerUnit=old
++end)
++T.check("the delayed hero bounty refresh retains the same multipliers", function()
++    for pn=1,12 do
++        local case=classes[(pn-1)%#classes+1]
++        udg_herO[pn]=T.unit(pn,case[1])
++        udg_herO[pn].level=12
++    end
++    Trig_set_hero_bounty_update_Actions()
++    for pn=1,12 do
++        local case=classes[(pn-1)%#classes+1]
++        checkHero(udg_herO[pn],math.floor(heroes[12]*case[2]),case[1].." refresh")
++    end
++end)
+diff --git a/tests/simulation/scenarios/799x_w_events.lua b/tests/simulation/scenarios/799x_w_events.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..b82acc94832ec4514fc92c8a1b8beacc7eacf35e
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_w_events.lua
+@@ -0,0 +1,70 @@
++-- The RC6 bounty timer, ordinary Public after mass, and the separate Team Gold capture path.
++local M = require("modes")
++M.boot()
++M.pick("pub")
++M.untilStarted(30)
++T.advance(2)
++T.pickHeroes()
++T.advance(2)
++
++T.check("the first W bounty timer changes exactly the intended 21 bases", function()
++    local expected = {[0]=30,[1]=55,[3]=40,[4]=58,[6]=45,[7]=55,[9]=40,[10]=46,[11]=57,
++        [13]=42,[14]=45,[15]=46,[16]=42,[17]=38,[18]=40,[19]=46,[20]=42,[21]=40,[22]=42,[23]=40,[24]=58}
++    local oldTrigger, alarm = GetTriggeringTrigger, CreateTrigger()
++    GetTriggeringTrigger=function() return alarm end
++    local dice, sides = {}, {}
++    for i=0,50 do
++        udg_unit_bounty_base[i]=500+i
++        dice[i], sides[i]=udg_unit_bounty_num_dice[i],udg_unit_bounty_dice_sides[i]
++    end
++    Trig_Bounty_Timer_1_Actions()
++    GetTriggeringTrigger=oldTrigger
++    for i=0,50 do
++        T.eq(udg_unit_bounty_base[i],expected[i] or 500+i,"timed base slot "..i)
++        T.eq(udg_unit_bounty_num_dice[i],dice[i],"untouched dice "..i)
++        T.eq(udg_unit_bounty_dice_sides[i],sides[i],"untouched sides "..i)
++    end
++    Trig_set_spawn_variables_Actions()
++end)
++T.check("mass and the first Colossal cannot reactivate modern progression", function()
++    local boss=T.unit(25,"n04C")
++    udg_colossal_wave=1
++    if P67_MassFinished then P67_MassFinished() end
++    if P67_ColoSpawn then P67_ColoSpawn() end
++    if P79_Tag then
++        P79_Table=P79_Table or InitHashtable()
++        P79_Tag(boss,1,true)
++        T.eq(LoadInteger(P79_Table, GetHandleId(boss), 0),0,"no pending wave credit")
++    end
++    T.ok(not P67_FirstColo and not P67_MassEnded,"no level-seven milestone")
++    T.ok(not P67_Running and not P80_Running,"no replacement reward loop")
++    RemoveUnit(boss)
++end)
++T.check("neutral hill capture pays both living allies and credits the capturer once", function()
++    local team=udg_teamnumber[1]
++    local killer=T.unit(1,T.footman())
++    local caps, first, second=DPS_Caps[1],FF_st_kothGold[1],FF_st_kothGold[2]
++    local teamTotal=udg_KOTH_Team_Gold_Earned_Total[team]
++    local a,b=T.gold(1),T.gold(2)
++    local ticks=0
++    -- Keep the actual capture, attribution and payout code. Isolate map visuals and timers.
++    GetKillingUnitBJ=function() return killer end
++    TriggerExecute=function() end
++    StartTimerBJ=function(_,repeating,seconds) if repeating and seconds==3 then ticks=ticks+1 end end
++    udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
++    udg_KOTH_Team_Number=team
++    udg_KOTH_Gold_Bounty=9
++    Trig_KOTH_Hill_Dies_Actions()
++    T.eq(DPS_Caps[1]-caps,1,"capture counter")
++    T.eq(ticks,1,"one income timer")
++    T.eq(T.gold(1)-a,5,"capturer")
++    T.eq(T.gold(2)-b,5,"ally")
++    T.eq(FF_st_kothGold[1]-first,5,"capturer statistics")
++    T.eq(FF_st_kothGold[2]-second,5,"ally statistics")
++    T.eq(udg_KOTH_Team_Gold_Earned_Total[team]-teamTotal,10,"actual team payout")
++    killer=nil
++    Trig_KOTH_Hill_Dies_Actions()
++    T.eq(DPS_Caps[1]-caps,1,"no kill credit for a neutral reset")
++    T.eq(udg_KOTH_Team_Gold_Earned_Total[team]-teamTotal,10,"no duplicate on neutral reset")
++    T.eq(ticks,1,"no timer on neutral reset")
++end)
+diff --git a/tests/simulation/scenarios/799x_w_xp.lua b/tests/simulation/scenarios/799x_w_xp.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..58d0a18a82c4fc77601ca44428bf7628470f5825
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_w_xp.lua
+@@ -0,0 +1,87 @@
++-- Run the actual map's enemy and rawcode tests, group filters, callbacks and integer splits.
++-- The engine simulator supplies units, alliances, positions and groups. Record SetHeroXP directly.
++local victim, killer, writes
++local a, b = T.unit(1, "H005"), T.unit(2, "H008")
++local rival, soldier = T.unit(4, "H009"), T.unit(1, "hfoo")
++SetPlayerAlliance(Player(1), Player(0), ALLIANCE_PASSIVE, true)
++SetPlayerAlliance(Player(0), Player(1), ALLIANCE_PASSIVE, true)
++GetDyingUnit = function() return victim end
++GetTriggerUnit = GetDyingUnit
++GetKillingUnit = function() return killer end
++GetKillingUnitBJ = GetKillingUnit
++SetHeroXP = function(u, xp) writes = writes + 1 u.xp = xp end
++P67_AddSupplement = function() error("unexpected modern XP supplement") end
++local function death(code, level, distance, levelB, distanceB, owner, noKiller)
++    writes, killer = 0, soldier
++    if noKiller then killer = nil end
++    victim = T.unit(owner or 4, code, 0, 0)
++    a.level, a.x, a.xp = level, distance or 0, 100
++    b.level, b.x, b.xp = levelB or level, distanceB or 2000, 100
++    rival.xp = 100
++    Trig_Unit_Experience_System_Actions()
++    Trig_Foot_Exp_system_Actions()
++    T.eq(rival.xp, 100, "enemy hero excluded")
++    T.eq(soldier.xp, 0, "non-hero excluded")
++    RemoveUnit(victim)
++    return a.xp-100, b.xp-100, writes
++end
++local function expect(code, amount, level)
++    local gain, other, count = death(code, level)
++    T.eq(gain, amount, code.." single award")
++    T.eq(other, 0, code.." distant ally")
++    T.eq(count, amount>0 and 1 or 0, code.." write count")
++end
++for _,pub in ipairs({true,false}) do
++    T.check((pub and "Public" or "Inhouse").." uses the W tier and Footman tables", function()
++        udg_mode_pub, udg_mode_inhouse, udg_colossal_on = pub, not pub, true
++        for _,code in ipairs({"hrif","ohun","nskf","earc","uban"}) do expect(code, 15, 12) end
++        for _,code in ipairs({"hspt","orai","n04X","uskm","e00H"}) do expect(code, 5, 12) end
++        for _,code in ipairs({"esen","u014","otbk","ngh2"}) do expect(code, 3, 12) end
++        for _,code in ipairs({"hfoo","h060"}) do expect(code, 6, 5) end
++    end)
++end
++T.check("W includes the radius boundary and truncates each integer share", function()
++    for _,case in ipairs({{"hrif",1200,7},{"hspt",1200,2},{"otbk",1200,1},{"hfoo",1500,3}}) do
++        local code,r,share = table.unpack(case)
++        local one,two,n = death(code, 5, r, 5, r)
++        T.eq(one, share, code.." first share")
++        T.eq(two, share, code.." second share")
++        T.eq(n, 2, code.." two recipients")
++        local outside,inside = death(code, 5, r+1, 5, r)
++        T.eq(outside, 0, code.." one unit outside")
++        T.eq(inside, code=="hfoo" and 6 or share*2+1, code.." all to nearby hero")
++    end
++end)
++T.check("the original divisor includes over-level allied heroes and never deducts XP", function()
++    local gain, high, n = death("hrif", 12, 1, 13, 1)
++    T.eq(gain, 7, "15 divided by two truncates to seven")
++    T.eq(high, 0, "no deduction at thirteen")
++    T.eq(n, 1, "only eligible hero credited")
++    for _,code in ipairs({"hrif","hspt","otbk"}) do
++        for _,level in ipairs({13,14,17,18}) do expect(code, 0, level) end
++    end
++    udg_mode_pub, udg_mode_inhouse, P67_FirstColo = true, false, true
++    for _,level in ipairs({6,7,9,10}) do expect("hfoo", 0, level) expect("h060", 0, level) end
++end)
++T.check("no scripted supplement for allies, missing killers or unrelated units", function()
++    for _,code in ipairs({"hrif","hspt","otbk","hfoo"}) do
++        local _,_,allied = death(code, 4, 0, 4, 0, 2)
++        T.eq(allied, 0, code.." allied death")
++        local _,_,ownerless = death(code, 4, 0, 4, 0, 4, true)
++        T.eq(ownerless, 0, code.." no killer")
++    end
++    for _,code in ipairs({"ugho","ogru","n04C","n000"}) do expect(code,0,4) end
++    local _,_,neutral=death("n04C",4,0,4,0,25)
++    T.eq(neutral,0,"neutral Colossal receives no extra grant")
++end)
++T.check("Footman supplement expires at 480 seconds even in Public", function()
++    local duration, disabled
++    TriggerRegisterTimerEventSingle = function(_, seconds) duration=seconds end
++    DisableTrigger = function(t) disabled=t end
++    DestroyTrigger = function() end
++    gg_trg_Foot_Exp_system = {}
++    InitTrig_Footy_Bounty_Increase_Delay()
++    T.eq(duration,480,"eight-minute timer")
++    Trig_Footy_Bounty_Increase_Delay_Actions()
++    T.eq(disabled,gg_trg_Foot_Exp_system,"disable footman bonus")
++end)
+diff --git a/tests/test_tier_one_troops.py b/tests/test_tier_one_troops.py
+index eaf70c1eac32371fd2e4279d9e483e2e6c179180..8bfaa0f2f4222df9b73fd7c7751f8bcbc027ced0 100644
+--- a/tests/test_tier_one_troops.py
++++ b/tests/test_tier_one_troops.py
+@@ -63,8 +63,8 @@ class TierOneTroopsTest(unittest.TestCase):
+                 self.assertEqual((int(row['unit_att_base']), int(row['unit_att_num_dice']),
+                                   int(row['unit_att_dice_sides'])), (damage, dice, sides))
+                 self.assertEqual(int(row['unit_range']), reach)
+-        self.assertNotIn("'ugho'", re.search(r'function FF_IsTierOne.*?endfunction', script, re.S)[0])
+-        self.assertNotIn("'ogru'", re.search(r'function FF_IsTierOne.*?endfunction', script, re.S)[0])
++        self.assertNotIn("'ugho'", re.search(r'function Trig_set_spawn_variables_Actions.*?endfunction', script, re.S)[0])
++        self.assertNotIn("'ogru'", re.search(r'function Trig_set_spawn_variables_Actions.*?endfunction', script, re.S)[0])
+ 
+     def test_object_data(self):
+         data = units('war3map')
+diff --git a/tests/test_troop_waves.py b/tests/test_troop_waves.py
+index 710b599ccc1bd4f92afb2f0cc9568e9baebcaa9e..0961f910f566ef6102a7a215567bd97c6b4bab77 100644
+--- a/tests/test_troop_waves.py
++++ b/tests/test_troop_waves.py
+@@ -14,8 +14,8 @@ INTERVALS = {
+ 
+ # Spawn slot -> the gold bounty bases the script assigns to it, in script order.
+ BOUNTIES = {
+-    3: (31, 37, 35), 9: (35, 37, 35), 17: (20, 35, 34), 21: (38, 37, 36), 23: (35, 37, 35),
+-    26: (36,), 27: (35,), 31: (35,), 39: (35,), 44: (34,),
++    3: (34, 40, 38), 9: (38, 40, 38), 17: (23, 38, 37), 21: (41, 40, 39), 23: (38, 40, 38),
++    26: (39,), 27: (38,), 31: (38,), 39: (38,), 44: (37,),
+ }
+ 
+ 
