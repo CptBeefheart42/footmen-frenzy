@@ -24378,8 +24378,8 @@ function Trig_start_timers_Actions takes nothing returns nothing
     call StartTimerBJ(udg_timer_foots_increase, false, 480.00)
     call StartTimerBJ(udg_timer_BountyIncrease, false, 2820.00)
     call StartTimerBJ(udg_timer_tech_delay_t1, false, 240.00)
-    call StartTimerBJ(udg_timer_tech_delay_t2, false, 720.00)
-    call StartTimerBJ(udg_timer_tech_delay_t3, false, 1000.00)
+    call StartTimerBJ(udg_timer_tech_delay_t2, false, 540.00)
+    call StartTimerBJ(udg_timer_tech_delay_t3, false, 720.00)
     if ( Trig_start_timers_Func008C() ) then
         call StartTimerBJ(udg_timer_tech_delay_t1, false, 290.00)
     else
@@ -38456,8 +38456,8 @@ function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Actions takes nothing returns 
     set udg_hero_bounty_multiplier=1.00
     set udg_temp_real=( I2R(udg_hero_bounty_base[udg_temp_level]) * udg_hero_bounty_multiplier )
     call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_temp_real))
-    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 8)
-    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 3)
+    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
+    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
 endfunction
 
 //===========================================================================
@@ -40645,7 +40645,6 @@ function Trig_HERO_Exophate_summon_Actions takes nothing returns nothing
     set udg_random_creep[23]='n006'
     set udg_random_creep[26]='n001'
     set udg_random_creep[28]='n00S'
-    set udg_random_creep[29]='n00U'
     call CreateNUnitsAtLoc(1, udg_random_creep[udg_temp_int], udg_temp_player, udg_temp_point_caster, bj_UNIT_FACING)
     call RemoveLocation(udg_temp_point_caster)
 endfunction

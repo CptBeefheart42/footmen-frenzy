@@ -2960,6 +2960,9 @@ U,h05U,ubpx,1
 U,h05U,uhot,X
 U,hSHC,ubpy,0
 U,hSHC,uhot,
+U,hTRZ,ubpx,0
+U,hTRZ,ubpy,2
+U,hTRZ,uhot,Z
 U,hatw,ubpx,1
 U,hatw,ubpy,1
 U,hatw,uhot,S

@@ -263,6 +263,8 @@ static class Pack
     {
         if (args.Length > 0 && args[0] == "export-seed")
             return ExportSeed(args.Skip(1).ToArray());
+        if (args.Length > 0 && args[0] == "rename-entries")
+            return RenameEntries(args.Skip(1).ToArray());
         if (args.Length < 3)
         {
             Console.WriteLine("usage: pack <start.w3x> <src dir> <out.w3x> [--binaries json] [--blobs dir] [--script war3map.j] [--missing file] [--drop a,b]");
@@ -446,6 +448,45 @@ static class Pack
             File.WriteAllText(binariesPath, json);
             Console.WriteLine($"SEED: {textCount} text, {objCount} object, {binaries.Count} binary entries exported.");
             return 0;
+        }
+        finally
+        {
+            File.Delete(readable);
+        }
+    }
+
+    static int RenameEntries(string[] args)
+    {
+        if (args.Length < 3)
+        {
+            Console.WriteLine("usage: pack rename-entries <in.w3x> <out.w3x> <old=new> ...");
+            return 2;
+        }
+        string inPath = args[0], outPath = args[1];
+        var pairs = args.Skip(2).Select(a => a.Split('=', 2)).Select(p => (Old: p[0].Replace('/', '\\'), New: p[1].Replace('/', '\\'))).ToList();
+        var startBytes = StartMap.Readable(File.ReadAllBytes(inPath));
+        if (startBytes == null)
+            return 1;
+        var readable = outPath + ".start";
+        File.WriteAllBytes(readable, startBytes);
+        try
+        {
+            using var archive = MpqArchive.Open(readable, true);
+            using var probe = MpqArchive.Open(readable, true);
+            var replacements = new Dictionary<ulong, MpqFile>();
+            var newEntries = new List<MpqFile>();
+            var dropped = new HashSet<ulong>();
+            foreach (var (oldName, newName) in pairs)
+            {
+                if (!probe.FileExists(oldName))
+                    continue;
+                var bytes = ReadAll(probe.OpenFile(oldName));
+                dropped.Add(MpqHash.GetHashedFileName(oldName));
+                newEntries.Add(MpqFile.New(new MemoryStream(bytes), newName, false));
+                Console.WriteLine($"RENAME: {oldName} -> {newName}");
+            }
+            var res = MpqRepack.Write(archive, readable, replacements, newEntries, dropped, outPath);
+            return res == null ? 1 : 0;
         }
         finally
         {

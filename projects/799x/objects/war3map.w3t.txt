@@ -153,7 +153,7 @@ end = base
 iabi string = "ACev,AIbx"               # Abilities
 isit int = 2 @0                         # Stock Initial After Start Delay
 isto int = 2 @0                         # Stock Maximum
-igol int = 350                          # Gold Cost
+igol int = 425                          # Gold Cost
 istr int = 2                            # Stock Replenish Interval
 
 [ckng]

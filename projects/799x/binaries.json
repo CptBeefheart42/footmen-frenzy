@@ -219,7 +219,7 @@
     "sha256": "9eb3e8557109fe5306490916793d21c8224a3d60e231e144d2cd8927e3ac10cf",
     "size": 19294
   },
-  "FrostWyrmV2.01.mdx": {
+  "FrostWyrmV201.mdx": {
     "sha256": "9561e521cbf341d9846f26a48ff4aee71da2e7d27c10721b202a2388d22dfdb7",
     "size": 131128
   },
@@ -231,7 +231,7 @@
     "sha256": "cfbf0b142739c900ecde2efb1cd9e9be81734404d64c3536881e755ef813d9c8",
     "size": 7093
   },
-  "GreatElderHydraAcidSpewV.153.mdx": {
+  "GreatElderHydraAcidSpewV153.mdx": {
     "sha256": "127056a762d94c94ff5f1b1f9fb75d4e0bc9d567f13b804ba7038cb669ec0715",
     "size": 16785
   },
@@ -1195,7 +1195,7 @@
     "sha256": "ed7c08f8426dd8bebe85d51cd0102a5038bb57ae755c9ce45b83606625f421ba",
     "size": 5080
   },
-  "ReplaceableTextures/CommandButtons/BTNMr.Steampunk.blp": {
+  "ReplaceableTextures/CommandButtons/BTNMrSteampunk.blp": {
     "sha256": "c6445a820f1436e2038372b921183171b51cc1e746a524e9ccc20e2c0a564459",
     "size": 4987
   },
@@ -2455,7 +2455,7 @@
     "sha256": "44767f29e649f23028c3acc648b5e0afab21a1f5a68632a8fb09300c1b7e26a6",
     "size": 3377
   },
-  "ReplaceableTextures/CommandButtonsDisabled/DISBTNMr.Steampunk.blp": {
+  "ReplaceableTextures/CommandButtonsDisabled/DISBTNMrSteampunk.blp": {
     "sha256": "49be7c31beec792a36fed4f9ea6bc70428016c1bafbb5427752b52b71b4504f6",
     "size": 2756
   },
@@ -3515,7 +3515,7 @@
     "sha256": "eb953256ce73359d179cff18068c6a3782f1bc6b353e6d74867dfc54a8b6f1de",
     "size": 4925
   },
-  "ShadowOrbMissile_v1.2.mdx": {
+  "ShadowOrbMissile_v12.mdx": {
     "sha256": "8bf198afd137dfa8ceae8960a2d55df1c3f0764e01fd061953992053c3766fb2",
     "size": 26805
   },

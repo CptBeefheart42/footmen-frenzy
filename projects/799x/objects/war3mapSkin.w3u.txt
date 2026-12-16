@@ -2074,7 +2074,7 @@ uclb int = 0                            # Tinting Color 3 (Blue)
 [n01P : nggr]
 utub string = "TRIGSTR_3550"            # Tooltip - Extended
 ubpy int = 2                            # Button Position (Y)
-uhot string = "TRIGSTR_1164"            # Hotkey
+uhot string = "TRIGSTR_1103"            # Hotkey
 utip string = "TRIGSTR_17502"           # Tooltip - Basic
 usca real = 1.8                         # Scaling Value
 unam string = "TRIGSTR_9662"            # Name
