@@ -1,0 +1,21 @@
+{
+  "fields": [
+    ["n00J", "ua1r", 0, {"0": 200}],
+    ["n00L", "ua1r", 0, {"0": 550}],
+    ["n00Y", "ua1r", 0, {"0": 250}]
+  ],
+  "script": [
+    "set udg_summon_hp[1]=700",
+    "set udg_summon_hp[2]=950",
+    "set udg_summon_hp[3]=1500",
+    "set udg_summon_hp[4]=2000",
+    "set udg_summon_hp[5]=2400",
+    "set udg_summon_hp[6]=3000",
+    "set udg_summon_att_base[1]=15",
+    "set udg_summon_att_base[2]=25",
+    "set udg_summon_att_base[3]=40",
+    "set udg_summon_att_base[4]=50",
+    "set udg_summon_att_base[5]=65",
+    "set udg_summon_att_base[6]=95"
+  ]
+}
