@@ -11,8 +11,11 @@ description: Open a pull request for the current branch on GitHub (from the pers
    `git diff --stat origin/<base>`: if the branch bundles multiple topics, stacks unrelated/competing changes (such as
    mode or pooling rewrites), or commits generated review TSVs / Discord draft dumps under `docs/`, stop and tell the
    person; split or clean it before opening anything.
-2. **Not a duplicate.** `gh pr list --repo CptBeefheart42/footmen-frenzy --state open --search "<keywords>"`; if one exists, say so and ask whether to add
-   to it instead.
+2. **Not a duplicate, and within the 3-PR limit.** `gh pr list --repo CptBeefheart42/footmen-frenzy --state open --search "<keywords>"`;
+   if one exists, say so and ask whether to add to it instead. Also check the contributor's total open PRs (draft or
+   ready): `CONTRIBUTING.md` caps open PRs at 3 per contributor and prohibits checked-in `.patch` overlay profiles,
+   function-hash release locks, and bulk PR chains. If the limit is reached or the repo is in an `-rc` release freeze
+   for `main`, stop and tell the person before opening.
 3. **Tested.** `ff check` passes. A new feature or fix has a new or changed test; otherwise the PR says why not.
    Collect short proof of every test run you actually executed — the command and its short summary line (pass/fail/skip
    counts from `ff check`, `ff test sim`, or `ff e2e`), never a full log dump. If a test setup is not available in this

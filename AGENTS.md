@@ -62,12 +62,26 @@ On Linux `./ff`, on Windows `ff`. `ff docker check` runs the same checks in a co
 - **Target branch: `main` vs `dev`.** Pick the base branch before creating your work branch:
   - **`main` (productive / release-ready):** focused bug fixes, agreed single-value balance tweaks (e.g. tuning one spell's damage), dead-object / wiki / doc cleanups, and small tooling or test fixes that keep existing game modes, defaults, and pooling rules intact.
   - **`dev` (experimental / playtest-first):** new heroes or reworked hero kits, new scripted spell systems, new gameplay mechanics (e.g. troop switching, mode or pooling/economy rule changes), broad multi-ability balance overhauls, or anything requiring live Warcraft III lobby playtesting or new binary/art imports before release.
-  - **No mega-rollups or generated review dumps in git.** Never stack competing mode/pooling/default rewrites underneath unrelated hero or balance PRs, never drop already-merged `main` behavior without explicit maintainer agreement, and keep generated comparison TSVs or Discord draft texts in the PR description/comments rather than committing them under `docs/`.
+- **Issue first for non-trivial changes.** Before coding a new feature, balance change, tooling change, or
+  architectural proposal, confirm there is an agreed GitHub Issue (or maintainer sign-off in Discord). Small, clear bug
+  fixes may go straight to a pull request.
+- **Open PR limit (max 3 per contributor).** Before opening a new pull request, check how many open PRs (draft or ready)
+  the contributor already has on `CptBeefheart42/footmen-frenzy`. Never exceed 3 open PRs at once: finish, consolidate,
+  or close superseded drafts first. Never generate bulk PR drops, multi-PR dependency chains, single-stat test-only PR
+  floods, or generated "integration guides".
+- **Release freeze on `-rc` builds.** While a release candidate (`-rc*`) is active, `main` accepts only critical
+  regression fixes for that release. New features, balance proposals, and non-urgent cleanups target `dev` or wait for
+  the next cycle.
+- **One canonical map — no overlay patches or hash locks.** Each project (`799x`, `solo`) builds one canonical map.
+  Configurable choices belong in `project.json` (`"settings"` → `FF_CFG_*`). Never check `.patch` overlay trees,
+  secondary variant builders, or hardcoded function-hash release locks into the repository.
+- **No mega-rollups or generated review dumps in git.** Never stack competing mode/pooling/default rewrites underneath unrelated hero or balance PRs, never drop already-merged `main` behavior without explicit maintainer agreement, and keep generated comparison TSVs or Discord draft texts in the PR description/comments rather than committing them under `docs/`.
 - **One change, one branch, one pull request.** Before starting, look at the open pull requests (`gh pr list --repo CptBeefheart42/footmen-frenzy`); if one
   is about the same thing, continue there instead of starting another. If a change grows into several topics, stop and
   ask which one to do first.
 - **Every new feature and every bug fix comes with a test**: a simulation scenario (`tests/simulation/scenarios/`), a
-  unit test (`tests/`), or an e2e check. If something really cannot be tested, say so and why in the pull request.
+  unit test (`tests/`), or an e2e check. Keep tests in the same PR as the change they verify; if something really cannot
+  be tested, say so and why in the pull request.
 - **Changelog lines in pull requests.** The release notes are made from the `## Changelog` section of every merged pull
   request: one line per change players notice, `- <map>: <area>: <what>: <change>`, e.g.
   `- 799X: Hero: Tauren Chieftain: Shockwave damage 300 -> 250`. Maps: 799X, Solo, Both. Areas: Hero, Troop, Item,
