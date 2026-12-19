@@ -36,6 +36,8 @@ for _, r in ipairs(rows("spawns.csv")) do
 end
 -- Creep shops keep a creep's gold price in its lumber-bounty field (object data the CSVs don't carry).
 T.unitType("n00Q", { ifield = { [UNIT_IF_LUMBER_BOUNTY_AWARDED_BASE] = 250 } })
+-- KOTH hill ('koth' inherits from Gold Mine 'ngol', a structure).
+T.unitType("koth", { structure = true, name = "King of the Hill" })
 
 -- Spell dummies and the durations of the spells they cast (799W object data, `dumpall`; only the levels the
 -- scenarios cast are listed). h01K (the common dummy) has a 0.1 s death time: it is removed right after it dies.

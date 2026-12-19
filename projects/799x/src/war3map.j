@@ -2912,6 +2912,7 @@ integer f__arg_this
     boolean array FFP_f3Only
     boolean array FFP_dialogFromF3
     integer HeroPick_DrawNot = 0
+//! shared page-system/globals.j
 endglobals
 
 
@@ -18481,7 +18482,7 @@ function Trig_KOTH_Reset_Hill_Actions takes nothing returns nothing
     endif
     //                                                                                                     
     // Recreate the hill:
-    call CreateNUnitsAtLoc(1, 'koth', Player(PLAYER_NEUTRAL_PASSIVE), udg_centermap, bj_UNIT_FACING)
+    call CreateNUnitsAtLoc(1, 'koth', udg_KOTH_Player, udg_centermap, bj_UNIT_FACING)
     set udg_KOTH_Hill=GetLastCreatedUnit()
     call BlzSetUnitMaxHP(udg_KOTH_Hill, udg_KOTH_HP)
     call SetUnitLifePercentBJ(udg_KOTH_Hill, 100)
@@ -19711,7 +19712,7 @@ function HeroPick_CandidateCount takes integer team returns integer
 endfunction
 
 function HeroPick_Drawable takes integer team, integer id returns boolean
-    return HeroPick_Available(team, id) and (HeroPick_PoolRules() or not HeroPick_InUse(id))
+    return id != HeroPick_DrawNot and HeroPick_Available(team, id) and (HeroPick_PoolRules() or not HeroPick_InUse(id))
 endfunction
 
 function HeroPick_Draw takes integer team returns integer
@@ -23735,158 +23736,7 @@ function Trig_page_system_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_page_system_Func004Func005002003 takes nothing returns boolean
-    return ( GetUnitTypeId(GetFilterUnit()) == 'n02U' )
-endfunction
-
-function Trig_page_system_Func004Func006A takes nothing returns nothing
-    call SelectUnitForPlayerSingle(GetEnumUnit(), udg_temp_player)
-endfunction
-
-function Trig_page_system_Func004C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == 'h02U' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_page_system_Func005Func005002003 takes nothing returns boolean
-    return ( GetUnitTypeId(GetFilterUnit()) == 'n00R' )
-endfunction
-
-function Trig_page_system_Func005Func006A takes nothing returns nothing
-    call SelectUnitForPlayerSingle(GetEnumUnit(), udg_temp_player)
-endfunction
-
-function Trig_page_system_Func005C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == 'h02V' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_page_system_Func006Func005002003 takes nothing returns boolean
-    return ( GetUnitTypeId(GetFilterUnit()) == 'n03L' )
-endfunction
-
-function Trig_page_system_Func006Func006A takes nothing returns nothing
-    call SelectUnitForPlayerSingle(GetEnumUnit(), udg_temp_player)
-endfunction
-
-function Trig_page_system_Func006C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == 'h03P' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_page_system_Func007Func005002003 takes nothing returns boolean
-    return ( GetUnitTypeId(GetFilterUnit()) == 'n02U' )
-endfunction
-
-function Trig_page_system_Func007Func006A takes nothing returns nothing
-    call SelectUnitForPlayerSingle(GetEnumUnit(), udg_temp_player)
-endfunction
-
-function Trig_page_system_Func007C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == 'h03O' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_page_system_Func008Func005002003 takes nothing returns boolean
-    return ( GetUnitTypeId(GetFilterUnit()) == 'n02V' )
-endfunction
-
-function Trig_page_system_Func008Func006A takes nothing returns nothing
-    call SelectUnitForPlayerSingle(GetEnumUnit(), udg_temp_player)
-endfunction
-
-function Trig_page_system_Func008C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == 'h02X' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_page_system_Func009Func005002003 takes nothing returns boolean
-    return ( GetUnitTypeId(GetFilterUnit()) == 'n03Z' )
-endfunction
-
-function Trig_page_system_Func009Func006A takes nothing returns nothing
-    call SelectUnitForPlayerSingle(GetEnumUnit(), udg_temp_player)
-endfunction
-
-function Trig_page_system_Func009C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == 'h03S' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_page_system_Func010Func005002003 takes nothing returns boolean
-    return ( GetUnitTypeId(GetFilterUnit()) == 'n02N' )
-endfunction
-
-function Trig_page_system_Func010Func006A takes nothing returns nothing
-    call SelectUnitForPlayerSingle(GetEnumUnit(), udg_temp_player)
-endfunction
-
-function Trig_page_system_Func010C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == 'h02Y' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_page_system_Func011Func005002003 takes nothing returns boolean
-    return ( GetUnitTypeId(GetFilterUnit()) == 'n02V' )
-endfunction
-
-function Trig_page_system_Func011Func006A takes nothing returns nothing
-    call SelectUnitForPlayerSingle(GetEnumUnit(), udg_temp_player)
-endfunction
-
-function Trig_page_system_Func011C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == 'h03T' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_page_system_Func012Func005002003 takes nothing returns boolean
-    return ( GetUnitTypeId(GetFilterUnit()) == 'n02Z' )
-endfunction
-
-function Trig_page_system_Func012Func006A takes nothing returns nothing
-    call SelectUnitForPlayerSingle(GetEnumUnit(), udg_temp_player)
-endfunction
-
-function Trig_page_system_Func012C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == 'h037' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_page_system_Func013Func005002003 takes nothing returns boolean
-    return ( GetUnitTypeId(GetFilterUnit()) == 'n01Y' )
-endfunction
-
-function Trig_page_system_Func013Func006A takes nothing returns nothing
-    call SelectUnitForPlayerSingle(GetEnumUnit(), udg_temp_player)
-endfunction
-
-function Trig_page_system_Func013C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_unit) == 'h038' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_page_system_Actions takes nothing returns nothing
-endfunction
+//! shared page-system/functions.j
 
 //===========================================================================
 function InitTrig_page_system takes nothing returns nothing
@@ -23919,6 +23769,9 @@ function Trig_stop_TK_Func002C takes nothing returns boolean
         return false
     endif
     if ( not ( GetOwningPlayer(GetAttackedUnitBJ()) == Player(PLAYER_NEUTRAL_PASSIVE) ) ) then
+        return false
+    endif
+    if ( udg_KOTH_Player != Player(PLAYER_NEUTRAL_PASSIVE) and udg_teamnumber[GetConvertedPlayerId(GetOwningPlayer(GetAttacker()))] == udg_KOTH_Team_Number ) then
         return false
     endif
     return true
@@ -25135,7 +24988,7 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
             call DoNothing()
         endif
         call StartTimerBJ(udg_timer_colossal, false, udg_t_colossal_reoccuring)
-        call CreateTimerDialogBJ(udg_timer_colossal, ( "Colossal #" + ( I2S(udg_colossal_wave) + ( " / " + I2S(udg_colossal_max_wave) ) ) ))
+        call CreateTimerDialogBJ(udg_timer_colossal, FFColo_TimerTitle())
         set udg_timer_window_colossal=GetLastCreatedTimerDialogBJ()
         call TimerDialogDisplayBJ(true, udg_timer_window_colossal)
     else
@@ -52547,7 +52400,6 @@ endfunction
 
 //===========================================================================
 function InitCustomTriggers takes nothing returns nothing
-    call zoom_Init()
     call LGOLD_Init()
     call PBI_Init()
     call InitTrig_New_Shield_Spell()

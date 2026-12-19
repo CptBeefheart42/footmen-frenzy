@@ -49,6 +49,7 @@ class TestParts:
         slots: Which participant slots are computers (`computer:1-11`, the runner's FF_SLOT_CONTROLLERS).
         stub_functions: Functions switched off instead of the project's own (the probe switches off the map's triggers).
         anchors: Whether the project's anchor hooks go in.
+        objects: Replacement objects/ folder for the test build (e.g. zeroed stock delays for the shops scenario).
     """
     league: Path
     map_addons: Path
@@ -56,6 +57,7 @@ class TestParts:
     slots: str = ''
     stub_functions: tuple[str, ...] | None = None
     anchors: bool = True
+    objects: Path | None = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -106,7 +108,7 @@ def build(project: Project, name: str, out: Path | None = None, settings: dict |
     script = out / 'assembled.j'
     script.write_bytes(assemble((project.src / 'war3map.j').read_bytes()))
 
-    sources = stage_sources(project, out / 'sources')
+    sources = stage_sources(project, out / 'sources', test.objects if test else None)
     packed = out / 'packed.w3x'
     pack(project, sources, start, script, packed, out / 'missing.txt')
 
@@ -179,13 +181,14 @@ def merged(base: dict, changes: dict) -> dict:
     return result
 
 
-def stage_sources(project: Project, folder: Path) -> Path:
+def stage_sources(project: Project, folder: Path, objects: Path | None = None) -> Path:
     """Copies src/ into `folder` and adds the object-data files made from objects/; returns `folder`."""
     shutil.rmtree(folder, ignore_errors=True)
     shutil.copytree(project.src, folder)
-    if project.objects.is_dir():
+    obj_dir = objects or project.objects
+    if obj_dir.is_dir():
         step('turn the object data into the map\'s files', toolchain.run_dotnet_tool(
-            'tools/runner', ['objects', 'to-binary', str(project.objects), str(folder)]))
+            'tools/runner', ['objects', 'to-binary', str(obj_dir), str(folder)]))
     return folder
 
 

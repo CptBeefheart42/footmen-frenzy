@@ -1174,7 +1174,46 @@ def check_blink_zones(run, bot):
                   bool(row) and (row.get("in_rect") == "0" or row.get("alive") == "0"), str(row))
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "blink_zones": check_blink_zones, "hero_taverns": check_hero_taverns, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+def check_shops(run, bot):
+    """Every placed gameplay shop: page arrows switch live WC3 selection and every offered creep/item is bought."""
+    check_files(run, bot, need_end=False)
+    expect_path = run.out / "shops_expect.json"
+    if not expect_path.is_file():
+        expect_path = run.out.parent / "stage" / f"{run.map}-shops" / "shops_expect.json"
+    if not expect_path.is_file():
+        run.check("shops_expect.json from the build", False, str(expect_path))
+        return
+    expect = json.loads(expect_path.read_text(encoding="utf-8"))
+
+    sold_units = {}
+    sold_items = {}
+    for r in run.rec("sell"):
+        shop = r.get("shop", "")
+        code = r.get("id", "")
+        if r.get("kind") == "u":
+            sold_units.setdefault(shop, set()).add(code)
+        elif r.get("kind") == "i":
+            sold_items.setdefault(shop, set()).add(code)
+
+    pages = {(r.get("from"), r.get("arrow")): r for r in run.rec("page")}
+    for p in expect["pages"]:
+        rec = pages.get((p["from"], p["arrow"]), {})
+        run.eq(f"page arrow {p['from']} --{p['arrow']}--> {p['to']} switches selection cleanly",
+               [rec.get("sel_to"), rec.get("sel_from"), rec.get("stray")],
+               ["1", "0", "0"])
+
+    shop_rows = {r.get("id"): r for r in run.rec("shop")}
+    for s in expect["shops"]:
+        sid = s["id"]
+        row = shop_rows.get(sid, {})
+        run.eq(f"shop {sid} placed and selected", [row.get("found"), row.get("sel")], ["1", "1"])
+        miss_u = [u for u in s["units"] if u not in sold_units.get(sid, set())]
+        miss_i = [it for it in s["items"] if it not in sold_items.get(sid, set())]
+        run.eq(f"shop {sid} all {len(s['units'])} offered unit(s) bought", miss_u, [])
+        run.eq(f"shop {sid} all {len(s['items'])} offered item(s) bought", miss_i, [])
+
+
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "blink_zones": check_blink_zones, "hero_taverns": check_hero_taverns, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "shops": check_shops, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
 
 

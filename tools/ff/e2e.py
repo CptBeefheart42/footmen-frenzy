@@ -32,7 +32,7 @@ TIMEOUT = 1200
 # map:scenario, in the order the suite plays them (the observers play to the end: their file is the one the fleet reports)
 SUITE = ('799x:observer', '799x:ffa', 'solo:solo', 'solo:solo-observer', '799x:afk', 'solo:afk', '799x:skills',
          'solo:skills', '799x:kd', '799x:kill_credit', '799x:trade', '799x:nopool', '799x:pool_items',
-         '799x:towerfire', '799x:leaver_bar', '799x:hero_taverns', '799x:blink_zones', '799x:transmute_creeps',
+         '799x:towerfire', '799x:leaver_bar', '799x:hero_taverns', '799x:shops', '799x:blink_zones', '799x:transmute_creeps',
          'solo:transmute_creeps', '799x:transmute_destroyed', '799x:transmute_left', 'solo:transmute_destroyed',
          'solo:transmute_left')
 # the finished games the ladder check scores
@@ -69,12 +69,16 @@ def build_scenario(proj: Project, scenario: str, bot: str = CLIENT) -> Path:
     folder = scenario_folder(scenario)
     staged = OUT / 'stage' / run_name(proj, scenario)
     e2e_stage.stage(proj.name, scenario, staged, bot)
+    objects = None
     if scenario == 'skills':
         skills_data(proj, staged)
+    elif scenario == 'shops':
+        objects = shops_data(proj, staged)
     overrides = [ADDONS / 'core' / 'object_overrides.csv']
     if (folder / 'object_overrides.csv').is_file():
         overrides.append(folder / 'object_overrides.csv')
-    parts = TestParts(staged / 'jass', staged / 'map', tuple(p for p in overrides if p.is_file()), slots(proj, scenario))
+    parts = TestParts(staged / 'jass', staged / 'map', tuple(p for p in overrides if p.is_file()), slots(proj, scenario),
+                      objects=objects)
     settings = None
     for name in (f'settings.{proj.name}.json', 'settings.json'):
         if (folder / name).is_file():
@@ -111,6 +115,20 @@ def skills_data(proj: Project, staged: Path) -> None:
     dump.unlink(missing_ok=True)
     if result.returncode != 0:
         raise BuildError('could not write the skills scenario\'s data (tests/e2e/gen_skills.py)')
+
+
+def shops_data(proj: Project, staged: Path) -> Path:
+    """Writes the shops scenario's data table, expected goods, and zero-stock-delay test objects."""
+    e2e = ROOT / 'tests' / 'e2e'
+    out_objects = staged / 'objects'
+    result = subprocess.run([sys.executable, '-I', str(e2e / 'gen_shops.py'), '--map', proj.name,
+                             '--project', str(proj.folder),
+                             '--out-jass', str(staged / 'map' / '05-e2e-shops-data.j'),
+                             '--out-expect', str(staged / 'shops_expect.json'),
+                             '--out-objects', str(out_objects)])
+    if result.returncode != 0:
+        raise BuildError('could not write the shops scenario\'s data (tests/e2e/gen_shops.py)')
+    return out_objects
 
 
 def build_probe(proj: Project) -> Path:
