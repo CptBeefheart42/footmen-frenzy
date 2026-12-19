@@ -1140,7 +1140,41 @@ def check_leaver_bar(run, bot):
               all(g >= 500 for g in shares) and int(gold.get("g2", "1000")) < 500, str(gold))
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "hero_taverns": check_hero_taverns, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+def check_blink_zones(run, bot):
+    """Real-client Blink & Blink Dagger tests: corner shop deathzones kill enemies (stripping Ankh), own corner
+    allows allies, and forbidden/outside regions cannot be blinked into alive."""
+    check_files(run, bot, need_end=False)
+    sanity = run.one("sanity", name="open_mid")
+    dist = as_int(sanity.get("dist"))
+    run.check("sanity: Blink moves hero on open playable ground",
+              sanity.get("alive") == "1" and dist is not None and dist <= 150, str(sanity))
+
+    own = run.one("own", name="t1_own")
+    run.eq("own team can blink into own corner shop safely and keep Ankh",
+           [own.get("alive"), own.get("in_rect"), own.get("ankh")], ["1", "1", "1"])
+
+    for name in ("t1_enemy", "t2_enemy", "t3_enemy", "t4_enemy", "t2_dagger"):
+        row = run.one("deathzone", name=name)
+        run.eq(f"corner deathzone {name} kills enemy and strips Ankh",
+               [row.get("alive"), row.get("ankh")], ["0", "0"])
+
+    reinc = run.one("reinc")
+    run.eq("enemy killed in corner deathzone does not reincarnate with Ankh",
+           [reinc.get("alive"), reinc.get("ankh")], ["0", "0"])
+
+    forbidden_names = (
+        "tavern_center", "tavern_edge", "showroom_center", "showroom_edge",
+        "exile", "showcase", "exile_new", "tournament",
+        "outside1", "outside2", "outside3", "outside4",
+        "outside5", "outside6", "outside7", "outside8",
+    )
+    for name in forbidden_names:
+        row = run.one("forbidden", name=name)
+        run.check(f"forbidden area {name} cannot be blinked into alive",
+                  bool(row) and (row.get("in_rect") == "0" or row.get("alive") == "0"), str(row))
+
+
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "blink_zones": check_blink_zones, "hero_taverns": check_hero_taverns, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
 
 
