@@ -1,4 +1,5 @@
 -- Corner shop deathzones, shop perimeter pushback, forbidden tavern/showroom zones, and air blocker (9v3).
+-- req: REQ-BLINK-001 REQ-BLINK-002 REQ-BLINK-003 REQ-BLINK-005
 local M = require("modes")
 M.boot()
 M.pick("pub")

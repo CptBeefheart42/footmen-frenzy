@@ -42,6 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import blobs  # noqa: E402
 import changelog  # noqa: E402
+import docs  # noqa: E402
 import e2e  # noqa: E402
 import hotkeys  # noqa: E402
 import commit_lint  # noqa: E402
@@ -167,6 +168,13 @@ def check() -> int:
             failed.append(f'hotkeys {name}')
         else:
             print(f'{name}: as listed')
+    print('== requirements docs')
+    reqs, doc_errors = docs.check()
+    if doc_errors:
+        print('\n'.join(doc_errors))
+        failed.append('requirements docs')
+    else:
+        print(docs.summary(reqs))
     for label, command in [('shared code', [sys.executable, str(ROOT / 'tools' / 'shared_code.py'), 'check']),
                            ('tool tests', [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-t', '.'])]:
         print(f'== {label}')
@@ -408,6 +416,8 @@ def main(argv: list[str] | None = None) -> int:
     p = commands.add_parser('wiki', help='the wiki bundles of the maps, for the league website')
     p.add_argument('target', choices=[*projects(), 'all', 'stock-pack'])
     p.add_argument('game', nargs='?', type=Path, help='stock-pack: the Warcraft III 2.0.4 install folder')
+    p = commands.add_parser('docs', help='Sphinx requirements documentation (check traceability or build HTML)')
+    p.add_argument('action', choices=['check', 'build'])
     commands.add_parser('check', help='every check a change passes before it is committed')
     args = parser.parse_args(argv)
     try:
@@ -452,6 +462,15 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == 'wiki':
             return wiki_command(args)
+        if args.command == 'docs':
+            reqs, doc_errors = docs.check()
+            if doc_errors:
+                print('\n'.join(doc_errors), file=sys.stderr)
+                return 1
+            print(docs.summary(reqs))
+            if args.action == 'build':
+                return docs.build_html()
+            return 0
         if args.command == 'release':
             release(args.version, args.releases, args.pulls)
             return 0

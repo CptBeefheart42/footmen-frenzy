@@ -1,4 +1,5 @@
 -- Corner shop deathzones, shop perimeter pushback, and forbidden showroom/tavern zones (Solo).
+-- req: REQ-BLINK-001 REQ-BLINK-002 REQ-BLINK-003
 local M = require("modes")
 M.boot()
 M.pick("normal")

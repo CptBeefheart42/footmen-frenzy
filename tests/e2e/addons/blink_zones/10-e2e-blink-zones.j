@@ -1,4 +1,5 @@
 // e2e scenario "blink_zones": casts real Warcraft III 3.0 Blink (Lv6 allb, 1500 range) and Blink Dagger (desc)
+// req: REQ-BLINK-001 REQ-BLINK-002 REQ-BLINK-004
 // against real terrain, cliffs, pathing blockers, and enter-rect triggers:
 //   1. Sanity: real Blink moves on open playable ground (so blocked blinks cannot pass vacuously).
 //   2. Corner shop deathzones (T1..T4): own team blinks in safely; enemies blinking in (with Blink or Blink Dagger)

@@ -1213,7 +1213,51 @@ def check_shops(run, bot):
         run.eq(f"shop {sid} all {len(s['items'])} offered item(s) bought", miss_i, [])
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "blink_zones": check_blink_zones, "hero_taverns": check_hero_taverns, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "shops": check_shops, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+def check_items_recipes(run, bot):
+    """Real-client checks for all 19 item recipes, ITEM_limits (caps + hero bans), ITEM_combo_limits, and Pack Horse."""
+    check_files(run, bot, need_end=False)
+    recipes = (
+        "miRaculix_Amulett", "Druids_Amulet", "Amulet_of_Clarity", "Amulet_of_Vigor", "Guardian_Shield",
+        "Fist_of_the_Titans", "Natures_Blessing", "Ice_Claws", "Holy_Maiden", "LightSpeed_Shoes",
+        "Night_Terror", "Ninja_Cloak", "Ring_of_Superiority", "Scepter_of_the_Archmage",
+        "Staff_of_Sanctuary", "Demogorgons_Scepter", "Chaos_Cloak", "Amulet_of_the_Wind", "Forked_Fury",
+    )
+    for name in recipes:
+        row = run.one("recipe", name=name)
+        run.eq(f"recipe {name} combines cleanly and consumes ingredients",
+               [row.get("res"), row.get("consumed")], ["1", "1"])
+
+    caps = {r.get("id"): r for r in run.rec("cap")}
+    for code, cap in (
+        ("rat9", "1"), ("stwa", "1"), ("mcou", "1"), ("I02J", "1"), ("rwiz", "1"), ("ofro", "1"),
+        ("I042", "1"), ("ratf", "1"), ("ckng", "1"), ("I03C", "1"), ("belv", "1"), ("tmmt", "1"),
+        ("rde3", "1"), ("bgst", "1"), ("cnob", "1"), ("ciri", "1"), ("rlif", "1"), ("nspi", "1"),
+        ("I006", "2"),
+    ):
+        row = caps.get(code, {})
+        run.eq(f"ITEM_limits cap {code} <= {cap}", [row.get("before"), row.get("after")], [cap, cap])
+    stack = run.one("stack", id="I009")
+    run.eq("I009 Shockwave stacks charges cleanly into 1 slot", [stack.get("slots"), stack.get("charges")], ["1", "2"])
+
+    for name, want in (
+        ("edge_desc", "0"), ("edge_scepter", "0"), ("bm_katana", "0"), ("bm_tusk", "0"),
+        ("bm_nspi", "0"), ("dh_evtl", "0"), ("ranger_modt", "0"), ("mk_tret", "0"),
+        ("sk_wind", "0"), ("pala_desc", "1"), ("pala_scepter", "1"),
+    ):
+        row = run.one("ban", name=name)
+        run.eq(f"ITEM_limits hero ban {name}", row.get("got"), want)
+
+    combos = {(r.get("a"), r.get("b")): r for r in run.rec("combo")}
+    for a, b in (("rag1", "hval"), ("rag1", "evtl"), ("hval", "rag1"), ("hval", "evtl"), ("evtl", "rag1"), ("evtl", "hval")):
+        row = combos.get((a, b), {})
+        run.eq(f"ITEM_combo_limits {a} excludes {b}", [row.get("ca"), row.get("cb")], ["1", "0"])
+
+    horse = run.one("horse", item="stel")
+    run.eq("Pack Horse buying Staff of Teleportation spends 250g and drops item",
+           [horse.get("spent"), horse.get("carried")], ["250", "0"])
+
+
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "blink_zones": check_blink_zones, "hero_taverns": check_hero_taverns, "items_recipes": check_items_recipes, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "shops": check_shops, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
 
 
