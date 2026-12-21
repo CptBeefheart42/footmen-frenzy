@@ -132,7 +132,7 @@ index 011ef4f..7968cf1 100644
 +anchor call BlzFrameSetLevel(DPS_Panel, 19)
 +insert call DPS_AttachHotkeys()
 diff --git a/projects/799x/hotkeys.csv b/projects/799x/hotkeys.csv
-index 2fd86b7..1a0faa0 100644
+index 2fd86b7..7adf6f8 100644
 --- a/projects/799x/hotkeys.csv
 +++ b/projects/799x/hotkeys.csv
 @@ -2016,6 +2016,12 @@ A,ACff,ahky,C
@@ -185,20 +185,16 @@ index 2fd86b7..1a0faa0 100644
  A,Ahea,abpx,3
  A,Ahea,ahky,V
  A,Ahea,aubx,3
-@@ -2581,6 +2596,12 @@ A,Ainf,ahky,C
+@@ -2581,6 +2596,8 @@ A,Ainf,ahky,C
  A,Ainf,auhk,C
  A,Aivs,abpx,0
  A,Aivs,ahky,Z
 +A,Ak5t,ahky,X
 +A,Ak5t,arhk,W
-+A,AkSv,abpx,3
-+A,AkSv,ahky,V
-+A,AkSv,arhk,R
-+A,AkSv,arpx,3
  A,Aloa,ahky,Z
  A,Ambb,ahky,Z
  A,Ambd,ahky,Z
-@@ -2615,6 +2636,14 @@ A,Apoi,abpy,2
+@@ -2615,6 +2632,14 @@ A,Apoi,abpy,2
  A,Apoi,ahky,Z
  A,Apsh,ahky,Z
  A,Apsh,auhk,Z
@@ -213,7 +209,7 @@ index 2fd86b7..1a0faa0 100644
  A,Arav,ahky,V
  A,Arav,auhk,V
  A,Arej,ahky,X
-@@ -2622,6 +2651,10 @@ A,Arep,abpy,2
+@@ -2622,6 +2647,10 @@ A,Arep,abpy,2
  A,Arep,ahky,X
  A,Arep,auby,2
  A,Arep,auhk,X
@@ -224,7 +220,7 @@ index 2fd86b7..1a0faa0 100644
  A,Asd2,ahky,Z
  A,Asd2,auhk,Z
  A,Asd3,ahky,Z
-@@ -2634,6 +2667,12 @@ A,Asid,abpx,3
+@@ -2634,6 +2663,12 @@ A,Asid,abpx,3
  A,Asid,abpy,2
  A,Aslo,ahky,Z
  A,Aslo,auhk,Z
@@ -237,7 +233,7 @@ index 2fd86b7..1a0faa0 100644
  A,Aspl,abpx,3
  A,Aspl,ahky,V
  A,Aspl,aubx,3
-@@ -2644,6 +2683,25 @@ A,Asud,abpy,-11
+@@ -2644,6 +2679,25 @@ A,Asud,abpy,-11
  A,Atau,ahky,Z
  A,Augf,abpy,1
  A,Avul,abpy,-11
@@ -264,7 +260,7 @@ index 2fd86b7..1a0faa0 100644
  A,Awfb,abpx,2
  A,Awfb,abpy,1
 diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
-index 53e9c24..2767d37 100644
+index 53e9c24..d384f09 100644
 --- a/projects/799x/objects/war3map.w3a.txt
 +++ b/projects/799x/objects/war3map.w3a.txt
 @@ -333,8 +333,8 @@ Hwe2.4.1 int = 3                        # Summoned Unit Count
@@ -337,6 +333,17 @@ index 53e9c24..2767d37 100644
 +amcs.6.0 int = 0 @0                    # Mana Cost
  
  [AUfn]
+ end = base
+@@ -1596,8 +1596,8 @@ abuf.5.0 string = "Bfro" @0             # Buffs
+ abuf.6.0 string = "Bfro" @0             # Buffs
+ aare.5.0 unreal = 200 @0                # Area of Effect
+ aare.6.0 unreal = 200 @0                # Area of Effect
+-Ufn1.5.1 unreal = 150 @0                # Area of Effect Damage
+-Ufn1.6.1 unreal = 150 @0                # Area of Effect Damage
++Ufn1.5.1 unreal = 0 @0                # Area of Effect Damage
++Ufn1.6.1 unreal = 0 @0                # Area of Effect Damage
+ 
+ [AUim]
  end = base
 @@ -3740,10 +3740,10 @@ abuf.5.0 string = "BNcr"                # Buffs
  abuf.6.0 string = "BNcr"                # Buffs
@@ -419,6 +426,17 @@ index 53e9c24..2767d37 100644
  [A007 : ACs7]
  alsk.0.0 int = 3                        # Level Skip Requirement
  alev.0.0 int = 6                        # Levels
+@@ -8377,8 +8389,8 @@ aran.5.0 unreal = 800                   # Cast Range
+ aran.6.0 unreal = 800                   # Cast Range
+ abuf.5.0 string = "Bfro"                # Buffs
+ abuf.6.0 string = "Bfro"                # Buffs
+-Ufn1.5.1 unreal = 150                   # Area of Effect Damage
+-Ufn1.6.1 unreal = 150                   # Area of Effect Damage
++Ufn1.5.1 unreal = 0                   # Area of Effect Damage
++Ufn1.6.1 unreal = 0                   # Area of Effect Damage
+ 
+ [A051 : ANcs]
+ end = base
 @@ -8897,11 +8909,11 @@ Ucs3.3.3 unreal = 600 @base             # Distance
  Ucs3.4.3 unreal = 650 @base             # Distance
  aare.6.0 unreal = 150 @base             # Area of Effect
@@ -471,6 +489,21 @@ index 53e9c24..2767d37 100644
  
  [A04C : AOws]
  alsk.0.0 int = 5 @base                  # Level Skip Requirement
+@@ -10188,10 +10200,10 @@ atar.5.0 string = "ground,structure,debris,tree" # Targets Allowed
+ atar.6.0 string = "ground,structure,debris,tree" # Targets Allowed
+ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                    # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                    # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                  # Units Slowed (%)
++Oeq3.6.3 unreal = 0                  # Units Slowed (%)
+ 
+ [A06P : AEer]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
 @@ -10367,18 +10379,18 @@ arac.0.0 string = "creeps"              # Race
  achd.0.0 int = 0                        # Check Dependencies
  atar.5.0 string = "ground,structure,debris,tree" # Targets Allowed
@@ -498,6 +531,30 @@ index 53e9c24..2767d37 100644
  
  [A06U : AHab]
  end = base
+@@ -11333,10 +11345,10 @@ adur.6.0 unreal = 0.1                   # Duration - Normal
+ Eim1.6.1 unreal = 13                    # Damage per Interval
+ atar.5.0 string = "ground,enemy,neutral,organic" # Targets Allowed
+ atar.6.0 string = "ground,enemy,neutral,organic" # Targets Allowed
+-Eim2.5.2 unreal = 7                     # Mana Drained per Second
+-Eim2.6.2 unreal = 7                     # Mana Drained per Second
+-Eim3.5.3 unreal = 10                    # Buffer Mana Required
+-Eim3.6.3 unreal = 10                    # Buffer Mana Required
++Eim2.5.2 unreal = 0                     # Mana Drained per Second
++Eim2.6.2 unreal = 0                     # Mana Drained per Second
++Eim3.5.3 unreal = 0                    # Buffer Mana Required
++Eim3.6.3 unreal = 0                    # Buffer Mana Required
+ 
+ [A07Y : AEim]
+ end = base
+@@ -11483,7 +11495,7 @@ adur.5.0 unreal = 0.33 @0               # Duration - Normal
+ adur.6.0 unreal = 0.33 @0               # Duration - Normal
+ aran.5.0 unreal = 99999 @0              # Cast Range
+ aran.6.0 unreal = 99999 @0              # Cast Range
+-Ebl2.6.2 unreal = 200 @0                # Minimum Range
++Ebl2.6.2 unreal = 0 @0                # Minimum Range
+ 
+ [A083 : AOws]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
 @@ -11881,18 +11893,18 @@ atar.4.0 string = "none"                # Targets Allowed
  atar.5.0 string = "none"                # Targets Allowed
  atar.6.0 string = "none"                # Targets Allowed
@@ -554,6 +611,43 @@ index 53e9c24..2767d37 100644
  
  [A08X : ANso]
  end = base
+@@ -12891,8 +12903,8 @@ Nab6.5.6 unreal = 1 @0                  # Damage Interval
+ Nab6.6.6 unreal = 1 @0                  # Damage Interval
+ amcs.5.0 int = 75 @0                    # Mana Cost
+ amcs.6.0 int = 75 @0                    # Mana Cost
+-Nab3.5.3 int = 4 @0                     # Armor Penalty
+-Nab3.6.3 int = 4 @0                     # Armor Penalty
++Nab3.5.3 int = 0 @0                     # Armor Penalty
++Nab3.6.3 int = 0 @0                     # Armor Penalty
+ 
+ [S000 : Scri]
+ alev.0.0 int = 3                        # Levels
+@@ -13056,8 +13068,8 @@ acdn.6.0 unreal = 8                     # Cooldown
+ aare.5.0 unreal = 200                   # Area of Effect
+ abuf.5.0 string = "Bfro"                # Buffs
+ abuf.6.0 string = "Bfro"                # Buffs
+-Ufn2.5.2 unreal = 100                   # Specific Target Damage
+-Ufn2.6.2 unreal = 100                   # Specific Target Damage
++Ufn2.5.2 unreal = 0                   # Specific Target Damage
++Ufn2.6.2 unreal = 0                   # Specific Target Damage
+ 
+ [A09E : Alsh]
+ aher.0.0 int = 1                        # Hero Ability
+@@ -13417,10 +13429,10 @@ atar.5.0 string = "ground,structure,debris,tree" # Targets Allowed
+ atar.6.0 string = "ground,structure,debris,tree" # Targets Allowed
+ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                    # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                    # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                  # Units Slowed (%)
++Oeq3.6.3 unreal = 0                  # Units Slowed (%)
+ 
+ [A09L : Amls]
+ atar.1.0 string = "enemies,organic" @base # Targets Allowed
 @@ -14348,18 +14360,18 @@ atar.4.0 string = "none"                # Targets Allowed
  atar.5.0 string = "none"                # Targets Allowed
  atar.6.0 string = "none"                # Targets Allowed
@@ -680,6 +774,29 @@ index 53e9c24..2767d37 100644
  
  [A0CU : AOwk]
  alsk.0.0 int = 3 @base                  # Level Skip Requirement
+@@ -16351,14 +16366,14 @@ aare.5.0 unreal = 125                   # Area of Effect
+ aare.6.0 unreal = 125                   # Area of Effect
+ abuf.5.0 string = "BOsh"                # Buffs
+ abuf.6.0 string = "BOsh"                # Buffs
+-Osh1.5.1 unreal = 200                   # Damage
+-Osh1.6.1 unreal = 200                   # Damage
+-Osh2.5.2 unreal = 2400                  # Maximum Damage
+-Osh2.6.2 unreal = 2400                  # Maximum Damage
+-Osh3.5.3 unreal = 800                   # Distance
+-Osh3.6.3 unreal = 800                   # Distance
+-Osh4.5.4 unreal = 125                   # Final Area
+-Osh4.6.4 unreal = 125                   # Final Area
++Osh1.5.1 unreal = 0                   # Damage
++Osh1.6.1 unreal = 0                   # Damage
++Osh2.5.2 unreal = 0                  # Maximum Damage
++Osh2.6.2 unreal = 0                  # Maximum Damage
++Osh3.5.3 unreal = 0                   # Distance
++Osh3.6.3 unreal = 0                   # Distance
++Osh4.5.4 unreal = 0                   # Final Area
++Osh4.6.4 unreal = 0                   # Final Area
+ 
+ [A0D4 : Aprg]
+ achd.0.0 int = 0                        # Check Dependencies
 @@ -16440,7 +16455,7 @@ adur.5.0 unreal = 0.33 @0               # Duration - Normal
  adur.6.0 unreal = 0.33 @0               # Duration - Normal
  aran.5.0 unreal = 99999 @0              # Cast Range
@@ -689,6 +806,25 @@ index 53e9c24..2767d37 100644
  
  [A0D6 : ANab]
  amsp.0.0 int = 0                        # Missile Speed
+@@ -16496,12 +16511,12 @@ Nab6.5.6 unreal = 1                     # Damage Interval
+ Nab6.6.6 unreal = 1                     # Damage Interval
+ aare.5.0 unreal = 200                   # Area of Effect
+ aare.6.0 unreal = 200                   # Area of Effect
+-Nab3.5.3 int = 4                        # Armor Penalty
+-Nab3.6.3 int = 4                        # Armor Penalty
+-Nab4.5.4 unreal = 16                    # Primary Damage
+-Nab4.6.4 unreal = 16                    # Primary Damage
+-Nab5.5.5 unreal = 12                    # Secondary Damage
+-Nab5.6.5 unreal = 12                    # Secondary Damage
++Nab3.5.3 int = 0                        # Armor Penalty
++Nab3.6.3 int = 0                        # Armor Penalty
++Nab4.5.4 unreal = 0                    # Primary Damage
++Nab4.6.4 unreal = 0                    # Primary Damage
++Nab5.5.5 unreal = 0                    # Secondary Damage
++Nab5.6.5 unreal = 0                    # Secondary Damage
+ 
+ [A0D8 : ACsi]
+ amcs.1.0 int = 0 @base                  # Mana Cost
 @@ -16680,10 +16695,14 @@ Efk1.1.1 unreal = 95                    # Damage Per Target
  Efk1.2.1 unreal = 150                   # Damage Per Target
  atar.5.0 string = "air,ground,enemy,organic" # Targets Allowed
@@ -706,6 +842,17 @@ index 53e9c24..2767d37 100644
  
  [A0DI : ANic]
  end = base
+@@ -16775,8 +16794,8 @@ abuf.5.0 string = "BOae"                # Buffs
+ abuf.6.0 string = "BOae"                # Buffs
+ aare.5.0 unreal = 900                   # Area of Effect
+ aare.6.0 unreal = 900                   # Area of Effect
+-Oae1.5.1 unreal = 0.3                   # Movement Speed Increase (%)
+-Oae1.6.1 unreal = 0.3                   # Movement Speed Increase (%)
++Oae1.5.1 unreal = 0                   # Movement Speed Increase (%)
++Oae1.6.1 unreal = 0                   # Movement Speed Increase (%)
+ 
+ [A0DK : AUin]
+ alev.0.0 int = 3 @base                  # Levels
 @@ -17472,16 +17491,16 @@ atar.5.0 string = "ground,air,organic"  # Targets Allowed
  atar.6.0 string = "ground,air,organic"  # Targets Allowed
  acdn.5.0 unreal = 10                    # Cooldown
@@ -731,6 +878,21 @@ index 53e9c24..2767d37 100644
  
  [A0EE : AOsh]
  alsk.0.0 int = 3 @base                  # Level Skip Requirement
+@@ -18251,10 +18270,10 @@ amcs.5.0 int = 90                       # Mana Cost
+ amcs.6.0 int = 90                       # Mana Cost
+ abuf.5.0 string = "BHtc"                # Buffs
+ abuf.6.0 string = "BHtc"                # Buffs
+-Htc3.5.3 unreal = 0.5                   # Movement Speed Reduction (%)
+-Htc3.6.3 unreal = 0.5                   # Movement Speed Reduction (%)
+-Htc4.5.4 unreal = 0.5                   # Attack Speed Reduction (%)
+-Htc4.6.4 unreal = 0.5                   # Attack Speed Reduction (%)
++Htc3.5.3 unreal = 0                   # Movement Speed Reduction (%)
++Htc3.6.3 unreal = 0                   # Movement Speed Reduction (%)
++Htc4.5.4 unreal = 0                   # Attack Speed Reduction (%)
++Htc4.6.4 unreal = 0                   # Attack Speed Reduction (%)
+ 
+ [A0F3 : Ansk]
+ Ssk1.1.1 unreal = 0                     # Chance to Reduce Damage (%)
 @@ -18406,10 +18425,10 @@ atar.5.0 string = "ground,structure,debris,tree" # Targets Allowed
  atar.6.0 string = "ground,structure,debris,tree" # Targets Allowed
  aeff.5.0 string = "XOeq"                # Effects
@@ -746,6 +908,28 @@ index 53e9c24..2767d37 100644
  
  [A0F0 : AOae]
  alev.0.0 int = 6 @base                  # Levels
+@@ -18503,8 +18522,8 @@ abuf.3.0 string = "B01E"                # Buffs
+ abuf.4.0 string = "B01E"                # Buffs
+ abuf.5.0 string = "B01E"                # Buffs
+ abuf.6.0 string = "B01E"                # Buffs
+-Uau1.5.1 unreal = 0.3                   # Movement Speed Increase (%)
+-Uau1.6.1 unreal = 0.3                   # Movement Speed Increase (%)
++Uau1.5.1 unreal = 0                   # Movement Speed Increase (%)
++Uau1.6.1 unreal = 0                   # Movement Speed Increase (%)
+ 
+ [A0FH : Aams]
+ Ams3.1.3 int = 1 @base                  # Shield Life
+@@ -19066,8 +19085,8 @@ acdn.5.0 unreal = 12 @0                 # Cooldown
+ acdn.6.0 unreal = 12 @0                 # Cooldown
+ amcs.5.0 int = 75 @0                    # Mana Cost
+ amcs.6.0 int = 75 @0                    # Mana Cost
+-Roa1.5.1 unreal = 0.45 @0               # Damage Increase (%)
+-Roa1.6.1 unreal = 0.45 @0               # Damage Increase (%)
++Roa1.5.1 unreal = 0 @0               # Damage Increase (%)
++Roa1.6.1 unreal = 0 @0               # Damage Increase (%)
+ 
+ [A0G4 : AHbn]
+ end = base
 @@ -19250,10 +19269,10 @@ abuf.5.0 string = "BOeq,BOea"           # Buffs
  abuf.6.0 string = "BOeq,BOea"           # Buffs
  aeff.5.0 string = "XOeq"                # Effects
@@ -761,6 +945,21 @@ index 53e9c24..2767d37 100644
  
  [A0FZ : AHtc]
  aare.5.0 unreal = 140 @base             # Area of Effect
+@@ -19306,10 +19325,10 @@ acdn.5.0 unreal = 6                     # Cooldown
+ acdn.6.0 unreal = 6                     # Cooldown
+ amcs.5.0 int = 90                       # Mana Cost
+ amcs.6.0 int = 90                       # Mana Cost
+-Htc1.5.1 unreal = 150                   # AOE Damage
+-Htc1.6.1 unreal = 150                   # AOE Damage
+-Htc4.5.4 unreal = 0.5                   # Attack Speed Reduction (%)
+-Htc4.6.4 unreal = 0.5                   # Attack Speed Reduction (%)
++Htc1.5.1 unreal = 0                   # AOE Damage
++Htc1.6.1 unreal = 0                   # AOE Damage
++Htc4.5.4 unreal = 0                   # Attack Speed Reduction (%)
++Htc4.6.4 unreal = 0                   # Attack Speed Reduction (%)
+ 
+ [A0GA : Apsh]
+ end = base
 @@ -19778,16 +19797,16 @@ amcs.1.0 int = 100                      # Mana Cost
  amcs.2.0 int = 100                      # Mana Cost
  atar.5.0 string = "ground,air,organic"  # Targets Allowed
@@ -803,28 +1002,110 @@ index 53e9c24..2767d37 100644
  
  [A0HC : Afa2]
  end = base
-@@ -22177,8 +22206,8 @@ amcs.3.0 int = 75                       # Mana Cost
+@@ -20212,7 +20241,7 @@ adur.5.0 unreal = 0.33 @0               # Duration - Normal
+ adur.6.0 unreal = 0.33 @0               # Duration - Normal
+ aran.5.0 unreal = 99999 @0              # Cast Range
+ aran.6.0 unreal = 99999 @0              # Cast Range
+-Ebl2.6.2 unreal = 200 @0                # Minimum Range
++Ebl2.6.2 unreal = 0 @0                # Minimum Range
+ 
+ [A0HF : AEbl]
+ end = base
+@@ -20243,7 +20272,7 @@ adur.5.0 unreal = 0.33 @0               # Duration - Normal
+ adur.6.0 unreal = 0.33 @0               # Duration - Normal
+ aran.5.0 unreal = 99999 @0              # Cast Range
+ aran.6.0 unreal = 99999 @0              # Cast Range
+-Ebl2.6.2 unreal = 200 @0                # Minimum Range
++Ebl2.6.2 unreal = 0 @0                # Minimum Range
+ 
+ [A0HG : Arel]
+ aite.0.0 int = 0                        # Item Ability
+@@ -21070,12 +21099,12 @@ aare.5.0 unreal = 100                   # Area of Effect
+ aare.6.0 unreal = 100                   # Area of Effect
+ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++Ucs1.5.1 unreal = 0                   # Damage
++Ucs1.6.1 unreal = 0                   # Damage
++Ucs2.5.2 unreal = 0                  # Max Damage
++Ucs2.6.2 unreal = 0                  # Max Damage
++Ucs4.5.4 unreal = 0                   # Final Area
++Ucs4.6.4 unreal = 0                   # Final Area
+ 
+ [A0I6 : ANfb]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+@@ -21699,10 +21728,10 @@ aran.3.0 unreal = 800                   # Cast Range
+ aran.4.0 unreal = 800                   # Cast Range
+ aran.5.0 unreal = 800                   # Cast Range
+ aran.6.0 unreal = 800                   # Cast Range
+-Ncl1.5.1 unreal = 180                   # Follow Through Time
+-Ncl1.6.1 unreal = 180                   # Follow Through Time
+-Ncl5.5.5 int = 1                        # Disable Other Abilities
+-Ncl5.6.5 int = 1                        # Disable Other Abilities
++Ncl1.5.1 unreal = 0                   # Follow Through Time
++Ncl1.6.1 unreal = 0                   # Follow Through Time
++Ncl5.5.5 int = 0                        # Disable Other Abilities
++Ncl5.6.5 int = 0                        # Disable Other Abilities
+ 
+ [ATRS : AOws]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -22177,10 +22206,10 @@ amcs.3.0 int = 75                       # Mana Cost
  amcs.4.0 int = 75                       # Mana Cost
  amcs.5.0 int = 75                       # Mana Cost
  amcs.6.0 int = 75                       # Mana Cost
 -Ncl1.5.1 unreal = 180                   # Follow Through Time
 -Ncl1.6.1 unreal = 180                   # Follow Through Time
+-Ncl5.5.5 int = 1                        # Disable Other Abilities
+-Ncl5.6.5 int = 1                        # Disable Other Abilities
 +Ncl1.5.1 unreal = 0                     # Follow Through Time
 +Ncl1.6.1 unreal = 0                     # Follow Through Time
- Ncl5.5.5 int = 1                        # Disable Other Abilities
- Ncl5.6.5 int = 1                        # Disable Other Abilities
++Ncl5.5.5 int = 0                        # Disable Other Abilities
++Ncl5.6.5 int = 0                        # Disable Other Abilities
  
-@@ -22379,8 +22408,8 @@ amcs.5.0 int = 90                       # Mana Cost
+ [AHKS : AHtc]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -22237,8 +22266,8 @@ acdn.5.0 unreal = 6                     # Cooldown
+ acdn.6.0 unreal = 6                     # Cooldown
+ amcs.5.0 int = 90                       # Mana Cost
+ amcs.6.0 int = 90                       # Mana Cost
+-Htc1.5.1 unreal = 150                   # AOE Damage
+-Htc1.6.1 unreal = 150                   # AOE Damage
++Htc1.5.1 unreal = 0                   # AOE Damage
++Htc1.6.1 unreal = 0                   # AOE Damage
+ 
+ [AHSS : AHtb]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -22282,8 +22311,8 @@ acdn.5.0 unreal = 9                     # Cooldown
+ acdn.6.0 unreal = 9                     # Cooldown
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [ARES : ANsi]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -22379,10 +22408,10 @@ amcs.5.0 int = 90                       # Mana Cost
  amcs.6.0 int = 90                       # Mana Cost
  abuf.5.0 string = "BPSE"                # Buffs
  abuf.6.0 string = "BPSE"                # Buffs
 -aare.5.0 unreal = 350                   # Area of Effect
 -aare.6.0 unreal = 350                   # Area of Effect
+-Wrs1.5.1 unreal = 100                   # Damage
+-Wrs1.6.1 unreal = 100                   # Damage
 +aare.5.0 unreal = 0                     # Area of Effect
 +aare.6.0 unreal = 0                     # Area of Effect
- Wrs1.5.1 unreal = 100                   # Damage
- Wrs1.6.1 unreal = 100                   # Damage
++Wrs1.5.1 unreal = 0                   # Damage
++Wrs1.6.1 unreal = 0                   # Damage
  
+ [AGSS : Aslo]
+ end = base
 @@ -22542,10 +22571,10 @@ Ncs5.5.5 unreal = 1                     # Building Damage Factor
  Ncs5.6.5 unreal = 1                     # Building Damage Factor
  aeff.5.0 string = "XNcs"                # Effects
@@ -840,6 +1121,62 @@ index 53e9c24..2767d37 100644
  
  [A0IR : AImh]
  Ilif.1.1 int = 0                        # Max Life Gained
+@@ -22595,8 +22624,8 @@ acdn.5.0 unreal = 6                     # Cooldown
+ acdn.6.0 unreal = 6                     # Cooldown
+ amcs.5.0 int = 90                       # Mana Cost
+ amcs.6.0 int = 90                       # Mana Cost
+-Wrs1.5.1 unreal = 75                    # Damage
+-Wrs1.6.1 unreal = 75                    # Damage
++Wrs1.5.1 unreal = 0                    # Damage
++Wrs1.6.1 unreal = 0                    # Damage
+ 
+ [AFOR : AUcs]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+@@ -22649,14 +22678,14 @@ abuf.5.0 string = "BUcs"                # Buffs
+ abuf.6.0 string = "BUcs"                # Buffs
+ aare.5.0 unreal = 100                   # Area of Effect
+ aare.6.0 unreal = 100                   # Area of Effect
+-Ucs1.5.1 unreal = 200                   # Damage
+-Ucs1.6.1 unreal = 200                   # Damage
+-Ucs2.5.2 unreal = 1000                  # Max Damage
+-Ucs2.6.2 unreal = 1000                  # Max Damage
+-Ucs3.5.3 unreal = 800                   # Distance
+-Ucs3.6.3 unreal = 800                   # Distance
+-Ucs4.5.4 unreal = 300                   # Final Area
+-Ucs4.6.4 unreal = 300                   # Final Area
++Ucs1.5.1 unreal = 0                   # Damage
++Ucs1.6.1 unreal = 0                   # Damage
++Ucs2.5.2 unreal = 0                  # Max Damage
++Ucs2.6.2 unreal = 0                  # Max Damage
++Ucs3.5.3 unreal = 0                   # Distance
++Ucs3.6.3 unreal = 0                   # Distance
++Ucs4.5.4 unreal = 0                   # Final Area
++Ucs4.6.4 unreal = 0                   # Final Area
+ 
+ [AENC : AHab]
+ end = base
+@@ -23233,8 +23262,8 @@ abuf.6.0 string = "BHfs"                # Buffs
+ aeff.5.0 string = "XHfs"                # Effects
+ aeff.6.0 string = "XHfs"                # Effects
+ acas.5.0 unreal = 1.33                  # Casting Time
+-Hfs6.5.6 unreal = 220                   # Maximum Damage
+-Hfs6.6.6 unreal = 220                   # Maximum Damage
++Hfs6.5.6 unreal = 0                   # Maximum Damage
++Hfs6.6.6 unreal = 0                   # Maximum Damage
+ 
+ [AFFD : ANcl]
+ aher.0.0 int = 0                        # Hero Ability
+@@ -23494,8 +23523,8 @@ adur.5.0 unreal = 2                     # Duration - Normal
+ adur.6.0 unreal = 2                     # Duration - Normal
+ atar.5.0 string = "air,ground,friend,self,vuln,invu" # Targets Allowed
+ atar.6.0 string = "air,ground,friend,self,vuln,invu" # Targets Allowed
+-Uau2.5.2 unreal = 1.5                   # Life Regeneration Increase (%)
+-Uau2.6.2 unreal = 1.5                   # Life Regeneration Increase (%)
++Uau2.5.2 unreal = 0                   # Life Regeneration Increase (%)
++Uau2.6.2 unreal = 0                   # Life Regeneration Increase (%)
+ 
+ [A0AS : ACav]
+ aare.1.0 unreal = 1500 @base            # Area of Effect
 @@ -23685,16 +23714,16 @@ amcs.4.0 int = 85                       # Mana Cost
  amcs.5.0 int = 90                       # Mana Cost
  abuf.5.0 string = "BUcs"                # Buffs
@@ -867,6 +1204,17 @@ index 53e9c24..2767d37 100644
  
  [A0JN : ANso]
  end = base
+@@ -23843,8 +23872,8 @@ acdn.5.0 unreal = 9                     # Cooldown
+ acdn.6.0 unreal = 9                     # Cooldown
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [AHUL : Aasl]
+ aare.1.0 unreal = 0 @base               # Area of Effect
 @@ -23902,18 +23931,18 @@ atar.6.0 string = "none"                # Targets Allowed
  arac.0.0 string = "creeps"              # Race
  acdn.1.0 unreal = 15                    # Cooldown
@@ -922,6 +1270,17 @@ index 53e9c24..2767d37 100644
 +Ucs4.6.4 unreal = 0                     # Final Area
  
  [A0L1 : AHtb]
+ alev.0.0 int = 6 @base                  # Levels
+@@ -24880,8 +24909,8 @@ acdn.5.0 unreal = 9                     # Cooldown
+ acdn.6.0 unreal = 9                     # Cooldown
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [A0L2 : AOws]
  alev.0.0 int = 6 @base                  # Levels
 @@ -24977,16 +25006,16 @@ atar.6.0 string = "ground,air,organic"  # Targets Allowed
  acdn.6.0 unreal = 10                    # Cooldown
@@ -1028,6 +1387,17 @@ index 53e9c24..2767d37 100644
  
  [A0OG : AOws]
  alsk.0.0 int = 3 @base                  # Level Skip Requirement
+@@ -28380,8 +28409,8 @@ Ncl2.6.2 int = 1                        # Target Type
+ aran.4.0 unreal = 850                   # Cast Range
+ aran.5.0 unreal = 900                   # Cast Range
+ aran.6.0 unreal = 1000                  # Cast Range
+-Ncl5.5.5 int = 1                        # Disable Other Abilities
+-Ncl5.6.5 int = 1                        # Disable Other Abilities
++Ncl5.5.5 int = 0                        # Disable Other Abilities
++Ncl5.6.5 int = 0                        # Disable Other Abilities
+ 
+ [A0PV : ANso]
+ end = base
 @@ -28496,14 +28525,14 @@ amcs.5.0 int = 140                      # Mana Cost
  amcs.4.0 int = 130                      # Mana Cost
  abuf.5.0 string = "BUcs"                # Buffs
@@ -1051,6 +1421,43 @@ index 53e9c24..2767d37 100644
  
  [AJTD : AHtb]
  alev.0.0 int = 6 @base                  # Levels
+@@ -28555,8 +28584,8 @@ acdn.5.0 unreal = 9                     # Cooldown
+ acdn.6.0 unreal = 9                     # Cooldown
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [ATIN : Avul]
+ 
+@@ -28605,8 +28634,8 @@ abuf.5.0 string = "Bfro" @0             # Buffs
+ abuf.6.0 string = "Bfro" @0             # Buffs
+ aare.5.0 unreal = 200 @0                # Area of Effect
+ aare.6.0 unreal = 200 @0                # Area of Effect
+-Ufn1.5.1 unreal = 150 @0                # Area of Effect Damage
+-Ufn1.6.1 unreal = 150 @0                # Area of Effect Damage
++Ufn1.5.1 unreal = 0 @0                # Area of Effect Damage
++Ufn1.6.1 unreal = 0 @0                # Area of Effect Damage
+ 
+ [A0Q1 : AEfk]
+ aare.1.0 unreal = 150                   # Area of Effect
+@@ -28709,10 +28738,10 @@ Ncl3.5.3 int = 1                        # Options
+ Ncl3.6.3 int = 1                        # Options
+ Ncl4.5.4 unreal = 0.98                  # Art Duration
+ Ncl4.6.4 unreal = 0.98                  # Art Duration
+-Ncl1.5.1 unreal = 180                   # Follow Through Time
+-Ncl1.6.1 unreal = 180                   # Follow Through Time
+-Ncl5.5.5 int = 1                        # Disable Other Abilities
+-Ncl5.6.5 int = 1                        # Disable Other Abilities
++Ncl1.5.1 unreal = 0                   # Follow Through Time
++Ncl1.6.1 unreal = 0                   # Follow Through Time
++Ncl5.5.5 int = 0                        # Disable Other Abilities
++Ncl5.6.5 int = 0                        # Disable Other Abilities
+ 
+ [S007 : Scri]
+ alev.0.0 int = 6                        # Levels
 @@ -28819,16 +28848,16 @@ amcs.1.0 int = 80                       # Mana Cost
  acdn.1.0 unreal = 7                     # Cooldown
  abuf.5.0 string = "BUcs"                # Buffs
@@ -1122,6 +1529,21 @@ index 53e9c24..2767d37 100644
  
  [A0RE : AHtc]
  aare.5.0 unreal = 275 @base             # Area of Effect
+@@ -30273,10 +30302,10 @@ abuf.5.0 string = "BOeq,BOea"           # Buffs
+ abuf.6.0 string = "BOeq,BOea"           # Buffs
+ aeff.5.0 string = "XOeq"                # Effects
+ aeff.6.0 string = "XOeq"                # Effects
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                    # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                    # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                  # Units Slowed (%)
++Oeq3.6.3 unreal = 0                  # Units Slowed (%)
+ 
+ [A0RQ : ANs1]
+ end = base
 @@ -31058,18 +31087,18 @@ atar.4.0 string = "none"                # Targets Allowed
  atar.5.0 string = "none"                # Targets Allowed
  atar.6.0 string = "none"                # Targets Allowed
@@ -1175,17 +1597,43 @@ index 53e9c24..2767d37 100644
  Hbz1.2.1 int = 14 @0                    # Number of Waves
  Hbz1.1.1 int = 12 @0                    # Number of Waves
  aare.1.0 unreal = 250 @0                # Area of Effect
-@@ -32952,8 +32981,8 @@ atar.5.0 string = "air,allies,enemies,friend,ground,neutral,nonancient,notself,o
+@@ -31709,8 +31738,8 @@ acdn.5.0 unreal = 9                     # Cooldown
+ acdn.6.0 unreal = 9                     # Cooldown
+ amcs.5.0 int = 75                       # Mana Cost
+ amcs.6.0 int = 75                       # Mana Cost
+-Htb1.5.1 unreal = 300                   # Damage
+-Htb1.6.1 unreal = 300                   # Damage
++Htb1.5.1 unreal = 0                   # Damage
++Htb1.6.1 unreal = 0                   # Damage
+ 
+ [A0UG : Arav]
+ end = base
+@@ -32952,10 +32981,10 @@ atar.5.0 string = "air,allies,enemies,friend,ground,neutral,nonancient,notself,o
  atar.6.0 string = "air,allies,enemies,friend,ground,neutral,nonancient,notself,organic,player" # Targets Allowed
  acdn.3.0 unreal = 8                     # Cooldown
  acdn.4.0 unreal = 8                     # Cooldown
 -Ocl1.5.1 unreal = 180                   # Damage per Target
 -Ocl1.6.1 unreal = 180                   # Damage per Target
+-Ocl3.5.3 unreal = 0.15                  # Damage Reduction per Target
+-Ocl3.6.3 unreal = 0.15                  # Damage Reduction per Target
 +Ocl1.5.1 unreal = 0                     # Damage per Target
 +Ocl1.6.1 unreal = 0                     # Damage per Target
- Ocl3.5.3 unreal = 0.15                  # Damage Reduction per Target
- Ocl3.6.3 unreal = 0.15                  # Damage Reduction per Target
++Ocl3.5.3 unreal = 0                  # Damage Reduction per Target
++Ocl3.6.3 unreal = 0                  # Damage Reduction per Target
  
+ [A052 : AUcs]
+ Ucs1.1.1 unreal = 1                     # Damage
+@@ -33283,8 +33312,8 @@ atar.5.0 string = "ground,enemy,air,neutral,organic" # Targets Allowed
+ abuf.5.0 string = "Bfro"                # Buffs
+ amcs.5.0 int = 125                      # Mana Cost
+ aare.5.0 unreal = 200                   # Area of Effect
+-Ufn1.5.1 unreal = 150                   # Area of Effect Damage
+-Ufn2.5.2 unreal = 100                   # Specific Target Damage
++Ufn1.5.1 unreal = 0                   # Area of Effect Damage
++Ufn2.5.2 unreal = 0                   # Specific Target Damage
+ 
+ [A0E6 : Afla]
+ aher.0.0 int = 1                        # Hero Ability
 @@ -33661,14 +33690,14 @@ amcs.3.0 int = 120                      # Mana Cost
  amcs.2.0 int = 115                      # Mana Cost
  abuf.5.0 string = "BUcs"                # Buffs
@@ -1239,7 +1687,75 @@ index 53e9c24..2767d37 100644
  
  [A07N : Aams]
  Ams3.1.3 int = 1 @base                  # Shield Life
-@@ -46400,3 +46429,813 @@ adur.2.0 unreal = 0                     # Duration - Normal
+@@ -34796,14 +34825,14 @@ abuf.5.0 string = "BOsh"                # Buffs
+ abuf.6.0 string = "BOsh"                # Buffs
+ aare.5.0 unreal = 125                   # Area of Effect
+ aare.6.0 unreal = 125                   # Area of Effect
+-Osh1.5.1 unreal = 200                   # Damage
+-Osh1.6.1 unreal = 200                   # Damage
+-Osh2.5.2 unreal = 2400                  # Maximum Damage
+-Osh2.6.2 unreal = 2400                  # Maximum Damage
+-Osh3.5.3 unreal = 800                   # Distance
+-Osh3.6.3 unreal = 800                   # Distance
+-Osh4.5.4 unreal = 125                   # Final Area
+-Osh4.6.4 unreal = 125                   # Final Area
++Osh1.5.1 unreal = 0                   # Damage
++Osh1.6.1 unreal = 0                   # Damage
++Osh2.5.2 unreal = 0                  # Maximum Damage
++Osh2.6.2 unreal = 0                  # Maximum Damage
++Osh3.5.3 unreal = 0                   # Distance
++Osh3.6.3 unreal = 0                   # Distance
++Osh4.5.4 unreal = 0                   # Final Area
++Osh4.6.4 unreal = 0                   # Final Area
+ 
+ [A0GE : ACsl]
+ Usl1.1.1 unreal = 90                    # Stun Duration
+@@ -34998,10 +35027,10 @@ atar.5.0 string = "ground,enemy,neutral,organic" @0 # Targets Allowed
+ atar.6.0 string = "ground,enemy,neutral,organic" @0 # Targets Allowed
+ amcs.5.0 int = 25 @0                    # Mana Cost
+ amcs.6.0 int = 25 @0                    # Mana Cost
+-Eim2.5.2 unreal = 7 @0                  # Mana Drained per Second
+-Eim2.6.2 unreal = 7 @0                  # Mana Drained per Second
+-Eim3.5.3 unreal = 10 @0                 # Buffer Mana Required
+-Eim3.6.3 unreal = 10 @0                 # Buffer Mana Required
++Eim2.5.2 unreal = 0 @0                  # Mana Drained per Second
++Eim2.6.2 unreal = 0 @0                  # Mana Drained per Second
++Eim3.5.3 unreal = 0 @0                 # Buffer Mana Required
++Eim3.6.3 unreal = 0 @0                 # Buffer Mana Required
+ 
+ [A0IU : ANcl]
+ alev.0.0 int = 6                        # Levels
+@@ -35036,10 +35065,10 @@ aran.5.0 unreal = 500                   # Cast Range
+ aran.6.0 unreal = 500                   # Cast Range
+ Ncl4.5.4 unreal = 0.98                  # Art Duration
+ Ncl4.6.4 unreal = 0.98                  # Art Duration
+-Ncl1.5.1 unreal = 180                   # Follow Through Time
+-Ncl1.6.1 unreal = 180                   # Follow Through Time
+-Ncl5.5.5 int = 1                        # Disable Other Abilities
+-Ncl5.6.5 int = 1                        # Disable Other Abilities
++Ncl1.5.1 unreal = 0                   # Follow Through Time
++Ncl1.6.1 unreal = 0                   # Follow Through Time
++Ncl5.5.5 int = 0                        # Disable Other Abilities
++Ncl5.6.5 int = 0                        # Disable Other Abilities
+ 
+ [A0JM : ANcl]
+ alev.0.0 int = 6                        # Levels
+@@ -35135,10 +35164,10 @@ Esh2.5.2 unreal = 0.5                   # Movement Speed Factor
+ Esh2.6.2 unreal = 0.5                   # Movement Speed Factor
+ Esh5.5.5 unreal = 225                   # Initial Damage
+ Esh5.6.5 unreal = 225                   # Initial Damage
+-Esh1.5.1 unreal = 45                    # Decaying Damage
+-Esh1.6.1 unreal = 45                    # Decaying Damage
+-Esh4.5.4 unreal = 3                     # Decay Power
+-Esh4.6.4 unreal = 3                     # Decay Power
++Esh1.5.1 unreal = 0                    # Decaying Damage
++Esh1.6.1 unreal = 0                    # Decaying Damage
++Esh4.5.4 unreal = 0                     # Decay Power
++Esh4.6.4 unreal = 0                     # Decay Power
+ 
+ [A0K7 : ANss]
+ end = base
+@@ -46400,3 +46429,736 @@ adur.2.0 unreal = 0                     # Duration - Normal
  amcs.2.0 int = 0                        # Mana Cost
  Wrs1.2.1 unreal = 1                     # Damage
  aare.2.0 unreal = 0                     # Area of Effect
@@ -1975,98 +2491,16 @@ index 53e9c24..2767d37 100644
 +alev.0.0 int = 1                          # Levels
 +atar.1.0 string = "ground,air,organic,vuln,invu,friend,neutral"  # Targets Allowed
 +
-+[AkSv : Absk]
-+abuf.1.0 string = ""                      # Buffs
-+abuf.2.0 string = ""                      # Buffs
-+abuf.3.0 string = ""                      # Buffs
-+acat.0.0 string = ""                      # Caster
-+acdn.1.0 unreal = 220                     # Cooldown
-+acdn.2.0 unreal = 210                     # Cooldown
-+acdn.3.0 unreal = 200                     # Cooldown
-+achd.0.0 int = 0                          # Check Dependencies
-+adur.1.0 unreal = 0.00999999978           # Duration - Normal
-+adur.2.0 unreal = 0.00999999978           # Duration - Normal
-+adur.3.0 unreal = 0.00999999978           # Duration - Normal
-+aeat.0.0 string = ""                      # Effect
-+ahdu.1.0 unreal = 0.00999999978           # Duration - Hero
-+ahdu.2.0 unreal = 0.00999999978           # Duration - Hero
-+ahdu.3.0 unreal = 0.00999999978           # Duration - Hero
-+aher.0.0 int = 1                          # Hero Ability
-+alev.0.0 int = 3                          # Levels
-+alsk.0.0 int = 5                          # Level Skip Requirement
-+amcs.1.0 int = 150                        # Mana Cost
-+amcs.2.0 int = 150                        # Mana Cost
-+amcs.3.0 int = 150                        # Mana Cost
-+arlv.0.0 int = 6                          # Required Level
-+atat.0.0 string = ""                      # Target
-+bsk1.1.1 unreal = 0                       # Movement Speed Increase
-+bsk1.2.1 unreal = 0                       # Movement Speed Increase
-+bsk1.3.1 unreal = 0                       # Movement Speed Increase
-+bsk2.1.2 unreal = 0                       # Attack Speed Increase
-+bsk2.2.2 unreal = 0                       # Attack Speed Increase
-+bsk2.3.2 unreal = 0                       # Attack Speed Increase
-+bsk3.1.3 unreal = 0                       # Damage Taken Increase
-+bsk3.2.3 unreal = 0                       # Damage Taken Increase
-+bsk3.3.3 unreal = 0                       # Damage Taken Increase
 +
-+[AkSi : ANsi]
-+Nsi1.1.1 int = 8                          # Attacks Prevented
-+Nsi1.2.1 int = 8                          # Attacks Prevented
-+Nsi1.3.1 int = 8                          # Attacks Prevented
-+Nsi2.1.2 unreal = 0                       # Chance To Miss (%)
-+Nsi2.2.2 unreal = 0                       # Chance To Miss (%)
-+Nsi2.3.2 unreal = 0                       # Chance To Miss (%)
-+Nsi3.1.3 unreal = 0.25                    # Movement Speed Modifier
-+Nsi3.2.3 unreal = 0.25                    # Movement Speed Modifier
-+Nsi3.3.3 unreal = 0.25                    # Movement Speed Modifier
-+Nsi4.1.4 unreal = 0                       # Attack Speed Modifier
-+Nsi4.2.4 unreal = 0                       # Attack Speed Modifier
-+Nsi4.3.4 unreal = 0                       # Attack Speed Modifier
-+aare.1.0 unreal = 500                     # Area of Effect
-+aare.2.0 unreal = 600                     # Area of Effect
-+aare.3.0 unreal = 700                     # Area of Effect
-+abuf.1.0 string = "BkSv"                  # Buffs
-+abuf.2.0 string = "BkSv"                  # Buffs
-+abuf.3.0 string = "BkSv"                  # Buffs
-+acat.0.0 string = ""                      # Caster
-+acdn.1.0 unreal = 0                       # Cooldown
-+acdn.2.0 unreal = 0                       # Cooldown
-+acdn.3.0 unreal = 0                       # Cooldown
-+adur.1.0 unreal = 1.10000002              # Duration - Normal
-+adur.2.0 unreal = 1.10000002              # Duration - Normal
-+adur.3.0 unreal = 1.10000002              # Duration - Normal
-+aeat.0.0 string = ""                      # Effect
-+ahdu.1.0 unreal = 1.10000002              # Duration - Hero
-+ahdu.2.0 unreal = 1.10000002              # Duration - Hero
-+ahdu.3.0 unreal = 1.10000002              # Duration - Hero
-+aher.0.0 int = 0                          # Hero Ability
-+alev.0.0 int = 3                          # Levels
-+amcs.1.0 int = 0                          # Mana Cost
-+amcs.2.0 int = 0                          # Mana Cost
-+amcs.3.0 int = 0                          # Mana Cost
-+anam.0.0 string = "Veil of Silence (pulse)"  # Name
-+aran.1.0 unreal = 10000                   # Cast Range
-+aran.2.0 unreal = 10000                   # Cast Range
-+aran.3.0 unreal = 10000                   # Cast Range
-+areq.0.0 string = ""                      # Requirements
-+atar.1.0 string = "air,ground,enemies,vuln"  # Targets Allowed
-+atar.2.0 string = "air,ground,enemies,vuln"  # Targets Allowed
-+atar.3.0 string = "air,ground,enemies,vuln"  # Targets Allowed
-+atat.0.0 string = ""                      # Target
 diff --git a/projects/799x/objects/war3map.w3h.txt b/projects/799x/objects/war3map.w3h.txt
-index 06678cb..6753e99 100644
+index 06678cb..cd8e467 100644
 --- a/projects/799x/objects/war3map.w3h.txt
 +++ b/projects/799x/objects/war3map.w3h.txt
-@@ -387,3 +387,9 @@ fsat string = ""                        # Special
+@@ -387,3 +387,4 @@ fsat string = ""                        # Special
  fmat string = ""                        # Missile Art
  flig string = ""                        # Lightning
  ftac int = 0                            # Target Attachments
 +
-+[BkSv : BNsi]
-+fnam string = "Veil of Silence"           # Name (Editor Only)
-+ftat string = ""                          # Target
-+ftip string = "Silenced"                  # Tooltip
-+fube string = "Cannot cast spells and moves 25% slower."  # Tooltip - Extended
 diff --git a/projects/799x/objects/war3map.w3t.txt b/projects/799x/objects/war3map.w3t.txt
 index 15663d7..20e4018 100644
 --- a/projects/799x/objects/war3map.w3t.txt
@@ -2081,7 +2515,7 @@ index 15663d7..20e4018 100644
  
  [I003 : ratf]
 diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
-index dec60b5..bf153ab 100644
+index dec60b5..d71332e 100644
 --- a/projects/799x/objects/war3map.w3u.txt
 +++ b/projects/799x/objects/war3map.w3u.txt
 @@ -58,7 +58,7 @@ udef int = 9                            # Defense Base
@@ -2093,24 +2527,40 @@ index dec60b5..bf153ab 100644
  ulur int = 0                            # Repair Lumber Cost
  utyp string = "mechanical,townhall"     # Unit Classification
  ubld int = 30                           # Build Time
-@@ -174,7 +174,7 @@ uhpm int = 500                          # Hit Points Maximum (Base)
+@@ -174,17 +174,17 @@ uhpm int = 500                          # Hit Points Maximum (Base)
  ua1s int = 4                            # Attack 1 - Damage Sides per Die
  ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
  ua1b int = 19                           # Attack 1 - Damage Base
 -udp1 unreal = 0.1                       # Attack 1 - Animation Damage Point
-+udp1 unreal = 0.115                       # Attack 1 - Animation Damage Point
++udp1 unreal = 0.15                       # Attack 1 - Animation Damage Point
  umvr unreal = 0.7                       # Turn Rate
  umvs int = 330                          # Speed Base
  ulbs int = 100                          # Lumber Bounty Awarded - Sides per Die
-@@ -335,7 +335,7 @@ ua1r int = 0                            # Attack 1 - Range
+-ua1z int = 2000                         # Attack 1 - Projectile Speed
++ua1z int = 1900                         # Attack 1 - Projectile Speed
+ uacq unreal = 650                       # Acquisition Range
+ usid int = 1500                         # Sight Radius (Day)
+ usin int = 900                          # Sight Radius (Night)
+ ubba int = 36                           # Gold Bounty Awarded - Base
+ ubdi int = 1                            # Gold Bounty Awarded - Number of Dice
+-ubs1 unreal = 0.1                       # Attack 1 - Animation Backswing Point
++ubs1 unreal = 0.15                       # Attack 1 - Animation Backswing Point
+ ucol unreal = 30                        # Collision Size
+ ucpt unreal = 0.1                       # Animation - Cast Point
+ ucbs unreal = 0.1                       # Animation - Cast Backswing
+@@ -334,9 +334,9 @@ ua1c unreal = 1.4                       # Attack 1 - Cooldown Time
+ ua1r int = 0                            # Attack 1 - Range
  udty string = "medium"                  # Defense Type
  ua1g string = "air,debris,ground,item,structure,ward" # Attack 1 - Targets Allowed
- ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
+-ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
 -udp1 unreal = 0.15                      # Attack 1 - Animation Damage Point
+-ua1z int = 1200                         # Attack 1 - Projectile Speed
++ubs1 unreal = 0.2                      # Attack 1 - Animation Backswing Point
 +udp1 unreal = 0.2                      # Attack 1 - Animation Damage Point
- ua1z int = 1200                         # Attack 1 - Projectile Speed
++ua1z int = 1150                         # Attack 1 - Projectile Speed
  umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
  ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+ usin int = 900                          # Sight Radius (Night)
 @@ -369,7 +369,7 @@ umvs int = 340                          # Speed Base
  umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
  udp1 unreal = 0.15                      # Attack 1 - Animation Damage Point
@@ -2141,16 +2591,28 @@ index dec60b5..bf153ab 100644
  ubba int = 33                           # Gold Bounty Awarded - Base
  ugol int = 220                          # Gold Cost
  ua1r int = 0 @0                         # Attack 1 - Range
-@@ -442,7 +442,7 @@ uhpr unreal = 2                         # Hit Points Regeneration Rate
+@@ -432,7 +432,7 @@ ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
+ ua2b int = 20                           # Attack 2 - Damage Base
+ ua2d int = 1                            # Attack 2 - Damage Number of Dice
+ ua2s int = 2                            # Attack 2 - Damage Sides per Die
+-ua2g string = "structure"               # Attack 2 - Targets Allowed
++ua2g string = ""               # Attack 2 - Targets Allowed
+ umvs int = 400                          # Speed Base
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+ ucbs unreal = 0.1                       # Animation - Cast Backswing
+@@ -442,8 +442,9 @@ uhpr unreal = 2                         # Hit Points Regeneration Rate
  ulev int = 3                            # Level
  ucpt unreal = 0.1                       # Animation - Cast Point
  ua2c unreal = 1.5                       # Attack 2 - Cooldown Time
 -udef int = 0 @0                         # Defense Base
+-udty string = "large" @0                # Defense Type
 +udef int = 3 @0                         # Defense Base
- udty string = "large" @0                # Defense Type
++udty string = "medium" @0                # Defense Type
++uaen int = 1
  
  [hwtw]
-@@ -523,7 +523,7 @@ upri int = 4                            # Priority
+ end = base
+@@ -523,7 +524,7 @@ upri int = 4                            # Priority
  end = base
  uhrt string = "always"                  # Hit Points Regeneration Type
  upgr string = "Rugf,Rhme,Rhar" @0       # Upgrades Used
@@ -2159,7 +2621,25 @@ index dec60b5..bf153ab 100644
  ubba int = 65                           # Gold Bounty Awarded - Base
  ua1b int = 45                           # Attack 1 - Damage Base
  ufoo int = 0                            # Food Cost
-@@ -1599,7 +1599,7 @@ ufoo int = 0                            # Food Cost
+@@ -996,7 +997,7 @@ upgr string = "Rhme,Rhar"               # Upgrades Used
+ ua1c unreal = 1.3                       # Attack 1 - Cooldown Time
+ ua1d int = 2                            # Attack 1 - Damage Number of Dice
+ ua1r int = 0                            # Attack 1 - Range
+-udty string = "none"                    # Defense Type
++udty string = "medium"                    # Defense Type
+ ulbs int = 170                          # Lumber Bounty Awarded - Sides per Die
+ uacq unreal = 645                       # Acquisition Range
+ ua1z int = 1950                         # Attack 1 - Projectile Speed
+@@ -1006,6 +1007,8 @@ umvs int = 335                          # Speed Base
+ ubba int = 36                           # Gold Bounty Awarded - Base
+ ubsi int = 2                            # Gold Bounty Awarded - Sides per Die
+ ua1t string = "magic"                   # Attack 1 - Attack Type
++uaen int = 1
++ua2g string = ""
+ 
+ [hdhw]
+ end = base
+@@ -1599,12 +1602,14 @@ ufoo int = 0                            # Food Cost
  udea int = 3                            # Death Type
  ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
  uhpr unreal = 1.25                      # Hit Points Regeneration Rate
@@ -2168,7 +2648,15 @@ index dec60b5..bf153ab 100644
  ubba int = 30                           # Gold Bounty Awarded - Base
  ubdi int = 1                            # Gold Bounty Awarded - Number of Dice
  uarm string = "Flesh" @0                # Armor Type
-@@ -1704,7 +1704,7 @@ ulur int = 0                            # Repair Lumber Cost
+-udty string = "none" @0                 # Defense Type
++udty string = "medium" @0                 # Defense Type
+ ua1t string = "magic"                   # Attack 1 - Attack Type
++uaen int = 1
++ua2g string = ""
+ 
+ [owtw]
+ end = base
+@@ -1704,7 +1709,7 @@ ulur int = 0                            # Repair Lumber Cost
  udaa string = "A0GM"                    # Default Active Ability
  ugol int = 170                          # Gold Cost
  ubba int = 33                           # Gold Bounty Awarded - Base
@@ -2177,7 +2665,7 @@ index dec60b5..bf153ab 100644
  ucpt unreal = 0                         # Animation - Cast Point
  ucbs unreal = 0                         # Animation - Cast Backswing
  udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
-@@ -2233,7 +2233,7 @@ ubpy int = 0 @new                       # Button Position (Y)
+@@ -2233,7 +2238,7 @@ ubpy int = 0 @new                       # Button Position (Y)
  usrg int = 3600                         # Stock Replenish Interval
  ulum int = 0                            # Lumber Cost
  ugol int = 0                            # Gold Cost
@@ -2186,7 +2674,7 @@ index dec60b5..bf153ab 100644
  ubba int = 250                          # Gold Bounty Awarded - Base
  urqc int = 0
  urq1 string = ""
-@@ -2362,7 +2362,7 @@ urev int = 1 @base
+@@ -2362,7 +2367,7 @@ urev int = 1 @base
  ufma int = 0 @base                      # Food Produced
  uhpm int = 5500 @base                   # Hit Points Maximum (Base)
  ulur int = 0 @base                      # Repair Lumber Cost
@@ -2195,7 +2683,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0 @base                      # Lumber Cost
  urtm int = 50 @base                     # Repair Time
  ubld int = 5 @base                      # Build Time
-@@ -2400,7 +2400,7 @@ uabi string = "" @base                  # Normal
+@@ -2400,7 +2405,7 @@ uabi string = "" @base                  # Normal
  ufma int = 0 @base                      # Food Produced
  ulur int = 0 @base                      # Repair Lumber Cost
  ulum int = 0 @base                      # Lumber Cost
@@ -2204,7 +2692,7 @@ index dec60b5..bf153ab 100644
  urtm int = 50 @base                     # Repair Time
  utyp string = "mechanical,townhall" @base # Unit Classification
  ubld int = 5 @base                      # Build Time
-@@ -2766,7 +2766,7 @@ uupt string = "n01M,h027,h024,h00V,h03J"
+@@ -2766,7 +2771,7 @@ uupt string = "n01M,h027,h024,h00V,h03J"
  uhpm int = 5500                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  uabi string = ""                        # Normal
@@ -2213,7 +2701,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0                            # Lumber Cost
  ubld int = 5                            # Build Time
  udef int = 15                           # Defense Base
-@@ -2793,14 +2793,14 @@ ureq string = "R00G"                    # Requirements
+@@ -2793,14 +2798,14 @@ ureq string = "R00G"                    # Requirements
  ucol unreal = 165                       # Collision Size
  
  [h00H : hkee]
@@ -2230,7 +2718,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0 @base                      # Lumber Cost
  urtm int = 50 @base                     # Repair Time
  ubld int = 5 @base                      # Build Time
-@@ -2827,7 +2827,7 @@ uaen int = 1                            # Attacks Enabled
+@@ -2827,7 +2832,7 @@ uaen int = 1                            # Attacks Enabled
  uhpr unreal = 2                         # Hit Points Regeneration Rate
  unam string = "Orc Tier 1"              # Name
  utip string = "Upgrade to Orc Tier 1"   # Tooltip - Basic
@@ -2239,7 +2727,7 @@ index dec60b5..bf153ab 100644
  uico string = "ReplaceableTextures\\CommandButtons\\BTNGreatHall.blp" # Icon - Game Interface
  
  [h00I : hcas]
-@@ -2853,7 +2853,7 @@ ufma int = 0                            # Food Produced
+@@ -2853,7 +2858,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 7800                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2248,7 +2736,7 @@ index dec60b5..bf153ab 100644
  ureq string = "R00E"                    # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "e013,h028,h00N,h025,h040"
-@@ -2879,7 +2879,7 @@ uabi string = "" @base                  # Normal
+@@ -2879,7 +2884,7 @@ uabi string = "" @base                  # Normal
  ufma int = 0 @base                      # Food Produced
  ulur int = 0 @base                      # Repair Lumber Cost
  ulum int = 0 @base                      # Lumber Cost
@@ -2257,7 +2745,7 @@ index dec60b5..bf153ab 100644
  urtm int = 50 @base                     # Repair Time
  utyp string = "mechanical,townhall" @base # Unit Classification
  ubld int = 5 @base                      # Build Time
-@@ -3243,7 +3243,7 @@ ubpx int = 0 @new                       # Button Position (X)
+@@ -3243,7 +3248,7 @@ ubpx int = 0 @new                       # Button Position (X)
  ubpy int = 1 @new                       # Button Position (Y)
  
  [O00D : Othr]
@@ -2266,7 +2754,7 @@ index dec60b5..bf153ab 100644
  upra string = "AGI"
  uinp unreal = 2
  uagp unreal = 2
-@@ -3325,7 +3325,7 @@ uabi string = "" @base                  # Normal
+@@ -3325,7 +3330,7 @@ uabi string = "" @base                  # Normal
  ufma int = 0 @base                      # Food Produced
  ulur int = 0 @base                      # Repair Lumber Cost
  ulum int = 0 @base                      # Lumber Cost
@@ -2275,7 +2763,7 @@ index dec60b5..bf153ab 100644
  urtm int = 50 @base                     # Repair Time
  utyp string = "mechanical,townhall" @base # Unit Classification
  ubld int = 5 @base                      # Build Time
-@@ -3359,7 +3359,7 @@ urev int = 1 @base
+@@ -3359,7 +3364,7 @@ urev int = 1 @base
  ufma int = 0 @base                      # Food Produced
  uhpm int = 10300 @base                  # Hit Points Maximum (Base)
  ulur int = 0 @base                      # Repair Lumber Cost
@@ -2284,7 +2772,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0 @base                      # Lumber Cost
  urtm int = 50 @base                     # Repair Time
  ubld int = 5 @base                      # Build Time
-@@ -3410,7 +3410,7 @@ ufma int = 0                            # Food Produced
+@@ -3410,7 +3415,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 10300                        # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2293,7 +2781,7 @@ index dec60b5..bf153ab 100644
  ureq string = ""                        # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "h02K,h012,h041,h026,h04C"
-@@ -3433,7 +3433,7 @@ uupt string = "h02M,h02L,h04G,h03W"
+@@ -3433,7 +3438,7 @@ uupt string = "h02M,h02L,h04G,h03W"
  uhpm int = 15300                        # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  uabi string = ""                        # Normal
@@ -2302,7 +2790,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0                            # Lumber Cost
  ubld int = 5                            # Build Time
  udef int = 25                           # Defense Base
-@@ -3630,7 +3630,7 @@ ugol int = 0                            # Gold Cost
+@@ -3630,7 +3635,7 @@ ugol int = 0                            # Gold Cost
  ulum int = 0                            # Lumber Cost
  usrg int = 3600                         # Stock Replenish Interval
  ustp unreal = 1.9
@@ -2311,7 +2799,7 @@ index dec60b5..bf153ab 100644
  ubba int = 250                          # Gold Bounty Awarded - Base
  upgr string = ""                        # Upgrades Used
  urac string = "other"                   # Race
-@@ -3649,7 +3649,7 @@ upra string = "STR"
+@@ -3649,7 +3654,7 @@ upra string = "STR"
  ubpy int = 1 @new                       # Button Position (Y)
  
  [O000 : Ofar]
@@ -2320,7 +2808,7 @@ index dec60b5..bf153ab 100644
  ua1c unreal = 1.5                       # Attack 1 - Cooldown Time
  uagp unreal = 2
  ugol int = 0                            # Gold Cost
-@@ -3735,7 +3735,7 @@ ures string = "Rhan,Rhme,Rhar"
+@@ -3735,7 +3740,7 @@ ures string = "Rhan,Rhme,Rhar"
  uhpm int = 7800                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  uabi string = ""                        # Normal
@@ -2329,7 +2817,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0                            # Lumber Cost
  ubld int = 5                            # Build Time
  udef int = 15                           # Defense Base
-@@ -3765,7 +3765,7 @@ ureq string = "R00E"                    # Requirements
+@@ -3765,7 +3770,7 @@ ureq string = "R00E"                    # Requirements
  end = base
  urev int = 1
  ures string = "Rhme,Rhar"
@@ -2338,7 +2826,7 @@ index dec60b5..bf153ab 100644
  udef int = 13                           # Defense Base
  ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
  ua1b int = 55                           # Attack 1 - Damage Base
-@@ -3782,7 +3782,7 @@ ufma int = 0                            # Food Produced
+@@ -3782,7 +3787,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 5000                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2347,7 +2835,7 @@ index dec60b5..bf153ab 100644
  ureq string = "R00D"                    # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "h023,h00G,h02O,h022,u011"
-@@ -3802,7 +3802,7 @@ uhrt string = "always" @0               # Hit Points Regeneration Type
+@@ -3802,7 +3807,7 @@ uhrt string = "always" @0               # Hit Points Regeneration Type
  end = base
  urev int = 1
  ures string = "Rhme,Rhar"
@@ -2356,7 +2844,7 @@ index dec60b5..bf153ab 100644
  udef int = 13                           # Defense Base
  ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
  ua1b int = 55                           # Attack 1 - Damage Base
-@@ -3820,7 +3820,7 @@ ufma int = 0                            # Food Produced
+@@ -3820,7 +3825,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 5000                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2365,7 +2853,7 @@ index dec60b5..bf153ab 100644
  ureq string = "R00D"                    # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "h023,h02N,h00B,h022,u011"
-@@ -3835,7 +3835,7 @@ uhpr unreal = 2 @0                      # Hit Points Regeneration Rate
+@@ -3835,7 +3840,7 @@ uhpr unreal = 2 @0                      # Hit Points Regeneration Rate
  uhrt string = "always" @0               # Hit Points Regeneration Type
  unam string = "Undead Tier 1" @0        # Name
  utip string = "Upgrade to Undead Tier 1" @0 # Tooltip - Basic
@@ -2374,7 +2862,7 @@ index dec60b5..bf153ab 100644
  uico string = "ReplaceableTextures\\CommandButtons\\BTNNecropolis.blp" @0 # Icon - Game Interface
  
  [h00B : hcas]
-@@ -3861,7 +3861,7 @@ ufma int = 0                            # Food Produced
+@@ -3861,7 +3866,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 5500                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2383,7 +2871,7 @@ index dec60b5..bf153ab 100644
  ureq string = "R00G"                    # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "n01M,h027,h024,h03X,h00I"
-@@ -3907,11 +3907,11 @@ uhpm int = 5000 @base                   # Hit Points Maximum (Base)
+@@ -3907,11 +3912,11 @@ uhpm int = 5000 @base                   # Hit Points Maximum (Base)
  udef int = 13 @base                     # Defense Base
  uhrt string = "always" @base            # Hit Points Regeneration Type
  uhpr unreal = 3 @base                   # Hit Points Regeneration Rate
@@ -2397,7 +2885,7 @@ index dec60b5..bf153ab 100644
  urtm int = 50 @base                     # Repair Time
  utyp string = "mechanical,townhall" @base # Unit Classification
  ubld int = 5 @base                      # Build Time
-@@ -3943,7 +3943,7 @@ urev int = 1 @base
+@@ -3943,7 +3948,7 @@ urev int = 1 @base
  ufma int = 0 @base                      # Food Produced
  uhpm int = 7800 @base                   # Hit Points Maximum (Base)
  ulur int = 0 @base                      # Repair Lumber Cost
@@ -2406,7 +2894,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0 @base                      # Lumber Cost
  urtm int = 50 @base                     # Repair Time
  ubld int = 5 @base                      # Build Time
-@@ -4367,8 +4367,8 @@ ureq string = ""                        # Requirements
+@@ -4367,8 +4372,8 @@ ureq string = ""                        # Requirements
  urqc int = 0
  urq1 string = ""
  urq2 string = ""
@@ -2417,7 +2905,7 @@ index dec60b5..bf153ab 100644
  uagp unreal = 1.75
  ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
  uhab string = "ANso,ANlm,ANic,ANvc"
-@@ -4689,7 +4689,7 @@ uabi string = "" @base                  # Normal
+@@ -4689,7 +4694,7 @@ uabi string = "" @base                  # Normal
  ufma int = 0 @base                      # Food Produced
  ulur int = 0 @base                      # Repair Lumber Cost
  ulum int = 0 @base                      # Lumber Cost
@@ -2426,7 +2914,7 @@ index dec60b5..bf153ab 100644
  urtm int = 50 @base                     # Repair Time
  utyp string = "mechanical,townhall" @base # Unit Classification
  ubld int = 5 @base                      # Build Time
-@@ -4723,7 +4723,7 @@ urev int = 1 @base
+@@ -4723,7 +4728,7 @@ urev int = 1 @base
  ufma int = 0 @base                      # Food Produced
  uhpm int = 15300 @base                  # Hit Points Maximum (Base)
  ulur int = 0 @base                      # Repair Lumber Cost
@@ -2435,7 +2923,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0 @base                      # Lumber Cost
  urtm int = 50 @base                     # Repair Time
  ubld int = 5 @base                      # Build Time
-@@ -4774,7 +4774,7 @@ ufma int = 0                            # Food Produced
+@@ -4774,7 +4779,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 15300                        # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2444,7 +2932,7 @@ index dec60b5..bf153ab 100644
  ureq string = ""                        # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "h02M,h02L,h042,h04G"
-@@ -4797,7 +4797,7 @@ uupt string = "h02K,h03L,h00O,h026,h04C"
+@@ -4797,7 +4802,7 @@ uupt string = "h02K,h03L,h00O,h026,h04C"
  uhpm int = 10300                        # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  uabi string = ""                        # Normal
@@ -2453,7 +2941,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0                            # Lumber Cost
  ubld int = 5                            # Build Time
  udef int = 17                           # Defense Base
-@@ -4879,7 +4879,7 @@ upri int = 5                            # Priority
+@@ -4879,7 +4884,7 @@ upri int = 5                            # Priority
  [u009 : uabo]
  uhrt string = "always" @base            # Hit Points Regeneration Type
  upgr string = "Rugf,Rhme,Rhar"          # Upgrades Used
@@ -2462,7 +2950,7 @@ index dec60b5..bf153ab 100644
  ubba int = 64 @base                     # Gold Bounty Awarded - Base
  ua1b int = 100 @base                    # Attack 1 - Damage Base
  ufoo int = 0 @base                      # Food Cost
-@@ -4947,7 +4947,7 @@ ucol unreal = 172                       # Collision Size
+@@ -4947,7 +4952,7 @@ ucol unreal = 172                       # Collision Size
  upar string = ""
  ubld int = 5                            # Build Time
  ubba int = 700                          # Gold Bounty Awarded - Base
@@ -2471,7 +2959,7 @@ index dec60b5..bf153ab 100644
  uhpm int = 5000                         # Hit Points Maximum (Base)
  upri int = 8                            # Priority
  urac string = "human"                   # Race
-@@ -4994,7 +4994,7 @@ ucol unreal = 172                       # Collision Size
+@@ -4994,7 +4999,7 @@ ucol unreal = 172                       # Collision Size
  upap string = "unbuildable"
  ubld int = 5                            # Build Time
  ubba int = 800                          # Gold Bounty Awarded - Base
@@ -2480,7 +2968,7 @@ index dec60b5..bf153ab 100644
  uhpm int = 5500                         # Hit Points Maximum (Base)
  uhpr unreal = 3                         # Hit Points Regeneration Rate
  uhrt string = "always"                  # Hit Points Regeneration Type
-@@ -5029,7 +5029,7 @@ uabr unreal = 9                         # AI Placement Radius
+@@ -5029,7 +5034,7 @@ uabr unreal = 9                         # AI Placement Radius
  uabt string = "factory"                 # AI Placement Type
  ubld int = 5                            # Build Time
  ubba int = 900                          # Gold Bounty Awarded - Base
@@ -2489,7 +2977,7 @@ index dec60b5..bf153ab 100644
  uhpm int = 7800                         # Hit Points Maximum (Base)
  uhpr unreal = 2                         # Hit Points Regeneration Rate
  uhrt string = "always"                  # Hit Points Regeneration Type
-@@ -5071,7 +5071,7 @@ uabt string = "townhall"                # AI Placement Type
+@@ -5071,7 +5076,7 @@ uabt string = "townhall"                # AI Placement Type
  ucol unreal = 176                       # Collision Size
  ubld int = 5                            # Build Time
  ubba int = 1000                         # Gold Bounty Awarded - Base
@@ -2498,7 +2986,7 @@ index dec60b5..bf153ab 100644
  uhpm int = 10300                        # Hit Points Maximum (Base)
  uhpr unreal = 4                         # Hit Points Regeneration Rate
  uhrt string = "always"                  # Hit Points Regeneration Type
-@@ -5114,7 +5114,7 @@ uabt string = "townhall"                # AI Placement Type
+@@ -5114,7 +5119,7 @@ uabt string = "townhall"                # AI Placement Type
  ucol unreal = 176                       # Collision Size
  ubld int = 5                            # Build Time
  ubba int = 1100                         # Gold Bounty Awarded - Base
@@ -2507,7 +2995,7 @@ index dec60b5..bf153ab 100644
  uhpm int = 15300                        # Hit Points Maximum (Base)
  uhpr unreal = 4                         # Hit Points Regeneration Rate
  uhrt string = "always"                  # Hit Points Regeneration Type
-@@ -6822,7 +6822,7 @@ ubpy int = 0 @new                       # Button Position (Y)
+@@ -6822,7 +6827,7 @@ ubpy int = 0 @new                       # Button Position (Y)
  
  [E00U : Emfr]
  end = base
@@ -2516,7 +3004,7 @@ index dec60b5..bf153ab 100644
  utyp string = "sapper"                  # Unit Classification
  umpr unreal = 1                         # Mana Regeneration
  umpi int = 100                          # Mana Initial Amount
-@@ -6859,7 +6859,7 @@ ubpy int = 2 @new                       # Button Position (Y)
+@@ -6859,7 +6864,7 @@ ubpy int = 2 @new                       # Button Position (Y)
  
  [H02E : Hlgr]
  end = base
@@ -2525,7 +3013,7 @@ index dec60b5..bf153ab 100644
  ubba int = 250                          # Gold Bounty Awarded - Base
  ugol int = 0                            # Gold Cost
  ulum int = 0                            # Lumber Cost
-@@ -7703,7 +7703,7 @@ ucs1 string = ""                        # Attack 1 - Weapon Sound
+@@ -7703,7 +7708,7 @@ ucs1 string = ""                        # Attack 1 - Weapon Sound
  ua1g string = "ground,structure,debris,air,item,ward" # Attack 1 - Targets Allowed
  ubs2 unreal = 0.54                      # Attack 2 - Animation Backswing Point
  udp2 unreal = 0.46                      # Attack 2 - Animation Damage Point
@@ -2534,7 +3022,7 @@ index dec60b5..bf153ab 100644
  uagi int = 21
  ustr int = 12
  uint int = 19
-@@ -9385,8 +9385,8 @@ urac string = "other"                   # Race
+@@ -9385,8 +9390,8 @@ urac string = "other"                   # Race
  uhab string = "A019,A0CT,A0DG,A062"
  uagp unreal = 2.6
  uinp unreal = 1.2
@@ -2545,7 +3033,7 @@ index dec60b5..bf153ab 100644
  ustp unreal = 2.2
  upra string = "AGI"
  umvs int = 320                          # Speed Base
-@@ -9403,6 +9403,7 @@ ua1r int = 135                          # Attack 1 - Range
+@@ -9403,6 +9408,7 @@ ua1r int = 135                          # Attack 1 - Range
  ucol unreal = 32                        # Collision Size
  ubpx int = 2 @new                       # Button Position (X)
  ubpy int = 2 @new                       # Button Position (Y)
@@ -2553,16 +3041,7 @@ index dec60b5..bf153ab 100644
  
  [H03U : Hpal]
  ulum int = 0                            # Lumber Cost
-@@ -9978,7 +9979,7 @@ udp1 unreal = 0.3                       # Attack 1 - Animation Damage Point
- ubs1 unreal = 0.3                       # Attack 1 - Animation Backswing Point
- 
- [E00Z : Edem]
--uhab string = "ASHS,A0LH,ALDR,A00Q"
-+uhab string = "ASHS,A0LH,ALDR,AkSv"
- uagp unreal = 1
- uinp unreal = 3.2
- ustp unreal = 1.8
-@@ -10110,7 +10111,7 @@ ugol int = 0                            # Gold Cost
+@@ -10110,7 +10116,7 @@ ugol int = 0                            # Gold Cost
  ulum int = 0                            # Lumber Cost
  usrg int = 3600                         # Stock Replenish Interval
  ustp unreal = 2
@@ -2571,7 +3050,7 @@ index dec60b5..bf153ab 100644
  ubba int = 250                          # Gold Bounty Awarded - Base
  upgr string = ""                        # Upgrades Used
  urac string = "other"                   # Race
-@@ -11896,7 +11897,7 @@ uagi int = 18
+@@ -11896,7 +11902,7 @@ uagi int = 18
  ustp unreal = 1.75
  uagp unreal = 3.25
  uinp unreal = 1
@@ -2580,7 +3059,7 @@ index dec60b5..bf153ab 100644
  urac string = "creeps"                  # Race
  ucpt unreal = 0.2                       # Animation - Cast Point
  ua1r int = 675                          # Attack 1 - Range
-@@ -12288,7 +12289,7 @@ ugol int = 0                            # Gold Cost
+@@ -12288,7 +12294,7 @@ ugol int = 0                            # Gold Cost
  ugor int = 0                            # Repair Gold Cost
  ulum int = 0                            # Lumber Cost
  ulur int = 0                            # Repair Lumber Cost
@@ -2589,7 +3068,7 @@ index dec60b5..bf153ab 100644
  uabi string = "AInv"                    # Normal
  urac string = "other"                   # Race
  uagi int = 24
-@@ -14373,11 +14374,11 @@ uhpm int = 5000 @base                   # Hit Points Maximum (Base)
+@@ -14373,11 +14379,11 @@ uhpm int = 5000 @base                   # Hit Points Maximum (Base)
  udef int = 13 @base                     # Defense Base
  uhrt string = "always" @base            # Hit Points Regeneration Type
  uhpr unreal = 3 @base                   # Hit Points Regeneration Rate
@@ -2603,7 +3082,7 @@ index dec60b5..bf153ab 100644
  urtm int = 50 @base                     # Repair Time
  utyp string = "mechanical,townhall" @base # Unit Classification
  ubld int = 5 @base                      # Build Time
-@@ -14402,14 +14403,14 @@ ua1t string = "chaos"                   # Attack 1 - Attack Type
+@@ -14402,14 +14408,14 @@ ua1t string = "chaos"                   # Attack 1 - Attack Type
  uaen int = 1                            # Attacks Enabled
  
  [h023 : hkee]
@@ -2620,7 +3099,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0 @base                      # Lumber Cost
  urtm int = 50 @base                     # Repair Time
  ubld int = 5 @base                      # Build Time
-@@ -14436,7 +14437,7 @@ uaen int = 1                            # Attacks Enabled
+@@ -14436,7 +14442,7 @@ uaen int = 1                            # Attacks Enabled
  uhpr unreal = 2                         # Hit Points Regeneration Rate
  unam string = "Orc Tier 1"              # Name
  utip string = "Upgrade to Orc Tier 1"   # Tooltip - Basic
@@ -2629,7 +3108,7 @@ index dec60b5..bf153ab 100644
  uico string = "ReplaceableTextures\\CommandButtons\\BTNGreatHall.blp" # Icon - Game Interface
  
  [h024 : hkee]
-@@ -14447,7 +14448,7 @@ urev int = 1 @base
+@@ -14447,7 +14453,7 @@ urev int = 1 @base
  ufma int = 0 @base                      # Food Produced
  uhpm int = 5500 @base                   # Hit Points Maximum (Base)
  ulur int = 0 @base                      # Repair Lumber Cost
@@ -2638,7 +3117,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0 @base                      # Lumber Cost
  urtm int = 50 @base                     # Repair Time
  ubld int = 5 @base                      # Build Time
-@@ -14481,7 +14482,7 @@ urev int = 1 @base
+@@ -14481,7 +14487,7 @@ urev int = 1 @base
  ufma int = 0 @base                      # Food Produced
  uhpm int = 7800 @base                   # Hit Points Maximum (Base)
  ulur int = 0 @base                      # Repair Lumber Cost
@@ -2647,7 +3126,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0 @base                      # Lumber Cost
  urtm int = 50 @base                     # Repair Time
  ubld int = 5 @base                      # Build Time
-@@ -14514,7 +14515,7 @@ urev int = 1 @base
+@@ -14514,7 +14520,7 @@ urev int = 1 @base
  ufma int = 0 @base                      # Food Produced
  uhpm int = 10300 @base                  # Hit Points Maximum (Base)
  ulur int = 0 @base                      # Repair Lumber Cost
@@ -2656,7 +3135,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0 @base                      # Lumber Cost
  urtm int = 50 @base                     # Repair Time
  ubld int = 5 @base                      # Build Time
-@@ -14554,7 +14555,7 @@ uabi string = "" @base                  # Normal
+@@ -14554,7 +14560,7 @@ uabi string = "" @base                  # Normal
  ufma int = 0 @base                      # Food Produced
  ulur int = 0 @base                      # Repair Lumber Cost
  ulum int = 0 @base                      # Lumber Cost
@@ -2665,7 +3144,7 @@ index dec60b5..bf153ab 100644
  urtm int = 50 @base                     # Repair Time
  utyp string = "mechanical,townhall" @base # Unit Classification
  ubld int = 5 @base                      # Build Time
-@@ -14589,7 +14590,7 @@ uabi string = "" @base                  # Normal
+@@ -14589,7 +14595,7 @@ uabi string = "" @base                  # Normal
  ufma int = 0 @base                      # Food Produced
  ulur int = 0 @base                      # Repair Lumber Cost
  ulum int = 0 @base                      # Lumber Cost
@@ -2674,7 +3153,7 @@ index dec60b5..bf153ab 100644
  urtm int = 50 @base                     # Repair Time
  utyp string = "mechanical,townhall" @base # Unit Classification
  ubld int = 5 @base                      # Build Time
-@@ -14624,7 +14625,7 @@ uabi string = "" @base                  # Normal
+@@ -14624,7 +14630,7 @@ uabi string = "" @base                  # Normal
  ufma int = 0 @base                      # Food Produced
  ulur int = 0 @base                      # Repair Lumber Cost
  ulum int = 0 @base                      # Lumber Cost
@@ -2683,7 +3162,7 @@ index dec60b5..bf153ab 100644
  urtm int = 50 @base                     # Repair Time
  utyp string = "mechanical,townhall" @base # Unit Classification
  ubld int = 5 @base                      # Build Time
-@@ -14662,7 +14663,7 @@ uabi string = "" @base                  # Normal
+@@ -14662,7 +14668,7 @@ uabi string = "" @base                  # Normal
  ufma int = 0 @base                      # Food Produced
  ulur int = 0 @base                      # Repair Lumber Cost
  ulum int = 0 @base                      # Lumber Cost
@@ -2692,7 +3171,7 @@ index dec60b5..bf153ab 100644
  urtm int = 50 @base                     # Repair Time
  utyp string = "mechanical,townhall" @base # Unit Classification
  ubld int = 5 @base                      # Build Time
-@@ -14696,7 +14697,7 @@ urev int = 1 @base
+@@ -14696,7 +14702,7 @@ urev int = 1 @base
  ufma int = 0 @base                      # Food Produced
  uhpm int = 15300 @base                  # Hit Points Maximum (Base)
  ulur int = 0 @base                      # Repair Lumber Cost
@@ -2701,7 +3180,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0 @base                      # Lumber Cost
  urtm int = 50 @base                     # Repair Time
  ubld int = 5 @base                      # Build Time
-@@ -14728,7 +14729,7 @@ ubba int = 1100                         # Gold Bounty Awarded - Base
+@@ -14728,7 +14734,7 @@ ubba int = 1100                         # Gold Bounty Awarded - Base
  end = base
  urev int = 1
  ures string = "Rhme,Rhar"
@@ -2710,7 +3189,7 @@ index dec60b5..bf153ab 100644
  udef int = 13                           # Defense Base
  ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
  ua1b int = 55                           # Attack 1 - Damage Base
-@@ -14745,7 +14746,7 @@ ufma int = 0                            # Food Produced
+@@ -14745,7 +14751,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 5000                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2719,7 +3198,7 @@ index dec60b5..bf153ab 100644
  ureq string = "R00D"                    # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "h023,h00G,h02O,h022,u011"
-@@ -14765,7 +14766,7 @@ uhrt string = "always" @0               # Hit Points Regeneration Type
+@@ -14765,7 +14771,7 @@ uhrt string = "always" @0               # Hit Points Regeneration Type
  end = base
  urev int = 1
  ures string = "Rhme,Rhar"
@@ -2728,7 +3207,7 @@ index dec60b5..bf153ab 100644
  udef int = 13                           # Defense Base
  ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
  ua1b int = 55                           # Attack 1 - Damage Base
-@@ -14783,7 +14784,7 @@ ufma int = 0                            # Food Produced
+@@ -14783,7 +14789,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 5000                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2737,7 +3216,7 @@ index dec60b5..bf153ab 100644
  ureq string = "R00D"                    # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "h023,h02N,h00B,h022,u011"
-@@ -14798,7 +14799,7 @@ uhpr unreal = 2 @0                      # Hit Points Regeneration Rate
+@@ -14798,7 +14804,7 @@ uhpr unreal = 2 @0                      # Hit Points Regeneration Rate
  uhrt string = "always" @0               # Hit Points Regeneration Type
  unam string = "Undead Tier 1" @0        # Name
  utip string = "Upgrade to Undead Tier 1" @0 # Tooltip - Basic
@@ -2746,7 +3225,7 @@ index dec60b5..bf153ab 100644
  uico string = "ReplaceableTextures\\CommandButtons\\BTNNecropolis.blp" @0 # Icon - Game Interface
  
  [h03J : hcas]
-@@ -14824,7 +14825,7 @@ ufma int = 0                            # Food Produced
+@@ -14824,7 +14830,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 5500                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2755,7 +3234,7 @@ index dec60b5..bf153ab 100644
  ureq string = "R00G"                    # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "n01M,h027,h024,h03X,h00I"
-@@ -14858,7 +14859,7 @@ ufma int = 0                            # Food Produced
+@@ -14858,7 +14864,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 7800                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2764,7 +3243,7 @@ index dec60b5..bf153ab 100644
  ureq string = "R00E"                    # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "e013,h028,h00N,h025,h040"
-@@ -14895,7 +14896,7 @@ ufma int = 0                            # Food Produced
+@@ -14895,7 +14901,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 10300                        # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2773,7 +3252,7 @@ index dec60b5..bf153ab 100644
  ureq string = ""                        # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "h02K,h012,h041,h026,h04C"
-@@ -14933,7 +14934,7 @@ ufma int = 0                            # Food Produced
+@@ -14933,7 +14939,7 @@ ufma int = 0                            # Food Produced
  uhpm int = 15300                        # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  ulum int = 0                            # Lumber Cost
@@ -2782,7 +3261,7 @@ index dec60b5..bf153ab 100644
  ureq string = ""                        # Requirements
  urtm int = 50                           # Repair Time
  uupt string = "h02M,h02L,h042,h04G"
-@@ -14956,7 +14957,7 @@ uupt string = "n01M,h027,h024,h00V,h03J"
+@@ -14956,7 +14962,7 @@ uupt string = "n01M,h027,h024,h00V,h03J"
  uhpm int = 5500                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  uabi string = ""                        # Normal
@@ -2791,7 +3270,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0                            # Lumber Cost
  ubld int = 5                            # Build Time
  udef int = 15                           # Defense Base
-@@ -14989,7 +14990,7 @@ ures string = "Rhan,Rhme,Rhar"
+@@ -14989,7 +14995,7 @@ ures string = "Rhan,Rhme,Rhar"
  uhpm int = 7800                         # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  uabi string = ""                        # Normal
@@ -2800,7 +3279,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0                            # Lumber Cost
  ubld int = 5                            # Build Time
  udef int = 15                           # Defense Base
-@@ -15023,7 +15024,7 @@ uupt string = "h02K,h03L,h00O,h026,h04C"
+@@ -15023,7 +15029,7 @@ uupt string = "h02K,h03L,h00O,h026,h04C"
  uhpm int = 10300                        # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  uabi string = ""                        # Normal
@@ -2809,7 +3288,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0                            # Lumber Cost
  ubld int = 5                            # Build Time
  udef int = 17                           # Defense Base
-@@ -15060,7 +15061,7 @@ uupt string = "h02M,h02L,h04G,h03W"
+@@ -15060,7 +15066,7 @@ uupt string = "h02M,h02L,h04G,h03W"
  uhpm int = 15300                        # Hit Points Maximum (Base)
  ulur int = 0                            # Repair Lumber Cost
  uabi string = ""                        # Normal
@@ -2818,7 +3297,7 @@ index dec60b5..bf153ab 100644
  ulum int = 0                            # Lumber Cost
  ubld int = 5                            # Build Time
  udef int = 25                           # Defense Base
-@@ -15113,7 +15114,7 @@ uabt string = "townhall"                # AI Placement Type
+@@ -15113,7 +15119,7 @@ uabt string = "townhall"                # AI Placement Type
  ucol unreal = 176                       # Collision Size
  ubld int = 5                            # Build Time
  ubba int = 1000                         # Gold Bounty Awarded - Base
@@ -2827,7 +3306,7 @@ index dec60b5..bf153ab 100644
  uhpm int = 10300                        # Hit Points Maximum (Base)
  uhpr unreal = 4                         # Hit Points Regeneration Rate
  uhrt string = "always"                  # Hit Points Regeneration Type
-@@ -15156,7 +15157,7 @@ uabt string = "townhall"                # AI Placement Type
+@@ -15156,7 +15162,7 @@ uabt string = "townhall"                # AI Placement Type
  ucol unreal = 176                       # Collision Size
  ubld int = 5                            # Build Time
  ubba int = 1100                         # Gold Bounty Awarded - Base
@@ -2836,7 +3315,7 @@ index dec60b5..bf153ab 100644
  uhpm int = 15300                        # Hit Points Maximum (Base)
  uhpr unreal = 4                         # Hit Points Regeneration Rate
  uhrt string = "always"                  # Hit Points Regeneration Type
-@@ -15198,7 +15199,7 @@ ucol unreal = 172                       # Collision Size
+@@ -15198,7 +15204,7 @@ ucol unreal = 172                       # Collision Size
  upar string = ""
  ubld int = 5                            # Build Time
  ubba int = 700                          # Gold Bounty Awarded - Base
@@ -2845,7 +3324,7 @@ index dec60b5..bf153ab 100644
  uhpm int = 5000                         # Hit Points Maximum (Base)
  upri int = 8                            # Priority
  urac string = "human"                   # Race
-@@ -15245,7 +15246,7 @@ ucol unreal = 172                       # Collision Size
+@@ -15245,7 +15251,7 @@ ucol unreal = 172                       # Collision Size
  upap string = "unbuildable"
  ubld int = 5                            # Build Time
  ubba int = 800                          # Gold Bounty Awarded - Base
@@ -2854,7 +3333,7 @@ index dec60b5..bf153ab 100644
  uhpm int = 5500                         # Hit Points Maximum (Base)
  uhpr unreal = 3                         # Hit Points Regeneration Rate
  uhrt string = "always"                  # Hit Points Regeneration Type
-@@ -15280,7 +15281,7 @@ uabr unreal = 9                         # AI Placement Radius
+@@ -15280,7 +15286,7 @@ uabr unreal = 9                         # AI Placement Radius
  uabt string = "factory"                 # AI Placement Type
  ubld int = 5                            # Build Time
  ubba int = 900                          # Gold Bounty Awarded - Base
@@ -2863,7 +3342,7 @@ index dec60b5..bf153ab 100644
  uhpm int = 7800                         # Hit Points Maximum (Base)
  uhpr unreal = 2                         # Hit Points Regeneration Rate
  uhrt string = "always"                  # Hit Points Regeneration Type
-@@ -15867,3 +15868,401 @@ umvs int = 0                            # Speed Base
+@@ -15867,3 +15873,376 @@ umvs int = 0                            # Speed Base
  ufoo int = 0                            # Food Cost
  usid int = 400                          # Sight Radius (Day)
  usin int = 400                          # Sight Radius (Night)
@@ -3180,31 +3659,6 @@ index dec60b5..bf153ab 100644
 +upgr string = ""                          # Upgrades Used
 +urac string = "creeps"                    # Race
 +
-+[hkRv : hfoo]
-+uabi string = "Aloc,Atru"                 # Normal
-+uaen int = 0                              # Attacks Enabled
-+ubba int = 0                              # Gold Bounty Awarded - Base
-+ubdi int = 0                              # Gold Bounty Awarded - Number of Dice
-+ubsi int = 0                              # Gold Bounty Awarded - Sides per Die
-+ucbs unreal = 0                           # Animation - Cast Backswing
-+ucol unreal = 8                           # Collision Size
-+ucpt unreal = 0                           # Animation - Cast Point
-+udea int = 0                              # Death Type
-+udtm unreal = 0.100000001                 # Death Time (seconds)
-+ufle int = 0                              # Can Flee
-+ufoo int = 0                              # Food Cost
-+ugol int = 50                             # Gold Cost
-+uhpm int = 500000                         # Hit Points Maximum (Base)
-+uhpr unreal = 0                           # Hit Points Regeneration Rate
-+uhrt string = "none"                      # Hit Points Regeneration Type
-+umpi int = 100000                         # Mana Initial Amount
-+umpm int = 100000                         # Mana Maximum
-+umvs int = 0                              # Speed Base
-+umvt string = ""                          # Type
-+unam string = "Shadow Step Vision"        # Name
-+upgr string = ""                          # Upgrades Used
-+usid int = 563                            # Sight Radius (Day)
-+usin int = 563                            # Sight Radius (Night)
 +
 +[v8e1 : oeye]
 +end = new
@@ -3266,7 +3720,7 @@ index dec60b5..bf153ab 100644
 +ubdi int = 2
 +ubsi int = 2
 diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
-index c8cd632..0087be8 100644
+index c8cd632..2bab917 100644
 --- a/projects/799x/objects/war3mapSkin.w3a.txt
 +++ b/projects/799x/objects/war3mapSkin.w3a.txt
 @@ -425,14 +425,14 @@ aub1.1.0 string = "TRIGSTR_5825" @base  # Tooltip - Normal - Extended
@@ -3510,7 +3964,7 @@ index c8cd632..0087be8 100644
  ansf.0.0 string = "TRIGSTR_14971"       # Editor Suffix
  abpx.0.0 int = 3                        # Button Position - Normal (X)
  arpx.0.0 int = 3                        # Button Position - Research (X)
-@@ -17832,3 +17844,310 @@ ahky.0.0 string = "TRIGSTR_6055"        # Hotkey - Normal
+@@ -17832,3 +17844,293 @@ ahky.0.0 string = "TRIGSTR_6055"        # Hotkey - Normal
  abpx.0.0 int = 0                        # Button Position - Normal (X)
  abpy.0.0 int = 0                        # Button Position - Normal (Y)
  aub1.2.0 string = "TRIGSTR_14062"       # Tooltip - Normal - Extended
@@ -3804,23 +4258,6 @@ index c8cd632..0087be8 100644
 +aub1.5.0 string = "Calls down <AHbz,DataA5> waves of freezing ice shards that deal <AHbz,DataB5> damage to units in a target area."
 +aub1.6.0 string = "Calls down <AHbz,DataA6> waves of freezing ice shards that deal <AHbz,DataB6> damage to units in a target area."
 +
-+[AkSv : Absk]
-+aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNDemonForgedAtlas.blp"  # Icon - Normal
-+abpx.0.0 int = 3                          # Button Position - Normal (X)
-+ahky.0.0 string = "V"                     # Hotkey - Normal
-+anam.0.0 string = "Veil of Silence"       # Name
-+ansf.0.0 string = "(Akama - Ultimate)"    # Editor Suffix
-+arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNDemonForgedAtlas.blp"  # Icon - Research
-+aret.0.0 string = "Learn Veil of Silence - [|cffffcc00Level %d|r]"  # Tooltip - Learn
-+arhk.0.0 string = "R"                     # Hotkey - Learn
-+arpx.0.0 int = 3                          # Button Position - Research (X)
-+arut.0.0 string = "For 15 seconds Akama carries a moving silence that also slows enemies by 25%. It lingers for about 1 second. Usable while invulnerable.|nRadius 500 / 600 / 700. Mana 150. Cooldown 220 / 210 / 200 seconds."  # Tooltip - Learn - Extended
-+atp1.1.0 string = "Veil of Silence - Level 1"  # Tooltip - Normal
-+atp1.2.0 string = "Veil of Silence - Level 2"  # Tooltip - Normal
-+atp1.3.0 string = "Veil of Silence - Level 3"  # Tooltip - Normal
-+aub1.1.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 500 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 220s."  # Tooltip - Normal - Extended
-+aub1.2.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 600 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 210s."  # Tooltip - Normal - Extended
-+aub1.3.0 string = "For 15 seconds a veil follows Akama. Enemy units and heroes within 700 are silenced and move 25% slower. The effects linger for about 1 second after leaving. Akama can move and use the veil while invulnerable.|nMana 150  •  Cooldown 200s."  # Tooltip - Normal - Extended
 diff --git a/projects/799x/objects/war3mapSkin.w3t.txt b/projects/799x/objects/war3mapSkin.w3t.txt
 index fafef6b..4db1eb6 100644
 --- a/projects/799x/objects/war3mapSkin.w3t.txt
@@ -3883,7 +4320,7 @@ index fafef6b..4db1eb6 100644
  iico string = "ReplaceableTextures\\CommandButtons\\BTNMoonAmulet.blp" # Interface Icon
  uhot string = "TRIGSTR_1456"            # Hotkey
 diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
-index 95269b3..89f4edb 100644
+index 95269b3..e3f67d9 100644
 --- a/projects/799x/objects/war3mapSkin.w3u.txt
 +++ b/projects/799x/objects/war3mapSkin.w3u.txt
 @@ -1091,7 +1091,7 @@ unam string = "Orc Tier 1"              # Name
@@ -3931,15 +4368,6 @@ index 95269b3..89f4edb 100644
  umdl string = "HeroTigerianSlicer.mdl"  # Model File
  uico string = "ReplaceableTextures\\CommandButtons\\BTNTigerLook.blp" # Icon - Game Interface
  uhas string = ""                        # Hero Skin
-@@ -4861,7 +4861,7 @@ upro string = "TRIGSTR_4419"
- uawt string = "TRIGSTR_1527"
- utip string = "TRIGSTR_10356"           # Tooltip - Basic
- utpr string = "TRIGSTR_1528"
--utub string = "TRIGSTR_8246"            # Tooltip - Extended
-+utub string = "|cffffcc00Akama|r  -  Ranged hero killer  -  Hard|nShadow Step, Shadow Strike and Life Drain.|n|n|cffffcc00Veil of Silence|r follows Akama for 15 seconds, silencing and slowing nearby enemies.|n|nStart with Life Drain to heal while fighting enemy heroes.|n|cffffcc00Attacks ground and air units.|r"
- uhot string = "TRIGSTR_2389"            # Hotkey
- ubpy int = 2                            # Button Position (Y)
- upru int = 1
 @@ -5735,7 +5735,7 @@ upro string = "TRIGSTR_5959"
  utip string = "TRIGSTR_6030"            # Tooltip - Basic
  uawt string = "TRIGSTR_6302"
@@ -4090,7 +4518,7 @@ index 95269b3..89f4edb 100644
 +[v8e6 : oeye]
 +uabs string = "Adt1,Aeth,ATCL"
 diff --git a/projects/799x/project.json b/projects/799x/project.json
-index 0ffbe0d..bf9b93f 100644
+index 0ffbe0d..4178b92 100644
 --- a/projects/799x/project.json
 +++ b/projects/799x/project.json
 @@ -3,7 +3,7 @@
@@ -4102,33 +4530,19 @@ index 0ffbe0d..bf9b93f 100644
      "contributors": "kookslam, georgious, GGG, NANA, Pho, chieftainlust, Hazard",
      "credits": "Authors: |cffffff00{author}|r|nContributors: |cffffff00{contributors}|r"
    },
-@@ -33,7 +33,7 @@
-       "stats_panel": false
-     },
-     "heroes": {
--      "guardian": false
-+      "guardian": true
-     },
-     "bounty": {
-       "pub_gold_catchup": false
 diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
-index 87021d4..954f15f 100644
+index 87021d4..41ed195 100644
 --- a/projects/799x/src/war3map.j
 +++ b/projects/799x/src/war3map.j
-@@ -1,4 +1,12 @@
+@@ -1,4 +1,7 @@
  globals
-+boolean array AkamaDrainTick
-+hashtable AKV_Data=null
-+real array AkamaDrainPulse
-+trigger array AkamaDrainWatch
-+unit array AkamaDrainHero
 +    unit array TG_Pending
 +    integer TG_Size = 0
 +    timer TG_Timer = null
      integer array HeroPick_Pool
      integer array HeroPick_PoolSize
      integer array HeroPick_RandomLeft
-@@ -1088,6 +1096,7 @@ real udg_KOTH_Percentage= 0
+@@ -1088,6 +1091,7 @@ real udg_KOTH_Percentage= 0
  boolean udg_KOTH_Should_Reset_Hill= false
  boolean array udg_KOTH_25_Percent_Gold_Check
  integer array udg_KOTH_25_Percent_Gold_Amount
@@ -4136,7 +4550,7 @@ index 87021d4..954f15f 100644
  boolean udg_UnitIndexerEnabled= false
  integer udg_UDexGen= 0
  integer udg_UDexRecycle= 0
-@@ -2121,6 +2130,7 @@ button array FFVoteBtnC
+@@ -2121,6 +2125,7 @@ button array FFVoteBtnC
  integer array FFVoteStep
  integer array FFVotePoolChoice
  integer array FFVoteHeroChoice
@@ -4144,7 +4558,15 @@ index 87021d4..954f15f 100644
  integer array FFVoteColoChoice
  button udg_dlg_btn_colossal_off=null
  integer udg_voting_mode= 0
-@@ -3241,49 +3251,6 @@ integer array FFP_PairSent
+@@ -2993,6 +2998,7 @@ boolean array ffgs_xmas_enabled
+ boolean array ffgs_obs_enabled
+ boolean array ffgs_han_enabled
+ integer array ffgs_han_hp_per_level
++integer array ffgs_combat_slot
+ boolean array ffgs_r004_enabled
+ boolean array ffgs_force_level_two
+ boolean array ffgs_footmen_rules
+@@ -3241,49 +3247,6 @@ integer array FFP_PairSent
  // F3's teammate was chosen through F3 (no autopool), and whether the open pooling question came from F3
  boolean array FFP_f3Only
  boolean array FFP_dialogFromF3
@@ -4194,7 +4616,7 @@ index 87021d4..954f15f 100644
  hashtable MW_Hash = null
  group sf_sinkhole_enum_group=null
  real array sf_glaive_x
-@@ -7883,19 +7850,19 @@ function FFGS_InitSettings takes nothing returns nothing
+@@ -7883,19 +7846,19 @@ function FFGS_InitSettings takes nothing returns nothing
      set ffgs_spawn_enabled[49]=true
      set ffgs_spawn_enabled[50]=true
      set ffgs_spawn_interval[0]=8.00
@@ -4203,19 +4625,19 @@ index 87021d4..954f15f 100644
      set ffgs_spawn_interval[2]=8.00
 -    set ffgs_spawn_interval[3]=8.00
 -    set ffgs_spawn_interval[4]=8.00
-+    set ffgs_spawn_interval[3]=6.25
++    set ffgs_spawn_interval[3]=6.50
 +    set ffgs_spawn_interval[4]=7.50
      set ffgs_spawn_interval[5]=8.00
 -    set ffgs_spawn_interval[6]=8.00
 -    set ffgs_spawn_interval[7]=8.00
-+    set ffgs_spawn_interval[6]=7.00
++    set ffgs_spawn_interval[6]=7.50
 +    set ffgs_spawn_interval[7]=7.50
      set ffgs_spawn_interval[8]=8.00
 -    set ffgs_spawn_interval[9]=8.00
 -    set ffgs_spawn_interval[10]=8.00
 -    set ffgs_spawn_interval[11]=8.00
-+    set ffgs_spawn_interval[9]=6.25
-+    set ffgs_spawn_interval[10]=7.00
++    set ffgs_spawn_interval[9]=6.50
++    set ffgs_spawn_interval[10]=7.50
 +    set ffgs_spawn_interval[11]=7.50
      set ffgs_spawn_interval[12]=8.00
 -    set ffgs_spawn_interval[13]=8.00
@@ -4223,7 +4645,7 @@ index 87021d4..954f15f 100644
      set ffgs_spawn_interval[14]=6.25
      set ffgs_spawn_interval[15]=6.25
      set ffgs_spawn_interval[16]=6.25
-@@ -7903,29 +7870,29 @@ function FFGS_InitSettings takes nothing returns nothing
+@@ -7903,29 +7866,29 @@ function FFGS_InitSettings takes nothing returns nothing
      set ffgs_spawn_interval[18]=6.25
      set ffgs_spawn_interval[19]=6.25
      set ffgs_spawn_interval[20]=6.25
@@ -4239,17 +4661,17 @@ index 87021d4..954f15f 100644
 -    set ffgs_spawn_interval[30]=8.75
 -    set ffgs_spawn_interval[31]=8.00
 -    set ffgs_spawn_interval[32]=8.00
-+    set ffgs_spawn_interval[21]=7.00
-+    set ffgs_spawn_interval[22]=7.00
-+    set ffgs_spawn_interval[23]=7.00
++    set ffgs_spawn_interval[21]=7.25
++    set ffgs_spawn_interval[22]=7.25
++    set ffgs_spawn_interval[23]=7.25
 +    set ffgs_spawn_interval[24]=8.00
 +    set ffgs_spawn_interval[25]=8.50
-+    set ffgs_spawn_interval[26]=7.00
-+    set ffgs_spawn_interval[27]=7.00
-+    set ffgs_spawn_interval[28]=7.00
++    set ffgs_spawn_interval[26]=7.25
++    set ffgs_spawn_interval[27]=7.25
++    set ffgs_spawn_interval[28]=7.25
 +    set ffgs_spawn_interval[29]=8.00
 +    set ffgs_spawn_interval[30]=8.50
-+    set ffgs_spawn_interval[31]=6.25
++    set ffgs_spawn_interval[31]=6.50
 +    set ffgs_spawn_interval[32]=7.50
      set ffgs_spawn_interval[33]=8.00
 -    set ffgs_spawn_interval[34]=8.00
@@ -4263,30 +4685,143 @@ index 87021d4..954f15f 100644
 -    set ffgs_spawn_interval[39]=8.00
 -    set ffgs_spawn_interval[40]=8.00
 -    set ffgs_spawn_interval[41]=8.00
-+    set ffgs_spawn_interval[39]=6.25
-+    set ffgs_spawn_interval[40]=7.00
++    set ffgs_spawn_interval[39]=6.50
++    set ffgs_spawn_interval[40]=7.50
 +    set ffgs_spawn_interval[41]=7.50
      set ffgs_spawn_interval[42]=8.00
 -    set ffgs_spawn_interval[43]=8.00
-+    set ffgs_spawn_interval[43]=7.00
++    set ffgs_spawn_interval[43]=7.50
      set ffgs_spawn_interval[44]=6.25
      set ffgs_spawn_interval[45]=6.25
      set ffgs_spawn_interval[46]=6.25
-@@ -8176,7 +8143,12 @@ function FFGS_ApplyUnit takes unit u, integer idx, integer pn returns nothing
-     call BlzSetUnitDiceSides(u, udg_unit_att_dice_sides[idx], 0)
-     call BlzSetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[idx])
+@@ -8110,42 +8073,43 @@ endfunction
+ function FFGS_ComputeStats takes integer idx,integer pn returns nothing
+     local player p= ConvertedPlayer(pn)
+     local integer lvl
++    local integer src = ffgs_combat_slot[idx]
+ 
+-    set udg_unit_att_num_dice_actual[idx]=( udg_unit_att_num_dice[idx] + GetPlayerTechCountSimple('Rhme', p) )
+-    set udg_unit_armor_actual[idx]=( udg_unit_armor[idx] + ( I2R(GetPlayerTechCountSimple('Rhar', p)) * 2.00 ) )
+-    set udg_unit_att_actual[idx]=udg_unit_att_base[idx]
++    set udg_unit_att_num_dice_actual[idx]=( udg_unit_att_num_dice[src] + GetPlayerTechCountSimple('Rhme', p) )
++    set udg_unit_armor_actual[idx]=( udg_unit_armor[src] + ( I2R(GetPlayerTechCountSimple('Rhar', p)) * 2.00 ) )
++    set udg_unit_att_actual[idx]=udg_unit_att_base[src]
+ 
+-    if ffgs_obs_enabled[idx] and ( GetPlayerTechCountSimple('Robs', p) > 0 ) then
++    if ffgs_obs_enabled[src] and ( GetPlayerTechCountSimple('Robs', p) > 0 ) then
+         set lvl=GetPlayerTechCountSimple('Robs', p)
+         if lvl == 1 then
+-            set udg_unit_HP_actual[idx]=( udg_unit_HP[idx] + 100 )
++            set udg_unit_HP_actual[idx]=( udg_unit_HP[src] + 100 )
+             set udg_unit_att_actual[idx]=( udg_unit_att_actual[idx] + 3 )
+         else
+-            set udg_unit_HP_actual[idx]=( ( udg_unit_HP[idx] + 100 ) + ( 45 * ( lvl - 1 ) ) )
++            set udg_unit_HP_actual[idx]=( ( udg_unit_HP[src] + 100 ) + ( 45 * ( lvl - 1 ) ) )
+             set udg_unit_att_actual[idx]=( ( udg_unit_att_actual[idx] + 3 ) + ( 2 * ( lvl - 1 ) ) )
+         endif
+     else
+-        if ffgs_han_enabled[idx] and ( GetPlayerTechCountSimple('Rhan', p) > 0 ) then
++        if ffgs_han_enabled[src] and ( GetPlayerTechCountSimple('Rhan', p) > 0 ) then
+             set lvl=GetPlayerTechCountSimple('Rhan', p)
+             if lvl == 1 then
+-                set udg_unit_HP_actual[idx]=( udg_unit_HP[idx] + 100 )
++                set udg_unit_HP_actual[idx]=( udg_unit_HP[src] + 100 )
+             else
+-                set udg_unit_HP_actual[idx]=( ( udg_unit_HP[idx] + 100 ) + ( ffgs_han_hp_per_level[idx] * ( lvl - 1 ) ) )
++                set udg_unit_HP_actual[idx]=( ( udg_unit_HP[src] + 100 ) + ( ffgs_han_hp_per_level[src] * ( lvl - 1 ) ) )
+             endif
+         else
+-            set udg_unit_HP_actual[idx]=udg_unit_HP[idx]
++            set udg_unit_HP_actual[idx]=udg_unit_HP[src]
+         endif
+     endif
+ 
+-    if ffgs_r004_enabled[idx] and ( GetPlayerTechCountSimple('R004', p) > 0 ) then
++    if ffgs_r004_enabled[src] and ( GetPlayerTechCountSimple('R004', p) > 0 ) then
+         set lvl=GetPlayerTechCountSimple('R004', p)
+         if lvl == 1 then
+-            set udg_unit_range_actual[idx]=( udg_unit_range[idx] + 100.00 )
++            set udg_unit_range_actual[idx]=( udg_unit_range[src] + 100.00 )
+         else
+-            set udg_unit_range_actual[idx]=( ( udg_unit_range[idx] + 100.00 ) + ( 55.00 * ( I2R(lvl) - 1 ) ) )
++            set udg_unit_range_actual[idx]=( ( udg_unit_range[src] + 100.00 ) + ( 55.00 * ( I2R(lvl) - 1 ) ) )
+         endif
+     else
+-        set udg_unit_range_actual[idx]=udg_unit_range[idx]
++        set udg_unit_range_actual[idx]=udg_unit_range[src]
+     endif
+ 
+     set p=null
+@@ -8158,11 +8122,12 @@ function MF_SetAttackRange takes unit u, real desired returns nothing
+ endfunction
+ 
+ function FFGS_ApplyUnit takes unit u, integer idx, integer pn returns nothing
++    local integer src = ffgs_combat_slot[idx]
+     if u == null then
+         return
+     endif
+     // xmas
+-    if ffgs_xmas_enabled[idx] and ( udg_xmas[pn] == true ) then
++    if ffgs_xmas_enabled[src] and ( udg_xmas[pn] == true ) then
+         call UnitAddAbility(u, 'A0DD')
+     endif
+     // stats
+@@ -8170,40 +8135,42 @@ function FFGS_ApplyUnit takes unit u, integer idx, integer pn returns nothing
+     call BlzSetUnitArmor(u, udg_unit_armor_actual[idx])
+     call BlzSetUnitMaxHP(u, R2I(( I2R(udg_unit_HP_actual[idx]) * udg_hp_buff )))
+     call BlzSetUnitRealField(u, UNIT_RF_HP, GetUnitState(u, UNIT_STATE_MAX_LIFE))
+-    call BlzSetUnitIntegerField(u, UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[idx])
++    call BlzSetUnitIntegerField(u, UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[src])
+     call BlzSetUnitBaseDamage(u, udg_unit_att_actual[idx], 0)
+     call BlzSetUnitDiceNumber(u, udg_unit_att_num_dice_actual[idx], 0)
+-    call BlzSetUnitDiceSides(u, udg_unit_att_dice_sides[idx], 0)
+-    call BlzSetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[idx])
++    call BlzSetUnitDiceSides(u, udg_unit_att_dice_sides[src], 0)
++    call BlzSetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[src])
      call MF_SetAttackRange(u, udg_unit_range_actual[idx])
 -    call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[idx])
+-    if udg_mode_overdrive then
+-
 +    // W-RC6 eight-second spawn paths end at level two regardless of the configured tier.
-+    if (idx >= 1 and idx <= 2) or (idx >= 4 and idx <= 8) or (idx >= 10 and idx <= 13) or (idx >= 32 and idx <= 38) or (idx >= 40 and idx <= 43) then
++    if src != 0 and ffgs_force_level_two[src] then
 +        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 2)
 +    else
-+        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[idx])
-+    endif
-     if udg_mode_overdrive then
- 
++        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[src])
      endif
-@@ -9015,7 +8987,7 @@ function LGOLD_Sweep takes nothing returns nothing
+     // bounty
+     call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[idx])
+     call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[idx])
+     call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[idx])
+     // footmen - invul premass
+-    if ffgs_footmen_rules[idx] and ( udg_spawnprotection == true ) then
++    if ffgs_footmen_rules[src] and ( udg_spawnprotection == true ) then
+         call UnitAddAbility(u, 'Avul')
+     endif
+     // Non-footmen send before mass; footmen wait for Mass START.
+-    if udg_mode_overdrive and ( ( not ffgs_footmen_rules[idx] ) or ( udg_mass_active == true ) ) and ( udg_autosend[pn] == true ) then
++    if udg_mode_overdrive and ( ( not ffgs_footmen_rules[src] ) or ( udg_mass_active == true ) ) and ( udg_autosend[pn] == true ) then
+         call IssuePointOrder(u, "attack", ffgs_center_x, ffgs_center_y)
+-    elseif ffgs_autosend_enabled[idx] and ( ( not ffgs_footmen_rules[idx] ) or ( udg_mass_active == true ) ) and ( udg_autosend[pn] == true ) and ( ( ffgs_mass_mode == false ) or ( udg_mode_no_mass == false ) ) then
++    elseif ffgs_autosend_enabled[src] and ( ( not ffgs_footmen_rules[src] ) or ( udg_mass_active == true ) ) and ( udg_autosend[pn] == true ) and ( ( ffgs_mass_mode == false ) or ( udg_mode_no_mass == false ) ) then
+         call IssuePointOrder(u, "attack", ffgs_center_x, ffgs_center_y)
+     else
+         call IssueImmediateOrder(u, "stop")
+     endif
+     // footmen level before 8 minutes
+-    if ffgs_force_level_two[idx] and ffgs_footmen_rules[idx] then
+-        if ( udg_Footmen_Is_Level_2 == false ) and ffgs_footmen_rules[idx] then
++    if ffgs_force_level_two[src] and ffgs_footmen_rules[src] then
++        if ( udg_Footmen_Is_Level_2 == false ) and ffgs_footmen_rules[src] then
+             call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 1)
+         else
+             call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 2)
+         endif
+-        if ( udg_Footmen_Is_Level_2 == false ) and ( udg_mode_overdrive == true ) and ffgs_footmen_rules[idx] then
++        if ( udg_Footmen_Is_Level_2 == false ) and ( udg_mode_overdrive == true ) and ffgs_footmen_rules[src] then
+             call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 1)
+         endif
+     endif
+@@ -9015,7 +8982,7 @@ function LGOLD_Sweep takes nothing returns nothing
          if LGOLD_active[pn] then
              // A base that is gone (destroyed by its Destroyer or by enemies) paid out its gold: nothing left to
              // report. With the Leaver Gold bar (49-leavergold.j; every game but No-Pool) the allies are told once.
@@ -4295,7 +4830,7 @@ index 87021d4..954f15f 100644
                  call LGOLD_Stop(pn)
              else
                  set LGOLD_ticks[pn]=LGOLD_ticks[pn] - 1
-@@ -17493,6 +17465,28 @@ function Trig_Unit_Indexer_Actions takes nothing returns nothing
+@@ -17493,6 +17460,28 @@ function Trig_Unit_Indexer_Actions takes nothing returns nothing
          call ExecuteFunc("InitializeUnitIndexer")
      endfunction
  
@@ -4324,7 +4859,7 @@ index 87021d4..954f15f 100644
  function IndexUnit takes nothing returns boolean
          local integer pdex= udg_UDex
      //  
-@@ -17520,6 +17514,9 @@ function IndexUnit takes nothing returns boolean
+@@ -17520,6 +17509,9 @@ function IndexUnit takes nothing returns boolean
          //  
          set udg_UDexUnits[udg_UDex]=GetFilterUnit()
          call SetUnitUserData(udg_UDexUnits[udg_UDex], udg_UDex)
@@ -4334,7 +4869,7 @@ index 87021d4..954f15f 100644
          //  
          // Use a doubly-linked list to store all active indexes
          //  
-@@ -17591,6 +17588,10 @@ function InitializeUnitIndexer takes nothing returns nothing
+@@ -17591,6 +17583,10 @@ function InitializeUnitIndexer takes nothing returns nothing
          local integer i= 0
          local region re= CreateRegion()
          local rect r= GetWorldBounds()
@@ -4345,7 +4880,7 @@ index 87021d4..954f15f 100644
      set udg_UnitIndexerEnabled=true
          call RegionAddRect(re, r)
          call TriggerRegisterEnterRegion(CreateTrigger(), re, Filter(function IndexNewUnit))
-@@ -19456,11 +19457,11 @@ set udg_hero_turnrate[33]=0.6
+@@ -19456,11 +19452,11 @@ set udg_hero_turnrate[33]=0.6
  
  //Firelord
  set udg_hero_category[34]=10
@@ -4359,7 +4894,7 @@ index 87021d4..954f15f 100644
  set udg_hero_INT_inc[34]=1.7
  set udg_hero_move_base[34]=320
  set udg_hero_turnrate[34]=0.7
-@@ -19865,9 +19866,9 @@ set udg_hero_turnrate[70]=0.6
+@@ -19865,9 +19861,9 @@ set udg_hero_turnrate[70]=0.6
  set udg_hero_category[71]=18
  set udg_hero_STR_base[71]=19
  set udg_hero_STR_inc[71]=1.8
@@ -4371,7 +4906,7 @@ index 87021d4..954f15f 100644
  set udg_hero_INT_inc[71]=1.7
  set udg_hero_move_base[71]=320
  set udg_hero_turnrate[71]=0.6
-@@ -21120,6 +21121,20 @@ function SpellKeysInit takes framehandle ui returns nothing
+@@ -21120,6 +21116,20 @@ function SpellKeysInit takes framehandle ui returns nothing
      set input = null
  endfunction
  
@@ -4392,7 +4927,7 @@ index 87021d4..954f15f 100644
  function zoom__CreateSlider takes nothing returns nothing
      local framehandle gameUI= BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI, 0)
      local framehandle minimap=BlzGetOriginFrame(ORIGIN_FRAME_MINIMAP, 0)
-@@ -21162,6 +21177,7 @@ function zoom__CreateSlider takes nothing returns nothing
+@@ -21162,6 +21172,7 @@ function zoom__CreateSlider takes nothing returns nothing
      call TriggerAddAction(sliderTrigger, function zoom__handleSegment)
      if FF_CFG_UI_HOTKEYS_PANEL then
          call SpellKeysInit(gameUI)
@@ -4400,7 +4935,7 @@ index 87021d4..954f15f 100644
      endif
      call BlzTriggerRegisterFrameEvent(lockTrigger, zoom__lockButton, FRAMEEVENT_CONTROL_CLICK)
      call TriggerAddAction(lockTrigger, function zoom__handleLockButton)
-@@ -21418,10 +21434,14 @@ endfunction
+@@ -21418,10 +21429,14 @@ endfunction
  
  function FFVote_ShowProColo takes integer pn returns nothing
      call DialogClear(FFVoteDlg[pn])
@@ -4419,7 +4954,7 @@ index 87021d4..954f15f 100644
      call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
  endfunction
  
-@@ -21442,8 +21462,10 @@ function FFVote_Finish takes nothing returns nothing
+@@ -21442,8 +21457,10 @@ function FFVote_Finish takes nothing returns nothing
      local integer sdVotes=0
      local integer apVotes=0
      local integer arVotes=0
@@ -4432,7 +4967,7 @@ index 87021d4..954f15f 100644
      if kind == 0 then
          return
      endif
-@@ -21486,7 +21508,7 @@ function FFVote_Finish takes nothing returns nothing
+@@ -21486,7 +21503,7 @@ function FFVote_Finish takes nothing returns nothing
          else
              set FFR4NoPool=noPoolVotes > poolVotes
          endif
@@ -4441,7 +4976,7 @@ index 87021d4..954f15f 100644
          set udg_game_mode_display[1]=" Pub Mode"
          if FFR4NoPool then
              set udg_wmd[10]="|cff00ffffNo Pool:|r |cff00ff00On|r"
-@@ -21507,24 +21529,39 @@ function FFVote_Finish takes nothing returns nothing
+@@ -21507,24 +21524,39 @@ function FFVote_Finish takes nothing returns nothing
          call ConditionalTriggerExecute(gg_trg_Start_game)
          call OD_ApplyBonusTavernGate()
      elseif kind == 2 then
@@ -4492,7 +5027,7 @@ index 87021d4..954f15f 100644
          call EnableTrigger(gg_trg_Start_SD)
          call ConditionalTriggerExecute(gg_trg_Start_SD)
          call ConditionalTriggerExecute(gg_trg_Start_game)
-@@ -21589,10 +21626,20 @@ function FFVote_OnClick takes nothing returns nothing
+@@ -21589,10 +21621,20 @@ function FFVote_OnClick takes nothing returns nothing
          endif
      elseif FFVoteKind == 2 then
          if FFVoteStep[pn] == 1 then
@@ -4516,7 +5051,7 @@ index 87021d4..954f15f 100644
              else
                  set p=null
                  set b=null
-@@ -21658,7 +21705,7 @@ function FFVote_Start takes integer kind returns nothing
+@@ -21658,7 +21700,7 @@ function FFVote_Start takes integer kind returns nothing
          set FFVoteStep[i]=0
          set FFVotePoolChoice[i]=0
          set FFVoteHeroChoice[i]=0
@@ -4525,7 +5060,7 @@ index 87021d4..954f15f 100644
          if FFMode_IsActiveHuman(ConvertedPlayer(i)) then
              set FFVoteStep[i]=1
              if kind == 1 or kind == 3 then
-@@ -21700,7 +21747,7 @@ function FFMode_ShowCustomMenu takes nothing returns nothing
+@@ -21700,7 +21742,7 @@ function FFMode_ShowCustomMenu takes nothing returns nothing
      local integer pn=GetConvertedPlayerId(p)
      call DialogClear(udg_dlg_mode[pn])
      call DialogSetMessage(udg_dlg_mode[pn],"Choose Custom Game (10 seconds)")
@@ -4534,7 +5069,7 @@ index 87021d4..954f15f 100644
      set udg_dlg_btn_mode_02[pn]=null
      if FF_CFG_MODES_4K then
          set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn],"4k Mode",0)
-@@ -21868,8 +21915,8 @@ function Trig_MODE_GUI_show_Actions takes nothing returns nothing
+@@ -21868,8 +21910,8 @@ function Trig_MODE_GUI_show_Actions takes nothing returns nothing
      call DialogClear(udg_dlg_mode[pn])
      call DialogSetMessage(udg_dlg_mode[pn], "Choose Game Type (10 seconds)")
      set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn], "Public", 0)
@@ -4545,7 +5080,7 @@ index 87021d4..954f15f 100644
      set udg_dlg_btn_mode_04[pn]=null
      call DialogDisplay(p, udg_dlg_mode[pn], true)
      call FFMode_BeginCountdown(1)
-@@ -21978,7 +22025,7 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
+@@ -21978,7 +22020,7 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
      set udg_mode_overdrive=false
      set udg_mode_promode=false
      if FFR4Pro then
@@ -4554,7 +5089,7 @@ index 87021d4..954f15f 100644
      else
          set udg_game_mode_display[1]=" Pub Mode"
          if FFR4NoPool then
-@@ -21992,11 +22039,7 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
+@@ -21992,11 +22034,7 @@ function Trig_MODE_set_pub_game_default_Actions takes nothing returns nothing
      //   
      // ENABLE DEFAULT PUB MODES & COLOSSAL
      set udg_colossal_on=true
@@ -4567,7 +5102,7 @@ index 87021d4..954f15f 100644
      //   
      call EnableTrigger(gg_trg_Start_SD)
      call ConditionalTriggerExecute(gg_trg_Start_SD)
-@@ -22065,7 +22108,7 @@ function Trig_MODE_set_inhouse_Actions takes nothing returns nothing
+@@ -22065,7 +22103,7 @@ function Trig_MODE_set_inhouse_Actions takes nothing returns nothing
      set udg_mode_pub=false
      set udg_mode_overdrive=false
      set udg_mode_koth=true
@@ -4576,7 +5111,7 @@ index 87021d4..954f15f 100644
      set udg_game_mode_display[2]=" Host"
      call EnableTrigger(gg_trg_MODE_new)
      // Hero selection now uses the host dialog.
-@@ -22335,13 +22378,13 @@ function Trig_MODE_set_bounties_Actions takes nothing returns nothing
+@@ -22335,13 +22373,13 @@ function Trig_MODE_set_bounties_Actions takes nothing returns nothing
  set udg_unit_bounty_base[0]=25
  set udg_unit_bounty_base[1]=55
  set udg_unit_bounty_base[2]=102
@@ -4592,7 +5127,7 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_base[10]=49
  set udg_unit_bounty_base[11]=63
  set udg_unit_bounty_base[12]=125
-@@ -22349,13 +22392,13 @@ set udg_unit_bounty_base[13]=42
+@@ -22349,13 +22387,13 @@ set udg_unit_bounty_base[13]=42
  set udg_unit_bounty_base[14]=49
  set udg_unit_bounty_base[15]=53
  set udg_unit_bounty_base[16]=39
@@ -4609,7 +5144,7 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_base[24]=58
  set udg_unit_bounty_base[25]=105
  
-@@ -22765,6 +22808,157 @@ function InitTrig_Vote_Timer_Expires takes nothing returns nothing
+@@ -22765,6 +22803,157 @@ function InitTrig_Vote_Timer_Expires takes nothing returns nothing
      call TriggerAddAction(gg_trg_Vote_Timer_Expires, function Trig_Vote_Timer_Expires_Actions)
  endfunction
  
@@ -4767,7 +5302,7 @@ index 87021d4..954f15f 100644
  function Trig_KOTH_Setup_Func012C takes nothing returns boolean
      if ( not ( udg_mode_overdrive == true ) ) then
          return false
-@@ -22805,6 +22999,9 @@ function Trig_KOTH_Setup_Actions takes nothing returns nothing
+@@ -22805,6 +22994,9 @@ function Trig_KOTH_Setup_Actions takes nothing returns nothing
      set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
      call CreateNUnitsAtLoc(1, 'koth', udg_KOTH_Player, udg_centermap, bj_UNIT_FACING)
      set udg_KOTH_Hill=GetLastCreatedUnit()
@@ -4777,7 +5312,7 @@ index 87021d4..954f15f 100644
      call SetUnitVertexColorBJ(udg_KOTH_Hill, 100, 100, 100, 100.00)
      //                                                                                                     
      // Create the starting text:
-@@ -22818,6 +23015,7 @@ function Trig_KOTH_Setup_Actions takes nothing returns nothing
+@@ -22818,6 +23010,7 @@ function Trig_KOTH_Setup_Actions takes nothing returns nothing
      // Starts timers for each level of the hill
      call StartTimerBJ(udg_KOTH_Second_Hill_Timer, false, 900.00)
      call StartTimerBJ(udg_KOTH_Third_Hill_Timer, false, 1800.00)
@@ -4785,7 +5320,7 @@ index 87021d4..954f15f 100644
  endfunction
  
  function InitTrig_KOTH_Setup takes nothing returns nothing
-@@ -22827,32 +23025,6 @@ function InitTrig_KOTH_Setup takes nothing returns nothing
+@@ -22827,32 +23020,6 @@ function InitTrig_KOTH_Setup takes nothing returns nothing
      call TriggerAddAction(gg_trg_KOTH_Setup, function Trig_KOTH_Setup_Actions)
  endfunction
  
@@ -4818,7 +5353,7 @@ index 87021d4..954f15f 100644
  function Trig_KOTH_Income_Func024Func002C takes nothing returns boolean
      if ( not ( udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number] >= udg_KOTH_Gold_Reset_Amount ) ) then
          return false
-@@ -22875,28 +23047,20 @@ function Trig_KOTH_Income_Func024C takes nothing returns boolean
+@@ -22875,28 +23042,20 @@ function Trig_KOTH_Income_Func024C takes nothing returns boolean
  endfunction
  
  function Trig_KOTH_Income_Actions takes nothing returns nothing
@@ -4860,7 +5395,7 @@ index 87021d4..954f15f 100644
      call TriggerExecute(gg_trg_KOTH_Update_Board_Gold)
      call TriggerExecute(gg_trg_KOTH_Update_Text)
      //                                                                                                     
-@@ -22970,6 +23134,9 @@ function Trig_KOTH_Hill_Dies_Actions takes nothing returns nothing
+@@ -22970,6 +23129,9 @@ function Trig_KOTH_Hill_Dies_Actions takes nothing returns nothing
      // Let's make sure that the hill goes back to Neutral if we can't find the Player that killed it:
      if ( Trig_KOTH_Hill_Dies_Func002C() ) then
          call TriggerExecute(gg_trg_KOTH_Set_Neutral_Hill)
@@ -4870,7 +5405,7 @@ index 87021d4..954f15f 100644
      else
          // An actual Player killed the Hill - Let's give them control:
          set udg_KOTH_Player=GetOwningPlayer(GetKillingUnitBJ())
-@@ -22979,10 +23146,14 @@ function Trig_KOTH_Hill_Dies_Actions takes nothing returns nothing
+@@ -22979,10 +23141,14 @@ function Trig_KOTH_Hill_Dies_Actions takes nothing returns nothing
              set DPS_Caps[slot] = DPS_Caps[slot] + 1
          endif
          set udg_KOTH_Team=udg_team[udg_KOTH_Team_Number]
@@ -4887,7 +5422,7 @@ index 87021d4..954f15f 100644
          call PingMinimapLocForForceEx(GetPlayersAll(), udg_centermap, 1, bj_MINIMAPPINGSTYLE_SIMPLE, 100, 0.00, 0.00)
      endif
      //                                                                                                     
-@@ -23060,6 +23231,14 @@ function Trig_KOTH_Reset_Hill_Func017C takes nothing returns boolean
+@@ -23060,6 +23226,14 @@ function Trig_KOTH_Reset_Hill_Func017C takes nothing returns boolean
  endfunction
  
  function Trig_KOTH_Reset_Hill_Actions takes nothing returns nothing
@@ -4902,7 +5437,7 @@ index 87021d4..954f15f 100644
      // If the hill is still alive then remove it:
      if ( Trig_KOTH_Reset_Hill_Func002C() ) then
          call RemoveUnit(udg_KOTH_Hill)
-@@ -23067,11 +23246,13 @@ function Trig_KOTH_Reset_Hill_Actions takes nothing returns nothing
+@@ -23067,11 +23241,13 @@ function Trig_KOTH_Reset_Hill_Actions takes nothing returns nothing
      endif
      //                                                                                                     
      // Recreate the hill:
@@ -4918,7 +5453,7 @@ index 87021d4..954f15f 100644
      call SetUnitVertexColorBJ(udg_KOTH_Hill, 100, 100, 100, 100.00)
      call DestroyEffectBJ(udg_KOTH_Invul)
      //                                                                                                     
-@@ -23192,46 +23373,10 @@ function Trig_KOTH_Update_Text_Func006C takes nothing returns boolean
+@@ -23192,46 +23368,10 @@ function Trig_KOTH_Update_Text_Func006C takes nothing returns boolean
  endfunction
  
  function Trig_KOTH_Update_Text_Actions takes nothing returns nothing
@@ -4969,7 +5504,7 @@ index 87021d4..954f15f 100644
      endif
      if ( Trig_KOTH_Update_Text_Func006C() ) then
          set udg_KOTH_Text=( ( udg_KOTH_Text + "|n|cff00ff00Owner|r: " ) + "|cff808080Neutral|r" )
-@@ -23291,7 +23436,7 @@ function Trig_KOTH_Second_Hill_Actions takes nothing returns nothing
+@@ -23291,7 +23431,7 @@ function Trig_KOTH_Second_Hill_Actions takes nothing returns nothing
      else
      endif
      //                                                                                                     
@@ -4978,7 +5513,7 @@ index 87021d4..954f15f 100644
      //                                                                                                     
      // Reset the hill (creates a new second hill using the new gold values):
      set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
-@@ -23314,7 +23459,7 @@ endfunction
+@@ -23314,7 +23454,7 @@ endfunction
  function Trig_KOTH_Third_Hill_Actions takes nothing returns nothing
      // THIS TIMER IS STARTED IN: Game mode/King Of The Hill/KOTH Setup
      //                                                                                                     
@@ -4987,7 +5522,7 @@ index 87021d4..954f15f 100644
      set udg_KOTH_Level=4
      set udg_KOTH_HP=1300
      set udg_KOTH_Gold_Starting_Total=99999
-@@ -23328,9 +23473,9 @@ function Trig_KOTH_Third_Hill_Actions takes nothing returns nothing
+@@ -23328,9 +23468,9 @@ function Trig_KOTH_Third_Hill_Actions takes nothing returns nothing
      else
      endif
      //                                                                                                     
@@ -4999,7 +5534,7 @@ index 87021d4..954f15f 100644
      set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
      call TriggerExecute(gg_trg_KOTH_Reset_Hill)
  endfunction
-@@ -23351,7 +23496,7 @@ endfunction
+@@ -23351,7 +23491,7 @@ endfunction
  function Trig_KOTH_Fourth_Hill_Actions takes nothing returns nothing
      // THIS TIMER IS STARTED IN: Game mode/King Of The Hill/KOTH Setup
      //                                                                                                     
@@ -5008,7 +5543,7 @@ index 87021d4..954f15f 100644
      set udg_KOTH_Level=5
      set udg_KOTH_HP=1750
      set udg_KOTH_Gold_Starting_Total=99999
-@@ -23365,9 +23510,9 @@ function Trig_KOTH_Fourth_Hill_Actions takes nothing returns nothing
+@@ -23365,9 +23505,9 @@ function Trig_KOTH_Fourth_Hill_Actions takes nothing returns nothing
      else
      endif
      //                                                                                                     
@@ -5020,7 +5555,7 @@ index 87021d4..954f15f 100644
      set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
      call TriggerExecute(gg_trg_KOTH_Reset_Hill)
  endfunction
-@@ -23614,711 +23759,13 @@ endfunction
+@@ -23614,711 +23754,13 @@ endfunction
  
  // The dialog startup removes h01G/h03Y selectors. Neutral taverns still need
  // a nearby owned unit, so supply inert buyers without restoring the old menu.
@@ -5734,7 +6269,7 @@ index 87021d4..954f15f 100644
      call ExecuteFunc("Tavern_Start")
      call EnableTrigger(gg_trg_Update_Game_Time)
      if ( Trig_Start_game_Func001C() ) then
-@@ -24424,7 +23871,10 @@ function Trig_Start_game_Actions takes nothing returns nothing
+@@ -24424,7 +23866,10 @@ function Trig_Start_game_Actions takes nothing returns nothing
          else
              set udg_t_trading=I2R(FF_CFG_POOLING_PUB_VOTED_OPEN_S)
          endif
@@ -5746,7 +6281,7 @@ index 87021d4..954f15f 100644
              call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
              call CreateTimerDialogBJ(udg_timer_trading, "Pooling unlock")
              set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
-@@ -24484,7 +23934,9 @@ function Trig_Start_game_Actions takes nothing returns nothing
+@@ -24484,7 +23929,9 @@ function Trig_Start_game_Actions takes nothing returns nothing
      else
          call ForForce(GetPlayersAll(), function Trig_Start_game_Func035Func001A)
      endif
@@ -5757,7 +6292,7 @@ index 87021d4..954f15f 100644
          set udg_startgold=4000
      endif
      call ForForce(udg_all_players, function Trig_Start_game_Func036A)
-@@ -24841,11 +24293,11 @@ endfunction
+@@ -24841,11 +24288,11 @@ endfunction
  // Whether a random draw may give team `team` hero `id`: a hero the team may pick, and outside Single Draft's pools
  // one nobody has yet.
  function HeroPick_Drawable takes integer team, integer id returns boolean
@@ -5771,7 +6306,7 @@ index 87021d4..954f15f 100644
      local integer i = 1
      local integer count = 0
      local integer pick = 0
-@@ -24853,7 +24305,7 @@ function HeroPick_Draw takes integer team returns integer
+@@ -24853,7 +24300,7 @@ function HeroPick_Draw takes integer team returns integer
      loop
          exitwhen i > HeroPick_CandidateCount(team)
          set id = HeroPick_Candidate(team, i)
@@ -5780,7 +6315,7 @@ index 87021d4..954f15f 100644
              set count = count + 1
              if GetRandomInt(1, count) == 1 then
                  set pick = id
-@@ -24864,6 +24316,22 @@ function HeroPick_Draw takes integer team returns integer
+@@ -24864,6 +24311,22 @@ function HeroPick_Draw takes integer team returns integer
      return pick
  endfunction
  
@@ -5803,7 +6338,7 @@ index 87021d4..954f15f 100644
  // Whether a random draw has anything left to give team `team`.
  function HeroPick_CanDraw takes integer team returns boolean
      local integer i = 1
-@@ -25440,9 +24908,6 @@ function Tavern_StockAllPick takes nothing returns nothing
+@@ -25440,9 +24903,6 @@ function Tavern_StockAllPick takes nothing returns nothing
          endif
          set i = i + 1
      endloop
@@ -5813,7 +6348,7 @@ index 87021d4..954f15f 100644
  endfunction
  
  // Restocks every tavern that stands, from the pools and the rules as they are now.
-@@ -26698,10 +26163,10 @@ function Trig_Multiboard_Update_Actions takes nothing returns nothing
+@@ -26698,10 +26158,10 @@ function Trig_Multiboard_Update_Actions takes nothing returns nothing
              if ( Trig_Multiboard_Update_Func005Func007Func002C() ) then
                  set udg_TeamNumber=GetPlayerTeam(ConvertedPlayer(udg_pn_die))
                  if ( Trig_Multiboard_Update_Func005Func007Func002Func003C() ) then
@@ -5826,7 +6361,7 @@ index 87021d4..954f15f 100644
                      else
                      endif
                  endif
-@@ -26760,10 +26225,10 @@ function Trig_Multiboard_Update_Actions takes nothing returns nothing
+@@ -26760,10 +26220,10 @@ function Trig_Multiboard_Update_Actions takes nothing returns nothing
              if ( Trig_Multiboard_Update_Func005Func009Func002C() ) then
                  set udg_TeamNumber=GetPlayerTeam(ConvertedPlayer(udg_pn_die))
                  if ( Trig_Multiboard_Update_Func005Func009Func002Func003C() ) then
@@ -5839,7 +6374,7 @@ index 87021d4..954f15f 100644
                      else
                      endif
                  endif
-@@ -26844,525 +26309,7 @@ function InitTrig_Update_Game_Time takes nothing returns nothing
+@@ -26844,525 +26304,7 @@ function InitTrig_Update_Game_Time takes nothing returns nothing
      call TriggerAddAction(gg_trg_Update_Game_Time, function Trig_Update_Game_Time_Actions)
  endfunction
  
@@ -6366,7 +6901,7 @@ index 87021d4..954f15f 100644
  
  function Trig_MASS_timer_Func004C takes nothing returns boolean
      if ( not ( udg_mode_inhouse == true ) ) then
-@@ -27680,7 +26627,6 @@ function InitTrig_Mass_START takes nothing returns nothing
+@@ -27680,7 +26622,6 @@ function InitTrig_Mass_START takes nothing returns nothing
  endfunction
  
  function Trig_Mass_END_Actions takes nothing returns nothing
@@ -6374,7 +6909,7 @@ index 87021d4..954f15f 100644
      call TimerDialogDisplayBJ(false, udg_timer_window_mass)
      call EnableTrigger(gg_trg_move_unit_hero_showroom)
      set udg_mass_active=false
-@@ -28304,11 +27250,7 @@ function Trig_MH_shop_click_Actions takes nothing returns nothing
+@@ -28304,11 +27245,7 @@ function Trig_MH_shop_click_Actions takes nothing returns nothing
          call DisplayTextToForce(udg_all_players, ( ( "oopsie daisy, looks like " + GetPlayerName(GetTriggerPlayer()) ) + " is using a maphack!" ))
          call SetPlayerName(GetTriggerPlayer(), ( GetPlayerName(GetTriggerPlayer()) + "  [MAPHACKER]" ))
          set udg_maphack[GetConvertedPlayerId(GetTriggerPlayer())]=true
@@ -6387,7 +6922,7 @@ index 87021d4..954f15f 100644
      endif
      set udg_MH_player_clicks[GetConvertedPlayerId(GetTriggerPlayer())]=( udg_MH_player_clicks[GetConvertedPlayerId(GetTriggerPlayer())] + 1 )
  endfunction
-@@ -28913,6 +27855,9 @@ function Trig_stop_TK_Func002C takes nothing returns boolean
+@@ -28913,6 +27850,9 @@ function Trig_stop_TK_Func002C takes nothing returns boolean
      if ( not ( GetOwningPlayer(GetAttackedUnitBJ()) == Player(PLAYER_NEUTRAL_PASSIVE) ) ) then
          return false
      endif
@@ -6397,7 +6932,7 @@ index 87021d4..954f15f 100644
      return true
  endfunction
  
-@@ -29232,24 +28177,24 @@ function Trig_Bounty_Timer_1_Actions takes nothing returns nothing
+@@ -29232,24 +28172,24 @@ function Trig_Bounty_Timer_1_Actions takes nothing returns nothing
      call DisplayTextToForce(GetPlayersAll(), "TRIGSTR_3460")
      set udg_unit_bounty_base[0]=30
      set udg_unit_bounty_base[1]=55
@@ -6427,7 +6962,16 @@ index 87021d4..954f15f 100644
      set udg_unit_bounty_base[24]=58
      call DestroyTrigger(GetTriggeringTrigger())
  endfunction
-@@ -29912,203 +28857,7 @@ function Trig_colossal_spawn_Func028C takes nothing returns boolean
+@@ -29671,7 +28611,7 @@ set udg_colossal_unit_level[31]=7
+ set udg_colossal_unit_type[32]='n04J'
+ set udg_colossal_unit_hp_base[32]=1200
+ set udg_colossal_unit_mp_base[32]=0
+-set udg_unit_armor_type[32]=2
++set udg_colossal_unit_armor_type[32]=2
+ set udg_colossal_unit_armor[32]=4
+ set udg_colossal_unit_dmg_base[32]=50
+ set udg_colossal_unit_bounty_base[32]=35
+@@ -29912,203 +28852,7 @@ function Trig_colossal_spawn_Func028C takes nothing returns boolean
      return udg_colossal_max_wave <= 0 or udg_colossal_wave < udg_colossal_max_wave
  endfunction
  
@@ -6631,7 +7175,7 @@ index 87021d4..954f15f 100644
      call DestroyTimerDialogBJ(udg_timer_window_colossal)
      // SPAWN MID
      // Colossal
-@@ -30138,8 +28887,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
+@@ -30138,8 +28882,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
      call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
      call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
      call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[udg_colossal_unit_id[udg_X_colo]])
@@ -6640,7 +7184,7 @@ index 87021d4..954f15f 100644
      call RemoveLocation(udg_temp_point)
      // SPAWN BASES
      set udg_colossal_aggro_range=250.00
-@@ -30171,8 +28918,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
+@@ -30171,8 +28913,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
                          call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
                          call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
                          call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[udg_colossal_unit_id[udg_X_colo]])
@@ -6649,7 +7193,7 @@ index 87021d4..954f15f 100644
                          set udg_X=udg_X + 1
                      endloop
                  else
-@@ -30202,8 +28947,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
+@@ -30202,8 +28942,6 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
                          call BlzSetUnitArmor(udg_spawned_colo, udg_colossal_unit_armor[udg_colossal_unit_id[udg_X_colo]])
                          call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
                          call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
@@ -6658,7 +7202,7 @@ index 87021d4..954f15f 100644
                          set udg_X=udg_X + 1
                      endloop
                  else
-@@ -31363,15 +30106,23 @@ function Trig_repick_command_Func002Func006Func002Func001C takes nothing returns
+@@ -31363,15 +30101,23 @@ function Trig_repick_command_Func002Func006Func002Func001C takes nothing returns
  endfunction
  
  function Trig_repick_command_Func002Func006Func002A takes nothing returns nothing
@@ -6684,7 +7228,7 @@ index 87021d4..954f15f 100644
          endif
      else
          call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1692")
-@@ -31402,15 +30153,23 @@ function Trig_repick_command_Func002Func006Func003Func001C takes nothing returns
+@@ -31402,15 +30148,23 @@ function Trig_repick_command_Func002Func006Func003Func001C takes nothing returns
  endfunction
  
  function Trig_repick_command_Func002Func006Func003A takes nothing returns nothing
@@ -6710,224 +7254,7 @@ index 87021d4..954f15f 100644
          endif
      else
          call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1693")
-@@ -35990,6 +34749,216 @@ function Trig_Akama_Shadow_Clone_Cast_Actions takes nothing returns nothing
-     call EnableTrigger(gg_trg_Akama_Shadow_Clone_Mimic_Stop)
- endfunction
- 
-+function AKV_EndTimer takes timer t returns nothing
-+    call FlushChildHashtable(AKV_Data, GetHandleId(t))
-+    call PauseTimer(t)
-+    call DestroyTimer(t)
-+endfunction
-+
-+function AKV_FogEnd takes nothing returns nothing
-+    local timer t=GetExpiredTimer()
-+    local integer key=GetHandleId(t)
-+    local fogmodifier fog=LoadFogModifierHandle(AKV_Data,key,0)
-+    local unit eye=LoadUnitHandle(AKV_Data,key,1)
-+    call FogModifierStop(fog)
-+    call DestroyFogModifier(fog)
-+    call RemoveUnit(eye)
-+    call AKV_EndTimer(t)
-+    set eye=null
-+    set fog=null
-+    set t=null
-+endfunction
-+
-+function AKV_Landed takes nothing returns nothing
-+    local timer t=GetExpiredTimer()
-+    local integer key=GetHandleId(t)
-+    local unit h=LoadUnitHandle(AKV_Data,key,2)
-+    local player p
-+    local real x
-+    local real y
-+    local fogmodifier fog
-+    local unit eye
-+    if GetUnitTypeId(h)!=0 then
-+        set p=GetOwningPlayer(h)
-+        set x=GetUnitX(h)
-+        set y=GetUnitY(h)
-+        set fog=CreateFogModifierRadius(p,FOG_OF_WAR_VISIBLE,x,y,562.5,true,false)
-+        set eye=CreateUnit(p,'hkRv',x,y,0.)
-+        call FogModifierStart(fog)
-+        call SaveFogModifierHandle(AKV_Data,key,0,fog)
-+        call SaveUnitHandle(AKV_Data,key,1,eye)
-+        call TimerStart(t,2.,false,function AKV_FogEnd)
-+    else
-+        call AKV_EndTimer(t)
-+    endif
-+    set p=null
-+    set fog=null
-+    set eye=null
-+    set h=null
-+    set t=null
-+endfunction
-+
-+function AKV_Pulse takes integer key, unit h, unit source, integer frame returns nothing
-+    local real x=GetUnitX(h)
-+    local real y=GetUnitY(h)
-+    local real z=BlzGetUnitZ(h)
-+    local real r=LoadReal(AKV_Data,key,4)
-+    local integer i=0
-+    local real a
-+    local effect fx
-+    call SetUnitX(source,x)
-+    call SetUnitY(source,y)
-+    call IssuePointOrder(source,"silence",x,y)
-+    loop
-+        exitwhen i==4
-+        set a=I2R(i)*1.57079633 + I2R(frame)*0.105
-+        set fx=LoadEffectHandle(AKV_Data,key,10+i)
-+        call BlzSetSpecialEffectPosition(fx,x+r*Cos(a),y+r*Sin(a),z+35.+12.*Sin(a*2.))
-+        set i=i+1
-+    endloop
-+    set fx=null
-+endfunction
-+
-+function AKV_Tick takes nothing returns nothing
-+    local timer t=GetExpiredTimer()
-+    local integer key=GetHandleId(t)
-+    local unit h=LoadUnitHandle(AKV_Data,key,0)
-+    local unit source=LoadUnitHandle(AKV_Data,key,1)
-+    local integer frame=LoadInteger(AKV_Data,key,2)+1
-+    local integer i=0
-+    if frame>=75 or GetUnitTypeId(h)==0 or IsUnitType(h,UNIT_TYPE_DEAD) then
-+        loop
-+            exitwhen i==4
-+            call DestroyEffect(LoadEffectHandle(AKV_Data,key,10+i))
-+            set i=i+1
-+        endloop
-+        call RemoveUnit(source)
-+        call AKV_EndTimer(t)
-+    else
-+        call SaveInteger(AKV_Data,key,2,frame)
-+        call AKV_Pulse(key,h,source,frame)
-+    endif
-+    set h=null
-+    set source=null
-+    set t=null
-+endfunction
-+
-+function AKV_Cast takes nothing returns nothing
-+    local unit h=GetTriggerUnit()
-+    local integer id=GetSpellAbilityId()
-+    local timer t
-+    local integer key
-+    local integer rank
-+    local unit source
-+    local integer i=0
-+    local effect fx
-+    if GetUnitTypeId(h)=='E00Z' and not IsUnitIllusion(h) then
-+        if id=='ASHS' or id=='ABLI' then
-+            set t=CreateTimer()
-+            call SaveUnitHandle(AKV_Data,GetHandleId(t),2,h)
-+            call TimerStart(t,0.,false,function AKV_Landed)
-+        elseif id=='AkSv' then
-+            set rank=GetUnitAbilityLevel(h,id)
-+            set t=CreateTimer()
-+            set key=GetHandleId(t)
-+            set source=CreateUnit(GetOwningPlayer(h),'h01K',GetUnitX(h),GetUnitY(h),0.)
-+            call UnitAddAbility(source,'AkSi')
-+            call SetUnitAbilityLevel(source,'AkSi',rank)
-+            call SaveUnitHandle(AKV_Data,key,0,h)
-+            call SaveUnitHandle(AKV_Data,key,1,source)
-+            call SaveReal(AKV_Data,key,4,0.78*(400.+100.*rank))
-+            loop
-+                exitwhen i==4
-+                set fx=AddSpecialEffect("Abilities\\Weapons\\AvengerMissile\\AvengerMissile.mdl",GetUnitX(h),GetUnitY(h))
-+                call BlzSetSpecialEffectColor(fx,40,35,48)
-+                call BlzSetSpecialEffectAlpha(fx,25)
-+                call BlzSetSpecialEffectScale(fx,0.6)
-+                call SaveEffectHandle(AKV_Data,key,10+i,fx)
-+                set i=i+1
-+            endloop
-+            call AKV_Pulse(key,h,source,0)
-+            call TimerStart(t,0.20,true,function AKV_Tick)
-+        endif
-+    endif
-+    set fx=null
-+    set source=null
-+    set t=null
-+    set h=null
-+endfunction
-+
-+function AKV_Init takes nothing returns nothing
-+    local trigger t=CreateTrigger()
-+    set AKV_Data=InitHashtable()
-+    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SPELL_EFFECT)
-+    call TriggerAddAction(t,function AKV_Cast)
-+    set t=null
-+endfunction
-+
-+function AkamaDrainClear takes unit caster returns nothing
-+    local integer i = GetUnitUserData(caster)
-+    if AkamaDrainWatch[i] != null then
-+        call DestroyTrigger(AkamaDrainWatch[i])
-+        set AkamaDrainWatch[i] = null
-+        set AkamaDrainHero[i] = null
-+        set AkamaDrainTick[i] = false
-+    endif
-+endfunction
-+
-+function AkamaDrainDamage takes nothing returns nothing
-+    local unit caster = GetEventDamageSource()
-+    local integer i = GetUnitUserData(caster)
-+    local unit target = GetTriggerUnit()
-+    local unit hero = AkamaDrainHero[i]
-+    local real amount = GetEventDamage()
-+    local real hp
-+    // Two channels can watch the same target. Only its own caster may claim this hit.
-+    if GetTriggeringTrigger() == AkamaDrainWatch[i] and not BlzGetEventIsAttack() and BlzGetEventDamageType() == DAMAGE_TYPE_MAGIC and BlzGetEventAttackType() == ATTACK_TYPE_NORMAL then
-+        if GetTriggerEventId() == EVENT_UNIT_DAMAGING then
-+            // Match the native ALDR pulse before resistance or shields change its size.
-+            set AkamaDrainTick[i] = RAbsBJ(amount - AkamaDrainPulse[i]) < 0.001 or RAbsBJ(amount - RMinBJ(AkamaDrainPulse[i], GetWidgetLife(target))) < 0.001
-+        elseif AkamaDrainTick[i] then
-+            set AkamaDrainTick[i] = false
-+            set hp = GetWidgetLife(hero)
-+            if amount > 0.0 and hp > 0.405 and hp < GetUnitState(hero, UNIT_STATE_MAX_LIFE) and IsUnitEnemy(target, GetOwningPlayer(caster)) then
-+                // Native Life Drain handles the base healing. Add the bonus once.
-+                call SetWidgetLife(hero, RMinBJ(GetUnitState(hero, UNIT_STATE_MAX_LIFE), hp + 0.20 * RMinBJ(amount, GetWidgetLife(target))))
-+            endif
-+        endif
-+    endif
-+    set caster = null
-+    set hero = null
-+    set target = null
-+endfunction
-+
-+function AkamaDrainCast takes nothing returns nothing
-+    local unit caster = GetTriggerUnit()
-+    local integer i = GetUnitUserData(caster)
-+    local unit target = GetSpellTargetUnit()
-+    if GetSpellAbilityId() == 'ALDR' and i > 0 then
-+        call AkamaDrainClear(caster)
-+        if GetTriggerEventId() == EVENT_PLAYER_UNIT_SPELL_EFFECT and target != null and IsUnitEnemy(target, GetOwningPlayer(caster)) then
-+            if GetUnitTypeId(caster) == 'E00Z' then
-+                set AkamaDrainHero[i] = caster
-+                set AkamaDrainPulse[i] = BlzGetAbilityRealLevelField(BlzGetUnitAbility(caster, 'ALDR'), ABILITY_RLF_HIT_POINTS_DRAINED, GetUnitAbilityLevel(caster, 'ALDR') - 1)
-+                set AkamaDrainWatch[i] = CreateTrigger()
-+                call TriggerRegisterUnitEvent(AkamaDrainWatch[i], target, EVENT_UNIT_DAMAGING)
-+                call TriggerRegisterUnitEvent(AkamaDrainWatch[i], target, EVENT_UNIT_DAMAGED)
-+                call TriggerAddAction(AkamaDrainWatch[i], function AkamaDrainDamage)
-+            endif
-+        endif
-+    endif
-+    set target = null
-+    set caster = null
-+endfunction
-+
-+function InitAkamaDrain takes nothing returns nothing
-+    local trigger t = CreateTrigger()
-+    call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-+    call TriggerRegisterAnyUnitEventBJ(t, EVENT_PLAYER_UNIT_SPELL_ENDCAST)
-+    call TriggerAddAction(t, function AkamaDrainCast)
-+    set t = null
-+endfunction
-+
- function InitTrig_Akama_Shadow_Clone_Cast takes nothing returns nothing
-     set gg_trg_Akama_Shadow_Clone_Cast=CreateTrigger()
-     call TriggerRegisterAnyUnitEventBJ(gg_trg_Akama_Shadow_Clone_Cast, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-@@ -39257,6 +38226,22 @@ function Trig_SovietSniper_Decoy_Bomb_Create_Bomb_Func024C takes nothing returns
+@@ -39257,6 +38011,22 @@ function Trig_SovietSniper_Decoy_Bomb_Create_Bomb_Func024C takes nothing returns
      return true
  endfunction
  
@@ -6950,7 +7277,7 @@ index 87021d4..954f15f 100644
  function Trig_SovietSniper_Decoy_Bomb_Create_Bomb_Actions takes nothing returns nothing
      set udg_SovietSniper=udg_UDexUnits[udg_MissileData]
      //                                                                                                          
-@@ -39326,6 +38311,7 @@ function Trig_SovietSniper_Decoy_Bomb_Create_Bomb_Actions takes nothing returns
+@@ -39326,6 +38096,7 @@ function Trig_SovietSniper_Decoy_Bomb_Create_Bomb_Actions takes nothing returns
      //                                                                                                          
      call GroupAddUnitSimple(udg_SovietSniper_Unit[0], udg_SovietSniper_DB_Bomb_Group)
      call EnableTrigger(gg_trg_SovietSniper_Decoy_Bomb_Loop)
@@ -6958,7 +7285,18 @@ index 87021d4..954f15f 100644
  endfunction
  
  function InitTrig_SovietSniper_Decoy_Bomb_Create_Bomb takes nothing returns nothing
-@@ -43359,11 +42345,7 @@ function Trig_HERO_Blademaster_Illusions_Actions takes nothing returns nothing
+@@ -42127,8 +40898,8 @@ endfunction
+ function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Actions takes nothing returns nothing
+     local unit u=GetTriggerUnit()
+     call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_hero_bounty_base[GetHeroLevel(u)])
+-    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 8)
+-    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 3)
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
+     set u=null
+ endfunction
+ 
+@@ -43359,11 +42130,7 @@ function Trig_HERO_Blademaster_Illusions_Actions takes nothing returns nothing
          set udg_temp_level=GetUnitLevel(udg_herO[GetConvertedPlayerId(GetOwningPlayer(GetDyingUnit()))])
          set udg_abilitylevel=GetUnitAbilityLevelSwapped('A041', udg_herO[GetConvertedPlayerId(GetOwningPlayer(GetDyingUnit()))])
          set udg_temp_int=( 15 + ( 1 * udg_temp_level ) )
@@ -6971,7 +7309,7 @@ index 87021d4..954f15f 100644
      else
          call DoNothing()
      endif
-@@ -49142,58 +48124,17 @@ function Trig_BASE_collect_gold_Conditions takes nothing returns boolean
+@@ -49142,58 +47909,17 @@ function Trig_BASE_collect_gold_Conditions takes nothing returns boolean
      return true
  endfunction
  
@@ -7038,7 +7376,7 @@ index 87021d4..954f15f 100644
  endfunction
  
  function InitTrig_BASE_collect_gold takes nothing returns nothing
-@@ -49210,83 +48151,14 @@ function Trig_BASE_destroy_Conditions takes nothing returns boolean
+@@ -49210,83 +47936,14 @@ function Trig_BASE_destroy_Conditions takes nothing returns boolean
      return true
  endfunction
  
@@ -7128,7 +7466,16 @@ index 87021d4..954f15f 100644
      call RemoveUnit(GetTriggerUnit())
  endfunction
  
-@@ -50779,7 +49651,7 @@ set udg_unit_att_base[3]=35
+@@ -50724,6 +49381,8 @@ function Trig_set_variables_Func001C takes nothing returns boolean
+ endfunction
+ 
+ function Trig_set_spawn_variables_Actions takes nothing returns nothing
++local integer slot=0
++local integer primary
+ 
+ // Footmen
+ set udg_spawn_unit[0]='h060'
+@@ -50779,7 +49438,7 @@ set udg_unit_att_base[3]=35
  set udg_unit_att_num_dice[3]=1
  set udg_unit_att_dice_sides[3]=4
  set udg_unit_att_CD[3]=1.2
@@ -7137,13 +7484,14 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_num_dice[3]=1
  set udg_unit_bounty_dice_sides[3]=3
  set udg_unit_range[3]=655
-@@ -50863,17 +49735,17 @@ set udg_unit_level[8]=6
+@@ -50863,17 +49522,17 @@ set udg_unit_level[8]=6
  
  // Banshee
  set udg_spawn_unit[9]='uban'
 -set udg_unit_HP[9]=530
+-set udg_unit_armor_type[9]=7
 +set udg_unit_HP[9]=540
- set udg_unit_armor_type[9]=7
++set udg_unit_armor_type[9]=1
  set udg_unit_armor[9]=1
 -set udg_unit_att_base[9]=34
 +set udg_unit_att_base[9]=35
@@ -7159,7 +7507,7 @@ index 87021d4..954f15f 100644
  set udg_unit_level[9]=2
  
  // Warlock
-@@ -50974,7 +49846,7 @@ set udg_unit_armor[16]=0
+@@ -50974,7 +49633,7 @@ set udg_unit_armor[16]=0
  set udg_unit_att_base[16]=41
  set udg_unit_att_num_dice[16]=1
  set udg_unit_att_dice_sides[16]=3
@@ -7168,7 +7516,7 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_base[16]=39
  set udg_unit_bounty_num_dice[16]=1
  set udg_unit_bounty_dice_sides[16]=3
-@@ -50990,7 +49862,7 @@ set udg_unit_att_base[17]=36
+@@ -50990,7 +49649,7 @@ set udg_unit_att_base[17]=36
  set udg_unit_att_num_dice[17]=1
  set udg_unit_att_dice_sides[17]=3
  set udg_unit_att_CD[17]=1.1
@@ -7177,14 +7525,15 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_num_dice[17]=1
  set udg_unit_bounty_dice_sides[17]=3
  set udg_unit_range[17]=640
-@@ -50998,13 +49870,13 @@ set udg_unit_level[17]=2
+@@ -50998,13 +49657,13 @@ set udg_unit_level[17]=2
  
  // Milita
  set udg_spawn_unit[18]='hmil'
 -set udg_unit_HP[18]=900
-+set udg_unit_HP[18]=950
- set udg_unit_armor_type[18]=2
+-set udg_unit_armor_type[18]=2
 -set udg_unit_armor[18]=0
++set udg_unit_HP[18]=950
++set udg_unit_armor_type[18]=1
 +set udg_unit_armor[18]=3
  set udg_unit_att_base[18]=34
  set udg_unit_att_num_dice[18]=1
@@ -7194,13 +7543,14 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_base[18]=40
  set udg_unit_bounty_num_dice[18]=1
  set udg_unit_bounty_dice_sides[18]=2
-@@ -51028,17 +49900,17 @@ set udg_unit_level[19]=3
+@@ -51028,17 +49687,17 @@ set udg_unit_level[19]=3
  
  // Wraith
  set udg_spawn_unit[20]='ngh2'
 -set udg_unit_HP[20]=660
+-set udg_unit_armor_type[20]=7
 +set udg_unit_HP[20]=680
- set udg_unit_armor_type[20]=7
++set udg_unit_armor_type[20]=1
  set udg_unit_armor[20]=0
 -set udg_unit_att_base[20]=43
 +set udg_unit_att_base[20]=44
@@ -7215,7 +7565,7 @@ index 87021d4..954f15f 100644
  set udg_unit_level[20]=3
  
  // Riflemen
-@@ -51050,7 +49922,7 @@ set udg_unit_att_base[21]=23
+@@ -51050,7 +49709,7 @@ set udg_unit_att_base[21]=23
  set udg_unit_att_num_dice[21]=3
  set udg_unit_att_dice_sides[21]=3
  set udg_unit_att_CD[21]=1.2
@@ -7224,7 +7574,7 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_num_dice[21]=1
  set udg_unit_bounty_dice_sides[21]=3
  set udg_unit_range[21]=590
-@@ -51080,7 +49952,7 @@ set udg_unit_att_base[23]=24
+@@ -51080,7 +49739,7 @@ set udg_unit_att_base[23]=24
  set udg_unit_att_num_dice[23]=2
  set udg_unit_att_dice_sides[23]=3
  set udg_unit_att_CD[23]=1.10
@@ -7233,7 +7583,7 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_num_dice[23]=1
  set udg_unit_bounty_dice_sides[23]=3
  set udg_unit_range[23]=600
-@@ -51126,7 +49998,7 @@ set udg_unit_att_base[26]=23
+@@ -51126,7 +49785,7 @@ set udg_unit_att_base[26]=23
  set udg_unit_att_num_dice[26]=3
  set udg_unit_att_dice_sides[26]=3
  set udg_unit_att_CD[26]=1.2
@@ -7242,7 +7592,7 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_num_dice[26]=1
  set udg_unit_bounty_dice_sides[26]=3
  set udg_unit_range[26]=590
-@@ -51141,7 +50013,7 @@ set udg_unit_att_base[27]=24
+@@ -51141,7 +49800,7 @@ set udg_unit_att_base[27]=24
  set udg_unit_att_num_dice[27]=2
  set udg_unit_att_dice_sides[27]=3
  set udg_unit_att_CD[27]=1.10
@@ -7251,7 +7601,7 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_num_dice[27]=1
  set udg_unit_bounty_dice_sides[27]=3
  set udg_unit_range[27]=600
-@@ -51201,7 +50073,7 @@ set udg_unit_att_base[31]=35
+@@ -51201,7 +49860,7 @@ set udg_unit_att_base[31]=35
  set udg_unit_att_num_dice[31]=1
  set udg_unit_att_dice_sides[31]=4
  set udg_unit_att_CD[31]=1.2
@@ -7260,13 +7610,14 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_num_dice[31]=1
  set udg_unit_bounty_dice_sides[31]=3
  set udg_unit_range[31]=655
-@@ -51314,17 +50186,17 @@ set udg_unit_level[38]=6
+@@ -51314,17 +49973,17 @@ set udg_unit_level[38]=6
  
  // [39] Banshee (from 9)
  set udg_spawn_unit[39]='uban'
 -set udg_unit_HP[39]=530
+-set udg_unit_armor_type[39]=7
 +set udg_unit_HP[39]=540
- set udg_unit_armor_type[39]=7
++set udg_unit_armor_type[39]=1
  set udg_unit_armor[39]=1
 -set udg_unit_att_base[39]=34
 +set udg_unit_att_base[39]=35
@@ -7282,7 +7633,7 @@ index 87021d4..954f15f 100644
  set udg_unit_level[39]=2
  
  // [40] Warlock (from 10)
-@@ -51396,7 +50268,7 @@ set udg_unit_att_base[44]=36
+@@ -51396,7 +50055,7 @@ set udg_unit_att_base[44]=36
  set udg_unit_att_num_dice[44]=1
  set udg_unit_att_dice_sides[44]=3
  set udg_unit_att_CD[44]=1.1
@@ -7291,13 +7642,14 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_num_dice[44]=1
  set udg_unit_bounty_dice_sides[44]=3
  set udg_unit_range[44]=640
-@@ -51434,28 +50306,28 @@ set udg_unit_level[46]=3
+@@ -51434,28 +50093,28 @@ set udg_unit_level[46]=3
  
  // [47] Wraith (from 20)
  set udg_spawn_unit[47]='ngh2'
 -set udg_unit_HP[47]=660
+-set udg_unit_armor_type[47]=7
 +set udg_unit_HP[47]=680
- set udg_unit_armor_type[47]=7
++set udg_unit_armor_type[47]=1
  set udg_unit_armor[47]=0
 -set udg_unit_att_base[47]=43
 +set udg_unit_att_base[47]=44
@@ -7314,9 +7666,10 @@ index 87021d4..954f15f 100644
  // [48] Militia (from 18)
  set udg_spawn_unit[48]='hmil'
 -set udg_unit_HP[48]=900
-+set udg_unit_HP[48]=950
- set udg_unit_armor_type[48]=2
+-set udg_unit_armor_type[48]=2
 -set udg_unit_armor[48]=0
++set udg_unit_HP[48]=950
++set udg_unit_armor_type[48]=1
 +set udg_unit_armor[48]=3
  set udg_unit_att_base[48]=34
  set udg_unit_att_num_dice[48]=1
@@ -7326,7 +7679,7 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_base[48]=40
  set udg_unit_bounty_num_dice[48]=1
  set udg_unit_bounty_dice_sides[48]=2
-@@ -51485,7 +50357,7 @@ set udg_unit_armor[50]=0
+@@ -51485,7 +50144,7 @@ set udg_unit_armor[50]=0
  set udg_unit_att_base[50]=41
  set udg_unit_att_num_dice[50]=1
  set udg_unit_att_dice_sides[50]=3
@@ -7335,7 +7688,26 @@ index 87021d4..954f15f 100644
  set udg_unit_bounty_base[50]=39
  set udg_unit_bounty_num_dice[50]=1
  set udg_unit_bounty_dice_sides[50]=3
-@@ -53934,22 +52806,26 @@ function Trig_Kill_units_of_inactive_player_Func001Func001C takes nothing return
+@@ -51493,6 +50152,18 @@ set udg_unit_range[50]=680
+ set udg_unit_level[50]=3
+ 
+ 
++// A switch changes the producing building. Use the original troop for
++// combat and upgrades, retaining the base's timer and RC3 bounty.
++loop
++    exitwhen slot > 50
++    set primary=0
++    loop
++        exitwhen primary == slot or udg_spawn_unit[primary] == udg_spawn_unit[slot]
++        set primary=primary+1
++    endloop
++    set ffgs_combat_slot[slot]=primary
++    set slot=slot+1
++endloop
+ call DestroyTrigger(GetTriggeringTrigger())
+ 
+ endfunction
+@@ -53934,22 +52605,26 @@ function Trig_Kill_units_of_inactive_player_Func001Func001C takes nothing return
  endfunction
  
  function Trig_Kill_units_of_inactive_player_Actions takes nothing returns nothing
@@ -7371,7 +7743,7 @@ index 87021d4..954f15f 100644
  endfunction
  
  function InitTrig_Kill_units_of_inactive_player takes nothing returns nothing
-@@ -53967,10 +52843,7 @@ function Trig_player_leaves_Func001C takes nothing returns boolean
+@@ -53967,10 +52642,7 @@ function Trig_player_leaves_Func001C takes nothing returns boolean
  endfunction
  
  function Trig_player_leaves_Func009Func003Func001C takes nothing returns boolean
@@ -7383,7 +7755,7 @@ index 87021d4..954f15f 100644
  endfunction
  
  function Trig_player_leaves_Func009Func003A takes nothing returns nothing
-@@ -54181,10 +53054,7 @@ function Trig_player_destroyed_Func004C takes nothing returns boolean
+@@ -54181,10 +52853,7 @@ function Trig_player_destroyed_Func004C takes nothing returns boolean
  endfunction
  
  function Trig_player_destroyed_Func013Func003Func001C takes nothing returns boolean
@@ -7395,7 +7767,7 @@ index 87021d4..954f15f 100644
  endfunction
  
  function Trig_player_destroyed_Func013Func003A takes nothing returns nothing
-@@ -54211,100 +53081,23 @@ function Trig_player_destroyed_Func013C takes nothing returns boolean
+@@ -54211,100 +52880,23 @@ function Trig_player_destroyed_Func013C takes nothing returns boolean
      return true
  endfunction
  
@@ -7510,7 +7882,7 @@ index 87021d4..954f15f 100644
      if ( Trig_player_destroyed_Func004C() ) then
          call RemoveUnit(udg_Pub_Defenders[( GetPlayerTeam(GetOwningPlayer(GetTriggerUnit())) + 1 )])
      else
-@@ -54329,57 +53122,18 @@ function Trig_player_destroyed_Actions takes nothing returns nothing
+@@ -54329,57 +52921,18 @@ function Trig_player_destroyed_Actions takes nothing returns nothing
      else
      endif
      //                                                                                                     
@@ -7579,22 +7951,7 @@ index 87021d4..954f15f 100644
  endfunction
  
  function InitTrig_player_destroyed takes nothing returns nothing
-@@ -55370,12 +54124,8 @@ function FF_Editor_InitTriggers takes nothing returns nothing
-     call InitTrig_Pounce_Loop()
-     call InitTrig_Staff_of_the_River()
-     call InitTrig_Staff_of_the_River_OnHit()
--    call InitTrig_Akama_Shadow_Clone_Cast()
--    call InitTrig_Akama_Shadow_Clone_Loop()
--    call InitTrig_Akama_Shadow_Clone_Mimic_Start()
--    call InitTrig_Akama_Shadow_Clone_Mimic_Stop()
--    call InitTrig_Akama_Shadow_Clone_Akama_Dies()
--    call InitTrig_Akama_Shadow_Clone_Destroy_Clone()
-+    call InitAkamaDrain()
-+    call AKV_Init()
-     call InitTrig_Akama_Learn_Blink()
-     call InitTrig_Akama_Blink_Start()
-     call InitTrig_Akama_Blink_Return()
-@@ -56934,17 +55684,7 @@ function FF_CompactHeroTooltips_Init takes nothing returns nothing
+@@ -56934,17 +55487,7 @@ function FF_CompactHeroTooltips_Init takes nothing returns nothing
      call BlzSetAbilityResearchExtendedTooltip('ATfg', "Requires hero level 16|n|nRoll for gold. Your current chance improves with time alive and enemy hero kills; death resets all luck.|n|nStake: 50 gold required|nWin: Gain 50 gold|nLoss: Lose 50 gold; split among opposing players with living non-illusion heroes|nIf no opponents qualify, lost gold is removed.|nWin chance: 50% base; up to +10 percentage points over 15 minutes alive; +2 points per hero kill (5 kills maximum)|nMaximum chance: 70%|n|nMana: 0   Cooldown: 60 sec", 5)
  endfunction
  
@@ -7612,6 +7969,16 @@ index 87021d4..954f15f 100644
      call ExecuteFunc("FF_Editor_InitStructs")
      call ExecuteFunc("MMD__init")
      call ExecuteFunc("TimerUtils___init")
+@@ -56959,9 +55502,6 @@ function InitTrig_FF_Runtime takes nothing returns nothing
+     endif
+     call TFP_Init()
+     call FF_CompactHeroTooltips_Init()
+-    call GD_Init()
+-    call GPS_Init()
+-    call GTW_Init()
+     call ExecuteFunc("MF_InitHeroPolicy")
+ endfunction
+ 
 diff --git a/projects/799x/src/war3map.wts b/projects/799x/src/war3map.wts
 index 1ffe8c6..7a78b94 100644
 --- a/projects/799x/src/war3map.wts
@@ -9211,6 +9578,29 @@ index eb5e601..230e103 100644
  --- allies, and PBI is inactive.
  function M.checkPoolAfter230()
      T.check("pooling-enabled: PBI is inactive", function()
+diff --git a/tests/simulation/scenarios/799x_alchemist_bounty.lua b/tests/simulation/scenarios/799x_alchemist_bounty.lua
+index c84cc79..6d29bc6 100644
+--- a/tests/simulation/scenarios/799x_alchemist_bounty.lua
++++ b/tests/simulation/scenarios/799x_alchemist_bounty.lua
+@@ -1,4 +1,4 @@
+--- Chemical Rage: killing that Alchemist pays the hero bounty of its level plus 8 dice of 3 gold.
++-- Chemical Rage: killing that Alchemist pays the hero bounty of its level without bonus dice.
+ local M = require("modes")
+ M.boot()
+ M.pick("pub")
+@@ -10,9 +10,9 @@ T.advance(2)
+ local alchemist = udg_herO[1]
+ T.cast(alchemist, "ANcr")
+ 
+-T.check("Chemical Rage adds the bonus dice to the Alchemist's bounty", function()
++T.check("Chemical Rage removes bonus dice from the Alchemist's bounty", function()
+     T.eq(BlzGetUnitIntegerField(alchemist, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE),
+         udg_hero_bounty_base[GetHeroLevel(alchemist)], "base gold")
+-    T.eq(BlzGetUnitIntegerField(alchemist, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE), 8, "dice")
+-    T.eq(BlzGetUnitIntegerField(alchemist, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE), 3, "sides")
++    T.eq(BlzGetUnitIntegerField(alchemist, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE), 0, "dice")
++    T.eq(BlzGetUnitIntegerField(alchemist, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE), 0, "sides")
+ end)
 diff --git a/tests/simulation/scenarios/799x_ar_repeat.lua b/tests/simulation/scenarios/799x_ar_repeat.lua
 new file mode 100644
 index 0000000..5f2653a
@@ -9425,47 +9815,134 @@ index 0000000..fbb6840
 +T.check("ordinary hero and troop damage never query an absent death state table", function()
 +    T.eq(reads, 0, "null state reads")
 +end)
-diff --git a/tests/simulation/scenarios/799x_drain.lua b/tests/simulation/scenarios/799x_drain.lua
+diff --git a/tests/simulation/scenarios/799x_fixed_deaths.lua b/tests/simulation/scenarios/799x_fixed_deaths.lua
 new file mode 100644
-index 0000000..be64666
+index 0000000..a60ea34
 --- /dev/null
-+++ b/tests/simulation/scenarios/799x_drain.lua
-@@ -0,0 +1,35 @@
-+T.lobby()
-+T.boot()
-+local a,b=T.unit(1,"E00Z"),T.unit(2,"E00Z")
-+local target=T.unit(4,"hfoo")
-+local i=GetUnitUserData(a)
-+local k=GetUnitUserData(b)
-+T.check("two different caster indices",function() T.ok(i>0 and k>0 and i~=k,"indexed") end)
-+local wa,wb=CreateTrigger(),CreateTrigger()
-+AkamaDrainHero[i],AkamaDrainHero[k]=a,b
-+AkamaDrainWatch[i],AkamaDrainWatch[k]=wa,wb
-+AkamaDrainPulse[i],AkamaDrainPulse[k]=10,10
-+local watcher,event,amount=wa,EVENT_UNIT_DAMAGING,10
-+GetTriggerUnit=function() return target end
-+GetEventDamageSource=function() return a end
-+GetTriggeringTrigger=function() return watcher end
-+GetEventDamage=function() return amount end
-+GetTriggerEventId=function() return event end
-+BlzGetEventIsAttack=function() return false end
-+BlzGetEventDamageType=function() return DAMAGE_TYPE_MAGIC end
-+BlzGetEventAttackType=function() return ATTACK_TYPE_NORMAL end
-+local hp={[a]=50,[b]=50,[target]=200}
-+GetWidgetLife=function(u) return hp[u] end
-+GetUnitState=function() return 100 end
-+SetWidgetLife=function(u,v) hp[u]=v end
-+local function hit(n)
-+ amount=n
-+ for _,e in ipairs({EVENT_UNIT_DAMAGING,EVENT_UNIT_DAMAGED}) do
-+  event=e
-+  for _,w in ipairs({wa,wb}) do watcher=w AkamaDrainDamage() end
++++ b/tests/simulation/scenarios/799x_fixed_deaths.lua
+@@ -0,0 +1,37 @@
++local M=require("modes")
++M.boot()
++M.startPro()
++T.advance(2)
++local a=T.unit(1,"H005",-4200,4200)
++local b=T.unit(2,"H008",-4200,4200)
++SetPlayerAlliance(Player(1),Player(0),ALLIANCE_PASSIVE,true)
++SetPlayerAlliance(Player(0),Player(1),ALLIANCE_PASSIVE,true)
++SetHeroXP=function(u,xp) u.xp=xp end
++local function kill(i)
++ local victim=T.unit(4,T.str(udg_spawn_unit[i]),-4200,4200)
++ FFGS_ComputeStats(i,4)
++ FFGS_ApplyUnit(victim,i,4)
++ T.kill(victim,a)
++ RemoveUnit(victim)
++end
++for _,v in ipairs({{3,32,26,15},{9,32,26,15},{21,35,29,15},{22,35,29,3},{23,35,29,15},{6,32,30,5},{10,32,30,5},{16,25,25,3}}) do
++ local i,w,t,pool=table.unpack(v)
++ T.check("kill events slot "..i,function()
++  a.level=5
++  b.level=5
++  b.x=5000
++  a.xp,b.xp=0,0
++  for k=1,w do kill(i) end
++  T.eq(a.xp,w*pool,"solo")
++  T.eq(b.xp,0,"out of range")
++  a.xp=0
++  b.x=-4200
++  for k=1,w do kill(i) end
++  T.eq(a.xp,w*math.floor(pool/2),"split 1")
++  T.eq(b.xp,a.xp,"split 2")
++  a.level,b.level=13,13
++  a.xp,b.xp=0,0
++  kill(i)
++  T.eq(a.xp+b.xp,0,"over-level")
++ end)
++end
+diff --git a/tests/simulation/scenarios/799x_fixed_payouts.lua b/tests/simulation/scenarios/799x_fixed_payouts.lua
+new file mode 100644
+index 0000000..f7f42ff
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_fixed_payouts.lua
+@@ -0,0 +1,79 @@
++local cases={
++  {0,32,32,19,1,2,30,1,6},
++  {1,32,30,55,1,4,55,2,0},
++  {2,32,32,95,2,6,95,2,0},
++  {3,32,26,38,1,3,40,2,15},
++  {4,32,30,57,1,5,58,2,0},
++  {5,32,32,108,2,6,108,2,0},
++  {6,32,30,42,1,3,45,2,5},
++  {7,32,30,53,1,5,55,2,0},
++  {8,32,32,95,2,6,95,2,0},
++  {9,32,26,38,1,3,40,2,15},
++  {10,32,30,42,1,3,46,2,5},
++  {11,32,30,55,1,6,57,2,0},
++  {12,32,32,95,2,6,95,2,0},
++  {13,32,26,40,1,3,42,2,0},
++  {14,25,25,42,1,3,45,3,5},
++  {15,25,25,42,1,3,46,3,5},
++  {16,25,25,39,1,3,42,3,3},
++  {17,25,25,37,1,3,38,2,15},
++  {18,25,25,40,1,2,40,2,0},
++  {19,25,25,42,1,3,46,3,5},
++  {20,25,25,39,1,3,42,3,3},
++  {21,35,29,39,1,3,40,2,15},
++  {22,35,29,40,1,3,42,3,3},
++  {23,35,29,38,1,3,40,2,15},
++  {24,35,32,56,1,4,58,4,0},
++  {25,35,34,95,2,6,95,6,0},
++  {26,35,29,39,1,3,39,2,15},
++  {27,35,29,38,1,3,38,2,15},
++  {28,35,29,40,1,3,40,3,3},
++  {29,35,32,56,1,4,56,4,0},
++  {30,35,34,95,2,6,95,6,0},
++  {31,32,26,38,1,3,38,2,15},
++  {32,32,30,57,1,5,57,2,0},
++  {33,32,32,105,2,6,105,2,0},
++  {34,32,30,55,1,4,55,2,0},
++  {35,32,32,95,2,6,95,2,0},
++  {36,32,26,40,1,3,40,2,0},
++  {37,32,30,53,1,5,53,2,0},
++  {38,32,32,95,2,6,95,2,0},
++  {39,32,26,38,1,3,38,2,15},
++  {40,32,30,42,1,3,42,2,5},
++  {41,32,30,55,1,6,55,2,0},
++  {42,32,32,95,2,6,95,2,0},
++  {43,32,30,42,1,3,42,2,5},
++  {44,25,25,37,1,3,37,2,15},
++  {45,25,25,42,1,3,42,3,5},
++  {46,25,25,42,1,3,42,3,5},
++  {47,25,25,39,1,3,39,3,3},
++  {48,25,25,40,1,2,40,2,0},
++  {49,25,25,42,1,3,42,3,5},
++  {50,25,25,39,1,3,39,3,3},
++}
++local M=require("modes")
++M.boot()
++M.startPro()
++T.advance(2)
++local function checkSlot(row,late)
++ local i,w,t,base,dice,sides,after,lvl,bonus=table.unpack(row)
++ if late then base=after end
++ local u=T.unit(1,udg_spawn_unit[i])
++ T.eq(ffgs_spawn_ticks[i],t,"scheduler interval")
++ FFGS_ComputeStats(i,1)
++ for k=1,70 do
++  FFGS_ApplyUnit(u,i,1)
++  T.eq(BlzGetUnitIntegerField(u,UNIT_IF_LEVEL),lvl,"fixed XP level")
++  T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_BASE),base,"original base")
++  T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE),dice,"original dice")
++  T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE),sides,"original sides")
++ end
++ RemoveUnit(u)
++end
++for _,late in ipairs({false,true}) do
++ if late then Trig_Bounty_Timer_1_Actions() end
++ for _,r in ipairs(cases) do
++  T.check((late and "late " or "opening ").."v10 per-kill rewards slot "..r[1],function() checkSlot(r,late) end)
 + end
 +end
-+hit(10)
-+T.check("own pulse heals once while another Akama watches",function() T.eq(hp[a],52,"caster") T.eq(hp[b],50,"other") end)
-+hit(17)
-+T.check("other damage grants no bonus",function() T.eq(hp[a],52,"unrelated hit") end)
++
 diff --git a/tests/simulation/scenarios/799x_fort_militia.lua b/tests/simulation/scenarios/799x_fort_militia.lua
 new file mode 100644
 index 0000000..f8b51df
@@ -9635,14 +10112,14 @@ index 0000000..eb3cfe1
 +end)
 diff --git a/tests/simulation/scenarios/799x_handoff_rage.lua b/tests/simulation/scenarios/799x_handoff_rage.lua
 new file mode 100644
-index 0000000..cdea64f
+index 0000000..c8fae04
 --- /dev/null
 +++ b/tests/simulation/scenarios/799x_handoff_rage.lua
 @@ -0,0 +1,18 @@
 +T.lobby({[1]={name="Alchemist"}})
 +T.boot()
 +T.advance(2)
-+T.check("Chemical Rage restores the W-RC6 level base plus eight three-sided dice",function()
++T.check("Chemical Rage restores the RC3 level base without bonus dice",function()
 +    local u = T.unit(1,"Nalc")
 +    UnitAddAbility(u,T.id("ANcr"))
 +    local original = GetTriggerUnit
@@ -9651,8 +10128,8 @@ index 0000000..cdea64f
 +        u.level = level
 +        Trig_HERO_Alchemist_Chemical_Rage_Bounty_Actions()
 +        T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_BASE),udg_hero_bounty_base[level],"level "..level)
-+        T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE),8,"dice")
-+        T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE),3,"sides")
++        T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE),0,"dice")
++        T.eq(BlzGetUnitIntegerField(u,UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE),0,"sides")
 +    end
 +    GetTriggerUnit = original
 +    T.ok(FFR9_AlchemistBeforeDamage == nil,"ordinary damage cannot reset the roll")
@@ -9926,6 +10403,29 @@ index 7a2e633..47d9e9c 100644
  T.flush()
 -M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = -1 })
 +M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 0, colossal = 10 })
+diff --git a/tests/simulation/scenarios/799x_part1_roster.lua b/tests/simulation/scenarios/799x_part1_roster.lua
+new file mode 100644
+index 0000000..dfa58f5
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_part1_roster.lua
+@@ -0,0 +1,17 @@
++local M=require("modes")
++M.boot()
++M.startPub(true,"AP")
++M.untilStarted(30)
++T.advance(2)
++T.check("Part 1 roster",function()
++ T.eq(HeroPick_RosterSize(),90,"RC3 roster")
++ T.ok(not HeroPick_InPlay(FourCC("H043")),"Guardian out")
++ T.ok(HeroPick_InPlay(FourCC("E00Z")),"Akama in")
++ T.ok(HeroPick_InPlay(FourCC("H04Y")),"Doctor in")
++end)
++T.check("Akama summons Shadow Clone",function()
++ local u=T.unit(1,"E00Z")
++ T.learn(u,"A00Q")
++ T.cast(u,"A00Q")
++ T.ok(#T.unitsOf(1,"hSHC")==1,"Shadow Clone created")
++end)
 diff --git a/tests/simulation/scenarios/799x_private_0.lua b/tests/simulation/scenarios/799x_private_0.lua
 new file mode 100644
 index 0000000..a427207
@@ -10220,6 +10720,83 @@ index 0000000..c0c075b
 +        RemoveUnit(u)
 +    end
 +end)
+diff --git a/tests/simulation/scenarios/799x_switch_combat.lua b/tests/simulation/scenarios/799x_switch_combat.lua
+new file mode 100644
+index 0000000..f318761
+--- /dev/null
++++ b/tests/simulation/scenarios/799x_switch_combat.lua
+@@ -0,0 +1,71 @@
++-- Exercise the real upgrade event and production callback for every race switch.
++local M=require("modes")
++M.boot()
++M.startPro()
++T.advance(10)
++T.pickHeroes()
++local base=udg_base[1]
++T.check("Naga armor does not overwrite switched Dryad",function()
++ T.eq(udg_colossal_unit_armor_type[32],2,"Naga Summoner")
++ T.eq(udg_unit_armor_type[32],1,"Dryad")
++end)
++local rec
++local original=FFGS_ApplyUnit
++local range=MF_SetAttackRange
++local cd=BlzSetUnitWeaponRealField
++local dmg=BlzSetUnitBaseDamage
++local dice=BlzSetUnitDiceNumber
++local armor=BlzSetUnitArmor
++local hp=BlzSetUnitMaxHP
++MF_SetAttackRange=function(u,r) if rec then rec.range=r end return range(u,r) end
++BlzSetUnitWeaponRealField=function(u,f,i,val)
++ if rec and f==UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN then rec.cd=val end
++ return cd(u,f,i,val)
++end
++BlzSetUnitBaseDamage=function(u,v,i) if rec then rec.damage=v end return dmg(u,v,i) end
++BlzSetUnitDiceNumber=function(u,v,i) if rec then rec.dice=v end return dice(u,v,i) end
++BlzSetUnitArmor=function(u,v) if rec then rec.armor=v end return armor(u,v) end
++BlzSetUnitMaxHP=function(u,v) if rec then rec.hp=v end return hp(u,v) end
++local capture
++FFGS_ApplyUnit=function(u,idx,pn)
++ if pn==1 then rec={id=GetUnitTypeId(u)} end
++ original(u,idx,pn)
++ if pn==1 then
++  rec.level=BlzGetUnitIntegerField(u,UNIT_IF_LEVEL)
++  rec.defense=BlzGetUnitIntegerField(u,UNIT_IF_DEFENSE_TYPE)
++  capture=rec
++  rec=nil
++  RemoveUnit(u)
++ end
++end
++local function produce(i)
++ T.upgrade(base,T.str(udg_base_type[i]))
++ T.eq(GetUnitTypeId(udg_base[1]),udg_base_type[i],"base")
++ T.ok(FFGS_PlayerEligible(i,1,1),"player eligible "..i)
++ capture=nil
++ FFGS_ProcessIndex(i)
++ assert(capture,"no spawn for "..i)
++ return capture
++end
++for _,level in ipairs({0,1,3}) do
++ for _,id in ipairs({"Rhme","Rhar","Rhan","Robs","R004"}) do
++  SetPlayerTechResearched(Player(0),FourCC(id),level)
++ end
++ for alt=26,50 do
++  local i=1
++  while i<=25 and udg_spawn_unit[i]~=udg_spawn_unit[alt] do i=i+1 end
++  T.check("switch "..alt.." vs "..i.." tech "..level,function()
++   T.ok(i<=25,"standard counterpart")
++   T.eq(ffgs_spawn_ticks[alt],ffgs_spawn_ticks[i],"interval")
++   T.eq(ffgs_spawn_unlock_phase[alt],ffgs_spawn_unlock_phase[i],"unlock phase")
++   local a=produce(i)
++   local b=produce(alt)
++   for _,field in ipairs({"id","range","hp","cd","damage","dice","armor","defense","level"}) do
++    T.ok(a[field]~=nil,field.." set")
++    T.eq(b[field],a[field],field)
++   end
++   if i==3 then T.eq(b.range,655+(level>0 and 100+55*(level-1) or 0),"Archer range upgrade") end
++   if i==9 or i==18 or i==20 then T.eq(b.defense,1,"medium armor") end
++  end)
++ end
++end
 diff --git a/tests/simulation/scenarios/799x_team_gold.lua b/tests/simulation/scenarios/799x_team_gold.lua
 new file mode 100644
 index 0000000..ad55e51
@@ -10280,35 +10857,80 @@ index 0000000..ad55e51
 +    T.eq(T.gold(1) - before, 9, "all nine to the remaining player")
 +    T.eq(TG_Hill(4, 9), 0, "no recipients")
 +end)
-diff --git a/tests/simulation/scenarios/799x_veil.lua b/tests/simulation/scenarios/799x_veil.lua
+diff --git a/tests/simulation/scenarios/799x_w_bounty.lua b/tests/simulation/scenarios/799x_w_bounty.lua
 new file mode 100644
-index 0000000..daf526b
+index 0000000..7e2b8b0
 --- /dev/null
-+++ b/tests/simulation/scenarios/799x_veil.lua
-@@ -0,0 +1,23 @@
-+T.lobby()
-+T.boot()
-+local h=T.unit(1,"E00Z",20,30)
-+UnitAddAbility(h,FourCC('AkSv'))
-+SetUnitAbilityLevel(h,FourCC('AkSv'),3)
-+local old=IssuePointOrder
-+local count,x,y,source=0
-+IssuePointOrder=function(u,order,a,b)
-+ if order=="silence" then count=count+1 x=a y=b source=u return true end
-+ return old(u,order,a,b)
++++ b/tests/simulation/scenarios/799x_w_bounty.lua
+@@ -0,0 +1,68 @@
++-- Literal 799W-RC6 tables. Source script SHA-256 b0fc17e90961e481825c05e53ca6724784ffebb354602f354b4827d66538e985.
++local base = {19,55,95,38,57,108,42,53,95,38,42,55,95,40,42,42,39,37,40,42,39,39,40,38,56,95,39,38,40,56,95,38,57,105,55,95,40,53,95,38,42,55,95,42,37,42,42,39,40,42,39}
++local dice = {1,1,2,1,1,2,1,1,2,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,2,1,1,2,1,2,1,1,2,1,1,1,2,1,1,1,1,1,1,1,1}
++local sides = {2,4,6,3,5,6,3,5,6,3,3,6,6,3,3,3,3,3,2,3,3,3,3,3,4,6,3,3,3,4,6,3,5,6,4,6,3,5,6,3,3,6,6,3,3,3,3,3,2,3,3}
++local mode = {25,55,102,34,63,125,51,54,105,38,49,63,125,42,49,53,39,23,39,51,39,41,44,38,58,105}
++local heroes = {100,120,140,150,160,185,200,220,240,250,260,275,295,300,310,400,450,500}
++local M = require("modes")
++M.boot()
++M.pick("pub")
++M.untilStarted(30)
++T.advance(2)
++T.pickHeroes()
++T.advance(2)
++
++T.check("all 51 W troop bounties retain their base, dice count and sides", function()
++    Trig_set_spawn_variables_Actions()
++    for i=0,50 do
++        T.eq(udg_unit_bounty_base[i],base[i+1],"base slot "..i)
++        T.eq(udg_unit_bounty_num_dice[i],dice[i+1],"dice slot "..i)
++        T.eq(udg_unit_bounty_dice_sides[i],sides[i+1],"sides slot "..i)
++    end
++end)
++T.check("all 26 W mode overrides preserve dice and leave the other slots alone", function()
++    Trig_set_spawn_variables_Actions()
++    Trig_MODE_set_bounties_Actions()
++    for i=0,50 do
++        T.eq(udg_unit_bounty_base[i],mode[i+1] or base[i+1],"mode slot "..i)
++        T.eq(udg_unit_bounty_num_dice[i],dice[i+1],"mode dice "..i)
++        T.eq(udg_unit_bounty_dice_sides[i],sides[i+1],"mode sides "..i)
++    end
++end)
++local baseField = UNIT_IF_GOLD_BOUNTY_AWARDED_BASE
++local diceField = UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE
++local sidesField = UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE
++local function checkHero(u,expected,label)
++    T.eq(BlzGetUnitIntegerField(u,baseField),expected,label.." base")
++    T.eq(BlzGetUnitIntegerField(u,diceField),0,label.." dice")
++    T.eq(BlzGetUnitIntegerField(u,sidesField),0,label.." sides")
 +end
-+T.cast(h,"AkSv")
-+T.check("Veil starts at Akama",function() T.eq(count,1,"pulse") T.eq(x,20,"x") T.eq(y,30,"y") end)
-+SetUnitX(h,310)
-+SetUnitY(h,240)
-+T.advance(0.25)
-+T.check("Veil follows caster",function() T.eq(count,2,"second pulse") T.eq(x,310,"x") T.eq(y,240,"y") end)
-+T.advance(15)
-+T.check("Veil stops at 15 seconds",function() T.eq(count,75,"pulses") T.ok(source.removed,"removed") end)
-+T.cast(h,"AkSv")
-+T.kill(h,T.unit(4,"hfoo"))
-+T.advance(0.3)
-+T.check("Veil stops on death",function() T.eq(count,76,"pulse stopped") T.ok(source.removed,"removed") end)
++local classes = {{"H005",1.00},{"H00U",0.50},{"N00O",1.25},{"H00T",1.50},{"E00V",1.10}}
++T.check("all 18 hero levels and four W hero-specific multipliers", function()
++    local old = GetTriggerUnit
++    for _,case in ipairs(classes) do
++        local u=T.unit(1,case[1])
++        GetTriggerUnit=function() return u end
++        for level,amount in ipairs(heroes) do
++            u.level=level
++            BlzSetUnitIntegerField(u,diceField,3)
++            BlzSetUnitIntegerField(u,sidesField,9)
++            T.eq(udg_hero_bounty_base[level],amount,"level "..level)
++            Trig_set_hero_bounty_Actions()
++            checkHero(u,math.floor(amount*case[2]),case[1].." level "..level)
++        end
++    end
++    GetTriggerUnit=old
++end)
++T.check("the delayed hero bounty refresh retains the same multipliers", function()
++    for pn=1,12 do
++        local case=classes[(pn-1)%#classes+1]
++        udg_herO[pn]=T.unit(pn,case[1])
++        udg_herO[pn].level=12
++    end
++    Trig_set_hero_bounty_update_Actions()
++    for pn=1,12 do
++        local case=classes[(pn-1)%#classes+1]
++        checkHero(udg_herO[pn],math.floor(heroes[12]*case[2]),case[1].." refresh")
++    end
++end)
 diff --git a/tests/simulation/scenarios/799x_w_xp.lua b/tests/simulation/scenarios/799x_w_xp.lua
 new file mode 100644
 index 0000000..58d0a18
