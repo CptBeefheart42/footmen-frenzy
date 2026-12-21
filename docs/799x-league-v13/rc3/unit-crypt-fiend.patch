@@ -1,0 +1,17 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -358,11 +358,11 @@
+ uabi string = "A00L,Abur,A0C0,A0BZ" @0  # Normal
+ ua1r int = 0                            # Attack 1 - Range
+ ua1g string = "air,debris,ground,item,structure,ward" # Attack 1 - Targets Allowed
+-umvs int = 330                          # Speed Base
++umvs int = 340                          # Speed Base
+ umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
+ udp1 unreal = 0.15                      # Attack 1 - Animation Damage Point
+ ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
+-ua1z int = 1000                         # Attack 1 - Projectile Speed
++ua1z int = 1100                         # Attack 1 - Projectile Speed
+ ucbs unreal = 0.1                       # Animation - Cast Backswing
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+ uhpr unreal = 2.5                       # Hit Points Regeneration Rate

@@ -1,0 +1,47 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -31935,7 +31935,7 @@
+ aran.5.0 unreal = 950                   # Cast Range
+ acdn.5.0 unreal = 10                    # Cooldown
+ amcs.5.0 int = 125                      # Mana Cost
+-Hbz2.3.2 unreal = 75                    # Damage
++Hbz2.3.2 unreal = 85
+ aare.2.0 unreal = 275                   # Area of Effect
+ aare.3.0 unreal = 300                   # Area of Effect
+ Hbz4.2.4 unreal = 0.1 @0                # Building Reduction
+@@ -31976,12 +31976,12 @@
+ aeff.1.0 string = "X005" @0             # Effects
+ aeff.2.0 string = "X005" @0             # Effects
+ aeff.3.0 string = "X005" @0             # Effects
+-Hbz2.2.2 unreal = 62 @0                 # Damage
++Hbz2.2.2 unreal = 75
+ aran.1.0 unreal = 850 @0                # Cast Range
+ aran.2.0 unreal = 900 @0                # Cast Range
+ Hbz3.1.3 int = 1 @0                     # Number of Shards
+ Hbz3.2.3 int = 1 @0                     # Number of Shards
+-Hbz2.1.2 unreal = 42 @0                 # Damage
++Hbz2.1.2 unreal = 50
+ Hbz1.2.1 int = 14 @0                    # Number of Waves
+ Hbz1.1.1 int = 12 @0                    # Number of Waves
+ aare.1.0 unreal = 250 @0                # Area of Effect
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -15444,12 +15444,12 @@
+ aub1.4.0 string = "TRIGSTR_14450"       # Tooltip - Normal - Extended
+ aub1.5.0 string = "TRIGSTR_14451"       # Tooltip - Normal - Extended
+ aub1.6.0 string = "TRIGSTR_14452"       # Tooltip - Normal - Extended
+-arut.0.0 string = "TRIGSTR_5293" @base  # Tooltip - Learn - Extended
++arut.0.0 string = "Channel a storm over the target area. Each wave deals 50/75/85 damage."
+ ahky.0.0 string = "TRIGSTR_13710" @base # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_11143" @base # Hotkey - Learn
+-aub1.1.0 string = "TRIGSTR_5432" @base  # Tooltip - Normal - Extended
+-aub1.2.0 string = "TRIGSTR_6636" @base  # Tooltip - Normal - Extended
+-aub1.3.0 string = "TRIGSTR_7714" @base  # Tooltip - Normal - Extended
++aub1.1.0 string = "Channel 12 waves within 250 of the target point. Each wave deals 50 damage. Wave interval 0.3s. The lingering effect deals 10 damage per second for 3s.|nMana 200  •  |cffffff00Cooldown (s)|r 220  •  |cffffff00Cast range|r 850"
++aub1.2.0 string = "Channel 14 waves within 275 of the target point. Each wave deals 75 damage. Wave interval 0.3s. The lingering effect deals 15 damage per second for 3s.|nMana 225  •  |cffffff00Cooldown (s)|r 220  •  |cffffff00Cast range|r 900"
++aub1.3.0 string = "Channel 16 waves within 300 of the target point. Each wave deals 85 damage. Wave interval 0.3s. The lingering effect deals 20 damage per second for 3s.|nMana 250  •  |cffffff00Cooldown (s)|r 220  •  |cffffff00Cast range|r 950"
+ ansf.0.0 string = "TRIGSTR_14971"       # Editor Suffix
+ abpx.0.0 int = 3                        # Button Position - Normal (X)
+ arpx.0.0 int = 3                        # Button Position - Research (X)

@@ -1,0 +1,151 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -2912,6 +2912,7 @@
+     boolean array FFP_f3Only
+     boolean array FFP_dialogFromF3
+     integer HeroPick_DrawNot = 0
++button array FFPrivateWaveButton
+ endglobals
+ 
+ 
+@@ -16631,10 +16632,14 @@
+ 
+ function FFVote_ShowProColo takes integer pn returns nothing
+     call DialogClear(FFVoteDlg[pn])
+-    call DialogSetMessage(FFVoteDlg[pn], "Colossal Waves? (10s, tie = 10)")
+-    set FFVoteBtnA[pn]=DialogAddButton(FFVoteDlg[pn], "10 Waves (Default)", 0)
+-    set FFVoteBtnB[pn]=DialogAddButton(FFVoteDlg[pn], "5 Waves", 0)
+-    set FFVoteBtnC[pn]=null
++    call DialogSetMessage(FFVoteDlg[pn], "Private: Colossal waves (10s, tie = 10)")
++    set FFPrivateWaveButton[pn*11+0]=DialogAddButton(FFVoteDlg[pn], "0 Waves (Off)", 0)
++    set FFPrivateWaveButton[pn*11+1]=DialogAddButton(FFVoteDlg[pn], "1 Wave", 0)
++    set FFPrivateWaveButton[pn*11+2]=DialogAddButton(FFVoteDlg[pn], "2 Waves", 0)
++    set FFPrivateWaveButton[pn*11+3]=DialogAddButton(FFVoteDlg[pn], "3 Waves", 0)
++    set FFPrivateWaveButton[pn*11+4]=DialogAddButton(FFVoteDlg[pn], "4 Waves", 0)
++    set FFPrivateWaveButton[pn*11+5]=DialogAddButton(FFVoteDlg[pn], "5 Waves", 0)
++    set FFPrivateWaveButton[pn*11+10]=DialogAddButton(FFVoteDlg[pn], "10 Waves (Default)", 0)
+     call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], true)
+ endfunction
+ 
+@@ -16646,8 +16651,10 @@
+     local integer sdVotes=0
+     local integer apVotes=0
+     local integer arVotes=0
+-    local integer votes5=0
+-    local integer votes10=0
++    local integer option=0
++    local integer count=0
++    local integer best=0
++    local integer winner=10
+     if kind == 0 then
+         return
+     endif
+@@ -16690,7 +16697,7 @@
+         else
+             set FFR4NoPool=noPoolVotes > poolVotes
+         endif
+-        set udg_colossal_max_wave=0
++        set udg_colossal_max_wave=10
+         set udg_game_mode_display[1]=" Pub Mode"
+         if FFR4NoPool then
+             set udg_wmd[10]="|cff00ffffNo Pool:|r |cff00ff00On|r"
+@@ -16709,30 +16716,43 @@
+             call ConditionalTriggerExecute(gg_trg_Start_SD)
+         endif
+         call ConditionalTriggerExecute(gg_trg_Start_game)
+-
+     elseif kind == 2 then
++        // A missing ballot is -1. A vote for zero disables Colossals.
+         loop
+-            exitwhen i > 12
+-            if FFVoteColoChoice[i] == 5 then
+-                set votes5=votes5 + 1
+-            elseif FFVoteColoChoice[i] == 10 then
+-                set votes10=votes10 + 1
++            exitwhen option > 10
++            set count=0
++            set i=1
++            loop
++                exitwhen i > 12
++                if FFVoteColoChoice[i] == option then
++                    set count=count+1
++                endif
++                set i=i+1
++            endloop
++            if count > best then
++                set best=count
++                set winner=option
++            elseif count == best then
++                set winner=10
+             endif
+-            set i=i + 1
++            set option=option+1
+         endloop
+         set FFR4Pro=true
+         set FFR4NoPool=false
+-        if votes5 > votes10 then
+-            set udg_colossal_max_wave=5
++        set udg_colossal_max_wave=winner
++        set udg_colossal_on=winner > 0
++        set udg_game_mode_display[1]=" Private Mode"
++        if winner == 0 then
++            set udg_wmd[2]="|cff00ffffColossals:|r |cffff0000Off|r"
++            call DisplayTextToForce(udg_all_players, "|cff32cd32Private Mode: Colossals off.|r")
++        elseif winner == 1 then
++            call DisplayTextToForce(udg_all_players, "|cff32cd32Private Mode: 1 Colossal wave.|r")
+         else
+-            set udg_colossal_max_wave=10
++            call DisplayTextToForce(udg_all_players, "|cff32cd32Private Mode: " + I2S(winner) + " Colossal waves.|r")
+         endif
+-        set udg_game_mode_display[1]=" Pro Mode"
+-        call DisplayTextToForce(udg_all_players, "|cff32cd32Pro Mode: " + I2S(udg_colossal_max_wave) + " colossal waves (" + I2S(votes5) + " for 5, " + I2S(votes10) + " for 10).|r")
+         call EnableTrigger(gg_trg_Start_SD)
+         call ConditionalTriggerExecute(gg_trg_Start_SD)
+         call ConditionalTriggerExecute(gg_trg_Start_game)
+-
+     endif
+ endfunction
+ 
+@@ -16793,10 +16813,20 @@
+         endif
+     elseif FFVoteKind == 2 then
+         if FFVoteStep[pn] == 1 then
+-            if b == FFVoteBtnA[pn] then
++            if b == FFPrivateWaveButton[pn*11+0] then
++                set FFVoteColoChoice[pn]=0
++            elseif b == FFPrivateWaveButton[pn*11+1] then
++                set FFVoteColoChoice[pn]=1
++            elseif b == FFPrivateWaveButton[pn*11+2] then
++                set FFVoteColoChoice[pn]=2
++            elseif b == FFPrivateWaveButton[pn*11+3] then
++                set FFVoteColoChoice[pn]=3
++            elseif b == FFPrivateWaveButton[pn*11+4] then
++                set FFVoteColoChoice[pn]=4
++            elseif b == FFPrivateWaveButton[pn*11+5] then
++                set FFVoteColoChoice[pn]=5
++            elseif b == FFPrivateWaveButton[pn*11+10] then
+                 set FFVoteColoChoice[pn]=10
+-            elseif b == FFVoteBtnB[pn] then
+-                set FFVoteColoChoice[pn]=5
+             else
+                 set p=null
+                 set b=null
+@@ -16862,7 +16892,7 @@
+         set FFVoteStep[i]=0
+         set FFVotePoolChoice[i]=0
+         set FFVoteHeroChoice[i]=0
+-        set FFVoteColoChoice[i]=0
++        set FFVoteColoChoice[i]=-1
+         if FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+             set FFVoteStep[i]=1
+             if kind == 1 or kind == 3 then
+@@ -25135,7 +25165,7 @@
+             call DoNothing()
+         endif
+         call StartTimerBJ(udg_timer_colossal, false, udg_t_colossal_reoccuring)
+-        call CreateTimerDialogBJ(udg_timer_colossal, ( "Colossal #" + ( I2S(udg_colossal_wave) + ( " / " + I2S(udg_colossal_max_wave) ) ) ))
++        call CreateTimerDialogBJ(udg_timer_colossal, FFColo_TimerTitle())
+         set udg_timer_window_colossal=GetLastCreatedTimerDialogBJ()
+         call TimerDialogDisplayBJ(true, udg_timer_window_colossal)
+     else

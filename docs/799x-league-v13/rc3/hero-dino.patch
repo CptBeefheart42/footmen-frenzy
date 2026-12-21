@@ -1,0 +1,86 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -35621,5 +35621,42 @@
+ [A0K8 : AIsr]
+ isr2.1.2 unreal = 0.5                   # Damage Reduction
+ 
++[Ad5f : ANfb]
++Htb1.1.1 unreal = 100                     # Damage
++Htb1.2.1 unreal = 150                     # Damage
++Htb1.3.1 unreal = 200                     # Damage
++Htb1.4.1 unreal = 250                     # Damage
++Htb1.5.1 unreal = 300                     # Damage
++Htb1.6.1 unreal = 550                     # Damage
++acdn.1.0 unreal = 9                       # Cooldown
++acdn.2.0 unreal = 9.5                     # Cooldown
++acdn.3.0 unreal = 10                      # Cooldown
++acdn.4.0 unreal = 10.5                    # Cooldown
++acdn.5.0 unreal = 11                      # Cooldown
++acdn.6.0 unreal = 11                      # Cooldown
++adur.1.0 unreal = 4                       # Duration - Normal
++adur.2.0 unreal = 5                       # Duration - Normal
++adur.3.0 unreal = 6                       # Duration - Normal
++adur.4.0 unreal = 7                       # Duration - Normal
++adur.5.0 unreal = 8                       # Duration - Normal
++adur.6.0 unreal = 15                      # Duration - Normal
++ahdu.2.0 unreal = 2.25                    # Duration - Hero
++ahdu.3.0 unreal = 2.5                     # Duration - Hero
++ahdu.4.0 unreal = 2.75                    # Duration - Hero
++ahdu.5.0 unreal = 3                       # Duration - Hero
++ahdu.6.0 unreal = 3.5                     # Duration - Hero
++alev.0.0 int = 6                          # Levels
++alsk.0.0 int = 3                          # Level Skip Requirement
++amcs.5.0 int = 75                         # Mana Cost
++amcs.6.0 int = 85                         # Mana Cost
++amsp.0.0 int = 1100                       # Missile Speed
++aran.1.0 unreal = 750                     # Cast Range
++aran.2.0 unreal = 775                     # Cast Range
++aran.3.0 unreal = 775                     # Cast Range
++aran.5.0 unreal = 825                     # Cast Range
++aran.6.0 unreal = 850                     # Cast Range
++atar.5.0 string = "air,ground,organic,enemy,neutral"  # Targets Allowed
++atar.6.0 string = "air,ground,organic,enemy,neutral"  # Targets Allowed
++
+ [A0KF : AItx]
+ Iatt.1.1 int = 150                      # Attack Bonus
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17167,5 +17167,24 @@
+ [A0K8 : AIsr]
+ ansf.0.0 string = "TRIGSTR_13488"       # Editor Suffix
+ 
++[Ad5f : ANfb]
++ahky.0.0 string = "Z"                     # Hotkey - Normal
++ansf.0.0 string = "(Pos 1 Q/Z)"           # Editor Suffix
++aret.0.0 string = "Learn Firebolt - [|cffffcc00Level %d|r]"  # Tooltip - Learn
++arhk.0.0 string = "Q"                     # Hotkey - Learn
++arut.0.0 string = "Hit one enemy for 125/175/225/285/350/600 damage. Stuns units for 4/5/6/7/8/15s and heroes for 2/2.25/2.5/2.75/3/3.5s.|nMana 75/75/75/75/75/85|nCooldown (s) 9/9.5/10/10.5/11/11|nCast range 750/775/775/800/825/850"  # Tooltip - Learn - Extended
++atp1.1.0 string = "Firebolt - [|cffffcc00Level 1|r]"  # Tooltip - Normal
++atp1.2.0 string = "Firebolt - [|cffffcc00Level 2|r]"  # Tooltip - Normal
++atp1.3.0 string = "Firebolt - [|cffffcc00Level 3|r]"  # Tooltip - Normal
++atp1.4.0 string = "Firebolt - [|cffffcc00Level 4|r]"  # Tooltip - Normal
++atp1.5.0 string = "Firebolt - [|cffffcc00Level 5|r]"  # Tooltip - Normal
++atp1.6.0 string = "Firebolt - [|cffffcc00Level 6|r]"  # Tooltip - Normal
++aub1.1.0 string = "Hit one enemy for 100 damage. Stuns units for 4s and heroes for 2s.|nMana 75  •  Cooldown (s) 9  •  Cast range 750"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Hit one enemy for 150 damage. Stuns units for 5s and heroes for 2.25s.|nMana 75  •  Cooldown (s) 9.5  •  Cast range 775"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Hit one enemy for 200 damage. Stuns units for 6s and heroes for 2.5s.|nMana 75  •  Cooldown (s) 10  •  Cast range 775"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Hit one enemy for 250 damage. Stuns units for 7s and heroes for 2.75s.|nMana 75  •  Cooldown (s) 10.5  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Hit one enemy for 300 damage. Stuns units for 8s and heroes for 3s.|nMana 75  •  Cooldown (s) 11  •  Cast range 825"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Hit one enemy for 550 damage. Stuns units for 15s and heroes for 3.5s.|nMana 85  •  Cooldown (s) 11  •  Cast range 850"  # Tooltip - Normal - Extended
++
+ [A0KF : AItx]
+ ansf.0.0 string = "TRIGSTR_13493"       # Editor Suffix
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -3223,7 +3223,7 @@
+ ubpy int = 1 @new                       # Button Position (Y)
+ 
+ [O00D : Othr]
+-uhab string = "A005,A0IB,ANfb,A00Y"
++uhab string = "A005,A0IB,Ad5f,A00Y"
+ upra string = "AGI"
+ uinp unreal = 2
+ uagp unreal = 2

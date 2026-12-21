@@ -1,0 +1,13 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -20232,9 +20232,6 @@
+         endif
+         set i = i + 1
+     endloop
+-    if FF_IsPublicGame() then
+-        call AddUnitToStock(udg_real_shop[Tavern_ALL_PICK_LAST], Tavern_RANDOM_HERO, 1, 1)
+-    endif
+ endfunction
+ 
+ function Tavern_RestockAll takes nothing returns nothing

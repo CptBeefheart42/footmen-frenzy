@@ -1,0 +1,23 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -987,8 +987,8 @@
+ ua1c unreal = 1.3                       # Attack 1 - Cooldown Time
+ ua1d int = 2                            # Attack 1 - Damage Number of Dice
+ ua1r int = 0                            # Attack 1 - Range
+-ua1t string = "pierce"                  # Attack 1 - Attack Type
+-udty string = "large"                   # Defense Type
++ua1t string = "magic"                   # Attack 1 - Attack Type
++udty string = "medium"                    # Defense Type
+ ulbs int = 170                          # Lumber Bounty Awarded - Sides per Die
+ uacq unreal = 645                       # Acquisition Range
+ ua1z int = 1950                         # Attack 1 - Projectile Speed
+@@ -997,6 +997,8 @@
+ umvs int = 335                          # Speed Base
+ ubba int = 36                           # Gold Bounty Awarded - Base
+ ubsi int = 2                            # Gold Bounty Awarded - Sides per Die
++uaen int = 1
++ua2g string = ""
+ 
+ [hdhw]
+ end = base

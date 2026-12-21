@@ -1,0 +1,14 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -15831,8 +15831,8 @@
+ Had1.2.1 unreal = 3.5                   # Armor Bonus
+ atar.5.0 string = "air,ground,friend,self,vuln,invu" # Targets Allowed
+ atar.6.0 string = "air,ground,friend,self,vuln,invu" # Targets Allowed
+-adur.5.0 unreal = 3                     # Duration - Normal
+-adur.6.0 unreal = 3                     # Duration - Normal
++adur.5.0 unreal = 4                     # Duration - Normal
++adur.6.0 unreal = 4                     # Duration - Normal
+ ahdu.5.0 unreal = 2                     # Duration - Hero
+ ahdu.6.0 unreal = 2                     # Duration - Hero
+ abuf.5.0 string = "BHad"                # Buffs

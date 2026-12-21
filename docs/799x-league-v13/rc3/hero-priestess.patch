@@ -1,0 +1,64 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -335,8 +335,8 @@
+ Hwe2.1.1 int = 2                        # Summoned Unit Count
+ Hwe2.2.1 int = 2                        # Summoned Unit Count
+ Hwe2.3.1 int = 3                        # Summoned Unit Count
+-acdn.5.0 unreal = 18 @0                 # Cooldown
+-acdn.6.0 unreal = 18 @0                 # Cooldown
++acdn.5.0 unreal = 20 @0                 # Cooldown
++acdn.6.0 unreal = 20 @0                 # Cooldown
+ aare.5.0 unreal = 200 @0                # Area of Effect
+ aare.6.0 unreal = 200 @0                # Area of Effect
+ abuf.5.0 string = "BEst" @0             # Buffs
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -3142,8 +3142,8 @@
+ ua1g string = "air,ground,item,structure,ward" # Attack 1 - Targets Allowed
+ ua1w string = "missile"                 # Attack 1 - Weapon Type
+ ua1t string = "pierce"                  # Attack 1 - Attack Type
+-udp1 unreal = 0.4                       # Attack 1 - Animation Damage Point
+-ubs1 unreal = 0.4                       # Attack 1 - Animation Backswing Point
++udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
++ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
+ ulev int = 2                            # Level
+ ucbs unreal = 0.2                       # Animation - Cast Backswing
+ ucpt unreal = 0.2                       # Animation - Cast Point
+@@ -3162,7 +3162,7 @@
+ ua1s int = 4                            # Attack 1 - Damage Sides per Die
+ uaen int = 1                            # Attacks Enabled
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+-ua1r int = 550                          # Attack 1 - Range
++ua1r int = 600                          # Attack 1 - Range
+ ua1z int = 1000                         # Attack 1 - Projectile Speed
+ urb1 unreal = 250                       # Attack 1 - Range Motion Buffer
+ ua1g string = "air,ground,item,structure,ward" # Attack 1 - Targets Allowed
+@@ -3189,7 +3189,7 @@
+ ua1s int = 4                            # Attack 1 - Damage Sides per Die
+ uaen int = 1                            # Attacks Enabled
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+-ua1r int = 650                          # Attack 1 - Range
++ua1r int = 700                          # Attack 1 - Range
+ ua1z int = 1100                         # Attack 1 - Projectile Speed
+ urb1 unreal = 250                       # Attack 1 - Range Motion Buffer
+ ua1g string = "air,ground,item,structure,ward" # Attack 1 - Targets Allowed
+@@ -8666,7 +8666,7 @@
+ ua1s int = 4                            # Attack 1 - Damage Sides per Die
+ uaen int = 1                            # Attacks Enabled
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+-ua1r int = 500                          # Attack 1 - Range
++ua1r int = 550                          # Attack 1 - Range
+ ua1z int = 1000                         # Attack 1 - Projectile Speed
+ urb1 unreal = 250                       # Attack 1 - Range Motion Buffer
+ ua1g string = "air,ground,item,structure,ward" # Attack 1 - Targets Allowed
+@@ -8692,7 +8692,7 @@
+ ua1s int = 4                            # Attack 1 - Damage Sides per Die
+ uaen int = 1                            # Attacks Enabled
+ ua1c unreal = 1.2                       # Attack 1 - Cooldown Time
+-ua1r int = 600                          # Attack 1 - Range
++ua1r int = 650                          # Attack 1 - Range
+ ua1z int = 1100                         # Attack 1 - Projectile Speed
+ urb1 unreal = 250                       # Attack 1 - Range Motion Buffer
+ ua1g string = "air,ground,item,structure,ward" # Attack 1 - Targets Allowed

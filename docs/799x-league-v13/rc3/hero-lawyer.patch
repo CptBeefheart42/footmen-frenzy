@@ -1,0 +1,33 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -4623,9 +4623,9 @@
+ [ANs2]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+ alev.0.0 int = 6 @base                  # Levels
+-Nsyu.6.0 string = "n030"                # Factory Unit ID
+-Nsyu.4.0 string = "n02F"                # Factory Unit ID
+-Nsyu.5.0 string = "n030"                # Factory Unit ID
++Nsyu.6.0 string = "n016"                # Factory Unit ID
++Nsyu.4.0 string = "n013"                # Factory Unit ID
++Nsyu.5.0 string = "n016"                # Factory Unit ID
+ Nsy2.1.2 string = "n02W"                # Spawn Unit ID
+ Nsy2.2.2 string = "n02W"                # Spawn Unit ID
+ Nsy1.1.1 unreal = 3.5                   # Spawn Interval
+@@ -4671,8 +4671,6 @@
+ abuf.6.0 string = "BNfy,BNcg"           # Buffs
+ Nsy4.5.4 unreal = 200                   # Spawn Unit Offset
+ Nsy4.6.4 unreal = 200                   # Spawn Unit Offset
+-Nsyu.2.0 string = "n031" @base          # Factory Unit ID
+-Nsyu.3.0 string = "n032" @base          # Factory Unit ID
+ Nsy5.2.5 unreal = 1250 @base            # Leash Range
+ Nsy3.1.3 unreal = 13 @base              # Spawn Unit Duration
+ adur.4.0 unreal = 45 @base              # Duration - Normal
+@@ -4681,6 +4679,7 @@
+ ahdu.3.0 unreal = 42 @base              # Duration - Hero
+ atar.5.0 string = "_"                   # Targets Allowed
+ atar.6.0 string = "_"                   # Targets Allowed
++Nsy1.3.1 unreal = 3                     # Spawn Interval
+ 
+ [Apo2]
+ end = base

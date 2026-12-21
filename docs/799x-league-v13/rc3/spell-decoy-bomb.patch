@@ -1,0 +1,97 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -22815,8 +22815,8 @@
+ aeff.2.0 string = ""                    # Effects
+ aeff.4.0 string = ""                    # Effects
+ aeff.3.0 string = ""                    # Effects
+-aeff.6.0 string = ""                    # Effects
+-aeff.5.0 string = ""                    # Effects
++aeff.6.0 string = "XNcs"                # Effects
++aeff.5.0 string = "XNcs"                # Effects
+ atar.2.0 string = "none"                # Targets Allowed
+ atar.1.0 string = "none"                # Targets Allowed
+ atar.3.0 string = "none"                # Targets Allowed
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -11168,10 +11168,10 @@
+ atp1.4.0 string = "TRIGSTR_12200"       # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_12201"       # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_12203"       # Tooltip - Normal
+-arut.0.0 string = "TRIGSTR_9427" @base  # Tooltip - Learn - Extended
+-aub1.1.0 string = "TRIGSTR_10021" @base # Tooltip - Normal - Extended
+-aub1.2.0 string = "TRIGSTR_10087"       # Tooltip - Normal - Extended
+-aub1.3.0 string = "TRIGSTR_10149"       # Tooltip - Normal - Extended
++arut.0.0 string = "Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 1|r - Impact 25 / Explosion 75 / Stun 0.5s|n|cffffcc00Level 2|r - Impact 50 / Explosion 125 / Stun 0.75s|n|cffffcc00Level 3|r - Impact 75 / Explosion 175 / Stun 1s|n|cffffcc00Level 4|r - Impact 100 / Explosion 200 / Stun 1.25s|n|cffffcc00Level 5|r - Impact 125 / Explosion 275 / Stun 1.5s|n|cffffcc00Level 6|r - Impact 150 / Explosion 400 / Stun 2s" @base  # Tooltip - Learn - Extended
++aub1.1.0 string = "Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 1|r - Impact 25 / Explosion 75 / Stun 0.5s" @base # Tooltip - Normal - Extended
++aub1.2.0 string = "Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 2|r - Impact 50 / Explosion 125 / Stun 0.75s"       # Tooltip - Normal - Extended
++aub1.3.0 string = "Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 3|r - Impact 75 / Explosion 175 / Stun 1s"       # Tooltip - Normal - Extended
+ ahky.0.0 string = "TRIGSTR_8623" @base  # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_7643" @base  # Hotkey - Learn
+ ansf.0.0 string = "TRIGSTR_12211" @base # Editor Suffix
+@@ -11185,9 +11185,9 @@
+ atp1.1.0 string = "TRIGSTR_12235"       # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_12236"       # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_12237"       # Tooltip - Normal
+-aub1.4.0 string = "TRIGSTR_10169"       # Tooltip - Normal - Extended
+-aub1.6.0 string = "TRIGSTR_11511"       # Tooltip - Normal - Extended
+-aub1.5.0 string = "TRIGSTR_10175"       # Tooltip - Normal - Extended
++aub1.4.0 string = "Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 4|r - Impact 100 / Explosion 200 / Stun 1.25s"       # Tooltip - Normal - Extended
++aub1.6.0 string = "Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 6|r - Impact 150 / Explosion 400 / Stun 2s"       # Tooltip - Normal - Extended
++aub1.5.0 string = "Throw a decoy bomb that damages nearby enemies on landing, taunts them, then explodes after 2 seconds to deal additional damage and stun. Radius 250.|n|cffffcc00Level 5|r - Impact 125 / Explosion 275 / Stun 1.5s"       # Tooltip - Normal - Extended
+ 
+ [A0IR : AImh]
+ anam.0.0 string = "TRIGSTR_12207"       # Name
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -35073,6 +35073,22 @@
+     return true
+ endfunction
+ 
++function NS_DecoyImpact takes unit caster, location point returns nothing
++    local group targets=GetUnitsInRangeOfLocAll(250.00, point)
++    local real amount=25.00 * I2R(GetUnitAbilityLevel(caster, 'ADEC'))
++    local unit target
++    loop
++        set target=FirstOfGroup(targets)
++        exitwhen target == null
++        call GroupRemoveUnit(targets, target)
++        if IsUnitAliveBJ(target) and IsUnitEnemy(target, GetOwningPlayer(caster)) and not IsUnitType(target, UNIT_TYPE_STRUCTURE) and not BlzIsUnitInvulnerable(target) and not IsUnitType(target, UNIT_TYPE_MAGIC_IMMUNE) then
++            call UnitDamageTargetBJ(caster, target, amount, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
++        endif
++    endloop
++    call DestroyGroup(targets)
++    set targets=null
++endfunction
++
+ function Trig_SovietSniper_Decoy_Bomb_Create_Bomb_Actions takes nothing returns nothing
+     set udg_SovietSniper=udg_UDexUnits[udg_MissileData]
+     //                                                                                                          
+@@ -35094,7 +35110,7 @@
+     call TriggerExecute(gg_trg_DDE_Destroy_Last_Created_Effect)
+     //                                                                                                          
+     // Explosive barrels:
+-    if ( (true) ) then // INLINED!!
++    if ( ( true ) ) then // INLINED!!
+         set udg_SovietSniper_Point[1]=PolarProjectionBJ(udg_SovietSniper_Point[0], GetRandomReal(35.00, 45.00), GetRandomReal(340.00, 355.00))
+         call AddSpecialEffectLocBJ(udg_SovietSniper_Point[1], "Units\\Other\\TNTBarrel\\TNTBarrel.mdl")
+         call BlzSetSpecialEffectScale(GetLastCreatedEffectBJ(), GetRandomReal(1.00, 1.20))
+@@ -35117,7 +35133,7 @@
+     endif
+     //                                                                                                          
+     // Goblin land mines:
+-    if ( (true) ) then // INLINED!!
++    if ( ( true ) ) then // INLINED!!
+         set udg_SovietSniper_Point[1]=PolarProjectionBJ(udg_SovietSniper_Point[0], GetRandomReal(100.00, 120.00), GetRandomReal(20.00, 80.00))
+         call AddSpecialEffectLocBJ(udg_SovietSniper_Point[1], "units\\creeps\\GoblinLandMine\\GoblinLandMine.mdl")
+         call BlzSetSpecialEffectScale(GetLastCreatedEffectBJ(), 0.85)
+@@ -35142,6 +35158,7 @@
+     //                                                                                                          
+     call GroupAddUnitSimple(udg_SovietSniper_Unit[0], udg_SovietSniper_DB_Bomb_Group)
+     call EnableTrigger(gg_trg_SovietSniper_Decoy_Bomb_Loop)
++    call NS_DecoyImpact(udg_SovietSniper, udg_MissileFinish)
+ endfunction
+ 
+ //===========================================================================

@@ -1,0 +1,84 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -35621,5 +35621,18 @@
+ [A0K8 : AIsr]
+ isr2.1.2 unreal = 0.5                   # Damage Reduction
+ 
++[AcAb : Acan]
++end = new
++Can1.1.1 unreal = 48                    # Hit Points per Second
++Can2.1.2 unreal = 1200                  # Max Hit Points
++areq.0.0 string = ""                    # Requirements
++ahdu.1.0 unreal = 25                    # Duration - Hero
++adur.1.0 unreal = 25                    # Duration - Normal
++aran.1.0 unreal = 100                   # Cast Range
++achd.0.0 int = 0                        # Check Dependencies
++alev.0.0 int = 1                        # Levels
++acdn.1.0 unreal = 120                   # Cooldown
++amcs.1.0 int = 0                        # Mana Cost
++
+ [A0KF : AItx]
+ Iatt.1.1 int = 150                      # Attack Bonus
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17167,5 +17167,16 @@
+ [A0K8 : AIsr]
+ ansf.0.0 string = "TRIGSTR_13488"       # Editor Suffix
+ 
++[AcAb : Acan]
++end = new
++ansf.0.0 string = "(Abom)"       # Editor Suffix
++abpx.0.0 int = 2                        # Button Position - Normal (X)
++anam.0.0 string = "Cannibalize"         # Name
++ahky.0.0 string = "C"                   # Hotkey - Normal
++abpy.0.0 int = 2                        # Button Position - Normal (Y)
++aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNCannibalize.blp" # Icon - Normal
++atp1.1.0 string = "|cffffcc00C|r Cannibalize" # Tooltip - Normal
++aub1.1.0 string = "Consume a nearby corpse to heal 48 HP per second for up to 25 seconds (up to 1,200 HP).|nCooldown: 120 seconds." # Tooltip - Normal - Extended
++
+ [A0KF : AItx]
+ ansf.0.0 string = "TRIGSTR_13493"       # Editor Suffix
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -514,7 +514,7 @@
+ end = base
+ uhrt string = "always"                  # Hit Points Regeneration Type
+ upgr string = "Rugf,Rhme,Rhar" @0       # Upgrades Used
+-uabi string = "A017,A00L,A071,A0A2,A0HI" # Normal
++uabi string = "A017,A00L,A071,A0A2,A0HI,AcAb" # Normal
+ ubba int = 65                           # Gold Bounty Awarded - Base
+ ua1b int = 45                           # Attack 1 - Damage Base
+ ufoo int = 0                            # Food Cost
+@@ -4854,7 +4854,7 @@
+ [u009 : uabo]
+ uhrt string = "always" @base            # Hit Points Regeneration Type
+ upgr string = "Rugf,Rhme,Rhar"          # Upgrades Used
+-uabi string = "A0GQ,A00L,A0A3,A03T,Aap1" @base # Normal
++uabi string = "A0GQ,A00L,A0A3,A03T,Aap1,AcAb" @base # Normal
+ ubba int = 64 @base                     # Gold Bounty Awarded - Base
+ ua1b int = 100 @base                    # Attack 1 - Damage Base
+ ufoo int = 0 @base                      # Food Cost
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -142,7 +142,7 @@
+ 
+ [uabo]
+ end = base
+-utub string = "TRIGSTR_9271"            # Tooltip - Extended
++utub string = "Heavy melee unit. |n|n|cffffcc00Attacks land units.|r|n|n|cffffcc00C|r Cannibalize heals 48 HP/s from a nearby corpse for up to 25 seconds (1,200 HP maximum). Cooldown 120s."            # Tooltip - Extended
+ usca real = 0.7                         # Scaling Value
+ ussc real = 1.8                         # Selection Scale
+ uimz unreal = 50                        # Projectile Impact - Z
+@@ -1970,7 +1970,7 @@
+ ucua string = "ReplaceableTextures\\CommandButtons\\UPGBerserk.blp" # Caster Upgrade Art
+ 
+ [u009 : uabo]
+-utub string = "TRIGSTR_15915" @base     # Tooltip - Extended
++utub string = "|cff808080Spawned Units:|r Dark Abomination (|cffffcc00Melee|r Normal / |cffffcc00Heavy|r)|n|cff808080Health:|r 2150\n|cff808080Spawn Interval:|r 8s\n|cff808080Abilities:|r Unholy Frenzy, Cannibalize & Disease Cloud|n|n|cffffcc00C|r Cannibalize heals 48 HP/s from a nearby corpse for up to 25 seconds (1,200 HP maximum). Cooldown 120s." @base     # Tooltip - Extended
+ unam string = "TRIGSTR_9624"            # Name
+ utip string = "TRIGSTR_9625"            # Tooltip - Basic
+ usca real = 0.7                         # Scaling Value

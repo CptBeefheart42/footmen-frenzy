@@ -1,0 +1,58 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -35621,5 +35621,12 @@
+ [A0K8 : AIsr]
+ isr2.1.2 unreal = 0.5                   # Damage Reduction
+ 
++[AFv1 : AIav]
++end = base
++Uav1.1.1 unreal = 0.5                   # Attack Damage Stolen (%)
++aare.1.0 unreal = 0                     # Area of Effect
++atar.1.0 string = "self" @0             # Targets Allowed
++abuf.1.0 string = "B00F" @0             # Buffs
++
+ [A0KF : AItx]
+ Iatt.1.1 int = 150                      # Attack Bonus
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17167,5 +17167,11 @@
+ [A0K8 : AIsr]
+ ansf.0.0 string = "TRIGSTR_13488"       # Editor Suffix
+ 
++[AFv1 : AIav]
++anam.0.0 string = "Vampiric Aura"       # Name
++atat.0.0 string = ""                    # Target
++ata0.0.0 string = ""                    # Target Attachment Point 1
++ansf.0.0 string = "(0 AoE - 60%)"        # Editor Suffix
++
+ [A0KF : AItx]
+ ansf.0.0 string = "TRIGSTR_13493"       # Editor Suffix
+diff --git a/projects/799x/objects/war3map.w3t.txt b/projects/799x/objects/war3map.w3t.txt
+--- a/projects/799x/objects/war3map.w3t.txt
++++ b/projects/799x/objects/war3map.w3t.txt
+@@ -701,7 +701,7 @@
+ [I00W : frgd]
+ icla string = "Campaign"                # Classification
+ igol int = 4000                         # Gold Cost
+-iabi string = "AIsx,A0B9,A0KF,AIob"     # Abilities
++iabi string = "AIsx,AFv1,A0KF,AIob"     # Abilities
+ 
+ [I00X : frgd]
+ icla string = "Campaign"                # Classification
+diff --git a/projects/799x/objects/war3mapSkin.w3t.txt b/projects/799x/objects/war3mapSkin.w3t.txt
+--- a/projects/799x/objects/war3mapSkin.w3t.txt
++++ b/projects/799x/objects/war3mapSkin.w3t.txt
+@@ -841,9 +841,9 @@
+ iico string = "ReplaceableTextures\\CommandButtons\\BTNGhostMage.blp" # Interface Icon
+ 
+ [I00W : frgd]
+-utub string = "TRIGSTR_13491"           # Tooltip - Extended
++utub string = "+160 attack damage (150 damage ability plus 10 from frost orb), +20% attack speed, 50% melee life steal. Frost attack marks targets for 3 seconds (1 second on heroes); attacks against a marked target trigger a zero-damage Frost Nova with 175 radius and 1-second slow duration.|n|nTotal acquisition cost: 4000 gold." # Tooltip - Extended
+ utip string = "TRIGSTR_4210"            # Tooltip - Basic
+-ides string = ""                        # Description
++ides string = "+160 attack damage (150 damage ability plus 10 from frost orb), +20% attack speed, 50% melee life steal. Frost attack marks targets for 3 seconds (1 second on heroes); attacks against a marked target trigger a zero-damage Frost Nova with 175 radius and 1-second slow duration.|n|nTotal acquisition cost: 4000 gold." # Description
+ unam string = "TRIGSTR_3609"            # Name
+ iico string = "ReplaceableTextures\\CommandButtons\\BTNShamanMaster.blp" # Interface Icon
+ 

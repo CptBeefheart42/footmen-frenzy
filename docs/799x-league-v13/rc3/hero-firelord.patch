@@ -1,0 +1,86 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -4097,15 +4097,15 @@
+ adur.2.0 unreal = 1.5                   # Duration - Normal
+ adur.3.0 unreal = 1.5                   # Duration - Normal
+ Nvc2.1.2 int = 11                       # Wave Count
+-aran.2.0 unreal = 1500                  # Cast Range
+-aran.3.0 unreal = 1600                  # Cast Range
++aran.2.0 unreal = 1400
++aran.3.0 unreal = 1500
+ aare.1.0 unreal = 400                   # Area of Effect
+ Nvc5.1.5 unreal = 275                   # Full Damage Amount
+ Nvc1.1.1 int = 7                        # Rock Ring Count
+ atar.1.0 string = "ground,notself,structure,tree" # Targets Allowed
+ atar.2.0 string = "ground,notself,structure,tree" @0 # Targets Allowed
+ atar.3.0 string = "ground,notself,structure,tree" @0 # Targets Allowed
+-aran.1.0 unreal = 1400                  # Cast Range
++aran.1.0 unreal = 1300
+ ahdu.2.0 unreal = 1.25                  # Duration - Hero
+ ahdu.3.0 unreal = 1.25                  # Duration - Hero
+ Nvc3.1.3 unreal = 1.5                   # Wave Interval
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -1805,13 +1805,13 @@
+ [ANvc]
+ atp1.2.0 string = "TRIGSTR_6963"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_6964"        # Tooltip - Normal
+-arut.0.0 string = "TRIGSTR_1696" @base  # Tooltip - Learn - Extended
++arut.0.0 string = "Create a volcano that hurls damaging projectiles and stuns nearby enemies.|nCast range 1300/1400/1500."
+ atp1.1.0 string = "TRIGSTR_6966"        # Tooltip - Normal
+-aub1.2.0 string = "TRIGSTR_5354"        # Tooltip - Normal - Extended
+-aub1.3.0 string = "TRIGSTR_5813"        # Tooltip - Normal - Extended
++aub1.2.0 string = "Channel a volcano with 13 waves of 8 projectiles. Each hit deals 375 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 450.|n|n|cffffff00Cast range:|r 1400"
++aub1.3.0 string = "Channel a volcano with 15 waves of 9 projectiles. Each hit deals 450 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 500.|n|n|cffffff00Cast range:|r 1500"
+ aret.0.0 string = "TRIGSTR_6969" @base  # Tooltip - Learn
+ arhk.0.0 string = "TRIGSTR_4149" @base  # Hotkey - Learn
+-aub1.1.0 string = "TRIGSTR_5815" @base  # Tooltip - Normal - Extended
++aub1.1.0 string = "Channel a volcano with 11 waves of 7 projectiles. Each hit deals 275 damage. Buildings take 70% damage. Stuns units for 1.5s and heroes for 1.25s. |cffffff00Radius|r 400.|n|n|cffffff00Cast range:|r 1300"
+ 
+ [Apxf]
+ 
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -4342,8 +4342,8 @@
+ urqc int = 0
+ urq1 string = ""
+ urq2 string = ""
+-ustr int = 18
+-uagi int = 24
++ustr int = 17
++uagi int = 21
+ uagp unreal = 1.75
+ ua1c unreal = 1.7                       # Attack 1 - Cooldown Time
+ uhab string = "ANso,ANlm,ANic,ANvc"
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -1728,7 +1728,7 @@
+ ussi string = "ReplaceableTextures\\CommandButtons\\BTNHeroAvatarOfFlame.blp" # Icon - Score Screen
+ upru int = 1
+ upro string = "TRIGSTR_9056"
+-utub string = "TRIGSTR_10389"           # Tooltip - Extended
++utub string = "Firelord|nSoul Burn, Lava Spawn, Incinerate and Volcano.|nStarting STR 17 / AGI 21 / INT 16."
+ uimz unreal = 80                        # Projectile Impact - Z
+ ubpx int = 2                            # Button Position (X)
+ uhot string = "D" @new                  # Hotkey
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -15200,11 +15200,11 @@
+ 
+ //Firelord
+ set udg_hero_category[34]=10
+-set udg_hero_STR_base[34]=19
++set udg_hero_STR_base[34]=17
+ set udg_hero_STR_inc[34]=1.9
+ set udg_hero_AGI_base[34]=21
+ set udg_hero_AGI_inc[34]=2.4
+-set udg_hero_INT_base[34]=19
++set udg_hero_INT_base[34]=16
+ set udg_hero_INT_inc[34]=1.7
+ set udg_hero_move_base[34]=320
+ set udg_hero_turnrate[34]=0.7

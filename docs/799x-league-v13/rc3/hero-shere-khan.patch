@@ -1,0 +1,165 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -16408,13 +16408,13 @@
+ alev.0.0 int = 6                        # Levels
+ Ocr1.5.1 unreal = 18                    # Chance to Critical Strike
+ Ocr1.6.1 unreal = 20                    # Chance to Critical Strike
+-Ocr4.4.4 unreal = 0.4                   # Chance to Evade
+-Ocr4.5.4 unreal = 0.5                   # Chance to Evade
+-Ocr4.6.4 unreal = 0.6                   # Chance to Evade
++Ocr4.4.4 unreal = 0.3
++Ocr4.5.4 unreal = 0.4
++Ocr4.6.4 unreal = 0.5
+ Ocr3.6.3 unreal = 20                    # Damage Bonus
+ Ocr3.5.3 unreal = 15                    # Damage Bonus
+-Ocr2.5.2 unreal = 6                     # Damage Multiplier
+-Ocr2.6.2 unreal = 6.5                   # Damage Multiplier
++Ocr2.5.2 unreal = 5
++Ocr2.6.2 unreal = 6
+ aran.5.0 unreal = 1500 @0               # Cast Range
+ aran.6.0 unreal = 1500 @0               # Cast Range
+ aran.1.0 unreal = 1500                  # Cast Range
+@@ -16426,7 +16426,7 @@
+ Ocr1.4.1 unreal = 16                    # Chance to Critical Strike
+ Ocr4.1.4 unreal = 0.1                   # Chance to Evade
+ Ocr4.2.4 unreal = 0.2                   # Chance to Evade
+-Ocr4.3.4 unreal = 0.3                   # Chance to Evade
++Ocr4.3.4 unreal = 0.25
+ Ocr3.1.3 unreal = 5                     # Damage Bonus
+ Ocr3.2.3 unreal = 7.5                   # Damage Bonus
+ Ocr3.3.3 unreal = 10                    # Damage Bonus
+@@ -16438,9 +16438,12 @@
+ Ocr5.5.5 int = 1                        # Never Miss
+ Ocr5.6.5 int = 1                        # Never Miss
+ arac.0.0 string = "other" @0            # Race
+-Ocr2.4.2 unreal = 5.5 @0                # Damage Multiplier
++Ocr2.4.2 unreal = 4
+ atar.5.0 string = "_" @0                # Targets Allowed
+ atar.6.0 string = "_" @0                # Targets Allowed
++Ocr2.1.2 unreal = 2
++Ocr2.2.2 unreal = 2.5
++Ocr2.3.2 unreal = 3
+ 
+ [A0CU : AOwk]
+ alsk.0.0 int = 3 @base                  # Level Skip Requirement
+@@ -16923,10 +16926,14 @@
+ Efk1.2.1 unreal = 150                   # Damage Per Target
+ atar.5.0 string = "air,ground,enemy,organic" # Targets Allowed
+ atar.6.0 string = "air,ground,enemy,organic" # Targets Allowed
+-amcs.5.0 int = 100                      # Mana Cost
+-amcs.6.0 int = 100                      # Mana Cost
++amcs.5.0 int = 150
++amcs.6.0 int = 150
+ Efk4.5.4 unreal = 100                   # Maximum Speed Adjustment
+ Efk4.6.4 unreal = 100                   # Maximum Speed Adjustment
++amcs.1.0 int = 100
++amcs.2.0 int = 110
++amcs.3.0 int = 125
++amcs.4.0 int = 135
+ 
+ [A0DI : ANic]
+ end = base
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -8111,10 +8111,10 @@
+ atp1.4.0 string = "TRIGSTR_8487"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_8488"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_8489"        # Tooltip - Normal
+-aub1.4.0 string = "TRIGSTR_5383"        # Tooltip - Normal - Extended
+-aub1.5.0 string = "TRIGSTR_5384"        # Tooltip - Normal - Extended
+-aub1.6.0 string = "TRIGSTR_5385"        # Tooltip - Normal - Extended
+-arut.0.0 string = "TRIGSTR_5386" @base  # Tooltip - Learn - Extended
++aub1.4.0 string = "Attacks have a 16% chance to critically strike for ×4 damage plus 12.5. Evades 30% of attacks."
++aub1.5.0 string = "Attacks have a 18% chance to critically strike for ×5 damage plus 15. Evades 40% of attacks."
++aub1.6.0 string = "Attacks have a 20% chance to critically strike for ×6 damage plus 20. Evades 50% of attacks."
++arut.0.0 string = "Critical chance 10/12/14/16/18/20%. Damage multiplier 2/2.5/3/4/5/6. Bonus damage 5/7.5/10/12.5/15/20.|nEvasion 10/20/25/30/40/50%."
+ arhk.0.0 string = "TRIGSTR_7299" @base  # Hotkey - Learn
+ anam.0.0 string = "TRIGSTR_8494"        # Name
+ aret.0.0 string = "TRIGSTR_8495"        # Tooltip - Learn
+@@ -8125,9 +8125,9 @@
+ atp1.1.0 string = "TRIGSTR_8496"        # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_8497"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_8498"        # Tooltip - Normal
+-aub1.1.0 string = "TRIGSTR_5392"        # Tooltip - Normal - Extended
+-aub1.2.0 string = "TRIGSTR_5393"        # Tooltip - Normal - Extended
+-aub1.3.0 string = "TRIGSTR_5394"        # Tooltip - Normal - Extended
++aub1.1.0 string = "Attacks have a 10% chance to critically strike for ×2 damage plus 5. Evades 10% of attacks."
++aub1.2.0 string = "Attacks have a 12% chance to critically strike for ×2.5 damage plus 7.5. Evades 20% of attacks."
++aub1.3.0 string = "Attacks have a 14% chance to critically strike for ×3 damage plus 10. Evades 25% of attacks."
+ 
+ [A0CU : AOwk]
+ atp1.4.0 string = "TRIGSTR_9775"        # Tooltip - Normal
+@@ -8364,15 +8364,15 @@
+ atp1.4.0 string = "TRIGSTR_4994"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_4995"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_4998"        # Tooltip - Normal
+-aub1.4.0 string = "TRIGSTR_5131"        # Tooltip - Normal - Extended
+-aub1.5.0 string = "TRIGSTR_5132"        # Tooltip - Normal - Extended
+-aub1.6.0 string = "TRIGSTR_5133"        # Tooltip - Normal - Extended
+-arut.0.0 string = "TRIGSTR_5134" @base  # Tooltip - Learn - Extended
++aub1.4.0 string = "Deals 275 damage to each nearby non-mechanical enemy within 350 radius, up to 3200 total damage.|nMana 135  •  Cooldown 11s."
++aub1.5.0 string = "Deals 375 damage to each nearby non-mechanical enemy within 375 radius, up to 4400 total damage.|nMana 150  •  Cooldown 11s."
++aub1.6.0 string = "Deals 575 damage to each nearby non-mechanical enemy within 400 radius, up to 7500 total damage.|nMana 150  •  Cooldown 11s."
++arut.0.0 string = "Strike nearby non-mechanical enemies within 300/300/350/350/375/400 range.|nMana 100/110/125/135/150/150."
+ ahky.0.0 string = "TRIGSTR_8585" @base  # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_7407" @base  # Hotkey - Learn
+-aub1.1.0 string = "TRIGSTR_5144" @base  # Tooltip - Normal - Extended
+-aub1.2.0 string = "TRIGSTR_5161"        # Tooltip - Normal - Extended
+-aub1.3.0 string = "TRIGSTR_5183"        # Tooltip - Normal - Extended
++aub1.1.0 string = "Deals 95 damage to each nearby non-mechanical enemy within 300 radius, up to 1000 total damage.|nMana 100  •  Cooldown 10s."
++aub1.2.0 string = "Deals 150 damage to each nearby non-mechanical enemy within 300 radius, up to 1600 total damage.|nMana 110  •  Cooldown 10s."
++aub1.3.0 string = "Deals 215 damage to each nearby non-mechanical enemy within 350 radius, up to 2500 total damage.|nMana 125  •  Cooldown 11s."
+ anam.0.0 string = "TRIGSTR_5187"        # Name
+ aeat.0.0 string = "Reapers Claws Red.mdx" # Effect
+ aret.0.0 string = "TRIGSTR_5188"        # Tooltip - Learn
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -9360,8 +9360,8 @@
+ uhab string = "A019,A0CT,A0DG,A062"
+ uagp unreal = 2.6
+ uinp unreal = 1.2
+-uagi int = 20
+-ustr int = 18
++uagi int = 19
++ustr int = 19
+ ustp unreal = 2.2
+ upra string = "AGI"
+ umvs int = 320                          # Speed Base
+@@ -9378,6 +9378,7 @@
+ ucol unreal = 32                        # Collision Size
+ ubpx int = 2 @new                       # Button Position (X)
+ ubpy int = 2 @new                       # Button Position (Y)
++uint int = 16
+ 
+ [H03U : Hpal]
+ ulum int = 0                            # Lumber Cost
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -4523,7 +4523,7 @@
+ upru int = 1
+ uawt string = "TRIGSTR_6420"
+ utpr string = "TRIGSTR_6421"
+-utub string = "TRIGSTR_10403"           # Tooltip - Extended
++utub string = "Shere-Khan|nMoon Walk, Tiger Strike and Tiger Swipe.|nStarting STR 19 / AGI 19 / INT 16."
+ umdl string = "HeroTigerianSlicer.mdl"  # Model File
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNTigerLook.blp" # Icon - Game Interface
+ uhas string = ""                        # Hero Skin
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -15609,9 +15609,9 @@
+ set udg_hero_category[71]=18
+ set udg_hero_STR_base[71]=19
+ set udg_hero_STR_inc[71]=1.8
+-set udg_hero_AGI_base[71]=20
++set udg_hero_AGI_base[71]=19
+ set udg_hero_AGI_inc[71]=2.4
+-set udg_hero_INT_base[71]=17
++set udg_hero_INT_base[71]=16
+ set udg_hero_INT_inc[71]=1.7
+ set udg_hero_move_base[71]=320
+ set udg_hero_turnrate[71]=0.6

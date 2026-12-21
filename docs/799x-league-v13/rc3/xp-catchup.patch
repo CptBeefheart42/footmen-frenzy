@@ -1,0 +1,47 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -22216,12 +22216,18 @@
+ endfunction
+ 
+ function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A takes nothing returns nothing
+-    set udg_Exp_PN=GetConvertedPlayerId(GetEnumPlayer())
+-    if ( Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002Func002C() ) then
+-        call SetPlayerHandicapXPBJ(GetEnumPlayer(), udg_Exp_Rate[udg_Exp_Level])
++    local player p=GetEnumPlayer()
++    local integer pn=GetConvertedPlayerId(p)
++    local unit hero=udg_herO[pn]
++    if udg_maphack[pn] then
++        call SetPlayerHandicapXPBJ(p,25.00)
++    elseif udg_Exp_Level_Was_Reached[4] and (hero==null or GetHeroLevel(hero)<4) then
++        call SetPlayerHandicapXPBJ(p,200.00)
+     else
+-        call SetPlayerHandicapXPBJ(GetEnumPlayer(), 100.00)
++        call SetPlayerHandicapXPBJ(p,100.00)
+     endif
++    set hero=null
++    set p=null
+ endfunction
+ 
+ function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002C takes nothing returns boolean
+@@ -22235,12 +22241,15 @@
+ endfunction
+ 
+ function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Actions takes nothing returns nothing
+-    set udg_Exp_Level=GetUnitLevel(GetTriggerUnit())
+-    if ( Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002C() ) then
+-        set udg_Exp_Level_Was_Reached[udg_Exp_Level]=true
+-        call ForForce(GetPlayersAll(), function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A)
+-    else
++    local unit hero=GetTriggerUnit()
++    local integer pn=GetConvertedPlayerId(GetOwningPlayer(hero))
++    if hero==udg_herO[pn] and not IsUnitIllusion(hero) then
++        if GetHeroLevel(hero)>=4 then
++            set udg_Exp_Level_Was_Reached[4]=true
++        endif
++        call ForForce(GetPlayersAll(),function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A)
+     endif
++    set hero=null
+ endfunction
+ 
+ //===========================================================================

@@ -1,0 +1,12 @@
+diff --git a/projects/799x/src/war3map.wts b/projects/799x/src/war3map.wts
+--- a/projects/799x/src/war3map.wts
++++ b/projects/799x/src/war3map.wts
+@@ -6510,7 +6510,7 @@
+ 
+ STRING 1060
+ {
+-Custom Model Credits:
++Map authors: RJE, miRaculix, Cptbeefheart & OH.noes|n|nCustom Model Credits:
+ Thrall - Murlocologist
+ Ship's Doctor - Asssssvi
+ Soviet Sniper - Herrdave

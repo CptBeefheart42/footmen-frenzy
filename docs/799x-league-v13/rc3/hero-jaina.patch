@@ -1,0 +1,75 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -9048,11 +9048,11 @@
+ Ucs3.4.3 unreal = 650 @base             # Distance
+ aare.6.0 unreal = 150 @base             # Area of Effect
+ aare.5.0 unreal = 150 @base             # Area of Effect
+-aran.6.0 unreal = 780 @base             # Cast Range
+-aran.5.0 unreal = 740 @base             # Cast Range
+-aran.2.0 unreal = 540 @base             # Cast Range
+-aran.3.0 unreal = 590 @base             # Cast Range
+-aran.4.0 unreal = 640 @base             # Cast Range
++aran.6.0 unreal = 650
++aran.5.0 unreal = 600
++aran.2.0 unreal = 525
++aran.3.0 unreal = 550
++aran.4.0 unreal = 575
+ ahdu.6.0 unreal = 6 @base               # Duration - Hero
+ ahdu.5.0 unreal = 6 @base               # Duration - Hero
+ adur.5.0 unreal = 6 @base               # Duration - Normal
+@@ -9088,7 +9088,7 @@
+ Ucs1.1.1 unreal = 85                    # Damage
+ Ucs1.3.1 unreal = 200                   # Damage
+ arac.0.0 string = "other"               # Race
+-aran.1.0 unreal = 525                   # Cast Range
++aran.1.0 unreal = 500
+ Ucs3.1.3 unreal = 525                   # Distance
+ acdn.6.0 unreal = 12                    # Cooldown
+ acdn.5.0 unreal = 12                    # Cooldown
+@@ -9096,8 +9096,8 @@
+ acdn.3.0 unreal = 12                    # Cooldown
+ Ucs4.5.4 unreal = 300                   # Final Area
+ Ucs4.6.4 unreal = 300                   # Final Area
+-Nbf5.5.5 unreal = 21                    # Damage Per Second
+-Nbf5.6.5 unreal = 21                    # Damage Per Second
++Nbf5.5.5 unreal = 0 @base               # Damage Per Second
++Nbf5.6.5 unreal = 0 @base               # Damage Per Second
+ Ucs1.2.1 unreal = 135                   # Damage
+ 
+ [A048 : AHbz]
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -4387,13 +4387,13 @@
+ ansf.0.0 string = "TRIGSTR_9387"        # Editor Suffix
+ 
+ [A046 : ANbf]
+-aub1.4.0 string = "TRIGSTR_4462"        # Tooltip - Normal - Extended
+-aub1.5.0 string = "TRIGSTR_4745"        # Tooltip - Normal - Extended
+-aub1.6.0 string = "TRIGSTR_4779"        # Tooltip - Normal - Extended
++aub1.4.0 string = "Breathes a cone of frost at enemy units, dealing 275 initial damage.|n|n|n|cffffff00Cast range:|r 575"
++aub1.5.0 string = "Breathes a cone of frost at enemy units, dealing 350 initial damage.|n|n|n|cffffff00Cast range:|r 600"
++aub1.6.0 string = "Breathes a cone of frost at enemy units, dealing 575 initial damage.|n|n|n|cffffff00Cast range:|r 650"
+ atp1.4.0 string = "TRIGSTR_7985"        # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_7986"        # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_7987" @base  # Tooltip - Normal
+-arut.0.0 string = "TRIGSTR_7988" @base  # Tooltip - Learn - Extended
++arut.0.0 string = "Breathes frost in a cone, dealing 85/135/200/275/350/575 initial damage.|nRange 500/525/550/575/600/650."
+ atp1.1.0 string = "TRIGSTR_7989"        # Tooltip - Normal
+ atp1.2.0 string = "TRIGSTR_7990"        # Tooltip - Normal
+ atp1.3.0 string = "TRIGSTR_7991"        # Tooltip - Normal
+@@ -4403,10 +4403,10 @@
+ amat.0.0 string = "Abilities\\Spells\\Other\\BreathOfFrost\\BreathOfFrostMissile.mdl" # Missile Art
+ arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Icon - Research
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNBreathOfFrost.blp" # Icon - Normal
+-aub1.2.0 string = "TRIGSTR_4780"        # Tooltip - Normal - Extended
+-aub1.3.0 string = "TRIGSTR_4781"        # Tooltip - Normal - Extended
++aub1.2.0 string = "Breathes a cone of frost at enemy units, dealing 135.0 initial damage.|n|n|n|cffffff00Cast range:|r 525"
++aub1.3.0 string = "Breathes a cone of frost at enemy units, dealing 200 initial damage.|n|n|n|cffffff00Cast range:|r 550"
+ aret.0.0 string = "TRIGSTR_7992"        # Tooltip - Learn
+-aub1.1.0 string = "TRIGSTR_4790"        # Tooltip - Normal - Extended
++aub1.1.0 string = "Breathes a cone of frost at enemy units, dealing 85 initial damage.|n|n|n|cffffff00Cast range:|r 500"
+ ansf.0.0 string = "TRIGSTR_9566"        # Editor Suffix
+ 
+ [A048 : AHbz]

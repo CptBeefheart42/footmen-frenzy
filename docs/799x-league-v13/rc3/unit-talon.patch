@@ -1,0 +1,19 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -5441,12 +5441,12 @@
+ ua1s int = 4                            # Attack 1 - Damage Sides per Die
+ ua1r int = 0                            # Attack 1 - Range
+ udty string = "medium"                  # Defense Type
+-ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
+-ua1z int = 1650                         # Attack 1 - Projectile Speed
++ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
++ua1z int = 1800                         # Attack 1 - Projectile Speed
+ ulbs int = 230                          # Lumber Bounty Awarded - Sides per Die
+ ucbs unreal = 0.1                       # Animation - Cast Backswing
+ umh1 int = 1                            # Attack 1 - Projectile Homing Enabled
+-udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
++udp1 unreal = 0.15                      # Attack 1 - Animation Damage Point
+ ubba int = 45                           # Gold Bounty Awarded - Base
+ ubdi int = 1                            # Gold Bounty Awarded - Number of Dice
+ umvr unreal = 0.7                       # Turn Rate

@@ -1,0 +1,56 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -1170,14 +1170,14 @@
+ [AOcl]
+ end = base
+ alev.0.0 int = 6                        # Levels
+-Ocl1.4.1 unreal = 265                   # Damage per Target
+-Ocl1.5.1 unreal = 330                   # Damage per Target
++Ocl1.4.1 unreal = 275
++Ocl1.5.1 unreal = 350
+ aare.5.0 unreal = 650                   # Area of Effect
+ Ocl2.4.2 int = 11                       # Number of Targets Hit
+ Ocl2.5.2 int = 13                       # Number of Targets Hit
+ alsk.0.0 int = 3                        # Level Skip Requirement
+ Ocl3.6.3 unreal = 0.01                  # Damage Reduction per Target
+-Ocl1.6.1 unreal = 575                   # Damage per Target
++Ocl1.6.1 unreal = 580
+ Ocl2.6.2 int = 15                       # Number of Targets Hit
+ aare.6.0 unreal = 800                   # Area of Effect
+ amcs.6.0 int = 150                      # Mana Cost
+@@ -1202,7 +1202,7 @@
+ amcs.1.0 int = 100                      # Mana Cost
+ amcs.2.0 int = 110 @0                   # Mana Cost
+ amcs.3.0 int = 115 @0                   # Mana Cost
+-Ocl2.1.2 int = 5                        # Number of Targets Hit
++Ocl2.1.2 int = 6
+ Ocl2.3.2 int = 9                        # Number of Targets Hit
+ Ocl3.1.3 unreal = 0.1                   # Damage Reduction per Target
+ acdn.6.0 unreal = 12                    # Cooldown
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -425,15 +425,15 @@
+ atp1.4.0 string = "TRIGSTR_040"         # Tooltip - Normal
+ atp1.5.0 string = "TRIGSTR_052"         # Tooltip - Normal
+ atp1.6.0 string = "TRIGSTR_053"         # Tooltip - Normal
+-aub1.4.0 string = "TRIGSTR_072"         # Tooltip - Normal - Extended
+-aub1.5.0 string = "TRIGSTR_073"         # Tooltip - Normal - Extended
+-aub1.6.0 string = "TRIGSTR_074"         # Tooltip - Normal - Extended
+-arut.0.0 string = "TRIGSTR_3675" @base  # Tooltip - Learn - Extended
++aub1.4.0 string = "Strike up to 11 enemies. The first hit deals 275 damage. Each bounce loses 9% damage and can reach 625.|nMana 125  •  Cooldown (s) 12  •  Cast range 775"
++aub1.5.0 string = "Strike up to 13 enemies. The first hit deals 350 damage. Each bounce loses 7% damage and can reach 650.|nMana 140  •  Cooldown (s) 12  •  Cast range 800"
++aub1.6.0 string = "Strike up to 15 enemies. The first hit deals 580 damage. Each bounce loses 1% damage and can reach 800.|nMana 150  •  Cooldown (s) 12  •  Cast range 850"
++arut.0.0 string = "Lightning jumps between up to 6/8/9/11/13/15 enemies. The first hit deals 115/155/220/275/350/580 damage. Each bounce loses 10/10/10/9/7/1% damage."
+ ahky.0.0 string = "TRIGSTR_1220" @base  # Hotkey - Normal
+ arhk.0.0 string = "TRIGSTR_2232" @base  # Hotkey - Learn
+-aub1.1.0 string = "TRIGSTR_075"         # Tooltip - Normal - Extended
+-aub1.2.0 string = "TRIGSTR_076"         # Tooltip - Normal - Extended
+-aub1.3.0 string = "TRIGSTR_077"         # Tooltip - Normal - Extended
++aub1.1.0 string = "Strike up to 6 enemies. The first hit deals 115 damage. Each bounce loses 10% damage and can reach 550.|nMana 100  •  Cooldown (s) 9  •  Cast range 700"
++aub1.2.0 string = "Strike up to 8 enemies. The first hit deals 155 damage. Each bounce loses 10% damage and can reach 575.|nMana 110  •  Cooldown (s) 9  •  Cast range 725"
++aub1.3.0 string = "Strike up to 9 enemies. The first hit deals 220 damage. Each bounce loses 10% damage and can reach 600.|nMana 115  •  Cooldown (s) 11  •  Cast range 750"
+ 
+ [AOhw]
+ atp1.4.0 string = "TRIGSTR_5984"        # Tooltip - Normal

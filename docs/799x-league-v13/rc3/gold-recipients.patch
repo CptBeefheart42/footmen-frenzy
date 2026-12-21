@@ -1,0 +1,36 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -18178,6 +18178,32 @@
+     return true
+ endfunction
+ 
++function TG_Eligible takes integer pn returns boolean
++    if pn < 1 or pn > 12 or not udg_player_active[pn] or udg_AI_player[pn] or udg_leave_or_votekick[pn] or FF_LG_testLeaver[pn] then
++        return false
++    endif
++    return GetPlayerController(Player(pn-1)) == MAP_CONTROL_USER and GetPlayerSlotState(Player(pn-1)) == PLAYER_SLOT_STATE_PLAYING and FF_UnitAlive(udg_base[pn]) and GetWidgetLife(udg_base[pn]) > 0.405
++endfunction
++
++function TG_Count takes integer team, integer exclude returns integer
++    local integer pn = 1
++    local integer count = 0
++    loop
++        exitwhen pn > 12
++        if pn != exclude and udg_teamnumber[pn] == team and TG_Eligible(pn) then
++            set count = count + 1
++        endif
++        set pn = pn + 1
++    endloop
++    return count
++endfunction
++
++function TG_Credit takes integer pn, integer amount returns integer
++    local integer old = GetPlayerState(Player(pn-1), PLAYER_STATE_RESOURCE_GOLD)
++    call AdjustPlayerStateBJ(amount, Player(pn-1), PLAYER_STATE_RESOURCE_GOLD)
++    return GetPlayerState(Player(pn-1), PLAYER_STATE_RESOURCE_GOLD) - old
++endfunction
++
+ function Trig_KOTH_Setup_Actions takes nothing returns nothing
+     // THIS TIMER IS STARTED IN: Game mode/Game/MODE King Of The Hill
+     //                                                                                                     

@@ -1,0 +1,38 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -19711,7 +19711,7 @@
+ endfunction
+ 
+ function HeroPick_Drawable takes integer team, integer id returns boolean
+-    return HeroPick_Available(team, id) and (HeroPick_PoolRules() or not HeroPick_InUse(id))
++    return id != HeroPick_DrawNot and HeroPick_Available(team, id) and ((HeroPick_PoolRules() and udg_mode_mirror) or not HeroPick_InUse(id))
+ endfunction
+ 
+ function HeroPick_Draw takes integer team returns integer
+@@ -26446,13 +26446,24 @@
+ function Repick_Do takes integer pn returns nothing
+     local integer id = HeroPick_HeroOf(pn)
+     local unit hero = udg_herO[pn]
++    local integer replacement = 0
++    if udg_selected_mode == 1 then
++        set udg_herO[pn] = null
++        set replacement = HeroPick_DrawOther(HeroPick_TeamOf(pn), id)
++        set udg_herO[pn] = hero
++        if replacement == 0 then
++            call DisplayTextToPlayer(Player(pn-1), 0, 0, "No legal replacement. Your hero and repick are unchanged.")
++            set hero = null
++            return
++        endif
++    endif
+     set udg_repicked[pn] = true
+     set udg_tp_kill[pn] = false
+     set udg_herO[pn] = null
+     call RemoveUnit(hero)
+     call HeroPick_ShowPlainName(pn)
+     if udg_selected_mode == 1 then
+-        call HeroPick_Grant(pn, HeroPick_DrawOther(HeroPick_TeamOf(pn), id))
++        call HeroPick_Grant(pn, replacement)
+     endif
+     set hero = null
+ endfunction

@@ -1,0 +1,570 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -35621,5 +35621,211 @@
+ [A0K8 : AIsr]
+ isr2.1.2 unreal = 0.5                   # Damage Reduction
+ 
++[Aw7h : Ahwd]
++achd.0.0 int = 0 @base
++ahdu.1.0 unreal = 15 @base
++adur.1.0 unreal = 15 @base
++aher.0.0 int = 1
++alev.0.0 int = 6
++alsk.0.0 int = 3
++arlv.0.0 int = 1
++areq.0.0 string = ""
++abuf.2.0 string = "Bhwd"
++abuf.3.0 string = "Bhwd"
++abuf.4.0 string = "Bhwd"
++abuf.5.0 string = "Bhwd"
++abuf.6.0 string = "Bhwd"
++aran.2.0 unreal = 500
++aran.3.0 unreal = 550
++aran.4.0 unreal = 600
++aran.5.0 unreal = 650
++aran.6.0 unreal = 700
++adur.2.0 unreal = 17
++adur.3.0 unreal = 20
++adur.4.0 unreal = 25
++adur.5.0 unreal = 30
++adur.6.0 unreal = 35
++ahdu.2.0 unreal = 17
++ahdu.3.0 unreal = 20
++ahdu.4.0 unreal = 25
++ahdu.5.0 unreal = 30
++ahdu.6.0 unreal = 35
++acdn.1.0 unreal = 11
++acdn.2.0 unreal = 10
++acdn.3.0 unreal = 9
++acdn.4.0 unreal = 8
++acdn.5.0 unreal = 7
++acdn.6.0 unreal = 7
++amcs.1.0 int = 75
++amcs.2.0 int = 75
++amcs.3.0 int = 75
++amcs.4.0 int = 75
++amcs.5.0 int = 75
++amcs.6.0 int = 75
++hwdu.2.0 string = "oh72"
++hwdu.3.0 string = "oh73"
++hwdu.4.0 string = "oh74"
++hwdu.5.0 string = "oh75"
++hwdu.6.0 string = "oh76"
++arac.0.0 string = "other"
++arqa.0.0 string = ""
++hwdu.1.0 string = "oh71"
++aran.1.0 unreal = 500
++
++[Aw7x : Aeye]
++alev.0.0 int = 6
++aher.0.0 int = 1
++hwdu.2.0 string = "v8e2"
++aran.1.0 unreal = 400
++aran.2.0 unreal = 400
++aran.3.0 unreal = 500
++aran.4.0 unreal = 600
++aran.5.0 unreal = 650
++aran.6.0 unreal = 700
++ahdu.1.0 unreal = 10
++ahdu.2.0 unreal = 12
++ahdu.3.0 unreal = 15
++ahdu.4.0 unreal = 20
++ahdu.5.0 unreal = 25
++ahdu.6.0 unreal = 30
++adur.1.0 unreal = 10
++adur.2.0 unreal = 12
++adur.3.0 unreal = 15
++adur.4.0 unreal = 20
++adur.5.0 unreal = 25
++adur.6.0 unreal = 30
++amcs.2.0 int = 75
++amcs.3.0 int = 60
++amcs.4.0 int = 60
++amcs.5.0 int = 50
++amcs.6.0 int = 45
++alsk.0.0 int = 3
++apri.0.0 int = 2
++arlv.0.0 int = 1
++aare.1.0 unreal = 300
++aare.2.0 unreal = 400
++aare.3.0 unreal = 500
++aare.4.0 unreal = 600
++aare.5.0 unreal = 700
++aare.6.0 unreal = 800
++acdn.1.0 unreal = 30
++acdn.2.0 unreal = 25
++acdn.3.0 unreal = 20
++acdn.4.0 unreal = 18
++acdn.5.0 unreal = 15
++acdn.6.0 unreal = 10
++abuf.2.0 string = "Beye"
++abuf.3.0 string = "Beye"
++abuf.4.0 string = "Beye"
++abuf.5.0 string = "Beye"
++abuf.6.0 string = "Beye"
++amcs.1.0 int = 75
++hwdu.3.0 string = "v8e3"
++hwdu.4.0 string = "v8e4"
++hwdu.5.0 string = "v8e5"
++hwdu.6.0 string = "v8e6"
++atar.5.0 string = "_"
++atar.6.0 string = "_"
++hwdu.1.0 string = "v8e1"
++
++[Aw7z : AOsw]
++end = base
++alev.0.0 int = 6
++alsk.0.0 int = 3
++Hwe2.5.1 int = 3
++acdn.6.0 unreal = 6
++adur.6.0 unreal = 30
++amcs.6.0 int = 75
++Hwe1.6.0 string = "ow74"
++adur.5.0 unreal = 25
++Hwe1.5.0 string = "ow74"
++aran.6.0 unreal = 650
++aran.5.0 unreal = 600
++acdn.5.0 unreal = 7
++amcs.5.0 int = 75
++Hwe2.4.1 int = 3
++acdn.4.0 unreal = 8
++ahdu.1.0 unreal = 20
++ahdu.2.0 unreal = 22.5 @0
++ahdu.3.0 unreal = 25 @0
++ahdu.4.0 unreal = 25 @0
++ahdu.5.0 unreal = 25 @0
++ahdu.6.0 unreal = 30 @0
++adur.1.0 unreal = 20 @0
++adur.3.0 unreal = 25 @0
++aran.2.0 unreal = 525
++aran.3.0 unreal = 550
++aran.4.0 unreal = 575
++amcs.1.0 int = 75
++amcs.2.0 int = 75
++amcs.3.0 int = 75
++amcs.4.0 int = 75
++Hwe2.2.1 int = 3
++Hwe2.3.1 int = 2
++Hwe2.1.1 int = 2
++Hwe1.2.0 string = "ow71"
++Hwe1.3.0 string = "ow72"
++Hwe2.6.1 int = 4
++acdn.1.0 unreal = 11
++acdn.2.0 unreal = 10 @0
++acdn.3.0 unreal = 9 @0
++adur.4.0 unreal = 25
++adur.2.0 unreal = 22.5
++abuf.5.0 string = "BOwd" @0
++atar.5.0 string = "_" @0
++abuf.6.0 string = "BOwd" @0
++atar.6.0 string = "_" @0
++Hwe1.1.0 string = "ow71"
++Hwe1.4.0 string = "ow73"
++aran.1.0 unreal = 500 @0
++
++[Ah71 : Aoar]
++Oar1.1.1 unreal = 0.00999999978           # Amount of Hit Points Regenerated
++Oar2.1.2 int = 1                          # Percentage
++aare.1.0 unreal = 500                     # Area of Effect
++abuf.1.0 string = "Boar"                  # Buffs
++alev.0.0 int = 1                          # Levels
++atar.1.0 string = "ground,air,organic,vuln,invu,friend,neutral"  # Targets Allowed
++
++[Ah72 : Aoar]
++Oar1.1.1 unreal = 0.0149999997            # Amount of Hit Points Regenerated
++Oar2.1.2 int = 1                          # Percentage
++aare.1.0 unreal = 500                     # Area of Effect
++abuf.1.0 string = "Boar"                  # Buffs
++alev.0.0 int = 1                          # Levels
++atar.1.0 string = "ground,air,organic,vuln,invu,friend,neutral"  # Targets Allowed
++
++[Ah73 : Aoar]
++Oar1.1.1 unreal = 0.0299999993            # Amount of Hit Points Regenerated
++Oar2.1.2 int = 1                          # Percentage
++aare.1.0 unreal = 500                     # Area of Effect
++abuf.1.0 string = "Boar"                  # Buffs
++alev.0.0 int = 1                          # Levels
++atar.1.0 string = "ground,air,organic,vuln,invu,friend,neutral"  # Targets Allowed
++
++[Ah74 : Aoar]
++Oar1.1.1 unreal = 0.0379999988            # Amount of Hit Points Regenerated
++Oar2.1.2 int = 1                          # Percentage
++aare.1.0 unreal = 500                     # Area of Effect
++abuf.1.0 string = "Boar"                  # Buffs
++alev.0.0 int = 1                          # Levels
++atar.1.0 string = "ground,air,organic,vuln,invu,friend,neutral"  # Targets Allowed
++
++[Ah75 : Aoar]
++Oar1.1.1 unreal = 0.0450000018            # Amount of Hit Points Regenerated
++Oar2.1.2 int = 1                          # Percentage
++aare.1.0 unreal = 500                     # Area of Effect
++abuf.1.0 string = "Boar"                  # Buffs
++alev.0.0 int = 1                          # Levels
++atar.1.0 string = "ground,air,organic,vuln,invu,friend,neutral"  # Targets Allowed
++
++[Ah76 : Aoar]
++Oar1.1.1 unreal = 0.0500000007            # Amount of Hit Points Regenerated
++Oar2.1.2 int = 1                          # Percentage
++aare.1.0 unreal = 500                     # Area of Effect
++abuf.1.0 string = "Boar"                  # Buffs
++alev.0.0 int = 1                          # Levels
++atar.1.0 string = "ground,air,organic,vuln,invu,friend,neutral"  # Targets Allowed
++
+ [A0KF : AItx]
+ Iatt.1.1 int = 150                      # Attack Bonus
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17167,5 +17167,78 @@
+ [A0K8 : AIsr]
+ ansf.0.0 string = "TRIGSTR_13488"       # Editor Suffix
+ 
++[Aw7h : Ahwd]
++ahky.0.0 string = "C"
++aub1.1.0 string = "Places a ward that heals nearby friendly and neutral organic units for 1% of their maximum HP per second within 500 range.|nLasts 15 seconds.|nMana 75   |cffffff00Cooldown|r 11s   |cffffff00Cast range|r 500|n|nHealing Ward|nEach: 50 HP, 0 armor|nLifetime 15s|nAbilities: Healing Ward Aura|nMana 75  •  |cffffff00Cooldown (s)|r 11  •  |cffffff00Cast range|r 500"
++ansf.0.0 string = "(Pos 3 E/C - Doc)"
++arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHealingWard.blp"
++auar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNHealingWard.blp"
++arpx.0.0 int = 2
++arhk.0.0 string = "E"
++auhk.0.0 string = "C"
++atp1.2.0 string = "Healing Ward - [|cffffcc00Level 2|r]"
++atp1.3.0 string = "Healing Ward - [|cffffcc00Level 3|r]"
++atp1.4.0 string = "Healing Ward - [|cffffcc00Level 4|r]"
++atp1.5.0 string = "Healing Ward - [|cffffcc00Level 5|r]"
++atp1.6.0 string = "Healing Ward - [|cffffcc00Level 6|r]"
++atp1.1.0 string = "Healing Ward - [|cffffcc00Level 1|r]"
++aub1.2.0 string = "Places a ward that heals nearby friendly and neutral organic units for 1.5% of their maximum HP per second within 500 range.|nLasts 17 seconds.|nMana 75   |cffffff00Cooldown|r 10s   |cffffff00Cast range|r 500|n|nHealing Ward|nEach: 50 HP, 0 armor|nLifetime 17s|nAbilities: Healing Ward Aura|nMana 75  •  |cffffff00Cooldown (s)|r 10  •  |cffffff00Cast range|r 500"
++aub1.3.0 string = "Places a ward that heals nearby friendly and neutral organic units for 3% of their maximum HP per second within 500 range.|nLasts 20 seconds.|nMana 75   |cffffff00Cooldown|r 9s   |cffffff00Cast range|r 550|n|nHealing Ward|nEach: 50 HP, 0 armor|nLifetime 20s|nAbilities: Healing Ward Aura|nMana 75  •  |cffffff00Cooldown (s)|r 9  •  |cffffff00Cast range|r 550"
++aub1.4.0 string = "Places a ward that heals nearby friendly and neutral organic units for 3.8% of their maximum HP per second within 500 range.|nLasts 25 seconds.|nMana 75   |cffffff00Cooldown|r 8s   |cffffff00Cast range|r 600|n|nHealing Ward|nEach: 50 HP, 0 armor|nLifetime 25s|nAbilities: Healing Ward Aura|nMana 75  •  |cffffff00Cooldown (s)|r 8  •  |cffffff00Cast range|r 600"
++aub1.5.0 string = "Places a ward that heals nearby friendly and neutral organic units for 4.5% of their maximum HP per second within 500 range.|nLasts 30 seconds.|nMana 75   |cffffff00Cooldown|r 7s   |cffffff00Cast range|r 650|n|nHealing Ward|nEach: 50 HP, 0 armor|nLifetime 30s|nAbilities: Healing Ward Aura|nMana 75  •  |cffffff00Cooldown (s)|r 7  •  |cffffff00Cast range|r 650"
++aub1.6.0 string = "Places a ward that heals nearby friendly and neutral organic units for 5% of their maximum HP per second within 500 range.|nLasts 35 seconds.|nMana 75   |cffffff00Cooldown|r 7s   |cffffff00Cast range|r 700|n|nHealing Ward|nEach: 50 HP, 0 armor|nLifetime 35s|nAbilities: Healing Ward Aura|nMana 75  •  |cffffff00Cooldown (s)|r 7  •  |cffffff00Cast range|r 700"
++aret.0.0 string = "Learn Healing Ward"
++arut.0.0 string = "Places a ward that heals nearby friendly and neutral organic units for 1% of their maximum HP per second within 500 range.|nLasts 15 seconds.|n|n|cff808080Level 1 -|r |cffffff00Organic units for|r 1% | |cffffff00Seconds|r 15|n|cff808080Level 2 -|r |cffffff00Organic units for|r 1.5% | |cffffff00Seconds|r 17|n|cff808080Level 3 -|r |cffffff00Organic units for|r 3% | |cffffff00Seconds|r 20|n|cff808080Level 4 -|r |cffffff00Organic units for|r 3.8% | |cffffff00Seconds|r 25|n|cff808080Level 5 -|r |cffffff00Organic units for|r 4.5% | |cffffff00Seconds|r 30|n|cff808080Level 6 -|r |cffffff00Organic units for|r 5% | |cffffff00Seconds|r 35"
++abpx.0.0 int = 2
++abpy.0.0 int = 2
++arpy.0.0 int = 0
++
++[Aw7x : Aeye]
++atp1.2.0 string = "Sentry Ward - [|cffffcc00Level 2|r]"
++atp1.3.0 string = "Sentry Ward - [|cffffcc00Level 3|r]"
++atp1.4.0 string = "Sentry Ward - [|cffffcc00Level 4|r]"
++atp1.5.0 string = "Sentry Ward - [|cffffcc00Level 5|r]"
++atp1.6.0 string = "Sentry Ward - [|cffffcc00Level 6|r]"
++ahky.0.0 string = "X"
++arhk.0.0 string = "W"
++arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNSentryWard.blp"
++aub1.2.0 string = "Invisible Sentry Ward with True Sight, 600 day and night vision and 100 HP. Lasts 12s."
++aub1.3.0 string = "Invisible Sentry Ward with True Sight, 600 day and night vision and 125 HP. Lasts 15s."
++aub1.4.0 string = "Invisible Sentry Ward with True Sight, 600 day and night vision and 175 HP. Lasts 20s."
++aub1.5.0 string = "Invisible Sentry Ward with True Sight, 600 day and night vision and 200 HP. Lasts 25s."
++aub1.6.0 string = "Invisible Sentry Ward with True Sight, 600 day and night vision and 250 HP. Lasts 30s."
++abpx.0.0 int = 1
++arpx.0.0 int = 1
++abpy.0.0 int = 2
++arpy.0.0 int = 0
++aret.0.0 string = "Learn Sentry Ward"
++arut.0.0 string = "|cffffcc001|r  Invisible Sentry Ward with True Sight, 600 day and night vision and 50 HP. Lasts 10s.|n|cffffcc002|r  Invisible Sentry Ward with True Sight, 600 day and night vision and 100 HP. Lasts 12s.|n|cffffcc003|r  Invisible Sentry Ward with True Sight, 600 day and night vision and 125 HP. Lasts 15s.|n|cffffcc004|r  Invisible Sentry Ward with True Sight, 600 day and night vision and 175 HP. Lasts 20s.|n|cffffcc005|r  Invisible Sentry Ward with True Sight, 600 day and night vision and 200 HP. Lasts 25s.|n|cffffcc006|r  Invisible Sentry Ward with True Sight, 600 day and night vision and 250 HP. Lasts 30s."
++atp1.1.0 string = "Sentry Ward - [|cffffcc00Level 1|r]"
++aub1.1.0 string = "Invisible Sentry Ward with True Sight, 600 day and night vision and 50 HP. Lasts 10s."
++
++[Aw7z : AOsw]
++end = base
++atp1.4.0 string = "Serpent Ward - [|cffffcc00Level 4|r]"
++aub1.4.0 string = "Summons 3 stationary, spell-immune Serpent Wards. Each deals 61-65 piercing damage per attack. Attacks apply Slow Poison.|nLasts 25 seconds.|nMana 75   |cffffff00Cooldown|r 8s   |cffffff00Cast range|r 575|n|nSerpent Ward  ×3|nEach: 175 HP, 2 armor|nAttack 61–65 pierce every 1.3s, range 750|nLifetime 25s|nAbilities: Slow Poison, Spell Immunity|nMana 75  •  |cffffff00Cooldown (s)|r 8  •  |cffffff00Cast range|r 575"
++atp1.5.0 string = "Serpent Ward - [|cffffcc00Level 5|r]"
++atp1.6.0 string = "Serpent Ward - [|cffffcc00Level 6|r]"
++aub1.5.0 string = "Summons 3 stationary, spell-immune Serpent Wards. Each deals 71-76 piercing damage per attack. Attacks apply Slow Poison.|nLasts 25 seconds.|nMana 75   |cffffff00Cooldown|r 7s   |cffffff00Cast range|r 600|n|nSerpent Ward  ×3|nEach: 225 HP, 2 armor|nAttack 71–76 pierce every 1.3s, range 800|nLifetime 25s|nAbilities: Slow Poison, Spell Immunity|nMana 75  •  |cffffff00Cooldown (s)|r 7  •  |cffffff00Cast range|r 600"
++aub1.6.0 string = "Summons 4 stationary, spell-immune Serpent Wards. Each deals 71-76 piercing damage per attack. Attacks apply Slow Poison.|nLasts 30 seconds.|nMana 75   |cffffff00Cooldown|r 6s   |cffffff00Cast range|r 650|n|nSerpent Ward  ×4|nEach: 225 HP, 2 armor|nAttack 71–76 pierce every 1.3s, range 800|nLifetime 30s|nAbilities: Slow Poison, Spell Immunity|nMana 75  •  |cffffff00Cooldown (s)|r 6  •  |cffffff00Cast range|r 650"
++arut.0.0 string = "|cff808080Level 1 -|r Summons 2 stationary, spell-immune Serpent Wards. Each deals 26-28 piercing damage per attack.|nLasts 20 seconds.|n|cff808080Level 2 -|r Summons 3 stationary, spell-immune Serpent Wards. Each deals 26-28 piercing damage per attack.|nLasts 22.5 seconds.|n|cff808080Level 3 -|r Summons 2 stationary, spell-immune Serpent Wards. Each deals 51-56 piercing damage per attack. Attacks apply Slow Poison.|nLasts 25 seconds.|n|cff808080Level 4 -|r Summons 3 stationary, spell-immune Serpent Wards. Each deals 61-65 piercing damage per attack. Attacks apply Slow Poison.|nLasts 25 seconds.|n|cff808080Level 5 -|r Summons 3 stationary, spell-immune Serpent Wards. Each deals 71-76 piercing damage per attack. Attacks apply Slow Poison.|nLasts 25 seconds.|n|cff808080Level 6 -|r Summons 4 stationary, spell-immune Serpent Wards. Each deals 71-76 piercing damage per attack. Attacks apply Slow Poison.|nLasts 30 seconds."
++aub1.2.0 string = "Summons 3 stationary, spell-immune Serpent Wards. Each deals 26-28 piercing damage per attack.|nLasts 22.5 seconds.|nMana 75   |cffffff00Cooldown|r 10s   |cffffff00Cast range|r 525|n|nSerpent Ward  ×3|nEach: 75 HP, 0 armor|nAttack 26–28 pierce every 1.5s, range 600|nLifetime 22.5s|nAbilities: Spell Immunity|nMana 75  •  |cffffff00Cooldown (s)|r 10  •  |cffffff00Cast range|r 525"
++aub1.3.0 string = "Summons 2 stationary, spell-immune Serpent Wards. Each deals 51-56 piercing damage per attack. Attacks apply Slow Poison.|nLasts 25 seconds.|nMana 75   |cffffff00Cooldown|r 9s   |cffffff00Cast range|r 550|n|nSerpent Ward  ×2|nEach: 150 HP, 1 armor|nAttack 51–56 pierce every 1.3s, range 725|nLifetime 25s|nAbilities: Slow Poison, Spell Immunity|nMana 75  •  |cffffff00Cooldown (s)|r 9  •  |cffffff00Cast range|r 550"
++aub1.1.0 string = "Summons 2 stationary, spell-immune Serpent Wards. Each deals 26-28 piercing damage per attack.|nLasts 20 seconds.|nMana 75   |cffffff00Cooldown|r 11s   |cffffff00Cast range|r 500|n|nSerpent Ward  ×2|nEach: 75 HP, 0 armor|nAttack 26–28 pierce every 1.5s, range 600|nLifetime 20s|nAbilities: Spell Immunity|nMana 75  •  |cffffff00Cooldown (s)|r 11  •  |cffffff00Cast range|r 500"
++ahky.0.0 string = "Z"
++arhk.0.0 string = "Q"
++ansf.0.0 string = "(wd)" @0
++abpx.0.0 int = 0
++arpx.0.0 int = 0
++abpy.0.0 int = 2
++arpy.0.0 int = 0
++aret.0.0 string = "Learn Serpent Ward"
++atp1.1.0 string = "Serpent Ward - [|cffffcc00Level 1|r]"
++atp1.2.0 string = "Serpent Ward - [|cffffcc00Level 2|r]"
++atp1.3.0 string = "Serpent Ward - [|cffffcc00Level 3|r]"
++
+ [A0KF : AItx]
+ ansf.0.0 string = "TRIGSTR_13493"       # Editor Suffix
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -12263,7 +12263,7 @@
+ ugor int = 0                            # Repair Gold Cost
+ ulum int = 0                            # Lumber Cost
+ ulur int = 0                            # Repair Lumber Cost
+-uhab string = "A0LI,A0M2,A0KW,ANtm"
++uhab string = "Aw7z,Aw7x,Aw7h,ANtm"
+ uabi string = "AInv"                    # Normal
+ urac string = "other"                   # Race
+ uagi int = 24
+@@ -15393,6 +15393,183 @@
+ ubpy int = 2                            # Button Position (Y)
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp" # Icon - Game Interface
+ 
++[ow71 : osp1]
++end = new
++ubdi int = 0
++ubsi int = 0
++ua1b int = 25
++ubba int = 10
++ua1g string = "air,debris,ground,item,structure,ward"
++ua1d int = 1 @0
++ua1s int = 3 @0
++uabi string = "ACmi" @0
++
++[ow72 : osp2]
++end = base
++uhpm int = 150
++ubdi int = 0 @0
++ubsi int = 0 @0
++ua1b int = 50
++ubba int = 15 @0
++ua1s int = 6
++udef int = 1
++ua1r int = 725
++uacq unreal = 725
++ulev int = 1
++uabi string = "A0IF,ACmi"
++ubs1 unreal = 0.3
++ua1g string = "air,debris,ground,item,structure,ward"
++ua1z int = 1000
++ua1c unreal = 1.3
++ua1d int = 1
++udp1 unreal = 0.3
++
++[ow73 : osp3]
++end = base
++uhpm int = 175
++ubdi int = 1 @0
++ubsi int = 2 @0
++ua1b int = 60
++udef int = 2
++ua1r int = 750
++uacq unreal = 750
++ulev int = 1
++ubs1 unreal = 0.3
++ubba int = 17
++uabi string = "A0IX,ACmi"
++ua1g string = "air,debris,ground,item,structure,ward"
++ua1z int = 1000
++ua1c unreal = 1.3
++ua1d int = 1
++ua1s int = 5
++udp1 unreal = 0.3
++
++[ow74 : osp4]
++end = base
++ua1b int = 70
++uhpm int = 225
++ubdi int = 2 @0
++ufor int = 9 @0
++ua1s int = 6
++udef int = 2
++ua1r int = 800
++uacq unreal = 800
++ulev int = 1
++uabi string = "A0IY,ACmi"
++ua1g string = "air,debris,ground,item,structure,ward"
++ua1z int = 1000
++ua1c unreal = 1.3
++ubba int = 25
++ua1d int = 1
++udp1 unreal = 0.3
++ubs1 unreal = 0.7
++
++[ow7e : oeye]
++end = new
++usid int = 600
++usin int = 600
++uabi string = "Adt1,Aeth,ATCL"
++uhpm int = 60
++ubba int = 10
++ubdi int = 2
++ubsi int = 2
++
++[oh71 : ohwd]
++uabi string = "Ah71"                      # Normal
++uhpm int = 50                             # Hit Points Maximum (Base)
++upgr string = ""                          # Upgrades Used
++urac string = "creeps"                    # Race
++
++[oh72 : ohwd]
++uabi string = "Ah72"                      # Normal
++uhpm int = 50                             # Hit Points Maximum (Base)
++upgr string = ""                          # Upgrades Used
++urac string = "creeps"                    # Race
++
++[oh73 : ohwd]
++uabi string = "Ah73"                      # Normal
++uhpm int = 50                             # Hit Points Maximum (Base)
++upgr string = ""                          # Upgrades Used
++urac string = "creeps"                    # Race
++
++[oh74 : ohwd]
++uabi string = "Ah74"                      # Normal
++uhpm int = 50                             # Hit Points Maximum (Base)
++upgr string = ""                          # Upgrades Used
++urac string = "creeps"                    # Race
++
++[oh75 : ohwd]
++uabi string = "Ah75"                      # Normal
++uhpm int = 50                             # Hit Points Maximum (Base)
++upgr string = ""                          # Upgrades Used
++urac string = "creeps"                    # Race
++
++[oh76 : ohwd]
++uabi string = "Ah76"                      # Normal
++uhpm int = 50                             # Hit Points Maximum (Base)
++upgr string = ""                          # Upgrades Used
++urac string = "creeps"                    # Race
++
++[v8e1 : oeye]
++end = new
++usid int = 600
++usin int = 600
++uabi string = "Adt1,Aeth,ATCL"
++uhpm int = 50
++ubba int = 10
++ubdi int = 2
++ubsi int = 2
++
++[v8e2 : oeye]
++end = new
++usid int = 600
++usin int = 600
++uabi string = "Adt1,Aeth,ATCL"
++uhpm int = 100
++ubba int = 10
++ubdi int = 2
++ubsi int = 2
++
++[v8e3 : oeye]
++end = new
++usid int = 600
++usin int = 600
++uabi string = "Adt1,Aeth,ATCL"
++uhpm int = 125
++ubba int = 10
++ubdi int = 2
++ubsi int = 2
++
++[v8e4 : oeye]
++end = new
++usid int = 600
++usin int = 600
++uabi string = "Adt1,Aeth,ATCL"
++uhpm int = 175
++ubba int = 10
++ubdi int = 2
++ubsi int = 2
++
++[v8e5 : oeye]
++end = new
++usid int = 600
++usin int = 600
++uabi string = "Adt1,Aeth,ATCL"
++uhpm int = 200
++ubba int = 10
++ubdi int = 2
++ubsi int = 2
++
++[v8e6 : oeye]
++end = new
++usid int = 600
++usin int = 600
++uabi string = "Adt1,Aeth,ATCL"
++uhpm int = 250
++ubba int = 10
++ubdi int = 2
++ubsi int = 2
++
+ [eTWP : ewsp]
+ end = new
+ unam string = "Hero Selection Wisp"     # Name
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -5722,7 +5722,7 @@
+ utip string = "TRIGSTR_6030"            # Tooltip - Basic
+ uawt string = "TRIGSTR_6302"
+ utpr string = "TRIGSTR_6341"
+-utub string = "TRIGSTR_12788"           # Tooltip - Extended
++utub string = "Serpent Ward (Z), Sentry Ward (X), Healing Ward (C) and Transmute (V).|n|nUse Healing Ward to sustain nearby allies. Attacks land and air units."
+ ussi string = "ReplaceableTextures\\CommandButtons\\BTNWitchDoctor.blp" # Icon - Score Screen
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNWitchDoctor.blp" # Icon - Game Interface
+ uabs string = "AInv"                    # Normal Skin
+@@ -7138,6 +7138,64 @@
+ umdl string = "buildings\\other\\PowerGenerator\\PowerGenerator.mdl" # Model File
+ usca real = 0.6                         # Scaling Value
+ 
++[ow71 : osp1]
++end = new
++unsf string = " (Level 1&2)"
++uabs string = "ACmi" @0
++
++[ow72 : osp2]
++unsf string = " (Level 3)"
++uabs string = "A0IF,ACmi" @base
++
++[ow73 : osp3]
++end = base
++unsf string = " (Level 4)"
++uabs string = "A0IX,ACmi"
++
++[ow74 : osp4]
++end = base
++unsf string = " (Level 5&6)"
++uabs string = "A0IY,ACmi"
++
++[ow7e : oeye]
++uabs string = "Adt1,Aeth,ATCL"
++
++[oh71 : ohwd]
++uabs string = "Ah71"                      # Normal Skin
++
++[oh72 : ohwd]
++uabs string = "Ah72"                      # Normal Skin
++
++[oh73 : ohwd]
++uabs string = "Ah73"                      # Normal Skin
++
++[oh74 : ohwd]
++uabs string = "Ah74"                      # Normal Skin
++
++[oh75 : ohwd]
++uabs string = "Ah75"                      # Normal Skin
++
++[oh76 : ohwd]
++uabs string = "Ah76"                      # Normal Skin
++
++[v8e1 : oeye]
++uabs string = "Adt1,Aeth,ATCL"
++
++[v8e2 : oeye]
++uabs string = "Adt1,Aeth,ATCL"
++
++[v8e3 : oeye]
++uabs string = "Adt1,Aeth,ATCL"
++
++[v8e4 : oeye]
++uabs string = "Adt1,Aeth,ATCL"
++
++[v8e5 : oeye]
++uabs string = "Adt1,Aeth,ATCL"
++
++[v8e6 : oeye]
++uabs string = "Adt1,Aeth,ATCL"
++
+ [nTDC : ntav]
+ uubs string = ""
+ ussc real = 2.5                         # Selection Scale

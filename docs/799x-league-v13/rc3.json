@@ -1,0 +1,109 @@
+{
+  "base": "ac35108408f6caac3e60523e1ec7aad1890ab25f",
+  "files": {
+    "projects/799x/hotkeys.csv": "81aa204170a49eb8c2293fba0ca954d4acb6310f8692272496d044ec55b83315",
+    "projects/799x/objects/war3map.w3a.txt": "68771d52b9ca004ed56580cbff885eca518480294f48757ad0167251b0baf3b8",
+    "projects/799x/objects/war3mapSkin.w3a.txt": "db3587e40f1ad109251a6c51be2981659a90358a7ea50097aab5402f12d4274c",
+    "projects/799x/objects/war3map.w3u.txt": "a382249e925ea914a3d2eb330521ab7f67fd5df1a6bc51c4b0e45ad650af1dcb",
+    "projects/799x/objects/war3mapSkin.w3u.txt": "477759bf759835514ce8d6e5a7e057d281617ec5f0eaf5e106bdf23acfbc4d6b",
+    "projects/799x/src/war3map.j": "4a0184545d6217bb071147695ff6074cd55a2bcfee596bf2d3f0eb69188c3908",
+    "projects/799x/objects/war3map.w3t.txt": "cb40622c23d11aa935f55d4720831f53aa067809c24e979a4a28c45d27ca4e29",
+    "projects/799x/objects/war3mapSkin.w3t.txt": "26c22a3fd665364d4398ef72de93d380b80b54a1acde9124221be5e6b7731bee",
+    "projects/799x/addons/anchors.txt": "23622d5e039aae53f56f074cf1066d37adcb4aed9dcdb4025ac66a1c91aec890",
+    "projects/799x/addons/49-leavergold.j": "fdf02a71dddbe9f1182c719c295adbd6fd7ccaed41d0ef7adadfb41848387566",
+    "projects/799x/src/war3map.wts": "6e57f471f06fc050ca3d2a9641e41c10e52eb86b8907618a13ecc9ab2af73abe"
+  },
+  "picks": {
+    "colossal-vote": [],
+    "credits": [],
+    "fix-colossal-armor": [],
+    "fix-draft": [],
+    "fix-repick": [],
+    "gold-leavers": [
+      "gold-recipients"
+    ],
+    "gold-recipients": [],
+    "hero-alchemist": [],
+    "hero-cat": [],
+    "hero-dino": [],
+    "hero-falcon": [],
+    "hero-firelord": [],
+    "hero-guard": [],
+    "hero-jaina": [],
+    "hero-keeper": [],
+    "hero-lawyer": [],
+    "hero-mans-best-friend": [],
+    "hero-priestess": [],
+    "hero-ratling-gunner": [],
+    "hero-ravage": [],
+    "hero-shere-khan": [],
+    "hero-soviet-sniper": [],
+    "hero-summoner": [],
+    "hero-sylvanus": [],
+    "hero-witch-doctor": [],
+    "hero-zeus": [],
+    "hill-income": [
+      "gold-recipients"
+    ],
+    "item-ice-claws": [],
+    "item-ring": [],
+    "mode-labels": [],
+    "pro-start": [],
+    "race-costs": [],
+    "rate-abomination": [
+      "spawn-clock"
+    ],
+    "rate-archer": [
+      "spawn-clock"
+    ],
+    "rate-banshee": [
+      "spawn-clock"
+    ],
+    "rate-crypt-fiend": [
+      "spawn-clock"
+    ],
+    "rate-dark-tauren": [
+      "spawn-clock"
+    ],
+    "rate-dryad": [
+      "spawn-clock"
+    ],
+    "rate-headhunter": [
+      "spawn-clock"
+    ],
+    "rate-huntress": [
+      "spawn-clock"
+    ],
+    "rate-knight": [
+      "spawn-clock"
+    ],
+    "rate-mortar-bombers": [
+      "spawn-clock"
+    ],
+    "rate-raider": [
+      "spawn-clock"
+    ],
+    "rate-rifleman": [
+      "spawn-clock"
+    ],
+    "rate-tauren": [
+      "spawn-clock"
+    ],
+    "rate-warlock": [
+      "spawn-clock"
+    ],
+    "spawn-clock": [],
+    "spell-chain-lightning": [],
+    "spell-decoy-bomb": [],
+    "tavern-random": [],
+    "unit-abominations": [],
+    "unit-banshee": [],
+    "unit-berserker": [],
+    "unit-burning-archer": [],
+    "unit-crypt-fiend": [],
+    "unit-militia": [],
+    "unit-talon": [],
+    "unit-wraith": [],
+    "xp-catchup": []
+  }
+}

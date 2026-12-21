@@ -1,0 +1,12 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -48648,6 +48648,8 @@
+ function Trig_set_spawn_rates_Actions takes nothing returns nothing
+ 
+ set udg_unit_spawnrate[0]=5
++set ffgs_spawn_interval[1]=7.50
++set ffgs_spawn_interval[34]=7.50
+ set udg_unit_spawnrate[1]=5
+ set udg_unit_spawnrate[2]=5
+ set udg_unit_spawnrate[3]=5

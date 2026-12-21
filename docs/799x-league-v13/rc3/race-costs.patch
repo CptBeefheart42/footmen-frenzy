@@ -1,0 +1,138 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -14383,7 +14383,7 @@
+ ufma int = 0 @base                      # Food Produced
+ ulur int = 0 @base                      # Repair Lumber Cost
+ ulum int = 0 @base                      # Lumber Cost
+-ugol int = 300 @base                    # Gold Cost
++ugol int = 200
+ urtm int = 50 @base                     # Repair Time
+ utyp string = "mechanical,townhall" @base # Unit Classification
+ ubld int = 5 @base                      # Build Time
+@@ -14415,7 +14415,7 @@
+ ufma int = 0 @base                      # Food Produced
+ uhpm int = 5000 @base                   # Hit Points Maximum (Base)
+ ulur int = 0 @base                      # Repair Lumber Cost
+-ugol int = 250 @base                    # Gold Cost
++ugol int = 200
+ ulum int = 0 @base                      # Lumber Cost
+ urtm int = 50 @base                     # Repair Time
+ ubld int = 5 @base                      # Build Time
+@@ -14449,7 +14449,7 @@
+ ufma int = 0 @base                      # Food Produced
+ uhpm int = 5500 @base                   # Hit Points Maximum (Base)
+ ulur int = 0 @base                      # Repair Lumber Cost
+-ugol int = 300 @base                    # Gold Cost
++ugol int = 250
+ ulum int = 0 @base                      # Lumber Cost
+ urtm int = 50 @base                     # Repair Time
+ ubld int = 5 @base                      # Build Time
+@@ -14483,7 +14483,7 @@
+ ufma int = 0 @base                      # Food Produced
+ uhpm int = 7800 @base                   # Hit Points Maximum (Base)
+ ulur int = 0 @base                      # Repair Lumber Cost
+-ugol int = 400 @base                    # Gold Cost
++ugol int = 300
+ ulum int = 0 @base                      # Lumber Cost
+ urtm int = 50 @base                     # Repair Time
+ ubld int = 5 @base                      # Build Time
+@@ -14556,7 +14556,7 @@
+ ufma int = 0 @base                      # Food Produced
+ ulur int = 0 @base                      # Repair Lumber Cost
+ ulum int = 0 @base                      # Lumber Cost
+-ugol int = 300 @base                    # Gold Cost
++ugol int = 250
+ urtm int = 50 @base                     # Repair Time
+ utyp string = "mechanical,townhall" @base # Unit Classification
+ ubld int = 5 @base                      # Build Time
+@@ -14591,7 +14591,7 @@
+ ufma int = 0 @base                      # Food Produced
+ ulur int = 0 @base                      # Repair Lumber Cost
+ ulum int = 0 @base                      # Lumber Cost
+-ugol int = 400 @base                    # Gold Cost
++ugol int = 300
+ urtm int = 50 @base                     # Repair Time
+ utyp string = "mechanical,townhall" @base # Unit Classification
+ ubld int = 5 @base                      # Build Time
+@@ -14747,7 +14747,7 @@
+ uhpm int = 5000                         # Hit Points Maximum (Base)
+ ulur int = 0                            # Repair Lumber Cost
+ ulum int = 0                            # Lumber Cost
+-ugol int = 250                          # Gold Cost
++ugol int = 200
+ ureq string = "R00D"                    # Requirements
+ urtm int = 50                           # Repair Time
+ uupt string = "h023,h00G,h02O,h022,u011"
+@@ -14785,7 +14785,7 @@
+ uhpm int = 5000                         # Hit Points Maximum (Base)
+ ulur int = 0                            # Repair Lumber Cost
+ ulum int = 0                            # Lumber Cost
+-ugol int = 250                          # Gold Cost
++ugol int = 200
+ ureq string = "R00D"                    # Requirements
+ urtm int = 50                           # Repair Time
+ uupt string = "h023,h02N,h00B,h022,u011"
+@@ -14822,7 +14822,7 @@
+ uhpm int = 5500                         # Hit Points Maximum (Base)
+ ulur int = 0                            # Repair Lumber Cost
+ ulum int = 0                            # Lumber Cost
+-ugol int = 300                          # Gold Cost
++ugol int = 250
+ ureq string = "R00G"                    # Requirements
+ urtm int = 50                           # Repair Time
+ uupt string = "n01M,h027,h024,h03X,h00I"
+@@ -14856,7 +14856,7 @@
+ uhpm int = 7800                         # Hit Points Maximum (Base)
+ ulur int = 0                            # Repair Lumber Cost
+ ulum int = 0                            # Lumber Cost
+-ugol int = 400                          # Gold Cost
++ugol int = 300
+ ureq string = "R00E"                    # Requirements
+ urtm int = 50                           # Repair Time
+ uupt string = "e013,h028,h00N,h025,h040"
+@@ -14954,7 +14954,7 @@
+ uhpm int = 5500                         # Hit Points Maximum (Base)
+ ulur int = 0                            # Repair Lumber Cost
+ uabi string = ""                        # Normal
+-ugol int = 300                          # Gold Cost
++ugol int = 250
+ ulum int = 0                            # Lumber Cost
+ ubld int = 5                            # Build Time
+ udef int = 15                           # Defense Base
+@@ -14987,7 +14987,7 @@
+ uhpm int = 7800                         # Hit Points Maximum (Base)
+ ulur int = 0                            # Repair Lumber Cost
+ uabi string = ""                        # Normal
+-ugol int = 400                          # Gold Cost
++ugol int = 300
+ ulum int = 0                            # Lumber Cost
+ ubld int = 5                            # Build Time
+ udef int = 15                           # Defense Base
+@@ -15196,7 +15196,7 @@
+ upar string = ""
+ ubld int = 5                            # Build Time
+ ubba int = 700                          # Gold Bounty Awarded - Base
+-ugol int = 250                          # Gold Cost
++ugol int = 200
+ uhpm int = 5000                         # Hit Points Maximum (Base)
+ upri int = 8                            # Priority
+ urac string = "human"                   # Race
+@@ -15243,7 +15243,7 @@
+ upap string = "unbuildable"
+ ubld int = 5                            # Build Time
+ ubba int = 800                          # Gold Bounty Awarded - Base
+-ugol int = 300                          # Gold Cost
++ugol int = 250
+ uhpm int = 5500                         # Hit Points Maximum (Base)
+ uhpr unreal = 3                         # Hit Points Regeneration Rate
+ uhrt string = "always"                  # Hit Points Regeneration Type
+@@ -15278,7 +15278,7 @@
+ uabt string = "factory"                 # AI Placement Type
+ ubld int = 5                            # Build Time
+ ubba int = 900                          # Gold Bounty Awarded - Base
+-ugol int = 400                          # Gold Cost
++ugol int = 300
+ uhpm int = 7800                         # Hit Points Maximum (Base)
+ uhpr unreal = 2                         # Hit Points Regeneration Rate
+ uhrt string = "always"                  # Hit Points Regeneration Type

@@ -1,0 +1,237 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -35621,5 +35621,46 @@
+ [A0K8 : AIsr]
+ isr2.1.2 unreal = 0.5                   # Damage Reduction
+ 
++[As5p : ANsq]
++Hwe1.1.0 string = "n5p1"                  # Summoned Unit Type
++Hwe1.2.0 string = "n5p2"                  # Summoned Unit Type
++Hwe1.3.0 string = "n5p3"                  # Summoned Unit Type
++Hwe1.4.0 string = "n5p4"                  # Summoned Unit Type
++Hwe1.5.0 string = "n5p5"                  # Summoned Unit Type
++Hwe1.6.0 string = "n5p6"                  # Summoned Unit Type
++Hwe2.2.1 int = 2                          # Summoned Unit Count
++Hwe2.3.1 int = 3                          # Summoned Unit Count
++Hwe2.4.1 int = 3                          # Summoned Unit Count
++Hwe2.5.1 int = 3                          # Summoned Unit Count
++Hwe2.6.1 int = 4                          # Summoned Unit Count
++aare.5.0 unreal = 200                     # Area of Effect
++aare.6.0 unreal = 200                     # Area of Effect
++abuf.5.0 string = "BNsq"                  # Buffs
++abuf.6.0 string = "BNsq"                  # Buffs
++acdn.1.0 unreal = 22                      # Cooldown
++acdn.2.0 unreal = 26                      # Cooldown
++acdn.3.0 unreal = 26                      # Cooldown
++acdn.4.0 unreal = 26                      # Cooldown
++acdn.5.0 unreal = 26                      # Cooldown
++acdn.6.0 unreal = 26                      # Cooldown
++adur.1.0 unreal = 50                      # Duration - Normal
++adur.2.0 unreal = 40                      # Duration - Normal
++adur.3.0 unreal = 45                      # Duration - Normal
++adur.4.0 unreal = 50                      # Duration - Normal
++adur.5.0 unreal = 55                      # Duration - Normal
++adur.6.0 unreal = 55                      # Duration - Normal
++ahdu.1.0 unreal = 45                      # Duration - Hero
++ahdu.2.0 unreal = 30                      # Duration - Hero
++ahdu.3.0 unreal = 35                      # Duration - Hero
++ahdu.4.0 unreal = 35                      # Duration - Hero
++ahdu.5.0 unreal = 40                      # Duration - Hero
++ahdu.6.0 unreal = 40                      # Duration - Hero
++alev.0.0 int = 6                          # Levels
++alsk.0.0 int = 3                          # Level Skip Requirement
++amcs.5.0 int = 100                        # Mana Cost
++amcs.6.0 int = 125                        # Mana Cost
++atar.5.0 string = "_"                     # Targets Allowed
++atar.6.0 string = "_"                     # Targets Allowed
++
+ [A0KF : AItx]
+ Iatt.1.1 int = 150                      # Attack Bonus
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17167,5 +17167,19 @@
+ [A0K8 : AIsr]
+ ansf.0.0 string = "TRIGSTR_13488"       # Editor Suffix
+ 
++[As5p : ANsq]
++ahky.0.0 string = "X"                     # Hotkey - Normal
++arhk.0.0 string = "W"                     # Hotkey - Learn
++arut.0.0 string = "Summons reinforcements. Stats by rank:|n1. Quilbeast — 624 HP, 3 armor|n2. Dire Quilbeast  ×2 — 700 HP, 1 armor|n3. Raging Quilbeast  ×3 — 810 HP, 3 armor|n4. Raging Quilbeast  ×3 — 850 HP, 3 armor|n5. Berserk Quilbeast  ×3 — 900 HP, 5 armor|n6. Berserk Quilbeast  ×4 — 1000 HP, 6 armor|n|nMana 75 / 75 / 75 / 75 / 100 / 125|nCooldown (s) 22 / 26 / 26 / 26 / 26 / 26"  # Tooltip - Learn - Extended
++atp1.4.0 string = "Summon Quilbeast - [|cffffcc00Level 4|r]"  # Tooltip - Normal
++atp1.5.0 string = "Summon Quilbeast - [|cffffcc00Level 5|r]"  # Tooltip - Normal
++atp1.6.0 string = "Summon Quilbeast - [|cffffcc00Level 6|r]"  # Tooltip - Normal
++aub1.1.0 string = "Summons reinforcements.|n|nQuilbeast|nEach: 624 HP, 3 armor|nAttack 15–16 magic every 1.2s, range 550|nLifetime 50s|nMovement 320|nMana 75  •  Cooldown (s) 22"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Summons reinforcements.|n|nDire Quilbeast  ×2|nEach: 700 HP, 1 armor|nAttack 28–32 pierce every 1.2s, range 625|nLifetime 40s|nMovement 320|nAbilities: Frenzy|nMana 75  •  Cooldown (s) 26"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Summons reinforcements.|n|nRaging Quilbeast  ×3|nEach: 810 HP, 3 armor|nAttack 45–51 pierce every 1.3s, range 625|nLifetime 45s|nMovement 320|nAbilities: Frenzy|nMana 75  •  Cooldown (s) 26"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Summons reinforcements.|n|nRaging Quilbeast  ×3|nEach: 850 HP, 3 armor|nAttack 48–54 pierce every 1.3s, range 675|nLifetime 50s|nMovement 320|nAbilities: Frenzy|nMana 75  •  Cooldown (s) 26"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Summons reinforcements.|n|nBerserk Quilbeast  ×3|nEach: 900 HP, 5 armor|nAttack 62–70 pierce every 1.5s, range 700|nLifetime 55s|nMovement 320|nAbilities: Feedback, Frenzy|nMana 100  •  Cooldown (s) 26"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Summons reinforcements.|n|nBerserk Quilbeast  ×4|nEach: 1000 HP, 6 armor|nAttack 66–74 pierce every 1.3s, range 750|nLifetime 55s|nMovement 320|nAbilities: Spell Immunity, Feedback, Frenzy|nMana 125  •  Cooldown (s) 26"  # Tooltip - Normal - Extended
++
+ [A0KF : AItx]
+ ansf.0.0 string = "TRIGSTR_13493"       # Editor Suffix
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -6834,7 +6834,7 @@
+ 
+ [H02E : Hlgr]
+ end = base
+-uhab string = "AEer,A0IJ,ANsq,A039"
++uhab string = "AEer,A0IJ,As5p,A039"
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ ugol int = 0                            # Gold Cost
+ ulum int = 0                            # Lumber Cost
+@@ -15393,6 +15393,110 @@
+ ubpy int = 2                            # Button Position (Y)
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp" # Icon - Game Interface
+ 
++[n5p1 : nqb1]
++ua1b int = 14                             # Attack 1 - Damage Base
++ua1c unreal = 1.20000005                  # Attack 1 - Cooldown Time
++ua1s int = 2                              # Attack 1 - Damage Sides per Die
++ua1t string = "magic"                     # Attack 1 - Attack Type
++uabi string = ""                          # Normal
++ubs1 unreal = 0.400000006                 # Attack 1 - Animation Backswing Point
++udaa string = "Afzy"                      # Default Active Ability
++udef int = 3                              # Defense Base
++udp1 unreal = 0.400000006                 # Attack 1 - Animation Damage Point
++udup int = 0                              # Defense Upgrade Bonus
++uhpm int = 624                            # Hit Points Maximum (Base)
++ulev int = 2                              # Level
++umvs int = 300                            # Speed Base
++
++[n5p2 : nqb2]
++ua1b int = 26                             # Attack 1 - Damage Base
++ua1c unreal = 1.20000005                  # Attack 1 - Cooldown Time
++ua1r int = 625                            # Attack 1 - Range
++ubba int = 25                             # Gold Bounty Awarded - Base
++ubdi int = 4                              # Gold Bounty Awarded - Number of Dice
++ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
++ucbs unreal = 0.200000003                 # Animation - Cast Backswing
++ucpt unreal = 0.200000003                 # Animation - Cast Point
++udef int = 1                              # Defense Base
++udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
++udty string = "large"                     # Defense Type
++udup int = 0                              # Defense Upgrade Bonus
++uhpm int = 700                            # Hit Points Maximum (Base)
++ulev int = 2                              # Level
++umvs int = 300                            # Speed Base
++
++[n5p3 : nqb3]
++ua1b int = 42                             # Attack 1 - Damage Base
++ua1c unreal = 1.29999995                  # Attack 1 - Cooldown Time
++ua1r int = 625                            # Attack 1 - Range
++ubba int = 29                             # Gold Bounty Awarded - Base
++ubdi int = 3                              # Gold Bounty Awarded - Number of Dice
++ucbs unreal = 0.200000003                 # Animation - Cast Backswing
++ucol unreal = 32                          # Collision Size
++ucpt unreal = 0.200000003                 # Animation - Cast Point
++udef int = 3                              # Defense Base
++udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
++udty string = "large"                     # Defense Type
++udup int = 0                              # Defense Upgrade Bonus
++uhpm int = 810                            # Hit Points Maximum (Base)
++ulev int = 3                              # Level
++umvs int = 300                            # Speed Base
++
++[n5p4 : nqb3]
++ua1b int = 45                             # Attack 1 - Damage Base
++ua1c unreal = 1.29999995                  # Attack 1 - Cooldown Time
++ua1r int = 675                            # Attack 1 - Range
++uacq unreal = 650                         # Acquisition Range
++ubba int = 35                             # Gold Bounty Awarded - Base
++ubdi int = 3                              # Gold Bounty Awarded - Number of Dice
++ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
++ucbs unreal = 0.200000003                 # Animation - Cast Backswing
++ucol unreal = 32                          # Collision Size
++ucpt unreal = 0.200000003                 # Animation - Cast Point
++udef int = 3                              # Defense Base
++udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
++udty string = "large"                     # Defense Type
++udup int = 0                              # Defense Upgrade Bonus
++uhpm int = 850                            # Hit Points Maximum (Base)
++ulev int = 3                              # Level
++umvs int = 300                            # Speed Base
++
++[n5p5 : nqb4]
++ua1b int = 58                             # Attack 1 - Damage Base
++ua1r int = 700                            # Attack 1 - Range
++uabi string = "Afbk,Afzy"                 # Normal
++uacq unreal = 700                         # Acquisition Range
++ubba int = 45                             # Gold Bounty Awarded - Base
++ubdi int = 3                              # Gold Bounty Awarded - Number of Dice
++ucbs unreal = 0.200000003                 # Animation - Cast Backswing
++ucol unreal = 32                          # Collision Size
++ucpt unreal = 0.200000003                 # Animation - Cast Point
++udef int = 5                              # Defense Base
++udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
++udty string = "large"                     # Defense Type
++udup int = 0                              # Defense Upgrade Bonus
++uhpm int = 900                            # Hit Points Maximum (Base)
++ulev int = 3                              # Level
++umvs int = 300                            # Speed Base
++
++[n5p6 : nqb4]
++ua1b int = 62                             # Attack 1 - Damage Base
++ua1c unreal = 1.29999995                  # Attack 1 - Cooldown Time
++ua1r int = 750                            # Attack 1 - Range
++uabi string = "ACmi,Afbk,Afzy"            # Normal
++uacq unreal = 750                         # Acquisition Range
++ubba int = 48                             # Gold Bounty Awarded - Base
++ubdi int = 5                              # Gold Bounty Awarded - Number of Dice
++ucbs unreal = 0.200000003                 # Animation - Cast Backswing
++ucol unreal = 32                          # Collision Size
++ucpt unreal = 0.200000003                 # Animation - Cast Point
++udef int = 6                              # Defense Base
++udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
++udty string = "large"                     # Defense Type
++uhpm int = 1000                           # Hit Points Maximum (Base)
++ulev int = 4                              # Level
++umvs int = 300                            # Speed Base
++
+ [eTWP : ewsp]
+ end = new
+ unam string = "Hero Selection Wisp"     # Name
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -7138,6 +7138,37 @@
+ umdl string = "buildings\\other\\PowerGenerator\\PowerGenerator.mdl" # Model File
+ usca real = 0.6                         # Scaling Value
+ 
++[n5p1 : nqb1]
++unsf string = " (PIG #1)"                 # Name - Editor Suffix
++usca real = 0.899999976                   # Scaling Value
++
++[n5p2 : nqb2]
++unsf string = " (PIG #2)"                 # Name - Editor Suffix
++usca real = 0.899999976                   # Scaling Value
++
++[n5p3 : nqb3]
++unsf string = " (PIG #3)"                 # Name - Editor Suffix
++upor string = ""                          # Portrait Model File
++usca real = 1.25                          # Scaling Value
++ussc real = 1.70000005                    # Selection Scale
++
++[n5p4 : nqb3]
++unsf string = " (PIG #4)"                 # Name - Editor Suffix
++usca real = 1.25                          # Scaling Value
++ussc real = 1.70000005                    # Selection Scale
++
++[n5p5 : nqb4]
++uclb int = 100                            # Tinting Color 3 (Blue)
++unsf string = " (PIG #5)"                 # Name - Editor Suffix
++usca real = 1.10000002                    # Scaling Value
++
++[n5p6 : nqb4]
++uclr int = 0                              # Tinting Color 1 (Red)
++unsf string = " (PIG #6)"                 # Name - Editor Suffix
++upor string = ""                          # Portrait Model File
++usca real = 1.25                          # Scaling Value
++ussc real = 2.20000005                    # Selection Scale
++
+ [nTDC : ntav]
+ uubs string = ""
+ ussc real = 2.5                         # Selection Scale

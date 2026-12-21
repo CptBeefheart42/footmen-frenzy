@@ -6,6 +6,10 @@ Save the .w3x in your Warcraft III Maps folder, then choose **799X League v13** 
 
 The file is 35,068,285 bytes. Its SHA-256 is `b966cc05bd3c1872457cbe678cb5de9dd9ca397f0971f84369b9f0030bd3cbf1`.
 
+## Bring selected changes into CPT’s RC3
+
+[Pick from 59 patches, including 19 individual heroes](PICKS.md). The guide has a fixes-only example, automatic dependency handling and the results of testing against the tagged RC3 source. Use this route for a custom RC3 build.
+
 ## Rebuild from the review branch
 
 The patch applies to the pinned 799X source at `8c04031bfc592395e7d2a8a7af4ae88de56b9c2a`. It combines the League changes into a single optional build. Start from this PR branch with the project’s normal build tools and release store available. Fetch the pinned commit if necessary. Use an unused worktree path.
