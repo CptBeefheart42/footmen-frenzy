@@ -1,0 +1,12 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -48660,6 +48660,8 @@
+ set udg_unit_spawnrate[10]=5
+ set udg_unit_spawnrate[11]=5
+ set udg_unit_spawnrate[12]=5
++set ffgs_spawn_interval[13]=6.50
++set ffgs_spawn_interval[36]=6.50
+ set udg_unit_spawnrate[13]=5
+ set udg_unit_spawnrate[14]=8
+ set udg_unit_spawnrate[15]=8

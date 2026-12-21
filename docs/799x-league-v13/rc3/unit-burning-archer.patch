@@ -1,0 +1,23 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -1683,8 +1683,8 @@
+ uabi string = "A0GM,A00L,A0BZ,A0C0" @0  # Normal
+ urac string = "undead"                  # Race
+ udty string = "medium"                  # Defense Type
+-umpm int = 250                          # Mana Maximum
+-umpi int = 225                          # Mana Initial Amount
++umpm int = 150                          # Mana Maximum
++umpi int = 150                          # Mana Initial Amount
+ udea int = 3                            # Death Type
+ uhos int = 0                            # Display as Neutral Hostile
+ util string = "*"                       # Tilesets
+@@ -1692,7 +1692,7 @@
+ udaa string = "A0GM"                    # Default Active Ability
+ ugol int = 170                          # Gold Cost
+ ubba int = 33                           # Gold Bounty Awarded - Base
+-umpr unreal = 2                         # Mana Regeneration
++umpr unreal = 1                         # Mana Regeneration
+ ucpt unreal = 0                         # Animation - Cast Point
+ ucbs unreal = 0                         # Animation - Cast Backswing
+ udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point

@@ -1,0 +1,172 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -35621,5 +35621,50 @@
+ [A0K8 : AIsr]
+ isr2.1.2 unreal = 0.5                   # Damage Reduction
+ 
++[Ak5t : ACs7]
++Osf1.1.0 string = "n5t1"                  # Summoned Unit
++Osf1.2.0 string = "n5t2"                  # Summoned Unit
++Osf1.3.0 string = "n5t3"                  # Summoned Unit
++Osf1.4.0 string = "e00C"                  # Summoned Unit
++Osf1.5.0 string = "e006"                  # Summoned Unit
++Osf1.6.0 string = "e00S"                  # Summoned Unit
++Osf2.1.2 int = 3                          # Number of Summoned Units
++Osf2.2.2 int = 4                          # Number of Summoned Units
++Osf2.3.2 int = 5                          # Number of Summoned Units
++Osf2.4.2 int = 6                          # Number of Summoned Units
++Osf2.5.2 int = 7                          # Number of Summoned Units
++Osf2.6.2 int = 9                          # Number of Summoned Units
++aare.5.0 unreal = 200                     # Area of Effect
++aare.6.0 unreal = 200                     # Area of Effect
++abuf.1.0 string = "BEfn"                  # Buffs
++abuf.2.0 string = "BEfn"                  # Buffs
++abuf.3.0 string = "BEfn"                  # Buffs
++abuf.4.0 string = "BEfn"                  # Buffs
++abuf.5.0 string = "BEfn"                  # Buffs
++abuf.6.0 string = "BEfn"                  # Buffs
++acdn.1.0 unreal = 20                      # Cooldown
++acdn.2.0 unreal = 20                      # Cooldown
++acdn.3.0 unreal = 20                      # Cooldown
++acdn.4.0 unreal = 20                      # Cooldown
++acdn.5.0 unreal = 20                      # Cooldown
++acdn.6.0 unreal = 25                      # Cooldown
++adur.5.0 unreal = 60                      # Duration - Normal
++adur.6.0 unreal = 60                      # Duration - Normal
++ahdu.5.0 unreal = 60                      # Duration - Hero
++ahdu.6.0 unreal = 60                      # Duration - Hero
++alev.0.0 int = 6                          # Levels
++alsk.0.0 int = 3                          # Level Skip Requirement
++amcs.1.0 int = 50                         # Mana Cost
++amcs.2.0 int = 75                         # Mana Cost
++amcs.3.0 int = 80                         # Mana Cost
++amcs.4.0 int = 90                         # Mana Cost
++amcs.5.0 int = 100                        # Mana Cost
++amcs.6.0 int = 150                        # Mana Cost
++arac.0.0 string = "other"                 # Race
++aran.5.0 unreal = 800                     # Cast Range
++aran.6.0 unreal = 800                     # Cast Range
++atar.5.0 string = "_"                     # Targets Allowed
++atar.6.0 string = "_"                     # Targets Allowed
++
+ [A0KF : AItx]
+ Iatt.1.1 int = 150                      # Attack Bonus
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17167,5 +17167,27 @@
+ [A0K8 : AIsr]
+ ansf.0.0 string = "TRIGSTR_13488"       # Editor Suffix
+ 
++[Ak5t : ACs7]
++aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNEnt.blp"  # Icon - Normal
++ahky.0.0 string = "X"                     # Hotkey - Normal
++anam.0.0 string = "Force Of Nature"       # Name
++arar.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNEnt.blp"  # Icon - Research
++aret.0.0 string = "Learn Force of Nature - [|cffffcc00Level %d|r]"  # Tooltip - Learn
++arhk.0.0 string = "W"                     # Hotkey - Learn
++arut.0.0 string = "Summons reinforcements. Stats by rank:|n1. Treant  ×3 — 585 HP, 2 armor|n2. Treant  ×4 — 700 HP, 3 armor|n3. Treant  ×5 — 800 HP, 3 armor|n4. Treant  ×6 — 900 HP, 4 armor|n5. Treant  ×7 — 950 HP, 6 armor|n6. Treant  ×9 — 1100 HP, 10 armor|n|nMana 50 / 75 / 80 / 90 / 100 / 150|nCooldown (s) 20 / 20 / 20 / 20 / 20 / 25|nCast range 800"  # Tooltip - Learn - Extended
++asat.0.0 string = ""                      # Special
++atp1.1.0 string = "Force of Nature - [|cffffcc00Level 1|r]"  # Tooltip - Normal
++atp1.2.0 string = "Force of Nature - [|cffffcc00Level 2|r]"  # Tooltip - Normal
++atp1.3.0 string = "Force of Nature - [|cffffcc00Level 3|r]"  # Tooltip - Normal
++atp1.4.0 string = "Force of Nature - [|cffffcc00Level 4|r]"  # Tooltip - Normal
++atp1.5.0 string = "Force of Nature - [|cffffcc00Level 5|r]"  # Tooltip - Normal
++atp1.6.0 string = "Force of Nature - [|cffffcc00Level 6|r]"  # Tooltip - Normal
++aub1.1.0 string = "Summons reinforcements.|n|nTreant  ×3|nEach: 585 HP, 2 armor|nAttack 25–27 normal every 1.5s, range 100|nLifetime 60s|nMovement 340|nMana 50  •  Cooldown (s) 20  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Summons reinforcements.|n|nTreant  ×4|nEach: 700 HP, 3 armor|nAttack 31–33 normal every 1.5s, range 100|nLifetime 60s|nMovement 370|nMana 75  •  Cooldown (s) 20  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Summons reinforcements.|n|nTreant  ×5|nEach: 800 HP, 3 armor|nAttack 41–43 normal every 1.3s, range 150|nLifetime 60s|nMovement 395|nAbilities: Plate Armor|nMana 80  •  Cooldown (s) 20  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Summons reinforcements.|n|nTreant  ×6|nEach: 900 HP, 4 armor|nAttack 49–51 normal every 1.3s, range 150|nLifetime 60s|nMovement 375|nAbilities: Plate Armor|nMana 90  •  Cooldown (s) 20  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Summons reinforcements.|n|nTreant  ×7|nEach: 950 HP, 6 armor|nAttack 54–56 normal every 1.3s, range 150|nLifetime 60s|nMovement 380|nAbilities: Plate Armor|nMana 100  •  Cooldown (s) 20  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Summons reinforcements.|n|nTreant  ×9|nEach: 1100 HP, 10 armor|nAttack 62–66 normal every 1.3s, range 150|nLifetime 60s|nMovement 380|nAbilities: Plate Armor, Spell Immunity|nMana 150  •  Cooldown (s) 25  •  Cast range 800"  # Tooltip - Normal - Extended
++
+ [A0KF : AItx]
+ ansf.0.0 string = "TRIGSTR_13493"       # Editor Suffix
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -2218,7 +2218,7 @@
+ usrg int = 3600                         # Stock Replenish Interval
+ ulum int = 0                            # Lumber Cost
+ ugol int = 0                            # Gold Cost
+-uhab string = "AEer,AEah,A007,AEtq"
++uhab string = "AEer,AEah,Ak5t,AEtq"
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ urqc int = 0
+ urq1 string = ""
+@@ -15393,6 +15393,50 @@
+ ubpy int = 2                            # Button Position (Y)
+ uico string = "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp" # Icon - Game Interface
+ 
++[n5t1 : efon]
++ua1b int = 24                             # Attack 1 - Damage Base
++ua1c unreal = 1.5                         # Attack 1 - Cooldown Time
++uabi string = ""                          # Normal
++ubba int = 18                             # Gold Bounty Awarded - Base
++ubdi int = 2                              # Gold Bounty Awarded - Number of Dice
++ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
++ubsi int = 2                              # Gold Bounty Awarded - Sides per Die
++udef int = 2                              # Defense Base
++udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
++uhpm int = 585                            # Hit Points Maximum (Base)
++umvs int = 320                            # Speed Base
++
++[n5t2 : efon]
++ua1b int = 30                             # Attack 1 - Damage Base
++ua1c unreal = 1.5                         # Attack 1 - Cooldown Time
++uabi string = ""                          # Normal
++ubba int = 19                             # Gold Bounty Awarded - Base
++ubdi int = 2                              # Gold Bounty Awarded - Number of Dice
++ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
++ubsi int = 2                              # Gold Bounty Awarded - Sides per Die
++udef int = 3                              # Defense Base
++udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
++uhpm int = 700                            # Hit Points Maximum (Base)
++umvr unreal = 0.600000024                 # Turn Rate
++umvs int = 350                            # Speed Base
++
++[n5t3 : efon]
++ua1b int = 40                             # Attack 1 - Damage Base
++ua1c unreal = 1.29999995                  # Attack 1 - Cooldown Time
++ua1r int = 150                            # Attack 1 - Range
++uabi string = "A0GF"                      # Normal
++ubba int = 25                             # Gold Bounty Awarded - Base
++ubdi int = 2                              # Gold Bounty Awarded - Number of Dice
++ubs1 unreal = 0.300000012                 # Attack 1 - Animation Backswing Point
++ubsi int = 2                              # Gold Bounty Awarded - Sides per Die
++udef int = 3                              # Defense Base
++udp1 unreal = 0.300000012                 # Attack 1 - Animation Damage Point
++uhpm int = 800                            # Hit Points Maximum (Base)
++uhpr unreal = 2                           # Hit Points Regeneration Rate
++uhrt string = "always"                    # Hit Points Regeneration Type
++umvr unreal = 0.600000024                 # Turn Rate
++umvs int = 375                            # Speed Base
++
+ [eTWP : ewsp]
+ end = new
+ unam string = "Hero Selection Wisp"     # Name
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -7138,6 +7138,20 @@
+ umdl string = "buildings\\other\\PowerGenerator\\PowerGenerator.mdl" # Model File
+ usca real = 0.6                         # Scaling Value
+ 
++[n5t1 : efon]
++unsf string = "(Lv1)"                     # Name - Editor Suffix
++ussc real = 1.29999995                    # Selection Scale
++
++[n5t2 : efon]
++unsf string = "(Lv2)"                     # Name - Editor Suffix
++usca real = 1.10000002                    # Scaling Value
++ussc real = 1.29999995                    # Selection Scale
++
++[n5t3 : efon]
++unsf string = "(Lv3)"                     # Name - Editor Suffix
++usca real = 1.20000005                    # Scaling Value
++ussc real = 1.29999995                    # Selection Scale
++
+ [nTDC : ntav]
+ uubs string = ""
+ ussc real = 2.5                         # Selection Scale

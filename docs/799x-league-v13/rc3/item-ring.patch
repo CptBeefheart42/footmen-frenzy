@@ -1,0 +1,26 @@
+diff --git a/projects/799x/objects/war3map.w3t.txt b/projects/799x/objects/war3map.w3t.txt
+--- a/projects/799x/objects/war3map.w3t.txt
++++ b/projects/799x/objects/war3map.w3t.txt
+@@ -536,7 +536,7 @@
+ 
+ [I002 : ram4]
+ iabi string = "A02E,Avul,A01G"          # Abilities
+-igol int = 30000                        # Gold Cost
++igol int = 40000                        # Gold Cost
+ istr int = 0                            # Stock Replenish Interval
+ 
+ [I003 : ratf]
+diff --git a/projects/799x/objects/war3mapSkin.w3t.txt b/projects/799x/objects/war3mapSkin.w3t.txt
+--- a/projects/799x/objects/war3mapSkin.w3t.txt
++++ b/projects/799x/objects/war3mapSkin.w3t.txt
+@@ -596,8 +596,8 @@
+ [I002 : ram4]
+ unam string = "TRIGSTR_042"             # Name
+ utip string = "TRIGSTR_8177"            # Tooltip - Basic
+-utub string = "TRIGSTR_8542"            # Tooltip - Extended
+-ides string = ""                        # Description
++utub string = "+1000 strength, agility, and intelligence; invulnerability; 70% melee cleave against enemy/neutral ground units within 200." # Tooltip - Extended
++ides string = "+1000 strength, agility, and intelligence; invulnerability; 70% melee cleave against enemy/neutral ground units within 200." # Description
+ uhot string = "TRIGSTR_1234"            # Hotkey
+ ubpx int = 1                            # Button Position (X)
+ 

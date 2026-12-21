@@ -1,0 +1,12 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -48672,6 +48672,8 @@
+ set udg_unit_spawnrate[22]=4
+ set udg_unit_spawnrate[23]=4
+ set udg_unit_spawnrate[24]=4
++set ffgs_spawn_interval[25]=8.50
++set ffgs_spawn_interval[30]=8.50
+ set udg_unit_spawnrate[25]=4
+ 	
+ call DisableTrigger(GetTriggeringTrigger())

@@ -1,0 +1,31 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -38103,22 +38103,11 @@
+ endfunction
+ 
+ function Trig_HERO_Alchemist_Chemical_Rage_Bounty_Actions takes nothing returns nothing
+-    // SET BASE VARIABLE
+-    set udg_temp_unit=GetTriggerUnit()
+-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
+-    set udg_temp_point_caster=GetUnitLoc(udg_temp_unit)
+-    set udg_temp_point=GetSpellTargetLoc()
+-    set udg_temp_playernumber=GetConvertedPlayerId(udg_temp_player)
+-    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
+-    set udg_temp_degree=AngleBetweenPoints(udg_temp_point_caster, udg_temp_point)
+-    // start action
+-    set udg_X=udg_temp_playernumber
+-    set udg_temp_level=GetHeroLevel(udg_herO[udg_X])
+-    set udg_hero_bounty_multiplier=1.00
+-    set udg_temp_real=( I2R(udg_hero_bounty_base[udg_temp_level]) * udg_hero_bounty_multiplier )
+-    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_temp_real))
+-    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
+-    call BlzSetUnitIntegerFieldBJ(udg_temp_unit, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
++    local unit u=GetTriggerUnit()
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_hero_bounty_base[GetHeroLevel(u)])
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
++    set u=null
+ endfunction
+ 
+ //===========================================================================

@@ -1,0 +1,96 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -35621,5 +35621,52 @@
+ [A0K8 : AIsr]
+ isr2.1.2 unreal = 0.5                   # Damage Reduction
+ 
++[Arv2 : AEer]
++alsk.0.0 int = 3 @base
++alev.0.0 int = 6 @base
++acdn.5.0 unreal = 9.5
++adur.4.0 unreal = 15
++adur.5.0 unreal = 20
++Eer1.6.1 unreal = 105
++adur.6.0 unreal = 25
++acdn.6.0 unreal = 9.5
++Eer1.5.1 unreal = 90
++Eer1.2.1 unreal = 45
++Eer1.4.1 unreal = 75
++acdn.2.0 unreal = 8.5
++acdn.3.0 unreal = 9
++acdn.4.0 unreal = 9.5
++aran.2.0 unreal = 625
++aran.3.0 unreal = 650
++ahdu.4.0 unreal = 5
++adur.1.0 unreal = 7
++adur.2.0 unreal = 10
++adur.3.0 unreal = 12
++ahdu.1.0 unreal = 2
++ahdu.2.0 unreal = 3
++ahdu.3.0 unreal = 4
++ahdu.5.0 unreal = 6
++Eer1.1.1 unreal = 35
++Eer1.3.1 unreal = 60
++aran.1.0 unreal = 600
++aran.5.0 unreal = 750
++atar.5.0 string = "ground,enemy,neutral,organic"
++atar.6.0 string = "ground,enemy,neutral,organic"
++ahdu.6.0 unreal = 7
++amcs.5.0 int = 75
++amcs.6.0 int = 75
++aran.6.0 unreal = 800
++abuf.5.0 string = "BEer"
++abuf.6.0 string = "BEer"
++acdn.1.0 unreal = 8
++aran.4.0 unreal = 700
++aub1.1.0 string = "Roots an enemy for 7s (2s on heroes), dealing 35 damage per second. Range 600. Cooldown 8s."
++aub1.2.0 string = "Roots an enemy for 10s (3s on heroes), dealing 45 damage per second. Range 625. Cooldown 8.5s."
++aub1.3.0 string = "Roots an enemy for 12s (4s on heroes), dealing 60 damage per second. Range 650. Cooldown 9s."
++aub1.4.0 string = "Roots an enemy for 15s (5s on heroes), dealing 75 damage per second. Range 700. Cooldown 9.5s."
++aub1.5.0 string = "Roots an enemy for 20s (6s on heroes), dealing 90 damage per second. Range 750. Cooldown 9.5s."
++aub1.6.0 string = "Roots an enemy for 25s (7s on heroes), dealing 105 damage per second. Range 800. Cooldown 9.5s."
++arut.0.0 string = "Roots an enemy in place and deals 35/45/60/75/90/105 damage per second.|nRange 600/625/650/700/750/800. Cooldown 8/8.5/9/9.5/9.5/9.5 seconds."
++
+ [A0KF : AItx]
+ Iatt.1.1 int = 150                      # Attack Bonus
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17167,5 +17167,24 @@
+ [A0K8 : AIsr]
+ ansf.0.0 string = "TRIGSTR_13488"       # Editor Suffix
+ 
++[Arv2 : AEer]
++atp1.4.0 string = "Entangling Roots - [|cffffcc00Level 4|r]"
++atp1.5.0 string = "Entangling Roots - [|cffffcc00Level 5|r]"
++atp1.6.0 string = "Entangling Roots - [|cffffcc00Level 6|r]"
++aub1.4.0 string = "Roots an enemy for 15s (5s on heroes), dealing 75 damage per second. Range 700. Cooldown 9.5s."
++aub1.5.0 string = "Roots an enemy for 20s (6s on heroes), dealing 90 damage per second. Range 750. Cooldown 9.5s."
++aub1.6.0 string = "Roots an enemy for 25s (7s on heroes), dealing 105 damage per second. Range 800. Cooldown 9.5s."
++arut.0.0 string = "Roots an enemy in place and deals 35/45/60/75/90/105 damage per second.|nRange 600/625/650/700/750/800. Cooldown 8/8.5/9/9.5/9.5/9.5 seconds."
++arhk.0.0 string = "Q" @base
++aub1.1.0 string = "Roots an enemy for 7s (2s on heroes), dealing 35 damage per second. Range 600. Cooldown 8s."
++aub1.2.0 string = "Roots an enemy for 10s (3s on heroes), dealing 45 damage per second. Range 625. Cooldown 8.5s."
++aub1.3.0 string = "Roots an enemy for 12s (4s on heroes), dealing 60 damage per second. Range 650. Cooldown 9s."
++ansf.0.0 string = "(Pos 1 - Q/Z)"
++ahky.0.0 string = "Z" @base
++atp1.1.0 string = "Entangling Roots - [|cffffcc00Level 1|r]"
++atp1.2.0 string = "Entangling Roots - [|cffffcc00Level 2|r]"
++atp1.3.0 string = "Entangling Roots - [|cffffcc00Level 3|r]"
++aret.0.0 string = "Learn Entangling Roots"
++
+ [A0KF : AItx]
+ ansf.0.0 string = "TRIGSTR_13493"       # Editor Suffix
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -3629,7 +3629,7 @@
+ ubpy int = 1 @new                       # Button Position (Y)
+ 
+ [O000 : Ofar]
+-uhab string = "AEer,A0AC,A0HF,AHre"
++uhab string = "Arv2,A0AC,A0HF,AHre"
+ ua1c unreal = 1.5                       # Attack 1 - Cooldown Time
+ uagp unreal = 2
+ ugol int = 0                            # Gold Cost

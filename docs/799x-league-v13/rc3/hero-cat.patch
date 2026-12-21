@@ -1,0 +1,114 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -35621,5 +35621,58 @@
+ [A0K8 : AIsr]
+ isr2.1.2 unreal = 0.5                   # Damage Reduction
+ 
++[AChz : ANdh]
++Nsi2.1.2 unreal = 0.100000001             # Chance To Miss (%)
++Nsi2.2.2 unreal = 0.200000003             # Chance To Miss (%)
++Nsi2.3.2 unreal = 0.300000012             # Chance To Miss (%)
++Nsi2.4.2 unreal = 0.400000006             # Chance To Miss (%)
++Nsi2.5.2 unreal = 0.5                     # Chance To Miss (%)
++Nsi2.6.2 unreal = 0.600000024             # Chance To Miss (%)
++Nsi3.1.3 unreal = 0.100000001             # Movement Speed Modifier
++Nsi3.2.3 unreal = 0.200000003             # Movement Speed Modifier
++Nsi3.3.3 unreal = 0.300000012             # Movement Speed Modifier
++Nsi3.4.3 unreal = 0.400000006             # Movement Speed Modifier
++Nsi3.5.3 unreal = 0.5                     # Movement Speed Modifier
++Nsi3.6.3 unreal = 0.600000024             # Movement Speed Modifier
++aare.1.0 unreal = 250                     # Area of Effect
++aare.2.0 unreal = 350                     # Area of Effect
++aare.3.0 unreal = 400                     # Area of Effect
++aare.4.0 unreal = 450                     # Area of Effect
++aare.5.0 unreal = 500                     # Area of Effect
++aare.6.0 unreal = 550                     # Area of Effect
++abuf.5.0 string = "BNdh"                  # Buffs
++abuf.6.0 string = "BNdh"                  # Buffs
++acdn.1.0 unreal = 10                      # Cooldown
++acdn.2.0 unreal = 11                      # Cooldown
++acdn.5.0 unreal = 12                      # Cooldown
++acdn.6.0 unreal = 12                      # Cooldown
++adur.1.0 unreal = 7                       # Duration - Normal
++adur.2.0 unreal = 8                       # Duration - Normal
++adur.3.0 unreal = 9                       # Duration - Normal
++adur.4.0 unreal = 9                       # Duration - Normal
++adur.5.0 unreal = 9                       # Duration - Normal
++adur.6.0 unreal = 9                       # Duration - Normal
++ahdu.2.0 unreal = 5.5                     # Duration - Hero
++ahdu.3.0 unreal = 6                       # Duration - Hero
++ahdu.4.0 unreal = 6.5                     # Duration - Hero
++ahdu.5.0 unreal = 7                       # Duration - Hero
++ahdu.6.0 unreal = 7.5                     # Duration - Hero
++alev.0.0 int = 6                          # Levels
++alsk.0.0 int = 3                          # Level Skip Requirement
++amcs.1.0 int = 90                         # Mana Cost
++amcs.2.0 int = 90                         # Mana Cost
++amcs.3.0 int = 90                         # Mana Cost
++amcs.4.0 int = 90                         # Mana Cost
++amcs.5.0 int = 100                        # Mana Cost
++amcs.6.0 int = 100                        # Mana Cost
++aran.1.0 unreal = 600                     # Cast Range
++aran.2.0 unreal = 750                     # Cast Range
++aran.3.0 unreal = 800                     # Cast Range
++aran.4.0 unreal = 825                     # Cast Range
++aran.5.0 unreal = 850                     # Cast Range
++aran.6.0 unreal = 900                     # Cast Range
++atar.5.0 string = "air,ground,enemy,organic,neutral"  # Targets Allowed
++atar.6.0 string = "air,ground,enemy,organic,neutral"  # Targets Allowed
++
+ [A0KF : AItx]
+ Iatt.1.1 int = 150                      # Attack Bonus
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17167,5 +17167,24 @@
+ [A0K8 : AIsr]
+ ansf.0.0 string = "TRIGSTR_13488"       # Editor Suffix
+ 
++[AChz : ANdh]
++abpx.0.0 int = 2                          # Button Position - Normal (X)
++abpy.0.0 int = 2                          # Button Position - Normal (Y)
++ahky.0.0 string = "C"                     # Hotkey - Normal
++ansf.0.0 string = "(Pos 2 W/X - Drunken)"  # Editor Suffix
++arhk.0.0 string = "E"                     # Hotkey - Learn
++arpx.0.0 int = 2                          # Button Position - Research (X)
++arpy.0.0 int = 0                          # Button Position - Research (Y)
++arut.0.0 string = "In a 250/350/400/450/500/550 radius, enemies move 10/20/30/40/50/60% slower and have a 10/20/30/40/50/60% chance to miss. Breath of Fire can ignite them. Lasts 7/8/9/9/9/9s on units and 5/5.5/6/6.5/7/7.5s on heroes.|nMana 90/90/90/90/100/100|nCooldown (s) 10/11/12/12/12/12|nCast range 600/750/800/825/850/900"  # Tooltip - Learn - Extended
++atp1.4.0 string = "Drunken Haze - [|cffffcc00Level 4|r]"  # Tooltip - Normal
++atp1.5.0 string = "Drunken Haze - [|cffffcc00Level 5|r]"  # Tooltip - Normal
++atp1.6.0 string = "Drunken Haze - [|cffffcc00Level 6|r]"  # Tooltip - Normal
++aub1.1.0 string = "In a 250 radius, enemies move 10% slower and have a 10% chance to miss. Breath of Fire can ignite them. Lasts 7s on units and 5s on heroes.|nMana 90  •  Cooldown (s) 10  •  Cast range 600"  # Tooltip - Normal - Extended
++aub1.2.0 string = "In a 350 radius, enemies move 20% slower and have a 20% chance to miss. Breath of Fire can ignite them. Lasts 8s on units and 5.5s on heroes.|nMana 90  •  Cooldown (s) 11  •  Cast range 750"  # Tooltip - Normal - Extended
++aub1.3.0 string = "In a 400 radius, enemies move 30% slower and have a 30% chance to miss. Breath of Fire can ignite them. Lasts 9s on units and 6s on heroes.|nMana 90  •  Cooldown (s) 12  •  Cast range 800"  # Tooltip - Normal - Extended
++aub1.4.0 string = "In a 450 radius, enemies move 40% slower and have a 40% chance to miss. Breath of Fire can ignite them. Lasts 9s on units and 6.5s on heroes.|nMana 90  •  Cooldown (s) 12  •  Cast range 825"  # Tooltip - Normal - Extended
++aub1.5.0 string = "In a 500 radius, enemies move 50% slower and have a 50% chance to miss. Breath of Fire can ignite them. Lasts 9s on units and 7s on heroes.|nMana 100  •  Cooldown (s) 12  •  Cast range 850"  # Tooltip - Normal - Extended
++aub1.6.0 string = "In a 550 radius, enemies move 60% slower and have a 60% chance to miss. Breath of Fire can ignite them. Lasts 9s on units and 7.5s on heroes.|nMana 100  •  Cooldown (s) 12  •  Cast range 900"  # Tooltip - Normal - Extended
++
+ [A0KF : AItx]
+ ansf.0.0 string = "TRIGSTR_13493"       # Editor Suffix
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -6797,7 +6797,7 @@
+ 
+ [E00U : Emfr]
+ end = base
+-uhab string = "A019,AHtc,ANca,A0TN"
++uhab string = "A019,AHtc,AChz,A0TN"
+ utyp string = "sapper"                  # Unit Classification
+ umpr unreal = 1                         # Mana Regeneration
+ umpi int = 100                          # Mana Initial Amount
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -3101,7 +3101,7 @@
+ [E00U : Emfr]
+ end = base
+ uawt string = "TRIGSTR_9295"
+-utub string = "TRIGSTR_10095"           # Tooltip - Extended
++utub string = "|cffffcc00The Craziest Cat Ever|r  •  Carry  •  Hard|nMoon Walk  •  Thunder Clap  •  Drunken Haze|n|cffffcc00Ultimate|r  Reincarnation|n|n|cffffcc00Normal start and growth per level|r|nSTR  17  +1.8|nAGI  17  +1.8|nINT  16  +2  (primary)|n|nAttacks ground and air units.|nSuggested first skill  •  Thunder Clap"
+ utpr string = "TRIGSTR_9297"
+ utip string = "TRIGSTR_9298"            # Tooltip - Basic
+ unam string = "TRIGSTR_9299"            # Name

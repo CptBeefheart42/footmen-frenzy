@@ -1,0 +1,12 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -24772,7 +24772,7 @@
+ set udg_colossal_unit_type[32]='n04J'
+ set udg_colossal_unit_hp_base[32]=1200
+ set udg_colossal_unit_mp_base[32]=0
+-set udg_unit_armor_type[32]=2
++set udg_colossal_unit_armor_type[32]=2
+ set udg_colossal_unit_armor[32]=4
+ set udg_colossal_unit_dmg_base[32]=50
+ set udg_colossal_unit_bounty_base[32]=35

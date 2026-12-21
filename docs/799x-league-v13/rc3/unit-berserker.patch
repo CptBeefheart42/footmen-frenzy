@@ -1,0 +1,151 @@
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -10268,6 +10268,7 @@
+ anam.0.0 string = "TRIGSTR_11203"       # Name
+ aart.0.0 string = "ReplaceableTextures\\CommandButtons\\BTNRegenerate.blp" # Icon - Normal
+ atp1.1.0 string = "TRIGSTR_11575"       # Tooltip - Normal
++aub1.1.0 string = "This Berserker's passive health regeneration includes an extra 0.5 HP per second." # Tooltip - Normal - Extended
+ 
+ [A0HH : AItp]
+ anam.0.0 string = "TRIGSTR_9396"        # Name
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -375,7 +375,7 @@
+ end = base
+ upgr string = "Rhar,Rhme"               # Upgrades Used
+ ufoo int = 0                            # Food Cost
+-ua1c unreal = 1.6                       # Attack 1 - Cooldown Time
++ua1c unreal = 1.15                      # Attack 1 - Cooldown Time
+ uhrt string = "day" @0                  # Hit Points Regeneration Type
+ uabi string = "A0C0,Aotr,A0HG,Absk,A0BZ" # Normal
+ ua1b int = 25                           # Attack 1 - Damage Base
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -97,7 +97,7 @@
+ 
+ [otbk]
+ end = base
+-utub string = "TRIGSTR_9265"            # Tooltip - Extended
++utub string = "Versatile spear-thrower, effective against air units. Has the Berserk ability, which allows it to deal more damage, but take more damage when attacked.|n|n|cffffcc00Attacks land and air units.|r|n|nTroll Regeneration gains a +0.5 HP/sec passive bonus."            # Tooltip - Extended
+ unsf string = "TRIGSTR_6859"            # Name - Editor Suffix
+ uble real = 0.25                        # Animation - Blend Time (seconds)
+ ua1m string = "gormissile.mdl"          # Attack 1 - Projectile Art
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -2912,6 +2912,7 @@
+     boolean array FFP_f3Only
+     boolean array FFP_dialogFromF3
+     integer HeroPick_DrawNot = 0
++group FFBerserkerRegenUnits = null
+ endglobals
+ 
+ 
+@@ -12928,10 +12929,30 @@
+ function Trig_Unit_Indexer_Actions takes nothing returns nothing
+         call ExecuteFunc("InitializeUnitIndexer")
+     endfunction
+-    //  
+-    // This is the most important function - it provides an index for units as they enter the map
+-    //  
+-    function IndexUnit takes nothing returns boolean
++
++function FFBerserkerRegenTick takes nothing returns nothing
++    local integer index = BlzGroupGetSize(FFBerserkerRegenUnits) - 1
++    local unit u
++    local real life
++    local real maximum
++    loop
++        exitwhen index < 0
++        set u = BlzGroupUnitAt(FFBerserkerRegenUnits, index)
++        if GetUnitTypeId(u) == 0 then
++            call GroupRemoveUnit(FFBerserkerRegenUnits, u)
++        elseif GetUnitTypeId(u) == 'otbk' and GetUnitAbilityLevel(u, 'A0HG') > 0 then
++            set life = GetWidgetLife(u)
++            set maximum = GetUnitState(u, UNIT_STATE_MAX_LIFE)
++            if life > 0.405 and life < maximum then
++                call SetWidgetLife(u, RMinBJ(life + 0.25, maximum))
++            endif
++        endif
++        set index = index - 1
++    endloop
++    set u = null
++endfunction
++
++function IndexUnit takes nothing returns boolean
+         local integer pdex= udg_UDex
+     //  
+     // You can use the boolean UnitIndexerEnabled to protect some of your undesirable units from being indexed
+@@ -12958,6 +12979,9 @@
+         //  
+         set udg_UDexUnits[udg_UDex]=GetFilterUnit()
+         call SetUnitUserData(udg_UDexUnits[udg_UDex], udg_UDex)
++        if GetUnitTypeId(GetFilterUnit()) == 'otbk' and not IsUnitIllusion(GetFilterUnit()) then
++            call GroupAddUnit(FFBerserkerRegenUnits, GetFilterUnit())
++        endif
+         //  
+         // Use a doubly-linked list to store all active indexes
+         //  
+@@ -12975,10 +12999,8 @@
+     endif
+         return false
+     endfunction
+-    //  
+-    // The next function is called each time a unit enters the map
+-    //  
+-    function IndexNewUnit takes nothing returns boolean
++
++function IndexNewUnit takes nothing returns boolean
+         local integer pdex= udg_UDex
+         local integer ndex
+     //  
+@@ -13026,13 +13048,15 @@
+     endif
+         return false
+     endfunction
+-    //  
+-    // The next function initializes the core of the system
+-    //  
+-    function InitializeUnitIndexer takes nothing returns nothing
++
++function InitializeUnitIndexer takes nothing returns nothing
+         local integer i= 0
+         local region re= CreateRegion()
+         local rect r= GetWorldBounds()
++    if FFBerserkerRegenUnits == null then
++        set FFBerserkerRegenUnits=CreateGroup()
++        call TimerStart(CreateTimer(), 0.50, true, function FFBerserkerRegenTick)
++    endif
+     set udg_UnitIndexerEnabled=true
+         call RegionAddRect(re, r)
+         call TriggerRegisterEnterRegion(CreateTrigger(), re, Filter(function IndexNewUnit))
+@@ -13050,8 +13074,6 @@
+     set udg_UnitIndexEvent=3.00
+     set udg_UnitIndexEvent=0.00
+ endfunction
+-
+-//===========================================================================
+ function InitTrig_Unit_Indexer takes nothing returns nothing
+     set gg_trg_Unit_Indexer=CreateTrigger()
+     call TriggerAddAction(gg_trg_Unit_Indexer, function Trig_Unit_Indexer_Actions)
+@@ -48112,7 +48134,7 @@
+ set udg_unit_att_base[16]=41
+ set udg_unit_att_num_dice[16]=1
+ set udg_unit_att_dice_sides[16]=3
+-set udg_unit_att_CD[16]=1.2
++set udg_unit_att_CD[16]=1.15
+ set udg_unit_bounty_base[16]=39
+ set udg_unit_bounty_num_dice[16]=1
+ set udg_unit_bounty_dice_sides[16]=3
+@@ -48623,7 +48645,7 @@
+ set udg_unit_att_base[50]=41
+ set udg_unit_att_num_dice[50]=1
+ set udg_unit_att_dice_sides[50]=3
+-set udg_unit_att_CD[50]=1.2
++set udg_unit_att_CD[50]=1.15
+ set udg_unit_bounty_base[50]=39
+ set udg_unit_bounty_num_dice[50]=1
+ set udg_unit_bounty_dice_sides[50]=3

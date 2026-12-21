@@ -1,0 +1,39 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -407,13 +407,13 @@
+ [hmil]
+ end = base
+ upgr string = "Rhar,Rhme"               # Upgrades Used
+-uabi string = "A0D9,A0A2,A07U,Afbk,Ahsb,A071" # Normal
++uabi string = "A0D9,A0A2,A07U,Afbk,A071" # Normal
+ ubui string = ""                        # Structures Built
+ upri int = 0                            # Priority
+ ufoo int = 0                            # Food Cost
+-uhpm int = 550                          # Hit Points Maximum (Base)
++uhpm int = 950                          # Hit Points Maximum (Base)
+ ua1b int = 19                           # Attack 1 - Damage Base
+-ua1c unreal = 1.55                      # Attack 1 - Cooldown Time
++ua1c unreal = 1.1                 # Attack 1 - Cooldown Time
+ ubba int = 33                           # Gold Bounty Awarded - Base
+ ugol int = 220                          # Gold Cost
+ ua1r int = 0 @0                         # Attack 1 - Range
+@@ -425,7 +425,7 @@
+ ua2b int = 20                           # Attack 2 - Damage Base
+ ua2d int = 1                            # Attack 2 - Damage Number of Dice
+ ua2s int = 2                            # Attack 2 - Damage Sides per Die
+-ua2g string = "structure"               # Attack 2 - Targets Allowed
++ua2g string = ""               # Attack 2 - Targets Allowed
+ umvs int = 400                          # Speed Base
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+ ucbs unreal = 0.1                       # Animation - Cast Backswing
+@@ -435,6 +435,9 @@
+ ulev int = 3                            # Level
+ ucpt unreal = 0.1                       # Animation - Cast Point
+ ua2c unreal = 1.5                       # Attack 2 - Cooldown Time
++udef int = 3 @0                         # Defense Base
++udty string = "medium" @0                # Defense Type
++uaen int = 1
+ 
+ [hwtw]
+ end = base

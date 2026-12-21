@@ -1,0 +1,95 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -35621,5 +35621,55 @@
+ [A0K8 : AIsr]
+ isr2.1.2 unreal = 0.5                   # Damage Reduction
+ 
++[Agh4 : ANht]
++Roa1.1.1 unreal = 0.150000006             # Damage Increase (%)
++Roa1.2.1 unreal = 0.200000003             # Damage Increase (%)
++Roa1.3.1 unreal = 0.300000012             # Damage Increase (%)
++Roa1.4.1 unreal = 0.400000006             # Damage Increase (%)
++Roa1.5.1 unreal = 0.449999988             # Damage Increase (%)
++Roa1.6.1 unreal = 0.5                     # Damage Increase (%)
++Roa2.1.2 int = 2                          # Defense Increase
++Roa2.2.2 int = 3                          # Defense Increase
++Roa2.3.2 int = 4                          # Defense Increase
++Roa2.4.2 int = 6                          # Defense Increase
++Roa2.5.2 int = 8                          # Defense Increase
++Roa2.6.2 int = 10                         # Defense Increase
++aare.1.0 unreal = 600                     # Area of Effect
++aare.2.0 unreal = 700                     # Area of Effect
++aare.3.0 unreal = 900                     # Area of Effect
++aare.4.0 unreal = 900                     # Area of Effect
++aare.5.0 unreal = 950                     # Area of Effect
++aare.6.0 unreal = 1000                    # Area of Effect
++abuf.5.0 string = "BNht"                  # Buffs
++abuf.6.0 string = "BNht"                  # Buffs
++acdn.1.0 unreal = 10                      # Cooldown
++acdn.2.0 unreal = 10                      # Cooldown
++acdn.3.0 unreal = 11                      # Cooldown
++acdn.4.0 unreal = 11                      # Cooldown
++acdn.5.0 unreal = 11                      # Cooldown
++acdn.6.0 unreal = 11                      # Cooldown
++adur.1.0 unreal = 7                       # Duration - Normal
++adur.2.0 unreal = 7                       # Duration - Normal
++adur.3.0 unreal = 7                       # Duration - Normal
++adur.4.0 unreal = 7                       # Duration - Normal
++adur.5.0 unreal = 7                       # Duration - Normal
++adur.6.0 unreal = 7                       # Duration - Normal
++ahdu.1.0 unreal = 7                       # Duration - Hero
++ahdu.2.0 unreal = 7                       # Duration - Hero
++ahdu.3.0 unreal = 7                       # Duration - Hero
++ahdu.4.0 unreal = 7                       # Duration - Hero
++ahdu.5.0 unreal = 7                       # Duration - Hero
++ahdu.6.0 unreal = 7                       # Duration - Hero
++alev.0.0 int = 6                          # Levels
++alsk.0.0 int = 3                          # Level Skip Requirement
++amcs.1.0 int = 70                         # Mana Cost
++amcs.2.0 int = 80                         # Mana Cost
++amcs.3.0 int = 90                         # Mana Cost
++amcs.4.0 int = 100                         # Mana Cost
++amcs.5.0 int = 110                         # Mana Cost
++amcs.6.0 int = 125                        # Mana Cost
++atar.5.0 string = "air,ground,enemy,neutral"  # Targets Allowed
++atar.6.0 string = "air,ground,enemy,neutral"  # Targets Allowed
++
+ [A0KF : AItx]
+ Iatt.1.1 int = 150                      # Attack Bonus
+diff --git a/projects/799x/objects/war3mapSkin.w3a.txt b/projects/799x/objects/war3mapSkin.w3a.txt
+--- a/projects/799x/objects/war3mapSkin.w3a.txt
++++ b/projects/799x/objects/war3mapSkin.w3a.txt
+@@ -17167,5 +17167,20 @@
+ [A0K8 : AIsr]
+ ansf.0.0 string = "TRIGSTR_13488"       # Editor Suffix
+ 
++[Agh4 : ANht]
++ahky.0.0 string = "X"                     # Hotkey - Normal
++ansf.0.0 string = "(Pos 2 W/X)"           # Editor Suffix
++arhk.0.0 string = "W"                     # Hotkey - Learn
++arut.0.0 string = "Reduce the attack damage of enemies within 600/700/900/900/950/1000 by 15/20/30/40/45/50% and their armor by 2/3/4/6/8/10. Lasts 7s on units and 7s on heroes.|nMana 50/60/70/80/90/100|nCooldown (s) 10/10/11/11/11/11"  # Tooltip - Learn - Extended
++atp1.4.0 string = "Howl of Terror - [|cffffcc00Level 4|r]"  # Tooltip - Normal
++atp1.5.0 string = "Howl of Terror - [|cffffcc00Level 5|r]"  # Tooltip - Normal
++atp1.6.0 string = "Howl of Terror - [|cffffcc00Level 6|r]"  # Tooltip - Normal
++aub1.1.0 string = "Reduce the attack damage of enemies within 600 by 15% and their armor by 2. Lasts 7s on units and 7s on heroes.|nMana 70  •  Cooldown (s) 10"  # Tooltip - Normal - Extended
++aub1.2.0 string = "Reduce the attack damage of enemies within 700 by 20% and their armor by 3. Lasts 7s on units and 7s on heroes.|nMana 80  •  Cooldown (s) 10"  # Tooltip - Normal - Extended
++aub1.3.0 string = "Reduce the attack damage of enemies within 900 by 30% and their armor by 4. Lasts 7s on units and 7s on heroes.|nMana 90  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
++aub1.4.0 string = "Reduce the attack damage of enemies within 900 by 40% and their armor by 6. Lasts 7s on units and 7s on heroes.|nMana 100  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
++aub1.5.0 string = "Reduce the attack damage of enemies within 950 by 45% and their armor by 8. Lasts 7s on units and 7s on heroes.|nMana 110  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
++aub1.6.0 string = "Reduce the attack damage of enemies within 1000 by 50% and their armor by 10. Lasts 7s on units and 7s on heroes.|nMana 125  •  Cooldown (s) 11"  # Tooltip - Normal - Extended
++
+ [A0KF : AItx]
+ ansf.0.0 string = "TRIGSTR_13493"       # Editor Suffix
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -10085,7 +10085,7 @@
+ ulum int = 0                            # Lumber Cost
+ usrg int = 3600                         # Stock Replenish Interval
+ ustp unreal = 2
+-uhab string = "A0GU,ANht,A0H8,A0GL"
++uhab string = "A0GU,Agh4,A0H8,A0GL"
+ ubba int = 250                          # Gold Bounty Awarded - Base
+ upgr string = ""                        # Upgrades Used
+ urac string = "other"                   # Race

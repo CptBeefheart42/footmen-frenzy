@@ -1,0 +1,971 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -2912,6 +2912,54 @@
+     boolean array FFP_f3Only
+     boolean array FFP_dialogFromF3
+     integer HeroPick_DrawNot = 0
++integer ffgs_unit_limit= 0
++integer ffgs_unit_type_limit= 0
++real ffgs_spawn_hp_multiplier= 0.0
++real ffgs_premass_seconds= 0.0
++real ffgs_premass_bonus_lead= 0.0
++real ffgs_mass_bonus_interval= 0.0
++real ffgs_mass_duration_normal= 0.0
++real ffgs_mass_duration_special= 0.0
++real ffgs_ai_hero_pick_seconds= 0.0
++real ffgs_footmen_increase_seconds= 0.0
++real ffgs_bounty_increase_seconds= 0.0
++real ffgs_tech1_default_seconds= 0.0
++real ffgs_tech1_alternate_seconds= 0.0
++real ffgs_tech1_fast_seconds= 0.0
++real ffgs_tech2_seconds= 0.0
++real ffgs_tech3_seconds= 0.0
++integer array ffgs_mass_bonus_spawns
++real array ffgs_spawn_interval
++boolean array ffgs_spawn_enabled
++boolean array ffgs_spawn_enabled_player
++boolean array ffgs_spawn_unlocked
++integer array ffgs_spawn_unlock_phase
++boolean ffgs_scheduler_enabled= false
++boolean ffgs_legacy_triggers_disabled= false
++boolean ffgs_mass_bonus_enabled= false
++real ffgs_tick_seconds= 0.0
++integer ffgs_player_batch= 0
++boolean ffgs_unlock_free_running_phase= false
++integer array ffgs_spawn_ticks
++integer array ffgs_spawn_countdown
++boolean array ffgs_xmas_enabled
++boolean array ffgs_obs_enabled
++boolean array ffgs_han_enabled
++integer array ffgs_han_hp_per_level
++integer array ffgs_combat_slot
++boolean array ffgs_r004_enabled
++boolean array ffgs_force_level_two
++boolean array ffgs_footmen_rules
++boolean array ffgs_autosend_enabled
++unit array ffgs_new_unit
++group ffgs_count_group= null
++timer ffgs_scheduler_timer= null
++real ffgs_center_x= 0.0
++real ffgs_center_y= 0.0
++boolean ffgs_scheduler_started= false
++boolean ffgs_mass_mode= false
++integer ffgs_max_phase_unlocked= 0
++integer ffgs_validation_errors= 0
+ endglobals
+ 
+ 
+@@ -24090,11 +24138,631 @@
+     return true
+ endfunction
+ 
++function FFGS_InitSettings takes nothing returns nothing
++    // ---- Spawn ----
++    set ffgs_spawn_enabled[0]=true
++    set ffgs_spawn_enabled[1]=true
++    set ffgs_spawn_enabled[2]=true
++    set ffgs_spawn_enabled[3]=true
++    set ffgs_spawn_enabled[4]=true
++    set ffgs_spawn_enabled[5]=true
++    set ffgs_spawn_enabled[6]=true
++    set ffgs_spawn_enabled[7]=true
++    set ffgs_spawn_enabled[8]=true
++    set ffgs_spawn_enabled[9]=true
++    set ffgs_spawn_enabled[10]=true
++    set ffgs_spawn_enabled[11]=true
++    set ffgs_spawn_enabled[12]=true
++    set ffgs_spawn_enabled[13]=true
++    set ffgs_spawn_enabled[14]=true
++    set ffgs_spawn_enabled[15]=true
++    set ffgs_spawn_enabled[16]=true
++    set ffgs_spawn_enabled[17]=true
++    set ffgs_spawn_enabled[18]=true
++    set ffgs_spawn_enabled[19]=true
++    set ffgs_spawn_enabled[20]=true
++    set ffgs_spawn_enabled[21]=true
++    set ffgs_spawn_enabled[22]=true
++    set ffgs_spawn_enabled[23]=true
++    set ffgs_spawn_enabled[24]=true
++    set ffgs_spawn_enabled[25]=true
++    set ffgs_spawn_enabled[26]=true
++    set ffgs_spawn_enabled[27]=true
++    set ffgs_spawn_enabled[28]=true
++    set ffgs_spawn_enabled[29]=true
++    set ffgs_spawn_enabled[30]=true
++    set ffgs_spawn_enabled[31]=true
++    set ffgs_spawn_enabled[32]=true
++    set ffgs_spawn_enabled[33]=true
++    set ffgs_spawn_enabled[34]=true
++    set ffgs_spawn_enabled[35]=true
++    set ffgs_spawn_enabled[36]=true
++    set ffgs_spawn_enabled[37]=true
++    set ffgs_spawn_enabled[38]=true
++    set ffgs_spawn_enabled[39]=true
++    set ffgs_spawn_enabled[40]=true
++    set ffgs_spawn_enabled[41]=true
++    set ffgs_spawn_enabled[42]=true
++    set ffgs_spawn_enabled[43]=true
++    set ffgs_spawn_enabled[44]=true
++    set ffgs_spawn_enabled[45]=true
++    set ffgs_spawn_enabled[46]=true
++    set ffgs_spawn_enabled[47]=true
++    set ffgs_spawn_enabled[48]=true
++    set ffgs_spawn_enabled[49]=true
++    set ffgs_spawn_enabled[50]=true
++    set ffgs_spawn_interval[0]=8.00
++    set ffgs_spawn_interval[1]=8.00
++    set ffgs_spawn_interval[2]=8.00
++    set ffgs_spawn_interval[3]=8.00
++    set ffgs_spawn_interval[4]=8.00
++    set ffgs_spawn_interval[5]=8.00
++    set ffgs_spawn_interval[6]=8.00
++    set ffgs_spawn_interval[7]=8.00
++    set ffgs_spawn_interval[8]=8.00
++    set ffgs_spawn_interval[9]=8.00
++    set ffgs_spawn_interval[10]=8.00
++    set ffgs_spawn_interval[11]=8.00
++    set ffgs_spawn_interval[12]=8.00
++    set ffgs_spawn_interval[13]=8.00
++    set ffgs_spawn_interval[14]=6.25
++    set ffgs_spawn_interval[15]=6.25
++    set ffgs_spawn_interval[16]=6.25
++    set ffgs_spawn_interval[17]=6.25
++    set ffgs_spawn_interval[18]=6.25
++    set ffgs_spawn_interval[19]=6.25
++    set ffgs_spawn_interval[20]=6.25
++    set ffgs_spawn_interval[21]=8.75
++    set ffgs_spawn_interval[22]=8.75
++    set ffgs_spawn_interval[23]=8.75
++    set ffgs_spawn_interval[24]=8.75
++    set ffgs_spawn_interval[25]=8.75
++    set ffgs_spawn_interval[26]=8.75
++    set ffgs_spawn_interval[27]=8.75
++    set ffgs_spawn_interval[28]=8.75
++    set ffgs_spawn_interval[29]=8.75
++    set ffgs_spawn_interval[30]=8.75
++    set ffgs_spawn_interval[31]=8.00
++    set ffgs_spawn_interval[32]=8.00
++    set ffgs_spawn_interval[33]=8.00
++    set ffgs_spawn_interval[34]=8.00
++    set ffgs_spawn_interval[35]=8.00
++    set ffgs_spawn_interval[36]=8.00
++    set ffgs_spawn_interval[37]=8.00
++    set ffgs_spawn_interval[38]=8.00
++    set ffgs_spawn_interval[39]=8.00
++    set ffgs_spawn_interval[40]=8.00
++    set ffgs_spawn_interval[41]=8.00
++    set ffgs_spawn_interval[42]=8.00
++    set ffgs_spawn_interval[43]=8.00
++    set ffgs_spawn_interval[44]=6.25
++    set ffgs_spawn_interval[45]=6.25
++    set ffgs_spawn_interval[46]=6.25
++    set ffgs_spawn_interval[47]=6.25
++    set ffgs_spawn_interval[48]=6.25
++    set ffgs_spawn_interval[49]=6.25
++    set ffgs_spawn_interval[50]=6.25
++    set ffgs_spawn_unlock_phase[0]=0
++    set ffgs_spawn_unlock_phase[1]=0
++    set ffgs_spawn_unlock_phase[2]=0
++    set ffgs_spawn_unlock_phase[3]=0
++    set ffgs_spawn_unlock_phase[4]=0
++    set ffgs_spawn_unlock_phase[5]=0
++    set ffgs_spawn_unlock_phase[6]=0
++    set ffgs_spawn_unlock_phase[7]=0
++    set ffgs_spawn_unlock_phase[8]=0
++    set ffgs_spawn_unlock_phase[9]=0
++    set ffgs_spawn_unlock_phase[10]=0
++    set ffgs_spawn_unlock_phase[11]=0
++    set ffgs_spawn_unlock_phase[12]=0
++    set ffgs_spawn_unlock_phase[13]=0
++    set ffgs_spawn_unlock_phase[14]=1
++    set ffgs_spawn_unlock_phase[15]=1
++    set ffgs_spawn_unlock_phase[16]=1
++    set ffgs_spawn_unlock_phase[17]=1
++    set ffgs_spawn_unlock_phase[18]=1
++    set ffgs_spawn_unlock_phase[19]=1
++    set ffgs_spawn_unlock_phase[20]=1
++    set ffgs_spawn_unlock_phase[21]=1
++    set ffgs_spawn_unlock_phase[22]=1
++    set ffgs_spawn_unlock_phase[23]=1
++    set ffgs_spawn_unlock_phase[24]=1
++    set ffgs_spawn_unlock_phase[25]=1
++    set ffgs_spawn_unlock_phase[26]=1
++    set ffgs_spawn_unlock_phase[27]=1
++    set ffgs_spawn_unlock_phase[28]=1
++    set ffgs_spawn_unlock_phase[29]=1
++    set ffgs_spawn_unlock_phase[30]=1
++    set ffgs_spawn_unlock_phase[31]=0
++    set ffgs_spawn_unlock_phase[32]=0
++    set ffgs_spawn_unlock_phase[33]=0
++    set ffgs_spawn_unlock_phase[34]=0
++    set ffgs_spawn_unlock_phase[35]=0
++    set ffgs_spawn_unlock_phase[36]=0
++    set ffgs_spawn_unlock_phase[37]=0
++    set ffgs_spawn_unlock_phase[38]=0
++    set ffgs_spawn_unlock_phase[39]=0
++    set ffgs_spawn_unlock_phase[40]=0
++    set ffgs_spawn_unlock_phase[41]=0
++    set ffgs_spawn_unlock_phase[42]=0
++    set ffgs_spawn_unlock_phase[43]=0
++    set ffgs_spawn_unlock_phase[44]=1
++    set ffgs_spawn_unlock_phase[45]=1
++    set ffgs_spawn_unlock_phase[46]=1
++    set ffgs_spawn_unlock_phase[47]=1
++    set ffgs_spawn_unlock_phase[48]=1
++    set ffgs_spawn_unlock_phase[49]=1
++    set ffgs_spawn_unlock_phase[50]=1
++    set ffgs_spawn_unlocked[0]=true
++    set ffgs_spawn_unlocked[1]=true
++    set ffgs_spawn_unlocked[2]=true
++    set ffgs_spawn_unlocked[3]=true
++    set ffgs_spawn_unlocked[4]=true
++    set ffgs_spawn_unlocked[5]=true
++    set ffgs_spawn_unlocked[6]=true
++    set ffgs_spawn_unlocked[7]=true
++    set ffgs_spawn_unlocked[8]=true
++    set ffgs_spawn_unlocked[9]=true
++    set ffgs_spawn_unlocked[10]=true
++    set ffgs_spawn_unlocked[11]=true
++    set ffgs_spawn_unlocked[12]=true
++    set ffgs_spawn_unlocked[13]=true
++    set ffgs_spawn_unlocked[14]=false
++    set ffgs_spawn_unlocked[15]=false
++    set ffgs_spawn_unlocked[16]=false
++    set ffgs_spawn_unlocked[17]=false
++    set ffgs_spawn_unlocked[18]=false
++    set ffgs_spawn_unlocked[19]=false
++    set ffgs_spawn_unlocked[20]=false
++    set ffgs_spawn_unlocked[21]=false
++    set ffgs_spawn_unlocked[22]=false
++    set ffgs_spawn_unlocked[23]=false
++    set ffgs_spawn_unlocked[24]=false
++    set ffgs_spawn_unlocked[25]=false
++    set ffgs_spawn_unlocked[26]=false
++    set ffgs_spawn_unlocked[27]=false
++    set ffgs_spawn_unlocked[28]=false
++    set ffgs_spawn_unlocked[29]=false
++    set ffgs_spawn_unlocked[30]=false
++    set ffgs_spawn_unlocked[31]=true
++    set ffgs_spawn_unlocked[32]=true
++    set ffgs_spawn_unlocked[33]=true
++    set ffgs_spawn_unlocked[34]=true
++    set ffgs_spawn_unlocked[35]=true
++    set ffgs_spawn_unlocked[36]=true
++    set ffgs_spawn_unlocked[37]=true
++    set ffgs_spawn_unlocked[38]=true
++    set ffgs_spawn_unlocked[39]=true
++    set ffgs_spawn_unlocked[40]=true
++    set ffgs_spawn_unlocked[41]=true
++    set ffgs_spawn_unlocked[42]=true
++    set ffgs_spawn_unlocked[43]=true
++    set ffgs_spawn_unlocked[44]=false
++    set ffgs_spawn_unlocked[45]=false
++    set ffgs_spawn_unlocked[46]=false
++    set ffgs_spawn_unlocked[47]=false
++    set ffgs_spawn_unlocked[48]=false
++    set ffgs_spawn_unlocked[49]=false
++    set ffgs_spawn_unlocked[50]=false
++    // ---- Mass ----
++    set ffgs_mass_bonus_interval=20.00
++    set ffgs_mass_bonus_spawns[1]=3
++    set ffgs_mass_bonus_spawns[2]=4
++    set ffgs_mass_bonus_spawns[3]=5
++    set ffgs_mass_bonus_spawns[4]=4
++    set ffgs_mass_bonus_spawns[5]=4
++    set ffgs_mass_bonus_spawns[6]=0
++    set ffgs_mass_bonus_spawns[7]=0
++    set ffgs_mass_bonus_spawns[8]=0
++    set ffgs_mass_duration_normal=148.50
++    set ffgs_mass_duration_special=1.00
++    set ffgs_premass_bonus_lead=5.00
++    set ffgs_premass_seconds=90.00
++    // ---- Timeline ----
++    set ffgs_ai_hero_pick_seconds=15.00
++    set ffgs_bounty_increase_seconds=2820.00
++    set ffgs_footmen_increase_seconds=480.00
++    set ffgs_tech1_alternate_seconds=290.00
++    set ffgs_tech1_default_seconds=240.00
++    set ffgs_tech1_fast_seconds=10.00
++    set ffgs_tech2_seconds=540.00
++    set ffgs_tech3_seconds=720.00
++    // ---- Limits ----
++    set ffgs_unit_limit=60
++    set ffgs_unit_type_limit=60
++    // ---- Multipliers ----
++    set ffgs_spawn_hp_multiplier=1.00
++    // ---- Toggle ----
++    set ffgs_legacy_triggers_disabled=true
++    set ffgs_mass_bonus_enabled=true
++    set ffgs_scheduler_enabled=true
++    set ffgs_player_batch=12
++    set ffgs_tick_seconds=0.25
++    set ffgs_unlock_free_running_phase=true
++endfunction
++
++function FFGS_LivingSpawnFilter takes nothing returns boolean
++    local unit u= GetFilterUnit()
++    local boolean result= IsUnitAliveBJ(u) and udg_Is_A_Spawn[GetUnitUserData(u)]
++    set u=null
++    return result
++endfunction
++
++function FFGS_CountLivingSpawns takes player whichPlayer returns integer
++    local integer n
++    call GroupEnumUnitsOfPlayer(ffgs_count_group, whichPlayer, Condition(function FFGS_LivingSpawnFilter))
++    set n=BlzGroupGetSize(ffgs_count_group)
++    call GroupClear(ffgs_count_group)
++    return n
++endfunction
++
++function FFGS_CountLivingOfType takes integer unitId,player whichPlayer returns integer
++    local integer n
++    local integer i=0
++    local unit u
++    set bj_livingPlayerUnitsTypeId=unitId
++    call GroupEnumUnitsOfPlayer(ffgs_count_group, whichPlayer, filterLivingPlayerUnitsOfTypeId)
++    set n=BlzGroupGetSize(ffgs_count_group)
++    call GroupClear(ffgs_count_group)
++    return n
++endfunction
++
++function FFGS_ComputeStats takes integer idx,integer pn returns nothing
++    local player p= ConvertedPlayer(pn)
++    local integer lvl
++    local integer src = ffgs_combat_slot[idx]
++
++    set udg_unit_att_num_dice_actual[idx]=( udg_unit_att_num_dice[src] + GetPlayerTechCountSimple('Rhme', p) )
++    set udg_unit_armor_actual[idx]=( udg_unit_armor[src] + ( I2R(GetPlayerTechCountSimple('Rhar', p)) * 2.00 ) )
++    set udg_unit_att_actual[idx]=udg_unit_att_base[src]
++
++    if ffgs_obs_enabled[src] and ( GetPlayerTechCountSimple('Robs', p) > 0 ) then
++        set lvl=GetPlayerTechCountSimple('Robs', p)
++        if lvl == 1 then
++            set udg_unit_HP_actual[idx]=( udg_unit_HP[src] + 100 )
++            set udg_unit_att_actual[idx]=( udg_unit_att_actual[idx] + 3 )
++        else
++            set udg_unit_HP_actual[idx]=( ( udg_unit_HP[src] + 100 ) + ( 45 * ( lvl - 1 ) ) )
++            set udg_unit_att_actual[idx]=( ( udg_unit_att_actual[idx] + 3 ) + ( 2 * ( lvl - 1 ) ) )
++        endif
++    else
++        if ffgs_han_enabled[src] and ( GetPlayerTechCountSimple('Rhan', p) > 0 ) then
++            set lvl=GetPlayerTechCountSimple('Rhan', p)
++            if lvl == 1 then
++                set udg_unit_HP_actual[idx]=( udg_unit_HP[src] + 100 )
++            else
++                set udg_unit_HP_actual[idx]=( ( udg_unit_HP[src] + 100 ) + ( ffgs_han_hp_per_level[src] * ( lvl - 1 ) ) )
++            endif
++        else
++            set udg_unit_HP_actual[idx]=udg_unit_HP[src]
++        endif
++    endif
++
++    if ffgs_r004_enabled[src] and ( GetPlayerTechCountSimple('R004', p) > 0 ) then
++        set lvl=GetPlayerTechCountSimple('R004', p)
++        if lvl == 1 then
++            set udg_unit_range_actual[idx]=( udg_unit_range[src] + 100.00 )
++        else
++            set udg_unit_range_actual[idx]=( ( udg_unit_range[src] + 100.00 ) + ( 55.00 * ( I2R(lvl) - 1 ) ) )
++        endif
++    else
++        set udg_unit_range_actual[idx]=udg_unit_range[src]
++    endif
++
++    set p=null
++endfunction
++
++function MF_SetAttackRange takes unit u, real desired returns nothing
++    local real primary = BlzGetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_RANGE, 0)
++    local real secondary = BlzGetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_RANGE, 1)
++    call BlzSetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_RANGE, 1, desired - primary + secondary)
++endfunction
++
++function FFGS_ApplyUnit takes unit u, integer idx, integer pn returns nothing
++    local integer src = ffgs_combat_slot[idx]
++    if u == null then
++        return
++    endif
++    // xmas
++    if ffgs_xmas_enabled[src] and ( udg_xmas[pn] == true ) then
++        call UnitAddAbility(u, 'A0DD')
++    endif
++    // stats
++    set udg_Is_A_Spawn[GetUnitUserData(u)] = true
++    call BlzSetUnitArmor(u, udg_unit_armor_actual[idx])
++    call BlzSetUnitMaxHP(u, R2I(( I2R(udg_unit_HP_actual[idx]) * udg_hp_buff )))
++    call BlzSetUnitRealField(u, UNIT_RF_HP, GetUnitState(u, UNIT_STATE_MAX_LIFE))
++    call BlzSetUnitIntegerField(u, UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[src])
++    call BlzSetUnitBaseDamage(u, udg_unit_att_actual[idx], 0)
++    call BlzSetUnitDiceNumber(u, udg_unit_att_num_dice_actual[idx], 0)
++    call BlzSetUnitDiceSides(u, udg_unit_att_dice_sides[src], 0)
++    call BlzSetUnitWeaponRealField(u, UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[src])
++    call MF_SetAttackRange(u, udg_unit_range_actual[idx])
++    // W-RC6 eight-second spawn paths end at level two regardless of the configured tier.
++    if src != 0 and ffgs_force_level_two[src] then
++        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 2)
++    else
++        call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, udg_unit_level[src])
++    endif
++    // bounty
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[idx])
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[idx])
++    call BlzSetUnitIntegerField(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[idx])
++    // footmen - invul premass
++    if ffgs_footmen_rules[src] and ( udg_spawnprotection == true ) then
++        call UnitAddAbility(u, 'Avul')
++    endif
++    // Non-footmen send before mass; footmen wait for Mass START.
++    if udg_mode_overdrive and ( ( not ffgs_footmen_rules[src] ) or ( udg_mass_active == true ) ) and ( udg_autosend[pn] == true ) then
++        call IssuePointOrder(u, "attack", ffgs_center_x, ffgs_center_y)
++    elseif ffgs_autosend_enabled[src] and ( ( not ffgs_footmen_rules[src] ) or ( udg_mass_active == true ) ) and ( udg_autosend[pn] == true ) and ( ( ffgs_mass_mode == false ) or ( udg_mode_no_mass == false ) ) then
++        call IssuePointOrder(u, "attack", ffgs_center_x, ffgs_center_y)
++    else
++        call IssueImmediateOrder(u, "stop")
++    endif
++    // footmen level before 8 minutes
++    if ffgs_force_level_two[src] and ffgs_footmen_rules[src] then
++        if ( udg_Footmen_Is_Level_2 == false ) and ffgs_footmen_rules[src] then
++            call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 1)
++        else
++            call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 2)
++        endif
++        if ( udg_Footmen_Is_Level_2 == false ) and ( udg_mode_overdrive == true ) and ffgs_footmen_rules[src] then
++            call BlzSetUnitIntegerField(u, UNIT_IF_LEVEL, 1)
++        endif
++    endif
++endfunction
++
++function FFGS_SpawnForPlayer takes integer idx, integer pn, integer count returns nothing
++    local player p = ConvertedPlayer(pn)
++    local real x = GetUnitX(udg_base[pn])
++    local real y = GetUnitY(udg_base[pn])
++    local real heading = bj_UNIT_FACING
++    local integer team = (pn - 1) / 3
++    local integer sequence
++    local integer i = 1
++
++    loop
++        exitwhen i > count
++        set ffgs_new_unit[i]=CreateUnit(p,udg_spawn_unit[idx],x,y,heading)
++        set i = i + 1
++    endloop
++
++    call FFGS_ComputeStats(idx, pn)
++
++    set i = 1
++    loop
++        exitwhen i > count
++        call FFGS_ApplyUnit(ffgs_new_unit[i], idx, pn)
++        set ffgs_new_unit[i] = null
++        set i = i + 1
++    endloop
++
++    set p = null
++endfunction
++
++function FFGS_PlayerEligible takes integer idx,integer pn,integer count returns boolean
++    if count <= 0 then
++        return false
++    endif
++    if udg_unit_production[pn] != true then
++        return false
++    endif
++    if IsUnitAliveBJ(udg_base[pn]) != true then
++        return false
++    endif
++    if GetUnitTypeId(udg_base[pn]) != udg_base_type[idx] then
++        return false
++    endif
++    if ffgs_spawn_enabled_player[51 * pn + idx] == false then
++        return false
++    endif
++    // RC5 allows a full wave while existing units of this type are at most 60.
++    if FFGS_CountLivingOfType(udg_spawn_unit[idx] , ConvertedPlayer(pn)) > ffgs_unit_type_limit then
++        return false
++    endif
++    return true
++endfunction
++
++function FFGS_ProcessIndex takes integer idx returns nothing
++    local integer pn= 1
++    loop
++        exitwhen pn > ffgs_player_batch
++        if FFGS_PlayerEligible(idx , pn , udg_number_of_spawned_units[pn]) then
++            call FFGS_SpawnForPlayer(idx , pn , udg_number_of_spawned_units[pn])
++        endif
++        set pn=pn + 1
++    endloop
++    // Preserve the legacy loop index for other existing callers.
++    set udg_X_playernumber=ffgs_player_batch + 1
++endfunction
++
++function FFGS_Tick takes nothing returns nothing
++    local integer idx= 0
++    loop
++        exitwhen idx > 50
++        if ffgs_spawn_ticks[idx] > 0 then
++            set ffgs_spawn_countdown[idx]=ffgs_spawn_countdown[idx] - 1
++            if ffgs_spawn_countdown[idx] <= 0 then
++                set ffgs_spawn_countdown[idx]=ffgs_spawn_ticks[idx]
++                if ffgs_spawn_enabled[idx] and ffgs_spawn_unlocked[idx] and ( udg_balanced == false ) then
++                    call FFGS_ProcessIndex(idx)
++                endif
++            endif
++        endif
++        set idx=idx + 1
++    endloop
++endfunction
++
++function FFGS_MassBonusSpawn takes nothing returns nothing
++    local integer pn= 1
++    local integer count
++    set udg_Mass_Cycle=( udg_Mass_Cycle + 1 )
++    if udg_Mass_Bonus_Spawns[udg_Mass_Cycle] == 0 then
++        call PauseTimer(udg_spawnMassTimer)
++    endif
++    if ffgs_mass_bonus_enabled == false then
++        return
++    endif
++    set count=udg_Mass_Bonus_Spawns[udg_Mass_Cycle]
++    set ffgs_mass_mode=true
++    loop
++        exitwhen pn > ffgs_player_batch
++        if FFGS_PlayerEligible(0 , pn , count) then
++            call FFGS_SpawnForPlayer(0 , pn , count)
++        endif
++        set pn=pn + 1
++    endloop
++    set ffgs_mass_mode=false
++    set udg_X_playernumber=ffgs_player_batch + 1
++endfunction
++
++function FFGS_UnlockPhase takes integer phase returns nothing
++    local integer idx= 0
++    if phase <= ffgs_max_phase_unlocked then
++        return
++    endif
++    set ffgs_max_phase_unlocked=phase
++    loop
++        exitwhen idx > 50
++        if ( ffgs_spawn_unlocked[idx] == false ) and ( ffgs_spawn_unlock_phase[idx] > 0 ) and ( ffgs_spawn_unlock_phase[idx] <= phase ) then
++            set ffgs_spawn_unlocked[idx]=true
++            if ffgs_unlock_free_running_phase == false then
++                set ffgs_spawn_countdown[idx]=ffgs_spawn_ticks[idx]
++            endif
++        endif
++        set idx=idx + 1
++    endloop
++endfunction
++
++function FFGS_InitBehaviourTables takes nothing returns nothing
++    local integer i= 0
++    loop
++        exitwhen i > 50
++        set ffgs_xmas_enabled[i]=( ( i <= 20 ) or ( i >= 31 ) )
++        set ffgs_obs_enabled[i]=false
++        set ffgs_han_enabled[i]=false
++        set ffgs_han_hp_per_level[i]=45
++        set ffgs_r004_enabled[i]=false
++        set ffgs_force_level_two[i]=( ( i <= 13 ) or ( ( i >= 31 ) and ( i <= 43 ) ) )
++        set ffgs_autosend_enabled[i]=( ( i <= 13 ) or ( ( i >= 31 ) and ( i <= 43 ) ) )
++        set ffgs_footmen_rules[i]=( i == 0 )
++        set i=i + 1
++    endloop
++
++    set ffgs_han_enabled[1]=true
++    set ffgs_han_enabled[2]=true
++    set ffgs_han_enabled[14]=true
++    set ffgs_han_enabled[34]=true
++    set ffgs_han_enabled[35]=true
++    set ffgs_han_enabled[49]=true
++
++    set ffgs_obs_enabled[6]=true
++    set ffgs_obs_enabled[10]=true
++    set ffgs_obs_enabled[11]=true
++    set ffgs_obs_enabled[12]=true
++    set ffgs_obs_enabled[24]=true
++    set ffgs_obs_enabled[25]=true
++    set ffgs_obs_enabled[29]=true
++    set ffgs_obs_enabled[30]=true
++    set ffgs_obs_enabled[40]=true
++    set ffgs_obs_enabled[41]=true
++    set ffgs_obs_enabled[42]=true
++    set ffgs_obs_enabled[43]=true
++
++    set ffgs_r004_enabled[3]=true
++    set ffgs_r004_enabled[4]=true
++    set ffgs_r004_enabled[5]=true
++    set ffgs_r004_enabled[15]=true
++    set ffgs_r004_enabled[32]=true
++    set ffgs_r004_enabled[33]=true
++    set ffgs_r004_enabled[46]=true
++endfunction
++
++function FFGS_SchedulerStart takes nothing returns nothing
++    local integer idx = 0
++    local integer pn = 1
++    local integer t
++
++    if ffgs_scheduler_started then
++        return
++    endif
++    if ffgs_scheduler_enabled == false then
++        return
++    endif
++    set ffgs_scheduler_started = true
++
++    set ffgs_center_x = GetRectCenterX(GetPlayableMapRect())
++    set ffgs_center_y = GetRectCenterY(GetPlayableMapRect())
++    set ffgs_count_group = CreateGroup()
++    if ( ffgs_player_batch < 1 ) or ( ffgs_player_batch > 12 ) then
++        set ffgs_player_batch = 12
++        set ffgs_validation_errors = ffgs_validation_errors + 1
++    endif
++    if ffgs_tick_seconds <= 0.00 then
++        set ffgs_tick_seconds = 0.25
++        set ffgs_validation_errors = ffgs_validation_errors + 1
++    endif
++
++    call FFGS_InitBehaviourTables()
++
++    loop
++        exitwhen pn > 12
++        set idx = 0
++        loop
++            exitwhen idx > 50
++            set ffgs_spawn_enabled_player[51 * pn + idx] = true
++            set idx = idx + 1
++        endloop
++
++        if udg_mode_overdrive then
++        endif
++        set pn = pn + 1
++    endloop
++    set idx = 0
++
++    loop
++        exitwhen idx > 50
++        if ( udg_spawn_unit[idx] == 0 ) or ( udg_base_type[idx] == 0 ) then
++            set ffgs_spawn_enabled[idx] = false
++            set ffgs_validation_errors = ffgs_validation_errors + 1
++        endif
++        if ffgs_spawn_interval[idx] <= 0.00 then
++            set ffgs_spawn_enabled[idx] = false
++            set ffgs_validation_errors = ffgs_validation_errors + 1
++        endif
++        if ffgs_spawn_enabled[idx] then
++            set t = R2I(( ffgs_spawn_interval[idx] / ffgs_tick_seconds ) + 0.5)
++            if t < 1 then
++                set t = 1
++            endif
++        else
++            set t = 0
++        endif
++        set ffgs_spawn_ticks[idx] = t
++        set ffgs_spawn_countdown[idx] = t
++        set idx = idx + 1
++    endloop
++
++    if ffgs_legacy_triggers_disabled then
++        call DisableTrigger(gg_trg_eight_start_timer)
++        call DisableTrigger(gg_trg_eight)
++        call DisableTrigger(gg_trg_five)
++        call DisableTrigger(gg_trg_ten)
++        call DisableTrigger(gg_trg_eight_new)
++        call DisableTrigger(gg_trg_ten_new)
++        call DisableTrigger(gg_trg_twelve_new)
++        call PauseTimer(udg_spawnTimer)
++    endif
++
++    set ffgs_scheduler_timer = CreateTimer()
++    call TimerStart(ffgs_scheduler_timer, ffgs_tick_seconds, true, function FFGS_Tick)
++endfunction
++
+ function Trig_Tech_Delay_T1_Func005A takes nothing returns nothing
+     if ( Trig_Tech_Delay_T1_Func005Func001C() ) then
+         call SetPlayerTechResearchedSwap('R00D', 1, GetEnumPlayer())
+-        call EnableTrigger(gg_trg_ten)
+-        call EnableTrigger(gg_trg_five)
++        call FFGS_UnlockPhase(1)
+     else
+         call DoNothing()
+     endif
+@@ -47862,6 +48530,8 @@
+ endfunction
+ 
+ function Trig_set_spawn_variables_Actions takes nothing returns nothing
++local integer slot=0
++local integer primary
+ 
+ // Footmen
+ set udg_spawn_unit[0]='hfoo'
+@@ -48631,6 +49301,18 @@
+ set udg_unit_level[50]=3
+ 
+ 
++// A switch changes the producing building. Use the original troop for
++// combat and upgrades, retaining the base's timer and RC3 bounty.
++loop
++    exitwhen slot > 50
++    set primary=0
++    loop
++        exitwhen primary == slot or udg_spawn_unit[primary] == udg_spawn_unit[slot]
++        set primary=primary+1
++    endloop
++    set ffgs_combat_slot[slot]=primary
++    set slot=slot+1
++endloop
+ call DestroyTrigger(GetTriggeringTrigger())
+ 
+ endfunction
+@@ -49844,237 +50526,7 @@
+ endfunction
+ 
+ function Trig_eight_mass_bonus_Actions takes nothing returns nothing
+-    // The cycle determines how many Mass_Bonus_Spawns there are:
+-    set udg_Mass_Cycle=( udg_Mass_Cycle + 1 )
+-    //                     
+-    // Pause the mass bonus footies timer:
+-    if ( Trig_eight_mass_bonus_Func005C() ) then
+-        call PauseTimerBJ(true, udg_spawnMassTimer)
+-    else
+-    endif
+-    //                     
+-    set udg_X_playernumber=1
+-    loop
+-        exitwhen udg_X_playernumber > 12
+-        // 0 = Footmen:
+-        set udg_X_base=0
+-        if ( Trig_eight_mass_bonus_Func007Func003C() ) then
+-            set udg_spawnCount=udg_Mass_Bonus_Spawns[udg_Mass_Cycle]
+-            set udg_temp_point=GetUnitLoc(udg_base[udg_X_playernumber])
+-            set udg_X=1
+-            loop
+-                exitwhen udg_X > udg_spawnCount
+-                call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
+-                set udg_spawned_unit[udg_X]=GetLastCreatedUnit()
+-                set udg_X=udg_X + 1
+-            endloop
+-            call RemoveLocation(udg_temp_point)
+-            // setting upgraded values
+-            if ( Trig_eight_mass_bonus_Func007Func003Func010C() ) then
+-                set udg_temp_level=GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber))
+-                if ( Trig_eight_mass_bonus_Func007Func003Func010Func005C() ) then
+-                    set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
+-                    set udg_unit_att_actual[udg_X_base]=( udg_unit_att_actual[udg_X_base] + 3 )
+-                else
+-                    set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
+-                    set udg_unit_att_actual[udg_X_base]=( ( udg_unit_att_actual[udg_X_base] + 3 ) + ( 2 * ( udg_temp_level - 1 ) ) )
+-                endif
+-            else
+-                if ( Trig_eight_mass_bonus_Func007Func003Func010Func001C() ) then
+-                    set udg_temp_level=GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber))
+-                    if ( Trig_eight_mass_bonus_Func007Func003Func010Func001Func005C() ) then
+-                        set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
+-                    else
+-                        set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 55 * ( udg_temp_level - 1 ) ) )
+-                    endif
+-                else
+-                    set udg_unit_HP_actual[udg_X_base]=udg_unit_HP[udg_X_base]
+-                endif
+-            endif
+-            set udg_temp_player=ConvertedPlayer(udg_X_playernumber)
+-            set udg_temp_level=0
+-            set udg_temp_level=GetPlayerTechCountSimple('Rhme', ConvertedPlayer(udg_X_playernumber))
+-            set udg_unit_att_num_dice_actual[udg_X_base]=( udg_unit_att_num_dice[udg_X_base] + udg_temp_level )
+-            set udg_temp_level=GetPlayerTechCountSimple('Rhar', ConvertedPlayer(udg_X_playernumber))
+-            set udg_unit_armor_actual[udg_X_base]=( udg_unit_armor[udg_X_base] + ( I2R(udg_temp_level) * 2.00 ) )
+-            // setting unit stats
+-            set udg_unit_att_actual[udg_X_base]=udg_unit_att_base[udg_X_base]
+-            if ( Trig_eight_mass_bonus_Func007Func003Func019C() ) then
+-                set udg_temp_level=GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber))
+-                if ( Trig_eight_mass_bonus_Func007Func003Func019Func005C() ) then
+-                    set udg_unit_range_actual[udg_X_base]=( udg_unit_range[udg_X_base] + 100.00 )
+-                else
+-                    set udg_unit_range_actual[udg_X_base]=( ( udg_unit_range[udg_X_base] + 100.00 ) + ( 55.00 * ( I2R(udg_temp_level) - 1 ) ) )
+-                endif
+-            else
+-                set udg_unit_range_actual[udg_X_base]=udg_unit_range[udg_X_base]
+-            endif
+-            set udg_temp_int=1
+-            loop
+-                exitwhen udg_temp_int > udg_spawnCount
+-                // xmas
+-                if ( Trig_eight_mass_bonus_Func007Func003Func020Func002C() ) then
+-                    call UnitAddAbilityBJ('A0DD', udg_spawned_unit[udg_temp_int])
+-                else
+-                    call DoNothing()
+-                endif
+-                // stats
+-                set udg_Is_A_Spawn[GetUnitUserData(udg_spawned_unit[udg_temp_int])]=true
+-                call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], R2I(( I2R(udg_unit_HP_actual[udg_X_base]) * udg_hp_buff )))
+-                call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_spawned_unit[udg_temp_int]))
+-                call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_unit_armor_actual[udg_X_base])
+-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[udg_X_base])
+-                call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_unit_att_actual[udg_X_base], 0)
+-                call BlzSetUnitDiceNumber(udg_spawned_unit[udg_temp_int], udg_unit_att_num_dice_actual[udg_X_base], 0)
+-                call BlzSetUnitDiceSides(udg_spawned_unit[udg_temp_int], udg_unit_att_dice_sides[udg_X_base], 0)
+-                call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[udg_X_base])
+-                call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_RANGE, 1, udg_unit_range_actual[udg_X_base])
+-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, udg_unit_level[udg_X_base])
+-                // bounty
+-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[udg_X_base])
+-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[udg_X_base])
+-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[udg_X_base])
+-                // footmen - invul premass
+-                if ( Trig_eight_mass_bonus_Func007Func003Func020Func021C() ) then
+-                    call UnitAddAbilityBJ('Avul', udg_spawned_unit[udg_temp_int])
+-                else
+-                    call DoNothing()
+-                endif
+-                // footmen autosend
+-                if ( Trig_eight_mass_bonus_Func007Func003Func020Func023C() ) then
+-                    set udg_temp_point=GetRectCenter(GetPlayableMapRect())
+-                    call IssuePointOrderLocBJ(udg_spawned_unit[udg_temp_int], "attack", udg_temp_point)
+-                    call RemoveLocation(udg_temp_point)
+-                else
+-                    call IssueImmediateOrderBJ(udg_spawned_unit[udg_temp_int], "stop")
+-                endif
+-                // footmen level before 8 minutes
+-                if ( Trig_eight_mass_bonus_Func007Func003Func020Func025C() ) then
+-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
+-                else
+-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 2)
+-                endif
+-                if ( Trig_eight_mass_bonus_Func007Func003Func020Func026C() ) then
+-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
+-                else
+-                    call DoNothing()
+-                endif
+-                set udg_temp_int=udg_temp_int + 1
+-            endloop
+-        else
+-        endif
+-        set udg_X_playernumber=udg_X_playernumber + 1
+-    endloop
+-    set udg_X_base=31
+-    loop
+-        exitwhen udg_X_base > 43
+-        if ( Trig_eight_mass_bonus_Func008Func001C() ) then
+-            set udg_temp_point=GetUnitLoc(udg_base[udg_X_playernumber])
+-            set udg_spawnCount=udg_number_of_spawned_units[udg_X_playernumber]
+-            set udg_X=1
+-            loop
+-                exitwhen udg_X > udg_spawnCount
+-                call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
+-                set udg_spawned_unit[udg_X]=GetLastCreatedUnit()
+-                set udg_X=udg_X + 1
+-            endloop
+-            call RemoveLocation(udg_temp_point)
+-            // setting upgraded values
+-            set udg_temp_player=ConvertedPlayer(udg_X_playernumber)
+-            set udg_temp_level=0
+-            set udg_temp_level=GetPlayerTechCountSimple('Rhme', ConvertedPlayer(udg_X_playernumber))
+-            set udg_unit_att_num_dice_actual[udg_X_base]=( udg_unit_att_num_dice[udg_X_base] + udg_temp_level )
+-            set udg_temp_level=GetPlayerTechCountSimple('Rhar', ConvertedPlayer(udg_X_playernumber))
+-            set udg_unit_armor_actual[udg_X_base]=( udg_unit_armor[udg_X_base] + ( I2R(udg_temp_level) * 2.00 ) )
+-            // setting unit stats
+-            set udg_unit_att_actual[udg_X_base]=udg_unit_att_base[udg_X_base]
+-            if ( Trig_eight_mass_bonus_Func008Func001Func018C() ) then
+-                set udg_temp_level=GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber))
+-                if ( Trig_eight_mass_bonus_Func008Func001Func018Func005C() ) then
+-                    set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
+-                    set udg_unit_att_actual[udg_X_base]=( udg_unit_att_actual[udg_X_base] + 3 )
+-                else
+-                    set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
+-                    set udg_unit_att_actual[udg_X_base]=( ( udg_unit_att_actual[udg_X_base] + 3 ) + ( 2 * ( udg_temp_level - 1 ) ) )
+-                endif
+-            else
+-                if ( Trig_eight_mass_bonus_Func008Func001Func018Func001C() ) then
+-                    set udg_temp_level=GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber))
+-                    if ( Trig_eight_mass_bonus_Func008Func001Func018Func001Func005C() ) then
+-                        set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
+-                    else
+-                        set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
+-                    endif
+-                else
+-                    set udg_unit_HP_actual[udg_X_base]=udg_unit_HP[udg_X_base]
+-                endif
+-            endif
+-            if ( Trig_eight_mass_bonus_Func008Func001Func019C() ) then
+-                set udg_temp_level=GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber))
+-                if ( Trig_eight_mass_bonus_Func008Func001Func019Func005C() ) then
+-                    set udg_unit_range_actual[udg_X_base]=( udg_unit_range[udg_X_base] + 100.00 )
+-                else
+-                    set udg_unit_range_actual[udg_X_base]=( ( udg_unit_range[udg_X_base] + 100.00 ) + ( 55.00 * ( I2R(udg_temp_level) - 1 ) ) )
+-                endif
+-            else
+-                set udg_unit_range_actual[udg_X_base]=udg_unit_range[udg_X_base]
+-            endif
+-            set udg_temp_int=1
+-            loop
+-                exitwhen udg_temp_int > udg_spawnCount
+-                // xmas
+-                if ( Trig_eight_mass_bonus_Func008Func001Func020Func002C() ) then
+-                    call UnitAddAbilityBJ('A0DD', udg_spawned_unit[udg_temp_int])
+-                else
+-                    call DoNothing()
+-                endif
+-                // stats
+-                set udg_Is_A_Spawn[GetUnitUserData(udg_spawned_unit[udg_temp_int])]=true
+-                call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_unit_armor_actual[udg_X_base])
+-                call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], R2I(( I2R(udg_unit_HP_actual[udg_X_base]) * udg_hp_buff )))
+-                call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_spawned_unit[udg_temp_int]))
+-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[udg_X_base])
+-                call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_unit_att_actual[udg_X_base], 0)
+-                call BlzSetUnitDiceNumber(udg_spawned_unit[udg_temp_int], udg_unit_att_num_dice_actual[udg_X_base], 0)
+-                call BlzSetUnitDiceSides(udg_spawned_unit[udg_temp_int], udg_unit_att_dice_sides[udg_X_base], 0)
+-                call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[udg_X_base])
+-                call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_RANGE, 1, udg_unit_range_actual[udg_X_base])
+-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, udg_unit_level[udg_X_base])
+-                // bounty
+-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[udg_X_base])
+-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[udg_X_base])
+-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[udg_X_base])
+-                // footmen - invul premass
+-                if ( Trig_eight_mass_bonus_Func008Func001Func020Func021C() ) then
+-                    call UnitAddAbilityBJ('Avul', udg_spawned_unit[udg_temp_int])
+-                else
+-                    call DoNothing()
+-                endif
+-                // footmen autosend
+-                if ( Trig_eight_mass_bonus_Func008Func001Func020Func023C() ) then
+-                    set udg_temp_point=GetRectCenter(GetPlayableMapRect())
+-                    call IssuePointOrderLocBJ(udg_spawned_unit[udg_temp_int], "attack", udg_temp_point)
+-                    call RemoveLocation(udg_temp_point)
+-                else
+-                    call IssueImmediateOrderBJ(udg_spawned_unit[udg_temp_int], "stop")
+-                endif
+-                // footmen level before 8 minutes
+-                if ( Trig_eight_mass_bonus_Func008Func001Func020Func025C() ) then
+-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
+-                else
+-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 2)
+-                endif
+-                if ( Trig_eight_mass_bonus_Func008Func001Func020Func026C() ) then
+-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
+-                else
+-                    call DoNothing()
+-                endif
+-                set udg_temp_int=udg_temp_int + 1
+-            endloop
+-        else
+-        endif
+-        set udg_X_base=udg_X_base + 1
+-    endloop
++    call FFGS_MassBonusSpawn()
+ endfunction
+ 
+ //===========================================================================
+@@ -53066,9 +53518,11 @@
+     call ConditionalTriggerExecute(gg_trg_set_hero_numbers)
+     call ConditionalTriggerExecute(gg_trg_GM_set_messages)
+     call ConditionalTriggerExecute(gg_trg_Initialization)
++    call FFGS_InitSettings()
+     call ConditionalTriggerExecute(gg_trg_set_spawn_variables)
+     call ConditionalTriggerExecute(gg_trg_set_spawn_rates)
+     call ConditionalTriggerExecute(gg_trg_set_base)
++    call FFGS_SchedulerStart()
+ endfunction
+ 
+ //***************************************************************************

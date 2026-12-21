@@ -1,0 +1,18 @@
+diff --git a/projects/799x/objects/war3map.w3a.txt b/projects/799x/objects/war3map.w3a.txt
+--- a/projects/799x/objects/war3map.w3a.txt
++++ b/projects/799x/objects/war3map.w3a.txt
+@@ -34659,10 +34659,10 @@
+ aeff.6.0 string = "XOeq"                # Effects
+ Oeq1.5.1 unreal = 0.5                   # Effect Delay
+ Oeq1.6.1 unreal = 0.5                   # Effect Delay
+-Oeq2.5.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq2.6.2 unreal = 40                    # Damage per Second to Buildings
+-Oeq3.5.3 unreal = 0.75                  # Units Slowed (%)
+-Oeq3.6.3 unreal = 0.75                  # Units Slowed (%)
++Oeq2.5.2 unreal = 0                     # Damage per Second to Buildings
++Oeq2.6.2 unreal = 0                     # Damage per Second to Buildings
++Oeq3.5.3 unreal = 0                     # Units Slowed (%)
++Oeq3.6.3 unreal = 0                     # Units Slowed (%)
+ 
+ [A07N : Aams]
+ Ams3.1.3 int = 1 @base                  # Shield Life

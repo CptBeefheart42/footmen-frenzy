@@ -1,0 +1,14 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -17168,8 +17168,8 @@
+     call DialogClear(udg_dlg_mode[pn])
+     call DialogSetMessage(udg_dlg_mode[pn], "Choose Game Type (10 seconds)")
+     set udg_dlg_btn_mode_01[pn]=DialogAddButton(udg_dlg_mode[pn], "Public", 0)
+-    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Pro", 0)
++    set udg_dlg_btn_mode_02[pn]=DialogAddButton(udg_dlg_mode[pn], "Private", 0)
+-    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Private / Tournament", 0)
++    set udg_dlg_btn_mode_03[pn]=DialogAddButton(udg_dlg_mode[pn], "Tournament", 0)
+     set udg_dlg_btn_mode_04[pn]=null
+     call DialogDisplay(p, udg_dlg_mode[pn], true)
+     call FFMode_BeginCountdown(1)

@@ -1,0 +1,26 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -19193,7 +19193,10 @@
+         else
+             set udg_t_trading=I2R(FF_CFG_POOLING_PUB_VOTED_OPEN_S)
+         endif
+-        if not FFPool_PubClosed() and not FFR4NoPool then
++        if FFR4Pro and udg_t_trading <= 0.00 then
++            // Open allied trading and scripted pooling in this same start event.
++            call TriggerExecute(gg_trg_turn_trading_ON)
++        elseif not FFPool_PubClosed() and not FFR4NoPool then
+             call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
+             call CreateTimerDialogBJ(udg_timer_trading, "Pooling unlock")
+             set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+@@ -19253,7 +19256,9 @@
+     else
+         call ForForce(GetPlayersAll(), function Trig_Start_game_Func035Func001A)
+     endif
+-    if FFMode4K then
++    if FFR4Pro then
++        set udg_startgold=100
++    elseif FFMode4K then
+         set udg_startgold=4000
+     endif
+     call ForForce(udg_all_players, function Trig_Start_game_Func036A)

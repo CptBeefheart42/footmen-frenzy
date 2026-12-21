@@ -1,0 +1,40 @@
+diff --git a/projects/799x/objects/war3map.w3u.txt b/projects/799x/objects/war3map.w3u.txt
+--- a/projects/799x/objects/war3map.w3u.txt
++++ b/projects/799x/objects/war3map.w3u.txt
+@@ -1576,7 +1576,7 @@
+ urun real = 300                         # Animation - Run Speed
+ uwal real = 300                         # Animation - Walk Speed
+ uacq unreal = 650                       # Acquisition Range
+-ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
++ubs1 unreal = 0.15                      # Attack 1 - Animation Backswing Point
+ udp1 unreal = 0.15                      # Attack 1 - Animation Damage Point
+ umvs int = 350                          # Speed Base
+ ucol unreal = 29                        # Collision Size
+@@ -1590,9 +1590,14 @@
+ udea int = 3                            # Death Type
+ ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
+ uhpr unreal = 1.25                      # Hit Points Regeneration Rate
+-ua1z int = 1700                         # Attack 1 - Projectile Speed
++ua1z int = 1800                         # Attack 1 - Projectile Speed
+ ubba int = 30                           # Gold Bounty Awarded - Base
+ ubdi int = 1                            # Gold Bounty Awarded - Number of Dice
++uarm string = "Flesh" @0                # Armor Type
++udty string = "medium" @0                 # Defense Type
++ua1t string = "magic"                   # Attack 1 - Attack Type
++uaen int = 1
++ua2g string = ""
+ 
+ [owtw]
+ end = base
+diff --git a/projects/799x/objects/war3mapSkin.w3u.txt b/projects/799x/objects/war3mapSkin.w3u.txt
+--- a/projects/799x/objects/war3mapSkin.w3u.txt
++++ b/projects/799x/objects/war3mapSkin.w3u.txt
+@@ -489,6 +489,8 @@
+ usca real = 1                           # Scaling Value
+ ussc real = 0.9                         # Selection Scale
+ utub string = "TRIGSTR_11797"           # Tooltip - Extended
++unam string = "Wraith" @0         # Name
++utip string = "Train Wraith" @0         # Tooltip - Basic
+ 
+ [owtw]
+ end = base

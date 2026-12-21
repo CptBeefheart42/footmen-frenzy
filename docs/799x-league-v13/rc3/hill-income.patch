@@ -1,0 +1,289 @@
+diff --git a/projects/799x/addons/anchors.txt b/projects/799x/addons/anchors.txt
+--- a/projects/799x/addons/anchors.txt
++++ b/projects/799x/addons/anchors.txt
+@@ -64,10 +64,6 @@
+ insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber]
+ insert set FF_st_inhIn[udg_temp_playernumber_ally_2] = FF_st_inhIn[udg_temp_playernumber_ally_2] + udg_leaving_gold[udg_temp_playernumber]
+ 
+-# King of the Hill income (every 3s, ForForce over the hill team): each player's actual payout.
+-function Trig_KOTH_Income_Func014A
+-anchor call AdjustPlayerStateBJ(( udg_KOTH_Gold_To_Add + udg_KOTH_Gold_Division_To_Add ), GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD)
+-insert set FF_st_kothGold[GetConvertedPlayerId(GetEnumPlayer())] = FF_st_kothGold[GetConvertedPlayerId(GetEnumPlayer())] + udg_KOTH_Gold_To_Add + udg_KOTH_Gold_Division_To_Add
+ 
+ # Spell dummies live until their spell's damage is over. A dummy that is gone when a later tick kills leaves no
+ # killer at all, so the game gives no kill, XP or gold. Each life = the spell's duration at the cast level + 1 s.
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -18200,13 +18200,20 @@
+     set udg_KOTH_Gold_Half_Remaining=89000
+     //                                                                                                     
+     // How much gold a team can earn before the Hill resets:
+-    set udg_KOTH_Gold_Reset_Amount=300
++    if udg_mode_debugmode then
++        set udg_KOTH_Gold_Reset_Amount=30
++    else
++        set udg_KOTH_Gold_Reset_Amount=300
++    endif
+     set udg_KOTH_Gold_Bounty=20
+     //                                                                                                     
+     // Create the starting hill:
+     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+     call CreateNUnitsAtLoc(1, 'koth', udg_KOTH_Player, udg_centermap, bj_UNIT_FACING)
+     set udg_KOTH_Hill=GetLastCreatedUnit()
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, 0)
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
+     call SetUnitVertexColorBJ(udg_KOTH_Hill, 100, 100, 100, 100.00)
+     //                                                                                                     
+     // Create the starting text:
+@@ -18220,6 +18227,7 @@
+     // Starts timers for each level of the hill
+     call StartTimerBJ(udg_KOTH_Second_Hill_Timer, false, 900.00)
+     call StartTimerBJ(udg_KOTH_Third_Hill_Timer, false, 1800.00)
++    call StartTimerBJ(udg_KOTH_Fourth_Hill_Timer, false, 2700.00)
+ endfunction
+ 
+ //===========================================================================
+@@ -18280,29 +18288,47 @@
+     return true
+ endfunction
+ 
++function TG_Hill takes integer team, integer reward returns integer
++    local integer pn = 1
++    local integer paid = 0
++    local integer amount
++    local integer share
++    local integer count = TG_Count(team, 0)
++    set udg_KOTH_Team_Size = count
++    set udg_KOTH_Gold_To_Add = 0
++    if count == 0 or reward <= 0 then
++        return 0
++    endif
++    set share = (reward + count - 1) / count
++    set udg_KOTH_Gold_To_Add = share
++    loop
++        exitwhen pn > 12
++        if udg_teamnumber[pn] == team and TG_Eligible(pn) then
++            set amount = TG_Credit(pn, share)
++            set FF_st_kothGold[pn] = FF_st_kothGold[pn] + amount
++            set paid = paid + amount
++        endif
++        set pn = pn + 1
++    endloop
++    set udg_KOTH_Team_Gold_Earned_Total[team] = udg_KOTH_Team_Gold_Earned_Total[team] + paid
++    return paid
++endfunction
++
+ function Trig_KOTH_Income_Actions takes nothing returns nothing
+-    // Adjust the hill gold remaining:
+-    set udg_KOTH_Gold_Remaining=( udg_KOTH_Gold_Remaining - udg_KOTH_Gold_Rewarded )
+-    //                                                                                                     
+-    // Count how many active players are in the killing team:
+-    set udg_KOTH_Team_Size=0
+-    call ForForce(udg_KOTH_Team, function Trig_KOTH_Income_Func006A)
+-    //                                                                                                     
+-    // Calculate how much gold each player should earn:
+-    set udg_KOTH_Gold_Division_To_Add=0
+-    if ( Trig_KOTH_Income_Func010C() ) then
+-        set udg_KOTH_Gold_Division_To_Add=udg_KOTH_Gold_Division_Bonus
+-    else
++    local integer paid
++    // Ignore a queued expiry on the same frame as a neutral reset.
++    if udg_KOTH_Player == Player(PLAYER_NEUTRAL_PASSIVE) or udg_KOTH_Team_Number < 1 or udg_KOTH_Team_Number > 4 then
++        call PauseTimer(udg_KOTH_Income_Timer)
++        return
+     endif
+-    set udg_KOTH_Gold_To_Add=( udg_KOTH_Gold_Rewarded / udg_KOTH_Team_Size )
+-    //                                                                                                     
+-    // Add the gold to each player:
+-    call ForForce(udg_KOTH_Team, function Trig_KOTH_Income_Func014A)
+-    //                                                                                                     
+-    // Calculate the total amount of gold that team has earned:
+-    set udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number]=( udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number] + udg_KOTH_Gold_Rewarded )
+-    set udg_KOTH_Team_Gold_Earned_Total[udg_KOTH_Team_Number]=( udg_KOTH_Team_Gold_Earned_Total[udg_KOTH_Team_Number] + udg_KOTH_Gold_Rewarded )
+-    //                                                                                                     
++    set paid = TG_Hill(udg_KOTH_Team_Number, udg_KOTH_Gold_Rewarded)
++    if udg_KOTH_Team_Size == 0 then
++        call TriggerExecute(gg_trg_KOTH_Set_Neutral_Hill)
++        call TriggerExecute(gg_trg_KOTH_Reset_Hill)
++        return
++    endif
++    set udg_KOTH_Gold_Remaining = udg_KOTH_Gold_Remaining - paid
++    set udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number] = udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number] + paid
+     call TriggerExecute(gg_trg_KOTH_Update_Board_Gold)
+     call TriggerExecute(gg_trg_KOTH_Update_Text)
+     //                                                                                                     
+@@ -18373,18 +18399,27 @@
+ endfunction
+ 
+ function Trig_KOTH_Hill_Dies_Actions takes nothing returns nothing
++    local integer previousTeam = udg_KOTH_Team_Number
++    local boolean wasNeutral = udg_KOTH_Player == Player(PLAYER_NEUTRAL_PASSIVE)
+     // Let's make sure that the hill goes back to Neutral if we can't find the Player that killed it:
+     if ( Trig_KOTH_Hill_Dies_Func002C() ) then
+         call TriggerExecute(gg_trg_KOTH_Set_Neutral_Hill)
++    elseif not wasNeutral and previousTeam == udg_teamnumber[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))] then
++        // Recreate the neutral physical hill below without changing ownership, income or hold progress.
++        call DoNothing()
+     else
+         // An actual Player killed the Hill - Let's give them control:
+         set udg_KOTH_Player=GetOwningPlayer(GetKillingUnitBJ())
+         set udg_KOTH_Team_Number=udg_teamnumber[GetConvertedPlayerId(udg_KOTH_Player)]
+         set udg_KOTH_Team=udg_team[udg_KOTH_Team_Number]
+-        set udg_KOTH_Team_Gold_Earned_Total[udg_KOTH_Team_Number]=( udg_KOTH_Team_Gold_Earned_Total[udg_KOTH_Team_Number] + udg_KOTH_Gold_Bounty )
++        call TG_Hill(udg_KOTH_Team_Number, udg_KOTH_Gold_Bounty)
+         call TriggerExecute(gg_trg_KOTH_Update_Board_Gold)
+         set udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number]=0
+-        call StartTimerBJ(udg_KOTH_Income_Timer, true, 3.00)
++        if udg_KOTH_Team_Size > 0 then
++            call StartTimerBJ(udg_KOTH_Income_Timer, true, 3.00)
++        else
++            call TriggerExecute(gg_trg_KOTH_Set_Neutral_Hill)
++        endif
+         call PingMinimapLocForForceEx(GetPlayersAll(), udg_centermap, 1, bj_MINIMAPPINGSTYLE_SIMPLE, 100, 0.00, 0.00)
+     endif
+     //                                                                                                     
+@@ -18474,6 +18509,14 @@
+ endfunction
+ 
+ function Trig_KOTH_Reset_Hill_Actions takes nothing returns nothing
++    // Every neutral rebuild ends the previous hold, including timer-driven tier changes.
++    // The team's force is shared. Drop the reference without clearing its members.
++    if udg_KOTH_Player == Player(PLAYER_NEUTRAL_PASSIVE) then
++        call PauseTimer(udg_KOTH_Income_Timer)
++        set udg_KOTH_Team_Gold_Earned_Reset[udg_KOTH_Team_Number] = 0
++        set udg_KOTH_Team_Number = 0
++        set udg_KOTH_Team = null
++    endif
+     // If the hill is still alive then remove it:
+     if ( Trig_KOTH_Reset_Hill_Func002C() ) then
+         call RemoveUnit(udg_KOTH_Hill)
+@@ -18481,11 +18524,13 @@
+     endif
+     //                                                                                                     
+     // Recreate the hill:
+-    call CreateNUnitsAtLoc(1, 'koth', Player(PLAYER_NEUTRAL_PASSIVE), udg_centermap, bj_UNIT_FACING)
++    call CreateNUnitsAtLoc(1, 'koth', udg_KOTH_Player, udg_centermap, bj_UNIT_FACING)
+     set udg_KOTH_Hill=GetLastCreatedUnit()
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, 0)
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, 0)
++    call BlzSetUnitIntegerField(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, 0)
+     call BlzSetUnitMaxHP(udg_KOTH_Hill, udg_KOTH_HP)
+     call SetUnitLifePercentBJ(udg_KOTH_Hill, 100)
+-    call BlzSetUnitIntegerFieldBJ(udg_KOTH_Hill, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_KOTH_Gold_Bounty)
+     call SetUnitVertexColorBJ(udg_KOTH_Hill, 100, 100, 100, 100.00)
+     call DestroyEffectBJ(udg_KOTH_Invul)
+     //                                                                                                     
+@@ -18614,46 +18659,10 @@
+ endfunction
+ 
+ function Trig_KOTH_Update_Text_Actions takes nothing returns nothing
+-    // UPDATE TEXT BASED ON LEVEL:
+-    if ( Trig_KOTH_Update_Text_Func002C() ) then
+-        set udg_KOTH_Text="Income: 6g"
+-    else
+-        if ( Trig_KOTH_Update_Text_Func002Func001C() ) then
+-            set udg_KOTH_Text="Income: 9g"
+-        else
+-            if ( Trig_KOTH_Update_Text_Func002Func001Func001C() ) then
+-                set udg_KOTH_Text="Income: 12g"
+-            else
+-                if ( Trig_KOTH_Update_Text_Func002Func001Func001Func002C() ) then
+-                    set udg_KOTH_Text="Income: 18g"
+-                else
+-                    set udg_KOTH_Text="Income: 18g"
+-                endif
+-            endif
+-        endif
+-    endif
+-    //                                                                                                     
+-    // Update the Owner portion of the hill text:
+-    if ( Trig_KOTH_Update_Text_Func005C() ) then
+-        if ( Trig_KOTH_Update_Text_Func005Func001C() ) then
+-            set udg_KOTH_Text="Income: 6g"
+-        else
+-            if ( Trig_KOTH_Update_Text_Func005Func001Func001C() ) then
+-                set udg_KOTH_Text="Income: 9g"
+-            else
+-                if ( Trig_KOTH_Update_Text_Func005Func001Func001Func001C() ) then
+-                    set udg_KOTH_Text="Income: 12g"
+-                else
+-                    if ( Trig_KOTH_Update_Text_Func005Func001Func001Func001Func002C() ) then
+-                        set udg_KOTH_Text="Income: 30g"
+-                    else
+-                        set udg_KOTH_Text="Income: 30g"
+-                    endif
+-                endif
+-            endif
+-        endif
+-    else
+-        call DoNothing()
++    local integer count = TG_Count(udg_KOTH_Team_Number, 0)
++    set udg_KOTH_Text = "Income: " + I2S(udg_KOTH_Gold_Rewarded) + "g"
++    if udg_KOTH_Player != Player(PLAYER_NEUTRAL_PASSIVE) and count > 0 then
++        set udg_KOTH_Text = "Income: " + I2S((udg_KOTH_Gold_Rewarded + count - 1) / count) + "g each"
+     endif
+     if ( Trig_KOTH_Update_Text_Func006C() ) then
+         set udg_KOTH_Text=( ( udg_KOTH_Text + "|n|cff00ff00Owner|r: " ) + "|cff808080Neutral|r" )
+@@ -18721,7 +18730,7 @@
+     else
+     endif
+     //                                                                                                     
+-    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "TRIGSTR_6706")
++    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "The second hill has spawned at a rate of " + I2S(udg_KOTH_Gold_Rewarded) + "g per team every 3 seconds!")
+     //                                                                                                     
+     // Reset the hill (creates a new second hill using the new gold values):
+     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+@@ -18748,7 +18757,7 @@
+ function Trig_KOTH_Third_Hill_Actions takes nothing returns nothing
+     // THIS TIMER IS STARTED IN: Game mode/King Of The Hill/KOTH Setup
+     //                                                                                                     
+-    // Update the second hill gold:
++    // Update the third hill gold:
+     set udg_KOTH_Level=4
+     set udg_KOTH_HP=1300
+     set udg_KOTH_Gold_Starting_Total=99999
+@@ -18762,9 +18771,9 @@
+     else
+     endif
+     //                                                                                                     
+-    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "TRIGSTR_3643")
++    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "The third hill has spawned at a rate of " + I2S(udg_KOTH_Gold_Rewarded) + "g per team every 3 seconds!")
+     //                                                                                                     
+-    // Reset the hill (creates a new second hill using the new gold values):
++    // Reset the hill (creates a new third hill using the new gold values):
+     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+     call TriggerExecute(gg_trg_KOTH_Reset_Hill)
+ endfunction
+@@ -18789,7 +18798,7 @@
+ function Trig_KOTH_Fourth_Hill_Actions takes nothing returns nothing
+     // THIS TIMER IS STARTED IN: Game mode/King Of The Hill/KOTH Setup
+     //                                                                                                     
+-    // Update the second hill gold:
++    // Update the fourth hill gold:
+     set udg_KOTH_Level=5
+     set udg_KOTH_HP=1750
+     set udg_KOTH_Gold_Starting_Total=99999
+@@ -18803,9 +18812,9 @@
+     else
+     endif
+     //                                                                                                     
+-    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "TRIGSTR_1156")
++    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "The fourth hill has spawned at a rate of " + I2S(udg_KOTH_Gold_Rewarded) + "g per team every 3 seconds!")
+     //                                                                                                     
+-    // Reset the hill (creates a new second hill using the new gold values):
++    // Reset the hill (creates a new fourth hill using the new gold values):
+     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+     call TriggerExecute(gg_trg_KOTH_Reset_Hill)
+ endfunction
+@@ -23921,6 +23930,9 @@
+     if ( not ( GetOwningPlayer(GetAttackedUnitBJ()) == Player(PLAYER_NEUTRAL_PASSIVE) ) ) then
+         return false
+     endif
++    if ( udg_KOTH_Player != Player(PLAYER_NEUTRAL_PASSIVE) and udg_teamnumber[GetConvertedPlayerId(GetOwningPlayer(GetAttacker()))] == udg_KOTH_Team_Number ) then
++        return false
++    endif
+     return true
+ endfunction
+ 

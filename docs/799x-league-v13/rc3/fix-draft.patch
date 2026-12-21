@@ -1,0 +1,12 @@
+diff --git a/projects/799x/src/war3map.j b/projects/799x/src/war3map.j
+--- a/projects/799x/src/war3map.j
++++ b/projects/799x/src/war3map.j
+@@ -19682,6 +19682,8 @@
+         return "this hero is not in your team's pool."
+     elseif HeroPick_PoolRules() and HeroPick_TeamHas(team, id) then
+         return "your team has already picked this hero."
++    elseif HeroPick_PoolRules() and not udg_mode_mirror and HeroPick_InUse(id) then
++        return "this hero has already been picked."
+     elseif HeroPick_TeamKindCount(team, kind) >= HeroPick_KindLimit(kind) then
+         return "your team already has its " + HeroPick_KindName(kind) + " hero (" + I2S(HeroPick_KindLimit(kind)) + " per team)."
+     endif
