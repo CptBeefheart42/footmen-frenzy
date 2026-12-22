@@ -19,8 +19,8 @@ Tavern, cannot buy from another team's taverns, and obeys team Carry and categor
 :status: active
 :map: 9v3
 :priority: P0
-:coverage: sim
-:tests: tests/simulation/scenarios/799x_hero_pick_rules.lua, tests/simulation/scenarios/799x_hero_pick_rules_ap.lua, tests/simulation/scenarios/799x_random_hero_team_pool.lua, tests/simulation/scenarios/799x_hero_pool_fair.lua
+:coverage: e2e
+:tests: tests/e2e/addons/hero_lifecycle/10-e2e-hero-lifecycle.j, tests/simulation/scenarios/799x_hero_lifecycle.lua, tests/simulation/scenarios/799x_hero_pick_rules.lua, tests/simulation/scenarios/799x_hero_pick_rules_ap.lua, tests/simulation/scenarios/799x_random_hero_team_pool.lua, tests/simulation/scenarios/799x_hero_pool_fair.lua
 
 Single Draft, All Pick, and All Random respect category/carry limits, team pools, Random
 Hero 3-use caps, and All Random `-repick` must never roll the exact same hero back.
@@ -43,7 +43,8 @@ spawning invalid unit rawcodes, or breaking spell-dummy kill credit.
 :status: active
 :map: 9v3
 :priority: P1
-:coverage: none
+:coverage: e2e
+:tests: tests/e2e/addons/hero_lifecycle/10-e2e-hero-lifecycle.j, tests/simulation/scenarios/799x_hero_lifecycle.lua
 
 Allied `-swap` exchanges heroes cleanly before swap ends, dead heroes revive on the expected
 timer, hero bounty scales as specified, and `limit_amount_of_creeps` enforces per-team creep
@@ -55,7 +56,8 @@ caps.
 :status: active
 :map: 9v3
 :priority: P2
-:coverage: none
+:coverage: e2e
+:tests: tests/e2e/addons/hero_lifecycle/10-e2e-hero-lifecycle.j, tests/simulation/scenarios/799x_hero_lifecycle.lua
 
 `zoom_Init()` runs exactly once so `-zoom` prints once and creates a single zoom slider UI
 frame per client.

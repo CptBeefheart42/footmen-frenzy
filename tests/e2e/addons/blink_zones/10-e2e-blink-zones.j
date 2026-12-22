@@ -135,7 +135,8 @@ function FF_E2E_BzRun takes nothing returns nothing
     elseif s == 4 then
         call FF_E2E_BzCast("t4_enemy", Player(0), -2450.0, -2700.0, -3136.0, -3408.0, gg_rct_T4_SHOP_KILL_1, true, false, false, false)
     elseif s == 5 then
-        call FF_E2E_BzCast("t1_enemy", Player(3), -2450.0, 2200.0, -3152.0, 2880.0, gg_rct_T1_SHOP_KILL_1, true, false, false, false)
+        // Player(4) is Team 2 on both 9v3 and Solo.
+        call FF_E2E_BzCast("t1_enemy", Player(4), -2450.0, 2200.0, -3152.0, 2880.0, gg_rct_T1_SHOP_KILL_1, true, false, false, false)
     // 6: Blink Dagger ('desc') into enemy corner deathzone.
     elseif s == 6 then
         call FF_E2E_BzCast("t2_dagger", Player(0), 2450.0, 2200.0, 3136.0, 2864.0, gg_rct_T2_SHOP_KILL_1, true, false, false, true)
@@ -185,7 +186,7 @@ function FF_E2E_BzStart takes nothing returns nothing
 endfunction
 
 function FF_E2E_HostClick takes nothing returns string
-    return "0.5 0.478"
+    return FF_E2E_DefaultHostClick()
 endfunction
 
 function FF_E2E_Scenario takes nothing returns nothing

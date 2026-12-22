@@ -353,6 +353,23 @@ function T.clickFrame(slot, frame)
     end)
 end
 
+--- Returns all non-removed items of `code` (or every non-removed item when omitted).
+function T.items(code)
+    local out = {}
+    local raw = code and s2id(code) or nil
+    for _, it in ipairs(W.allItems or {}) do
+        if not it.removed and (not raw or it.typeId == raw) then
+            out[#out + 1] = it
+        end
+    end
+    return out
+end
+
+--- How many UI frames were created under `name` (e.g. "MiniFootsZoomSlider").
+function T.frameCount(name)
+    return (W.frameCounts and W.frameCounts[name]) or 0
+end
+
 --- Whether player `slot` has the point x, y in sight through a running fog modifier of state VISIBLE.
 function T.sees(slot, x, y)
     local p = P(slot - 1)

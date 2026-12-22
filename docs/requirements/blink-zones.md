@@ -43,7 +43,7 @@ are pushed outward while own-team units pass freely.
 ```{req} Forbidden and off-map areas cannot be blinked into
 :id: REQ-BLINK-004
 :status: active
-:map: 9v3
+:map: both
 :priority: P0
 :coverage: e2e
 :tests: tests/e2e/addons/blink_zones/10-e2e-blink-zones.j
@@ -51,7 +51,7 @@ are pushed outward while own-team units pass freely.
 Casting 1500-range Blink (`A0D5`) from the nearest playable terrain toward any forbidden
 region (`TAVERN_AREA`, `HEROshowroom`, `EXILE`, `EXILE_NEW`, `ShowcaseArea`,
 `TOURNAMENT_WINNERS`, `OUTSIDEBLOCK1..8`) must never leave a living hero inside that region
-in real Warcraft III 3.0.
+in real Warcraft III 3.0 (verified on both 9v3 and Solo).
 ```
 
 ```{req} Post-mass Showroom/Tavern kill trigger and air blocker

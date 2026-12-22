@@ -1257,7 +1257,205 @@ def check_items_recipes(run, bot):
            [horse.get("spent"), horse.get("carried")], ["250", "0"])
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "blink_zones": check_blink_zones, "hero_taverns": check_hero_taverns, "items_recipes": check_items_recipes, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "shops": check_shops, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+def check_koth_colossals(run, bot):
+    """Real WC3 3.0 verification of KOTH (ownership, AKOH/BKOH aura, anti-TK, income, reset, tier 2, depletion) & Colossals."""
+    check_files(run, bot, need_end=False)
+
+    kn = run.one("koth_neutral")
+    run.eq("KOTH spawns neutral with AKOH level 1",
+           [kn.get("exists"), kn.get("owner"), kn.get("akoh")], ["1", "27", "1"])
+
+    kc = run.one("koth_cap")
+    run.eq("KOTH capture assigns owner=Player(0), team=1, AKOH=2, blocks dmg while invul",
+           [kc.get("owner"), kc.get("team"), kc.get("akoh"), kc.get("invul_dmg")],
+           ["0", "1", "2", "0"])
+
+    ka = run.one("koth_aura")
+    run.eq("KOTH AKOH/BKOH debuffs Team 1 owner & ally armor (2 -> 1) and spares Team 2 enemy (2)",
+           [ka.get("p0_bkoh"), ka.get("p0_arm"), ka.get("p1_bkoh"), ka.get("p1_arm"), ka.get("p3_bkoh"), ka.get("p3_arm")],
+           ["1", "100", "1", "100", "0", "200"])
+
+    ki = run.one("koth_income")
+    run.eq("KOTH 3s tick pays +2g each to Team 1 and hill takes damage after invul expires",
+           [ki.get("dg0"), ki.get("dg1"), ki.get("reset_g"), ki.get("post_invul_dmg")],
+           ["2", "2", "6", "10"])
+
+    ktk = run.one("koth_tk")
+    run.eq("KOTH anti-TK stops owner & ally from attacking own hill while enemy can attack",
+           [ktk.get("p0_stop"), ktk.get("p1_stop"), ktk.get("p3_atk")],
+           ["1", "1", "1"])
+
+    kr = run.one("koth_reset")
+    run.eq("KOTH 300g reset returns hill to Neutral Passive, AKOH=1, clears BKOH, stops income",
+           [kr.get("owner"), kr.get("akoh"), kr.get("reset_g"), kr.get("p0_bkoh"), kr.get("p0_arm"), kr.get("idle_dg")],
+           ["27", "1", "0", "0", "200", "0"])
+
+    kt2 = run.one("koth_t2")
+    run.eq("KOTH Second Hill escalates to Lv3 (900 HP, 9g/3s, 28 bounty)",
+           [kt2.get("lvl"), kt2.get("hp"), kt2.get("rew"), kt2.get("bounty")],
+           ["3", "900", "9", "28"])
+
+    kt2c = run.one("koth_t2_cap")
+    run.eq("KOTH Tier 2 capture sets AKOH=3 (-2 armor on Team 1 only)",
+           [kt2c.get("owner"), kt2c.get("akoh"), kt2c.get("p0_arm"), kt2c.get("p3_arm")],
+           ["0", "3", "0", "200"])
+
+    kd = run.one("koth_deplete")
+    run.eq("KOTH total gold depletion zeroes remaining gold and removes hill",
+           [kd.get("rem"), kd.get("hill_type")], ["0", "0"])
+
+    ci = run.one("colo_init")
+    run.eq("Pub Colossals start endless at wave 1 with title 'Colossal #1'",
+           [ci.get("on"), ci.get("max"), ci.get("wave"), ci.get("title")],
+           ["1", "0", "1", "Colossal #1"])
+
+    cw1 = run.one("colo_w1")
+    run.eq("Colossal wave 1 spawns boss (3180 HP) + corner creeps and updates title to 'Colossal #2'",
+           [cw1.get("boss"), cw1.get("boss_hp"), cw1.get("hydra"), cw1.get("demo"), cw1.get("wave"), cw1.get("title")],
+           ["1", "3180", "1", "1", "2", "Colossal #2"])
+
+    cd = run.one("colo_drops")
+    run.eq("Colossal wave 1 deaths drop rres (1 charge), rhe3, and rma2",
+           [cd.get("rres"), cd.get("rres_chg"), cd.get("rhe3"), cd.get("rma2")],
+           ["1", "1", "1", "1"])
+
+    cw2 = run.one("colo_w2")
+    run.eq("Colossal wave 2 spawns Gron (3360 HP) and Ogron, advances to wave 3",
+           [cw2.get("gron"), cw2.get("gron_hp"), cw2.get("ogron"), cw2.get("wave")],
+           ["1", "3360", "1", "3"])
+
+    cct = run.one("colo_cap_title")
+    run.eq("Fixed-wave colossal title shows 'Colossal #5 / 5'", cct.get("title"), "Colossal #5 / 5")
+
+    cc = run.one("colo_cap")
+    run.eq("Fixed-wave colossal stops cleanly after final wave 5",
+           [cc.get("wave"), cc.get("rem")], ["5", "0"])
+
+
+def check_bases_tech(run, bot):
+    """Real WC3 3.0 verification of tech delays, T1-T3 base upgrades, race-switching, troop spawns, and Overdrive."""
+    check_files(run, bot, need_end=False)
+
+    lk = run.one("locked")
+    run.eq("T1 upgrade and Overdrive research blocked by WC3 engine before tech delays",
+           [lk.get("shop"), lk.get("t1_blocked"), lk.get("od_blocked")], ["1", "1", "1"])
+
+    t1u = run.one("t1_unlock")
+    run.eq("T1 delay grants R00D and allows Human T1 upgrade (800g)",
+           [t1u.get("r00d"), t1u.get("ok"), t1u.get("spent")], ["1", "1", "800"])
+    t1s = run.one("t1_spawn")
+    run.eq("Human T1 base h00W spawns hrif and T2 remains locked before T2 delay",
+           [t1s.get("base"), int(t1s.get("hrif") or 0) >= 1, t1s.get("t2_blocked")], ["h00W", True, "1"])
+
+    t2u = run.one("t2_unlock")
+    run.eq("T2 delay grants R00G and allows Human T2 upgrade (1500g)",
+           [t2u.get("r00g"), t2u.get("ok"), t2u.get("spent")], ["1", "1", "1500"])
+    t2s = run.one("t2_spawn")
+    run.eq("Human T2 base h00G spawns hmil and T3 remains locked before T3 delay",
+           [t2s.get("base"), int(t2s.get("hmil") or 0) >= 1, t2s.get("t3_blocked")], ["h00G", True, "1"])
+
+    t3u = run.one("t3_unlock")
+    run.eq("T3 delay grants R00E and allows Human T3 upgrade (2500g)",
+           [t3u.get("r00e"), t3u.get("ok"), t3u.get("spent")], ["1", "1", "2500"])
+    t3s = run.one("t3_spawn")
+    run.eq("Human T3 base h00V spawns hspt",
+           [t3s.get("base"), int(t3s.get("hspt") or 0) >= 1], ["h00V", True])
+
+    swo = run.one("switch_order")
+    run.eq("Race-switch to NE T3 (h028) succeeds and costs 400g",
+           [swo.get("ok"), swo.get("spent")], ["1", "400"])
+    sws = run.one("switch_spawn")
+    run.eq("Switched NE T3 base h028 spawns e00H",
+           [sws.get("base"), int(sws.get("e00H") or 0) >= 1], ["h028", True])
+
+    odr = run.one("od_research")
+    run.eq("Overdrive R009 research costs 500g and grants A082 to Team 1 bases only",
+           [odr.get("ok"), odr.get("spent"), odr.get("p1_a082"), odr.get("p2_a082"), odr.get("p4_a082")],
+           ["1", "500", "1", "1", "0"])
+    odo = run.one("od_order")
+    run.eq("Overdrive A082 stomp order succeeds on base", odo.get("ok"), "1")
+    odc = run.one("od_cast")
+    run.eq("Overdrive doubles spawns for owner only (2 vs 1) and spawns >=2 troops in one cycle",
+           [odc.get("n1"), odc.get("n2"), odc.get("n4"), int(odc.get("spawned") or 0) >= 2],
+           ["2", "1", "1", True])
+
+    t4o = run.one("t4_order")
+    run.eq("T4 upgrade h00L ordered cleanly", t4o.get("ok"), "1")
+    odu = run.one("od_upgrade")
+    run.eq("Upgraded T4 base h00L retains Overdrive ability A082",
+           [odu.get("base"), odu.get("has_a082")], ["h00L", "1"])
+
+
+def check_hero_lifecycle(run, bot):
+    """Real WC3 3.0 verification of -zoom, -repick, -swap, hero bounty scaling, revive timers/autorevive, and creep caps."""
+    check_files(run, bot, need_end=False)
+
+    z1 = run.one("zoom_2500")
+    run.eq("-z 2500 sets camera distance 2500, FARZ 10000, and creates zoom slider",
+           [z1.get("dist"), z1.get("farz"), z1.get("slider")], ["2500", "10000", "1"])
+    z2 = run.one("zoom_low")
+    run.eq("-z 500 clamps to 1400", z2.get("dist"), "1400")
+    z3 = run.one("zoom_high")
+    run.eq("-zoom 9999 clamps to 4500 with FARZ 10000", [z3.get("dist"), z3.get("farz")], ["4500", "10000"])
+
+    rp = run.one("repick")
+    run.eq("AR repick requires all start items, rolls a different hero, and sets repicked flag",
+           [rp.get("no_item_denied"), rp.get("has_items"), rp.get("diff_hero"), rp.get("flag")],
+           ["1", "1", "1", "1"])
+
+    sw = run.one("swap")
+    run.eq("-swap transfers heroes & ownership between allies and disables second swap",
+           [sw.get("ready_before"), sw.get("swapped_h"), sw.get("owners"), sw.get("ready_after")],
+           ["1", "1", "1", "0"])
+
+    bn = run.one("bounty")
+    run.eq("Hero bounty scales cleanly on SetHeroLevel (250/500 std, 375 for 1.5x H00T, 0 dice)",
+           [bn.get("std10"), bn.get("std18"), bn.get("hi10"), bn.get("dice")],
+           ["250", "500", "375", "0"])
+
+    r1s = run.one("revive_lv1_start")
+    run.eq("Lv1 hero death sets 10% revive handicap", r1s.get("h1"), "10")
+    r1 = run.one("revive_lv1")
+    run.eq("Trig_autorevive starts and completes real WC3 Lv1 revival cleanly within 18s",
+           [r1.get("auto_started"), r1.get("done"), r1.get("alive"), 9000 <= int(r1.get("ms") or 0) <= 18000],
+           ["1", "1", "1", True])
+    rb = run.one("revive_brackets")
+    run.eq("Lv10 and Lv18 deaths set 50% and 110% revive handicaps",
+           [rb.get("h10"), rb.get("h18")], ["50", "110"])
+
+    cc = run.one("creep_cap")
+    run.eq("Creep Shop n00Q cap=2 removes 3rd team buy, refunds 400g (net 0), spares enemy team",
+           [cc.get("t1_cnt"), cc.get("net_spent"), cc.get("t2_cnt")], ["2", "0", "1"])
+    cr = run.one("creep_replace")
+    run.eq("Killing a capped creep frees a slot for Team 1 replacement", cr.get("team1_cnt"), "2")
+
+
+def check_solo_taverns(run, bot):
+    """Real WC3 3.0 verification of Solo Draft Tavern (nTDP/hTNP) and Hero Altar (hhou/h02U/h02V) paging & buy cap."""
+    check_files(run, bot, need_end=False)
+
+    di = run.one("draft_init")
+    run.eq("Solo Draft Tavern (nTDP) spawns on page 0 with stocked heroes",
+           [di.get("page"), di.get("has_hero")], ["0", "1"])
+    dn = run.one("draft_next")
+    run.eq("Real X11 click on hTNP advances DraftPage 0 -> 1, updates stock, keeps selection, zero stray",
+           [dn.get("page"), dn.get("changed"), dn.get("sel"), dn.get("stray")],
+           ["1", "1", "1", "0"])
+
+    ai = run.one("altar_init")
+    run.eq("Solo Hero Altar (hhou) auto-populates starting on page 1", ai.get("page"), "1")
+    an = run.one("altar_next")
+    run.eq("Real X11 click on h02U flips Altar page 1 -> 2 without shop-page hijack or stray dummy",
+           [an.get("page"), an.get("sel"), an.get("stray")], ["2", "1", "0"])
+    ap = run.one("altar_prev")
+    run.eq("Real X11 click on h02V flips Altar page 2 -> 1 cleanly",
+           [ap.get("page"), ap.get("sel"), ap.get("stray")], ["1", "1", "0"])
+    ab = run.one("altar_buy")
+    run.eq("Solo Hero Altar allows 2 hero purchases before 30:00 and blocks 3rd",
+           [ab.get("after2"), ab.get("after3")], ["2", "2"])
+
+
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
 
 

@@ -7,7 +7,8 @@ Requirements for neutral creep and item shops across all pages.
 :status: active
 :map: both
 :priority: P0
-:coverage: none
+:coverage: e2e
+:tests: tests/e2e/addons/shops/10-e2e-shops.j, tests/simulation/scenarios/solo_tavern_paging.lua
 
 Buying a Next Page or Previous Page selector unit (`h02U`, `h02V`, `h037`, `h038`, etc.)
 from a multi-page shop (Creep Shop, Artifacts Shop) must immediately clear the player's
@@ -20,7 +21,8 @@ with zero stray units left on the map.
 :status: active
 :map: 9v3
 :priority: P0
-:coverage: none
+:coverage: e2e
+:tests: tests/e2e/addons/shops/10-e2e-shops.j
 
 Every reachable gameplay shop must have a valid placed unit, be selectable, and sell 100%
 of the creeps (`useu`) and items (`usei`) listed on its command card (including page 2
@@ -44,7 +46,8 @@ rules cleanly.
 :status: active
 :map: solo
 :priority: P1
-:coverage: none
+:coverage: e2e
+:tests: tests/e2e/addons/shops/10-e2e-shops.j, tests/simulation/scenarios/solo_tavern_paging.lua
 
 All reachable gameplay shops and page arrows in Solo must also be verified end-to-end in
 real Warcraft III 3.0.

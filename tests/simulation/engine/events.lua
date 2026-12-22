@@ -254,12 +254,18 @@ function TriggerRegisterDialogButtonEvent(t, b) return addReg({ name = "DIALOG_C
 function GetClickedButton() return W.ctx().button end
 function GetClickedDialog() return W.ctx().dialog end
 
--- Custom UI frames: each keeps its parent, visibility and text, as the local player's client shows them (the map sets
+-- Custom UI frames: each keeps its parent, visibility, value and text, as the local player's client shows them (the map sets
 -- them under GetLocalPlayer). A click event carries the clicking player and the frame (T.clickFrame).
-local function newFrame(parent) return H("framehandle", { parent = parent, visible = true, text = "", enabled = true }) end
-function BlzCreateFrame(name, owner, priority, createContext) return newFrame(owner) end
-function BlzCreateSimpleFrame(name, owner, createContext) return newFrame(owner) end
-function BlzCreateFrameByType(typeName, name, owner, inherits, createContext) return newFrame(owner) end
+W.frameCounts = {}
+local function newFrame(parent, name)
+    if name then W.frameCounts[name] = (W.frameCounts[name] or 0) + 1 end
+    return H("framehandle", { parent = parent, name = name, visible = true, text = "", enabled = true, value = 0.0 })
+end
+function BlzCreateFrame(name, owner, priority, createContext) return newFrame(owner, name) end
+function BlzCreateSimpleFrame(name, owner, createContext) return newFrame(owner, name) end
+function BlzCreateFrameByType(typeName, name, owner, inherits, createContext) return newFrame(owner, name) end
+function BlzFrameSetValue(f, v) if f then f.value = v end end
+function BlzFrameGetValue(f) return f and f.value or 0.0 end
 function BlzFrameSetVisible(f, flag) if f then f.visible = flag end end
 function BlzFrameIsVisible(f) return f ~= nil and f.visible end
 function BlzFrameSetText(f, text) if f then f.text = text end end

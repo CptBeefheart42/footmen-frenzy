@@ -89,6 +89,12 @@ function IssueImmediateOrder(u, order)
     u.orders[#u.orders + 1] = order
     return true
 end
+function IssueTargetOrder(u, order, target)
+    if not u then return false end
+    u.orders = u.orders or {}
+    u.orders[#u.orders + 1] = order
+    return true
+end
 function SetUnitOwner(u, p, color) if u then u.owner = p end end
 function GetUnitX(u) return u and u.x or 0.0 end
 function GetUnitY(u) return u and u.y or 0.0 end
@@ -106,7 +112,14 @@ function GetUnitName(u) return u and (typeInfo(u.typeId).name or id2s(u.typeId))
 function GetObjectName(id) return typeInfo(id).name or id2s(id) end
 function GetUnitLevel(u) return u and u.level or 0 end
 function GetHeroLevel(u) return u and u.level or 0 end
-function SetHeroLevel(u, l, fx) if u then u.level = l end end
+function SetHeroLevel(u, l, fx)
+    if not u then return end
+    local old = u.level or 1
+    u.level = l
+    if u.hero and l > old then
+        W.fireUnit("EVENT_PLAYER_HERO_LEVEL", u, { leveling = u })
+    end
+end
 function GetHeroXP(u) return u and u.xp or 0 end
 function GetUnitUserData(u) return u and u.userData or 0 end
 function SetUnitUserData(u, v) if u then u.userData = v end end
@@ -128,6 +141,7 @@ function SetUnitState(u, s, v)
     if not u then return end
     if s == UNIT_STATE_LIFE then u.life = v elseif s == UNIT_STATE_MANA then u.mana = v end
 end
+function BlzSetUnitMaxHP(u, v) if u then u.maxLife = v end end
 function IsUnitType(u, t)
     if not u then return false end
     local ti = typeInfo(u.typeId)
@@ -217,7 +231,12 @@ function GetUnitFoodUsed() return 0 end
 local INVENTORY = 6
 
 --- A new item of type `id` lying at x, y.
-function W.newItem(id, x, y) return H("item", { typeId = id, x = x or 0, y = y or 0, removed = false, userData = 0 }) end
+W.allItems = {}
+function W.newItem(id, x, y)
+    local it = H("item", { typeId = id, x = x or 0, y = y or 0, removed = false, userData = 0, charges = 1 })
+    W.allItems[#W.allItems + 1] = it
+    return it
+end
 
 local function drop(i)
     local u = i.holder

@@ -1,4 +1,5 @@
 // e2e scenario "shops": verifies every placed gameplay shop in real Warcraft III 3.0:
+// req: REQ-SHOP-001 REQ-SHOP-002
 //   1. Every shop page arrow (Next Page / Previous Page) is clicked via real X11 UI click at the command-card
 //      arrow slot and verified to switch live player selection to the target shop page with zero stray dummies;
 //   2. Every creep and item offered in every shop (across all pages, including page 2 reached via the real page
@@ -188,7 +189,7 @@ function FF_E2E_ShStart takes nothing returns nothing
 endfunction
 
 function FF_E2E_HostClick takes nothing returns string
-    return "0.5 0.478"
+    return FF_E2E_DefaultHostClick()
 endfunction
 
 function FF_E2E_Scenario takes nothing returns nothing

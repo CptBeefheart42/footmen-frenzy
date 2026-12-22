@@ -1,4 +1,5 @@
 -- KOTH hill ownership: while a team holds the hill, the hill belongs to the capturing player
+-- req: REQ-KOTH-001
 -- (so its armor-debuff aura only affects the holding team, enemies auto-acquire it, and
 -- the holding team & its allies cannot attack or splash-kill it), while enemies can attack it freely.
 local M = require("modes")

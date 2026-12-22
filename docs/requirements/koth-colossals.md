@@ -7,7 +7,8 @@ Requirements for mid-map King of the Hill control and Colossal wave events.
 :status: active
 :map: both
 :priority: P0
-:coverage: none
+:coverage: e2e
+:tests: tests/e2e/addons/koth_colossals/10-e2e-koth-colossals.j, tests/simulation/scenarios/799x_koth_colossals.lua, tests/simulation/scenarios/799x_koth_no_self_attack.lua
 
 While neutral, any team can attack the KOTH hill (`koth`). Once captured, the recreated hill
 must be owned by `udg_KOTH_Player` (not Neutral Passive) so the `'AKOH'` armor-debuff aura
@@ -20,7 +21,8 @@ allies cannot attack or splash-kill their own hill.
 :status: active
 :map: 9v3
 :priority: P1
-:coverage: none
+:coverage: e2e
+:tests: tests/e2e/addons/koth_colossals/10-e2e-koth-colossals.j, tests/simulation/scenarios/799x_koth_colossals.lua
 
 Holding the hill pays periodic KOTH gold to active team members, resets to neutral when a
 team reaches the per-capture gold reset threshold, escalates hill tiers on schedule, and
@@ -32,8 +34,8 @@ disables cleanly when total hill gold is depleted.
 :status: active
 :map: 9v3
 :priority: P1
-:coverage: sim
-:tests: tests/simulation/scenarios/799x_mode_pro_5colos.lua, tests/simulation/scenarios/799x_mode_pub.lua
+:coverage: e2e
+:tests: tests/e2e/addons/koth_colossals/10-e2e-koth-colossals.j, tests/simulation/scenarios/799x_koth_colossals.lua, tests/simulation/scenarios/799x_mode_pro_5colos.lua, tests/simulation/scenarios/799x_mode_pub.lua
 
 Colossals spawn on schedule for the selected mode (fixed count in Pro/Private, endless in
 Pub with `FFColo_TimerTitle()` formatting so `" / 0"` never appears) and drop valid items on

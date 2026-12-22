@@ -36,6 +36,8 @@ for _, r in ipairs(rows("spawns.csv")) do
 end
 -- Creep shops keep a creep's gold price in its lumber-bounty field (object data the CSVs don't carry).
 T.unitType("n00Q", { ifield = { [UNIT_IF_LUMBER_BOUNTY_AWARDED_BASE] = 250 } })
+T.unitType("uobs", { ifield = { [UNIT_IF_LUMBER_BOUNTY_AWARDED_BASE] = 400 } })
+T.unitType("n006", { ifield = { [UNIT_IF_LUMBER_BOUNTY_AWARDED_BASE] = 200 } })
 -- KOTH hill ('koth' inherits from Gold Mine 'ngol', a structure).
 T.unitType("koth", { structure = true, name = "King of the Hill" })
 

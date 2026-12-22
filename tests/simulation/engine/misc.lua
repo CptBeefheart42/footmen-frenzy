@@ -37,6 +37,17 @@ function InitGameCache() return H("gamecache") end
 function GetSoundDuration() return 0 end
 function GetSoundFileDuration() return 0 end
 
+-- Camera fields: track values written by SetCameraField (default target distance = 1650 as in WC3).
+W.cameraFields = {}
+function SetCameraField(which, value, duration)
+    if which ~= nil then W.cameraFields[which] = value end
+end
+function GetCameraField(which)
+    if which ~= nil and W.cameraFields[which] ~= nil then return W.cameraFields[which] end
+    if which == CAMERA_FIELD_TARGET_DISTANCE then return 1650.0 end
+    return 0.0
+end
+
 -- On-screen text, kept per receiving player in order (T.texts). Blizzard.j's force variants call these only for the
 -- local player, as the game shows them only there.
 W.texts = {}
