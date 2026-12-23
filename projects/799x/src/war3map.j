@@ -31959,9 +31959,9 @@ function Trig_Avalanche_Toss_Setup_Actions takes nothing returns nothing
     call TriggerRegisterTimerEventPeriodic(gg_trg_Avalanche_Toss_Loop, udg_Avalanche_TS_Interval)
     //                                                                                                                    
     // Define the amount of damage Toss deals to nearby enemy units [Put the level in the brackets]:
-    set udg_Avalanche_TS_Damage[1]=90.00
-    set udg_Avalanche_TS_Damage[2]=140.00
-    set udg_Avalanche_TS_Damage[3]=200.00
+    set udg_Avalanche_TS_Damage[1]=80.00
+    set udg_Avalanche_TS_Damage[2]=125.00
+    set udg_Avalanche_TS_Damage[3]=175.00
     set udg_Avalanche_TS_Damage[4]=250.00
     set udg_Avalanche_TS_Damage[5]=330.00
     set udg_Avalanche_TS_Damage[6]=500.00
@@ -32414,7 +32414,7 @@ function Trig_Avalanche_Toss_Loop_Func002A takes nothing returns nothing
             call AddSpecialEffectLocBJ(udg_Avalanche_TS_Point[0], "Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl")
             call DestroyEffectBJ(GetLastCreatedEffectBJ())
             //                                                                                                                    
-            set udg_Avalanche_TS_Nearby_Group=GetUnitsInRangeOfLocAll(300.00, udg_Avalanche_TS_Point[0])
+            set udg_Avalanche_TS_Nearby_Group=GetUnitsInRangeOfLocAll(275.00, udg_Avalanche_TS_Point[0])
             call RemoveLocation(udg_Avalanche_TS_Point[0])
             //                                                                                                                    
             // Damage and slow nearby enemy units:
@@ -34570,9 +34570,9 @@ endfunction
 function Trig_Searing_Bullet_Actions takes nothing returns nothing
     // DEFINE SEARING BULLET DAMAGE PER LEVEL:
     if ( Trig_Searing_Bullet_Func002C() ) then
-        set udg_QS_Damage[1]=150.00
-        set udg_QS_Damage[2]=250.00
-        set udg_QS_Damage[3]=325.00
+        set udg_QS_Damage[1]=125.00
+        set udg_QS_Damage[2]=200.00
+        set udg_QS_Damage[3]=275.00
         set udg_QS_Damage[4]=400.00
         set udg_QS_Damage[5]=500.00
         set udg_QS_Damage[6]=700.00
@@ -36759,7 +36759,11 @@ function Trig_Charge_Pos_2_and_Pos_3_Actions takes nothing returns nothing
     set udg_Avalanche_TR_Max_Duration[udg_Avalanche_TR_Index]=22
     set udg_Avalanche_TR_Interval[udg_Avalanche_TR_Index]=5
     if ( Trig_Charge_Pos_2_and_Pos_3_Func017C() ) then
-        set udg_Avalanche_TR_Damage[udg_Avalanche_TR_Index]=( 50.00 + ( 55.00 * I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())) ) )
+        if ( GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit()) <= 3 ) then
+            set udg_Avalanche_TR_Damage[udg_Avalanche_TR_Index]=( 45.00 + ( 50.00 * I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())) ) )
+        else
+            set udg_Avalanche_TR_Damage[udg_Avalanche_TR_Index]=( 50.00 + ( 55.00 * I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(), GetTriggerUnit())) ) )
+        endif
         set udg_Avalanche_TR_Speed[udg_Avalanche_TR_Index]=40.00
         set udg_Avalanche_TR_Max_Duration[udg_Avalanche_TR_Index]=22
         set udg_Avalanche_TR_Interval[udg_Avalanche_TR_Index]=9
@@ -47989,7 +47993,7 @@ set udg_unit_level[16]=3
 
 // Burning Archer
 set udg_spawn_unit[17]='nskf'
-set udg_unit_HP[17]=570
+set udg_unit_HP[17]=550
 set udg_unit_armor_type[17]=1
 set udg_unit_armor[17]=0
 set udg_unit_att_base[17]=36
@@ -47999,7 +48003,7 @@ set udg_unit_att_CD[17]=1.1
 set udg_unit_bounty_base[17]=37
 set udg_unit_bounty_num_dice[17]=1
 set udg_unit_bounty_dice_sides[17]=3
-set udg_unit_range[17]=640
+set udg_unit_range[17]=615
 set udg_unit_level[17]=2
 
 // Milita
@@ -48395,7 +48399,7 @@ set udg_unit_level[43]=3
 
 // [44] Burning Archer (from 17)
 set udg_spawn_unit[44]='nskf'
-set udg_unit_HP[44]=570
+set udg_unit_HP[44]=550
 set udg_unit_armor_type[44]=1
 set udg_unit_armor[44]=0
 set udg_unit_att_base[44]=36
@@ -48405,7 +48409,7 @@ set udg_unit_att_CD[44]=1.10
 set udg_unit_bounty_base[44]=37
 set udg_unit_bounty_num_dice[44]=1
 set udg_unit_bounty_dice_sides[44]=3
-set udg_unit_range[44]=640
+set udg_unit_range[44]=615
 set udg_unit_level[44]=2
 
 // [45] Skeletal Mage (from 19)

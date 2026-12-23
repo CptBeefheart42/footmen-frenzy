@@ -1699,7 +1699,7 @@ udp1 unreal = 0.2                       # Attack 1 - Animation Damage Point
 ubsi int = 1                            # Gold Bounty Awarded - Sides per Die
 ubs1 unreal = 0.2                       # Attack 1 - Animation Backswing Point
 umvr unreal = 0.6                       # Turn Rate
-uacq unreal = 640                       # Acquisition Range
+uacq unreal = 615                       # Acquisition Range
 ua1z int = 1800                         # Attack 1 - Projectile Speed
 umvs int = 320                          # Speed Base
 ucol unreal = 29                        # Collision Size
@@ -3119,7 +3119,7 @@ util string = "*"                       # Tilesets
 upri int = 8                            # Priority
 ulba int = 200                          # Lumber Bounty Awarded - Base
 ulbs int = 200                          # Lumber Bounty Awarded - Sides per Die
-usit int = 1                            # Stock Initial After Start Delay
+usit int = 2                            # Stock Initial After Start Delay
 ucpt unreal = 0.2                       # Animation - Cast Point
 ucbs unreal = 0.3                       # Animation - Cast Backswing
 

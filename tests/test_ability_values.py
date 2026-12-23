@@ -63,12 +63,47 @@ class AbilityValuesTest(unittest.TestCase):
         # Holy Dog Aura's armor and Entangling Roots' range each had such a gap at level 4 or 2
         self.assertLevels('799x', 'A08Y', 'acdn', [9, 8, 7, 6, 6, 6])
         self.assertLevels('799x', 'A0CA', 'Had1', [2.5, 3.5, 5, 7, 8, 10], pointer=1)
-        self.assertLevels('799x', 'AEer', 'aran', [650, 700, 750, 800, 850, 875])
+        self.assertLevels('799x', 'AEer', 'aran', [600, 625, 650, 800, 850, 875])
         for project in ('799x', 'solo'):
             for code, field, pointer in (('A08Y', 'acdn', 0), ('AEer', 'aran', 0)):
                 stored = levels(project, code, field, pointer)
                 with self.subTest(project=project, code=code, field=field):
                     self.assertEqual(sorted(stored), list(range(1, max(stored) + 1)))
+
+    def test_rc4_799x_balance_values(self):
+        # Pocky the Rat starting stock
+        units = {r.code: {c.field: c.value for c in r.cells}
+                 for r in objectdata.read(OBJECTS / '799x' / 'objects' / 'war3map.w3u.txt')}
+        self.assertEqual(units['n006']['usit'], 2)
+        self.assertEqual(units['nskf']['uacq'], 615)
+
+        # Nerubian Queen: Summon Nightmares CD, Spiderling Swarm count & hero web duration
+        self.assertLevels('799x', 'A0MO', 'acdn', [25, 25, 25, 20, 20, 20])
+        self.assertLevels('799x', 'A0MQ', 'Hwe2', [4, 5, 7], pointer=1)
+        self.assertLevels('799x', 'A0NI', 'ahdu', [1.5, 2, 3])
+
+        # Paladin Devotion Aura, Archmage Blizzard R3, Undead Burning Arrows
+        self.assertLevels('799x', 'AHad', 'Had1', [3.5, 5, 7, 10, 15, 18], pointer=1)
+        self.assertLevels('799x', 'AHbz', 'Hbz2', [33, 42, 80, 115, 130, 155], pointer=2)
+        self.assertLevels('799x', 'A0GM', 'Hfa1', [4], pointer=1)
+        self.assertLevels('799x', 'A0GM', 'aran', [615])
+
+        # Sylvanus Corruption (Curse + Howl), Pit Lord Rain of Fire R3
+        self.assertLevels('799x', 'A0G1', 'adur', [5, 5, 5, 7, 7, 7])
+        self.assertLevels('799x', 'A0G1', 'ahdu', [5, 5, 5, 7, 7, 7])
+        self.assertLevels('799x', 'A0G2', 'adur', [5, 5, 5, 7, 7, 7])
+        self.assertLevels('799x', 'A0G2', 'ahdu', [5, 5, 5, 7, 7, 7])
+        self.assertEqual(levels('799x', 'ANrf', 'Hbz2', pointer=2).get(3), 65)
+
+        # Soviet Sniper Searing Shot non-hero stun & Faerie Fire armor reduction
+        self.assertLevels('799x', 'A0OF', 'adur', [3, 3.5, 4, 7, 8, 10])
+        self.assertLevels('799x', 'Afae', 'Fae1', [2, 4, 6, 10, 12, 16], pointer=1)
+
+        # Ship's Doctor Ensnare, Dark Necromancer Summon Skeleton Archers, Ravage Hop
+        self.assertLevels('799x', 'A0AD', 'ahdu', [2.5, 3, 3.5, 4.5, 5, 5.5])
+        self.assertLevels('799x', 'A0C5', 'adur', [45, 40, 45, 45, 45, 45])
+        self.assertEqual(levels('799x', 'A0HF', 'acdn').get(2), 10)
+        self.assertEqual(levels('799x', 'A0HF', 'acdn').get(3), 9)
 
 
 if __name__ == '__main__':

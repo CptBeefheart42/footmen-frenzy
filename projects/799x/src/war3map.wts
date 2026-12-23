@@ -41729,7 +41729,7 @@ STRING 6760
 {
 Throws the closest non-hero unit within 400 range of Avalanche towards the target unit, damaging nearby enemy units upon impact and reducing their movement speed and attack rate for 3.00 seconds. 
 
-|cff808080Level 1 -|r |cffffff00Damage|r 85  | |cffffff00Slow|r 10% 
+|cff808080Level 1 -|r |cffffff00Damage|r 80  | |cffffff00Slow|r 10% 
 
 }
 
@@ -42053,7 +42053,7 @@ STRING 6810
 {
 Throws the closest non-hero unit within 400 range of Avalanche towards the target unit, damaging nearby enemy units upon impact and reducing their movement speed and attack rate for 3.00 seconds. 
 
-|cff808080Level 2 -|r |cffffff00Damage|r 140 | |cffffff00Slow|r 20% 
+|cff808080Level 2 -|r |cffffff00Damage|r 125 | |cffffff00Slow|r 20% 
 
 }
 
@@ -43272,7 +43272,7 @@ STRING 7011
 {
 Throws the closest non-hero unit within 400 range of Avalanche towards the target unit, damaging nearby enemy units upon impact and reducing their movement speed and attack rate for 3.00 seconds. 
 
-|cff808080Level 3 -|r |cffffff00Damage|r 200 | |cffffff00Slow|r 30% 
+|cff808080Level 3 -|r |cffffff00Damage|r 175 | |cffffff00Slow|r 30% 
 
 }
 
@@ -64301,10 +64301,10 @@ STRING 10342
 // Units: h00Z (Undead Tier 1), Ubertip (Tooltip - Extended)
 {
 |cffffff00Spawned Units:|r Burning Archer
-|cff808080Range:|r 625
+|cff808080Range:|r 615
 |cff808080Damage Type:|r Piercing
 |cff808080Armor Type:|r Medium 
-|cff808080Health:|r 570
+|cff808080Health:|r 550
 |cff808080Spawn Interval:|r 6.5s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows
 }
 
@@ -81526,9 +81526,9 @@ STRING 13026
 // Abilities: A0OE (Searing Shot), Researchubertip (Tooltip - Learn - Extended)
 {
 Shoots a bullet that travels up to 1200 distance, if the bullet hits an enemy it deals damage and stuns|n        
-|cff808080Level 1 - |r|cffffff00Damage |r 150 |r|cffffff00 Stun|r 1.5s
-|cff808080Level 2 - |r|cffffff00Damage |r 225 |r|cffffff00 Stun|r 1.75s
-|cff808080Level 3 - |r|cffffff00Damage |r 325 |r|cffffff00 Stun|r 2s
+|cff808080Level 1 - |r|cffffff00Damage |r 125 |r|cffffff00 Stun|r 1.5s
+|cff808080Level 2 - |r|cffffff00Damage |r 200 |r|cffffff00 Stun|r 1.75s
+|cff808080Level 3 - |r|cffffff00Damage |r 275 |r|cffffff00 Stun|r 2s
 |cff808080Level 4 - |r|cffffff00Damage |r 400 |r|cffffff00 Stun|r 2.25s
 |cff808080Level 5 - |r|cffffff00Damage |r 500 |r|cffffff00 Stun|r 2.5s
 |cff808080Level 6 - |r|cffffff00Damage |r 700 |r|cffffff00 Stun|r 3s
@@ -82455,7 +82455,7 @@ STRING 13161
 // Abilities: A0OE (Searing Shot), Ubertip (Tooltip - Normal - Extended)
 {
 Shoots a bullet that travels up to 1200 distance, if the bullet hits an enemy it deals damage and stuns    |n
-|r|cffffff00Damage |r 250 |r|cffffff00 Stun|r 1.75s
+|r|cffffff00Damage |r 200 |r|cffffff00 Stun|r 1.75s
 }
 
 STRING 13162
@@ -82938,7 +82938,7 @@ STRING 13239
 {
 Shoots a bullet that travels up to 1200 distance, if the bullet hits an enemy it deals damage and stuns
 
-|r|cffffff00Damage |r 325 |r|cffffff00 Stun|r 2s
+|r|cffffff00Damage |r 275 |r|cffffff00 Stun|r 2s
 }
 
 STRING 13240
@@ -83232,7 +83232,7 @@ Z
 STRING 13289
 // Abilities: AHad (Devotion Aura), Ubertip (Tooltip - Normal - Extended)
 {
-Gives 4.5 additional armor to nearby friendly units.
+Gives 3.5 additional armor to nearby friendly units.
 }
 
 STRING 13290
@@ -83268,7 +83268,7 @@ Web
 STRING 13295
 // Abilities: AHad (Devotion Aura), Ubertip (Tooltip - Normal - Extended)
 {
-Gives 6 additional armor to nearby friendly units.
+Gives 5 additional armor to nearby friendly units.
 }
 
 STRING 13296
@@ -83310,7 +83310,7 @@ Reposition - [|cffffcc00Level 3|r]
 STRING 13302
 // Abilities: AHad (Devotion Aura), Ubertip (Tooltip - Normal - Extended)
 {
-Gives 8 additional armor to nearby friendly units.
+Gives 7 additional armor to nearby friendly units.
 }
 
 STRING 13303
@@ -94937,9 +94937,9 @@ STRING 16186
 {
 Throws the closest non-hero unit within 300 range of Avalanche towards the target unit, damaging nearby enemy units upon impact and reducing their movement speed and attack rate for 3.00 seconds. 
 
-|cff808080Level 1 -|r |cffffff00Damage|r  85  | |cffffff00Slow|r 10% 
-|cff808080Level 2 -|r |cffffff00Damage|r 120 | |cffffff00Slow|r 20% 
-|cff808080Level 3 -|r |cffffff00Damage|r 180 | |cffffff00Slow|r 30% 
+|cff808080Level 1 -|r |cffffff00Damage|r  80  | |cffffff00Slow|r 10% 
+|cff808080Level 2 -|r |cffffff00Damage|r 125 | |cffffff00Slow|r 20% 
+|cff808080Level 3 -|r |cffffff00Damage|r 175 | |cffffff00Slow|r 30% 
 |cff808080Level 4 -|r |cffffff00Damage|r 240 | |cffffff00Slow|r 40% 
 |cff808080Level 5 -|r |cffffff00Damage|r 325 | |cffffff00Slow|r 50% 
 |cff808080Level 6 -|r |cffffff00Damage|r 500 | |cffffff00Slow|r 60%
@@ -96412,7 +96412,7 @@ STRING 16565
 // Abilities: AHad (Devotion Aura), Researchubertip (Tooltip - Learn - Extended)
 {
 Gives additional armor to nearby friendly units. |n
-|cff808080Level 1 -|r |cffffff00Armor Bonus:|r 3.7
+|cff808080Level 1 -|r |cffffff00Armor Bonus:|r 3.5
 |cff808080Level 2 -|r |cffffff00Armor Bonus:|r 5
 |cff808080Level 3 -|r |cffffff00Armor Bonus:|r 7
 |cff808080Level 4 -|r |cffffff00Armor Bonus:|r 9
@@ -97163,9 +97163,9 @@ STRING 16908
 // Abilities: A0ST (Trample), Researchubertip (Tooltip - Learn - Extended)
 {
 Avalanche charges forward releasing 4 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
-|cff808080Level 1 -|r |cffffff00Damage:|r 70 | |cffffff00Stun:|r 1.00s
-|cff808080Level 2 -|r |cffffff00Damage:|r 115 | |cffffff00Stun:|r 1.25s
-|cff808080Level 3 -|r |cffffff00Damage:|r 180 | |cffffff00Stun:|r 1.50s
+|cff808080Level 1 -|r |cffffff00Damage:|r 95 | |cffffff00Stun:|r 1.00s
+|cff808080Level 2 -|r |cffffff00Damage:|r 145 | |cffffff00Stun:|r 1.25s
+|cff808080Level 3 -|r |cffffff00Damage:|r 195 | |cffffff00Stun:|r 1.50s
 |cff808080Level 4 -|r |cffffff00Damage:|r 235 | |cffffff00Stun:|r 1.75s
 |cff808080Level 5 -|r |cffffff00Damage:|r 290 | |cffffff00Stun:|r 2.00s
 |cff808080Level 6 -|r |cffffff00Damage:|r 345 | |cffffff00Stun:|r 2.25s
@@ -97175,7 +97175,7 @@ STRING 16909
 // Abilities: A0ST (Trample), Ubertip (Tooltip - Normal - Extended)
 {
 Avalanche charges forward releasing 4 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
-|cff808080Level 1 -|r |cffffff00Damage:|r 70 | |cffffff00Stun:|r 1.00s
+|cff808080Level 1 -|r |cffffff00Damage:|r 95 | |cffffff00Stun:|r 1.00s
 
 }
 
@@ -97183,7 +97183,7 @@ STRING 16910
 // Abilities: A0ST (Trample), Ubertip (Tooltip - Normal - Extended)
 {
 Avalanche charges forward releasing 4 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
-|cff808080Level 2 -|r |cffffff00Damage:|r 115 | |cffffff00Stun:|r 1.25s
+|cff808080Level 2 -|r |cffffff00Damage:|r 145 | |cffffff00Stun:|r 1.25s
 
 }
 
@@ -97191,7 +97191,7 @@ STRING 16911
 // Abilities: A0ST (Trample), Ubertip (Tooltip - Normal - Extended)
 {
 Avalanche charges forward releasing 4 pulses over the duration which stun and damage nearby enemy units. A unit can only be damaged once per cast. |n
-|cff808080Level 3 -|r |cffffff00Damage:|r 180 | |cffffff00Stun:|r 1.50s
+|cff808080Level 3 -|r |cffffff00Damage:|r 195 | |cffffff00Stun:|r 1.50s
 
 }
 
@@ -98135,7 +98135,7 @@ STRING 17180
 {
 Webs all enemies in an area, and summons a group of Spiderlings. Web AoE, duration, and spiderling strength increase each level.
 
-|cff808080Level 1 - |r|cffffff00AoE|r 250 |cffffff00Web Duration|r 3(2.5)s |cffffff00Spiderlings|r 5
+|cff808080Level 1 - |r|cffffff00AoE|r 250 |cffffff00Web Duration|r 3(1.5)s |cffffff00Spiderlings|r 4
 
 
 }
@@ -100273,10 +100273,10 @@ STRING 17865
 // Units: h02O (Undead Tier 1), Ubertip (Tooltip - Extended)
 {
 |cffffff00Spawned Units:|r Burning Archer
-|cff808080Range:|r 625
+|cff808080Range:|r 615
 |cff808080Damage Type:|r Piercing
 |cff808080Armor Type:|r Medium 
-|cff808080Health:|r 570
+|cff808080Health:|r 550
 |cff808080Spawn Interval:|r 6.5s|n|cff808080Abilities:|r Unholy Frenzy & Burning Arrows
 }
 
@@ -100421,7 +100421,7 @@ STRING 17926
 {
 Webs all enemies in an area, and summons a group of Spiderlings. Web AoE, duration, and spiderling strength increase each level.
 
-|cff808080Level 2 - |r|cffffff00AoE|r 300 |cffffff00Web Duration|r 4(3)s |cffffff00Spiderlings|r 6
+|cff808080Level 2 - |r|cffffff00AoE|r 300 |cffffff00Web Duration|r 4(2)s |cffffff00Spiderlings|r 5
 
 }
 
@@ -100430,7 +100430,7 @@ STRING 17927
 {
 Webs all enemies in an area, and summons a group of Spiderlings. Web AoE, duration, and spiderling strength increase each level.
 
-|cff808080Level 3 - |r|cffffff00AoE|r 350 |cffffff00Web Duration|r 5(3.5)s |cffffff00Spiderlings|r 7
+|cff808080Level 3 - |r|cffffff00AoE|r 350 |cffffff00Web Duration|r 5(3)s |cffffff00Spiderlings|r 7
 }
 
 STRING 17928
@@ -100438,9 +100438,9 @@ STRING 17928
 {
 Webs all enemies in an area, and summons a group of Spiderlings. Web AoE, duration, and spiderling strength increase each level.
 
-|cff808080Level 1 - |r|cffffff00AoE|r 250 |cffffff00Web Duration|r 3(2.5)s |cffffff00Spiderlings|r 5
-|cff808080Level 2 - |r|cffffff00AoE|r 300 |cffffff00Web Duration|r 4(3)s    |cffffff00Spiderlings|r 6
-|cff808080Level 3 - |r|cffffff00AoE|r 350 |cffffff00Web Duration|r 5(3.5)s |cffffff00Spiderlings|r 7
+|cff808080Level 1 - |r|cffffff00AoE|r 250 |cffffff00Web Duration|r 3(1.5)s |cffffff00Spiderlings|r 4
+|cff808080Level 2 - |r|cffffff00AoE|r 300 |cffffff00Web Duration|r 4(2)s    |cffffff00Spiderlings|r 5
+|cff808080Level 3 - |r|cffffff00AoE|r 350 |cffffff00Web Duration|r 5(3)s |cffffff00Spiderlings|r 7
 }
 
 STRING 17930
@@ -100602,7 +100602,7 @@ STRING 18008
 // Abilities: A0OE (Searing Shot), Ubertip (Tooltip - Normal - Extended)
 {
 Shoots a bullet that travels up to 1200 distance, if the bullet hits an enemy it deals damage and stuns|n        
-|r|cffffff00Damage |r 150 |r|cffffff00 Stun|r 1.5s
+|r|cffffff00Damage |r 125 |r|cffffff00 Stun|r 1.5s
 }
 
 STRING 18048

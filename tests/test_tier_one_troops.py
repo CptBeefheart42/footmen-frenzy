@@ -11,10 +11,10 @@ from objectdata import read
 PROJECT = ROOT / 'projects' / '799x'
 MEDIUM = 1
 
-# Spawn slot -> (unit, HP, armor, damage base, dice, sides, attack range): the RC6 spawn table.
+# Spawn slot -> (unit, HP, armor, damage base, dice, sides, attack range): the 799X spawn table.
 SLOTS = {
-    17: ('nskf', 570, 0, 36, 1, 3, 640),
-    44: ('nskf', 570, 0, 36, 1, 3, 640),
+    17: ('nskf', 550, 0, 36, 1, 3, 615),
+    44: ('nskf', 550, 0, 36, 1, 3, 615),
     23: ('ohun', 540, 1, 24, 2, 3, 600),
     27: ('ohun', 540, 1, 24, 2, 3, 600),
 }
