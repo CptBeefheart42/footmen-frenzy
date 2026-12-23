@@ -128,6 +128,15 @@ class GitHub(Forge):
         call('POST', f'{release["upload_url"].split("{")[0]}?name={path.name}', self.token, path.read_bytes(),
              'application/zip' if path.suffix == '.zip' else 'application/octet-stream')
 
+    def tag_commit(self, tag: str) -> str | None:
+        """The commit SHA that `tag` points to on the mirror, peeling annotated tag objects."""
+        ref = found(f'{self.api}/git/ref/tags/{tag}', self.token)
+        obj = ref['object'] if ref else None
+        while obj and obj.get('type') == 'tag':
+            tag_obj = found(f'{self.api}/git/tags/{obj["sha"]}', self.token)
+            obj = tag_obj['object'] if tag_obj else None
+        return obj['sha'] if obj else None
+
     def wait_for_tag(self, tag: str, commit: str) -> None:
         """Waits until the mirror has `tag` at `commit`.
 
@@ -136,8 +145,7 @@ class GitHub(Forge):
         """
         deadline = time.monotonic() + MIRROR_WAIT
         while True:
-            ref = found(f'{self.api}/git/ref/tags/{tag}', self.token)
-            if ref and ref['object']['sha'] == commit:
+            if self.tag_commit(tag) == commit:
                 return
             if time.monotonic() >= deadline:
                 raise TimeoutError(f'the mirror does not have the tag {tag} at {commit}')

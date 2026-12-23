@@ -47,8 +47,14 @@ class Forge(BaseHTTPRequestHandler):
     def do_GET(self):
         """The release of a tag, or the tag itself."""
         if '/git/ref/tags/' in self.path:
-            commit = self.server.tags.get(self.path.rsplit('/', 1)[1])
-            return self.answer(200, {'object': {'sha': commit}}) if commit else self.answer(404, {})
+            target = self.server.tags.get(self.path.rsplit('/', 1)[1])
+            if not target:
+                return self.answer(404, {})
+            obj = target if isinstance(target, dict) else {'sha': target, 'type': 'commit'}
+            return self.answer(200, {'object': obj})
+        if '/git/tags/' in self.path:
+            target = self.server.tag_objects.get(self.path.rsplit('/', 1)[1])
+            return self.answer(200, {'object': target}) if target else self.answer(404, {})
         release = self.server.release
         found = release is not None and self.path.endswith(f'/releases/tags/{release["tag_name"]}')
         self.answer(200, release) if found else self.answer(404, {})
@@ -87,7 +93,7 @@ class PublishReleaseTest(unittest.TestCase):
     def setUp(self):
         self.forge = HTTPServer(('127.0.0.1', 0), Forge)
         self.forge.release = None
-        self.forge.tags, self.forge.uploads, self.forge.deleted = {}, [], []
+        self.forge.tags, self.forge.tag_objects, self.forge.uploads, self.forge.deleted = {}, {}, [], []
         threading.Thread(target=self.forge.serve_forever, daemon=True).start()
         self.addCleanup(self.forge.server_close)
         self.addCleanup(self.forge.shutdown)
@@ -152,6 +158,18 @@ class PublishReleaseTest(unittest.TestCase):
     def test_github_waits_for_the_mirror_to_bring_the_tag(self):
         threading.Timer(0.1, self.forge.tags.update, [{'7.10.0-rc1': 'abc'}]).start()
         self.assertIsNotNone(self.publish('7.10.0-rc1', '--github'))
+
+    def test_github_peels_annotated_tags_to_their_commit(self):
+        self.forge.tags = {'7.10.0-rc1': {'sha': 'tag-obj-1', 'type': 'tag'}}
+        self.forge.tag_objects = {'tag-obj-1': {'sha': 'abc', 'type': 'commit'}}
+        self.assertIsNotNone(self.publish('7.10.0-rc1', '--github'))
+
+    def test_github_rejects_annotated_tag_pointing_to_other_commit(self):
+        self.forge.tags = {'7.10.0-rc1': {'sha': 'tag-obj-1', 'type': 'tag'}}
+        self.forge.tag_objects = {'tag-obj-1': {'sha': 'other', 'type': 'commit'}}
+        with self.assertRaises(TimeoutError):
+            self.publish('7.10.0-rc1', '--github')
+        self.assertIsNone(self.forge.release)
 
     def test_github_gets_no_release_while_its_tag_is_missing_or_elsewhere(self):
         for tags in ({}, {'7.10.0-rc1': 'other'}):
