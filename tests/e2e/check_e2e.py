@@ -1300,6 +1300,11 @@ def check_koth_colossals(run, bot):
            [kt2c.get("owner"), kt2c.get("akoh"), kt2c.get("p0_arm"), kt2c.get("p3_arm")],
            ["0", "3", "0", "200"])
 
+    kt3n = run.one("koth_t3_neutral")
+    run.eq("KOTH Third Hill neutral transition while held resets to Neutral, AKOH=1, and pauses income",
+           [kt3n.get("lvl"), kt3n.get("owner"), kt3n.get("akoh"), kt3n.get("idle_dg")],
+           ["4", "27", "1", "0"])
+
     kd = run.one("koth_deplete")
     run.eq("KOTH total gold depletion zeroes remaining gold and removes hill",
            [kd.get("rem"), kd.get("hill_type")], ["0", "0"])

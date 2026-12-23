@@ -170,12 +170,29 @@ function FF_E2E_KcStep6Depleted takes nothing returns nothing
     call FF_E2E_After(1.0, function FF_E2E_KcStep7Wave1Drops)
 endfunction
 
+function FF_E2E_KcStep5Tier3NeutralCheck takes nothing returns nothing
+    local integer g0Now = GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD)
+    call DestroyTimer(GetExpiredTimer())
+    call FF_E2E_Row("koth_t3_neutral,lvl=" + I2S(udg_KOTH_Level) + ",owner=" + I2S(GetPlayerId(GetOwningPlayer(udg_KOTH_Hill))) + ",akoh=" + I2S(GetUnitAbilityLevel(udg_KOTH_Hill, 'AKOH')) + ",idle_dg=" + I2S(g0Now - FF_E2E_kcGold0))
+    // Re-capture at level 4 and deplete remaining gold on next 3s tick.
+    call UnitDamageTarget(FF_E2E_kcKiller1, udg_KOTH_Hill, 50000.0, true, false, ATTACK_TYPE_CHAOS, DAMAGE_TYPE_UNIVERSAL, WEAPON_TYPE_WHOKNOWS)
+    set udg_KOTH_Gold_Remaining = 12
+    call FF_E2E_After(3.5, function FF_E2E_KcStep6Depleted)
+endfunction
+
+function FF_E2E_KcStep5Tier3NeutralWait takes nothing returns nothing
+    call DestroyTimer(GetExpiredTimer())
+    set FF_E2E_kcGold0 = GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD)
+    // Wait 3.5s (> 3s income tick) to verify income paused during tier transition while neutral.
+    call FF_E2E_After(3.5, function FF_E2E_KcStep5Tier3NeutralCheck)
+endfunction
+
 function FF_E2E_KcStep5Tier2Captured takes nothing returns nothing
     call DestroyTimer(GetExpiredTimer())
     call FF_E2E_Row("koth_t2_cap,owner=" + I2S(GetPlayerId(GetOwningPlayer(udg_KOTH_Hill))) + ",akoh=" + I2S(GetUnitAbilityLevel(udg_KOTH_Hill, 'AKOH')) + ",p0_arm=" + I2S(R2I(BlzGetUnitArmor(FF_E2E_kcP0Foo) * 100.0)) + ",p3_arm=" + I2S(R2I(BlzGetUnitArmor(FF_E2E_kcP3Foo) * 100.0)))
-    // Deplete remaining gold on next 3s tick.
-    set udg_KOTH_Gold_Remaining = 9
-    call FF_E2E_After(3.5, function FF_E2E_KcStep6Depleted)
+    // Escalate to Third Hill while Team 1 holds the hill: neutral transition must pause income.
+    call TimerStart(udg_KOTH_Third_Hill_Timer, 0.1, false, null)
+    call FF_E2E_After(0.5, function FF_E2E_KcStep5Tier3NeutralWait)
 endfunction
 
 function FF_E2E_KcStep4Tier2 takes nothing returns nothing

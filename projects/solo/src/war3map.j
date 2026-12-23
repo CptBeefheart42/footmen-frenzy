@@ -16357,6 +16357,7 @@ function Trig_KOTH_Second_Hill_Actions takes nothing returns nothing
     //                                                                                                     
     // Reset the hill (creates a new second hill using the new gold values):
     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+    call PauseTimerBJ(true, udg_KOTH_Income_Timer)
     call TriggerExecute(gg_trg_KOTH_Reset_Hill)
 endfunction
 
@@ -16394,6 +16395,7 @@ function Trig_KOTH_Third_Hill_Actions takes nothing returns nothing
     //                                                                                                     
     // Reset the hill (creates a new second hill using the new gold values):
     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+    call PauseTimerBJ(true, udg_KOTH_Income_Timer)
     call TriggerExecute(gg_trg_KOTH_Reset_Hill)
 endfunction
 
@@ -16431,6 +16433,7 @@ function Trig_KOTH_Fourth_Hill_Actions takes nothing returns nothing
     //                                                                                                     
     // Reset the hill (creates a new second hill using the new gold values):
     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+    call PauseTimerBJ(true, udg_KOTH_Income_Timer)
     call TriggerExecute(gg_trg_KOTH_Reset_Hill)
 endfunction
 

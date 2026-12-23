@@ -259,7 +259,7 @@ function FF_LG_OnSpell takes nothing returns nothing
     endif
     if GetSpellAbilityId() == 'A06W' then
         call FF_LG_Count(pn, FF_LG_DESTROY)
-    elseif GetSpellAbilityId() == 'A08D' then
+    elseif GetSpellAbilityId() == 'A08D' and FFR4_PoolingAllowed() then
         call FF_LG_Count(pn, FF_LG_COLLECT)
     endif
 endfunction

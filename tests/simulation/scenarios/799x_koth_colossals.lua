@@ -83,7 +83,7 @@ T.check("KOTH Second Hill escalates to level 3 (900 HP, 9g/3s, 28 bounty)", func
     T.eq(udg_KOTH_Gold_Bounty, 28, "KOTH bounty 28g")
 end)
 
--- Re-capture at level 3 and test total gold depletion.
+-- Re-capture at level 3 and verify escalating to Third Hill while held pauses income.
 T.kill(udg_KOTH_Hill, t2)
 T.check("Team 2 capture at level 3 raises AKOH to level 3", function()
     T.eq(udg_KOTH_Team_Number, 2, "team 2 holds hill")
@@ -91,7 +91,21 @@ T.check("Team 2 capture at level 3 raises AKOH to level 3", function()
     T.eq(GetUnitAbilityLevelSwapped(T.id("AKOH"), udg_KOTH_Hill), 3, "AKOH level 3")
 end)
 
-udg_KOTH_Gold_Remaining = 9
+-- Escalate to Third Hill (level 4) while Team 2 actively holds the hill: income must pause while neutral.
+TimerStart(udg_KOTH_Third_Hill_Timer, 0.1, false, nil)
+T.advance(0.5)
+local g3AfterThirdHill = GetPlayerState(Player(3), PLAYER_STATE_RESOURCE_GOLD)
+T.check("KOTH Third Hill neutral transition while held pauses income", function()
+    T.eq(udg_KOTH_Level, 4, "KOTH level 4")
+    T.eq(udg_KOTH_Player, Player(PLAYER_NEUTRAL_PASSIVE), "holder cleared to Neutral Passive")
+    T.eq(GetOwningPlayer(udg_KOTH_Hill), Player(PLAYER_NEUTRAL_PASSIVE), "hill recreated as Neutral Passive")
+    T.advance(6.5)
+    T.eq(GetPlayerState(Player(3), PLAYER_STATE_RESOURCE_GOLD), g3AfterThirdHill, "no income while neutral after tier transition")
+end)
+
+-- Re-capture at level 4 and test total gold depletion.
+T.kill(udg_KOTH_Hill, t2)
+udg_KOTH_Gold_Remaining = 12
 local hillBeforeDeplete = udg_KOTH_Hill
 T.advance(3.5)
 local g3AfterDeplete = GetPlayerState(Player(3), PLAYER_STATE_RESOURCE_GOLD)

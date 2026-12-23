@@ -18729,6 +18729,7 @@ function Trig_KOTH_Second_Hill_Actions takes nothing returns nothing
     //                                                                                                     
     // Reset the hill (creates a new second hill using the new gold values):
     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+    call PauseTimerBJ(true, udg_KOTH_Income_Timer)
     call TriggerExecute(gg_trg_KOTH_Reset_Hill)
 endfunction
 
@@ -18770,6 +18771,7 @@ function Trig_KOTH_Third_Hill_Actions takes nothing returns nothing
     //                                                                                                     
     // Reset the hill (creates a new second hill using the new gold values):
     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+    call PauseTimerBJ(true, udg_KOTH_Income_Timer)
     call TriggerExecute(gg_trg_KOTH_Reset_Hill)
 endfunction
 
@@ -18811,6 +18813,7 @@ function Trig_KOTH_Fourth_Hill_Actions takes nothing returns nothing
     //                                                                                                     
     // Reset the hill (creates a new second hill using the new gold values):
     set udg_KOTH_Player=Player(PLAYER_NEUTRAL_PASSIVE)
+    call PauseTimerBJ(true, udg_KOTH_Income_Timer)
     call TriggerExecute(gg_trg_KOTH_Reset_Hill)
 endfunction
 
@@ -46003,6 +46006,10 @@ function Trig_BASE_collect_gold_Func012C takes nothing returns boolean
 endfunction
 
 function Trig_BASE_collect_gold_Actions takes nothing returns nothing
+    if not FFR4_PoolingAllowed() then
+        call DisplayTimedTextToPlayer(GetOwningPlayer(GetTriggerUnit()), 0, 0, 8.00, "|cffffcc00Collect Gold:|r " + FFPool_ClosedText())
+        return
+    endif
     set udg_temp_playernumber=udg_Destroyer_Player_Number[GetUnitUserData(GetTriggerUnit())]
     set udg_temp_player=ConvertedPlayer(udg_temp_playernumber)
     set udg_temp_playernumber_ally_1=GetConvertedPlayerId(udg_ally1[udg_temp_playernumber])
