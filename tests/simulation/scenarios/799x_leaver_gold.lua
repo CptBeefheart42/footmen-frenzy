@@ -7,7 +7,7 @@ T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { 
           [4] = { name = "Delta#4444" } }, 1)
 T.boot()
 T.advance(2)
-M.startPro()
+M.startPub(true, "SD")
 T.advance(10)
 T.pickHeroes()
 T.advance(5)

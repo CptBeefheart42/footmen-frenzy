@@ -16883,10 +16883,10 @@ endfunction
 
 function FFMode_PrivateDefault takes nothing returns nothing
     call FFMode_HideMenus()
-    set udg_colossal_on=true
-    set udg_colossal_max_wave=10
-    set udg_wmd[2]="|cff00ffffColossals:|r |cff00ff00On|r"
-    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "No choice was made in 10 seconds: Private Mode with 10 colossals.")
+    set udg_colossal_on=false
+    set udg_colossal_max_wave=0
+    set udg_wmd[2]="|cff00ffffColossals:|r |cffff0000Off|r"
+    call DisplayTimedTextToForce(GetPlayersAll(), 4.00, "No choice was made in 10 seconds: Private Mode.")
     call FFMode_Resolve()
     call EnableTrigger(gg_trg_Start_SD)
     call ConditionalTriggerExecute(gg_trg_Start_SD)
@@ -17400,9 +17400,12 @@ function Trig_MODE_set_inhouse_Actions takes nothing returns nothing
     // Hero selection now uses the host dialog.
     call DisplayTextToForce(udg_all_players,"|cff32cd32Private Mode selected.|r")
 
-    set udg_colossal_on=true
-    set udg_Host_Picked_A_Game_Mode=false
-    call TimerStart(FFModeMenuTimer,0.01,false,function FFMode_ShowPrivateColoAmount)
+    set udg_colossal_on=false
+    set udg_colossal_max_wave=0
+    set udg_wmd[2]="|cff00ffffColossals:|r |cffff0000Off|r"
+    call EnableTrigger(gg_trg_Start_SD)
+    call ConditionalTriggerExecute(gg_trg_Start_SD)
+    call ConditionalTriggerExecute(gg_trg_Start_game)
 endfunction
 
 //===========================================================================
@@ -19182,7 +19185,11 @@ function Trig_Start_game_Actions takes nothing returns nothing
         // MODE = PUB
         set udg_autopoool_allowed=false
         call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
-        set udg_startgold=100
+        if FFR4Pro then
+            set udg_startgold=275
+        else
+            set udg_startgold=100
+        endif
         set udg_mode_pub=true
         // TRADE TIMER
         if ( Trig_Start_game_Func016Func010C() ) then
@@ -19196,8 +19203,12 @@ function Trig_Start_game_Actions takes nothing returns nothing
         endif
         if not FFPool_PubClosed() and not FFR4NoPool then
             call StartTimerBJ(udg_timer_trading, false, udg_t_trading)
-            call CreateTimerDialogBJ(udg_timer_trading, "Pooling unlock")
-            set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+            if udg_t_trading > 0.00 then
+                call CreateTimerDialogBJ(udg_timer_trading, "Pooling unlock")
+                set udg_timer_window_trading=GetLastCreatedTimerDialogBJ()
+            else
+                set udg_autopoool_allowed=true
+            endif
         endif
         call DestroyTrigger(GetTriggeringTrigger())
         set udg_X=1
@@ -19893,9 +19904,9 @@ endfunction
 function HeroPick_GiveStartItems takes unit hero returns nothing
     call UnitAddItemById(hero, 'stwp')
     call UnitAddItemById(hero, 'I001')
-    call UnitAddItemById(hero, 'pinv')
-    call UnitAddItemById(hero, 'hslv')
-    if not udg_mode_inhouse then
+    if not FFR4Pro and not udg_mode_inhouse then
+        call UnitAddItemById(hero, 'pinv')
+        call UnitAddItemById(hero, 'hslv')
         call UnitAddItemById(hero, 'I01C')
     endif
     if udg_mode_no_mass then
@@ -22409,6 +22420,9 @@ function Trig_Mass_START_Func002Func016Func001C takes nothing returns boolean
     if ( not ( udg_mode_pub == true ) ) then
         return false
     endif
+    if FFR4Pro then
+        return false
+    endif
     return true
 endfunction
 
@@ -23893,16 +23907,16 @@ function Trig_start_timers_Actions takes nothing returns nothing
     call StartTimerBJ(udg_timer_tech_delay_t2, false, 540.00)
     call StartTimerBJ(udg_timer_tech_delay_t3, false, 720.00)
     if ( Trig_start_timers_Func008C() ) then
-        call StartTimerBJ(udg_timer_tech_delay_t1, false, 290.00)
+        call StartTimerBJ(udg_timer_tech_delay_t1, false, 0.00)
     else
+        if ( Trig_start_timers_Func009C() ) then
+            call StartTimerBJ(udg_timer_tech_delay_t1, false, 10.00)
+        else
+        endif
+        call CreateTimerDialogBJ(udg_timer_tech_delay_t1, "TRIGSTR_10041")
+        set udg_timer_window_tech_delay=GetLastCreatedTimerDialogBJ()
+        call TimerDialogDisplayBJ(true, udg_timer_window_tech_delay)
     endif
-    if ( Trig_start_timers_Func009C() ) then
-        call StartTimerBJ(udg_timer_tech_delay_t1, false, 10.00)
-    else
-    endif
-    call CreateTimerDialogBJ(udg_timer_tech_delay_t1, "TRIGSTR_10041")
-    set udg_timer_window_tech_delay=GetLastCreatedTimerDialogBJ()
-    call TimerDialogDisplayBJ(true, udg_timer_window_tech_delay)
     call EnableTrigger(gg_trg_MASS_timer)
     call ConditionalTriggerExecute(gg_trg_MASS_timer)
     call DestroyTrigger(GetTriggeringTrigger())
@@ -26290,10 +26304,11 @@ endfunction
 function Repick_HasStartItems takes unit hero returns boolean
     if not UnitHasItemOfTypeBJ(hero, 'stwp') or not UnitHasItemOfTypeBJ(hero, 'I001') then
         return false
-    elseif not UnitHasItemOfTypeBJ(hero, 'pinv') or not UnitHasItemOfTypeBJ(hero, 'hslv') then
-        return false
     endif
-    return udg_mode_inhouse or UnitHasItemOfTypeBJ(hero, 'I01C')
+    if FFR4Pro or udg_mode_inhouse then
+        return true
+    endif
+    return UnitHasItemOfTypeBJ(hero, 'pinv') and UnitHasItemOfTypeBJ(hero, 'hslv') and UnitHasItemOfTypeBJ(hero, 'I01C')
 endfunction
 
 function Repick_Do takes integer pn returns nothing

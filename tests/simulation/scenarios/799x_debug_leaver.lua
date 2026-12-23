@@ -5,7 +5,7 @@ local M = require("modes")
 T.lobby({ [1] = { name = "Alpha#1111" }, [2] = { name = "Bravo#2222" }, [3] = { name = "Charlie#3333" } }, 1)
 T.boot()
 T.advance(2)
-M.startPro()
+M.startPub(true, "SD")
 T.advance(10)
 T.pickHeroes()
 

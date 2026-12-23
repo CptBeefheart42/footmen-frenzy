@@ -1,19 +1,15 @@
--- Private / Tournament (in-house), the host's third button: host picks colossals (Off or 1-10; a 10 s timeout without
--- a choice returns the lobby to Public Default Single Draft) and the game starts directly in Single Draft (no AP/AR
--- vote). In-house rules: start gold 275, no towers, no autosend, pooling open from the start.
+-- Private / Tournament (in-house), the host's third button: starts immediately in Single Draft with no colossals,
+-- start gold 275, no towers, no autosend, pooling open from the start, no starting beast scroll / invis potion / brews,
+-- and tech available from start.
 local M = require("modes")
 M.boot()
 M.pick("inhouse")
-T.check("the host is asked about colossals (Off + 1-10)", function()
-    local btns = T.buttons(M.hostSlot())
-    T.eq(#btns, 11, "11 buttons: Colossals Off + 1..10")
-    T.ok(M.pickPrivateColos("off"), "picked Colossals Off")
-end)
 local gold = T.gold(1)
 
-T.check("Private starts immediately in SD after colossals choice (no hero vote)", function()
+T.check("Private starts immediately in SD with no colossals", function()
     T.eq(M.starts(), 1, "game started immediately")
     T.eq(udg_colossal_on, false, "colossals off")
+    T.eq(udg_colossal_max_wave, 0, "0 colossal waves")
 end)
 M.checkStart(gold, 275)
 M.checkNoRandomHero()
@@ -23,8 +19,27 @@ T.check("no towers and no autosend", function()
     local base = T.unitsOf(1, "hbar")[1]
     T.ok(base, "base")
     T.eq(GetUnitAbilityLevel(base, T.id("A06X")), 0, "autosend ability A06X")
+    T.eq(GetUnitAbilityLevel(base, T.id("A06Y")), 0, "autosend ability A06Y")
+    T.eq(udg_autosend[1], false, "autosend disabled")
 end)
+
+T.pickHeroes()
+T.check("starting items: no beast scroll, no invis potion, no brews (keeps TP + amulet)", function()
+    local h = udg_herO[1]
+    T.ok(h ~= nil, "slot 1 hero")
+    T.ok(UnitHasItemOfTypeBJ(h, T.id("stwp")), "has TP")
+    T.ok(UnitHasItemOfTypeBJ(h, T.id("I001")), "has Amulet of Power")
+    T.ok(not UnitHasItemOfTypeBJ(h, T.id("I01C")), "no starting beast scroll")
+    T.ok(not UnitHasItemOfTypeBJ(h, T.id("pinv")), "no starting invis potion")
+    T.ok(not UnitHasItemOfTypeBJ(h, T.id("hslv")), "no starting brews")
+end)
+
 T.advance(1)
+T.check("tech available from start", function()
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00D"), true), 1, "R00D unlocked from start")
+    T.ok(IsTriggerEnabled(gg_trg_five), "five-second spawn loop enabled")
+    T.ok(IsTriggerEnabled(gg_trg_ten), "ten-second spawn loop enabled")
+end)
 M.checkTradingOpen(true, "right after the start")
 M.checkAlliesOnly(true, "right after the start")
 M.checkPoolDialog(true, "right after the start")

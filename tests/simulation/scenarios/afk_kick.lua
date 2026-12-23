@@ -30,9 +30,8 @@ T.boot()
 if T.map == "799x" then
     local M = require("modes")
     T.advance(2)
-    M.pick("pro")
-    M.untilStarted(12)
-    T.advance(5)
+    M.pick("afk")
+    M.untilStarted(15)
 else
     T.advance(20)
 end

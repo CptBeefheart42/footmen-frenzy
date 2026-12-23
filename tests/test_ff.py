@@ -100,7 +100,7 @@ class SettingsTest(unittest.TestCase):
         text = build.settings_addon(projects()['799x'])
         self.assertIn('constant integer FF_CFG_POOLING_PUB_OPEN_S = 230', text)
         self.assertIn('constant integer FF_CFG_POOLING_PUB_VOTED_OPEN_S = 230', text)
-        self.assertIn('constant integer FF_CFG_POOLING_PRO_OPEN_S = 230', text)
+        self.assertIn('constant integer FF_CFG_POOLING_PRO_OPEN_S = 0', text)
         self.assertIn('constant boolean FF_CFG_HEROES_GUARDIAN = false', text)
         self.assertTrue(text.splitlines()[1] == 'globals' and text.rstrip().endswith('endglobals'))
 
