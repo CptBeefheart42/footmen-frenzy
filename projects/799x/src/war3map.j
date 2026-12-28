@@ -226,6 +226,7 @@ button array udg_dlg_btn_vote_or_set
 unit udg_targeted_unit= null
 integer array udg_unit_att_num_dice_actual
 integer array udg_base_type
+integer array udg_base_troop
 integer udg_X_base= 0
 integer udg_X_playernumber= 0
 integer array udg_X_array
@@ -632,6 +633,8 @@ integer array udg_team_hero_kills
 integer array udg_temp_int_array
 real array udg_temp_real_array
 integer array udg_unit_level
+integer array udg_unit_hp_tech
+integer array udg_unit_range_tech
 integer array udg_colossal_unit_level
 integer array udg_uk_number
 integer array udg_uk_reward
@@ -24642,7 +24645,7 @@ set udg_colossal_unit_level[31]=7
 set udg_colossal_unit_type[32]='n04J'
 set udg_colossal_unit_hp_base[32]=1200
 set udg_colossal_unit_mp_base[32]=0
-set udg_unit_armor_type[32]=2
+set udg_colossal_unit_armor_type[32]=2
 set udg_colossal_unit_armor[32]=4
 set udg_colossal_unit_dmg_base[32]=50
 set udg_colossal_unit_bounty_base[32]=35
@@ -47771,6 +47774,7 @@ set udg_unit_bounty_num_dice[1]=1
 set udg_unit_bounty_dice_sides[1]=4
 set udg_unit_range[1]=130
 set udg_unit_level[1]=4
+set udg_unit_hp_tech[1]='Rhan'
 
 // Dark Knight
 set udg_spawn_unit[2]='h014'
@@ -47786,6 +47790,7 @@ set udg_unit_bounty_num_dice[2]=2
 set udg_unit_bounty_dice_sides[2]=6
 set udg_unit_range[2]=150
 set udg_unit_level[2]=6
+set udg_unit_hp_tech[2]='Rhan'
 
 // Archer
 set udg_spawn_unit[3]='earc'
@@ -47801,6 +47806,7 @@ set udg_unit_bounty_num_dice[3]=1
 set udg_unit_bounty_dice_sides[3]=3
 set udg_unit_range[3]=655
 set udg_unit_level[3]=2
+set udg_unit_range_tech[3]='R004'
 
 // Dryad
 set udg_spawn_unit[4]='e00I'
@@ -47816,6 +47822,7 @@ set udg_unit_bounty_num_dice[4]=1
 set udg_unit_bounty_dice_sides[4]=5
 set udg_unit_range[4]=525
 set udg_unit_level[4]=4
+set udg_unit_range_tech[4]='R004'
 
 // Dark Dryad
 set udg_spawn_unit[5]='e004'
@@ -47831,6 +47838,7 @@ set udg_unit_bounty_num_dice[5]=2
 set udg_unit_bounty_dice_sides[5]=6
 set udg_unit_range[5]=500
 set udg_unit_level[5]=6
+set udg_unit_range_tech[5]='R004'
 
 // Raider
 set udg_spawn_unit[6]='orai'
@@ -47846,6 +47854,7 @@ set udg_unit_bounty_num_dice[6]=1
 set udg_unit_bounty_dice_sides[6]=3
 set udg_unit_range[6]=150
 set udg_unit_level[6]=3
+set udg_unit_hp_tech[6]='Robs'
 
 
 // Abomination
@@ -47907,6 +47916,7 @@ set udg_unit_bounty_num_dice[10]=1
 set udg_unit_bounty_dice_sides[10]=3
 set udg_unit_range[10]=685
 set udg_unit_level[10]=3
+set udg_unit_hp_tech[10]='Robs'
 
 // Mortat Bombers
 set udg_spawn_unit[11]='hdhw'
@@ -47922,6 +47932,7 @@ set udg_unit_bounty_num_dice[11]=1
 set udg_unit_bounty_dice_sides[11]=6
 set udg_unit_range[11]=750
 set udg_unit_level[11]=4
+set udg_unit_hp_tech[11]='Robs'
 
 // Dark Mortar Bombers
 set udg_spawn_unit[12]='h018'
@@ -47937,6 +47948,7 @@ set udg_unit_bounty_num_dice[12]=2
 set udg_unit_bounty_dice_sides[12]=6
 set udg_unit_range[12]=775
 set udg_unit_level[12]=6
+set udg_unit_hp_tech[12]='Robs'
 
 // Crypt Fiend
 set udg_spawn_unit[13]='ucry'
@@ -47967,6 +47979,7 @@ set udg_unit_bounty_num_dice[14]=1
 set udg_unit_bounty_dice_sides[14]=3
 set udg_unit_range[14]=475
 set udg_unit_level[14]=3
+set udg_unit_hp_tech[14]='Rhan'
 
 // Druid of Talon
 set udg_spawn_unit[15]='e00H'
@@ -47982,6 +47995,7 @@ set udg_unit_bounty_num_dice[15]=1
 set udg_unit_bounty_dice_sides[15]=3
 set udg_unit_range[15]=570
 set udg_unit_level[15]=3
+set udg_unit_range_tech[15]='R004'
 
 // Berserker
 set udg_spawn_unit[16]='otbk'
@@ -48117,6 +48131,7 @@ set udg_unit_bounty_num_dice[24]=1
 set udg_unit_bounty_dice_sides[24]=4
 set udg_unit_range[24]=150
 set udg_unit_level[24]=4
+set udg_unit_hp_tech[24]='Robs'
 
 // Dark Tauren
 set udg_spawn_unit[25]='o009'
@@ -48132,383 +48147,7 @@ set udg_unit_bounty_num_dice[25]=2
 set udg_unit_bounty_dice_sides[25]=6
 set udg_unit_range[25]=150
 set udg_unit_level[25]=6
-
-
-// [26] Rifleman (from 21)
-set udg_spawn_unit[26]='hrif'
-set udg_unit_HP[26]=540
-set udg_unit_armor_type[26]=1
-set udg_unit_armor[26]=0
-set udg_unit_att_base[26]=23
-set udg_unit_att_num_dice[26]=3
-set udg_unit_att_dice_sides[26]=3
-set udg_unit_att_CD[26]=1.2
-set udg_unit_bounty_base[26]=39
-set udg_unit_bounty_num_dice[26]=1
-set udg_unit_bounty_dice_sides[26]=3
-set udg_unit_range[26]=590
-set udg_unit_level[26]=2
-
-// [27] Headhunter (from 23)
-set udg_spawn_unit[27]='ohun'
-set udg_unit_HP[27]=540
-set udg_unit_armor_type[27]=1
-set udg_unit_armor[27]=1
-set udg_unit_att_base[27]=24
-set udg_unit_att_num_dice[27]=2
-set udg_unit_att_dice_sides[27]=3
-set udg_unit_att_CD[27]=1.10
-set udg_unit_bounty_base[27]=38
-set udg_unit_bounty_num_dice[27]=1
-set udg_unit_bounty_dice_sides[27]=3
-set udg_unit_range[27]=600
-set udg_unit_level[27]=2
-
-// [28] Huntress (from 22)
-set udg_spawn_unit[28]='esen'
-set udg_unit_HP[28]=680
-set udg_unit_armor_type[28]=1
-set udg_unit_armor[28]=0
-set udg_unit_att_base[28]=31
-set udg_unit_att_num_dice[28]=1
-set udg_unit_att_dice_sides[28]=2
-set udg_unit_att_CD[28]=1.20
-set udg_unit_bounty_base[28]=40
-set udg_unit_bounty_num_dice[28]=1
-set udg_unit_bounty_dice_sides[28]=3
-set udg_unit_range[28]=580
-set udg_unit_level[28]=3
-
-// [29] Tauren (from 24)
-set udg_spawn_unit[29]='otau'
-set udg_unit_HP[29]=1450
-set udg_unit_armor_type[29]=2
-set udg_unit_armor[29]=3
-set udg_unit_att_base[29]=57
-set udg_unit_att_num_dice[29]=1
-set udg_unit_att_dice_sides[29]=3
-set udg_unit_att_CD[29]=1.2
-set udg_unit_bounty_base[29]=56
-set udg_unit_bounty_num_dice[29]=1
-set udg_unit_bounty_dice_sides[29]=4
-set udg_unit_range[29]=150
-set udg_unit_level[29]=4
-
-// [30] Dark Tauren (from 25)
-set udg_spawn_unit[30]='o009'
-set udg_unit_HP[30]=2000
-set udg_unit_armor_type[30]=2
-set udg_unit_armor[30]=25
-set udg_unit_att_base[30]=105
-set udg_unit_att_num_dice[30]=1
-set udg_unit_att_dice_sides[30]=3
-set udg_unit_att_CD[30]=1
-set udg_unit_bounty_base[30]=95
-set udg_unit_bounty_num_dice[30]=2
-set udg_unit_bounty_dice_sides[30]=6
-set udg_unit_range[30]=150
-set udg_unit_level[30]=6
-
-// [31] Archer (from 3)
-set udg_spawn_unit[31]='earc'
-set udg_unit_HP[31]=540
-set udg_unit_armor_type[31]=1
-set udg_unit_armor[31]=0
-set udg_unit_att_base[31]=35
-set udg_unit_att_num_dice[31]=1
-set udg_unit_att_dice_sides[31]=4
-set udg_unit_att_CD[31]=1.2
-set udg_unit_bounty_base[31]=38
-set udg_unit_bounty_num_dice[31]=1
-set udg_unit_bounty_dice_sides[31]=3
-set udg_unit_range[31]=655
-set udg_unit_level[31]=2
-
-// [32] Dryad (from 4)
-set udg_spawn_unit[32]='e00I'
-set udg_unit_HP[32]=930
-set udg_unit_armor_type[32]=1
-set udg_unit_armor[32]=0
-set udg_unit_att_base[32]=43
-set udg_unit_att_num_dice[32]=1
-set udg_unit_att_dice_sides[32]=3
-set udg_unit_att_CD[32]=1.2
-set udg_unit_bounty_base[32]=57
-set udg_unit_bounty_num_dice[32]=1
-set udg_unit_bounty_dice_sides[32]=5
-set udg_unit_range[32]=525
-set udg_unit_level[32]=4
-
-// [33] Dark Dryad (from 5)
-set udg_spawn_unit[33]='e004'
-set udg_unit_HP[33]=1650
-set udg_unit_armor_type[33]=2
-set udg_unit_armor[33]=10
-set udg_unit_att_base[33]=101
-set udg_unit_att_num_dice[33]=1
-set udg_unit_att_dice_sides[33]=2
-set udg_unit_att_CD[33]=1
-set udg_unit_bounty_base[33]=105
-set udg_unit_bounty_num_dice[33]=2
-set udg_unit_bounty_dice_sides[33]=6
-set udg_unit_range[33]=500
-set udg_unit_level[33]=6
-
-// [34] Knight (from 1)
-set udg_spawn_unit[34]='hkni'
-set udg_unit_HP[34]=1325
-set udg_unit_armor_type[34]=2
-set udg_unit_armor[34]=2
-set udg_unit_att_base[34]=56
-set udg_unit_att_num_dice[34]=1
-set udg_unit_att_dice_sides[34]=3
-set udg_unit_att_CD[34]=1.15
-set udg_unit_bounty_base[34]=55
-set udg_unit_bounty_num_dice[34]=1
-set udg_unit_bounty_dice_sides[34]=4
-set udg_unit_range[34]=130
-set udg_unit_level[34]=4
-
-// [35] Dark Knight (from 2)
-set udg_spawn_unit[35]='h014'
-set udg_unit_HP[35]=2150
-set udg_unit_armor_type[35]=2
-set udg_unit_armor[35]=25
-set udg_unit_att_base[35]=115
-set udg_unit_att_num_dice[35]=1
-set udg_unit_att_dice_sides[35]=3
-set udg_unit_att_CD[35]=1
-set udg_unit_bounty_base[35]=95
-set udg_unit_bounty_num_dice[35]=2
-set udg_unit_bounty_dice_sides[35]=6
-set udg_unit_range[35]=150
-set udg_unit_level[35]=6
-
-// [36] Crypt Fiend (from 13)
-set udg_spawn_unit[36]='ucry'
-set udg_unit_HP[36]=700
-set udg_unit_armor_type[36]=1
-set udg_unit_armor[36]=2
-set udg_unit_att_base[36]=47
-set udg_unit_att_num_dice[36]=1
-set udg_unit_att_dice_sides[36]=2
-set udg_unit_att_CD[36]=1.2
-set udg_unit_bounty_base[36]=40
-set udg_unit_bounty_num_dice[36]=1
-set udg_unit_bounty_dice_sides[36]=3
-set udg_unit_range[36]=700
-set udg_unit_level[36]=3
-
-// [37] Abomination (from 7)
-set udg_spawn_unit[37]='uabo'
-set udg_unit_HP[37]=1600
-set udg_unit_armor_type[37]=2
-set udg_unit_armor[37]=2
-set udg_unit_att_base[37]=56
-set udg_unit_att_num_dice[37]=1
-set udg_unit_att_dice_sides[37]=3
-set udg_unit_att_CD[37]=1.3
-set udg_unit_bounty_base[37]=53
-set udg_unit_bounty_num_dice[37]=1
-set udg_unit_bounty_dice_sides[37]=5
-set udg_unit_range[37]=150
-set udg_unit_level[37]=4
-
-// [38] Dark Abomination (from 8)
-set udg_spawn_unit[38]='u009'
-set udg_unit_HP[38]=2150
-set udg_unit_armor_type[38]=2
-set udg_unit_armor[38]=25
-set udg_unit_att_base[38]=101
-set udg_unit_att_num_dice[38]=1
-set udg_unit_att_dice_sides[38]=3
-set udg_unit_att_CD[38]=1.1
-set udg_unit_bounty_base[38]=95
-set udg_unit_bounty_num_dice[38]=2
-set udg_unit_bounty_dice_sides[38]=6
-set udg_unit_range[38]=150
-set udg_unit_level[38]=6
-
-// [39] Banshee (from 9)
-set udg_spawn_unit[39]='uban'
-set udg_unit_HP[39]=540
-set udg_unit_armor_type[39]=1
-set udg_unit_armor[39]=1
-set udg_unit_att_base[39]=35
-set udg_unit_att_num_dice[39]=1
-set udg_unit_att_dice_sides[39]=4
-set udg_unit_att_CD[39]=1.2
-set udg_unit_bounty_base[39]=38
-set udg_unit_bounty_num_dice[39]=1
-set udg_unit_bounty_dice_sides[39]=3
-set udg_unit_range[39]=650
-set udg_unit_level[39]=2
-
-// [40] Warlock (from 10)
-set udg_spawn_unit[40]='n04X'
-set udg_unit_HP[40]=625
-set udg_unit_armor_type[40]=1
-set udg_unit_armor[40]=0
-set udg_unit_att_base[40]=34
-set udg_unit_att_num_dice[40]=1
-set udg_unit_att_dice_sides[40]=2
-set udg_unit_att_CD[40]=1.2
-set udg_unit_bounty_base[40]=42
-set udg_unit_bounty_num_dice[40]=1
-set udg_unit_bounty_dice_sides[40]=3
-set udg_unit_range[40]=685
-set udg_unit_level[40]=3
-
-// [41] Mortar Bomber (from 11)
-set udg_spawn_unit[41]='hdhw'
-set udg_unit_HP[41]=630
-set udg_unit_armor_type[41]=2
-set udg_unit_armor[41]=0
-set udg_unit_att_base[41]=42
-set udg_unit_att_num_dice[41]=1
-set udg_unit_att_dice_sides[41]=2
-set udg_unit_att_CD[41]=1.25
-set udg_unit_bounty_base[41]=55
-set udg_unit_bounty_num_dice[41]=1
-set udg_unit_bounty_dice_sides[41]=6
-set udg_unit_range[41]=750
-set udg_unit_level[41]=4
-
-// [42] Dark Mortar Bomber (from 12)
-set udg_spawn_unit[42]='h018'
-set udg_unit_HP[42]=1600
-set udg_unit_armor_type[42]=2
-set udg_unit_armor[42]=14
-set udg_unit_att_base[42]=101
-set udg_unit_att_num_dice[42]=1
-set udg_unit_att_dice_sides[42]=2
-set udg_unit_att_CD[42]=1
-set udg_unit_bounty_base[42]=95
-set udg_unit_bounty_num_dice[42]=2
-set udg_unit_bounty_dice_sides[42]=6
-set udg_unit_range[42]=775
-set udg_unit_level[42]=6
-
-// [43] Raider (from 6)
-set udg_spawn_unit[43]='orai'
-set udg_unit_HP[43]=975
-set udg_unit_armor_type[43]=2
-set udg_unit_armor[43]=3
-set udg_unit_att_base[43]=43
-set udg_unit_att_num_dice[43]=1
-set udg_unit_att_dice_sides[43]=2
-set udg_unit_att_CD[43]=1.2
-set udg_unit_bounty_base[43]=42
-set udg_unit_bounty_num_dice[43]=1
-set udg_unit_bounty_dice_sides[43]=3
-set udg_unit_range[43]=150
-set udg_unit_level[43]=3
-
-// [44] Burning Archer (from 17)
-set udg_spawn_unit[44]='nskf'
-set udg_unit_HP[44]=550
-set udg_unit_armor_type[44]=1
-set udg_unit_armor[44]=0
-set udg_unit_att_base[44]=36
-set udg_unit_att_num_dice[44]=1
-set udg_unit_att_dice_sides[44]=3
-set udg_unit_att_CD[44]=1.10
-set udg_unit_bounty_base[44]=37
-set udg_unit_bounty_num_dice[44]=1
-set udg_unit_bounty_dice_sides[44]=3
-set udg_unit_range[44]=615
-set udg_unit_level[44]=2
-
-// [45] Skeletal Mage (from 19)
-set udg_spawn_unit[45]='uskm'
-set udg_unit_HP[45]=825
-set udg_unit_armor_type[45]=1
-set udg_unit_armor[45]=0
-set udg_unit_att_base[45]=46
-set udg_unit_att_num_dice[45]=1
-set udg_unit_att_dice_sides[45]=2
-set udg_unit_att_CD[45]=1.1
-set udg_unit_bounty_base[45]=42
-set udg_unit_bounty_num_dice[45]=1
-set udg_unit_bounty_dice_sides[45]=3
-set udg_unit_range[45]=800
-set udg_unit_level[45]=3
-
-// [46] Druid of the Talon (from 15)
-set udg_spawn_unit[46]='e00H'
-set udg_unit_HP[46]=790
-set udg_unit_armor_type[46]=1
-set udg_unit_armor[46]=0
-set udg_unit_att_base[46]=47
-set udg_unit_att_num_dice[46]=1
-set udg_unit_att_dice_sides[46]=2
-set udg_unit_att_CD[46]=1
-set udg_unit_bounty_base[46]=42
-set udg_unit_bounty_num_dice[46]=1
-set udg_unit_bounty_dice_sides[46]=3
-set udg_unit_range[46]=570
-set udg_unit_level[46]=3
-
-// [47] Wraith (from 20)
-set udg_spawn_unit[47]='ngh2'
-set udg_unit_HP[47]=680
-set udg_unit_armor_type[47]=1
-set udg_unit_armor[47]=0
-set udg_unit_att_base[47]=44
-set udg_unit_att_num_dice[47]=1
-set udg_unit_att_dice_sides[47]=3
-set udg_unit_att_CD[47]=1.2
-set udg_unit_bounty_base[47]=39
-set udg_unit_bounty_num_dice[47]=1
-set udg_unit_bounty_dice_sides[47]=3
-set udg_unit_range[47]=690
-set udg_unit_level[47]=3
-
-// [48] Militia (from 18)
-set udg_spawn_unit[48]='hmil'
-set udg_unit_HP[48]=950
-set udg_unit_armor_type[48]=1
-set udg_unit_armor[48]=3
-set udg_unit_att_base[48]=34
-set udg_unit_att_num_dice[48]=1
-set udg_unit_att_dice_sides[48]=3
-set udg_unit_att_CD[48]=1.1
-set udg_unit_bounty_base[48]=40
-set udg_unit_bounty_num_dice[48]=1
-set udg_unit_bounty_dice_sides[48]=2
-set udg_unit_range[48]=130
-set udg_unit_level[48]=2
-
-// [49] Spellbreaker (from 14)
-set udg_spawn_unit[49]='hspt'
-set udg_unit_HP[49]=680
-set udg_unit_armor_type[49]=7
-set udg_unit_armor[49]=1
-set udg_unit_att_base[49]=39
-set udg_unit_att_num_dice[49]=1
-set udg_unit_att_dice_sides[49]=3
-set udg_unit_att_CD[49]=1.22
-set udg_unit_bounty_base[49]=42
-set udg_unit_bounty_num_dice[49]=1
-set udg_unit_bounty_dice_sides[49]=3
-set udg_unit_range[49]=475
-set udg_unit_level[49]=3
-
-// [50] Berserker (from 16)
-set udg_spawn_unit[50]='otbk'
-set udg_unit_HP[50]=690
-set udg_unit_armor_type[50]=1
-set udg_unit_armor[50]=0
-set udg_unit_att_base[50]=41
-set udg_unit_att_num_dice[50]=1
-set udg_unit_att_dice_sides[50]=3
-set udg_unit_att_CD[50]=1.2
-set udg_unit_bounty_base[50]=39
-set udg_unit_bounty_num_dice[50]=1
-set udg_unit_bounty_dice_sides[50]=3
-set udg_unit_range[50]=680
-set udg_unit_level[50]=3
-
+set udg_unit_hp_tech[25]='Robs'
 
 call DestroyTrigger(GetTriggeringTrigger())
 
@@ -48569,118 +48208,162 @@ endfunction
 //===========================================================================
 function Trig_set_base_Actions takes nothing returns nothing
 
-  // =========================================================
-// Base buildings (0–25) — UNCHANGED
-// =========================================================
+// The base buildings and the troop each of them sends: a base and its race-switch base share one entry of the
+// spawn table (Trig_set_spawn_variables_Actions).
+
+// Footmen
 set udg_base_type[0]='hbar'
+set udg_base_troop[0]=0
+
+// Knight
 set udg_base_type[1]='h013'
-set udg_base_type[2]='h00O'
-set udg_base_type[3]='h002'
-set udg_base_type[4]='h00L'
-set udg_base_type[5]='h00X'
-set udg_base_type[6]='h003'
-set udg_base_type[7]='h00N'
-set udg_base_type[8]='h012'
-set udg_base_type[9]='u00B'
-set udg_base_type[10]='e00G'
-set udg_base_type[11]='h016'
-set udg_base_type[12]='h017'
-set udg_base_type[13]='h00B'
-set udg_base_type[14]='h00V'
-set udg_base_type[15]='h00J'
-set udg_base_type[16]='h00C'
-set udg_base_type[17]='h00Z'
-set udg_base_type[18]='h00G'
-set udg_base_type[19]='h00I'
-set udg_base_type[20]='n01N'
-set udg_base_type[21]='h00W'
-set udg_base_type[22]='h00D'
-set udg_base_type[23]='h00H'
-set udg_base_type[24]='h00M'
-set udg_base_type[25]='h011'
-
-
-// =========================================================
-// Base buildings (26–50) — MATCHES NEW UNIT ORDER
-// =========================================================
-
-// 26 Rifleman
-set udg_base_type[26]='h02N'
-
-// 27 Headhunter
-set udg_base_type[27]='h023'
-
-// 28 Huntress
-set udg_base_type[28]='h027'
-
-// 29 Tauren
-set udg_base_type[29]='h026'
-
-// 30 Dark Tauren
-set udg_base_type[30]='h02M'
-
-// 31 Archer
-set udg_base_type[31]='h022'
-
-// 32 Dryad
-set udg_base_type[32]='h02K'
-
-// 33 Dark Dryad
-set udg_base_type[33]='h02L'
-
-// 34 Knight
+set udg_base_troop[1]=1
 set udg_base_type[34]='h041'
+set udg_base_troop[34]=1
 
-// 35 Dark Knight
+// Dark Knight
+set udg_base_type[2]='h00O'
+set udg_base_troop[2]=2
 set udg_base_type[35]='h042'
+set udg_base_troop[35]=2
 
-// 36 Crypt Fiend
-set udg_base_type[36]='h03J'
+// Archer
+set udg_base_type[3]='h002'
+set udg_base_troop[3]=3
+set udg_base_type[31]='h022'
+set udg_base_troop[31]=3
 
-// 37 Abomination
-set udg_base_type[37]='h03L'
+// Dryad
+set udg_base_type[4]='h00L'
+set udg_base_troop[4]=4
+set udg_base_type[32]='h02K'
+set udg_base_troop[32]=4
 
-// 38 Dark Abomination
-set udg_base_type[38]='h03W'
+// Dark Dryad
+set udg_base_type[5]='h00X'
+set udg_base_troop[5]=5
+set udg_base_type[33]='h02L'
+set udg_base_troop[33]=5
 
-// 39 Banshee
-set udg_base_type[39]='u011'
-
-// 40 Warlock
-set udg_base_type[40]='e013'
-
-// 41 Mortar Bomber
-set udg_base_type[41]='h04C'
-
-// 42 Dark Mortar Bomber
-set udg_base_type[42]='h04G'
-
-// 43 Raider
+// Raider
+set udg_base_type[6]='h003'
+set udg_base_troop[6]=6
 set udg_base_type[43]='h025'
+set udg_base_troop[43]=6
 
-// 44 Burning Archer
-set udg_base_type[44]='h02O'
+// Abomination
+set udg_base_type[7]='h00N'
+set udg_base_troop[7]=7
+set udg_base_type[37]='h03L'
+set udg_base_troop[37]=7
 
-// 45 Skeletal Mage
-set udg_base_type[45]='h03K'
+// Dark Abomination
+set udg_base_type[8]='h012'
+set udg_base_troop[8]=8
+set udg_base_type[38]='h03W'
+set udg_base_troop[38]=8
 
-// 46 Druid of the Talon
-set udg_base_type[46]='h028'
+// Banshee
+set udg_base_type[9]='u00B'
+set udg_base_troop[9]=9
+set udg_base_type[39]='u011'
+set udg_base_troop[39]=9
 
-// 47 Wraith
-set udg_base_type[47]='n01M'
+// Warlock
+set udg_base_type[10]='e00G'
+set udg_base_troop[10]=10
+set udg_base_type[40]='e013'
+set udg_base_troop[40]=10
 
-// 48 Militia
-set udg_base_type[48]='h03X'
+// Mortat Bombers
+set udg_base_type[11]='h016'
+set udg_base_troop[11]=11
+set udg_base_type[41]='h04C'
+set udg_base_troop[41]=11
 
-// 49 Spellbreaker
+// Dark Mortar Bombers
+set udg_base_type[12]='h017'
+set udg_base_troop[12]=12
+set udg_base_type[42]='h04G'
+set udg_base_troop[42]=12
+
+// Crypt Fiend
+set udg_base_type[13]='h00B'
+set udg_base_troop[13]=13
+set udg_base_type[36]='h03J'
+set udg_base_troop[36]=13
+
+// Spellbreaker
+set udg_base_type[14]='h00V'
+set udg_base_troop[14]=14
 set udg_base_type[49]='h040'
+set udg_base_troop[49]=14
 
-// 50 Berserker
+// Druid of Talon
+set udg_base_type[15]='h00J'
+set udg_base_troop[15]=15
+set udg_base_type[46]='h028'
+set udg_base_troop[46]=15
+
+// Berserker
+set udg_base_type[16]='h00C'
+set udg_base_troop[16]=16
 set udg_base_type[50]='h024'
+set udg_base_troop[50]=16
 
+// Burning Archer
+set udg_base_type[17]='h00Z'
+set udg_base_troop[17]=17
+set udg_base_type[44]='h02O'
+set udg_base_troop[44]=17
 
-    
+// Milita
+set udg_base_type[18]='h00G'
+set udg_base_troop[18]=18
+set udg_base_type[48]='h03X'
+set udg_base_troop[48]=18
+
+// Skeletal Mage
+set udg_base_type[19]='h00I'
+set udg_base_troop[19]=19
+set udg_base_type[45]='h03K'
+set udg_base_troop[45]=19
+
+// Wraith
+set udg_base_type[20]='n01N'
+set udg_base_troop[20]=20
+set udg_base_type[47]='n01M'
+set udg_base_troop[47]=20
+
+// Riflemen
+set udg_base_type[21]='h00W'
+set udg_base_troop[21]=21
+set udg_base_type[26]='h02N'
+set udg_base_troop[26]=21
+
+// Huntress
+set udg_base_type[22]='h00D'
+set udg_base_troop[22]=22
+set udg_base_type[28]='h027'
+set udg_base_troop[28]=22
+
+// Headhunter
+set udg_base_type[23]='h00H'
+set udg_base_troop[23]=23
+set udg_base_type[27]='h023'
+set udg_base_troop[27]=23
+
+// Tauren
+set udg_base_type[24]='h00M'
+set udg_base_troop[24]=24
+set udg_base_type[29]='h026'
+set udg_base_troop[29]=24
+
+// Dark Tauren
+set udg_base_type[25]='h011'
+set udg_base_troop[25]=25
+set udg_base_type[30]='h02M'
+set udg_base_troop[30]=25
 
 set udg_base_bounty[0]=1000
 set udg_base_bounty[1]=3000
@@ -48736,6 +48419,156 @@ function InitTrig_eight_start_timer takes nothing returns nothing
 endfunction
 
 //===========================================================================
+// Troop spawning
+//
+// Each base sends the troop udg_base_troop names for it; the troop's stats are its entry in the spawn table
+// (udg_spawn_unit, udg_unit_*). The triggers eight, eight mass bonus, five and ten decide when a wave comes.
+//===========================================================================
+// The troop a base building sends; -1 for any other unit type.
+function TroopSpawn_OfBase takes integer baseType returns integer
+    local integer i=0
+    loop
+        exitwhen i > 50
+        if udg_base_type[i] == baseType then
+            return udg_base_troop[i]
+        endif
+        set i=i + 1
+    endloop
+    return -1
+endfunction
+
+// The troop slot pn gets from a wave of the troops first..last; -1 when it gets none: production off, base dead or of
+// another troop, or the unit limit reached.
+function TroopSpawn_Due takes integer pn, integer first, integer last returns integer
+    local integer troop
+    if not udg_unit_production[pn] or not IsUnitAliveBJ(udg_base[pn]) then
+        return -1
+    endif
+    set troop=TroopSpawn_OfBase(GetUnitTypeId(udg_base[pn]))
+    if troop < first or troop > last then
+        return -1
+    endif
+    if CountLivingPlayerUnitsOfTypeId(udg_spawn_unit[troop], ConvertedPlayer(pn)) > udg_maxunitnumber then
+        return -1
+    endif
+    return troop
+endfunction
+
+// Works out the troop's stats with slot pn's upgrades (udg_unit_*_actual).
+function TroopSpawn_UpgradeStats takes integer pn, integer troop returns nothing
+    local player p=ConvertedPlayer(pn)
+    local integer level
+    set udg_unit_att_num_dice_actual[troop]=udg_unit_att_num_dice[troop] + GetPlayerTechCountSimple('Rhme', p)
+    set udg_unit_armor_actual[troop]=udg_unit_armor[troop] + I2R(GetPlayerTechCountSimple('Rhar', p)) * 2.00
+    set udg_unit_att_actual[troop]=udg_unit_att_base[troop]
+    set udg_unit_HP_actual[troop]=udg_unit_HP[troop]
+    set udg_unit_range_actual[troop]=udg_unit_range[troop]
+    if udg_unit_hp_tech[troop] != 0 then
+        set level=GetPlayerTechCountSimple(udg_unit_hp_tech[troop], p)
+        if level > 0 then
+            set udg_unit_HP_actual[troop]=udg_unit_HP[troop] + 100 + 45 * ( level - 1 )
+            if udg_unit_hp_tech[troop] == 'Robs' then
+                set udg_unit_att_actual[troop]=udg_unit_att_base[troop] + 3 + 2 * ( level - 1 )
+            endif
+        endif
+    endif
+    if udg_unit_range_tech[troop] != 0 then
+        set level=GetPlayerTechCountSimple(udg_unit_range_tech[troop], p)
+        if level > 0 then
+            set udg_unit_range_actual[troop]=udg_unit_range[troop] + 100.00 + 55.00 * I2R(level - 1)
+        endif
+    endif
+    set p=null
+endfunction
+
+// Gives a new unit the troop's stats and kill gold.
+function TroopSpawn_ApplyStats takes unit u, integer troop returns nothing
+    set udg_Is_A_Spawn[GetUnitUserData(u)]=true
+    call BlzSetUnitMaxHP(u, R2I(I2R(udg_unit_HP_actual[troop]) * udg_hp_buff))
+    call BlzSetUnitRealFieldBJ(u, UNIT_RF_HP, GetUnitStateSwap(UNIT_STATE_MAX_LIFE, u))
+    call BlzSetUnitArmor(u, udg_unit_armor_actual[troop])
+    call BlzSetUnitIntegerFieldBJ(u, UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[troop])
+    call BlzSetUnitBaseDamage(u, udg_unit_att_actual[troop], 0)
+    call BlzSetUnitDiceNumber(u, udg_unit_att_num_dice_actual[troop], 0)
+    call BlzSetUnitDiceSides(u, udg_unit_att_dice_sides[troop], 0)
+    call BlzSetUnitWeaponRealFieldBJ(u, UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[troop])
+    call BlzSetUnitWeaponRealFieldBJ(u, UNIT_WEAPON_RF_ATTACK_RANGE, 1, udg_unit_range_actual[troop])
+    call BlzSetUnitIntegerFieldBJ(u, UNIT_IF_LEVEL, udg_unit_level[troop])
+    call BlzSetUnitIntegerFieldBJ(u, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[troop])
+    call BlzSetUnitIntegerFieldBJ(u, UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[troop])
+    call BlzSetUnitIntegerFieldBJ(u, UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[troop])
+endfunction
+
+// Creates count units of the troop at slot pn's base with their stats: udg_spawned_unit[1..count].
+function TroopSpawn_Create takes integer pn, integer troop, integer count returns nothing
+    local location where=GetUnitLoc(udg_base[pn])
+    local integer i=1
+    loop
+        exitwhen i > count
+        call CreateNUnitsAtLoc(1, udg_spawn_unit[troop], ConvertedPlayer(pn), where, bj_UNIT_FACING)
+        set udg_spawned_unit[i]=GetLastCreatedUnit()
+        set i=i + 1
+    endloop
+    call RemoveLocation(where)
+    set where=null
+    call TroopSpawn_UpgradeStats(pn, troop)
+    set i=1
+    loop
+        exitwhen i > count
+        call TroopSpawn_ApplyStats(udg_spawned_unit[i], troop)
+        set i=i + 1
+    endloop
+endfunction
+
+// Gives slot pn's count new units the Christmas ability while its Christmas mode is on.
+function TroopSpawn_Christmas takes integer pn, integer count returns nothing
+    local integer i=1
+    if not udg_xmas[pn] then
+        return
+    endif
+    loop
+        exitwhen i > count
+        call UnitAddAbilityBJ('A0DD', udg_spawned_unit[i])
+        set i=i + 1
+    endloop
+endfunction
+
+// Tells the count new units to attack the middle of the map, or to stand.
+function TroopSpawn_Order takes integer count, boolean attack returns nothing
+    local location middle=GetRectCenter(GetPlayableMapRect())
+    local integer i=1
+    loop
+        exitwhen i > count
+        if attack then
+            call IssuePointOrderLocBJ(udg_spawned_unit[i], "attack", middle)
+        else
+            call IssueImmediateOrderBJ(udg_spawned_unit[i], "stop")
+        endif
+        set i=i + 1
+    endloop
+    call RemoveLocation(middle)
+    set middle=null
+endfunction
+
+// What only the 8-second waves do: footmen are invulnerable while spawn protection is on, and every unit is level 2
+// (footmen level 1 until udg_Footmen_Is_Level_2).
+function TroopSpawn_EightRules takes integer troop, integer count returns nothing
+    local integer i=1
+    local integer level=2
+    if troop == 0 and not udg_Footmen_Is_Level_2 then
+        set level=1
+    endif
+    loop
+        exitwhen i > count
+        if troop == 0 and udg_spawnprotection then
+            call UnitAddAbilityBJ('Avul', udg_spawned_unit[i])
+        endif
+        call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[i], UNIT_IF_LEVEL, level)
+        set i=i + 1
+    endloop
+endfunction
+
+//===========================================================================
 // Trigger: eight
 //===========================================================================
 function Trig_eight_Conditions takes nothing returns boolean
@@ -48745,591 +48578,21 @@ function Trig_eight_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_eight_Func001Func001Func001Func019Func001Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 1 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 2 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 14 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_Func001Func001Func001Func019Func001Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001Func019Func001C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_Func001Func001Func001Func019Func001Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001Func019Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 6 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 10 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 11 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 12 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 24 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 25 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_Func001Func001Func001Func019Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001Func019C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_Func001Func001Func001Func019Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001Func020Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 3 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 4 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 5 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 15 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_Func001Func001Func001Func020Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001Func020C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_Func001Func001Func001Func020Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001Func021Func002C takes nothing returns boolean
-    if ( not ( udg_xmas[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001Func021Func021C takes nothing returns boolean
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    if ( not ( udg_spawnprotection == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001Func021Func023C takes nothing returns boolean
-    if ( not ( udg_mass_active == true ) ) then
-        return false
-    endif
-    if ( not ( udg_autosend[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001Func021Func025C takes nothing returns boolean
-    if ( not ( udg_Footmen_Is_Level_2 == false ) ) then
-        return false
-    endif
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001Func021Func026C takes nothing returns boolean
-    if ( not ( udg_Footmen_Is_Level_2 == false ) ) then
-        return false
-    endif
-    if ( not ( udg_mode_overdrive == true ) ) then
-        return false
-    endif
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func001Func001C takes nothing returns boolean
-    if ( not ( udg_unit_production[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitAliveBJ(udg_base[udg_X_playernumber]) == true ) ) then
-        return false
-    endif
-    if ( not ( GetUnitTypeId(udg_base[udg_X_playernumber]) == udg_base_type[udg_X_base] ) ) then
-        return false
-    endif
-    if ( not ( CountLivingPlayerUnitsOfTypeId(udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber)) <= udg_maxunitnumber ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func018Func001Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 1 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 2 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 14 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 34 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 35 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_Func001Func002Func001Func018Func001Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func018Func001C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_Func001Func002Func001Func018Func001Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func018Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 6 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 10 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 11 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 12 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 24 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 25 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 40 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 41 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 42 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 43 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_Func001Func002Func001Func018Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func018C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_Func001Func002Func001Func018Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func019Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 3 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 4 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 5 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 15 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 32 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 33 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_Func001Func002Func001Func019Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func019C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_Func001Func002Func001Func019Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func020Func002C takes nothing returns boolean
-    if ( not ( udg_xmas[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func020Func021C takes nothing returns boolean
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    if ( not ( udg_spawnprotection == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func020Func023C takes nothing returns boolean
-    if ( not ( udg_mass_active == true ) ) then
-        return false
-    endif
-    if ( not ( udg_autosend[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func020Func025C takes nothing returns boolean
-    if ( not ( udg_Footmen_Is_Level_2 == false ) ) then
-        return false
-    endif
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001Func020Func026C takes nothing returns boolean
-    if ( not ( udg_Footmen_Is_Level_2 == false ) ) then
-        return false
-    endif
-    if ( not ( udg_mode_overdrive == true ) ) then
-        return false
-    endif
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_Func001Func002Func001C takes nothing returns boolean
-    if ( not ( udg_unit_production[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitAliveBJ(udg_base[udg_X_playernumber]) == true ) ) then
-        return false
-    endif
-    if ( not ( GetUnitTypeId(udg_base[udg_X_playernumber]) == udg_base_type[udg_X_base] ) ) then
-        return false
-    endif
-    if ( not ( CountLivingPlayerUnitsOfTypeId(udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber)) <= udg_maxunitnumber ) ) then
-        return false
-    endif
-    return true
-endfunction
-
 function Trig_eight_Actions takes nothing returns nothing
-    set udg_X_playernumber=1
+    local integer pn=1
+    local integer troop
+    local integer count
     loop
-        exitwhen udg_X_playernumber > 12
-        set udg_X_base=0
-        loop
-            exitwhen udg_X_base > 13
-            if ( Trig_eight_Func001Func001Func001C() ) then
-                set udg_temp_point=GetUnitLoc(udg_base[udg_X_playernumber])
-                set udg_spawnCount=udg_number_of_spawned_units[udg_X_playernumber]
-                set udg_X=1
-                loop
-                    exitwhen udg_X > udg_spawnCount
-                    call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
-                    set udg_spawned_unit[udg_X]=GetLastCreatedUnit()
-                    set udg_X=udg_X + 1
-                endloop
-                call RemoveLocation(udg_temp_point)
-                // setting upgraded values
-                set udg_temp_player=ConvertedPlayer(udg_X_playernumber)
-                set udg_temp_level=0
-                set udg_temp_level=GetPlayerTechCountSimple('Rhme', ConvertedPlayer(udg_X_playernumber))
-                set udg_unit_att_num_dice_actual[udg_X_base]=( udg_unit_att_num_dice[udg_X_base] + udg_temp_level )
-                set udg_temp_level=GetPlayerTechCountSimple('Rhar', ConvertedPlayer(udg_X_playernumber))
-                set udg_unit_armor_actual[udg_X_base]=( udg_unit_armor[udg_X_base] + ( I2R(udg_temp_level) * 2.00 ) )
-                // setting unit stats
-                set udg_unit_att_actual[udg_X_base]=udg_unit_att_base[udg_X_base]
-                if ( Trig_eight_Func001Func001Func001Func019C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_eight_Func001Func001Func001Func019Func005C() ) then
-                        set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                        set udg_unit_att_actual[udg_X_base]=( udg_unit_att_actual[udg_X_base] + 3 )
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                        set udg_unit_att_actual[udg_X_base]=( ( udg_unit_att_actual[udg_X_base] + 3 ) + ( 2 * ( udg_temp_level - 1 ) ) )
-                    endif
-                else
-                    if ( Trig_eight_Func001Func001Func001Func019Func001C() ) then
-                        set udg_temp_level=GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber))
-                        if ( Trig_eight_Func001Func001Func001Func019Func001Func005C() ) then
-                            set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                        else
-                            set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                        endif
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=udg_unit_HP[udg_X_base]
-                    endif
-                endif
-                if ( Trig_eight_Func001Func001Func001Func020C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_eight_Func001Func001Func001Func020Func005C() ) then
-                        set udg_unit_range_actual[udg_X_base]=( udg_unit_range[udg_X_base] + 100.00 )
-                    else
-                        set udg_unit_range_actual[udg_X_base]=( ( udg_unit_range[udg_X_base] + 100.00 ) + ( 55.00 * ( I2R(udg_temp_level) - 1 ) ) )
-                    endif
-                else
-                    set udg_unit_range_actual[udg_X_base]=udg_unit_range[udg_X_base]
-                endif
-                set udg_temp_int=1
-                loop
-                    exitwhen udg_temp_int > udg_spawnCount
-                    // xmas
-                    if ( Trig_eight_Func001Func001Func001Func021Func002C() ) then
-                        call UnitAddAbilityBJ('A0DD', udg_spawned_unit[udg_temp_int])
-                    else
-                        call DoNothing()
-                    endif
-                    // stats
-                    set udg_Is_A_Spawn[GetUnitUserData(udg_spawned_unit[udg_temp_int])]=true
-                    call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_unit_armor_actual[udg_X_base])
-                    call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], R2I(( I2R(udg_unit_HP_actual[udg_X_base]) * udg_hp_buff )))
-                    call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_spawned_unit[udg_temp_int]))
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[udg_X_base])
-                    call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_unit_att_actual[udg_X_base], 0)
-                    call BlzSetUnitDiceNumber(udg_spawned_unit[udg_temp_int], udg_unit_att_num_dice_actual[udg_X_base], 0)
-                    call BlzSetUnitDiceSides(udg_spawned_unit[udg_temp_int], udg_unit_att_dice_sides[udg_X_base], 0)
-                    call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[udg_X_base])
-                    call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_RANGE, 1, udg_unit_range_actual[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, udg_unit_level[udg_X_base])
-                    // bounty
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[udg_X_base])
-                    // footmen - invul premass
-                    if ( Trig_eight_Func001Func001Func001Func021Func021C() ) then
-                        call UnitAddAbilityBJ('Avul', udg_spawned_unit[udg_temp_int])
-                    else
-                        call DoNothing()
-                    endif
-                    // footmen autosend
-                    if ( Trig_eight_Func001Func001Func001Func021Func023C() ) then
-                        set udg_temp_point=GetRectCenter(GetPlayableMapRect())
-                        call IssuePointOrderLocBJ(udg_spawned_unit[udg_temp_int], "attack", udg_temp_point)
-                        call RemoveLocation(udg_temp_point)
-                    else
-                        call IssueImmediateOrderBJ(udg_spawned_unit[udg_temp_int], "stop")
-                    endif
-                    // footmen level before 8 minutes
-                    if ( Trig_eight_Func001Func001Func001Func021Func025C() ) then
-                        call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
-                    else
-                        call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 2)
-                    endif
-                    if ( Trig_eight_Func001Func001Func001Func021Func026C() ) then
-                        call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
-                    else
-                        call DoNothing()
-                    endif
-                    set udg_temp_int=udg_temp_int + 1
-                endloop
-            else
-            endif
-            set udg_X_base=udg_X_base + 1
-        endloop
-        set udg_X_base=31
-        loop
-            exitwhen udg_X_base > 43
-            if ( Trig_eight_Func001Func002Func001C() ) then
-                set udg_temp_point=GetUnitLoc(udg_base[udg_X_playernumber])
-                set udg_spawnCount=udg_number_of_spawned_units[udg_X_playernumber]
-                set udg_X=1
-                loop
-                    exitwhen udg_X > udg_spawnCount
-                    call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
-                    set udg_spawned_unit[udg_X]=GetLastCreatedUnit()
-                    set udg_X=udg_X + 1
-                endloop
-                call RemoveLocation(udg_temp_point)
-                // setting upgraded values
-                set udg_temp_player=ConvertedPlayer(udg_X_playernumber)
-                set udg_temp_level=0
-                set udg_temp_level=GetPlayerTechCountSimple('Rhme', ConvertedPlayer(udg_X_playernumber))
-                set udg_unit_att_num_dice_actual[udg_X_base]=( udg_unit_att_num_dice[udg_X_base] + udg_temp_level )
-                set udg_temp_level=GetPlayerTechCountSimple('Rhar', ConvertedPlayer(udg_X_playernumber))
-                set udg_unit_armor_actual[udg_X_base]=( udg_unit_armor[udg_X_base] + ( I2R(udg_temp_level) * 2.00 ) )
-                // setting unit stats
-                set udg_unit_att_actual[udg_X_base]=udg_unit_att_base[udg_X_base]
-                if ( Trig_eight_Func001Func002Func001Func018C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_eight_Func001Func002Func001Func018Func005C() ) then
-                        set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                        set udg_unit_att_actual[udg_X_base]=( udg_unit_att_actual[udg_X_base] + 3 )
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                        set udg_unit_att_actual[udg_X_base]=( ( udg_unit_att_actual[udg_X_base] + 3 ) + ( 2 * ( udg_temp_level - 1 ) ) )
-                    endif
-                else
-                    if ( Trig_eight_Func001Func002Func001Func018Func001C() ) then
-                        set udg_temp_level=GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber))
-                        if ( Trig_eight_Func001Func002Func001Func018Func001Func005C() ) then
-                            set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                        else
-                            set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                        endif
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=udg_unit_HP[udg_X_base]
-                    endif
-                endif
-                if ( Trig_eight_Func001Func002Func001Func019C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_eight_Func001Func002Func001Func019Func005C() ) then
-                        set udg_unit_range_actual[udg_X_base]=( udg_unit_range[udg_X_base] + 100.00 )
-                    else
-                        set udg_unit_range_actual[udg_X_base]=( ( udg_unit_range[udg_X_base] + 100.00 ) + ( 55.00 * ( I2R(udg_temp_level) - 1 ) ) )
-                    endif
-                else
-                    set udg_unit_range_actual[udg_X_base]=udg_unit_range[udg_X_base]
-                endif
-                set udg_temp_int=1
-                loop
-                    exitwhen udg_temp_int > udg_spawnCount
-                    // xmas
-                    if ( Trig_eight_Func001Func002Func001Func020Func002C() ) then
-                        call UnitAddAbilityBJ('A0DD', udg_spawned_unit[udg_temp_int])
-                    else
-                        call DoNothing()
-                    endif
-                    // stats
-                    set udg_Is_A_Spawn[GetUnitUserData(udg_spawned_unit[udg_temp_int])]=true
-                    call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_unit_armor_actual[udg_X_base])
-                    call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], R2I(( I2R(udg_unit_HP_actual[udg_X_base]) * udg_hp_buff )))
-                    call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_spawned_unit[udg_temp_int]))
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[udg_X_base])
-                    call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_unit_att_actual[udg_X_base], 0)
-                    call BlzSetUnitDiceNumber(udg_spawned_unit[udg_temp_int], udg_unit_att_num_dice_actual[udg_X_base], 0)
-                    call BlzSetUnitDiceSides(udg_spawned_unit[udg_temp_int], udg_unit_att_dice_sides[udg_X_base], 0)
-                    call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[udg_X_base])
-                    call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_RANGE, 1, udg_unit_range_actual[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, udg_unit_level[udg_X_base])
-                    // bounty
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[udg_X_base])
-                    // footmen - invul premass
-                    if ( Trig_eight_Func001Func002Func001Func020Func021C() ) then
-                        call UnitAddAbilityBJ('Avul', udg_spawned_unit[udg_temp_int])
-                    else
-                        call DoNothing()
-                    endif
-                    // footmen autosend
-                    if ( Trig_eight_Func001Func002Func001Func020Func023C() ) then
-                        set udg_temp_point=GetRectCenter(GetPlayableMapRect())
-                        call IssuePointOrderLocBJ(udg_spawned_unit[udg_temp_int], "attack", udg_temp_point)
-                        call RemoveLocation(udg_temp_point)
-                    else
-                        call IssueImmediateOrderBJ(udg_spawned_unit[udg_temp_int], "stop")
-                    endif
-                    // footmen level before 8 minutes
-                    if ( Trig_eight_Func001Func002Func001Func020Func025C() ) then
-                        call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
-                    else
-                        call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 2)
-                    endif
-                    if ( Trig_eight_Func001Func002Func001Func020Func026C() ) then
-                        call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
-                    else
-                        call DoNothing()
-                    endif
-                    set udg_temp_int=udg_temp_int + 1
-                endloop
-            else
-            endif
-            set udg_X_base=udg_X_base + 1
-        endloop
-        set udg_X_playernumber=udg_X_playernumber + 1
+        exitwhen pn > 12
+        set troop=TroopSpawn_Due(pn, 0, 13)
+        if troop >= 0 then
+            set count=udg_number_of_spawned_units[pn]
+            call TroopSpawn_Create(pn, troop, count)
+            call TroopSpawn_Christmas(pn, count)
+            call TroopSpawn_EightRules(troop, count)
+            call TroopSpawn_Order(count, udg_mass_active and udg_autosend[pn])
+        endif
+        set pn=pn + 1
     endloop
     call StartTimerBJ(udg_spawnTimer, true, 8.00)
 endfunction
@@ -49352,607 +48615,25 @@ function Trig_eight_mass_bonus_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_eight_mass_bonus_Func005C takes nothing returns boolean
-    if ( not ( udg_Mass_Bonus_Spawns[udg_Mass_Cycle] == 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func010Func001Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 1 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 2 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 14 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func010Func001Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func010Func001C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_mass_bonus_Func007Func003Func010Func001Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func010Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 6 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 10 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 11 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 12 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 24 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 25 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func010Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func010C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_mass_bonus_Func007Func003Func010Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func019Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 3 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 4 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 5 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 15 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func019Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func019C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_mass_bonus_Func007Func003Func019Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func020Func002C takes nothing returns boolean
-    if ( not ( udg_xmas[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func020Func021C takes nothing returns boolean
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    if ( not ( udg_spawnprotection == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func020Func023C takes nothing returns boolean
-    if ( not ( udg_mass_active == true ) ) then
-        return false
-    endif
-    if ( not ( udg_mode_no_mass == false ) ) then
-        return false
-    endif
-    if ( not ( udg_autosend[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func020Func025C takes nothing returns boolean
-    if ( not ( udg_Footmen_Is_Level_2 == false ) ) then
-        return false
-    endif
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003Func020Func026C takes nothing returns boolean
-    if ( not ( udg_Footmen_Is_Level_2 == false ) ) then
-        return false
-    endif
-    if ( not ( udg_mode_overdrive == true ) ) then
-        return false
-    endif
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func007Func003C takes nothing returns boolean
-    if ( not ( udg_unit_production[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitAliveBJ(udg_base[udg_X_playernumber]) == true ) ) then
-        return false
-    endif
-    if ( not ( GetUnitTypeId(udg_base[udg_X_playernumber]) == udg_base_type[udg_X_base] ) ) then
-        return false
-    endif
-    if ( not ( CountLivingPlayerUnitsOfTypeId(udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber)) <= udg_maxunitnumber ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func018Func001Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 1 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 2 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 14 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 34 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 35 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func018Func001Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func018Func001C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_mass_bonus_Func008Func001Func018Func001Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func018Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 6 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 10 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 11 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 12 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 24 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 25 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 40 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 41 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 42 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 43 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func018Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func018C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_mass_bonus_Func008Func001Func018Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func019Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 3 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 4 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 5 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 15 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 32 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 33 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func019Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func019C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_eight_mass_bonus_Func008Func001Func019Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func020Func002C takes nothing returns boolean
-    if ( not ( udg_xmas[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func020Func021C takes nothing returns boolean
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    if ( not ( udg_spawnprotection == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func020Func023C takes nothing returns boolean
-    if ( not ( udg_mass_active == true ) ) then
-        return false
-    endif
-    if ( not ( udg_autosend[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func020Func025C takes nothing returns boolean
-    if ( not ( udg_Footmen_Is_Level_2 == false ) ) then
-        return false
-    endif
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001Func020Func026C takes nothing returns boolean
-    if ( not ( udg_Footmen_Is_Level_2 == false ) ) then
-        return false
-    endif
-    if ( not ( udg_mode_overdrive == true ) ) then
-        return false
-    endif
-    if ( not ( udg_X_base == 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_eight_mass_bonus_Func008Func001C takes nothing returns boolean
-    if ( not ( udg_unit_production[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitAliveBJ(udg_base[udg_X_playernumber]) == true ) ) then
-        return false
-    endif
-    if ( not ( GetUnitTypeId(udg_base[udg_X_playernumber]) == udg_base_type[udg_X_base] ) ) then
-        return false
-    endif
-    if ( not ( CountLivingPlayerUnitsOfTypeId(udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber)) <= udg_maxunitnumber ) ) then
-        return false
-    endif
-    return true
-endfunction
-
+// Extra footmen before and during the mass.
 function Trig_eight_mass_bonus_Actions takes nothing returns nothing
+    local integer pn=1
+    local integer count
     // The cycle determines how many Mass_Bonus_Spawns there are:
     set udg_Mass_Cycle=( udg_Mass_Cycle + 1 )
-    //                     
-    // Pause the mass bonus footies timer:
-    if ( Trig_eight_mass_bonus_Func005C() ) then
+    set count=udg_Mass_Bonus_Spawns[udg_Mass_Cycle]
+    if count == 0 then
         call PauseTimerBJ(true, udg_spawnMassTimer)
-    else
     endif
-    //                     
-    set udg_X_playernumber=1
     loop
-        exitwhen udg_X_playernumber > 12
-        // 0 = Footmen:
-        set udg_X_base=0
-        if ( Trig_eight_mass_bonus_Func007Func003C() ) then
-            set udg_spawnCount=udg_Mass_Bonus_Spawns[udg_Mass_Cycle]
-            set udg_temp_point=GetUnitLoc(udg_base[udg_X_playernumber])
-            set udg_X=1
-            loop
-                exitwhen udg_X > udg_spawnCount
-                call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
-                set udg_spawned_unit[udg_X]=GetLastCreatedUnit()
-                set udg_X=udg_X + 1
-            endloop
-            call RemoveLocation(udg_temp_point)
-            // setting upgraded values
-            if ( Trig_eight_mass_bonus_Func007Func003Func010C() ) then
-                set udg_temp_level=GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber))
-                if ( Trig_eight_mass_bonus_Func007Func003Func010Func005C() ) then
-                    set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                    set udg_unit_att_actual[udg_X_base]=( udg_unit_att_actual[udg_X_base] + 3 )
-                else
-                    set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                    set udg_unit_att_actual[udg_X_base]=( ( udg_unit_att_actual[udg_X_base] + 3 ) + ( 2 * ( udg_temp_level - 1 ) ) )
-                endif
-            else
-                if ( Trig_eight_mass_bonus_Func007Func003Func010Func001C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_eight_mass_bonus_Func007Func003Func010Func001Func005C() ) then
-                        set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 55 * ( udg_temp_level - 1 ) ) )
-                    endif
-                else
-                    set udg_unit_HP_actual[udg_X_base]=udg_unit_HP[udg_X_base]
-                endif
-            endif
-            set udg_temp_player=ConvertedPlayer(udg_X_playernumber)
-            set udg_temp_level=0
-            set udg_temp_level=GetPlayerTechCountSimple('Rhme', ConvertedPlayer(udg_X_playernumber))
-            set udg_unit_att_num_dice_actual[udg_X_base]=( udg_unit_att_num_dice[udg_X_base] + udg_temp_level )
-            set udg_temp_level=GetPlayerTechCountSimple('Rhar', ConvertedPlayer(udg_X_playernumber))
-            set udg_unit_armor_actual[udg_X_base]=( udg_unit_armor[udg_X_base] + ( I2R(udg_temp_level) * 2.00 ) )
-            // setting unit stats
-            set udg_unit_att_actual[udg_X_base]=udg_unit_att_base[udg_X_base]
-            if ( Trig_eight_mass_bonus_Func007Func003Func019C() ) then
-                set udg_temp_level=GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber))
-                if ( Trig_eight_mass_bonus_Func007Func003Func019Func005C() ) then
-                    set udg_unit_range_actual[udg_X_base]=( udg_unit_range[udg_X_base] + 100.00 )
-                else
-                    set udg_unit_range_actual[udg_X_base]=( ( udg_unit_range[udg_X_base] + 100.00 ) + ( 55.00 * ( I2R(udg_temp_level) - 1 ) ) )
-                endif
-            else
-                set udg_unit_range_actual[udg_X_base]=udg_unit_range[udg_X_base]
-            endif
-            set udg_temp_int=1
-            loop
-                exitwhen udg_temp_int > udg_spawnCount
-                // xmas
-                if ( Trig_eight_mass_bonus_Func007Func003Func020Func002C() ) then
-                    call UnitAddAbilityBJ('A0DD', udg_spawned_unit[udg_temp_int])
-                else
-                    call DoNothing()
-                endif
-                // stats
-                set udg_Is_A_Spawn[GetUnitUserData(udg_spawned_unit[udg_temp_int])]=true
-                call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], R2I(( I2R(udg_unit_HP_actual[udg_X_base]) * udg_hp_buff )))
-                call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_spawned_unit[udg_temp_int]))
-                call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_unit_armor_actual[udg_X_base])
-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[udg_X_base])
-                call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_unit_att_actual[udg_X_base], 0)
-                call BlzSetUnitDiceNumber(udg_spawned_unit[udg_temp_int], udg_unit_att_num_dice_actual[udg_X_base], 0)
-                call BlzSetUnitDiceSides(udg_spawned_unit[udg_temp_int], udg_unit_att_dice_sides[udg_X_base], 0)
-                call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[udg_X_base])
-                call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_RANGE, 1, udg_unit_range_actual[udg_X_base])
-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, udg_unit_level[udg_X_base])
-                // bounty
-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[udg_X_base])
-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[udg_X_base])
-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[udg_X_base])
-                // footmen - invul premass
-                if ( Trig_eight_mass_bonus_Func007Func003Func020Func021C() ) then
-                    call UnitAddAbilityBJ('Avul', udg_spawned_unit[udg_temp_int])
-                else
-                    call DoNothing()
-                endif
-                // footmen autosend
-                if ( Trig_eight_mass_bonus_Func007Func003Func020Func023C() ) then
-                    set udg_temp_point=GetRectCenter(GetPlayableMapRect())
-                    call IssuePointOrderLocBJ(udg_spawned_unit[udg_temp_int], "attack", udg_temp_point)
-                    call RemoveLocation(udg_temp_point)
-                else
-                    call IssueImmediateOrderBJ(udg_spawned_unit[udg_temp_int], "stop")
-                endif
-                // footmen level before 8 minutes
-                if ( Trig_eight_mass_bonus_Func007Func003Func020Func025C() ) then
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
-                else
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 2)
-                endif
-                if ( Trig_eight_mass_bonus_Func007Func003Func020Func026C() ) then
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
-                else
-                    call DoNothing()
-                endif
-                set udg_temp_int=udg_temp_int + 1
-            endloop
-        else
+        exitwhen pn > 12
+        if TroopSpawn_Due(pn, 0, 0) == 0 then
+            call TroopSpawn_Create(pn, 0, count)
+            call TroopSpawn_Christmas(pn, count)
+            call TroopSpawn_EightRules(0, count)
+            call TroopSpawn_Order(count, udg_mass_active and not udg_mode_no_mass and udg_autosend[pn])
         endif
-        set udg_X_playernumber=udg_X_playernumber + 1
-    endloop
-    set udg_X_base=31
-    loop
-        exitwhen udg_X_base > 43
-        if ( Trig_eight_mass_bonus_Func008Func001C() ) then
-            set udg_temp_point=GetUnitLoc(udg_base[udg_X_playernumber])
-            set udg_spawnCount=udg_number_of_spawned_units[udg_X_playernumber]
-            set udg_X=1
-            loop
-                exitwhen udg_X > udg_spawnCount
-                call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
-                set udg_spawned_unit[udg_X]=GetLastCreatedUnit()
-                set udg_X=udg_X + 1
-            endloop
-            call RemoveLocation(udg_temp_point)
-            // setting upgraded values
-            set udg_temp_player=ConvertedPlayer(udg_X_playernumber)
-            set udg_temp_level=0
-            set udg_temp_level=GetPlayerTechCountSimple('Rhme', ConvertedPlayer(udg_X_playernumber))
-            set udg_unit_att_num_dice_actual[udg_X_base]=( udg_unit_att_num_dice[udg_X_base] + udg_temp_level )
-            set udg_temp_level=GetPlayerTechCountSimple('Rhar', ConvertedPlayer(udg_X_playernumber))
-            set udg_unit_armor_actual[udg_X_base]=( udg_unit_armor[udg_X_base] + ( I2R(udg_temp_level) * 2.00 ) )
-            // setting unit stats
-            set udg_unit_att_actual[udg_X_base]=udg_unit_att_base[udg_X_base]
-            if ( Trig_eight_mass_bonus_Func008Func001Func018C() ) then
-                set udg_temp_level=GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber))
-                if ( Trig_eight_mass_bonus_Func008Func001Func018Func005C() ) then
-                    set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                    set udg_unit_att_actual[udg_X_base]=( udg_unit_att_actual[udg_X_base] + 3 )
-                else
-                    set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                    set udg_unit_att_actual[udg_X_base]=( ( udg_unit_att_actual[udg_X_base] + 3 ) + ( 2 * ( udg_temp_level - 1 ) ) )
-                endif
-            else
-                if ( Trig_eight_mass_bonus_Func008Func001Func018Func001C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_eight_mass_bonus_Func008Func001Func018Func001Func005C() ) then
-                        set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                    endif
-                else
-                    set udg_unit_HP_actual[udg_X_base]=udg_unit_HP[udg_X_base]
-                endif
-            endif
-            if ( Trig_eight_mass_bonus_Func008Func001Func019C() ) then
-                set udg_temp_level=GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber))
-                if ( Trig_eight_mass_bonus_Func008Func001Func019Func005C() ) then
-                    set udg_unit_range_actual[udg_X_base]=( udg_unit_range[udg_X_base] + 100.00 )
-                else
-                    set udg_unit_range_actual[udg_X_base]=( ( udg_unit_range[udg_X_base] + 100.00 ) + ( 55.00 * ( I2R(udg_temp_level) - 1 ) ) )
-                endif
-            else
-                set udg_unit_range_actual[udg_X_base]=udg_unit_range[udg_X_base]
-            endif
-            set udg_temp_int=1
-            loop
-                exitwhen udg_temp_int > udg_spawnCount
-                // xmas
-                if ( Trig_eight_mass_bonus_Func008Func001Func020Func002C() ) then
-                    call UnitAddAbilityBJ('A0DD', udg_spawned_unit[udg_temp_int])
-                else
-                    call DoNothing()
-                endif
-                // stats
-                set udg_Is_A_Spawn[GetUnitUserData(udg_spawned_unit[udg_temp_int])]=true
-                call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_unit_armor_actual[udg_X_base])
-                call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], R2I(( I2R(udg_unit_HP_actual[udg_X_base]) * udg_hp_buff )))
-                call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_spawned_unit[udg_temp_int]))
-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[udg_X_base])
-                call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_unit_att_actual[udg_X_base], 0)
-                call BlzSetUnitDiceNumber(udg_spawned_unit[udg_temp_int], udg_unit_att_num_dice_actual[udg_X_base], 0)
-                call BlzSetUnitDiceSides(udg_spawned_unit[udg_temp_int], udg_unit_att_dice_sides[udg_X_base], 0)
-                call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[udg_X_base])
-                call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_RANGE, 1, udg_unit_range_actual[udg_X_base])
-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, udg_unit_level[udg_X_base])
-                // bounty
-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[udg_X_base])
-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[udg_X_base])
-                call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[udg_X_base])
-                // footmen - invul premass
-                if ( Trig_eight_mass_bonus_Func008Func001Func020Func021C() ) then
-                    call UnitAddAbilityBJ('Avul', udg_spawned_unit[udg_temp_int])
-                else
-                    call DoNothing()
-                endif
-                // footmen autosend
-                if ( Trig_eight_mass_bonus_Func008Func001Func020Func023C() ) then
-                    set udg_temp_point=GetRectCenter(GetPlayableMapRect())
-                    call IssuePointOrderLocBJ(udg_spawned_unit[udg_temp_int], "attack", udg_temp_point)
-                    call RemoveLocation(udg_temp_point)
-                else
-                    call IssueImmediateOrderBJ(udg_spawned_unit[udg_temp_int], "stop")
-                endif
-                // footmen level before 8 minutes
-                if ( Trig_eight_mass_bonus_Func008Func001Func020Func025C() ) then
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
-                else
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 2)
-                endif
-                if ( Trig_eight_mass_bonus_Func008Func001Func020Func026C() ) then
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, 1)
-                else
-                    call DoNothing()
-                endif
-                set udg_temp_int=udg_temp_int + 1
-            endloop
-        else
-        endif
-        set udg_X_base=udg_X_base + 1
+        set pn=pn + 1
     endloop
 endfunction
 
@@ -49991,455 +48672,20 @@ function Trig_five_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_five_Func001Func001Func001Func009C takes nothing returns boolean
-    if ( not ( udg_number_of_spawned_units[udg_X_playernumber] == 2 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func001Func001Func020Func001Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 1 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 2 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 14 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_five_Func001Func001Func001Func020Func001Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func001Func001Func020Func001C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_five_Func001Func001Func001Func020Func001Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func001Func001Func020Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 6 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 10 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 11 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 12 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 24 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 25 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_five_Func001Func001Func001Func020Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func001Func001Func020C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_five_Func001Func001Func001Func020Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func001Func001Func021Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 3 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 4 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 5 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 15 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_five_Func001Func001Func001Func021Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func001Func001Func021C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_five_Func001Func001Func001Func021Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func001Func001Func022Func002C takes nothing returns boolean
-    if ( not ( udg_xmas[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func001Func001C takes nothing returns boolean
-    if ( not ( udg_unit_production[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitAliveBJ(udg_base[udg_X_playernumber]) == true ) ) then
-        return false
-    endif
-    if ( not ( GetUnitTypeId(udg_base[udg_X_playernumber]) == udg_base_type[udg_X_base] ) ) then
-        return false
-    endif
-    if ( not ( CountLivingPlayerUnitsOfTypeId(udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber)) <= udg_maxunitnumber ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func002Func001Func009C takes nothing returns boolean
-    if ( not ( udg_number_of_spawned_units[udg_X_playernumber] == 2 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func002Func001Func020Func001Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 1 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 2 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 14 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 49 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_five_Func001Func002Func001Func020Func001Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func002Func001Func020Func001C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_five_Func001Func002Func001Func020Func001Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func002Func001Func020Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 6 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 10 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 11 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 12 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 24 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 25 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_five_Func001Func002Func001Func020Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func002Func001Func020C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_five_Func001Func002Func001Func020Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func002Func001Func021Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 3 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 4 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 5 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 15 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 46 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_five_Func001Func002Func001Func021Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func002Func001Func021C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_five_Func001Func002Func001Func021Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func002Func001Func022Func002C takes nothing returns boolean
-    if ( not ( udg_xmas[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_five_Func001Func002Func001C takes nothing returns boolean
-    if ( not ( udg_unit_production[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitAliveBJ(udg_base[udg_X_playernumber]) == true ) ) then
-        return false
-    endif
-    if ( not ( GetUnitTypeId(udg_base[udg_X_playernumber]) == udg_base_type[udg_X_base] ) ) then
-        return false
-    endif
-    if ( not ( CountLivingPlayerUnitsOfTypeId(udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber)) <= udg_maxunitnumber ) ) then
-        return false
-    endif
-    return true
-endfunction
-
 function Trig_five_Actions takes nothing returns nothing
-    set udg_X_playernumber=1
+    local integer pn=1
+    local integer troop
+    local integer count
     loop
-        exitwhen udg_X_playernumber > 12
-        set udg_X_base=14
-        loop
-            exitwhen udg_X_base > 20
-            if ( Trig_five_Func001Func001Func001C() ) then
-                set udg_temp_point=GetUnitLoc(udg_base[udg_X_playernumber])
-                call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
-                set udg_spawned_unit[1]=GetLastCreatedUnit()
-                if ( Trig_five_Func001Func001Func001Func009C() ) then
-                    call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
-                    set udg_spawned_unit[2]=GetLastCreatedUnit()
-                else
-                    call DoNothing()
-                endif
-                call RemoveLocation(udg_temp_point)
-                // setting upgraded values
-                // setting unit stats
-                set udg_temp_player=ConvertedPlayer(udg_X_playernumber)
-                set udg_temp_level=0
-                set udg_temp_level=GetPlayerTechCountSimple('Rhme', ConvertedPlayer(udg_X_playernumber))
-                set udg_unit_att_num_dice_actual[udg_X_base]=( udg_unit_att_num_dice[udg_X_base] + udg_temp_level )
-                set udg_temp_level=GetPlayerTechCountSimple('Rhar', ConvertedPlayer(udg_X_playernumber))
-                set udg_unit_armor_actual[udg_X_base]=( udg_unit_armor[udg_X_base] + ( I2R(udg_temp_level) * 2.00 ) )
-                set udg_unit_att_actual[udg_X_base]=udg_unit_att_base[udg_X_base]
-                if ( Trig_five_Func001Func001Func001Func020C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_five_Func001Func001Func001Func020Func005C() ) then
-                        set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                        set udg_unit_att_actual[udg_X_base]=( udg_unit_att_actual[udg_X_base] + 3 )
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                        set udg_unit_att_actual[udg_X_base]=( ( udg_unit_att_actual[udg_X_base] + 3 ) + ( 2 * ( udg_temp_level - 1 ) ) )
-                    endif
-                else
-                    if ( Trig_five_Func001Func001Func001Func020Func001C() ) then
-                        set udg_temp_level=GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber))
-                        if ( Trig_five_Func001Func001Func001Func020Func001Func005C() ) then
-                            set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                        else
-                            set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                        endif
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=udg_unit_HP[udg_X_base]
-                    endif
-                endif
-                if ( Trig_five_Func001Func001Func001Func021C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_five_Func001Func001Func001Func021Func005C() ) then
-                        set udg_unit_range_actual[udg_X_base]=( udg_unit_range[udg_X_base] + 100.00 )
-                    else
-                        set udg_unit_range_actual[udg_X_base]=( ( udg_unit_range[udg_X_base] + 100.00 ) + ( 55.00 * ( I2R(udg_temp_level) - 1 ) ) )
-                    endif
-                else
-                    set udg_unit_range_actual[udg_X_base]=udg_unit_range[udg_X_base]
-                endif
-                set udg_temp_int=1
-                loop
-                    exitwhen udg_temp_int > udg_number_of_spawned_units[udg_X_playernumber]
-                    // xmas
-                    if ( Trig_five_Func001Func001Func001Func022Func002C() ) then
-                        call UnitAddAbilityBJ('A0DD', udg_spawned_unit[udg_temp_int])
-                    else
-                        call DoNothing()
-                    endif
-                    // stats
-                    set udg_Is_A_Spawn[GetUnitUserData(udg_spawned_unit[udg_temp_int])]=true
-                    call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], R2I(( I2R(udg_unit_HP_actual[udg_X_base]) * udg_hp_buff )))
-                    call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_spawned_unit[udg_temp_int]))
-                    call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_unit_armor_actual[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[udg_X_base])
-                    call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_unit_att_actual[udg_X_base], 0)
-                    call BlzSetUnitDiceNumber(udg_spawned_unit[udg_temp_int], udg_unit_att_num_dice_actual[udg_X_base], 0)
-                    call BlzSetUnitDiceSides(udg_spawned_unit[udg_temp_int], udg_unit_att_dice_sides[udg_X_base], 0)
-                    call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[udg_X_base])
-                    call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_RANGE, 1, udg_unit_range_actual[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, udg_unit_level[udg_X_base])
-                    // bounty
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[udg_X_base])
-                    call IssueImmediateOrderBJ(udg_spawned_unit[udg_temp_int], "stop")
-                    set udg_temp_int=udg_temp_int + 1
-                endloop
-            else
-                call DoNothing()
-            endif
-            set udg_X_base=udg_X_base + 1
-        endloop
-        set udg_X_base=44
-        loop
-            exitwhen udg_X_base > 50
-            if ( Trig_five_Func001Func002Func001C() ) then
-                set udg_temp_point=GetUnitLoc(udg_base[udg_X_playernumber])
-                call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
-                set udg_spawned_unit[1]=GetLastCreatedUnit()
-                if ( Trig_five_Func001Func002Func001Func009C() ) then
-                    call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
-                    set udg_spawned_unit[2]=GetLastCreatedUnit()
-                else
-                    call DoNothing()
-                endif
-                call RemoveLocation(udg_temp_point)
-                // setting upgraded values
-                // setting unit stats
-                set udg_temp_player=ConvertedPlayer(udg_X_playernumber)
-                set udg_temp_level=0
-                set udg_temp_level=GetPlayerTechCountSimple('Rhme', ConvertedPlayer(udg_X_playernumber))
-                set udg_unit_att_num_dice_actual[udg_X_base]=( udg_unit_att_num_dice[udg_X_base] + udg_temp_level )
-                set udg_temp_level=GetPlayerTechCountSimple('Rhar', ConvertedPlayer(udg_X_playernumber))
-                set udg_unit_armor_actual[udg_X_base]=( udg_unit_armor[udg_X_base] + ( I2R(udg_temp_level) * 2.00 ) )
-                set udg_unit_att_actual[udg_X_base]=udg_unit_att_base[udg_X_base]
-                if ( Trig_five_Func001Func002Func001Func020C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_five_Func001Func002Func001Func020Func005C() ) then
-                        set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                        set udg_unit_att_actual[udg_X_base]=( udg_unit_att_actual[udg_X_base] + 3 )
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                        set udg_unit_att_actual[udg_X_base]=( ( udg_unit_att_actual[udg_X_base] + 3 ) + ( 2 * ( udg_temp_level - 1 ) ) )
-                    endif
-                else
-                    if ( Trig_five_Func001Func002Func001Func020Func001C() ) then
-                        set udg_temp_level=GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber))
-                        if ( Trig_five_Func001Func002Func001Func020Func001Func005C() ) then
-                            set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                        else
-                            set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                        endif
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=udg_unit_HP[udg_X_base]
-                    endif
-                endif
-                if ( Trig_five_Func001Func002Func001Func021C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_five_Func001Func002Func001Func021Func005C() ) then
-                        set udg_unit_range_actual[udg_X_base]=( udg_unit_range[udg_X_base] + 100.00 )
-                    else
-                        set udg_unit_range_actual[udg_X_base]=( ( udg_unit_range[udg_X_base] + 100.00 ) + ( 55.00 * ( I2R(udg_temp_level) - 1 ) ) )
-                    endif
-                else
-                    set udg_unit_range_actual[udg_X_base]=udg_unit_range[udg_X_base]
-                endif
-                set udg_temp_int=1
-                loop
-                    exitwhen udg_temp_int > udg_number_of_spawned_units[udg_X_playernumber]
-                    // xmas
-                    if ( Trig_five_Func001Func002Func001Func022Func002C() ) then
-                        call UnitAddAbilityBJ('A0DD', udg_spawned_unit[udg_temp_int])
-                    else
-                        call DoNothing()
-                    endif
-                    // stats
-                    set udg_Is_A_Spawn[GetUnitUserData(udg_spawned_unit[udg_temp_int])]=true
-                    call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], R2I(( I2R(udg_unit_HP_actual[udg_X_base]) * udg_hp_buff )))
-                    call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_spawned_unit[udg_temp_int]))
-                    call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_unit_armor_actual[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[udg_X_base])
-                    call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_unit_att_actual[udg_X_base], 0)
-                    call BlzSetUnitDiceNumber(udg_spawned_unit[udg_temp_int], udg_unit_att_num_dice_actual[udg_X_base], 0)
-                    call BlzSetUnitDiceSides(udg_spawned_unit[udg_temp_int], udg_unit_att_dice_sides[udg_X_base], 0)
-                    call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[udg_X_base])
-                    call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_RANGE, 1, udg_unit_range_actual[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, udg_unit_level[udg_X_base])
-                    // bounty
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[udg_X_base])
-                    call IssueImmediateOrderBJ(udg_spawned_unit[udg_temp_int], "stop")
-                    set udg_temp_int=udg_temp_int + 1
-                endloop
-            else
-                call DoNothing()
-            endif
-            set udg_X_base=udg_X_base + 1
-        endloop
-        set udg_X_playernumber=udg_X_playernumber + 1
+        exitwhen pn > 12
+        set troop=TroopSpawn_Due(pn, 14, 20)
+        if troop >= 0 then
+            set count=udg_number_of_spawned_units[pn]
+            call TroopSpawn_Create(pn, troop, count)
+            call TroopSpawn_Christmas(pn, count)
+            call TroopSpawn_Order(count, false)
+        endif
+        set pn=pn + 1
     endloop
 endfunction
 
@@ -50462,244 +48708,19 @@ function Trig_ten_Conditions takes nothing returns boolean
     return true
 endfunction
 
-function Trig_ten_Func001Func001Func001Func009C takes nothing returns boolean
-    if ( not ( udg_number_of_spawned_units[udg_X_playernumber] == 2 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_ten_Func001Func001Func001Func019Func001Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 1 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 2 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 14 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_ten_Func001Func001Func001Func019Func001Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_ten_Func001Func001Func001Func019Func001C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_ten_Func001Func001Func001Func019Func001Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_ten_Func001Func001Func001Func019Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 6 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 10 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 11 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 12 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 24 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 25 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 29 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 30 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_ten_Func001Func001Func001Func019Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_ten_Func001Func001Func001Func019C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_ten_Func001Func001Func001Func019Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_ten_Func001Func001Func001Func020Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 3 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 4 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 5 ) ) then
-        return true
-    endif
-    if ( ( udg_X_base == 15 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_ten_Func001Func001Func001Func020Func005C takes nothing returns boolean
-    if ( not ( udg_temp_level == 1 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_ten_Func001Func001Func001Func020C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_ten_Func001Func001Func001Func020Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_ten_Func001Func001Func001Func021Func003C takes nothing returns boolean
-    if ( ( udg_X_base == 21 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_ten_Func001Func001Func001Func021C takes nothing returns boolean
-    if ( not ( GetPlayerTechCountSimple('R00O', ConvertedPlayer(udg_X_playernumber)) > 0 ) ) then
-        return false
-    endif
-    if ( not Trig_ten_Func001Func001Func001Func021Func003C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_ten_Func001Func001Func001C takes nothing returns boolean
-    if ( not ( udg_unit_production[udg_X_playernumber] == true ) ) then
-        return false
-    endif
-    if ( not ( IsUnitAliveBJ(udg_base[udg_X_playernumber]) == true ) ) then
-        return false
-    endif
-    if ( not ( GetUnitTypeId(udg_base[udg_X_playernumber]) == udg_base_type[udg_X_base] ) ) then
-        return false
-    endif
-    if ( not ( CountLivingPlayerUnitsOfTypeId(udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber)) <= udg_maxunitnumber ) ) then
-        return false
-    endif
-    return true
-endfunction
-
 function Trig_ten_Actions takes nothing returns nothing
-    set udg_X_playernumber=1
+    local integer pn=1
+    local integer troop
+    local integer count
     loop
-        exitwhen udg_X_playernumber > 12
-        set udg_X_base=21
-        loop
-            exitwhen udg_X_base > 30
-            if ( Trig_ten_Func001Func001Func001C() ) then
-                set udg_temp_point=GetUnitLoc(udg_base[udg_X_playernumber])
-                call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
-                set udg_spawned_unit[1]=GetLastCreatedUnit()
-                if ( Trig_ten_Func001Func001Func001Func009C() ) then
-                    call CreateNUnitsAtLoc(1, udg_spawn_unit[udg_X_base], ConvertedPlayer(udg_X_playernumber), udg_temp_point, bj_UNIT_FACING)
-                    set udg_spawned_unit[2]=GetLastCreatedUnit()
-                else
-                    call DoNothing()
-                endif
-                call RemoveLocation(udg_temp_point)
-                set udg_temp_player=ConvertedPlayer(udg_X_playernumber)
-                set udg_temp_level=0
-                set udg_temp_level=GetPlayerTechCountSimple('Rhme', ConvertedPlayer(udg_X_playernumber))
-                set udg_unit_att_num_dice_actual[udg_X_base]=( udg_unit_att_num_dice[udg_X_base] + udg_temp_level )
-                set udg_temp_level=GetPlayerTechCountSimple('Rhar', ConvertedPlayer(udg_X_playernumber))
-                set udg_unit_armor_actual[udg_X_base]=( udg_unit_armor[udg_X_base] + ( I2R(udg_temp_level) * 2.00 ) )
-                // setting unit stats
-                set udg_unit_att_actual[udg_X_base]=udg_unit_att_base[udg_X_base]
-                if ( Trig_ten_Func001Func001Func001Func019C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('Robs', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_ten_Func001Func001Func001Func019Func005C() ) then
-                        set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                        set udg_unit_att_actual[udg_X_base]=( udg_unit_att_actual[udg_X_base] + 3 )
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 45 * ( udg_temp_level - 1 ) ) )
-                        set udg_unit_att_actual[udg_X_base]=( ( udg_unit_att_actual[udg_X_base] + 3 ) + ( 2 * ( udg_temp_level - 1 ) ) )
-                    endif
-                else
-                    if ( Trig_ten_Func001Func001Func001Func019Func001C() ) then
-                        set udg_temp_level=GetPlayerTechCountSimple('Rhan', ConvertedPlayer(udg_X_playernumber))
-                        if ( Trig_ten_Func001Func001Func001Func019Func001Func005C() ) then
-                            set udg_unit_HP_actual[udg_X_base]=( udg_unit_HP[udg_X_base] + 100 )
-                        else
-                            set udg_unit_HP_actual[udg_X_base]=( ( udg_unit_HP[udg_X_base] + 100 ) + ( 55 * ( udg_temp_level - 1 ) ) )
-                        endif
-                    else
-                        set udg_unit_HP_actual[udg_X_base]=udg_unit_HP[udg_X_base]
-                    endif
-                endif
-                if ( Trig_ten_Func001Func001Func001Func020C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('R004', ConvertedPlayer(udg_X_playernumber))
-                    if ( Trig_ten_Func001Func001Func001Func020Func005C() ) then
-                        set udg_unit_range_actual[udg_X_base]=( udg_unit_range[udg_X_base] + 100.00 )
-                    else
-                        set udg_unit_range_actual[udg_X_base]=( ( udg_unit_range[udg_X_base] + 100.00 ) + ( 55.00 * ( I2R(udg_temp_level) - 1 ) ) )
-                    endif
-                else
-                    set udg_unit_range_actual[udg_X_base]=udg_unit_range[udg_X_base]
-                endif
-                if ( Trig_ten_Func001Func001Func001Func021C() ) then
-                    set udg_temp_level=GetPlayerTechCountSimple('R00O', ConvertedPlayer(udg_X_playernumber))
-                else
-                    set udg_unit_range_actual[udg_X_base]=udg_unit_range[udg_X_base]
-                endif
-                set udg_temp_int=1
-                loop
-                    exitwhen udg_temp_int > udg_number_of_spawned_units[udg_X_playernumber]
-                    // stats
-                    set udg_Is_A_Spawn[GetUnitUserData(udg_spawned_unit[udg_temp_int])]=true
-                    call BlzSetUnitMaxHP(udg_spawned_unit[udg_temp_int], R2I(( I2R(udg_unit_HP_actual[udg_X_base]) * udg_hp_buff )))
-                    call BlzSetUnitRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_RF_HP, GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_spawned_unit[udg_temp_int]))
-                    call BlzSetUnitArmor(udg_spawned_unit[udg_temp_int], udg_unit_armor_actual[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_DEFENSE_TYPE, udg_unit_armor_type[udg_X_base])
-                    call BlzSetUnitBaseDamage(udg_spawned_unit[udg_temp_int], udg_unit_att_actual[udg_X_base], 0)
-                    call BlzSetUnitDiceNumber(udg_spawned_unit[udg_temp_int], udg_unit_att_num_dice_actual[udg_X_base], 0)
-                    call BlzSetUnitDiceSides(udg_spawned_unit[udg_temp_int], udg_unit_att_dice_sides[udg_X_base], 0)
-                    call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_BASE_COOLDOWN, 0, udg_unit_att_CD[udg_X_base])
-                    call BlzSetUnitWeaponRealFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_WEAPON_RF_ATTACK_RANGE, 1, udg_unit_range_actual[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_LEVEL, udg_unit_level[udg_X_base])
-                    // bounty
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, udg_unit_bounty_base[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_NUMBER_OF_DICE, udg_unit_bounty_num_dice[udg_X_base])
-                    call BlzSetUnitIntegerFieldBJ(udg_spawned_unit[udg_temp_int], UNIT_IF_GOLD_BOUNTY_AWARDED_SIDES_PER_DIE, udg_unit_bounty_dice_sides[udg_X_base])
-                    call IssueImmediateOrderBJ(udg_spawned_unit[udg_temp_int], "stop")
-                    set udg_temp_int=udg_temp_int + 1
-                endloop
-            else
-                call DoNothing()
-            endif
-            set udg_X_base=udg_X_base + 1
-        endloop
-        set udg_X_playernumber=udg_X_playernumber + 1
+        exitwhen pn > 12
+        set troop=TroopSpawn_Due(pn, 21, 25)
+        if troop >= 0 then
+            set count=udg_number_of_spawned_units[pn]
+            call TroopSpawn_Create(pn, troop, count)
+            call TroopSpawn_Order(count, false)
+        endif
+        set pn=pn + 1
     endloop
 endfunction
 

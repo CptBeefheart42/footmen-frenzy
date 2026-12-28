@@ -8,7 +8,6 @@ SCRIPT = Path(__file__).resolve().parents[1] / 'projects' / '799x' / 'src' / 'wa
 # Spawn slot -> the RC6 gold bounty bases the script assigns to it, in script order.
 BOUNTIES = {
     3: (34, 40, 38), 9: (38, 40, 38), 17: (23, 38, 37), 21: (41, 40, 39), 23: (38, 40, 38),
-    26: (39,), 27: (38,), 31: (38,), 39: (38,), 44: (37,),
 }
 
 

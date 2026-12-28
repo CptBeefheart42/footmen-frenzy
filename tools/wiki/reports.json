@@ -2,6 +2,7 @@
   "spawns": {
     "title": "Troop spawn settings",
     "identity": "udg_spawn_unit",
+    "same_as": "udg_base_troop",
     "functions": ["Trig_set_spawn_variables_Actions", "Trig_set_base_Actions", "Trig_set_spawn_rates_Actions"],
     "fields": {
       "udg_base_type": "Base ID", "udg_unit_HP": "HP", "udg_unit_armor": "Armor",

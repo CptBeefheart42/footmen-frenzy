@@ -14,9 +14,7 @@ MEDIUM = 1
 # Spawn slot -> (unit, HP, armor, damage base, dice, sides, attack range): the 799X spawn table.
 SLOTS = {
     17: ('nskf', 550, 0, 36, 1, 3, 615),
-    44: ('nskf', 550, 0, 36, 1, 3, 615),
     23: ('ohun', 540, 1, 24, 2, 3, 600),
-    27: ('ohun', 540, 1, 24, 2, 3, 600),
 }
 BASES = {'h00Z': 'Burning Archer', 'h02O': 'Burning Archer', 'h00H': 'Headhunter', 'h023': 'Headhunter'}
 
