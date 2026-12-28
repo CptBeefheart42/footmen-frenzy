@@ -16,7 +16,9 @@ ranges. Prints one PASS/FAIL line per check and exits 1 if any failed.
 """
 import argparse
 import json
+import itertools
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -1167,6 +1169,106 @@ def check_zeppelin(run, bot):
               load and out and all(abs(int(out[k]) - int(load[k])) <= 200 for k in ("x", "y")), f"{out}, boarded {load}")
 
 
+class Shot:
+    """The pixels of a screenshot, read with ImageMagick (which also takes the screenshots)."""
+
+    def __init__(self, path):
+        size = subprocess.run(["identify", "-format", "%w %h", str(path)], capture_output=True, text=True, check=True)
+        self.width, self.height = map(int, size.stdout.split())
+        self.data = subprocess.run(["convert", str(path), "-depth", "8", "rgb:-"], capture_output=True,
+                                   check=True).stdout
+
+    def at(self, x, y):
+        """The (r, g, b) colour of a pixel."""
+        i = 3 * (y * self.width + x)
+        return tuple(self.data[i:i + 3])
+
+    def patch(self, x, y, reach=2):
+        """The colours of the pixels up to `reach` around a pixel (inside the picture)."""
+        return [self.at(c, r) for r in range(max(y - reach, 0), min(y + reach + 1, self.height))
+                for c in range(max(x - reach, 0), min(x + reach + 1, self.width))]
+
+    def spots(self, is_colour, apart=12):
+        """The centres of the separate spots of a colour, at least `apart` pixels from each other."""
+        groups = []
+        for y in range(self.height):
+            for x in range(self.width):
+                if is_colour(self.at(x, y)):
+                    near = next((g for g in groups if abs(g[-1][0] - x) < apart and abs(g[-1][1] - y) < apart), None)
+                    near.append((x, y)) if near else groups.append([(x, y)])
+        return [(sum(p[0] for p in g) / len(g), sum(p[1] for p in g) / len(g)) for g in groups]
+
+
+def is_mark(colour):
+    """Whether a pixel is one of the scenario's magenta minimap marks."""
+    return colour[0] > 200 and colour[1] < 60 and colour[2] > 200
+
+
+def is_dot(colour):
+    """Whether a pixel belongs to a mark, a building's dot (red), a shop's icon (yellow) or the camera frame (white)."""
+    return colour[0] > 200 and (colour[1] < 60 or colour[2] < 60 or min(colour) > 200)
+
+
+def minimap_scale(marks, spots):
+    """Where the minimap draws the map's coordinates.
+
+    Args:
+        marks: The (x, y) map coordinates of the four corner marks.
+        spots: The pixels the marks were found at.
+
+    Returns:
+        A function from map coordinates to the pixel that shows them.
+    """
+    xs, ys = sorted({m[0] for m in marks}), sorted({m[1] for m in marks})
+    left, right = min(s[0] for s in spots), max(s[0] for s in spots)
+    top, bottom = min(s[1] for s in spots), max(s[1] for s in spots)
+    return lambda x, y: (round(left + (x - xs[0]) / (xs[-1] - xs[0]) * (right - left)),
+                         round(bottom - (y - ys[0]) / (ys[-1] - ys[0]) * (bottom - top)))
+
+
+BLACK_MAX = 20  # the brightest a black area is on the minimap (mean of r, g, b); the darkest ground, grass, is at 30+
+MINIMAP_CENTRE = (0, -256)  # the middle of the playable area, which every watcher's minimap shows at the same place
+
+
+def misfit(shot, pixel, places, size):
+    """The share of places where the minimap's picture, taken as drawn at `size` times its true size, does not show the
+    terrain (solid ground or black). Places under a dot or mark do not count."""
+    cx, cy = MINIMAP_CENTRE
+    seen = wrong = 0
+    for x, y, solid in places:
+        patch = shot.patch(*pixel(cx + (x - cx) * size, cy + (y - cy) * size), reach=1)
+        if not any(is_dot(c) for c in patch):
+            seen += 1
+            wrong += (sorted(sum(c) / 3 for c in patch)[len(patch) // 2] > BLACK_MAX) != solid
+    return wrong / seen
+
+
+def check_observer_minimap(run, bot):
+    """The observer's minimap: the terrain picture has the size of the area the game places the building dots in,
+    measured against marks the game itself places like such dots."""
+    check_files(run, bot, need_end=False)
+    marks = [(int(m["x"]), int(m["y"])) for m in run.rec("mark")]
+    shots = sorted(run.out.glob("seq-*.png"))
+    run.check("a screenshot of the minimap", shots)
+    if not shots:
+        return
+    shot = Shot(shots[-1])
+    spots = shot.spots(is_mark)
+    run.eq("the four marks are on the minimap", len(spots), len(marks))
+    # The outer places stay on the minimap at every size tried.
+    places = [(x, y, digit == "1") for row in run.rec("ground") for y in [int(row["y"])]
+              for x, digit in zip(itertools.count(int(row["x0"]), int(row["step"])), row["row"])
+              if max(abs(x - MINIMAP_CENTRE[0]), abs(y - MINIMAP_CENTRE[1])) <= 2750]
+    run.check("the terrain was recorded", len(places) >= 1500, f"{len(places)} places")
+    if len(spots) != len(marks) or not places:
+        return
+    pixel = minimap_scale(marks, spots)
+    fits = {percent: misfit(shot, pixel, places, percent / 100) for percent in range(86, 119, 2)}
+    best = min(fits, key=fits.get)
+    run.check("the picture is as large as the area of the dots (96 to 104 %)", 96 <= best <= 104,
+              f"it fits the terrain best at {best} % ({fits[best]:.1%} of the places wrong)")
+
+
 def check_blink_zones(run, bot):
     """Real-client Blink & Blink Dagger tests: corner shop deathzones kill enemies (stripping Ankh), own corner
     allows allies, and forbidden/outside regions cannot be blinked into alive."""
@@ -1487,7 +1589,7 @@ def check_solo_taverns(run, bot):
            [ab.get("after2"), ab.get("after3")], ["2", "2"])
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire, "zeppelin": check_zeppelin}
 
 

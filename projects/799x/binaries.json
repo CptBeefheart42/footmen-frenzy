@@ -4227,6 +4227,10 @@
     "sha256": "b26ed1bab0c808e5b11a852469efefda498b28fbf731e5f4dcb84e4a4666b4cd",
     "size": 2214
   },
+  "war3mapImported/ObserverMinimap.blp": {
+    "sha256": "1713cab5bd9838cf1675ee3900908085bd0daf571133d910f4420a4a64d02899",
+    "size": 88561
+  },
   "war3mapImported/OrbDragonX.mdx": {
     "sha256": "958f6c420cdb00c30b9dd0c9482e2c7400a9ede6eac3b02504d0687d58b0982c",
     "size": 28345

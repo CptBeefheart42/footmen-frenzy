@@ -34,6 +34,8 @@ function GetFloatGameState(s) if s == GAME_STATE_TIME_OF_DAY then return 12.0 en
 function GetIntegerGameState() return 0 end
 function ReloadGameCachesFromDisk() return false end
 function InitGameCache() return H("gamecache") end
+-- the local player's minimap picture (nil: the map's own)
+function BlzChangeMinimapTerrainTex(file) W.minimapPicture = file return true end
 function GetSoundDuration() return 0 end
 function GetSoundFileDuration() return 0 end
 

@@ -52,6 +52,9 @@ end
 --- The local player's camera bounds: { minx=, miny=, maxx=, maxy= } (nil until the map sets them).
 function T.cameraBounds() return W.cameraBounds end
 
+--- The minimap picture the map gave the local player (nil: the map's own).
+function T.minimapPicture() return W.minimapPicture end
+
 --- Player of roster slot `slot`.
 function T.player(slot) return P(slot - 1) end
 

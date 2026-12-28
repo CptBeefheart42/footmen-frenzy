@@ -15,4 +15,6 @@ repository are (AGENTS.md, "Code first").
    file name into `project.json` (`start_map.name`). GitHub refuses files over 100 MB: stop and ask if it is larger.
 3. `ff build <map>` and `ff check`: the build still takes the script and object data from the text sources, so only the
    editor's terrain/placement/import changes come in. Compare with the previous build that nothing else changed.
-4. One pull request for the editor change alone; say in it what was changed in the editor.
+4. After a terrain change on 799X, draw the observers' minimap picture again from the new `war3mapMap.blp`
+   (`tools/observer_minimap.py` says how).
+5. One pull request for the editor change alone; say in it what was changed in the editor.

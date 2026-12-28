@@ -48,3 +48,15 @@ AFK players are kicked on schedule and `-vk` votekicks respect mode rules and th
 Both maps write `format,2` result files and kill logs matching `docs/result-contract.md`
 across full games, disconnects, and observer slots.
 ```
+
+```{req} The observers' minimap picture fits the building dots
+:id: REQ-MODE-005
+:status: active
+:map: 9v3
+:priority: P2
+:coverage: e2e
+:tests: tests/e2e/addons/observer_minimap/10-e2e-observer-minimap.j, tests/simulation/scenarios/799x_minimap_observer.lua, tests/simulation/scenarios/799x_minimap_player.lua, tests/test_observer_minimap.py
+
+An observer's camera reaches the whole playable area, so their minimap covers more of the map than
+a player's. Observers see a terrain picture of that larger area; players keep the map's own.
+```
