@@ -2,7 +2,7 @@
 
     ff doctor                     what is installed, what is missing
     ff setup                      install pjass and Lua into .tools/
-    ff build <map> [--name F]     build a map into build/<map>/ (default name: <map>-dev.w3x)
+    ff build <map> [--name F]     build a map into build/<map>/ (default: TEST_Footmen_Frenzy_<x.y.z>_<hash>.w3x)
     ff install <map> [--name F]   build, then put it into the Warcraft III Tests folder
     ff test sim [scenario ...]    build both maps and play the simulation scenarios against them
     ff blobs add <map> <entry> <file>   list a new binary file (model, texture) of a map
@@ -381,7 +381,7 @@ def main(argv: list[str] | None = None) -> int:
     for name, text in (('build', 'build a map'), ('install', 'build a map and put it into the Warcraft III Tests folder')):
         p = commands.add_parser(name, help=text)
         p.add_argument('map', choices=list(projects()))
-        p.add_argument('--name', help='file name of the map, ending in .w3x (default: <map>-dev.w3x)')
+        p.add_argument('--name', help='file name of the map, ending in .w3x (default: TEST_Footmen_Frenzy_<x.y.z>_<hash>.w3x)')
     p = commands.add_parser('blobs', help='binary files of a map (models, textures, sounds)')
     p.add_argument('action', choices=['add', 'upload'])
     p.add_argument('map', nargs='?', choices=list(projects()))
@@ -475,7 +475,11 @@ def main(argv: list[str] | None = None) -> int:
             release(args.version, args.releases, args.pulls)
             return 0
         proj = project(args.map)
-        built = build(proj, args.name or f'{proj.name}-dev.w3x')
+        if args.name:
+            built = build(proj, args.name)
+        else:
+            file, title = releases.playtest_names(proj, releases.base_version_from_git(ROOT), releases.short_git_hash(ROOT))
+            built = build(proj, file, title=title)
         print(f'built {built}')
         if args.command == 'install':
             print(f'installed {install(built, proj.family, maps_folder())}')

@@ -123,13 +123,53 @@ class ReleaseTest(unittest.TestCase):
 
     def test_names_of_the_released_maps(self):
         found = projects()
-        self.assertEqual(found['799x'].release.names('7.9.9X-rc1', '799x'), (
-            'Reforged_Footmen_Frenzy_v7.9.9X-rc1.w3x', '|cffffcc00Reforged|r Footmen 7.9.9X-rc1', ''))
-        self.assertEqual(found['solo'].release.names('1.8-2', 'solo'), (
-            'Footmen_Frenzy_Solo_v1.8-2.w3x', 'Footmen Frenzy Solo v1.8-2', 'Footmen Frenzy Solo v1.8-2'))
+        rc_file, rc_title, rc_loading = found['799x'].release.names('7.10.0-rc5', '799x')
+        self.assertEqual(rc_file, 'Reforged_Footmen_Frenzy_v7.10.0-rc5.w3x')
+        self.assertEqual(rc_loading, '')
+        # -rc releases carry no TEST_ prefix or [TEST] tag, and strip cleanly for release notes
+        self.assertNotIn('TEST', rc_file)
+        self.assertNotIn('TEST', rc_title)
+        self.assertEqual(releases.COLOUR.sub('', rc_title), 'Reforged Footmen 7.10.0-rc5')
+        self.assertTrue(rc_title.startswith(releases.sort_prefix('7.10.0-rc5', category=0)))
+
+        solo_file, solo_title, solo_loading = found['solo'].release.names('1.8-2', 'solo')
+        self.assertEqual(solo_file, 'Footmen_Frenzy_Solo_v1.8-2.w3x')
+        self.assertEqual(solo_loading, 'Footmen Frenzy Solo v1.8-2')
+        self.assertEqual(releases.COLOUR.sub('', solo_title), 'Footmen Frenzy Solo v1.8-2')
+        self.assertTrue(solo_title.startswith(releases.sort_prefix('1.8-2', category=1)))
         # the fleet tells the Solo map from the league map by "_solo_" in its file name
         self.assertIn('_solo_', found['solo'].release.names('1.8-1', 'solo')[0].lower())
         self.assertNotIn('_solo_', found['799x'].release.names('7.9.9X', '799x')[0].lower())
+
+    def test_in_game_sort_puts_latest_version_on_top(self):
+        found = projects()
+        titles = [found['799x'].release.names(v, '799x')[1] for v in (
+            '7.10.1', '7.10.0', '7.10.0-rc10', '7.10.0-rc5', '7.10.0-rc4', '7.10.0-rc1', '7.9.9',
+        )]
+        legacy = '|cffffcc00Reforged|r Footmen 7.10.0-rc4'
+        # WC3 sorts ascending by raw title string -> newest must be smallest
+        self.assertEqual(sorted([*titles, legacy]), [*titles, legacy])
+
+        solo_titles = [found['solo'].release.names(v, 'solo')[1] for v in ('1.9-1', '1.8-10', '1.8-2', '1.8-1')]
+        self.assertEqual(sorted(solo_titles), solo_titles)
+
+        # Category priority: 799x releases < solo releases < 799x TEST_ < solo TEST_ < legacy |cffffcc00
+        test_799x = releases.playtest_names(found['799x'], '7.10.0', '4b59fec')[1]
+        test_solo = releases.playtest_names(found['solo'], '7.10.0', '4b59fec')[1]
+        ordered = [titles[-1], solo_titles[-1], test_799x, test_solo, legacy]
+        self.assertEqual(sorted(ordered), ordered)
+
+    def test_playtest_names_use_test_prefix_and_git_hash(self):
+        found = projects()
+        file_799x, title_799x = releases.playtest_names(found['799x'], '7.10.0', '4b59fec')
+        self.assertEqual(file_799x, 'TEST_Footmen_Frenzy_7.10.0_4b59fec.w3x')
+        self.assertIn('[TEST]', title_799x)
+        self.assertEqual(releases.COLOUR.sub('', title_799x), '[TEST] Reforged Footmen 7.10.0_4b59fec')
+
+        file_solo, title_solo = releases.playtest_names(found['solo'], '7.10.0', '4b59fec')
+        self.assertEqual(file_solo, 'TEST_Footmen_Frenzy_Solo_1.8_4b59fec.w3x')
+        self.assertIn('_solo_', file_solo.lower())
+        self.assertEqual(releases.COLOUR.sub('', title_solo), '[TEST] Footmen Frenzy Solo 1.8_4b59fec')
 
     def test_own_version_counts_rebuilds_of_one_base(self):
         self.assertEqual(releases.own_version('1.8', '', True), '1.8-1')

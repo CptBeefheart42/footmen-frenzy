@@ -6,6 +6,8 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from releases import sort_prefix
+
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / 'build'
 TOOLS = ROOT / '.tools'
@@ -35,9 +37,11 @@ class Release:
     own_version: str = ''
 
     def names(self, version: str, map_name: str) -> tuple[str, str, str]:
-        """The file name, title and loading title for one version."""
+        """The file name, title (with invisible descending sort prefix) and loading title for one version."""
         file = self.file.format(version=version, map=map_name)
-        title = self.title.format(version=version) if self.title else file.removesuffix('.w3x')
+        raw_title = self.title.format(version=version) if self.title else file.removesuffix('.w3x')
+        category = 1 if self.own_version else 0
+        title = f'{sort_prefix(version, category=category)}{raw_title}'
         return file, title, self.loading_title.format(version=version)
 
     def credits_line(self) -> str:
