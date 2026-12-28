@@ -259,6 +259,20 @@ function T.pickHeroes()
     T.advance(2)
 end
 
+--- `passenger` boards `transport`.
+function T.board(passenger, transport)
+    passenger.transport, passenger.hidden = transport, true
+    W.fireUnit("EVENT_PLAYER_UNIT_LOADED", passenger, { transport = transport })
+end
+
+--- Nobody can stand at x, y: a transport above it cannot unload.
+function T.cliff(x, y) W.cliffs[#W.cliffs + 1] = { x = x, y = y } end
+
+--- Slot `from` ticks or unticks "Share Units" for slot `to` in the Allies menu.
+function T.shareUnits(from, to, on)
+    SetPlayerAlliance(P(from - 1), P(to - 1), ALLIANCE_SHARED_CONTROL, on)
+end
+
 --- `unit` finishes one level of research `code` for its owner.
 function T.research(unit, code)
     local id = s2id(code)

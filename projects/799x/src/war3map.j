@@ -227,6 +227,7 @@ unit udg_targeted_unit= null
 integer array udg_unit_att_num_dice_actual
 integer array udg_base_type
 integer array udg_base_troop
+unit array udg_hero_zeppelin
 integer udg_X_base= 0
 integer udg_X_playernumber= 0
 integer array udg_X_array
@@ -2624,6 +2625,8 @@ trigger gg_trg_Kill_units_of_inactive_player= null
 trigger gg_trg_player_leaves= null
 trigger gg_trg_player_destroyed= null
 trigger gg_trg_Visibility= null
+trigger gg_trg_zeppelin_boarded= null
+trigger gg_trg_zeppelin_passengers= null
 trigger gg_trg_END= null
 unit gg_unit_n01B_0056= null
 unit gg_unit_n000_0054= null
@@ -49857,6 +49860,61 @@ function InitTrig_Visibility takes nothing returns nothing
 endfunction
 
 //===========================================================================
+// Trigger: zeppelin passengers
+//
+// A hero aboard an ally's zeppelin gets out through that ally's shared control. When the ally takes it away ("Share
+// Units" in the Allies menu), the zeppelin lets the hero out. Without shared control no ally's hero gets aboard: the
+// game refuses it.
+//===========================================================================
+// Whether the hero of player pn sits in an ally's zeppelin and cannot get out.
+function ZeppelinPassengers_IsTrapped takes integer pn returns boolean
+    local player owner = GetOwningPlayer(udg_hero_zeppelin[pn])
+    local player passenger = GetOwningPlayer(udg_herO[pn])
+    local boolean trapped = IsUnitInTransport(udg_herO[pn], udg_hero_zeppelin[pn]) and owner != passenger and not GetPlayerAlliance(owner, passenger, ALLIANCE_SHARED_CONTROL)
+    set owner = null
+    set passenger = null
+    return trapped
+endfunction
+
+// Unloads the hero below the zeppelin. The game refuses that where nobody can stand (along the edges of the black
+// areas); the zeppelin then goes back to where the hero boarded, which a passenger's position still tells.
+function ZeppelinPassengers_LetOut takes unit hero, unit zeppelin returns nothing
+    if not IssueTargetOrder(zeppelin, "unload", hero) then
+        call SetUnitPosition(zeppelin, GetUnitX(hero), GetUnitY(hero))
+        call IssueTargetOrder(zeppelin, "unload", hero)
+    endif
+endfunction
+
+function Trig_zeppelin_passengers_Actions takes nothing returns nothing
+    local integer pn = 1
+    loop
+        exitwhen pn > 12
+        if ZeppelinPassengers_IsTrapped(pn) then
+            call ZeppelinPassengers_LetOut(udg_herO[pn], udg_hero_zeppelin[pn])
+        endif
+        set pn = pn + 1
+    endloop
+endfunction
+
+// Remembers the zeppelin a hero boards.
+function Trig_zeppelin_boarded_Actions takes nothing returns nothing
+    local integer pn = GetConvertedPlayerId(GetOwningPlayer(GetLoadedUnit()))
+    if pn <= 12 and GetLoadedUnit() == udg_herO[pn] then
+        set udg_hero_zeppelin[pn] = GetTransportUnit()
+    endif
+endfunction
+
+//===========================================================================
+function InitTrig_zeppelin_passengers takes nothing returns nothing
+    set gg_trg_zeppelin_boarded=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(gg_trg_zeppelin_boarded, EVENT_PLAYER_UNIT_LOADED)
+    call TriggerAddAction(gg_trg_zeppelin_boarded, function Trig_zeppelin_boarded_Actions)
+    set gg_trg_zeppelin_passengers=CreateTrigger()
+    call TriggerRegisterTimerEventPeriodic(gg_trg_zeppelin_passengers, 0.25)
+    call TriggerAddAction(gg_trg_zeppelin_passengers, function Trig_zeppelin_passengers_Actions)
+endfunction
+
+//===========================================================================
 // Trigger: END
 //
 // CHECK for desync!
@@ -50954,6 +51012,7 @@ function InitCustomTriggers takes nothing returns nothing
     call InitTrig_player_leaves()
     call InitTrig_player_destroyed()
     call InitTrig_Visibility()
+    call InitTrig_zeppelin_passengers()
     call InitTrig_END()
 endfunction
 

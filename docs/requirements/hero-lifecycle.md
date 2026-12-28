@@ -62,3 +62,16 @@ caps.
 `zoom_Init()` runs exactly once so `-zoom` prints once and creates a single zoom slider UI
 frame per client.
 ```
+
+```{req} A hero never gets stuck in an ally's zeppelin
+:id: REQ-HERO-006
+:status: active
+:map: 9v3
+:priority: P1
+:coverage: e2e
+:tests: tests/e2e/addons/zeppelin/10-e2e-zeppelin.j, tests/simulation/scenarios/799x_zeppelin_passengers.lua
+
+An ally's hero rides along in a zeppelin while its owner shares control with them. When the owner
+stops sharing, the hero is let out within a second: below the zeppelin, or where they boarded when
+nobody can stand below it.
+```

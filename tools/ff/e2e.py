@@ -34,7 +34,7 @@ SUITE = ('799x:observer', '799x:ffa', 'solo:solo', 'solo:solo-observer', '799x:a
          'solo:skills', '799x:kd', '799x:kill_credit', '799x:trade', '799x:nopool', '799x:pool_items',
          '799x:towerfire', '799x:leaver_bar', '799x:hero_taverns', '799x:shops', 'solo:shops',
          '799x:blink_zones', 'solo:blink_zones', '799x:items_recipes', '799x:koth_colossals', '799x:bases_tech',
-         '799x:hero_lifecycle', '799x:transmute_creeps',
+         '799x:hero_lifecycle', '799x:zeppelin', '799x:transmute_creeps',
          'solo:transmute_creeps', '799x:transmute_destroyed', '799x:transmute_left', 'solo:transmute_destroyed',
          'solo:transmute_left')
 # the finished games the ladder check scores

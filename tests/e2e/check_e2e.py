@@ -1140,6 +1140,33 @@ def check_leaver_bar(run, bot):
               all(g >= 500 for g in shares) and int(gold.get("g2", "1000")) < 500, str(gold))
 
 
+def check_zeppelin(run, bot):
+    """An ally's hero in the client's zeppelin: rides along while control is shared, and gets out within a second
+    when it ends (Share Units unticked in the menu, or taken away where the engine refuses to unload)."""
+    check_files(run, bot, need_end=False)
+    run.eq("teammates share control from the start", run.one("sharing").get("start"), "1")
+    steps = {s: run.one("zeppelin", step=s) for s in ("ride", "untick", "board", "edge", "own")}
+    ride = steps["ride"]
+    run.eq("ride: aboard for as long as control is shared", [ride.get("shared"), ride.get("aboard")], ["1", "1"])
+    run.eq("own: the client's own hero rides on without shared control", steps["own"].get("aboard"), "1")
+    for name in ("untick", "board", "edge"):
+        step = steps[name]
+        ticks = as_int(step.get("ticks"))
+        run.eq(f"{name}: control is no longer shared, the hero is out and alive",
+               [step.get("shared"), step.get("aboard"), step.get("alive")], ["0", "0", "1"])
+        run.check(f"{name}: out within a second", ticks is not None and ticks <= 10, f"{ticks} tenths")
+        walked = as_int(run.one("walk", step=name).get("dx"))
+        run.check(f"{name}: the hero walks on order", walked is not None and walked >= 100, f"walked {walked}")
+    run.eq("board: the engine lets no ally's hero aboard without shared control", run.rec("boarded", step="board"), [])
+    edge = run.one("edge")
+    run.eq("edge: aboard over the black area, where the engine refuses to unload",
+           [edge.get("aboard"), edge.get("order")], ["1", "0"])
+    load = run.one("zeppelin", step="untick")
+    out = steps["edge"]
+    run.check("edge: the hero got out where they boarded",
+              load and out and all(abs(int(out[k]) - int(load[k])) <= 200 for k in ("x", "y")), f"{out}, boarded {load}")
+
+
 def check_blink_zones(run, bot):
     """Real-client Blink & Blink Dagger tests: corner shop deathzones kill enemies (stripping Ankh), own corner
     allows allies, and forbidden/outside regions cannot be blinked into alive."""
@@ -1461,7 +1488,7 @@ def check_solo_taverns(run, bot):
 
 
 SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
-             "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
+             "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire, "zeppelin": check_zeppelin}
 
 
 def main(argv=None):

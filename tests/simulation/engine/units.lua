@@ -91,10 +91,31 @@ function IssueImmediateOrder(u, order)
 end
 function IssueTargetOrder(u, order, target)
     if not u then return false end
+    if order == "unload" then return W.unload(u, target) end
     u.orders = u.orders or {}
     u.orders[#u.orders + 1] = order
     return true
 end
+-- A transport and its passengers (T.board), as the 3.0 client behaves: a passenger's position stays where it boarded,
+-- moving the passenger by script does not free it, and "unload" lets it out below the transport a moment later. The
+-- order is refused where nobody can stand (W.cliffs: { x=, y= } spots, T.cliff).
+local UNLOAD_S = 0.10
+W.cliffs = {}
+local function overCliff(u)
+    for _, c in ipairs(W.cliffs) do if math.abs(u.x - c.x) < 64 and math.abs(u.y - c.y) < 64 then return true end end
+    return false
+end
+function W.unload(transport, passenger)
+    if not passenger or passenger.transport ~= transport or overCliff(transport) then return false end
+    TimerStart(CreateTimer(), UNLOAD_S, false, function()
+        if passenger.transport ~= transport then return end
+        passenger.transport, passenger.hidden = nil, false
+        SetUnitPosition(passenger, transport.x, transport.y)
+    end)
+    return true
+end
+function IsUnitLoaded(u) return u ~= nil and u.transport ~= nil end
+function IsUnitInTransport(u, transport) return u ~= nil and transport ~= nil and u.transport == transport end
 function SetUnitOwner(u, p, color) if u then u.owner = p end end
 function GetUnitX(u) return u and u.x or 0.0 end
 function GetUnitY(u) return u and u.y or 0.0 end
