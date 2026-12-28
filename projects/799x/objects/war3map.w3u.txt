@@ -3913,7 +3913,7 @@ uaen int = 1                            # Attacks Enabled
 
 [h003 : hkee]
 uabi string = "" @base                  # Normal
-uupt string = "e013,h00L,h03K,h00M,h040" @base
+uupt string = "e013,h028,h03K,h00M,h040" @base
 ures string = "Robs,Rhme,Rhar" @base
 urev int = 1 @base
 ufma int = 0 @base                      # Food Produced
@@ -14383,7 +14383,7 @@ uabi string = "ADEV" @base              # Normal
 ufma int = 0 @base                      # Food Produced
 ulur int = 0 @base                      # Repair Lumber Cost
 ulum int = 0 @base                      # Lumber Cost
-ugol int = 300 @base                    # Gold Cost
+ugol int = 250 @base                    # Gold Cost
 urtm int = 50 @base                     # Repair Time
 utyp string = "mechanical,townhall" @base # Unit Classification
 ubld int = 5 @base                      # Build Time
@@ -15205,7 +15205,7 @@ ulur int = 0                            # Repair Lumber Cost
 ureq string = "R00D"                    # Requirements
 ures string = "Rhme,Rhar"
 urev int = 1
-uupt string = "h023,h02N,h00Z,h022,n01N"
+uupt string = "h023,h02N,h02O,h022,n01N"
 upgr string = "Rhac,Rgfo"               # Upgrades Used
 utra string = ""
 ulum int = 0                            # Lumber Cost
