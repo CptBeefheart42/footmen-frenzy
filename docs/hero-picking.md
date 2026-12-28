@@ -23,7 +23,7 @@ A third, small part (`PickRecord_*`) writes every team's pool and picks into the
 | Rule | Where |
 |---|---|
 | A player without a hero who chooses one picks for themselves. | `HeroPick_TargetOf` |
-| From the mass start, a player with a hero who chooses one picks for the teammate who needs one: still in the game (away from the keyboard, or a computer), with a living base and no hero. With two such teammates the front end asks which (with Cancel). A player who left gets no hero from anybody. | `HeroPick_TargetOf`, `HeroPick_NeedsAllyPick` |
+| A player with a hero who chooses one picks for a teammate who needs one (living base, no hero): a leaver immediately on leave, or a teammate still in the game (away from the keyboard, or a computer) from the mass start. With two such teammates the front end asks which (with Cancel). | `HeroPick_TargetOf`, `HeroPick_NeedsAllyPick`, `HeroPick_IsLeaver` |
 | A player with a hero and nobody to pick for is refused ("you already have a hero"). Debug mode (the admin's `-debugmode` or the players' `-debug` vote, `HeroPick_DebugMode`): the same rules, except that this case gives the player an extra hero. It does not replace the first, needs no food, and the taverns stay open for them. | `HeroPick_PlayerRefusal`, `HeroPick_RegisterExtra` |
 | All Random gives every player a random hero through the core; `-repick` there gives a new random hero. | `Trig_Start_AR_Actions`, the repick command |
 | A computer without a hero at the mass start, on a team with no human who could pick for it, gets a random hero its team may take (no Random Hero use spent). Nobody else is ever given a hero they did not pick. | `HeroPick_GiveComputerHeroes` |

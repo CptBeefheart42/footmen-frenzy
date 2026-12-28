@@ -2,14 +2,15 @@
 -- situation at the moment of buying.
 --   - A player without a hero who buys picks for themselves.
 --   - Before the mass a player with a hero who buys is refused ("you already have a hero").
---   - From the mass start a player with a hero who buys picks for the teammate who needs a hero (still in the game:
---     away from the keyboard or a computer). With two such teammates a dialog asks which, with Cancel; Cancel leaves
---     everything as it was.
+--   - From the mass start a player with a hero who buys picks for a teammate who needs a hero (still in the game:
+--     away from the keyboard or a computer). A player who leaves without a hero can be picked for by a teammate
+--     immediately, without waiting for the mass, as long as their base is alive. With two such teammates a dialog asks
+--     which, with Cancel; Cancel leaves everything as it was.
 --   - Selecting the tavern tells such a player whom their purchase is for.
---   - A player who left gets no hero, from nobody; no random fallback for anyone.
+--   - No forced random fallback for anyone; once a leaver's base is destroyed they can no longer be picked for.
 --   - The usual rules hold (one hero per player, one carry per team, no Random Hero in Private, no bonus items), and
 --     nobody's food changes.
--- Lobby: team 1 = slots 1 (picker), 2 and 3 (away); team 2 = slots 4 (leaves) and 5.
+-- Lobby: team 1 = slots 1 (picker), 2 and 3 (away); team 2 = slots 4 (leaves), 5 (picker) and 6 (leaves, unpicked).
 local M = require("modes")
 T.lobby({
     [1] = { name = "AllyPickOne" },
@@ -17,6 +18,7 @@ T.lobby({
     [3] = { name = "AfkThree" },
     [4] = { name = "LeaverFour" },
     [5] = { name = "EnemyFive" },
+    [6] = { name = "LeaverSix" },
 })
 T.boot()
 T.advance(2)
@@ -63,8 +65,28 @@ T.check("before the mass: a player with a hero who buys is refused", function()
 end)
 
 T.ok(T.buyUnit(wisp(5), Tavern_HeroShop[2], M.heroesIn(Tavern_HeroShop[2])[1]), "slot 5 picks")
+T.advance(0.5)
+local hero5 = GetUnitTypeId(udg_herO[5])
 T.leave(4)
-T.advance(2)
+T.advance(0.5)
+
+T.check("before the mass: a leaver without a hero can be picked for immediately", function()
+    T.eq(HeroPick_AllyPickOpen, false, "mass ally-pick is not open yet")
+    T.eq(HeroPick_NeedsAllyPick(4), true, "leaver slot 4 needs a hero immediately")
+    T.eq(HeroPick_NeedsAllyPick(6), false, "still-playing slot 6 cannot be picked for before mass")
+    T.ok(Tavern_HeroShop[2] ~= nil, "team 2's tavern stays open for slot 5")
+    T.ok(wisp(5) ~= nil, "slot 5 gets a wisp to pick for leaver slot 4")
+    local forFour = M.heroesIn(Tavern_HeroShop[2])[1]
+    T.ok(T.buyUnit(wisp(5), Tavern_HeroShop[2], forFour) ~= nil, "slot 5 buys " .. tostring(forFour) .. " for slot 4")
+    T.advance(1)
+    T.ok(udg_herO[4] ~= nil and GetUnitTypeId(udg_herO[4]) == FourCC(forFour), "leaver slot 4 received the hero")
+    T.eq(GetOwningPlayer(udg_herO[4]), T.player(4), "owned by slot 4")
+    T.eq(GetUnitTypeId(udg_herO[5]), hero5, "slot 5 kept its own hero")
+    T.eq(wisp(5), nil, "slot 5's wisp is gone after picking for slot 4")
+end)
+
+T.leave(6)
+T.advance(1)
 
 local foodBefore = { food(1), food(2), food(3) }
 local waited = 0
@@ -136,17 +158,16 @@ T.check("one teammate left in need: the purchase is theirs, no dialog, usual ite
     T.eq(wisp(1), nil, "nobody left to pick for: slot 1's wisp is gone")
 end)
 
-T.check("a player who left gets no hero", function()
-    T.eq(HeroPick_NeedsAllyPick(4), false, "slot 4 cannot be picked for")
-    T.ok(HeroPick_PlayerRefusal(5, 4):find("cannot get a hero now", 1, true), "slot 5 may not pick for slot 4")
-    local sold = T.buyUnit(udg_herO[5], Tavern_HeroShop[2] or heroTavern, "H005")
-    T.advance(0.5)
-    T.ok(sold == nil or sold.removed, "a purchase gives nothing")
-    T.eq(udg_herO[4], nil, "slot 4 has no hero")
-    T.eq(Tavern_HeroShop[2], nil, "team 2's taverns are closed")
+T.check("an unpicked leaver stays pickable until their base dies, with no forced random fallback", function()
+    T.eq(HeroPick_NeedsAllyPick(6), true, "leaver slot 6 is pickable while base is alive")
+    T.ok(Tavern_HeroShop[2] ~= nil, "team 2's taverns stay open for leaver slot 6")
 end)
 
 T.advance(60)
 T.check("no forced random fallback well past 120 s", function()
-    T.eq(udg_herO[4], nil, "slot 4 still has no hero")
+    T.eq(udg_herO[6], nil, "slot 6 still has no forced random hero")
+    T.kill(udg_base[6], udg_herO[1])
+    T.advance(1)
+    T.eq(HeroPick_NeedsAllyPick(6), false, "leaver slot 6 cannot be picked for once its base is gone")
+    T.eq(Tavern_HeroShop[2], nil, "team 2's taverns close once no ally needs a hero")
 end)

@@ -19785,15 +19785,24 @@ function HeroPick_HasHumanAlly takes integer pn returns boolean
     return false
 endfunction
 
+function HeroPick_IsLeaver takes integer pn returns boolean
+    return udg_leave_or_votekick[pn] or GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_LEFT
+endfunction
+
 function HeroPick_NeedsAllyPick takes integer pn returns boolean
-    if not HeroPick_AllyPickOpen or HeroPick_TeamOf(pn) == 0 or udg_selected_mode == 1 then
+    local playerslotstate slot
+    if HeroPick_TeamOf(pn) == 0 or udg_selected_mode == 1 then
         return false
     elseif not udg_player_active[pn] or udg_herO[pn] != null or udg_tp_kill[pn] then
         return false
     elseif udg_base[pn] == null or GetWidgetLife(udg_base[pn]) < 0.405 then
         return false
     endif
-    return GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING
+    set slot = GetPlayerSlotState(ConvertedPlayer(pn))
+    if HeroPick_IsLeaver(pn) then
+        return slot != PLAYER_SLOT_STATE_EMPTY
+    endif
+    return HeroPick_AllyPickOpen and slot == PLAYER_SLOT_STATE_PLAYING
 endfunction
 
 function HeroPick_AlliesInNeed takes integer picker returns integer
@@ -20608,7 +20617,7 @@ function PickRecord_PicksText takes integer team returns string
     local integer pn = 1
     loop
         exitwhen pn > 12
-        if HeroPick_TeamOf(pn) == team and GetPlayerSlotState(ConvertedPlayer(pn)) == PLAYER_SLOT_STATE_PLAYING then
+        if HeroPick_TeamOf(pn) == team and udg_player_active[pn] and GetPlayerSlotState(ConvertedPlayer(pn)) != PLAYER_SLOT_STATE_EMPTY then
             if HeroPick_HeroOf(pn) != 0 then
                 set text = text + "|n" + udg_orig_player_name[pn] + ": " + GetUnitName(udg_herO[pn])
             else
@@ -49448,6 +49457,10 @@ function Trig_player_leaves_Actions takes nothing returns nothing
             call LGOLD_Watch(udg_temp_playernumber)
             call Leave_GiveDestroyer(udg_temp_playernumber, udg_temp_playernumber_ally_1)
             call Leave_GiveDestroyer(udg_temp_playernumber, udg_temp_playernumber_ally_2)
+        endif
+        if first and Tavern_Started and HeroPick_NeedsAllyPick(udg_temp_playernumber) then
+            call DisplayTimedTextToForce(udg_team[udg_teamnumber[udg_temp_playernumber]], 12.00, "|cffffcc00Hero Pick:|r " + udg_orig_player_name[udg_temp_playernumber] + " left without a hero. A teammate with a hero can pick one for them in the team's taverns (-pick shows them).")
+            call Tavern_Update()
         endif
     endif
     call EnableTrigger(gg_trg_check_if_team_active)
