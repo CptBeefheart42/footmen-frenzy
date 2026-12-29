@@ -2587,25 +2587,13 @@ trigger gg_trg_Multishot_Tower_doubleup= null
 trigger gg_trg_Tower_of_Terror_Limit_1= null
 trigger gg_trg_Arcane_Tower_limit_2= null
 trigger gg_trg_Tree_Tower_Limit_2= null
-trigger gg_trg_miRaculix_Amulett= null
-trigger gg_trg_Druids_Amulet= null
-trigger gg_trg_Amulet_of_Clarity= null
-trigger gg_trg_Amulet_of_Vigor= null
-trigger gg_trg_Guardian_Shield= null
-trigger gg_trg_Fist_of_the_Titans= null
-trigger gg_trg_Natures_Blessing= null
-trigger gg_trg_Ice_Claws= null
-trigger gg_trg_Holy_Maiden= null
-trigger gg_trg_LightSpeed_Shoes= null
-trigger gg_trg_Night_Terror= null
-trigger gg_trg_Ninja_Cloak= null
-trigger gg_trg_Ring_of_Superiority= null
-trigger gg_trg_Scepter_of_the_Archmage= null
-trigger gg_trg_Staff_of_Sanctuary= null
-trigger gg_trg_Demogorgons_Scepter= null
-trigger gg_trg_Chaos_Cloak= null
-trigger gg_trg_Amulet_of_the_Wind= null
-trigger gg_trg_Forked_Fury= null
+trigger gg_trg_Item_Recipes= null
+integer array udg_recipe_result
+integer array udg_recipe_ing1
+integer array udg_recipe_ing2
+integer array udg_recipe_ing3
+integer array udg_recipe_ing4
+integer udg_recipe_count= 0
 trigger gg_trg_Spawn_Unit_Is_Recycled= null
 trigger gg_trg_set_spawn_variables= null
 trigger gg_trg_set_spawn_rates= null
@@ -46906,841 +46894,74 @@ function InitTrig_Tree_Tower_Limit_2 takes nothing returns nothing
 endfunction
 
 //===========================================================================
-// Trigger: miRaculix Amulett
+// Trigger: Item Recipes
 //===========================================================================
-function Trig_miRaculix_Amulett_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00Z') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I001') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'prvt') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'pmna') == true ) ) then
-        return false
-    endif
-    return true
+function ItemRecipe_Add takes integer res, integer i1, integer i2, integer i3, integer i4 returns nothing
+    local integer idx = udg_recipe_count
+    set udg_recipe_result[idx] = res
+    set udg_recipe_ing1[idx] = i1
+    set udg_recipe_ing2[idx] = i2
+    set udg_recipe_ing3[idx] = i3
+    set udg_recipe_ing4[idx] = i4
+    set udg_recipe_count = idx + 1
 endfunction
 
-function Trig_miRaculix_Amulett_Conditions takes nothing returns boolean
-    if ( not Trig_miRaculix_Amulett_Func009C() ) then
-        return false
+function ItemRecipe_Has takes unit u, integer itemType returns boolean
+    return itemType == 0 or UnitHasItemOfTypeBJ(u, itemType)
+endfunction
+
+function ItemRecipe_Consume takes unit u, integer itemType returns nothing
+    if itemType != 0 then
+        call RemoveItem(GetItemOfTypeFromUnitBJ(u, itemType))
     endif
-    return true
 endfunction
 
-function Trig_miRaculix_Amulett_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00Z'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I001'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'prvt'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'pmna'))
-    call UnitAddItemByIdSwapped('I012', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_miRaculix_Amulett takes nothing returns nothing
-    set gg_trg_miRaculix_Amulett=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_miRaculix_Amulett, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_miRaculix_Amulett, Condition(function Trig_miRaculix_Amulett_Conditions))
-    call TriggerAddAction(gg_trg_miRaculix_Amulett, function Trig_miRaculix_Amulett_Actions)
-    call TriggerAddCondition(gg_trg_miRaculix_Amulett, Condition(function PBI_Allowed))
+function Trig_Item_Recipes_Actions takes nothing returns nothing
+    local unit u = GetTriggerUnit()
+    local integer i = 0
+    local item created = null
+    loop
+        exitwhen i >= udg_recipe_count
+        if ItemRecipe_Has(u, udg_recipe_ing1[i]) and ItemRecipe_Has(u, udg_recipe_ing2[i]) and ItemRecipe_Has(u, udg_recipe_ing3[i]) and ItemRecipe_Has(u, udg_recipe_ing4[i]) then
+            call ItemRecipe_Consume(u, udg_recipe_ing1[i])
+            call ItemRecipe_Consume(u, udg_recipe_ing2[i])
+            call ItemRecipe_Consume(u, udg_recipe_ing3[i])
+            call ItemRecipe_Consume(u, udg_recipe_ing4[i])
+            set created = UnitAddItemByIdSwapped(udg_recipe_result[i], u)
+            call DisplayTextToPlayer(GetOwningPlayer(u), 0.0, 0.0, "You successfully created: " + GetItemName(created))
+            set created = null
+            exitwhen true
+        endif
+        set i = i + 1
+    endloop
+    set u = null
 endfunction
 
 //===========================================================================
-// Trigger: Druids Amulet
-//===========================================================================
-function Trig_Druids_Amulet_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02O') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I001') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'rwiz') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'rlif') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Druids_Amulet_Conditions takes nothing returns boolean
-    if ( not Trig_Druids_Amulet_Func009C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Druids_Amulet_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I02O'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I001'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'rwiz'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'rlif'))
-    call UnitAddItemByIdSwapped('I030', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Druids_Amulet takes nothing returns nothing
-    set gg_trg_Druids_Amulet=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Druids_Amulet, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Druids_Amulet, Condition(function Trig_Druids_Amulet_Conditions))
-    call TriggerAddAction(gg_trg_Druids_Amulet, function Trig_Druids_Amulet_Actions)
-    call TriggerAddCondition(gg_trg_Druids_Amulet, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Amulet of Clarity
-//===========================================================================
-function Trig_Amulet_of_Clarity_Func008C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02X') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I001') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'rwiz') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Amulet_of_Clarity_Conditions takes nothing returns boolean
-    if ( not Trig_Amulet_of_Clarity_Func008C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Amulet_of_Clarity_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I02X'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I001'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'rwiz'))
-    call UnitAddItemByIdSwapped('I02N', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Amulet_of_Clarity takes nothing returns nothing
-    set gg_trg_Amulet_of_Clarity=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_Clarity, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_Clarity, Condition(function Trig_Amulet_of_Clarity_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_Clarity, function Trig_Amulet_of_Clarity_Actions)
-    call TriggerAddCondition(gg_trg_Amulet_of_Clarity, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Amulet of Vigor
-//===========================================================================
-function Trig_Amulet_of_Vigor_Func008C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I03Z') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I001') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'mcou') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Amulet_of_Vigor_Conditions takes nothing returns boolean
-    if ( not Trig_Amulet_of_Vigor_Func008C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Amulet_of_Vigor_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I03Z'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I001'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'mcou'))
-    call UnitAddItemByIdSwapped('I03Y', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Amulet_of_Vigor takes nothing returns nothing
-    set gg_trg_Amulet_of_Vigor=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_Vigor, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_Vigor, Condition(function Trig_Amulet_of_Vigor_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_Vigor, function Trig_Amulet_of_Vigor_Actions)
-    call TriggerAddCondition(gg_trg_Amulet_of_Vigor, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Guardian Shield
-//===========================================================================
-function Trig_Guardian_Shield_Func008C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02W') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I001') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00F') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Guardian_Shield_Conditions takes nothing returns boolean
-    if ( not Trig_Guardian_Shield_Func008C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Guardian_Shield_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I02W'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00F'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I001'))
-    call UnitAddItemByIdSwapped('I031', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Guardian_Shield takes nothing returns nothing
-    set gg_trg_Guardian_Shield=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Guardian_Shield, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Guardian_Shield, Condition(function Trig_Guardian_Shield_Conditions))
-    call TriggerAddAction(gg_trg_Guardian_Shield, function Trig_Guardian_Shield_Actions)
-    call TriggerAddCondition(gg_trg_Guardian_Shield, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Fist of the Titans
-//===========================================================================
-function Trig_Fist_of_the_Titans_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00B') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'bgst') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'rlif') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'ckng') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Fist_of_the_Titans_Conditions takes nothing returns boolean
-    if ( not Trig_Fist_of_the_Titans_Func009C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Fist_of_the_Titans_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00B'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'bgst'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'rlif'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'ckng'))
-    call UnitAddItemByIdSwapped('I00X', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Fist_of_the_Titans takes nothing returns nothing
-    set gg_trg_Fist_of_the_Titans=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Fist_of_the_Titans, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Fist_of_the_Titans, Condition(function Trig_Fist_of_the_Titans_Conditions))
-    call TriggerAddAction(gg_trg_Fist_of_the_Titans, function Trig_Fist_of_the_Titans_Actions)
-    call TriggerAddCondition(gg_trg_Fist_of_the_Titans, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Natures Blessing
-//===========================================================================
-function Trig_Natures_Blessing_Func008C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02L') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02J') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00D') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Natures_Blessing_Conditions takes nothing returns boolean
-    if ( not Trig_Natures_Blessing_Func008C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Natures_Blessing_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I02L'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00D'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I02J'))
-    call UnitAddItemByIdSwapped('I02M', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Natures_Blessing takes nothing returns nothing
-    set gg_trg_Natures_Blessing=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Natures_Blessing, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Natures_Blessing, Condition(function Trig_Natures_Blessing_Conditions))
-    call TriggerAddAction(gg_trg_Natures_Blessing, function Trig_Natures_Blessing_Actions)
-    call TriggerAddCondition(gg_trg_Natures_Blessing, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Ice Claws
-//===========================================================================
-function Trig_Ice_Claws_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00K') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I003') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'ratf') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I03C') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Ice_Claws_Conditions takes nothing returns boolean
-    if ( not Trig_Ice_Claws_Func009C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Ice_Claws_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00K'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I003'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'ratf'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I03C'))
-    call UnitAddItemByIdSwapped('I00W', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Ice_Claws takes nothing returns nothing
-    set gg_trg_Ice_Claws=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ice_Claws, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ice_Claws, Condition(function Trig_Ice_Claws_Conditions))
-    call TriggerAddAction(gg_trg_Ice_Claws, function Trig_Ice_Claws_Actions)
-    call TriggerAddCondition(gg_trg_Ice_Claws, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Holy Maiden
-//===========================================================================
-function Trig_Holy_Maiden_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00L') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'rde3') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'rlif') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'prvt') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Holy_Maiden_Conditions takes nothing returns boolean
-    if ( not Trig_Holy_Maiden_Func009C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Holy_Maiden_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00L'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'rde3'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'rlif'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'prvt'))
-    call UnitAddItemByIdSwapped('I00V', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Holy_Maiden takes nothing returns nothing
-    set gg_trg_Holy_Maiden=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Holy_Maiden, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Holy_Maiden, Condition(function Trig_Holy_Maiden_Conditions))
-    call TriggerAddAction(gg_trg_Holy_Maiden, function Trig_Holy_Maiden_Actions)
-    call TriggerAddCondition(gg_trg_Holy_Maiden, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: LightSpeed Shoes
-//===========================================================================
-function Trig_LightSpeed_Shoes_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00M') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'belv') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00E') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'tmmt') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_LightSpeed_Shoes_Conditions takes nothing returns boolean
-    if ( not Trig_LightSpeed_Shoes_Func009C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_LightSpeed_Shoes_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00M'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'belv'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00E'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'tmmt'))
-    call UnitAddItemByIdSwapped('I00U', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_LightSpeed_Shoes takes nothing returns nothing
-    set gg_trg_LightSpeed_Shoes=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_LightSpeed_Shoes, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_LightSpeed_Shoes, Condition(function Trig_LightSpeed_Shoes_Conditions))
-    call TriggerAddAction(gg_trg_LightSpeed_Shoes, function Trig_LightSpeed_Shoes_Actions)
-    call TriggerAddCondition(gg_trg_LightSpeed_Shoes, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Night Terror
-//===========================================================================
-function Trig_Night_Terror_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00Q') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'brac') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'rde3') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00D') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Night_Terror_Conditions takes nothing returns boolean
-    if ( not Trig_Night_Terror_Func009C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Night_Terror_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00Q'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'brac'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'rde3'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00D'))
-    call UnitAddItemByIdSwapped('I00T', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Night_Terror takes nothing returns nothing
-    set gg_trg_Night_Terror=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Night_Terror, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Night_Terror, Condition(function Trig_Night_Terror_Conditions))
-    call TriggerAddAction(gg_trg_Night_Terror, function Trig_Night_Terror_Actions)
-    call TriggerAddCondition(gg_trg_Night_Terror, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Ninja Cloak
-//===========================================================================
-function Trig_Ninja_Cloak_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00P') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'pinv') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'clsd') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'cnob') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Ninja_Cloak_Conditions takes nothing returns boolean
-    if ( not Trig_Ninja_Cloak_Func009C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Ninja_Cloak_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00P'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'pinv'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'clsd'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'cnob'))
-    call UnitAddItemByIdSwapped('I00R', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Ninja_Cloak takes nothing returns nothing
-    set gg_trg_Ninja_Cloak=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ninja_Cloak, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ninja_Cloak, Condition(function Trig_Ninja_Cloak_Conditions))
-    call TriggerAddAction(gg_trg_Ninja_Cloak, function Trig_Ninja_Cloak_Actions)
-    call TriggerAddCondition(gg_trg_Ninja_Cloak, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Ring of Superiority
-//===========================================================================
-function Trig_Ring_of_Superiority_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00O') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'sbch') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'ward') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00C') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Ring_of_Superiority_Conditions takes nothing returns boolean
-    if ( not Trig_Ring_of_Superiority_Func009C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Ring_of_Superiority_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00O'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'sbch'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'ward'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00C'))
-    call UnitAddItemByIdSwapped('I00A', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Ring_of_Superiority takes nothing returns nothing
-    set gg_trg_Ring_of_Superiority=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Ring_of_Superiority, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Ring_of_Superiority, Condition(function Trig_Ring_of_Superiority_Conditions))
-    call TriggerAddAction(gg_trg_Ring_of_Superiority, function Trig_Ring_of_Superiority_Actions)
-    call TriggerAddCondition(gg_trg_Ring_of_Superiority, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Scepter of the Archmage
-//===========================================================================
-function Trig_Scepter_of_the_Archmage_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00N') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'rwiz') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'ciri') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'crys') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Scepter_of_the_Archmage_Conditions takes nothing returns boolean
-    if ( not Trig_Scepter_of_the_Archmage_Func009C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Scepter_of_the_Archmage_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00N'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'rwiz'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'ciri'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'crys'))
-    call UnitAddItemByIdSwapped('I00Y', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Scepter_of_the_Archmage takes nothing returns nothing
-    set gg_trg_Scepter_of_the_Archmage=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Scepter_of_the_Archmage, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Scepter_of_the_Archmage, Condition(function Trig_Scepter_of_the_Archmage_Conditions))
-    call TriggerAddAction(gg_trg_Scepter_of_the_Archmage, function Trig_Scepter_of_the_Archmage_Actions)
-    call TriggerAddCondition(gg_trg_Scepter_of_the_Archmage, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Staff of Sanctuary
-//===========================================================================
-function Trig_Staff_of_Sanctuary_Func009C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00S') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I00F') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'brac') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02J') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Staff_of_Sanctuary_Conditions takes nothing returns boolean
-    if ( not Trig_Staff_of_Sanctuary_Func009C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Staff_of_Sanctuary_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00S'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I00F'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'brac'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I02J'))
-    call UnitAddItemByIdSwapped('I010', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Staff_of_Sanctuary takes nothing returns nothing
-    set gg_trg_Staff_of_Sanctuary=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Staff_of_Sanctuary, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Staff_of_Sanctuary, Condition(function Trig_Staff_of_Sanctuary_Conditions))
-    call TriggerAddAction(gg_trg_Staff_of_Sanctuary, function Trig_Staff_of_Sanctuary_Actions)
-    call TriggerAddCondition(gg_trg_Staff_of_Sanctuary, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Demogorgons Scepter
-//===========================================================================
-function Trig_Demogorgons_Scepter_Func008C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I01I') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'bgst') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'desc') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Demogorgons_Scepter_Conditions takes nothing returns boolean
-    if ( not Trig_Demogorgons_Scepter_Func008C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Demogorgons_Scepter_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I01I'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'bgst'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'desc'))
-    call UnitAddItemByIdSwapped('I01H', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Demogorgons_Scepter takes nothing returns nothing
-    set gg_trg_Demogorgons_Scepter=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Demogorgons_Scepter, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Demogorgons_Scepter, Condition(function Trig_Demogorgons_Scepter_Conditions))
-    call TriggerAddAction(gg_trg_Demogorgons_Scepter, function Trig_Demogorgons_Scepter_Actions)
-    call TriggerAddCondition(gg_trg_Demogorgons_Scepter, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Chaos Cloak
-//===========================================================================
-function Trig_Chaos_Cloak_Func008C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I01S') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'rst1') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'clfm') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Chaos_Cloak_Conditions takes nothing returns boolean
-    if ( not Trig_Chaos_Cloak_Func008C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Chaos_Cloak_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I01S'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'rst1'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'clfm'))
-    call UnitAddItemByIdSwapped('I01R', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Chaos_Cloak takes nothing returns nothing
-    set gg_trg_Chaos_Cloak=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Chaos_Cloak, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Chaos_Cloak, Condition(function Trig_Chaos_Cloak_Conditions))
-    call TriggerAddAction(gg_trg_Chaos_Cloak, function Trig_Chaos_Cloak_Actions)
-    call TriggerAddCondition(gg_trg_Chaos_Cloak, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Amulet of the Wind
-//===========================================================================
-function Trig_Amulet_of_the_Wind_Func007C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'cnob') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I04B') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Amulet_of_the_Wind_Conditions takes nothing returns boolean
-    if ( not Trig_Amulet_of_the_Wind_Func007C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Amulet_of_the_Wind_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'cnob'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I04B'))
-    call UnitAddItemByIdSwapped('I04A', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Amulet_of_the_Wind takes nothing returns nothing
-    set gg_trg_Amulet_of_the_Wind=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Amulet_of_the_Wind, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Amulet_of_the_Wind, Condition(function Trig_Amulet_of_the_Wind_Conditions))
-    call TriggerAddAction(gg_trg_Amulet_of_the_Wind, function Trig_Amulet_of_the_Wind_Actions)
-    call TriggerAddCondition(gg_trg_Amulet_of_the_Wind, Condition(function PBI_Allowed))
-endfunction
-
-//===========================================================================
-// Trigger: Forked Fury
-//===========================================================================
-function Trig_Forked_Fury_Func008C takes nothing returns boolean
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I02U') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'I03C') == true ) ) then
-        return false
-    endif
-    if ( not ( UnitHasItemOfTypeBJ(GetTriggerUnit(), 'ratf') == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Forked_Fury_Conditions takes nothing returns boolean
-    if ( not Trig_Forked_Fury_Func008C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Forked_Fury_Actions takes nothing returns nothing
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'ratf'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I02U'))
-    call RemoveItem(GetItemOfTypeFromUnitBJ(GetTriggerUnit(), 'I03C'))
-    call UnitAddItemByIdSwapped('rat6', GetTriggerUnit())
-    set udg_temp_playergroup=GetForceOfPlayer(GetOwningPlayer(GetTriggerUnit()))
-    call DisplayTextToForce(udg_temp_playergroup, ( "You successfully created: " + GetItemName(GetLastCreatedItem()) ))
-    call DestroyForce(udg_temp_playergroup)
-endfunction
-
-//===========================================================================
-function InitTrig_Forked_Fury takes nothing returns nothing
-    set gg_trg_Forked_Fury=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_Forked_Fury, EVENT_PLAYER_UNIT_PICKUP_ITEM)
-    call TriggerAddCondition(gg_trg_Forked_Fury, Condition(function Trig_Forked_Fury_Conditions))
-    call TriggerAddAction(gg_trg_Forked_Fury, function Trig_Forked_Fury_Actions)
-    call TriggerAddCondition(gg_trg_Forked_Fury, Condition(function PBI_Allowed))
+function InitTrig_Item_Recipes takes nothing returns nothing
+    call ItemRecipe_Add('I012', 'I00Z', 'I001', 'prvt', 'pmna') // miRaculix Amulett
+    call ItemRecipe_Add('I030', 'I02O', 'I001', 'rwiz', 'rlif') // Druids Amulet
+    call ItemRecipe_Add('I02N', 'I02X', 'I001', 'rwiz', 0)      // Amulet of Clarity
+    call ItemRecipe_Add('I03Y', 'I03Z', 'I001', 'mcou', 0)      // Amulet of Vigor
+    call ItemRecipe_Add('I031', 'I02W', 'I001', 'I00F', 0)      // Guardian Shield
+    call ItemRecipe_Add('I00X', 'I00B', 'bgst', 'rlif', 'ckng') // Fist of the Titans
+    call ItemRecipe_Add('I02M', 'I02L', 'I02J', 'I00D', 0)      // Natures Blessing
+    call ItemRecipe_Add('I00W', 'I00K', 'I003', 'ratf', 'I03C') // Ice Claws
+    call ItemRecipe_Add('I00V', 'I00L', 'rde3', 'rlif', 'prvt') // Holy Maiden
+    call ItemRecipe_Add('I00U', 'I00M', 'belv', 'I00E', 'tmmt') // LightSpeed Shoes
+    call ItemRecipe_Add('I00T', 'I00Q', 'brac', 'rde3', 'I00D') // Night Terror
+    call ItemRecipe_Add('I00R', 'I00P', 'pinv', 'clsd', 'cnob') // Ninja Cloak
+    call ItemRecipe_Add('I00A', 'I00O', 'sbch', 'ward', 'I00C') // Ring of Superiority
+    call ItemRecipe_Add('I00Y', 'I00N', 'rwiz', 'ciri', 'crys') // Scepter of the Archmage
+    call ItemRecipe_Add('I010', 'I00S', 'I00F', 'brac', 'I02J') // Staff of Sanctuary
+    call ItemRecipe_Add('I01H', 'I01I', 'bgst', 'desc', 0)      // Demogorgons Scepter
+    call ItemRecipe_Add('I01R', 'I01S', 'rst1', 'clfm', 0)      // Chaos Cloak
+    call ItemRecipe_Add('I04A', 'cnob', 'I04B', 0, 0)           // Amulet of the Wind
+    call ItemRecipe_Add('rat6', 'I02U', 'I03C', 'ratf', 0)      // Forked Fury
+    set gg_trg_Item_Recipes=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(gg_trg_Item_Recipes, EVENT_PLAYER_UNIT_PICKUP_ITEM)
+    call TriggerAddCondition(gg_trg_Item_Recipes, Condition(function PBI_Allowed))
+    call TriggerAddAction(gg_trg_Item_Recipes, function Trig_Item_Recipes_Actions)
 endfunction
 
 //===========================================================================
@@ -51001,25 +50222,7 @@ function InitCustomTriggers takes nothing returns nothing
     call InitTrig_Tower_of_Terror_Limit_1()
     call InitTrig_Arcane_Tower_limit_2()
     call InitTrig_Tree_Tower_Limit_2()
-    call InitTrig_miRaculix_Amulett()
-    call InitTrig_Druids_Amulet()
-    call InitTrig_Amulet_of_Clarity()
-    call InitTrig_Amulet_of_Vigor()
-    call InitTrig_Guardian_Shield()
-    call InitTrig_Fist_of_the_Titans()
-    call InitTrig_Natures_Blessing()
-    call InitTrig_Ice_Claws()
-    call InitTrig_Holy_Maiden()
-    call InitTrig_LightSpeed_Shoes()
-    call InitTrig_Night_Terror()
-    call InitTrig_Ninja_Cloak()
-    call InitTrig_Ring_of_Superiority()
-    call InitTrig_Scepter_of_the_Archmage()
-    call InitTrig_Staff_of_Sanctuary()
-    call InitTrig_Demogorgons_Scepter()
-    call InitTrig_Chaos_Cloak()
-    call InitTrig_Amulet_of_the_Wind()
-    call InitTrig_Forked_Fury()
+    call InitTrig_Item_Recipes()
     call InitTrig_Spawn_Unit_Is_Recycled()
     call InitTrig_set_spawn_variables()
     call InitTrig_set_spawn_rates()

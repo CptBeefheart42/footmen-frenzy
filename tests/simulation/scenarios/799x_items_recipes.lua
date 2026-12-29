@@ -71,6 +71,23 @@ T.check("all 19 item recipes combine ingredients into the exact result item", fu
     clearInv(paladin)
 end)
 
+T.check("partial recipe ingredients do not combine and unrelated items are preserved", function()
+    -- Hold 2 of 3 ingredients for Amulet of Clarity (I02X, I001, rwiz -> I02N) plus an unrelated item (ches).
+    clearInv(paladin)
+    give(paladin, "I02X")
+    give(paladin, "I001")
+    give(paladin, "ches")
+    T.eq(countItem(paladin, "I02N"), 0, "partial recipe does not produce result")
+    T.eq(countItem(paladin, "I02X"), 1, "partial ingredient 1 kept")
+    T.eq(countItem(paladin, "I001"), 1, "partial ingredient 2 kept")
+    T.eq(countItem(paladin, "ches"), 1, "unrelated item kept before craft")
+    -- Adding the final ingredient completes the craft while keeping the unrelated item.
+    give(paladin, "rwiz")
+    T.eq(countItem(paladin, "I02N"), 1, "completing recipe produces I02N")
+    T.eq(countItem(paladin, "ches"), 1, "unrelated item preserved after craft")
+    clearInv(paladin)
+end)
+
 T.check("ITEM_limits enforces max-1 and max-2 item caps", function()
     local max1 = { "rat9", "stwa", "mcou", "I02J", "rwiz", "ofro", "I042", "ratf", "ckng",
                    "I03C", "belv", "tmmt", "rde3", "bgst", "cnob", "ciri", "rlif", "nspi" }
@@ -95,15 +112,47 @@ end)
 
 T.check("ITEM_limits drops banned items on restricted heroes while allowing Paladin", function()
     local bans = {
-        { hero = "E007", item = "desc", label = "Escape Dagger banned on Edge" },
-        { hero = "E007", item = "I01H", label = "Demogorgon's Scepter banned on Edge" },
+        -- Escape Dagger (desc)
+        { hero = "H01I", item = "desc", label = "desc banned on H01I" },
+        { hero = "E005", item = "desc", label = "desc banned on E005" },
+        { hero = "E007", item = "desc", label = "desc banned on Edge (E007)" },
+        { hero = "H02G", item = "desc", label = "desc banned on H02G" },
+        { hero = "E00U", item = "desc", label = "desc banned on E00U" },
+        { hero = "N01L", item = "desc", label = "desc banned on N01L" },
+        { hero = "E00Z", item = "desc", label = "desc banned on E00Z" },
+        -- Demogorgon's Scepter (I01H)
+        { hero = "H01I", item = "I01H", label = "I01H banned on H01I" },
+        { hero = "E005", item = "I01H", label = "I01H banned on E005" },
+        { hero = "E007", item = "I01H", label = "I01H banned on Edge (E007)" },
+        { hero = "H02G", item = "I01H", label = "I01H banned on H02G" },
+        { hero = "E00U", item = "I01H", label = "I01H banned on E00U" },
+        { hero = "N01L", item = "I01H", label = "I01H banned on N01L" },
+        { hero = "E00Z", item = "I01H", label = "I01H banned on E00Z" },
+        -- Critical Katana (rat9), Tusk of Pitlord (stwa), Necklace (nspi)
         { hero = "O003", item = "rat9", label = "Critical Katana banned on Blademaster" },
         { hero = "O003", item = "stwa", label = "Tusk banned on Blademaster" },
+        { hero = "O00X", item = "stwa", label = "Tusk banned on Shere-Khan" },
         { hero = "O003", item = "nspi", label = "Necklace banned on Blademaster" },
-        { hero = "E00F", item = "evtl", label = "Talisman of Evasion banned on Demon Hunter" },
-        { hero = "H02D", item = "modt", label = "Mask of Death banned on Ranger" },
-        { hero = "H00A", item = "tret", label = "Tome of Retraining banned on Mountain King" },
-        { hero = "O00X", item = "I04A", label = "Amulet of the Wind banned on Shere-Khan" },
+        -- Talisman of Evasion (evtl)
+        { hero = "O00X", item = "evtl", label = "evtl banned on O00X" },
+        { hero = "O003", item = "evtl", label = "evtl banned on O003" },
+        { hero = "E00F", item = "evtl", label = "evtl banned on Demon Hunter (E00F)" },
+        { hero = "N00C", item = "evtl", label = "evtl banned on N00C" },
+        { hero = "N00I", item = "evtl", label = "evtl banned on N00I" },
+        -- Amulet of the Wind (I04A)
+        { hero = "O00X", item = "I04A", label = "I04A banned on Shere-Khan (O00X)" },
+        { hero = "O003", item = "I04A", label = "I04A banned on O003" },
+        { hero = "E00A", item = "I04A", label = "I04A banned on E00A" },
+        { hero = "E00U", item = "I04A", label = "I04A banned on E00U" },
+        { hero = "E00O", item = "I04A", label = "I04A banned on E00O" },
+        { hero = "H036", item = "I04A", label = "I04A banned on H036" },
+        -- Tome of Retraining (tret)
+        { hero = "H02I", item = "tret", label = "tret banned on H02I" },
+        { hero = "N00Z", item = "tret", label = "tret banned on N00Z" },
+        { hero = "H01H", item = "tret", label = "tret banned on H01H" },
+        { hero = "H00A", item = "tret", label = "tret banned on Mountain King (H00A)" },
+        -- Mask of Death (modt)
+        { hero = "H02D", item = "modt", label = "Mask of Death banned on Ranger (H02D)" },
     }
     for _, b in ipairs(bans) do
         local h = T.unit(1, b.hero)
@@ -112,12 +161,12 @@ T.check("ITEM_limits drops banned items on restricted heroes while allowing Pala
         T.eq(countItem(h, b.item), 0, b.label)
         RemoveUnit(h)
     end
-    -- Control: Paladin keeps Escape Dagger and Demogorgon's Scepter.
-    clearInv(paladin)
-    give(paladin, "desc")
-    T.eq(countItem(paladin, "desc"), 1, "Paladin keeps Escape Dagger")
-    give(paladin, "I01H")
-    T.eq(countItem(paladin, "I01H"), 1, "Paladin keeps Demogorgon's Scepter")
+    -- Control: Paladin keeps Escape Dagger, Demogorgon's Scepter, Talisman of Evasion, Amulet of the Wind, Mask of Death.
+    for _, code in ipairs({ "desc", "I01H", "evtl", "I04A", "modt" }) do
+        clearInv(paladin)
+        give(paladin, code)
+        T.eq(countItem(paladin, code), 1, "Paladin keeps " .. code)
+    end
     clearInv(paladin)
 end)
 
