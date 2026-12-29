@@ -118,8 +118,9 @@ object.
 `verify-map` rejects any `E2xx` ability.
 
 Dialogs pause a single-player game, so the runner answers them with real clicks (`WAIT <n> click <x> <y>`): the
-host's game-type dialog when the client is Player 0 ("Pub Game Default") and the autopool dialog after `-pool` (the
-first ally); the addon asks for the click from inside the event that opens the dialog.
+host's game-type dialog when the client is Player 0 ("Pub Game Default"), 799X's pooling vote in a bot-hosted game
+(asked of every player, whichever slot the client sits in) and the autopool dialog after `-pool` (the first ally); the
+addon asks for the click from inside the event that opens the dialog.
 
 ## The ladder check (`ladder_check.py`)
 

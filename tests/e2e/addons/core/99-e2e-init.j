@@ -12,6 +12,11 @@ function FF_E2E_Start takes nothing returns nothing
     call FF_E2E_Scenario()
 endfunction
 
+// Whether the client sits in one of the 12 player slots (an observer gets no dialog).
+function FF_E2E_ClientPlays takes nothing returns boolean
+    return GetPlayerId(GetLocalPlayer()) < 12 and GetPlayerController(GetLocalPlayer()) == MAP_CONTROL_USER
+endfunction
+
 // Runs from main() after the map's own init. A map whose initialization trigger runs inside InitCustomTriggers
 // (799X) has recorded the players' names (udg_orig_player_name) by then; the names set here replace those records.
 function FF_E2E_Init takes nothing returns nothing
@@ -51,17 +56,15 @@ function FF_E2E_Init takes nothing returns nothing
         set i = i + 1
     endloop
     call TriggerAddAction(FF_E2E_chatTrig, function FF_E2E_OnChat)
-    // the client as the host: the map's game-type dialog (shown at 1s) pauses the game until it is answered. A
-    // hosting bot gets no game-type dialog; the vote the map holds instead (FF_E2E_MapVoteClick) is answered with its
-    // first button, in every scenario: a dialog click is no activity for the AFK rule.
-    if GetLocalPlayer() == Player(0) and GetPlayerController(Player(0)) == MAP_CONTROL_USER then
-        if FF_HostBotInGame() then
-            if FF_E2E_MapVoteClick() != "" then
-                call FF_E2E_PhaseFile("WAIT 0 click " + FF_E2E_MapVoteClick())
-            endif
-        elseif FF_E2E_HostClick() != "" then
-            call FF_E2E_PhaseFile("WAIT 0 click " + FF_E2E_HostClick())
+    // A hosting bot gets no game-type dialog: the map asks every player in the game its vote instead, wherever the client
+    // sits (FF_E2E_MapVoteClick), answered with its first button in every scenario: a dialog click is no activity for
+    // the AFK rule. Without a bot the client in slot 1 is the host and answers the game-type dialog (shown at 1s).
+    if FF_HostBotInGame() then
+        if FF_E2E_ClientPlays() and FF_E2E_MapVoteClick() != "" then
+            call FF_E2E_PhaseFile("WAIT 0 click " + FF_E2E_MapVoteClick())
         endif
+    elseif GetLocalPlayer() == Player(0) and FF_E2E_ClientPlays() and FF_E2E_HostClick() != "" then
+        call FF_E2E_PhaseFile("WAIT 0 click " + FF_E2E_HostClick())
     endif
     // after the addons' own boot (FF_Init: 0.10s) and the map's init
     call FF_E2E_After(3.0, function FF_E2E_Start)
