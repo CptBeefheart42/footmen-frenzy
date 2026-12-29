@@ -46426,271 +46426,38 @@ endfunction
 //===========================================================================
 // Trigger: check if team active
 //===========================================================================
-function Trig_check_if_team_active_Func002Func006Func002C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[1] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[1] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func002Func006Func003C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[2] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[2] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func002Func006Func004C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[3] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[3] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func002Func006C takes nothing returns boolean
-    if ( not ( udg_force_defeat[1] == false ) ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func002Func006Func002C() ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func002Func006Func003C() ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func002Func006Func004C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_check_if_team_active_Func002C takes nothing returns boolean
-    if ( not Trig_check_if_team_active_Func002Func006C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_check_if_team_active_Func003Func006Func002C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[4] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[4] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func003Func006Func003C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[5] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[5] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func003Func006Func004C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[6] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[6] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func003Func006C takes nothing returns boolean
-    if ( not ( udg_force_defeat[2] == false ) ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func003Func006Func002C() ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func003Func006Func003C() ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func003Func006Func004C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_check_if_team_active_Func003C takes nothing returns boolean
-    if ( not Trig_check_if_team_active_Func003Func006C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_check_if_team_active_Func004Func006Func002C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[7] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[7] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func004Func006Func003C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[8] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[8] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func004Func006Func004C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[9] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[9] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func004Func006C takes nothing returns boolean
-    if ( not ( udg_force_defeat[3] == false ) ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func004Func006Func002C() ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func004Func006Func003C() ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func004Func006Func004C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_check_if_team_active_Func004C takes nothing returns boolean
-    if ( not Trig_check_if_team_active_Func004Func006C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_check_if_team_active_Func005Func006Func002C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[10] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[10] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func005Func006Func003C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[11] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[11] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func005Func006Func004C takes nothing returns boolean
-    if ( ( udg_leave_or_votekick[12] == true ) ) then
-        return true
-    endif
-    if ( ( udg_player_active[12] == false ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_check_if_team_active_Func005Func006C takes nothing returns boolean
-    if ( not ( udg_force_defeat[4] == false ) ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func005Func006Func002C() ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func005Func006Func003C() ) then
-        return false
-    endif
-    if ( not Trig_check_if_team_active_Func005Func006Func004C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_check_if_team_active_Func005C takes nothing returns boolean
-    if ( not Trig_check_if_team_active_Func005Func006C() ) then
-        return false
-    endif
-    return true
-endfunction
-
 function Trig_check_if_team_active_Actions takes nothing returns nothing
-    if ( Trig_check_if_team_active_Func002C() ) then
-        set udg_force_defeat[1]=true
-        set udg_X=1
-        loop
-            exitwhen udg_X > 3
-            set udg_player_active[udg_X]=false
-            set udg_X=udg_X + 1
-        endloop
-        call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
-        call DisplayTextToForce(udg_all_players, "TRIGSTR_2021")
-    else
-        call DoNothing()
-    endif
-    if ( Trig_check_if_team_active_Func003C() ) then
-        set udg_force_defeat[2]=true
-        set udg_X=4
-        loop
-            exitwhen udg_X > 6
-            set udg_player_active[udg_X]=false
-            set udg_X=udg_X + 1
-        endloop
-        call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
-        call DisplayTextToForce(udg_all_players, "TRIGSTR_2022")
-    else
-        call DoNothing()
-    endif
-    if ( Trig_check_if_team_active_Func004C() ) then
-        set udg_force_defeat[3]=true
-        set udg_X=7
-        loop
-            exitwhen udg_X > 9
-            set udg_player_active[udg_X]=false
-            set udg_X=udg_X + 1
-        endloop
-        call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
-        call DisplayTextToForce(udg_all_players, "TRIGSTR_2023")
-    else
-        call DoNothing()
-    endif
-    if ( Trig_check_if_team_active_Func005C() ) then
-        set udg_force_defeat[4]=true
-        set udg_X=10
-        loop
-            exitwhen udg_X > 12
-            set udg_player_active[udg_X]=false
-            set udg_X=udg_X + 1
-        endloop
-        call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
-        call DisplayTextToForce(udg_all_players, "TRIGSTR_2024")
-    else
-        call DoNothing()
-    endif
+    local integer t= 1
+    local integer base
+    local integer s
+    local boolean allGone
+    loop
+        exitwhen t > 4
+        if not udg_force_defeat[t] then
+            set base=(t - 1) * 3
+            set allGone=true
+            set s=base + 1
+            loop
+                exitwhen s > base + 3
+                if not udg_leave_or_votekick[s] and udg_player_active[s] then
+                    set allGone=false
+                endif
+                set s=s + 1
+            endloop
+            if allGone then
+                set udg_force_defeat[t]=true
+                set s=base + 1
+                loop
+                    exitwhen s > base + 3
+                    set udg_player_active[s]=false
+                    set s=s + 1
+                endloop
+                call EnableTrigger(gg_trg_Kill_units_of_inactive_player)
+                call DisplayTextToForce(udg_all_players, "|cffff0000Force " + I2S(t) + " has been destroyed!|r")
+            endif
+        endif
+        set t=t + 1
+    endloop
 endfunction
 
 //===========================================================================
@@ -47403,580 +47170,99 @@ endfunction
 //
 // CHECK for desync!
 //===========================================================================
-function Trig_END_Func001Func002Func036A takes nothing returns nothing
-    call DisplayTextToForce(GetForceOfPlayer(GetEnumPlayer()), "TRIGSTR_10420")
+function END_TeamAllInactive takes integer team returns boolean
+    local integer base= (team - 1) * 3
+    return not udg_player_active[base + 1] and not udg_player_active[base + 2] and not udg_player_active[base + 3]
+endfunction
+
+function END_ShowVictory takes nothing returns nothing
+    call DisplayTextToPlayer(GetEnumPlayer(), 0.0, 0.0, "|cff32cd32VICTORY!|r")
     call CustomVictoryBJ(GetEnumPlayer(), true, true)
 endfunction
 
-function Trig_END_Func001Func002Func037A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10421")
+function END_ShowDefeat takes nothing returns nothing
+    call CustomDefeatBJ(GetEnumPlayer(), "You lost!")
 endfunction
 
-function Trig_END_Func001Func002Func038A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10422")
+function END_ShowObserverEnd takes nothing returns nothing
+    call CustomDefeatBJ(GetEnumPlayer(), "Thank you for spectating!")
 endfunction
 
-function Trig_END_Func001Func002Func039A takes nothing returns nothing
-    call DisplayTextToForce(GetForceOfPlayer(GetEnumPlayer()), "TRIGSTR_10424")
-    call CustomVictoryBJ(GetEnumPlayer(), true, true)
-endfunction
-
-function Trig_END_Func001Func002Func040A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_4965")
-endfunction
-
-function Trig_END_Func001Func002C takes nothing returns boolean
-    if ( not ( udg_player_active[4] == false ) ) then
-        return false
+function END_DeclareWinner takes integer winA, integer winB, string winLabel, boolean playSound returns nothing
+    local integer i= 1
+    local integer tm
+    loop
+        exitwhen i > 12
+        set tm=((i - 1) / 3) + 1
+        if tm == winA or tm == winB then
+            call SetPlayerStateBJ(ConvertedPlayer(i), PLAYER_STATE_GAME_RESULT, 0)
+        endif
+        set i=i + 1
+    endloop
+    call DisplayTextToForce(udg_all_players, GetPlayerName(GetOwningPlayer(GetKillingUnitBJ())) + " has made the final strike, " + winLabel + " wins!")
+    call DisplayTextToForce(udg_all_players, "Game ends in 30 seconds.")
+    if playSound then
+        call PlaySoundBJ(gg_snd_HumanX1)
     endif
-    if ( not ( udg_player_active[5] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[6] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[7] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[8] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[9] == false ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_END_Func001Func004Func036A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10426")
-endfunction
-
-function Trig_END_Func001Func004Func037A takes nothing returns nothing
-    call DisplayTextToForce(GetForceOfPlayer(GetEnumPlayer()), "TRIGSTR_10427")
-    call CustomVictoryBJ(GetEnumPlayer(), true, true)
-endfunction
-
-function Trig_END_Func001Func004Func038A takes nothing returns nothing
-    call DisplayTextToForce(GetForceOfPlayer(GetEnumPlayer()), "TRIGSTR_10430")
-    call CustomVictoryBJ(GetEnumPlayer(), true, true)
-endfunction
-
-function Trig_END_Func001Func004Func039A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10429")
-endfunction
-
-function Trig_END_Func001Func004Func040A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_4967")
-endfunction
-
-function Trig_END_Func001Func004C takes nothing returns boolean
-    if ( not ( udg_player_active[1] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[2] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[3] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[10] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[11] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[12] == false ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_END_Func001Func007Func039A takes nothing returns nothing
-    call DisplayTextToForce(GetForceOfPlayer(GetEnumPlayer()), "TRIGSTR_9939")
-    call CustomVictoryBJ(GetEnumPlayer(), true, true)
-endfunction
-
-function Trig_END_Func001Func007Func040A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10301")
-endfunction
-
-function Trig_END_Func001Func007Func041A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10338")
-endfunction
-
-function Trig_END_Func001Func007Func042A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10339")
-endfunction
-
-function Trig_END_Func001Func007Func043A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_4902")
-endfunction
-
-function Trig_END_Func001Func007C takes nothing returns boolean
-    if ( not ( udg_player_active[4] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[5] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[6] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[7] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[8] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[9] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[10] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[11] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[12] == false ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_END_Func001Func009Func039A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10359")
-endfunction
-
-function Trig_END_Func001Func009Func040A takes nothing returns nothing
-    call DisplayTextToForce(GetForceOfPlayer(GetEnumPlayer()), "TRIGSTR_10361")
-    call CustomVictoryBJ(GetEnumPlayer(), true, true)
-endfunction
-
-function Trig_END_Func001Func009Func041A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10362")
-endfunction
-
-function Trig_END_Func001Func009Func042A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10365")
-endfunction
-
-function Trig_END_Func001Func009Func043A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_4904")
-endfunction
-
-function Trig_END_Func001Func009C takes nothing returns boolean
-    if ( not ( udg_player_active[1] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[2] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[3] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[7] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[8] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[9] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[10] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[11] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[12] == false ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_END_Func001Func011Func039A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10367")
-endfunction
-
-function Trig_END_Func001Func011Func041A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10370")
-endfunction
-
-function Trig_END_Func001Func011Func042A takes nothing returns nothing
-    call DisplayTextToForce(GetForceOfPlayer(GetEnumPlayer()), "TRIGSTR_10412")
-    call CustomVictoryBJ(GetEnumPlayer(), true, true)
-endfunction
-
-function Trig_END_Func001Func011Func043A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10413")
-endfunction
-
-function Trig_END_Func001Func011Func044A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_4963")
-endfunction
-
-function Trig_END_Func001Func011C takes nothing returns boolean
-    if ( not ( udg_player_active[1] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[2] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[3] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[4] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[5] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[6] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[10] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[11] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[12] == false ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_END_Func001Func013Func039A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10415")
-endfunction
-
-function Trig_END_Func001Func013Func040A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10416")
-endfunction
-
-function Trig_END_Func001Func013Func041A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_10417")
-endfunction
-
-function Trig_END_Func001Func013Func042A takes nothing returns nothing
-    call DisplayTextToForce(GetForceOfPlayer(GetEnumPlayer()), "TRIGSTR_10418")
-    call CustomVictoryBJ(GetEnumPlayer(), true, true)
-endfunction
-
-function Trig_END_Func001Func013Func043A takes nothing returns nothing
-    call CustomDefeatBJ(GetEnumPlayer(), "TRIGSTR_4964")
-endfunction
-
-function Trig_END_Func001Func013C takes nothing returns boolean
-    if ( not ( udg_player_active[1] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[2] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[3] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[4] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[5] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[6] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[7] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[8] == false ) ) then
-        return false
-    endif
-    if ( not ( udg_player_active[9] == false ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_END_Func001C takes nothing returns boolean
-    if ( not ( udg_mode_6v6 == false ) ) then
-        return false
-    endif
-    return true
+    set i=0
+    loop
+        exitwhen i > 11
+        set tm=(i / 3) + 1
+        if tm == winA or tm == winB then
+            call MMD_FlagPlayer(Player(i), MMD_FLAG_WINNER)
+        else
+            call MMD_FlagPlayer(Player(i), MMD_FLAG_LOSER)
+        endif
+        if i < 11 then
+            call TriggerSleepAction(0.25)
+        endif
+        set i=i + 1
+    endloop
+    call TriggerSleepAction(17.25)
+    call s__File_close(s__File_write(s__File_open("wc3mt.txt"), "wc3mt-GameEnd"))
+    set tm=1
+    loop
+        exitwhen tm > 4
+        if tm == winA or tm == winB then
+            call ForForce(udg_team[tm], function END_ShowVictory)
+        else
+            call ForForce(udg_team[tm], function END_ShowDefeat)
+        endif
+        set tm=tm + 1
+    endloop
+    call ForForce(udg_team[5], function END_ShowObserverEnd)
 endfunction
 
 function Trig_END_Actions takes nothing returns nothing
-    if ( Trig_END_Func001C() ) then
-        // TEAM 1 WINS
-        if ( Trig_END_Func001Func007C() ) then
-            set udg_X=1
+    local integer t= 1
+    local integer o
+    local boolean othersDead
+    if not udg_mode_6v6 then
+        loop
+            exitwhen t > 4
+            set othersDead=true
+            set o=1
             loop
-                exitwhen udg_X > 3
-                call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_GAME_RESULT, 0)
-                set udg_X=udg_X + 1
+                exitwhen o > 4
+                if o != t and not END_TeamAllInactive(o) then
+                    set othersDead=false
+                endif
+                set o=o + 1
             endloop
-            call DisplayTextToForce(udg_all_players, ( GetPlayerName(GetOwningPlayer(GetKillingUnitBJ())) + " has made the final strike, Team 1 wins!" ))
-            call DisplayTextToForce(udg_all_players, "TRIGSTR_7565")
-            call PlaySoundBJ(gg_snd_HumanX1)
-            call MMD_FlagPlayer(Player(0) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(1) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(2) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(3) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(4) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(5) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(6) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(7) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(8) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(9) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(10) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(11) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(17.25)
-            call s__File_close(s__File_write(s__File_open("wc3mt.txt"),"wc3mt-GameEnd"))
-            call ForForce(udg_team[1], function Trig_END_Func001Func007Func039A)
-            call ForForce(udg_team[2], function Trig_END_Func001Func007Func040A)
-            call ForForce(udg_team[3], function Trig_END_Func001Func007Func041A)
-            call ForForce(udg_team[4], function Trig_END_Func001Func007Func042A)
-            call ForForce(udg_team[5], function Trig_END_Func001Func007Func043A)
-        else
-        endif
-        // TEAM 2 WINS
-        if ( Trig_END_Func001Func009C() ) then
-            set udg_X=4
-            loop
-                exitwhen udg_X > 6
-                call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_GAME_RESULT, 0)
-                set udg_X=udg_X + 1
-            endloop
-            call DisplayTextToForce(udg_all_players, ( GetPlayerName(GetOwningPlayer(GetKillingUnitBJ())) + " has made the final strike, Team 2 wins!" ))
-            call DisplayTextToForce(udg_all_players, "TRIGSTR_10340")
-            call PlaySoundBJ(gg_snd_HumanX1)
-            call MMD_FlagPlayer(Player(0) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(1) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(2) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(3) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(4) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(5) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(6) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(7) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(8) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(9) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(10) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(11) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(17.25)
-            call s__File_close(s__File_write(s__File_open("wc3mt.txt"),"wc3mt-GameEnd"))
-            call ForForce(udg_team[1], function Trig_END_Func001Func009Func039A)
-            call ForForce(udg_team[2], function Trig_END_Func001Func009Func040A)
-            call ForForce(udg_team[3], function Trig_END_Func001Func009Func041A)
-            call ForForce(udg_team[4], function Trig_END_Func001Func009Func042A)
-            call ForForce(udg_team[5], function Trig_END_Func001Func009Func043A)
-        else
-        endif
-        // TEAM 3 WINS
-        if ( Trig_END_Func001Func011C() ) then
-            set udg_X=7
-            loop
-                exitwhen udg_X > 9
-                call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_GAME_RESULT, 0)
-                set udg_X=udg_X + 1
-            endloop
-            call DisplayTextToForce(udg_all_players, ( GetPlayerName(GetOwningPlayer(GetKillingUnitBJ())) + " has made the final strike, Team 3 wins!" ))
-            call DisplayTextToForce(udg_all_players, "TRIGSTR_10366")
-            call PlaySoundBJ(gg_snd_HumanX1)
-            call MMD_FlagPlayer(Player(0) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(1) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(2) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(3) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(4) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(5) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(6) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(7) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(8) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(9) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(10) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(11) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(17.25)
-            call s__File_close(s__File_write(s__File_open("wc3mt.txt"),"wc3mt-GameEnd"))
-            call ForForce(udg_team[1], function Trig_END_Func001Func011Func039A)
-            call TriggerSleepAction(17.25)
-            call ForForce(udg_team[2], function Trig_END_Func001Func011Func041A)
-            call ForForce(udg_team[3], function Trig_END_Func001Func011Func042A)
-            call ForForce(udg_team[4], function Trig_END_Func001Func011Func043A)
-            call ForForce(udg_team[5], function Trig_END_Func001Func011Func044A)
-        else
-        endif
-        // TEAM 4 WINS
-        if ( Trig_END_Func001Func013C() ) then
-            set udg_X=10
-            loop
-                exitwhen udg_X > 12
-                call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_GAME_RESULT, 0)
-                set udg_X=udg_X + 1
-            endloop
-            call DisplayTextToForce(udg_all_players, ( GetPlayerName(GetOwningPlayer(GetKillingUnitBJ())) + " has made the final strike, Team 4 wins!" ))
-            call DisplayTextToForce(udg_all_players, "TRIGSTR_10414")
-            call PlaySoundBJ(gg_snd_HumanX1)
-            call MMD_FlagPlayer(Player(0) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(1) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(2) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(3) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(4) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(5) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(6) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(7) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(8) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(9) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(10) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(11) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(17.25)
-            call s__File_close(s__File_write(s__File_open("wc3mt.txt"),"wc3mt-GameEnd"))
-            call ForForce(udg_team[1], function Trig_END_Func001Func013Func039A)
-            call ForForce(udg_team[2], function Trig_END_Func001Func013Func040A)
-            call ForForce(udg_team[3], function Trig_END_Func001Func013Func041A)
-            call ForForce(udg_team[4], function Trig_END_Func001Func013Func042A)
-            call ForForce(udg_team[5], function Trig_END_Func001Func013Func043A)
-        else
-        endif
+            if othersDead then
+                call END_DeclareWinner(t, 0, "Team " + I2S(t), true)
+                return
+            endif
+            set t=t + 1
+        endloop
     else
-        // TEAM WEST WINS
-        if ( Trig_END_Func001Func002C() ) then
-            set udg_X=1
-            loop
-                exitwhen udg_X > 3
-                call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_GAME_RESULT, 0)
-                set udg_X=udg_X + 1
-            endloop
-            set udg_X=10
-            loop
-                exitwhen udg_X > 12
-                call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_GAME_RESULT, 0)
-                set udg_X=udg_X + 1
-            endloop
-            call DisplayTextToForce(udg_all_players, ( GetPlayerName(GetOwningPlayer(GetKillingUnitBJ())) + " has made the final strike, West Team wins!" ))
-            call DisplayTextToForce(udg_all_players, "TRIGSTR_10419")
-            call MMD_FlagPlayer(Player(0) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(1) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(2) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(3) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(4) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(5) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(6) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(7) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(8) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(9) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(10) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(11) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(17.25)
-            call s__File_close(s__File_write(s__File_open("wc3mt.txt"),"wc3mt-GameEnd"))
-            call ForForce(udg_team[1], function Trig_END_Func001Func002Func036A)
-            call ForForce(udg_team[2], function Trig_END_Func001Func002Func037A)
-            call ForForce(udg_team[3], function Trig_END_Func001Func002Func038A)
-            call ForForce(udg_team[4], function Trig_END_Func001Func002Func039A)
-            call ForForce(udg_team[5], function Trig_END_Func001Func002Func040A)
-        else
+        if END_TeamAllInactive(2) and END_TeamAllInactive(3) then
+            call END_DeclareWinner(1, 4, "West Team", false)
+            return
         endif
-        // TEAM EAST WINS
-        if ( Trig_END_Func001Func004C() ) then
-            set udg_X=7
-            loop
-                exitwhen udg_X > 9
-                call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_GAME_RESULT, 0)
-                set udg_X=udg_X + 1
-            endloop
-            set udg_X=4
-            loop
-                exitwhen udg_X > 6
-                call SetPlayerStateBJ(ConvertedPlayer(udg_X), PLAYER_STATE_GAME_RESULT, 0)
-                set udg_X=udg_X + 1
-            endloop
-            call DisplayTextToForce(udg_all_players, ( GetPlayerName(GetOwningPlayer(GetKillingUnitBJ())) + " has made the final strike, East Team wins!" ))
-            call DisplayTextToForce(udg_all_players, "TRIGSTR_10425")
-            call MMD_FlagPlayer(Player(0) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(1) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(2) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(3) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(4) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(5) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(6) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(7) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(8) , MMD_FLAG_WINNER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(9) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(10) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(0.25)
-            call MMD_FlagPlayer(Player(11) , MMD_FLAG_LOSER)
-            call TriggerSleepAction(17.25)
-            call s__File_close(s__File_write(s__File_open("wc3mt.txt"),"wc3mt-GameEnd"))
-            call ForForce(udg_team[1], function Trig_END_Func001Func004Func036A)
-            call ForForce(udg_team[2], function Trig_END_Func001Func004Func037A)
-            call ForForce(udg_team[3], function Trig_END_Func001Func004Func038A)
-            call ForForce(udg_team[4], function Trig_END_Func001Func004Func039A)
-            call ForForce(udg_team[5], function Trig_END_Func001Func004Func040A)
-        else
+        if END_TeamAllInactive(1) and END_TeamAllInactive(4) then
+            call END_DeclareWinner(2, 3, "East Team", false)
+            return
         endif
     endif
 endfunction
