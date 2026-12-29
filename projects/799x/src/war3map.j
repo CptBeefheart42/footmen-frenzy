@@ -2866,6 +2866,7 @@ integer f__arg_this
     integer array Tavern_AllySlot
     unit Tavern_LastBuyer = null
     boolean Tavern_Started = false
+    boolean array Tavern_TeamWaiting
     timer Tavern_SaleTimer = CreateTimer()
     quest array PickRecord_Quest
     constant integer Tavern_HERO_TAVERN = 'nTDP'
@@ -20213,23 +20214,32 @@ function Tavern_Cell takes integer category returns integer
     return 11
 endfunction
 
+function Tavern_ShowInStock takes integer index, integer team, integer id returns boolean
+    if index > 4 or Tavern_TeamWaiting[team] then
+        return HeroPick_Available(team, id)
+    endif
+    return not HeroPick_TeamHas(team, id)
+endfunction
+
 function Tavern_Restock takes integer index, integer team returns nothing
     local integer i = 1
     local integer id
+    local boolean show
     loop
         exitwhen i > HeroPick_PoolSize[team]
         set id = HeroPick_PoolHero(team, i)
+        set show = Tavern_ShowInStock(index, team, id)
         call RemoveUnitFromStock(Tavern_HeroShop[index], id)
         call RemoveUnitFromStock(Tavern_CarryShop[index], id)
-        if HeroPick_Available(team, id) and HeroPick_IsCarry(id) then
+        if show and HeroPick_IsCarry(id) then
             call AddUnitToStock(Tavern_CarryShop[index], id, 1, 1)
-        elseif HeroPick_Available(team, id) then
+        elseif show then
             call AddUnitToStock(Tavern_HeroShop[index], id, 1, 1)
         endif
         set i = i + 1
     endloop
     call RemoveUnitFromStock(Tavern_CarryShop[index], Tavern_RANDOM_HERO)
-    if FF_IsPublicGame() then
+    if FF_IsPublicGame() and (index > 4 or Tavern_TeamWaiting[team]) then
         call AddUnitToStock(Tavern_CarryShop[index], Tavern_RANDOM_HERO, 1, 1)
     endif
 endfunction
@@ -20414,7 +20424,10 @@ function Tavern_Update takes nothing returns nothing
             call Tavern_UpdatePlayer(pn, Tavern_Wants(pn))
         elseif Tavern_Wants(pn) then
             set waiting[team] = waiting[team] + 1
-            call Tavern_Open(team, team, "Team " + I2S(team))
+            if Tavern_HeroShop[team] == null then
+                set Tavern_TeamWaiting[team] = true
+                call Tavern_Open(team, team, "Team " + I2S(team))
+            endif
             call Tavern_GiveWisp(pn, team)
         else
             call Tavern_TakeWisp(pn)
@@ -20424,8 +20437,9 @@ function Tavern_Update takes nothing returns nothing
     set team = 1
     loop
         exitwhen team > 4 or udg_selected_mode == 2 or FF_CFG_TAVERNS_PER_PLAYER
-        if waiting[team] == 0 then
-            call Tavern_Close(team)
+        if Tavern_HeroShop[team] != null and Tavern_TeamWaiting[team] != (waiting[team] > 0) then
+            set Tavern_TeamWaiting[team] = waiting[team] > 0
+            call Tavern_Restock(team, team)
         endif
         set team = team + 1
     endloop
