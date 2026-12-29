@@ -24910,36 +24910,44 @@ function Trig_colossal_spawn_Func028C takes nothing returns boolean
     return true
 endfunction
 
+function Colossal_SpawnUnit takes integer slot, integer unitType, location pt, real aggroRange returns nothing
+    local integer id = udg_colossal_unit_id[slot]
+    local real scale = I2R(udg_colossal_wave) * udg_colossal_difficulty
+    local real hp = I2R(udg_colossal_unit_hp_base[id]) + I2R(udg_colossal_unit_hp_base[id]) * scale
+    local real dmg = I2R(udg_colossal_unit_dmg_base[id]) + I2R(udg_colossal_unit_dmg_base[id]) * scale
+    local real bounty = I2R(udg_colossal_unit_bounty_base[id]) + I2R(udg_colossal_unit_bounty_base[id]) * scale
+    call CreateNUnitsAtLoc(1, unitType, Player(PLAYER_NEUTRAL_AGGRESSIVE), pt, bj_UNIT_FACING)
+    set udg_spawned_colo = GetLastCreatedUnit()
+    set udg_colossal_unit_hp_actual[id] = hp
+    set udg_colossal_unit_dmg_actual[id] = dmg
+    set udg_colossal_unit_bounty_actual[id] = bounty
+    call BlzSetUnitMaxHP(udg_spawned_colo, R2I(hp))
+    call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_HP, I2R(BlzGetUnitMaxHP(udg_spawned_colo)))
+    call BlzSetUnitMaxMana(udg_spawned_colo, udg_colossal_unit_mp_base[id])
+    call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_MANA, I2R(BlzGetUnitMaxMana(udg_spawned_colo)))
+    call BlzSetUnitBaseDamage(udg_spawned_colo, R2I(dmg), 0)
+    call BlzSetUnitArmor(udg_spawned_colo, udg_colossal_unit_armor[id])
+    call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(bounty))
+    call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, aggroRange)
+    call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[id])
+endfunction
+
 function Trig_colossal_spawn_Actions takes nothing returns nothing
+    local integer bossType
     call DestroyTimerDialogBJ(udg_timer_window_colossal)
     // SPAWN MID
-    // Colossal
     if ( Trig_colossal_spawn_Func005C() ) then
         set udg_temp_point=Location(0, - 50.00)
         set udg_X_colo=2
-        call CreateNUnitsAtLoc(1, 'n04C', Player(PLAYER_NEUTRAL_AGGRESSIVE), udg_temp_point, bj_UNIT_FACING)
+        set bossType='n04C'
     else
         set udg_temp_point=Location(0, - 350.00)
-        call CreateNUnitsAtLoc(1, 'n04E', Player(PLAYER_NEUTRAL_AGGRESSIVE), udg_temp_point, bj_UNIT_FACING)
         set udg_X_colo=1
+        set bossType='n04E'
     endif
-    set udg_spawned_colo=GetLastCreatedUnit()
     call PingMinimapLocForForceEx(udg_all_players, udg_temp_point, 3.00, bj_MINIMAPPINGSTYLE_ATTACK, 100, 0.00, 0.00)
     set udg_colossal_aggro_range=300.00
-    // calculate actual
-    set udg_colossal_unit_hp_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_hp_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_hp_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
-    set udg_colossal_unit_dmg_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_dmg_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_dmg_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
-    set udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_bounty_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_bounty_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
-    // set
-    call BlzSetUnitMaxHP(udg_spawned_colo, R2I(udg_colossal_unit_hp_actual[udg_colossal_unit_id[udg_X_colo]]))
-    call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_HP, I2R(BlzGetUnitMaxHP(udg_spawned_colo)))
-    call BlzSetUnitMaxMana(udg_spawned_colo, udg_colossal_unit_mp_base[udg_colossal_unit_id[udg_X_colo]])
-    call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_MANA, I2R(BlzGetUnitMaxMana(udg_spawned_colo)))
-    call BlzSetUnitBaseDamage(udg_spawned_colo, R2I(udg_colossal_unit_dmg_actual[udg_colossal_unit_id[udg_X_colo]]), 0)
-    call BlzSetUnitArmor(udg_spawned_colo, udg_colossal_unit_armor[udg_colossal_unit_id[udg_X_colo]])
-    call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
-    call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
-    call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[udg_colossal_unit_id[udg_X_colo]])
+    call Colossal_SpawnUnit(udg_X_colo, bossType, udg_temp_point, udg_colossal_aggro_range)
     call RemoveLocation(udg_temp_point)
     // SPAWN BASES
     set udg_colossal_aggro_range=250.00
@@ -24947,7 +24955,7 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
     loop
         exitwhen udg_temp_int > 4
         if ( Trig_colossal_spawn_Func026Func001C() ) then
-            call PingMinimapLocForForceEx(udg_all_players, udg_temp_point, 3.00, bj_MINIMAPPINGSTYLE_ATTACK, 100, 0.00, 0.00)
+            call PingMinimapLocForForceEx(udg_all_players, udg_colossal_point[udg_temp_int], 3.00, bj_MINIMAPPINGSTYLE_ATTACK, 100, 0.00, 0.00)
             set udg_X_colo=3
             loop
                 exitwhen udg_X_colo > 22
@@ -24955,26 +24963,9 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
                     set udg_X=1
                     loop
                         exitwhen udg_X > udg_colossal_number_of_units[udg_X_colo]
-                        call CreateNUnitsAtLoc(1, udg_colossal_unit_type[udg_colossal_unit_id[udg_X_colo]], Player(PLAYER_NEUTRAL_AGGRESSIVE), udg_colossal_point[udg_temp_int], bj_UNIT_FACING)
-                        set udg_spawned_colo=GetLastCreatedUnit()
-                        // calculate actual
-                        set udg_colossal_unit_hp_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_hp_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_hp_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
-                        set udg_colossal_unit_dmg_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_dmg_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_dmg_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
-                        set udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_bounty_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_bounty_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
-                        // set
-                        call BlzSetUnitMaxHP(udg_spawned_colo, R2I(udg_colossal_unit_hp_actual[udg_colossal_unit_id[udg_X_colo]]))
-                        call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_HP, I2R(BlzGetUnitMaxHP(udg_spawned_colo)))
-                        call BlzSetUnitMaxMana(udg_spawned_colo, udg_colossal_unit_mp_base[udg_colossal_unit_id[udg_X_colo]])
-                        call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_MANA, I2R(BlzGetUnitMaxMana(udg_spawned_colo)))
-                        call BlzSetUnitBaseDamage(udg_spawned_colo, R2I(udg_colossal_unit_dmg_actual[udg_colossal_unit_id[udg_X_colo]]), 0)
-                        call BlzSetUnitArmor(udg_spawned_colo, udg_colossal_unit_armor[udg_colossal_unit_id[udg_X_colo]])
-                        call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
-                        call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
-                        call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_LEVEL, udg_colossal_unit_level[udg_colossal_unit_id[udg_X_colo]])
+                        call Colossal_SpawnUnit(udg_X_colo, udg_colossal_unit_type[udg_colossal_unit_id[udg_X_colo]], udg_colossal_point[udg_temp_int], udg_colossal_aggro_range)
                         set udg_X=udg_X + 1
                     endloop
-                else
-                    call DoNothing()
                 endif
                 set udg_X_colo=udg_X_colo + 1
             endloop
@@ -24985,30 +24976,12 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
                     set udg_X=1
                     loop
                         exitwhen udg_X > udg_colossal_number_of_units[udg_X_colo]
-                        call CreateNUnitsAtLoc(1, udg_colossal_unit_type[udg_colossal_unit_id[udg_X_colo]], Player(PLAYER_NEUTRAL_AGGRESSIVE), udg_colossal_point[udg_temp_int], bj_UNIT_FACING)
-                        set udg_spawned_colo=GetLastCreatedUnit()
-                        // calculate actual
-                        set udg_colossal_unit_hp_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_hp_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_hp_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
-                        set udg_colossal_unit_dmg_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_dmg_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_dmg_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
-                        set udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]=( I2R(udg_colossal_unit_bounty_base[udg_colossal_unit_id[udg_X_colo]]) + ( ( I2R(udg_colossal_unit_bounty_base[udg_colossal_unit_id[udg_X_colo]]) * I2R(udg_colossal_wave) ) * udg_colossal_difficulty ) )
-                        // set
-                        call BlzSetUnitMaxHP(udg_spawned_colo, R2I(udg_colossal_unit_hp_actual[udg_colossal_unit_id[udg_X_colo]]))
-                        call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_HP, I2R(BlzGetUnitMaxHP(udg_spawned_colo)))
-                        call BlzSetUnitMaxMana(udg_spawned_colo, udg_colossal_unit_mp_base[udg_colossal_unit_id[udg_X_colo]])
-                        call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_MANA, I2R(BlzGetUnitMaxMana(udg_spawned_colo)))
-                        call BlzSetUnitBaseDamage(udg_spawned_colo, R2I(udg_colossal_unit_dmg_actual[udg_colossal_unit_id[udg_X_colo]]), 0)
-                        call BlzSetUnitArmor(udg_spawned_colo, udg_colossal_unit_armor[udg_colossal_unit_id[udg_X_colo]])
-                        call BlzSetUnitIntegerFieldBJ(udg_spawned_colo, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE, R2I(udg_colossal_unit_bounty_actual[udg_colossal_unit_id[udg_X_colo]]))
-                        call BlzSetUnitRealFieldBJ(udg_spawned_colo, UNIT_RF_ACQUISITION_RANGE, udg_colossal_aggro_range)
+                        call Colossal_SpawnUnit(udg_X_colo, udg_colossal_unit_type[udg_colossal_unit_id[udg_X_colo]], udg_colossal_point[udg_temp_int], udg_colossal_aggro_range)
                         set udg_X=udg_X + 1
                     endloop
-                else
-                    call DoNothing()
                 endif
                 set udg_X_colo=udg_X_colo + 1
             endloop
-        else
-            call DoNothing()
         endif
         set udg_temp_int=udg_temp_int + 1
     endloop
@@ -25018,15 +24991,11 @@ function Trig_colossal_spawn_Actions takes nothing returns nothing
         set udg_colossal_wave_id=( udg_colossal_wave_id + 1 )
         if ( Trig_colossal_spawn_Func028Func005C() ) then
             set udg_colossal_wave_id=1
-        else
-            call DoNothing()
         endif
         call StartTimerBJ(udg_timer_colossal, false, udg_t_colossal_reoccuring)
         call CreateTimerDialogBJ(udg_timer_colossal, FFColo_TimerTitle())
         set udg_timer_window_colossal=GetLastCreatedTimerDialogBJ()
         call TimerDialogDisplayBJ(true, udg_timer_window_colossal)
-    else
-        call DoNothing()
     endif
 endfunction
 

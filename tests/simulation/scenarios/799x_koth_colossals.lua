@@ -140,11 +140,15 @@ local w1Boss = neutralUnits("n04E")[1]
 local w1Hydra = neutralUnits("n04G")[1]
 local w1Demo = neutralUnits("o00Z")[1]
 
-T.check("Colossal wave 1 spawns boss + corner creeps and updates Pub title without ' / 0'", function()
+T.check("Colossal wave 1 spawns boss + corner creeps with scaled stats and updates Pub title", function()
     T.ok(w1Boss ~= nil, "wave 1 boss n04E spawned")
     T.ok(w1Hydra ~= nil, "wave 1 hydra n04G spawned")
     T.ok(w1Demo ~= nil, "wave 1 demolisher o00Z spawned")
     T.eq(math.floor(GetUnitState(w1Boss, UNIT_STATE_MAX_LIFE)), 3180, "wave 1 boss HP scaled to 3180")
+    T.eq(BlzGetUnitIntegerField(w1Boss, UNIT_IF_LEVEL), 10, "wave 1 boss level is 10")
+    T.eq(BlzGetUnitIntegerField(w1Boss, UNIT_IF_GOLD_BOUNTY_AWARDED_BASE), 90, "wave 1 boss bounty scaled to 90")
+    T.eq(math.floor(GetUnitState(w1Hydra, UNIT_STATE_MAX_LIFE)), 1272, "wave 1 hydra HP scaled to 1272")
+    T.eq(BlzGetUnitIntegerField(w1Hydra, UNIT_IF_LEVEL), 10, "wave 1 hydra level is 10")
     T.eq(udg_colossal_wave, 2, "wave advanced to 2")
     T.eq(FFColo_TimerTitle(), "Colossal #2", "endless Pub title shows Colossal #2")
 end)
@@ -177,7 +181,25 @@ T.check("Colossal wave 2 spawns Gron (n04C, 3360 HP) and Ogron (n047)", function
     T.ok(gron ~= nil, "wave 2 Gron n04C spawned")
     T.ok(ogron ~= nil, "wave 2 Ogron n047 spawned")
     T.eq(math.floor(GetUnitState(gron, UNIT_STATE_MAX_LIFE)), 3360, "wave 2 Gron HP scaled to 3360")
+    T.eq(BlzGetUnitIntegerField(ogron, UNIT_IF_LEVEL), 10, "wave 2 Ogron level is 10")
     T.eq(udg_colossal_wave, 3, "wave advanced to 3")
+end)
+
+-- Wave 3 spawns Fire Turtle ('n04F', level 10); Wave 4 spawns Troll ('n048', level 7).
+TimerStart(udg_timer_colossal, 0.1, false, nil)
+T.advance(0.5)
+T.check("Colossal wave 3 spawns Fire Turtle (n04F) with configured level 10", function()
+    local turtle = neutralUnits("n04F")[1]
+    T.ok(turtle ~= nil, "wave 3 Fire Turtle n04F spawned")
+    T.eq(BlzGetUnitIntegerField(turtle, UNIT_IF_LEVEL), 10, "wave 3 Fire Turtle level is 10")
+end)
+
+TimerStart(udg_timer_colossal, 0.1, false, nil)
+T.advance(0.5)
+T.check("Colossal wave 4 spawns Troll (n048) with configured level 7", function()
+    local troll = neutralUnits("n048")[1]
+    T.ok(troll ~= nil, "wave 4 Troll n048 spawned")
+    T.eq(BlzGetUnitIntegerField(troll, UNIT_IF_LEVEL), 7, "wave 4 Troll level is 7")
 end)
 
 -- Fixed max-wave check (Pro / Private 5-wave cap).
