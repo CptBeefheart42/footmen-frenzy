@@ -13,6 +13,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -40,41 +41,63 @@ def maps_of(scenario: Path) -> tuple[str, ...]:
     return MAPS
 
 
-def run(lua_dir: Path, out_dir: Path, lua: str, scenarios: list[Path] | None = None) -> Summary:
-    """Runs scenarios and prints their checks.
+def _default_jobs() -> int:
+    """Worker count from FF_SIM_JOBS or the host's CPU count, at least 1."""
+    raw = os.environ.get('FF_SIM_JOBS', '').strip()
+    if raw.isdigit() and int(raw) > 0:
+        return int(raw)
+    return max(1, os.cpu_count() or 1)
+
+
+def _run_one(lua_dir: Path, out_dir: Path, lua: str, name: str, scenario: Path) -> tuple[list[str], int, int, int, bool]:
+    """Runs one scenario on one map and returns (formatted lines, passed, failed, known_bugs, broken)."""
+    if not (lua_dir / f'{name}.lua').is_file():
+        return ([f'FAIL [{name}] {scenario.stem} :: {lua_dir / name}.lua missing'], 0, 1, 0, True)
+    (out_dir / name / scenario.stem).mkdir(parents=True, exist_ok=True)
+    result = subprocess.run([lua, str(HERE / 'run.lua'), str(REPO / 'data' / 'common.j'), str(lua_dir), name,
+                             str(scenario)], capture_output=True, text=True,
+                            env={**os.environ, 'FF_SIM_OUT': str(out_dir)})
+    lines, passed, failed, known_bugs = [], 0, 0, 0
+    for line in (result.stdout + result.stderr).splitlines():
+        for word in ('PASS', 'FAIL', 'XFAIL'):
+            if line.startswith(word + ' '):
+                line = f'{word} [{name}] {line[len(word) + 1:]}'
+                passed += word == 'PASS'
+                failed += word == 'FAIL'
+                known_bugs += word == 'XFAIL'
+                break
+        lines.append(line)
+    return (lines, passed, failed, known_bugs, result.returncode != 0)
+
+
+def run(lua_dir: Path, out_dir: Path, lua: str, scenarios: list[Path] | None = None, jobs: int | None = None) -> Summary:
+    """Runs scenarios in parallel and prints their checks in deterministic order.
 
     Args:
         lua_dir: The folder with common.lua, Blizzard.lua and one <map>.lua per map.
         out_dir: Where each run's files go (<out_dir>/<map>/<scenario>/).
         lua: The Lua 5.3 interpreter.
         scenarios: The scenarios to run; all of them when None.
+        jobs: Max parallel Lua worker processes; defaults to FF_SIM_JOBS or os.cpu_count().
 
     Returns:
         The counts and the failed scenarios.
     """
     summary = Summary()
-    for scenario in scenarios or sorted((HERE / 'scenarios').glob('*.lua')):
-        for name in maps_of(scenario):
-            if not (lua_dir / f'{name}.lua').is_file():
-                print(f'FAIL [{name}] {scenario.stem} :: {lua_dir / name}.lua missing')
-                summary.failed += 1
-                summary.broken.append(f'{name}/{scenario.stem}')
-                continue
-            (out_dir / name / scenario.stem).mkdir(parents=True, exist_ok=True)
-            result = subprocess.run([lua, str(HERE / 'run.lua'), str(REPO / 'data' / 'common.j'), str(lua_dir), name,
-                                     str(scenario)], capture_output=True, text=True,
-                                    env={**os.environ, 'FF_SIM_OUT': str(out_dir)})
-            for line in (result.stdout + result.stderr).splitlines():
-                for word in ('PASS', 'FAIL', 'XFAIL'):
-                    if line.startswith(word + ' '):
-                        line = f'{word} [{name}] {line[len(word) + 1:]}'
-                        summary.passed += word == 'PASS'
-                        summary.failed += word == 'FAIL'
-                        summary.known_bugs += word == 'XFAIL'
-                        break
-                print(line)
-            if result.returncode != 0:
-                summary.broken.append(f'{name}/{scenario.stem}')
+    tasks = [(name, scenario)
+             for scenario in (scenarios or sorted((HERE / 'scenarios').glob('*.lua')))
+             for name in maps_of(scenario)]
+    workers = max(1, jobs if jobs is not None else _default_jobs())
+    with ThreadPoolExecutor(max_workers=min(workers, max(1, len(tasks)))) as pool:
+        results = list(pool.map(lambda item: _run_one(lua_dir, out_dir, lua, item[0], item[1]), tasks))
+    for (name, scenario), (lines, passed, failed, known_bugs, broken) in zip(tasks, results):
+        for line in lines:
+            print(line)
+        summary.passed += passed
+        summary.failed += failed
+        summary.known_bugs += known_bugs
+        if broken:
+            summary.broken.append(f'{name}/{scenario.stem}')
     print(f'simulation: {summary.passed} passed, {summary.failed} failed, {summary.known_bugs} known bugs')
     if summary.broken:
         print('simulation: failing scenarios: ' + ' '.join(summary.broken))
