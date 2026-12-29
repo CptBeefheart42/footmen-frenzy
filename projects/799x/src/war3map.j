@@ -612,6 +612,12 @@ unit array udg_hook_target
 boolean array udg_hook_first
 lightning array udg_hook_lightning
 real array udg_hook_range
+unit array HERO_Hook_Caster
+real array HERO_Hook_X
+real array HERO_Hook_Y
+real array HERO_Hook_MaxRange
+integer array HERO_Hook_Lvl
+group HERO_Hook_ScanGroup= null
 integer udg_colossal_wave_id= 0
 integer array udg_colossal_unit_mp_base
 timer udg_timer_mm_autopick= null
@@ -28762,304 +28768,225 @@ endfunction
 //===========================================================================
 // Trigger: HERO Hook Throw Copy
 //
-// -hero 01 55
 //===========================================================================
-function Trig_HERO_Hook_Throw_Copy_Conditions takes nothing returns boolean
-    if ( not ( GetSpellAbilityId() == 'A0L3' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Throw_Copy_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    set udg_temp_point_caster=GetUnitLoc(udg_temp_unit)
-    set udg_temp_point=GetSpellTargetLoc()
-    set udg_temp_playernumber=GetConvertedPlayerId(udg_temp_player)
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
-    set udg_hook_degree_Copy[udg_temp_playernumber]=AngleBetweenPoints(udg_temp_point_caster, udg_temp_point)
-    call CreateNUnitsAtLoc(1, 'h04D', udg_temp_player, udg_temp_point_caster, udg_hook_degree_Copy[udg_X])
-    set udg_dummy_hook_Copy[udg_temp_playernumber]=GetLastCreatedUnit()
-    set udg_hook_level_Copy[GetUnitUserData(GetLastCreatedUnit())]=udg_abilitylevel
-    set udg_hook_start_location_Copy[udg_temp_playernumber]=udg_temp_point_caster
-    set udg_hook_location_Copy[udg_temp_playernumber]=udg_temp_point_caster
-    set udg_hook_send_active_Copy[udg_temp_playernumber]=true
-    set udg_hook_return_active_Copy[udg_temp_playernumber]=false
-    set udg_hook_target_aquired_Copy[udg_temp_playernumber]=false
-    set udg_hook_first_Copy[udg_temp_playernumber]=true
-    set udg_hook_range_Copy[udg_abilitylevel]=BlzGetAbilityRealLevelField(BlzGetUnitAbility(udg_temp_unit, 'A0L3'), ABILITY_RLF_CAST_RANGE, ( udg_abilitylevel - 1 ))
-    call EnableTrigger(gg_trg_HERO_Hook_Loop_Copy)
-    call RemoveLocation(udg_temp_point)
-    call RemoveLocation(udg_temp_point_caster)
-endfunction
-
+// Trigger: HERO Hook (unified for Justice Hook 'A0GU' and Fetch 'A0L3')
 //===========================================================================
-function InitTrig_HERO_Hook_Throw_Copy takes nothing returns nothing
-    set gg_trg_HERO_Hook_Throw_Copy=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Hook_Throw_Copy, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Hook_Throw_Copy, Condition(function Trig_HERO_Hook_Throw_Copy_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Hook_Throw_Copy, function Trig_HERO_Hook_Throw_Copy_Actions)
+function HERO_Hook_Cleanup takes integer p, boolean dealDamage returns nothing
+    if dealDamage and udg_hook_target_aquired[p] and udg_hook_target[p] != null and udg_dummy_hook[p] != null then
+        call UnitAddAbility(udg_dummy_hook[p], 'A0GX')
+        call SetUnitAbilityLevel(udg_dummy_hook[p], 'A0GX', HERO_Hook_Lvl[p])
+        call IssueTargetOrder(udg_dummy_hook[p], "firebolt", udg_hook_target[p])
+    endif
+    if udg_dummy_hook[p] != null then
+        call UnitApplyTimedLife(udg_dummy_hook[p], 'BTLF', 0.10)
+        set udg_dummy_hook[p]=null
+    endif
+    set udg_hook_send_active[p]=false
+    set udg_hook_return_active[p]=false
+    set udg_hook_target_aquired[p]=false
+    set udg_hook_target[p]=null
+    set HERO_Hook_Caster[p]=null
+    if udg_hook_lightning[p] != null then
+        call DestroyLightning(udg_hook_lightning[p])
+        set udg_hook_lightning[p]=null
+    endif
 endfunction
 
-//===========================================================================
-// Trigger: HERO Hook Loop Copy
-//
-// -hero 01 55
-//===========================================================================
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func002C takes nothing returns boolean
-    if ( not ( udg_hook_first_Copy[udg_X] == true ) ) then
+function HERO_Hook_IsValidTarget takes unit u, player owner returns boolean
+    if not IsUnitEnemy(u, owner) then
+        return false
+    endif
+    if GetWidgetLife(u) <= 0.405 then
+        return false
+    endif
+    if IsUnitType(u, UNIT_TYPE_ANCIENT) or IsUnitType(u, UNIT_TYPE_STRUCTURE) or IsUnitType(u, UNIT_TYPE_MAGIC_IMMUNE) or IsUnitType(u, UNIT_TYPE_SLEEPING) then
+        return false
+    endif
+    if BlzIsUnitInvulnerable(u) or IsUnitInvisible(u, owner) then
+        return false
+    endif
+    if GetUnitDefaultMoveSpeed(u) < 1.00 then
         return false
     endif
     return true
 endfunction
 
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func003002003001 takes nothing returns boolean
-    return ( IsUnitEnemy(GetFilterUnit(), ConvertedPlayer(udg_X)) == true )
+function Trig_HERO_Hook_Throw_Conditions takes nothing returns boolean
+    local integer abil= GetSpellAbilityId()
+    return abil == 'A0GU' or abil == 'A0L3'
 endfunction
 
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func003002003002 takes nothing returns boolean
-    return ( IsUnitAliveBJ(GetFilterUnit()) == true )
+function Trig_HERO_Hook_Throw_Actions takes nothing returns nothing
+    local unit caster= GetTriggerUnit()
+    local player owner= GetOwningPlayer(caster)
+    local integer p= GetConvertedPlayerId(owner)
+    local integer abil= GetSpellAbilityId()
+    local integer lvl= GetUnitAbilityLevel(caster, abil)
+    local real cx= GetUnitX(caster)
+    local real cy= GetUnitY(caster)
+    local real deg= bj_RADTODEG * Atan2(GetSpellTargetY() - cy, GetSpellTargetX() - cx)
+    if udg_hook_send_active[p] or udg_hook_return_active[p] then
+        call HERO_Hook_Cleanup(p, false)
+    endif
+    set HERO_Hook_Caster[p]=caster
+    set HERO_Hook_Lvl[p]=lvl
+    set HERO_Hook_X[p]=cx
+    set HERO_Hook_Y[p]=cy
+    set udg_hook_degree[p]=deg
+    set udg_dummy_hook[p]=CreateUnit(owner, 'h04D', cx, cy, deg)
+    set udg_hook_send_active[p]=true
+    set udg_hook_return_active[p]=false
+    set udg_hook_target_aquired[p]=false
+    set udg_hook_first[p]=true
+    set HERO_Hook_MaxRange[p]=BlzGetAbilityRealLevelField(BlzGetUnitAbility(caster, abil), ABILITY_RLF_CAST_RANGE, lvl - 1)
+    call EnableTrigger(gg_trg_HERO_Hook_Loop)
+    set caster=null
+    set owner=null
 endfunction
 
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func003002003 takes nothing returns boolean
-    return GetBooleanAnd((IsUnitEnemy(GetFilterUnit(), ConvertedPlayer(udg_X)) == true), (IsUnitAliveBJ(GetFilterUnit()) == true)) // INLINED!!
+function InitTrig_HERO_Hook_Throw takes nothing returns nothing
+    set gg_trg_HERO_Hook_Throw=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Hook_Throw, EVENT_PLAYER_UNIT_SPELL_EFFECT)
+    call TriggerAddCondition(gg_trg_HERO_Hook_Throw, Condition(function Trig_HERO_Hook_Throw_Conditions))
+    call TriggerAddAction(gg_trg_HERO_Hook_Throw, function Trig_HERO_Hook_Throw_Actions)
 endfunction
 
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func004Func001Func001C takes nothing returns boolean
-    if ( ( IsUnitType(GetEnumUnit(), UNIT_TYPE_ANCIENT) == true ) ) then
-        return true
-    endif
-    if ( ( IsUnitType(GetEnumUnit(), UNIT_TYPE_STRUCTURE) == true ) ) then
-        return true
-    endif
-    if ( ( IsUnitType(GetEnumUnit(), UNIT_TYPE_MAGIC_IMMUNE) == true ) ) then
-        return true
-    endif
-    if ( ( IsUnitType(GetEnumUnit(), UNIT_TYPE_SLEEPING) == true ) ) then
-        return true
-    endif
-    if ( ( BlzIsUnitInvulnerable(GetEnumUnit()) == true ) ) then
-        return true
-    endif
-    if ( ( IsUnitInvisible(GetEnumUnit(), ConvertedPlayer(udg_X)) == true ) ) then
-        return true
-    endif
-    if ( ( IsUnitAliveBJ(GetEnumUnit()) == false ) ) then
-        return true
-    endif
-    if ( ( GetUnitDefaultMoveSpeed(GetEnumUnit()) < 1.00 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func004Func001C takes nothing returns boolean
-    if ( not Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func004Func001Func001C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func004A takes nothing returns nothing
-    if ( Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func004Func001C() ) then
-        call GroupRemoveUnitSimple(GetEnumUnit(), udg_hook_target_group_Copy[udg_X])
-    else
-        call DoNothing()
-    endif
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func005Func005A takes nothing returns nothing
-    set udg_hook_target_Copy[udg_X]=GetEnumUnit()
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func005C takes nothing returns boolean
-    if ( not ( CountUnitsInGroup(udg_hook_target_group_Copy[udg_X]) > 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005C takes nothing returns boolean
-    if ( not ( DistanceBetweenPoints(udg_hook_start_location_Copy[udg_X], udg_hook_location_Copy[udg_X]) >= udg_hook_range_Copy[udg_abilitylevel] ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003C takes nothing returns boolean
-    if ( not ( udg_hook_send_active_Copy[udg_X] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func004Func007Func001C takes nothing returns boolean
-    if ( ( DistanceBetweenPoints(udg_hook_start_location_Copy[udg_X], udg_hook_location_Copy[udg_X]) <= 100.00 ) ) then
-        return true
-    endif
-    if ( ( BlzIsUnitInvulnerable(udg_hook_target_Copy[udg_X]) == true ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func004Func007Func004C takes nothing returns boolean
-    if ( not ( udg_hook_target_aquired_Copy[udg_X] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func004Func007C takes nothing returns boolean
-    if ( not Trig_HERO_Hook_Loop_Copy_Func001Func001Func004Func007Func001C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001Func004C takes nothing returns boolean
-    if ( not ( udg_hook_return_active_Copy[udg_X] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Func001Func001C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_herO[udg_X]) == 'H04F' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Copy_Actions takes nothing returns nothing
-    set udg_X=1
+function Trig_HERO_Hook_Loop_Actions takes nothing returns nothing
+    local integer p= 1
+    local boolean anyActive= false
+    local unit caster= null
+    local unit picked= null
+    local unit u= null
+    local player owner= null
+    local integer validCount= 0
+    local real sx
+    local real sy
+    local real hx
+    local real hy
+    local real dx
+    local real dy
+    local real dist
+    local real deg
+    local real rad
     loop
-        exitwhen udg_X > 12
-        if ( Trig_HERO_Hook_Loop_Copy_Func001Func001C() ) then
-            set udg_abilitylevel=udg_hook_level_Copy[GetUnitUserData(udg_dummy_hook_Copy[udg_X])]
-            set udg_hook_start_location_Copy[udg_X]=GetUnitLoc(udg_herO[udg_X])
-            if ( Trig_HERO_Hook_Loop_Copy_Func001Func001Func003C() ) then
-                // SEND HOOK
-                if ( Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func002C() ) then
-                    set udg_hook_first_Copy[udg_X]=false
-                    set udg_hook_location_Copy[udg_X]=PolarProjectionBJ(udg_hook_start_location_Copy[udg_X], 65.00, udg_hook_degree_Copy[udg_X])
-                    call AddLightningLoc("LEAS", udg_hook_start_location_Copy[udg_X], udg_hook_location_Copy[udg_X])
-                    set udg_hook_lightning_Copy[udg_X]=GetLastCreatedLightningBJ()
-                else
-                    set udg_hook_location_Copy[udg_X]=PolarProjectionBJ(udg_hook_location_Copy[udg_X], 65.00, udg_hook_degree_Copy[udg_X])
-                endif
-                call SetUnitPositionLocFacingBJ(udg_dummy_hook_Copy[udg_X], udg_hook_location_Copy[udg_X], udg_hook_degree_Copy[udg_X])
-                call MoveLightningLoc(udg_hook_lightning_Copy[udg_X], udg_hook_start_location_Copy[udg_X], udg_hook_location_Copy[udg_X])
-                if ( Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005C() ) then
-                    // NO TARGET, ACTIVATE RETURN
-                    set udg_hook_send_active_Copy[udg_X]=false
-                    set udg_hook_return_active_Copy[udg_X]=true
-                    set udg_hook_target_aquired_Copy[udg_X]=false
-                else
-                    // TARGET FOUND , ACTIVATE RETURN
-                    set udg_hook_target_group_Copy[udg_X]=GetUnitsInRangeOfLocMatching(120.00, udg_hook_location_Copy[udg_X], Condition(function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func003002003))
-                    call ForGroupBJ(udg_hook_target_group_Copy[udg_X], function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func004A)
-                    if ( Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func005C() ) then
-                        set udg_hook_send_active_Copy[udg_X]=false
-                        set udg_hook_return_active_Copy[udg_X]=true
-                        set udg_hook_target_aquired_Copy[udg_X]=true
-                        call ForGroupBJ(GetRandomSubGroup(1, udg_hook_target_group_Copy[udg_X]), function Trig_HERO_Hook_Loop_Copy_Func001Func001Func003Func005Func005Func005A)
-                    else
-                        call DoNothing()
-                    endif
-                    call DestroyGroup(udg_mjolnir_target[udg_X])
-                endif
+        exitwhen p > 12
+        if udg_hook_send_active[p] or udg_hook_return_active[p] then
+            set caster=HERO_Hook_Caster[p]
+            if caster == null then
+                call HERO_Hook_Cleanup(p, false)
             else
-                call DoNothing()
-            endif
-            if ( Trig_HERO_Hook_Loop_Copy_Func001Func001Func004C() ) then
-                // RETURN HOOK
-                set udg_hook_degree_Copy[udg_X]=AngleBetweenPoints(udg_hook_start_location_Copy[udg_X], udg_hook_location_Copy[udg_X])
-                set udg_hook_location_Copy[udg_X]=PolarProjectionBJ(udg_hook_location_Copy[udg_X], - 40.00, udg_hook_degree_Copy[udg_X])
-                call SetUnitPositionLocFacingBJ(udg_dummy_hook_Copy[udg_X], udg_hook_location_Copy[udg_X], udg_hook_degree_Copy[udg_X])
-                call SetUnitPositionLocFacingBJ(udg_hook_target_Copy[udg_X], udg_hook_location_Copy[udg_X], udg_hook_degree_Copy[udg_X])
-                call MoveLightningLoc(udg_hook_lightning_Copy[udg_X], udg_hook_start_location_Copy[udg_X], udg_hook_location_Copy[udg_X])
-                if ( Trig_HERO_Hook_Loop_Copy_Func001Func001Func004Func007C() ) then
-                    // HOOK RETURNED
-                    if ( Trig_HERO_Hook_Loop_Copy_Func001Func001Func004Func007Func004C() ) then
-                        call UnitAddAbilityBJ('A0GX', udg_dummy_hook_Copy[udg_X])
-                        call SetUnitAbilityLevelSwapped('A0GX', udg_dummy_hook_Copy[udg_X], udg_abilitylevel)
-                        call IssueTargetOrderBJ(udg_dummy_hook_Copy[udg_X], "firebolt", udg_hook_target_Copy[udg_X])
+                set sx=GetUnitX(caster)
+                set sy=GetUnitY(caster)
+                if udg_hook_send_active[p] then
+                    set rad=udg_hook_degree[p] * bj_DEGTORAD
+                    if udg_hook_first[p] then
+                        set udg_hook_first[p]=false
+                        set hx=sx + 65.00 * Cos(rad)
+                        set hy=sy + 65.00 * Sin(rad)
+                        set udg_hook_lightning[p]=AddLightning("LEAS", true, sx, sy, hx, hy)
                     else
-                        call DoNothing()
+                        set hx=HERO_Hook_X[p] + 65.00 * Cos(rad)
+                        set hy=HERO_Hook_Y[p] + 65.00 * Sin(rad)
                     endif
-                    call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy_hook_Copy[udg_X])
-                    set udg_hook_return_active_Copy[udg_X]=false
-                    set udg_hook_target_Copy[udg_X]=null
-                    call DestroyLightningBJ(udg_hook_lightning_Copy[udg_X])
-                    call RemoveLocation(udg_hook_location_Copy[udg_X])
-                    call RemoveLocation(udg_hook_start_location_Copy[udg_X])
-                    call DisableTrigger(GetTriggeringTrigger())
-                else
-                    call DoNothing()
+                    set HERO_Hook_X[p]=hx
+                    set HERO_Hook_Y[p]=hy
+                    call SetUnitPosition(udg_dummy_hook[p], hx, hy)
+                    call SetUnitFacing(udg_dummy_hook[p], udg_hook_degree[p])
+                    call MoveLightning(udg_hook_lightning[p], true, sx, sy, hx, hy)
+                    set dx=hx - sx
+                    set dy=hy - sy
+                    set dist=SquareRoot(dx * dx + dy * dy)
+                    if dist >= HERO_Hook_MaxRange[p] then
+                        set udg_hook_send_active[p]=false
+                        set udg_hook_return_active[p]=true
+                        set udg_hook_target_aquired[p]=false
+                    else
+                        set owner=ConvertedPlayer(p)
+                        set picked=null
+                        set validCount=0
+                        call GroupEnumUnitsInRange(HERO_Hook_ScanGroup, hx, hy, 120.00, null)
+                        loop
+                            set u=FirstOfGroup(HERO_Hook_ScanGroup)
+                            exitwhen u == null
+                            call GroupRemoveUnit(HERO_Hook_ScanGroup, u)
+                            if HERO_Hook_IsValidTarget(u, owner) then
+                                set validCount=validCount + 1
+                                if GetRandomInt(1, validCount) == 1 then
+                                    set picked=u
+                                endif
+                            endif
+                        endloop
+                        if picked != null then
+                            set udg_hook_send_active[p]=false
+                            set udg_hook_return_active[p]=true
+                            set udg_hook_target_aquired[p]=true
+                            set udg_hook_target[p]=picked
+                        endif
+                    endif
                 endif
-            else
-                call DoNothing()
+                if udg_hook_return_active[p] then
+                    set hx=HERO_Hook_X[p]
+                    set hy=HERO_Hook_Y[p]
+                    set rad=Atan2(hy - sy, hx - sx)
+                    set deg=bj_RADTODEG * rad
+                    set udg_hook_degree[p]=deg
+                    set hx=hx - 40.00 * Cos(rad)
+                    set hy=hy - 40.00 * Sin(rad)
+                    set HERO_Hook_X[p]=hx
+                    set HERO_Hook_Y[p]=hy
+                    call SetUnitPosition(udg_dummy_hook[p], hx, hy)
+                    call SetUnitFacing(udg_dummy_hook[p], deg)
+                    if udg_hook_target[p] != null then
+                        call SetUnitPosition(udg_hook_target[p], hx, hy)
+                        call SetUnitFacing(udg_hook_target[p], deg)
+                    endif
+                    call MoveLightning(udg_hook_lightning[p], true, sx, sy, hx, hy)
+                    set dx=hx - sx
+                    set dy=hy - sy
+                    set dist=SquareRoot(dx * dx + dy * dy)
+                    if dist <= 100.00 or (udg_hook_target[p] != null and BlzIsUnitInvulnerable(udg_hook_target[p])) then
+                        call HERO_Hook_Cleanup(p, true)
+                    endif
+                endif
+                if udg_hook_send_active[p] or udg_hook_return_active[p] then
+                    set anyActive=true
+                endif
             endif
-        else
-            call DoNothing()
         endif
-        set udg_X=udg_X + 1
+        set p=p + 1
     endloop
+    if not anyActive then
+        call DisableTrigger(gg_trg_HERO_Hook_Loop)
+    endif
+    set caster=null
+    set picked=null
+    set u=null
+    set owner=null
 endfunction
 
-//===========================================================================
-function InitTrig_HERO_Hook_Loop_Copy takes nothing returns nothing
-    set gg_trg_HERO_Hook_Loop_Copy=CreateTrigger()
-    call DisableTrigger(gg_trg_HERO_Hook_Loop_Copy)
-    call TriggerRegisterTimerEventPeriodic(gg_trg_HERO_Hook_Loop_Copy, 0.03)
-    call TriggerAddAction(gg_trg_HERO_Hook_Loop_Copy, function Trig_HERO_Hook_Loop_Copy_Actions)
+function InitTrig_HERO_Hook_Loop takes nothing returns nothing
+    set HERO_Hook_ScanGroup=CreateGroup()
+    set gg_trg_HERO_Hook_Loop=CreateTrigger()
+    call DisableTrigger(gg_trg_HERO_Hook_Loop)
+    call TriggerRegisterTimerEventPeriodic(gg_trg_HERO_Hook_Loop, 0.03)
+    call TriggerAddAction(gg_trg_HERO_Hook_Loop, function Trig_HERO_Hook_Loop_Actions)
 endfunction
 
-//===========================================================================
-// Trigger: HERO break loop if tp Copy
-//===========================================================================
-function Trig_HERO_break_loop_if_tp_Copy_Func009C takes nothing returns boolean
-    if ( ( GetItemTypeId(GetManipulatedItem()) == 'stwp' ) ) then
-        return true
-    endif
-    if ( ( GetItemTypeId(GetManipulatedItem()) == 'I011' ) ) then
-        return true
-    endif
-    if ( ( GetItemTypeId(GetManipulatedItem()) == 'I000' ) ) then
-        return true
-    endif
-    return false
+function Trig_HERO_break_loop_if_tp_Conditions takes nothing returns boolean
+    local integer it= GetItemTypeId(GetManipulatedItem())
+    local integer ut= GetUnitTypeId(GetManipulatingUnit())
+    return (it == 'stwp' or it == 'I011' or it == 'I000') and (ut == 'E010' or ut == 'H04F')
 endfunction
 
-function Trig_HERO_break_loop_if_tp_Copy_Conditions takes nothing returns boolean
-    if ( not Trig_HERO_break_loop_if_tp_Copy_Func009C() ) then
-        return false
-    endif
-    if ( not ( GetUnitTypeId(GetManipulatingUnit()) == 'H04F' ) ) then
-        return false
-    endif
-    return true
+function Trig_HERO_break_loop_if_tp_Actions takes nothing returns nothing
+    call HERO_Hook_Cleanup(GetConvertedPlayerId(GetOwningPlayer(GetTriggerUnit())), false)
 endfunction
 
-function Trig_HERO_break_loop_if_tp_Copy_Actions takes nothing returns nothing
-    set udg_temp_playernumber=GetConvertedPlayerId(GetOwningPlayer(GetTriggerUnit()))
-    call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy_hook_Copy[udg_temp_playernumber])
-    set udg_hook_return_active_Copy[udg_temp_playernumber]=false
-    set udg_hook_target_aquired_Copy[udg_temp_playernumber]=false
-    set udg_hook_target_Copy[udg_temp_playernumber]=null
-    call DestroyLightningBJ(udg_hook_lightning_Copy[udg_temp_playernumber])
-    call RemoveLocation(udg_hook_location_Copy[udg_temp_playernumber])
-    call RemoveLocation(udg_hook_start_location_Copy[udg_temp_playernumber])
-endfunction
-
-//===========================================================================
-function InitTrig_HERO_break_loop_if_tp_Copy takes nothing returns nothing
-    set gg_trg_HERO_break_loop_if_tp_Copy=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_break_loop_if_tp_Copy, EVENT_PLAYER_UNIT_USE_ITEM)
-    call TriggerAddCondition(gg_trg_HERO_break_loop_if_tp_Copy, Condition(function Trig_HERO_break_loop_if_tp_Copy_Conditions))
-    call TriggerAddAction(gg_trg_HERO_break_loop_if_tp_Copy, function Trig_HERO_break_loop_if_tp_Copy_Actions)
+function InitTrig_HERO_break_loop_if_tp takes nothing returns nothing
+    set gg_trg_HERO_break_loop_if_tp=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_break_loop_if_tp, EVENT_PLAYER_UNIT_USE_ITEM)
+    call TriggerAddCondition(gg_trg_HERO_break_loop_if_tp, Condition(function Trig_HERO_break_loop_if_tp_Conditions))
+    call TriggerAddAction(gg_trg_HERO_break_loop_if_tp, function Trig_HERO_break_loop_if_tp_Actions)
 endfunction
 
 //===========================================================================
@@ -41150,10 +41077,8 @@ function Trig_HERO_Pandero_Preserve_Conditions takes nothing returns boolean
 endfunction
 
 function Trig_HERO_Pandero_Preserve_Func013C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_temp_target) == 'E010' ) ) then
-        return false
-    endif
-    return true
+    local integer ut= GetUnitTypeId(udg_temp_target)
+    return ut == 'E010' or ut == 'H04F'
 endfunction
 
 function Trig_HERO_Pandero_Preserve_Actions takes nothing returns nothing
@@ -41170,15 +41095,7 @@ function Trig_HERO_Pandero_Preserve_Actions takes nothing returns nothing
     call UnitApplyTimedLifeBJ(1.00, 'BTLF', udg_dummy)
     call RemoveLocation(udg_temp_point)
     if ( Trig_HERO_Pandero_Preserve_Func013C() ) then
-        set udg_temp_playernumber=GetConvertedPlayerId(GetOwningPlayer(udg_temp_target))
-        call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy_hook[udg_temp_playernumber])
-        set udg_hook_return_active[udg_temp_playernumber]=false
-        set udg_hook_target_aquired[udg_temp_playernumber]=false
-        set udg_hook_target[udg_temp_playernumber]=null
-        call DestroyLightningBJ(udg_hook_lightning[udg_temp_playernumber])
-        call RemoveLocation(udg_hook_location[udg_temp_playernumber])
-        call RemoveLocation(udg_hook_start_location[udg_temp_playernumber])
-    else
+        call HERO_Hook_Cleanup(GetConvertedPlayerId(GetOwningPlayer(udg_temp_target)), false)
     endif
 endfunction
 
@@ -42002,343 +41919,7 @@ function InitTrig_HERO_Prison_Wall_countdown takes nothing returns nothing
 endfunction
 
 //===========================================================================
-// Trigger: HERO Hook Throw
-//
-// -hero 01 55
-//===========================================================================
-function Trig_HERO_Hook_Throw_Conditions takes nothing returns boolean
-    if ( not ( GetSpellAbilityId() == 'A0GU' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Throw_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_player=GetOwningPlayer(udg_temp_unit)
-    set udg_temp_point_caster=GetUnitLoc(udg_temp_unit)
-    set udg_temp_point=GetSpellTargetLoc()
-    set udg_temp_playernumber=GetConvertedPlayerId(udg_temp_player)
-    set udg_abilitylevel=GetUnitAbilityLevelSwapped(GetSpellAbilityId(), udg_temp_unit)
-    set udg_hook_degree[udg_temp_playernumber]=AngleBetweenPoints(udg_temp_point_caster, udg_temp_point)
-    call CreateNUnitsAtLoc(1, 'h04D', udg_temp_player, udg_temp_point_caster, udg_hook_degree[udg_X])
-    set udg_dummy_hook[udg_temp_playernumber]=GetLastCreatedUnit()
-    set udg_hook_level[GetUnitUserData(GetLastCreatedUnit())]=udg_abilitylevel
-    set udg_hook_start_location[udg_temp_playernumber]=udg_temp_point_caster
-    set udg_hook_location[udg_temp_playernumber]=udg_temp_point_caster
-    set udg_hook_send_active[udg_temp_playernumber]=true
-    set udg_hook_return_active[udg_temp_playernumber]=false
-    set udg_hook_target_aquired[udg_temp_playernumber]=false
-    set udg_hook_first[udg_temp_playernumber]=true
-    set udg_hook_range[udg_abilitylevel]=BlzGetAbilityRealLevelField(BlzGetUnitAbility(udg_temp_unit, 'A0GU'), ABILITY_RLF_CAST_RANGE, ( udg_abilitylevel - 1 ))
-    call EnableTrigger(gg_trg_HERO_Hook_Loop)
-    call RemoveLocation(udg_temp_point)
-    call RemoveLocation(udg_temp_point_caster)
-endfunction
-
-//===========================================================================
-function InitTrig_HERO_Hook_Throw takes nothing returns nothing
-    set gg_trg_HERO_Hook_Throw=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_Hook_Throw, EVENT_PLAYER_UNIT_SPELL_EFFECT)
-    call TriggerAddCondition(gg_trg_HERO_Hook_Throw, Condition(function Trig_HERO_Hook_Throw_Conditions))
-    call TriggerAddAction(gg_trg_HERO_Hook_Throw, function Trig_HERO_Hook_Throw_Actions)
-endfunction
-
-//===========================================================================
-// Trigger: HERO Hook Loop
-//
-// -hero 01 55
-//===========================================================================
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func002C takes nothing returns boolean
-    if ( not ( udg_hook_first[udg_X] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func003002003001 takes nothing returns boolean
-    return ( IsUnitEnemy(GetFilterUnit(), ConvertedPlayer(udg_X)) == true )
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func003002003002 takes nothing returns boolean
-    return ( IsUnitAliveBJ(GetFilterUnit()) == true )
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func003002003 takes nothing returns boolean
-    return GetBooleanAnd((IsUnitEnemy(GetFilterUnit(), ConvertedPlayer(udg_X)) == true), (IsUnitAliveBJ(GetFilterUnit()) == true)) // INLINED!!
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func004Func001Func001C takes nothing returns boolean
-    if ( ( IsUnitType(GetEnumUnit(), UNIT_TYPE_ANCIENT) == true ) ) then
-        return true
-    endif
-    if ( ( IsUnitType(GetEnumUnit(), UNIT_TYPE_STRUCTURE) == true ) ) then
-        return true
-    endif
-    if ( ( IsUnitType(GetEnumUnit(), UNIT_TYPE_MAGIC_IMMUNE) == true ) ) then
-        return true
-    endif
-    if ( ( BlzIsUnitInvulnerable(GetEnumUnit()) == true ) ) then
-        return true
-    endif
-    if ( ( IsUnitInvisible(GetEnumUnit(), ConvertedPlayer(udg_X)) == true ) ) then
-        return true
-    endif
-    if ( ( IsUnitType(GetEnumUnit(), UNIT_TYPE_SLEEPING) == true ) ) then
-        return true
-    endif
-    if ( ( IsUnitAliveBJ(GetEnumUnit()) == false ) ) then
-        return true
-    endif
-    if ( ( GetUnitDefaultMoveSpeed(GetEnumUnit()) < 1.00 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func004Func001C takes nothing returns boolean
-    if ( not Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func004Func001Func001C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func004A takes nothing returns nothing
-    if ( Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func004Func001C() ) then
-        call GroupRemoveUnitSimple(GetEnumUnit(), udg_hook_target_group[udg_X])
-    else
-        call DoNothing()
-    endif
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func005Func005A takes nothing returns nothing
-    set udg_hook_target[udg_X]=GetEnumUnit()
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func005C takes nothing returns boolean
-    if ( not ( CountUnitsInGroup(udg_hook_target_group[udg_X]) > 0 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func003Func005C takes nothing returns boolean
-    if ( not ( DistanceBetweenPoints(udg_hook_start_location[udg_X], udg_hook_location[udg_X]) >= udg_hook_range[udg_abilitylevel] ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func003C takes nothing returns boolean
-    if ( not ( udg_hook_send_active[udg_X] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func004Func007Func001C takes nothing returns boolean
-    if ( ( BlzIsUnitInvulnerable(udg_hook_target[udg_X]) == true ) ) then
-        return true
-    endif
-    if ( ( DistanceBetweenPoints(udg_hook_start_location[udg_X], udg_hook_location[udg_X]) <= 100.00 ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func004Func007Func004C takes nothing returns boolean
-    if ( not ( udg_hook_target_aquired[udg_X] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func004Func007C takes nothing returns boolean
-    if ( not Trig_HERO_Hook_Loop_Func001Func001Func004Func007Func001C() ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func004Func008C takes nothing returns boolean
-    if ( not ( DistanceBetweenPoints(udg_hook_start_location[udg_X], udg_hook_location[udg_X]) <= 100.00 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func004Func009C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(GetTriggerUnit()) == GetUnitTypeId(udg_hook_target[udg_X]) ) ) then
-        return false
-    endif
-    if ( not ( GetUnitTypeId(GetTriggerUnit()) == GetUnitTypeId(udg_hook_target[udg_X]) ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001Func004C takes nothing returns boolean
-    if ( not ( udg_hook_return_active[udg_X] == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Func001Func001C takes nothing returns boolean
-    if ( not ( GetUnitTypeId(udg_herO[udg_X]) == 'E010' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_Hook_Loop_Actions takes nothing returns nothing
-    set udg_X=1
-    loop
-        exitwhen udg_X > 12
-        if ( Trig_HERO_Hook_Loop_Func001Func001C() ) then
-            set udg_abilitylevel=udg_hook_level[GetUnitUserData(udg_dummy_hook[udg_X])]
-            set udg_hook_start_location[udg_X]=GetUnitLoc(udg_herO[udg_X])
-            if ( Trig_HERO_Hook_Loop_Func001Func001Func003C() ) then
-                // SEND HOOK
-                if ( Trig_HERO_Hook_Loop_Func001Func001Func003Func002C() ) then
-                    set udg_hook_first[udg_X]=false
-                    set udg_hook_location[udg_X]=PolarProjectionBJ(udg_hook_start_location[udg_X], 65.00, udg_hook_degree[udg_X])
-                    call AddLightningLoc("LEAS", udg_hook_start_location[udg_X], udg_hook_location[udg_X])
-                    set udg_hook_lightning[udg_X]=GetLastCreatedLightningBJ()
-                else
-                    set udg_hook_location[udg_X]=PolarProjectionBJ(udg_hook_location[udg_X], 65.00, udg_hook_degree[udg_X])
-                endif
-                call SetUnitPositionLocFacingBJ(udg_dummy_hook[udg_X], udg_hook_location[udg_X], udg_hook_degree[udg_X])
-                call MoveLightningLoc(udg_hook_lightning[udg_X], udg_hook_start_location[udg_X], udg_hook_location[udg_X])
-                if ( Trig_HERO_Hook_Loop_Func001Func001Func003Func005C() ) then
-                    // NO TARGET, ACTIVATE RETURN
-                    set udg_hook_send_active[udg_X]=false
-                    set udg_hook_return_active[udg_X]=true
-                    set udg_hook_target_aquired[udg_X]=false
-                else
-                    // TARGET FOUND , ACTIVATE RETURN
-                    set udg_hook_target_group[udg_X]=GetUnitsInRangeOfLocMatching(120.00, udg_hook_location[udg_X], Condition(function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func003002003))
-                    call ForGroupBJ(udg_hook_target_group[udg_X], function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func004A)
-                    if ( Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func005C() ) then
-                        set udg_hook_send_active[udg_X]=false
-                        set udg_hook_return_active[udg_X]=true
-                        set udg_hook_target_aquired[udg_X]=true
-                        call ForGroupBJ(GetRandomSubGroup(1, udg_hook_target_group[udg_X]), function Trig_HERO_Hook_Loop_Func001Func001Func003Func005Func005Func005A)
-                    else
-                        call DoNothing()
-                    endif
-                    call DestroyGroup(udg_hook_target_group[udg_X])
-                endif
-            else
-                call DoNothing()
-            endif
-            if ( Trig_HERO_Hook_Loop_Func001Func001Func004C() ) then
-                // RETURN HOOK
-                set udg_hook_degree[udg_X]=AngleBetweenPoints(udg_hook_start_location[udg_X], udg_hook_location[udg_X])
-                set udg_hook_location[udg_X]=PolarProjectionBJ(udg_hook_location[udg_X], - 40.00, udg_hook_degree[udg_X])
-                call SetUnitPositionLocFacingBJ(udg_dummy_hook[udg_X], udg_hook_location[udg_X], udg_hook_degree[udg_X])
-                call SetUnitPositionLocFacingBJ(udg_hook_target[udg_X], udg_hook_location[udg_X], udg_hook_degree[udg_X])
-                call MoveLightningLoc(udg_hook_lightning[udg_X], udg_hook_start_location[udg_X], udg_hook_location[udg_X])
-                if ( Trig_HERO_Hook_Loop_Func001Func001Func004Func007C() ) then
-                    // HOOK RETURNED
-                    if ( Trig_HERO_Hook_Loop_Func001Func001Func004Func007Func004C() ) then
-                        call UnitAddAbilityBJ('A0GX', udg_dummy_hook[udg_X])
-                        call SetUnitAbilityLevelSwapped('A0GX', udg_dummy_hook[udg_X], udg_abilitylevel)
-                        call IssueTargetOrderBJ(udg_dummy_hook[udg_X], "firebolt", udg_hook_target[udg_X])
-                    else
-                        call DoNothing()
-                    endif
-                    call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy_hook[udg_X])
-                    set udg_hook_return_active[udg_X]=false
-                    set udg_hook_target[udg_X]=null
-                    call DestroyLightningBJ(udg_hook_lightning[udg_X])
-                    call RemoveLocation(udg_hook_location[udg_X])
-                    call RemoveLocation(udg_hook_start_location[udg_X])
-                    call DisableTrigger(GetTriggeringTrigger())
-                else
-                    call DoNothing()
-                endif
-                if ( Trig_HERO_Hook_Loop_Func001Func001Func004Func008C() ) then
-                    // HOOK RETURNED
-                    call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy_hook[udg_X])
-                    set udg_hook_return_active[udg_X]=false
-                    set udg_hook_target[udg_X]=null
-                    call DestroyLightningBJ(udg_hook_lightning[udg_X])
-                    call RemoveLocation(udg_hook_location[udg_X])
-                    call RemoveLocation(udg_hook_start_location[udg_X])
-                    call DisableTrigger(GetTriggeringTrigger())
-                else
-                    call DoNothing()
-                endif
-                if ( Trig_HERO_Hook_Loop_Func001Func001Func004Func009C() ) then
-                    call UnitAddAbilityBJ('A0GX', udg_dummy_hook[udg_X])
-                    call SetUnitAbilityLevelSwapped('A0GX', udg_dummy_hook[udg_X], udg_abilitylevel)
-                    call IssueTargetOrderBJ(udg_dummy_hook[udg_X], "firebolt", udg_hook_target[udg_X])
-                else
-                    call DoNothing()
-                endif
-            else
-                call DoNothing()
-            endif
-        else
-            call DoNothing()
-        endif
-        set udg_X=udg_X + 1
-    endloop
-endfunction
-
-//===========================================================================
-function InitTrig_HERO_Hook_Loop takes nothing returns nothing
-    set gg_trg_HERO_Hook_Loop=CreateTrigger()
-    call DisableTrigger(gg_trg_HERO_Hook_Loop)
-    call TriggerRegisterTimerEventPeriodic(gg_trg_HERO_Hook_Loop, 0.03)
-    call TriggerAddAction(gg_trg_HERO_Hook_Loop, function Trig_HERO_Hook_Loop_Actions)
-endfunction
-
-//===========================================================================
-// Trigger: HERO break loop if tp
-//===========================================================================
-function Trig_HERO_break_loop_if_tp_Func009C takes nothing returns boolean
-    if ( ( GetItemTypeId(GetManipulatedItem()) == 'stwp' ) ) then
-        return true
-    endif
-    if ( ( GetItemTypeId(GetManipulatedItem()) == 'I011' ) ) then
-        return true
-    endif
-    if ( ( GetItemTypeId(GetManipulatedItem()) == 'I000' ) ) then
-        return true
-    endif
-    return false
-endfunction
-
-function Trig_HERO_break_loop_if_tp_Conditions takes nothing returns boolean
-    if ( not Trig_HERO_break_loop_if_tp_Func009C() ) then
-        return false
-    endif
-    if ( not ( GetUnitTypeId(GetManipulatingUnit()) == 'E010' ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_HERO_break_loop_if_tp_Actions takes nothing returns nothing
-    set udg_temp_playernumber=GetConvertedPlayerId(GetOwningPlayer(GetTriggerUnit()))
-    call UnitApplyTimedLifeBJ(0.10, 'BTLF', udg_dummy_hook[udg_temp_playernumber])
-    set udg_hook_return_active[udg_temp_playernumber]=false
-    set udg_hook_target_aquired[udg_temp_playernumber]=false
-    set udg_hook_target[udg_temp_playernumber]=null
-    call DestroyLightningBJ(udg_hook_lightning[udg_temp_playernumber])
-    call RemoveLocation(udg_hook_location[udg_temp_playernumber])
-    call RemoveLocation(udg_hook_start_location[udg_temp_playernumber])
-endfunction
-
-//===========================================================================
-function InitTrig_HERO_break_loop_if_tp takes nothing returns nothing
-    set gg_trg_HERO_break_loop_if_tp=CreateTrigger()
-    call TriggerRegisterAnyUnitEventBJ(gg_trg_HERO_break_loop_if_tp, EVENT_PLAYER_UNIT_USE_ITEM)
-    call TriggerAddCondition(gg_trg_HERO_break_loop_if_tp, Condition(function Trig_HERO_break_loop_if_tp_Conditions))
-    call TriggerAddAction(gg_trg_HERO_break_loop_if_tp, function Trig_HERO_break_loop_if_tp_Actions)
-endfunction
+// (HERO Hook unified above)
 
 //===========================================================================
 // Trigger: HERO Warlock Vengaence
@@ -48638,9 +48219,6 @@ function InitCustomTriggers takes nothing returns nothing
     call InitTrig_bounds()
     call InitTrig_setting_video_cam()
     call InitTrig_remove_showroom_heros()
-    call InitTrig_HERO_Hook_Throw_Copy()
-    call InitTrig_HERO_Hook_Loop_Copy()
-    call InitTrig_HERO_break_loop_if_tp_Copy()
     call InitTrig_Tentacle_Mass_Root()
     call InitTrig_Initialization()
     call InitTrig_Beast_Attack()
