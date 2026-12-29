@@ -44687,8 +44687,28 @@ function Trig_BASE_destroy_Conditions takes nothing returns boolean
     return true
 endfunction
 
+function PlayerDestroyed_KillUnit takes unit u returns nothing
+    local integer slot = 0
+    local item it = null
+    loop
+        exitwhen slot > 5
+        set it = UnitItemInSlot(u, slot)
+        if it != null and GetItemTypeId(it) == 'ankh' then
+            call RemoveItem(it)
+        endif
+        set slot = slot + 1
+    endloop
+    set it = null
+    call UnitRemoveAbility(u, 'AOre')
+    call UnitRemoveAbility(u, 'A016')
+    call UnitRemoveAbility(u, 'A0NM')
+    call UnitRemoveAbility(u, 'A0TN')
+    call UnitRemoveAbility(u, 'AIrc')
+    call KillUnit(u)
+endfunction
+
 function Trig_BASE_destroy_Func004002 takes nothing returns nothing
-    call KillUnit(GetEnumUnit())
+    call PlayerDestroyed_KillUnit(GetEnumUnit())
 endfunction
 
 function Trig_BASE_destroy_Func012C takes nothing returns boolean
@@ -47117,9 +47137,27 @@ function Trig_Kill_units_of_inactive_player_Func001Func001C takes nothing return
     return true
 endfunction
 
+function Trig_Kill_units_of_inactive_player_KillAlive takes nothing returns nothing
+    local unit u = GetEnumUnit()
+    if GetUnitState(u, UNIT_STATE_LIFE) > 0.405 then
+        call PlayerDestroyed_KillUnit(u)
+    endif
+    set u = null
+endfunction
+
 function Trig_Kill_units_of_inactive_player_Actions takes nothing returns nothing
     set SafeRemoval_GraceTicks=SafeRemoval_GraceTicks + 1
     if SafeRemoval_GraceTicks < 20 then
+        set udg_X=1
+        loop
+            exitwhen udg_X > 12
+            if ( Trig_Kill_units_of_inactive_player_Func001Func001C() ) and ( udg_base[udg_X] == null or GetUnitState(udg_base[udg_X], UNIT_STATE_LIFE) <= 0.405 ) then
+                set udg_unitgroup_kill=GetUnitsOfPlayerMatching(ConvertedPlayer(udg_X), Condition(function Trig_Kill_units_of_inactive_player_Func001Func001Func002002002))
+                call ForGroupBJ(udg_unitgroup_kill, function Trig_Kill_units_of_inactive_player_KillAlive)
+                call DestroyGroup(udg_unitgroup_kill)
+            endif
+            set udg_X=udg_X + 1
+        endloop
         return
     endif
     set udg_X=1
@@ -47418,7 +47456,7 @@ function Trig_player_destroyed_Func015Func010002002 takes nothing returns boolea
 endfunction
 
 function Trig_player_destroyed_Func015Func011002 takes nothing returns nothing
-    call KillUnit(GetEnumUnit())
+    call PlayerDestroyed_KillUnit(GetEnumUnit())
 endfunction
 
 function Trig_player_destroyed_Func015C takes nothing returns boolean

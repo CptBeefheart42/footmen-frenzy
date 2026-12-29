@@ -1607,7 +1607,23 @@ def check_solo_taverns(run, bot):
            [ab.get("after2"), ab.get("after3")], ["2", "2"])
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "leaver_hero_pick": check_leaver_hero_pick, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+def check_base_death_no_revive(run, bot):
+    """Heroes must not revive via Ankh or Reincarnation skills after their base is destroyed."""
+    check_files(run, bot, need_end=False)
+    s = run.one("setup")
+    run.eq("setup: ankh hero alive and both reincarnation skills learned",
+           [s.get("ankh"), s.get("skill1"), s.get("skill2")], ["1", "1", "1"])
+    by_case = {r.get("case"): r for r in run.rec("no_revive")}
+    for case, label in [
+        ("ankh", "Ankh of Reincarnation does not revive hero after base death"),
+        ("reincarn_A0TN", "Reincarnation skill (A0TN) does not revive hero after base death"),
+        ("reincarn_A0NM", "Reincarnation skill (A0NM) does not revive hero after base death"),
+    ]:
+        row = by_case.get(case, {})
+        run.eq(label, row.get("alive"), "0")
+
+
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "base_death_no_revive": check_base_death_no_revive, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "leaver_hero_pick": check_leaver_hero_pick, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire, "zeppelin": check_zeppelin}
 
 
