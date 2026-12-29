@@ -1089,14 +1089,18 @@ def check_pool_items(run, bot):
            (tg.get("pbi"), tg.get("pool"), tg.get("ud"), tg.get("h2")), ("1", "0", "1", "0"))
 
 
-def check_ally_hero_pick(run, bot):
-    """Mass-start ally hero pick on 799X: slot 1 picks its own hero (5/10 food), mass starts without forcing random
-    heroes on unpicked teammates, and slot 1 buys a hero for ally slot 2 in the team's Hero Tavern."""
-    check_files(run, bot, need_end=False)
+def check_own_hero_pick(run):
+    """Slot 1's own pick before the mass, the first step of the hero picks for a teammate."""
     slot1 = run.one("slot1")
     run.eq("before mass: ally-pick is not open yet", slot1.get("open"), "0")
-    run.eq("before mass: slot 1 picked its own hero", slot1.get("h1"), "1")
-    run.eq("before mass: slot 1 is at 5/10 food", slot1.get("food1"), "5/10")
+    run.eq("before mass: slot 1 picked its own hero at 5/10 food", [slot1.get("h1"), slot1.get("food1")], ["1", "5/10"])
+
+
+def check_ally_hero_pick(run, bot):
+    """Mass-start ally hero pick on 799X: the mass starts without forcing random heroes on teammates without one, and
+    slot 1 buys a hero in the team's Hero Tavern and gives it to slot 2 in the dialog."""
+    check_files(run, bot, need_end=False)
+    check_own_hero_pick(run)
     mass = run.one("mass")
     run.check("the mass began", "t" in mass, f"{mass}")
     run.eq("at mass: ally-pick opened", mass.get("open"), "1")
@@ -1106,6 +1110,20 @@ def check_ally_hero_pick(run, bot):
     run.eq("after ally pick: slot 1 kept 1 hero at 5/10 food", [final.get("h1"), final.get("food1")], ["1", "5/10"])
     run.eq("after ally pick: slot 2 received a hero at 5/10 food", [final.get("h2"), final.get("food2")], ["1", "5/10"])
     run.eq("after ally pick: unpicked slot 3 still has no forced random hero", final.get("h3"), "0")
+
+
+def check_leaver_hero_pick(run, bot):
+    """A teammate leaves without a hero before the mass on 799X: slot 1 buys one for them at once, without a dialog."""
+    check_files(run, bot, need_end=False)
+    check_own_hero_pick(run)
+    left = run.one("left")
+    run.eq("slot 3 left before the mass, without a hero, the base stands",
+           [left.get(k) for k in ("state", "mass", "h3", "base")], ["left", "0", "0", "1"])
+    final = run.one("final")
+    run.eq("the pick came before the mass", final.get("mass"), "0")
+    run.eq("the leaver, slot 3, received the hero", [final.get("h3"), final.get("h3owner")], ["1", "3"])
+    run.eq("slot 1 kept 1 hero at 5/10 food", [final.get("h1"), final.get("food1")], ["1", "5/10"])
+    run.eq("slot 2, still playing, has no hero", final.get("h2"), "0")
 
 
 def check_hero_taverns(run, bot):
@@ -1589,7 +1607,7 @@ def check_solo_taverns(run, bot):
            [ab.get("after2"), ab.get("after3")], ["2", "2"])
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "leaver_hero_pick": check_leaver_hero_pick, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire, "zeppelin": check_zeppelin}
 
 

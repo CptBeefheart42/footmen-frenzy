@@ -1,11 +1,11 @@
-// e2e scenario "ally_hero_pick" (799X): real-client verification of mass-start ally hero pick.
-//   1. Slot 1 (real client) picks their own hero before mass via real command-card tap on Tavern_HeroShop[1]
-//      (5/10 food: a hero costs 5, every player has room for a second click).
-//   2. Mass starts: HeroPick_AllyPickOpen becomes true; unpicked slots 2 & 3 get NO forced random hero.
-//   3. Slot 1 selects Team 1's Hero Tavern (Tavern_HeroShop[1]), opening the Ally Chooser dialog, clicks ally slot 2,
-//      then buys a hero for slot 2 in the Hero Tavern (real command-card tap, no paging).
-//   4. Verifies slot 1 still has 1 hero (5/10 food, unchanged by the ally pick), slot 2 received the chosen hero
-//      (5/10 food), and unpicked slot 3 still has no forced random hero.
+// Shared script of the e2e scenarios "ally_hero_pick" and "leaver_hero_pick" (799X): slot 1, the real client, picks a
+// hero for a teammate by real clicks in the team's Hero Tavern. Each scenario defines FF_E2E_AhLeaver.
+//   slot1      slot 1 buys their own hero before the mass (a hero costs 5 food; everyone has room for a second click)
+//   ally case  the mass begins: teammates 2 and 3 get no random hero (`mass`); slot 1 buys a hero, the dialog "Who is
+//              this hero for?" opens, and the click on its first button gives the hero to slot 2
+//   leaver     the map's own kick removes slot 3 before the mass (`left`); slot 1 buys a hero, which goes to slot 3
+//              without a question: slot 2 still plays and can pick for themselves
+//   final      who has a hero, and the food of the three players
 
 globals
     integer FF_E2E_ahWaited = 0
@@ -26,19 +26,21 @@ function FF_E2E_AhSelectShop takes nothing returns nothing
 endfunction
 
 function FF_E2E_AhFinish takes nothing returns nothing
-    call FF_E2E_Row("final,h1=" + FF_E2E_Bool(udg_herO[1] != null) + ",h2=" + FF_E2E_Bool(udg_herO[2] != null) + ",h2id=" + FF_us_Id2S(GetUnitTypeId(udg_herO[2])) + ",h3=" + FF_E2E_Bool(udg_herO[3] != null) + ",food1=" + FF_E2E_AhFood(1) + ",food2=" + FF_E2E_AhFood(2))
+    call FF_E2E_Row("final,mass=" + FF_E2E_Bool(udg_mass_active) + ",h1=" + FF_E2E_Bool(udg_herO[1] != null) + ",h2=" + FF_E2E_Bool(udg_herO[2] != null) + ",h2id=" + FF_us_Id2S(GetUnitTypeId(udg_herO[2])) + ",h3=" + FF_E2E_Bool(udg_herO[3] != null) + ",h3owner=" + I2S(GetPlayerId(GetOwningPlayer(udg_herO[3])) + 1) + ",food1=" + FF_E2E_AhFood(1) + ",food2=" + FF_E2E_AhFood(2) + ",food3=" + FF_E2E_AhFood(3))
     call FF_E2E_Done()
 endfunction
 
+// Slot 1's own hero came from the tavern's first button, which Single Draft then empties for the team; the button next
+// to it buys the hero for the teammate. With two teammates in need the dialog's first button names slot 2.
 function FF_E2E_AhPickAlly takes nothing returns nothing
-    // Selecting Tavern_HeroShop[1] while slot 1 already has a hero opens the Ally Chooser dialog (3 buttons:
-    // slot 2, slot 3, Cancel). Tapping 0.5 0.510 picks slot 2: slot 1 gets a wisp and the Hero Tavern selected.
-    // Slot 1's own hero came from the top-left button (category 1), which Single Draft then empties for the team;
-    // tapping the button next to it (category 2) buys that hero for slot 2.
+    local string steps = " seq wait 1; shot; tap 0.8322 0.8108; wait 2; shot"
+    if not FF_E2E_AhLeaver() then
+        set steps = steps + "; tap 0.5 0.510; wait 2; shot"
+    endif
     set FF_E2E_phase = FF_E2E_phase + 1
-    call FF_E2E_PhaseFile("WAIT " + I2S(FF_E2E_phase) + " seq wait 1; shot; tap 0.5 0.510; wait 2; shot; tap 0.8322 0.8108; wait 1; shot")
+    call FF_E2E_PhaseFile("WAIT " + I2S(FF_E2E_phase) + steps)
     call FF_E2E_AhSelectShop()
-    call FF_E2E_After(8.0, function FF_E2E_AhFinish)
+    call FF_E2E_After(12.0, function FF_E2E_AhFinish)
 endfunction
 
 function FF_E2E_AhAtMass takes nothing returns nothing
@@ -60,9 +62,24 @@ function FF_E2E_AhWaitMass takes nothing returns nothing
     call FF_E2E_After(2.0, function FF_E2E_AhAtMass)
 endfunction
 
+function FF_E2E_AhLeft takes nothing returns nothing
+    call FF_E2E_Row("left,slot=3,state=" + FF_E2E_State(Player(2)) + ",mass=" + FF_E2E_Bool(udg_mass_active) + ",base=" + FF_E2E_Bool(FF_UnitAlive(udg_base[3])) + ",h3=" + FF_E2E_Bool(udg_herO[3] != null))
+    call FF_E2E_AhPickAlly()
+endfunction
+
+function FF_E2E_AhKick takes nothing returns nothing
+    set FF_afk_slot = 3
+    call TriggerExecute(FF_afk_kickHook)
+    call FF_E2E_After(2.0, function FF_E2E_AhLeft)
+endfunction
+
 function FF_E2E_AhAfterSlot1 takes nothing returns nothing
     call FF_E2E_Row("slot1,open=" + FF_E2E_Bool(HeroPick_AllyPickOpen) + ",h1=" + FF_E2E_Bool(udg_herO[1] != null) + ",h1id=" + FF_us_Id2S(GetUnitTypeId(udg_herO[1])) + ",food1=" + FF_E2E_AhFood(1))
-    call FF_E2E_After(1.0, function FF_E2E_AhWaitMass)
+    if FF_E2E_AhLeaver() then
+        call FF_E2E_After(1.0, function FF_E2E_AhKick)
+    else
+        call FF_E2E_After(1.0, function FF_E2E_AhWaitMass)
+    endif
 endfunction
 
 function FF_E2E_AhTapSlot1 takes nothing returns nothing

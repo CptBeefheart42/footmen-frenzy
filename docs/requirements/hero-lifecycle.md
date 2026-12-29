@@ -20,7 +20,7 @@ Tavern, cannot buy from another team's taverns, and obeys team Carry and categor
 :map: 9v3
 :priority: P0
 :coverage: e2e
-:tests: tests/e2e/addons/hero_lifecycle/10-e2e-hero-lifecycle.j, tests/simulation/scenarios/799x_hero_lifecycle.lua, tests/simulation/scenarios/799x_hero_pick_rules.lua, tests/simulation/scenarios/799x_hero_pick_rules_ap.lua, tests/simulation/scenarios/799x_random_hero_team_pool.lua, tests/simulation/scenarios/799x_hero_pool_fair.lua
+:tests: tests/e2e/addons/hero_lifecycle/10-e2e-hero-lifecycle.j, tests/e2e/addons/hero_pick_for/10-e2e-hero-pick-for.j, tests/simulation/scenarios/799x_hero_lifecycle.lua, tests/simulation/scenarios/799x_hero_pick_rules.lua, tests/simulation/scenarios/799x_hero_pick_rules_ap.lua, tests/simulation/scenarios/799x_random_hero_team_pool.lua, tests/simulation/scenarios/799x_hero_pool_fair.lua
 
 Single Draft, All Pick, and All Random respect category/carry limits, team pools, Random
 Hero 3-use caps, and All Random `-repick` must never roll the exact same hero back.
