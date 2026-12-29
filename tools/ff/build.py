@@ -210,27 +210,55 @@ def add_settings(project: Project, folder: Path) -> None:
         (folder / '05-settings.j').write_text(settings_addon(project), encoding='utf-8', newline='\n')
 
 
-def settings_addon(project: Project) -> str:
-    """The map's settings as JASS constants: {"pooling": {"pub_open_s": 230}} -> FF_CFG_POOLING_PUB_OPEN_S = 230."""
-    lines = []
+def settings_lines(settings: dict) -> dict[str, str]:
+    """Maps each setting's JASS constant name to its full declaration line."""
+    lines: dict[str, str] = {}
 
     def walk(prefix: str, value) -> None:
         if isinstance(value, dict):
             for key, inner in value.items():
                 walk(f'{prefix}_{key}'.upper(), inner)
         elif isinstance(value, bool):
-            lines.append(f'    constant boolean {prefix} = {"true" if value else "false"}')
+            lines[prefix] = f'    constant boolean {prefix} = {"true" if value else "false"}'
         elif isinstance(value, int):
-            lines.append(f'    constant integer {prefix} = {value}')
+            lines[prefix] = f'    constant integer {prefix} = {value}'
         elif isinstance(value, float):
-            lines.append(f'    constant real {prefix} = {value}')
+            lines[prefix] = f'    constant real {prefix} = {value}'
         else:
             text = str(value).replace('\\', '\\\\').replace('"', '\\"')
-            lines.append(f'    constant string {prefix} = "{text}"')
+            lines[prefix] = f'    constant string {prefix} = "{text}"'
 
-    walk('FF_CFG', project.settings)
+    walk('FF_CFG', settings)
+    return lines
+
+
+def settings_addon(project: Project) -> str:
+    """The map's settings as JASS constants: {"pooling": {"pub_open_s": 230}} -> FF_CFG_POOLING_PUB_OPEN_S = 230."""
     return (f'// The settings of projects/{project.name}/project.json, written by ff build.\n'
-            'globals\n' + '\n'.join(lines) + '\nendglobals\n')
+            'globals\n' + '\n'.join(settings_lines(project.settings).values()) + '\nendglobals\n')
+
+
+def variant_script(project: Project, base_script: Path, out: Path, settings: dict) -> Path:
+    """Derives a settings-only variant's war3map.j from a built base map's war3map.j and checks it with pjass.
+
+    Simulation variants only differ by FF_CFG_* constants, so substituting them avoids repacking a full .w3x archive.
+    """
+    base_lines = settings_lines(project.settings)
+    new_lines = settings_lines(merged(project.settings, settings))
+    changed = {name: new_lines[name] for name in new_lines if base_lines.get(name) != new_lines[name]}
+    text = base_script.read_text(encoding='utf-8')
+    for name, replacement in changed.items():
+        if name not in base_lines:
+            raise BuildError(f'variant setting {name} is not defined in {project.name} base settings')
+        pattern = re.compile(rf'^[ \t]*{re.escape(base_lines[name].strip())}(?=\r?$)', re.M)
+        text, count = pattern.subn(replacement, text)
+        if count != 1:
+            raise BuildError(f'expected 1 declaration of {name} in {base_script}, found {count}')
+    out.mkdir(parents=True, exist_ok=True)
+    target = out / 'war3map.j'
+    target.write_text(text, encoding='utf-8')
+    check_script(target)
+    return target
 
 
 def pack(project: Project, sources: Path, start: Path, script: Path, packed: Path, missing: Path) -> None:

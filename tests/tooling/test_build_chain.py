@@ -41,7 +41,8 @@ ADDONS = {name: project.addons for name, project in projects().items()}
 def dotnet(project: str, *args: str, env: dict | None = None) -> subprocess.CompletedProcess:
     """Runs a built .NET tool of the repository and captures its output."""
     exe, base = toolchain.dotnet()
-    return subprocess.run([exe, 'run', '--project', str(REPO / project), '-c', 'Release', '--no-build', '--', *args],
+    dll = toolchain.dotnet_tool_dll(project)
+    return subprocess.run([exe, str(dll), *args],
                           capture_output=True, text=True, env={**base, 'FF_REPO': str(REPO), **(env or {})})
 
 
@@ -77,10 +78,8 @@ def same_value(text: str):
 
 
 def setUpModule():
-    exe, env = toolchain.dotnet()
     for project in ('tools/BalanceTool', 'tools/runner'):
-        subprocess.run([exe, 'build', str(REPO / project), '-c', 'Release', '-v', 'q', '-nologo'], env=env,
-                       check=True, capture_output=True)
+        toolchain.dotnet_tool_dll(project)
     blobs.fetch([UPDATE25])
 
 

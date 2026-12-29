@@ -24,6 +24,7 @@ import build  # noqa: E402
 import lookup  # noqa: E402
 import releases  # noqa: E402
 import shared_code  # noqa: E402
+import toolchain  # noqa: E402
 from install import install  # noqa: E402
 from repo import ROOT as REPO, projects  # noqa: E402
 
@@ -116,6 +117,52 @@ class SettingsTest(unittest.TestCase):
         for name, project in projects().items():
             with self.subTest(project=name):
                 self.assertIn('constant boolean FF_CFG_HEROES_GUARDIAN = false', build.settings_addon(project))
+
+    def test_variant_script_substitutes_only_changed_settings(self):
+        proj = projects()['799x']
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / 'base.j'
+            base.write_text(build.settings_addon(proj), encoding='utf-8')
+            out = Path(tmp) / 'variant'
+            with unittest.mock.patch.object(build, 'check_script') as check:
+                target = build.variant_script(proj, base, out, {'taverns': {'per_player': True}})
+            check.assert_called_once_with(target)
+            text = target.read_text(encoding='utf-8')
+            self.assertIn('constant boolean FF_CFG_TAVERNS_PER_PLAYER = true', text)
+            self.assertIn('constant integer FF_CFG_POOLING_PUB_OPEN_S = 230', text)
+            with self.assertRaises(build.BuildError):
+                build.variant_script(proj, base, out, {'unknown': {'flag': True}})
+
+
+class ToolchainTest(unittest.TestCase):
+    """dotnet_tool_dll builds a .NET tool once per process and reuses the compiled dll."""
+
+    def test_dotnet_tool_dll_caches_after_first_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            proj_dir = fake_root / 'tools' / 'demo'
+            proj_dir.mkdir(parents=True)
+            (proj_dir / 'Demo.csproj').write_text(
+                '<Project><PropertyGroup><TargetFramework>net6.0</TargetFramework>'
+                '<AssemblyName>DemoApp</AssemblyName></PropertyGroup></Project>',
+                encoding='utf-8',
+            )
+            dll = proj_dir / 'bin' / 'Release' / 'net6.0' / 'DemoApp.dll'
+
+            def fake_build(cmd, env=None):
+                dll.parent.mkdir(parents=True, exist_ok=True)
+                dll.write_bytes(b'dll')
+                return subprocess.CompletedProcess(cmd, 0)
+
+            with unittest.mock.patch.object(toolchain, 'ROOT', fake_root), \
+                 unittest.mock.patch.dict(toolchain._BUILT_TOOLS, {}, clear=True), \
+                 unittest.mock.patch.object(toolchain, 'dotnet', return_value=('dotnet', {})), \
+                 unittest.mock.patch('subprocess.run', side_effect=fake_build) as mock_run:
+                first = toolchain.dotnet_tool_dll('tools/demo')
+                second = toolchain.dotnet_tool_dll('tools/demo')
+                self.assertEqual(first, dll)
+                self.assertEqual(second, dll)
+                self.assertEqual(mock_run.call_count, 1)
 
 
 class ReleaseTest(unittest.TestCase):

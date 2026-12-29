@@ -36,7 +36,23 @@ jobs:
         env:
           FF_BLOB_URL: ${{ github.server_url }}/${{ github.repository }}/releases/download/blobs/{sha256}
           FF_BLOB_TOKEN: ${{ secrets.BLOB_TOKEN }}
-        run: python3 tools/ff check
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "push" ]; then
+            if curl -sSf -H "Authorization: token $TOKEN" "$API/commits/$GITHUB_SHA/status" | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)
+          ok = any(s.get("status") == "success" and (s.get("context") or "").startswith("check / check")
+                   for s in data.get("statuses") or [])
+          sys.exit(0 if ok else 1)
+          '; then
+              echo "Commit $GITHUB_SHA already passed check; skipping redundant ff check"
+              exit 0
+            fi
+          fi
+          python3 tools/ff check
       - name: Build the release
         env:
           FF_BLOB_URL: ${{ github.server_url }}/${{ github.repository }}/releases/download/blobs/{sha256}

@@ -36,6 +36,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -50,7 +51,7 @@ import objecttypes  # noqa: E402
 import pr  # noqa: E402
 import releases  # noqa: E402
 import toolchain  # noqa: E402
-from build import Branding, BuildError, build  # noqa: E402
+from build import Branding, BuildError, build, variant_script  # noqa: E402
 from install import install, maps_folder  # noqa: E402
 from repo import BUILD, ROOT, project, projects, setting  # noqa: E402
 from wiki import export as wiki  # noqa: E402
@@ -114,6 +115,22 @@ SIM_VARIANTS = {'799x-pertav': ('799x', {'taverns': {'per_player': True}}),
                 '799x-guardian': ('799x', {'heroes': {'guardian': True}})}
 
 
+def _build_projects_parallel(items: list[tuple[str, object, str]]) -> dict[str, Exception | None]:
+    """Builds multiple map projects in parallel after pre-building tools/runner once."""
+    toolchain.dotnet_tool_dll('tools/runner')
+
+    def _one(item):
+        name, proj, filename = item
+        try:
+            build(proj, filename)
+            return name, None
+        except (BuildError, toolchain.MissingTool, RuntimeError) as error:
+            return name, error
+
+    with ThreadPoolExecutor(max_workers=max(1, len(items))) as pool:
+        return dict(pool.map(_one, items))
+
+
 def simulate(scenarios: list[str] | None = None, build_maps: bool = True) -> int:
     """Plays the simulation scenarios against both maps' built scripts, then checks the files they wrote against
     efl-bot's parser (skipped without an efl-bot checkout)."""
@@ -122,13 +139,18 @@ def simulate(scenarios: list[str] | None = None, build_maps: bool = True) -> int
     shutil.rmtree(sim, ignore_errors=True)
     lua_dir.mkdir(parents=True)
     pairs = [str(ROOT / 'data' / 'common.j'), str(lua_dir / 'common.lua'), str(ROOT / 'data' / 'Blizzard.j'), str(lua_dir / 'Blizzard.lua')]
-    for name, proj in projects().items():
-        if build_maps:
-            build(proj, f'{name}-sim.w3x')
+    all_projects = projects()
+    if build_maps:
+        errors = _build_projects_parallel([(name, proj, f'{name}-sim.w3x') for name, proj in all_projects.items()])
+        for name, error in errors.items():
+            if error is not None:
+                print(error)
+                return 1
+    for name in all_projects:
         pairs += [str(BUILD / name / 'war3map.j'), str(lua_dir / f'{name}.lua')]
     for variant, (base, settings) in SIM_VARIANTS.items():
-        build(project(base), f'{variant}-sim.w3x', BUILD / variant, settings)
-        pairs += [str(BUILD / variant / 'war3map.j'), str(lua_dir / f'{variant}.lua')]
+        script = variant_script(project(base), BUILD / base / 'war3map.j', BUILD / variant, settings)
+        pairs += [str(script), str(lua_dir / f'{variant}.lua')]
     if toolchain.run_dotnet_tool('tools/runner', ['jass-to-lua', *pairs]) != 0:
         print('could not turn the map scripts into Lua')
         return 1
@@ -180,12 +202,16 @@ def check() -> int:
         print(f'== {label}')
         if subprocess.run(command, cwd=ROOT, env=test_environment()).returncode != 0:
             failed.append(label)
-    for name, proj in projects().items():
-        print(f'== build {name}')
-        try:
-            build(proj, f'{name}-check.w3x')
-        except (BuildError, toolchain.MissingTool) as error:
-            print(error)
+    all_projects = projects()
+    print('== build ' + ', '.join(all_projects))
+    try:
+        build_errors = _build_projects_parallel([(name, proj, f'{name}-check.w3x') for name, proj in all_projects.items()])
+    except (toolchain.MissingTool, RuntimeError) as error:
+        print(error)
+        build_errors = {name: error for name in all_projects}
+    for name, error in build_errors.items():
+        if error is not None:
+            print(f'{name}: {error}')
             failed.append(f'build {name}')
     if not any(f.startswith('build') for f in failed):
         print('== wiki')
