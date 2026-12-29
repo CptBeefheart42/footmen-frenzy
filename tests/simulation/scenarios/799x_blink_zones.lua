@@ -19,10 +19,26 @@ local function spawnHeroAtCenter(slot)
 end
 
 local CORNERS = {
-    { team = 1, owner = 1, ally = 2, enemy = 4, kills = { gg_rct_T1_SHOP_KILL_1, gg_rct_T1_SHOP_KILL_2, gg_rct_T1_SHOP_KILL_3 }, block = gg_rct_T1_SHOP_BLOCK_1 },
-    { team = 2, owner = 4, ally = 5, enemy = 1, kills = { gg_rct_T2_SHOP_KILL_1, gg_rct_T2_SHOP_KILL_2, gg_rct_T2_SHOP_KILL_3 }, block = gg_rct_T2_SHOP_BLOCK_1 },
-    { team = 3, owner = 7, ally = 8, enemy = 1, kills = { gg_rct_T3_SHOP_KILL_1, gg_rct_T3_SHOP_KILL_2, gg_rct_T3_SHOP_KILL_3 }, block = gg_rct_T3_SHOP_BLOCK_1 },
-    { team = 4, owner = 10, ally = 11, enemy = 1, kills = { gg_rct_T4_SHOP_KILL_1, gg_rct_T4_SHOP_KILL_2, gg_rct_T4_SHOP_KILL_3 }, block = gg_rct_T4_SHOP_BLOCK_1 },
+    {
+        team = 1, owner = 1, ally = 2, enemy = 4, dx = 50, dy = -50,
+        kills = { gg_rct_T1_SHOP_KILL_1, gg_rct_T1_SHOP_KILL_2, gg_rct_T1_SHOP_KILL_3 },
+        blocks = { gg_rct_T1_SHOP_BLOCK_1, gg_rct_T1_SHOP_BLOCK_2, gg_rct_T1_SHOP_BLOCK_3, gg_rct_T1_SHOP_BLOCK_4, gg_rct_T1_SHOP_BLOCK_5, gg_rct_T1_SHOP_BLOCK_6, gg_rct_T1_SHOP_BLOCK_7 },
+    },
+    {
+        team = 2, owner = 4, ally = 5, enemy = 1, dx = -50, dy = -50,
+        kills = { gg_rct_T2_SHOP_KILL_1, gg_rct_T2_SHOP_KILL_2, gg_rct_T2_SHOP_KILL_3 },
+        blocks = { gg_rct_T2_SHOP_BLOCK_1, gg_rct_T2_SHOP_BLOCK_2, gg_rct_T2_SHOP_BLOCK_3, gg_rct_T2_SHOP_BLOCK_4, gg_rct_T2_SHOP_BLOCK_5, gg_rct_T2_SHOP_BLOCK_6, gg_rct_T2_SHOP_BLOCK_7 },
+    },
+    {
+        team = 3, owner = 7, ally = 8, enemy = 1, dx = -50, dy = 50,
+        kills = { gg_rct_T3_SHOP_KILL_1, gg_rct_T3_SHOP_KILL_2, gg_rct_T3_SHOP_KILL_3 },
+        blocks = { gg_rct_T3_SHOP_BLOCK_1, gg_rct_T3_SHOP_BLOCK_2, gg_rct_T3_SHOP_BLOCK_3, gg_rct_T3_SHOP_BLOCK_4, gg_rct_T3_SHOP_BLOCK_5, gg_rct_T3_SHOP_BLOCK_6, gg_rct_T3_SHOP_BLOCK_7 },
+    },
+    {
+        team = 4, owner = 10, ally = 11, enemy = 1, dx = 50, dy = 50,
+        kills = { gg_rct_T4_SHOP_KILL_1, gg_rct_T4_SHOP_KILL_2, gg_rct_T4_SHOP_KILL_3 },
+        blocks = { gg_rct_T4_SHOP_BLOCK_1, gg_rct_T4_SHOP_BLOCK_2, gg_rct_T4_SHOP_BLOCK_3, gg_rct_T4_SHOP_BLOCK_4, gg_rct_T4_SHOP_BLOCK_5, gg_rct_T4_SHOP_BLOCK_6, gg_rct_T4_SHOP_BLOCK_7 },
+    },
 }
 
 T.check("own team and allies can enter their own corner shop deathzones safely", function()
@@ -45,7 +61,8 @@ T.check("own team and allies can enter their own corner shop deathzones safely",
     end
 end)
 
-T.check("enemies entering any team's corner shop deathzone lose Ankh and die", function()
+T.check("enemies entering any team's corner shop deathzone are pushed 350 toward center, lose Ankh, and die", function()
+    local cx, cy = center(gg_rct_ENTIRE_MAP)
     for _, c in ipairs(CORNERS) do
         for i, rect in ipairs(c.kills) do
             local enemy = spawnHeroAtCenter(c.enemy)
@@ -55,26 +72,35 @@ T.check("enemies entering any team's corner shop deathzone lose Ankh and die", f
             SetUnitPosition(enemy, x, y)
             T.ok(not UnitAlive(enemy), ("enemy killed in T%d kill rect %d"):format(c.team, i))
             T.ok(not UnitHasItemOfTypeBJ(enemy, FourCC("ankh")), ("enemy ankh stripped in T%d kill rect %d"):format(c.team, i))
+            local distBefore = math.sqrt((x - cx) ^ 2 + (y - cy) ^ 2)
+            local distAfter = math.sqrt((GetUnitX(enemy) - cx) ^ 2 + (GetUnitY(enemy) - cy) ^ 2)
+            T.ok(distAfter < distBefore - 200, ("enemy moved toward center in T%d kill rect %d"):format(c.team, i))
             RemoveUnit(enemy)
         end
     end
 end)
 
-T.check("corner shop perimeter pushes enemies back while allowing allies", function()
+T.check("all 7 corner shop perimeter rects per team push enemies toward center while allowing allies", function()
     for _, c in ipairs(CORNERS) do
-        local bx, by = center(c.block)
         local own = spawnHeroAtCenter(c.owner)
-        SetUnitPosition(own, bx, by)
-        T.eq(math.floor(GetUnitX(own) + 0.5), math.floor(bx + 0.5), ("T%d owner not pushed x"):format(c.team))
-        T.eq(math.floor(GetUnitY(own) + 0.5), math.floor(by + 0.5), ("T%d owner not pushed y"):format(c.team))
-        RemoveUnit(own)
+        for i, rect in ipairs(c.blocks) do
+            local bx, by = center(rect)
+            SetUnitPosition(own, 0.0, -256.0)
+            SetUnitPosition(own, bx, by)
+            T.eq(math.floor(GetUnitX(own) + 0.5), math.floor(bx + 0.5), ("T%d owner not pushed x in block %d"):format(c.team, i))
+            T.eq(math.floor(GetUnitY(own) + 0.5), math.floor(by + 0.5), ("T%d owner not pushed y in block %d"):format(c.team, i))
 
-        local enemy = spawnHeroAtCenter(c.enemy)
-        SetUnitPosition(enemy, bx, by)
-        T.ok(UnitAlive(enemy), ("enemy stays alive at T%d shop block"):format(c.team))
-        local moved = math.abs(GetUnitX(enemy) - bx) > 1 or math.abs(GetUnitY(enemy) - by) > 1
-        T.ok(moved, ("enemy pushed back from T%d shop block"):format(c.team))
-        RemoveUnit(enemy)
+            local enemy = spawnHeroAtCenter(c.enemy)
+            SetUnitPosition(enemy, bx, by)
+            local gx, gy = GetUnitX(enemy) - bx, GetUnitY(enemy) - by
+            T.ok(gx * c.dx > 0, ("enemy pushed in x sign (%+d) at T%d block %d"):format(c.dx, c.team, i))
+            T.ok(gy * c.dy > 0, ("enemy pushed in y sign (%+d) at T%d block %d"):format(c.dy, c.team, i))
+            if i == 1 then
+                T.ok(UnitAlive(enemy), ("enemy stays alive at T%d shop block 1"):format(c.team))
+            end
+            RemoveUnit(enemy)
+        end
+        RemoveUnit(own)
     end
 end)
 

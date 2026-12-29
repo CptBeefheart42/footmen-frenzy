@@ -22989,23 +22989,34 @@ function InitTrig_GM_send_messages takes nothing returns nothing
 endfunction
 
 //===========================================================================
-// Trigger: block from shop t1
+// Trigger: block from shop t1..t4 & kill blink shop t1..t4
 //===========================================================================
+function ShopZone_PushUnit takes real dx, real dy returns nothing
+    local unit u = GetTriggerUnit()
+    call SetUnitPosition(u, GetUnitX(u) + dx, GetUnitY(u) + dy)
+    set u = null
+endfunction
+
+function ShopZone_KillEnemy takes string msg returns nothing
+    local unit u = GetTriggerUnit()
+    local real ux = GetUnitX(u)
+    local real uy = GetUnitY(u)
+    local real ang = Atan2(GetRectCenterY(gg_rct_ENTIRE_MAP) - uy, GetRectCenterX(gg_rct_ENTIRE_MAP) - ux)
+    call SetUnitPosition(u, ux + 350.00 * Cos(ang), uy + 350.00 * Sin(ang))
+    call UnitRemoveItemSwapped(GetItemOfTypeFromUnitBJ(u, 'ankh'), u)
+    call KillUnit(u)
+    call DisplayTextToPlayer(GetTriggerPlayer(), 0.0, 0.0, msg)
+    set u = null
+endfunction
+
 function Trig_block_from_shop_t1_Conditions takes nothing returns boolean
-    if ( not ( IsUnitEnemy(GetTriggerUnit(), Player(0)) == true ) ) then
-        return false
-    endif
-    return true
+    return IsUnitEnemy(GetTriggerUnit(), Player(0))
 endfunction
 
 function Trig_block_from_shop_t1_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_point=OffsetLocation(GetUnitLoc(udg_temp_unit), 50.00, - 50.00)
-    call SetUnitPositionLoc(udg_temp_unit, udg_temp_point)
-    call RemoveLocation(udg_temp_point)
+    call ShopZone_PushUnit(50.00, - 50.00)
 endfunction
 
-//===========================================================================
 function InitTrig_block_from_shop_t1 takes nothing returns nothing
     set gg_trg_block_from_shop_t1=CreateTrigger()
     call TriggerRegisterEnterRectSimple(gg_trg_block_from_shop_t1, gg_rct_T1_SHOP_BLOCK_1)
@@ -23019,24 +23030,14 @@ function InitTrig_block_from_shop_t1 takes nothing returns nothing
     call TriggerAddAction(gg_trg_block_from_shop_t1, function Trig_block_from_shop_t1_Actions)
 endfunction
 
-//===========================================================================
-// Trigger: block from shop t2
-//===========================================================================
 function Trig_block_from_shop_t2_Conditions takes nothing returns boolean
-    if ( not ( IsUnitEnemy(GetTriggerUnit(), Player(3)) == true ) ) then
-        return false
-    endif
-    return true
+    return IsUnitEnemy(GetTriggerUnit(), Player(3))
 endfunction
 
 function Trig_block_from_shop_t2_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_point=OffsetLocation(GetUnitLoc(udg_temp_unit), - 50.00, - 50.00)
-    call SetUnitPositionLoc(udg_temp_unit, udg_temp_point)
-    call RemoveLocation(udg_temp_point)
+    call ShopZone_PushUnit(- 50.00, - 50.00)
 endfunction
 
-//===========================================================================
 function InitTrig_block_from_shop_t2 takes nothing returns nothing
     set gg_trg_block_from_shop_t2=CreateTrigger()
     call TriggerRegisterEnterRectSimple(gg_trg_block_from_shop_t2, gg_rct_T2_SHOP_BLOCK_1)
@@ -23050,24 +23051,14 @@ function InitTrig_block_from_shop_t2 takes nothing returns nothing
     call TriggerAddAction(gg_trg_block_from_shop_t2, function Trig_block_from_shop_t2_Actions)
 endfunction
 
-//===========================================================================
-// Trigger: block from shop t3
-//===========================================================================
 function Trig_block_from_shop_t3_Conditions takes nothing returns boolean
-    if ( not ( IsUnitEnemy(GetTriggerUnit(), Player(6)) == true ) ) then
-        return false
-    endif
-    return true
+    return IsUnitEnemy(GetTriggerUnit(), Player(6))
 endfunction
 
 function Trig_block_from_shop_t3_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_point=OffsetLocation(GetUnitLoc(udg_temp_unit), - 50.00, 50.00)
-    call SetUnitPositionLoc(udg_temp_unit, udg_temp_point)
-    call RemoveLocation(udg_temp_point)
+    call ShopZone_PushUnit(- 50.00, 50.00)
 endfunction
 
-//===========================================================================
 function InitTrig_block_from_shop_t3 takes nothing returns nothing
     set gg_trg_block_from_shop_t3=CreateTrigger()
     call TriggerRegisterEnterRectSimple(gg_trg_block_from_shop_t3, gg_rct_T3_SHOP_BLOCK_1)
@@ -23081,24 +23072,14 @@ function InitTrig_block_from_shop_t3 takes nothing returns nothing
     call TriggerAddAction(gg_trg_block_from_shop_t3, function Trig_block_from_shop_t3_Actions)
 endfunction
 
-//===========================================================================
-// Trigger: block from shop t4
-//===========================================================================
 function Trig_block_from_shop_t4_Conditions takes nothing returns boolean
-    if ( not ( IsUnitEnemy(GetTriggerUnit(), Player(9)) == true ) ) then
-        return false
-    endif
-    return true
+    return IsUnitEnemy(GetTriggerUnit(), Player(9))
 endfunction
 
 function Trig_block_from_shop_t4_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_point=OffsetLocation(GetUnitLoc(udg_temp_unit), 50.00, 50.00)
-    call SetUnitPositionLoc(udg_temp_unit, udg_temp_point)
-    call RemoveLocation(udg_temp_point)
+    call ShopZone_PushUnit(50.00, 50.00)
 endfunction
 
-//===========================================================================
 function InitTrig_block_from_shop_t4 takes nothing returns nothing
     set gg_trg_block_from_shop_t4=CreateTrigger()
     call TriggerRegisterEnterRectSimple(gg_trg_block_from_shop_t4, gg_rct_T4_SHOP_BLOCK_1)
@@ -23112,31 +23093,14 @@ function InitTrig_block_from_shop_t4 takes nothing returns nothing
     call TriggerAddAction(gg_trg_block_from_shop_t4, function Trig_block_from_shop_t4_Actions)
 endfunction
 
-//===========================================================================
-// Trigger: kill blink shop t1
-//===========================================================================
 function Trig_kill_blink_shop_t1_Conditions takes nothing returns boolean
-    if ( not ( IsUnitEnemy(GetTriggerUnit(), Player(0)) == true ) ) then
-        return false
-    endif
-    return true
+    return IsUnitEnemy(GetTriggerUnit(), Player(0))
 endfunction
 
 function Trig_kill_blink_shop_t1_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_point_caster=GetUnitLoc(udg_temp_unit)
-    set udg_temp_degree=AngleBetweenPoints(udg_temp_point_caster, GetRectCenter(gg_rct_ENTIRE_MAP))
-    set udg_temp_point=PolarProjectionBJ(udg_temp_point_caster, 350.00, udg_temp_degree)
-    call SetUnitPositionLoc(udg_temp_unit, udg_temp_point)
-    call UnitRemoveItemSwapped(GetItemOfTypeFromUnitBJ(udg_temp_unit, 'ankh'), udg_temp_unit)
-    call KillUnit(udg_temp_unit)
-    set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
-    call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_1109")
-    call DestroyForce(udg_temp_playergroup)
-    call RemoveLocation(udg_temp_point)
+    call ShopZone_KillEnemy("TRIGSTR_1109")
 endfunction
 
-//===========================================================================
 function InitTrig_kill_blink_shop_t1 takes nothing returns nothing
     set gg_trg_kill_blink_shop_t1=CreateTrigger()
     call TriggerRegisterEnterRectSimple(gg_trg_kill_blink_shop_t1, gg_rct_T1_SHOP_KILL_1)
@@ -23146,31 +23110,14 @@ function InitTrig_kill_blink_shop_t1 takes nothing returns nothing
     call TriggerAddAction(gg_trg_kill_blink_shop_t1, function Trig_kill_blink_shop_t1_Actions)
 endfunction
 
-//===========================================================================
-// Trigger: kill blink shop t2
-//===========================================================================
 function Trig_kill_blink_shop_t2_Conditions takes nothing returns boolean
-    if ( not ( IsUnitEnemy(GetTriggerUnit(), Player(3)) == true ) ) then
-        return false
-    endif
-    return true
+    return IsUnitEnemy(GetTriggerUnit(), Player(3))
 endfunction
 
 function Trig_kill_blink_shop_t2_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_point_caster=GetUnitLoc(udg_temp_unit)
-    set udg_temp_degree=AngleBetweenPoints(udg_temp_point_caster, GetRectCenter(gg_rct_ENTIRE_MAP))
-    set udg_temp_point=PolarProjectionBJ(udg_temp_point_caster, 350.00, udg_temp_degree)
-    call SetUnitPositionLoc(udg_temp_unit, udg_temp_point)
-    call UnitRemoveItemSwapped(GetItemOfTypeFromUnitBJ(udg_temp_unit, 'ankh'), udg_temp_unit)
-    call KillUnit(udg_temp_unit)
-    set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
-    call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_2332")
-    call DestroyForce(udg_temp_playergroup)
-    call RemoveLocation(udg_temp_point)
+    call ShopZone_KillEnemy("TRIGSTR_2332")
 endfunction
 
-//===========================================================================
 function InitTrig_kill_blink_shop_t2 takes nothing returns nothing
     set gg_trg_kill_blink_shop_t2=CreateTrigger()
     call TriggerRegisterEnterRectSimple(gg_trg_kill_blink_shop_t2, gg_rct_T2_SHOP_KILL_1)
@@ -23180,31 +23127,14 @@ function InitTrig_kill_blink_shop_t2 takes nothing returns nothing
     call TriggerAddAction(gg_trg_kill_blink_shop_t2, function Trig_kill_blink_shop_t2_Actions)
 endfunction
 
-//===========================================================================
-// Trigger: kill blink shop t3
-//===========================================================================
 function Trig_kill_blink_shop_t3_Conditions takes nothing returns boolean
-    if ( not ( IsUnitEnemy(GetTriggerUnit(), Player(6)) == true ) ) then
-        return false
-    endif
-    return true
+    return IsUnitEnemy(GetTriggerUnit(), Player(6))
 endfunction
 
 function Trig_kill_blink_shop_t3_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_point_caster=GetUnitLoc(udg_temp_unit)
-    set udg_temp_degree=AngleBetweenPoints(udg_temp_point_caster, GetRectCenter(gg_rct_ENTIRE_MAP))
-    set udg_temp_point=PolarProjectionBJ(udg_temp_point_caster, 350.00, udg_temp_degree)
-    call SetUnitPositionLoc(udg_temp_unit, udg_temp_point)
-    call UnitRemoveItemSwapped(GetItemOfTypeFromUnitBJ(udg_temp_unit, 'ankh'), udg_temp_unit)
-    call KillUnit(udg_temp_unit)
-    set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
-    call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_4019")
-    call DestroyForce(udg_temp_playergroup)
-    call RemoveLocation(udg_temp_point)
+    call ShopZone_KillEnemy("TRIGSTR_4019")
 endfunction
 
-//===========================================================================
 function InitTrig_kill_blink_shop_t3 takes nothing returns nothing
     set gg_trg_kill_blink_shop_t3=CreateTrigger()
     call TriggerRegisterEnterRectSimple(gg_trg_kill_blink_shop_t3, gg_rct_T3_SHOP_KILL_1)
@@ -23214,31 +23144,14 @@ function InitTrig_kill_blink_shop_t3 takes nothing returns nothing
     call TriggerAddAction(gg_trg_kill_blink_shop_t3, function Trig_kill_blink_shop_t3_Actions)
 endfunction
 
-//===========================================================================
-// Trigger: kill blink shop t4
-//===========================================================================
 function Trig_kill_blink_shop_t4_Conditions takes nothing returns boolean
-    if ( not ( IsUnitEnemy(GetTriggerUnit(), Player(9)) == true ) ) then
-        return false
-    endif
-    return true
+    return IsUnitEnemy(GetTriggerUnit(), Player(9))
 endfunction
 
 function Trig_kill_blink_shop_t4_Actions takes nothing returns nothing
-    set udg_temp_unit=GetTriggerUnit()
-    set udg_temp_point_caster=GetUnitLoc(udg_temp_unit)
-    set udg_temp_degree=AngleBetweenPoints(udg_temp_point_caster, GetRectCenter(gg_rct_ENTIRE_MAP))
-    set udg_temp_point=PolarProjectionBJ(udg_temp_point_caster, 350.00, udg_temp_degree)
-    call SetUnitPositionLoc(udg_temp_unit, udg_temp_point)
-    call UnitRemoveItemSwapped(GetItemOfTypeFromUnitBJ(udg_temp_unit, 'ankh'), udg_temp_unit)
-    call KillUnit(udg_temp_unit)
-    set udg_temp_playergroup=GetForceOfPlayer(GetTriggerPlayer())
-    call DisplayTextToForce(udg_temp_playergroup, "TRIGSTR_4495")
-    call DestroyForce(udg_temp_playergroup)
-    call RemoveLocation(udg_temp_point)
+    call ShopZone_KillEnemy("TRIGSTR_4495")
 endfunction
 
-//===========================================================================
 function InitTrig_kill_blink_shop_t4 takes nothing returns nothing
     set gg_trg_kill_blink_shop_t4=CreateTrigger()
     call TriggerRegisterEnterRectSimple(gg_trg_kill_blink_shop_t4, gg_rct_T4_SHOP_KILL_1)
@@ -23966,80 +23879,55 @@ function InitTrig_remove_timer_repick takes nothing returns nothing
 endfunction
 
 //===========================================================================
-// Trigger: Tech Delay T1
-//
-// CHECK #2 - OK
+// Trigger: Tech Delay T1..T3
 //===========================================================================
-function Trig_Tech_Delay_T1_Func005Func001C takes nothing returns boolean
-    if ( not ( udg_version == 5 ) ) then
-        return false
-    endif
-    return true
-endfunction
-
-function Trig_Tech_Delay_T1_Func005A takes nothing returns nothing
-    if ( Trig_Tech_Delay_T1_Func005Func001C() ) then
-        call SetPlayerTechResearchedSwap('R00D', 1, GetEnumPlayer())
-        call EnableTrigger(gg_trg_ten)
-        call EnableTrigger(gg_trg_five)
-    else
-        call DoNothing()
-    endif
+function TechDelay_UnlockAll takes integer techId returns nothing
+    local integer i = 0
+    loop
+        exitwhen i > 11
+        if IsPlayerInForce(Player(i), udg_all_players) then
+            call SetPlayerTechResearchedSwap(techId, 1, Player(i))
+        endif
+        set i = i + 1
+    endloop
 endfunction
 
 function Trig_Tech_Delay_T1_Actions takes nothing returns nothing
     call TimerDialogDisplayBJ(false, udg_timer_window_tech_delay)
     call DisplayTextToForce(udg_all_players, "TRIGSTR_1095")
     call PlaySoundBJ(gg_snd_TaurenTotemWhat1)
-    call ForForce(udg_all_players, function Trig_Tech_Delay_T1_Func005A)
+    if udg_version == 5 then
+        call TechDelay_UnlockAll('R00D')
+        call EnableTrigger(gg_trg_ten)
+        call EnableTrigger(gg_trg_five)
+    endif
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
-//===========================================================================
 function InitTrig_Tech_Delay_T1 takes nothing returns nothing
     set gg_trg_Tech_Delay_T1=CreateTrigger()
     call TriggerRegisterTimerExpireEventBJ(gg_trg_Tech_Delay_T1, udg_timer_tech_delay_t1)
     call TriggerAddAction(gg_trg_Tech_Delay_T1, function Trig_Tech_Delay_T1_Actions)
 endfunction
 
-//===========================================================================
-// Trigger: Tech Delay T2
-//
-// CHECK #2 - OK
-//===========================================================================
-function Trig_Tech_Delay_T2_Func003A takes nothing returns nothing
-    call SetPlayerTechResearchedSwap('R00G', 1, GetEnumPlayer())
-endfunction
-
 function Trig_Tech_Delay_T2_Actions takes nothing returns nothing
     call DisplayTextToForce(udg_all_players, "TRIGSTR_11110")
-    call ForForce(udg_all_players, function Trig_Tech_Delay_T2_Func003A)
+    call TechDelay_UnlockAll('R00G')
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
-//===========================================================================
 function InitTrig_Tech_Delay_T2 takes nothing returns nothing
     set gg_trg_Tech_Delay_T2=CreateTrigger()
     call TriggerRegisterTimerExpireEventBJ(gg_trg_Tech_Delay_T2, udg_timer_tech_delay_t2)
     call TriggerAddAction(gg_trg_Tech_Delay_T2, function Trig_Tech_Delay_T2_Actions)
 endfunction
 
-//===========================================================================
-// Trigger: Tech Delay T3
-//
-// CHECK #2 - OK
-//===========================================================================
-function Trig_Tech_Delay_T3_Func003A takes nothing returns nothing
-    call SetPlayerTechResearchedSwap('R00E', 1, GetEnumPlayer())
-endfunction
-
 function Trig_Tech_Delay_T3_Actions takes nothing returns nothing
     call DisplayTextToForce(udg_all_players, "TRIGSTR_6626")
-    call ForForce(udg_all_players, function Trig_Tech_Delay_T3_Func003A)
+    call TechDelay_UnlockAll('R00E')
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
-//===========================================================================
 function InitTrig_Tech_Delay_T3 takes nothing returns nothing
     set gg_trg_Tech_Delay_T3=CreateTrigger()
     call TriggerRegisterTimerExpireEventBJ(gg_trg_Tech_Delay_T3, udg_timer_tech_delay_t3)

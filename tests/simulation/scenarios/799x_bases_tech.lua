@@ -31,26 +31,31 @@ end)
 
 -- Advance past T1 delay (240s from game start).
 advanceTo(startT + 245)
-T.check("at 240s T1 unlocks R00D and enables five/ten spawn loops while T2/T3 remain locked", function()
-    T.eq(tech(1, "R00D"), 1, "R00D unlocked at 240s")
-    T.eq(tech(4, "R00D"), 1, "R00D unlocked for other teams too")
-    T.eq(tech(1, "R00G"), 0, "R00G still locked at 245s")
-    T.eq(tech(1, "R00E"), 0, "R00E still locked at 245s")
+T.check("at 240s T1 unlocks R00D for all active players and enables five/ten spawn loops while T2/T3 remain locked", function()
+    for _, slot in ipairs({ 1, 2, 4 }) do
+        T.eq(tech(slot, "R00D"), 1, ("R00D unlocked at 240s for seat %d"):format(slot))
+        T.eq(tech(slot, "R00G"), 0, ("R00G still locked at 245s for seat %d"):format(slot))
+        T.eq(tech(slot, "R00E"), 0, ("R00E still locked at 245s for seat %d"):format(slot))
+    end
     T.ok(IsTriggerEnabled(gg_trg_five), "five-second spawn loop enabled at T1")
     T.ok(IsTriggerEnabled(gg_trg_ten), "ten-second spawn loop enabled at T1")
 end)
 
 -- Advance past T2 delay (540s from game start).
 advanceTo(startT + 545)
-T.check("at 540s T2 unlocks R00G while T3 remains locked", function()
-    T.eq(tech(1, "R00G"), 1, "R00G unlocked at 540s")
-    T.eq(tech(1, "R00E"), 0, "R00E still locked at 545s")
+T.check("at 540s T2 unlocks R00G for all active players while T3 remains locked", function()
+    for _, slot in ipairs({ 1, 2, 4 }) do
+        T.eq(tech(slot, "R00G"), 1, ("R00G unlocked at 540s for seat %d"):format(slot))
+        T.eq(tech(slot, "R00E"), 0, ("R00E still locked at 545s for seat %d"):format(slot))
+    end
 end)
 
 -- Advance past T3 delay (720s from game start).
 advanceTo(startT + 725)
-T.check("at 720s T3 unlocks R00E", function()
-    T.eq(tech(1, "R00E"), 1, "R00E unlocked at 720s")
+T.check("at 720s T3 unlocks R00E for all active players", function()
+    for _, slot in ipairs({ 1, 2, 4 }) do
+        T.eq(tech(slot, "R00E"), 1, ("R00E unlocked at 720s for seat %d"):format(slot))
+    end
 end)
 
 -- Helper: clear player 1 non-hero, non-structure units so unit cap never blocks spawns.
