@@ -83,6 +83,15 @@ function T.unitsOf(slot, code)
     return out
 end
 
+--- The living units in `group` that wear the colour of `slot`, or all of them.
+function T.wearing(group, slot)
+    local out = {}
+    for _, u in ipairs(group.list) do
+        if u.alive and (not slot or u.color == GetPlayerColor(P(slot - 1))) then out[#out + 1] = u end
+    end
+    return out
+end
+
 --- A neutral shop or building of type `code` (for purchases); fails the scenario if there is none.
 function T.shop(code)
     local id = s2id(code)
@@ -290,6 +299,13 @@ function T.upgrade(unit, code)
     W.fireUnit("EVENT_PLAYER_UNIT_UPGRADE_FINISH", unit, {})
 end
 
+--- `summoner` calls a unit of type `code`. Returns it.
+function T.summon(summoner, code)
+    local u = W.newUnit(summoner.owner, s2id(code), summoner.x, summoner.y, 0)
+    W.fireUnit("EVENT_PLAYER_UNIT_SUMMON", summoner, { summoned = u })
+    return u
+end
+
 --- `hero` learns one more level of ability `code`.
 function T.learn(hero, code)
     local id = s2id(code)
@@ -369,6 +385,9 @@ function T.clickFrame(slot, frame)
         return r.frame == frame and r.frameEvent == FRAMEEVENT_CONTROL_CLICK
     end)
 end
+
+--- All custom UI frames in the order the map made them, with kind, template, texture, text, visible, at, width and height.
+function T.frames() return W.frames end
 
 --- Returns all non-removed items of `code` (or every non-removed item when omitted).
 function T.items(code)

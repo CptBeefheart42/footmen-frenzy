@@ -82,6 +82,8 @@ function ShowUnit(u, show) if u then u.hidden = not show end end
 function IsUnitHidden(u) return u and u.hidden or false end
 function GetUnitTypeId(u) return u and u.typeId or 0 end
 function GetOwningPlayer(u) return u and u.owner or nil end
+-- the player colour a unit wears instead of its owner's, as `u.color`
+function SetUnitColor(u, color) if u then u.color = color end end
 -- immediate orders are recorded, in order, as `u.orders`
 function IssueImmediateOrder(u, order)
     if not u then return false end
@@ -375,6 +377,11 @@ function GroupEnumUnitsInRect(g, rect, filter)
     end)
 end
 function GroupEnumUnitsSelected() end
+-- what the local player has selected
+W.selected = {}
+function SelectUnit(u, on) if u then W.selected[u] = on or nil end end
+function ClearSelection() W.selected = {} end
+function IsUnitSelected(u, p) return p == GetLocalPlayer() and W.selected[u] == true end
 function GetEnumUnit() return W.ctx().enumUnit end
 function GetFilterUnit() return W.ctx().filterUnit end
 
