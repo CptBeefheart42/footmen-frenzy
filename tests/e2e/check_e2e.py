@@ -1643,7 +1643,36 @@ def check_hook(run, bot):
     run.check("Justice Hook (A0GU) TP cancels pull before return", tp_dist > 200, f"dist={tp_dist}")
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "base_death_no_revive": check_base_death_no_revive, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "hook": check_hook, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "leaver_hero_pick": check_leaver_hero_pick, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+def check_transmute_dust(run, bot):
+    """Dust of Appearance (dust/AItb) prevents a Huntress (esen) from dodging Transmute (ANtm) with Phase Shift (Apsh)."""
+    check_files(run, bot, need_end=False)
+    by_case = {r.get("case"): r for r in run.rec("td")}
+    c1 = by_case.get("1", {})
+    run.eq("case 1 (no dust, manual Phase Shift): Transmute cast", c1.get("cast"), "1")
+    run.eq("case 1 (no dust, manual Phase Shift): no Dust buff", c1.get("dust_ps"), "0")
+    run.eq("case 1 (no dust, manual Phase Shift): Phase Shift ordered", c1.get("ps_order"), "1")
+    run.eq("case 1 (no dust, manual Phase Shift): Huntress dodged and survived", c1.get("alive"), "1")
+    run.eq("case 1 (no dust, manual Phase Shift): Transmute not counted as hit", c1.get("hits_delta"), "0")
+
+    for case, label in [
+        ("2", "case 2 (dusted before cast, manual Phase Shift)"),
+        ("4", "case 4 (dusted before cast, autocast Phase Shift)"),
+    ]:
+        r = by_case.get(case, {})
+        run.eq(f"{label}: Transmute cast", r.get("cast"), "1")
+        run.eq(f"{label}: Huntress had Dust buff before cast", r.get("dust_pre"), "1")
+        run.eq(f"{label}: Huntress killed by Transmute (not dodged)", r.get("alive"), "0")
+        run.eq(f"{label}: Transmute counted as hit", r.get("hits_delta"), "1")
+
+    c3 = by_case.get("3", {})
+    run.eq("case 3 (dusted after cast, manual Phase Shift): Transmute cast", c3.get("cast"), "1")
+    run.eq("case 3 (dusted after cast, manual Phase Shift): Huntress had Dust buff at Phase Shift", c3.get("dust_ps"), "1")
+    run.eq("case 3 (dusted after cast, manual Phase Shift): Phase Shift ordered", c3.get("ps_order"), "1")
+    run.eq("case 3 (dusted after cast, manual Phase Shift): Huntress dodged and survived", c3.get("alive"), "1")
+    run.eq("case 3 (dusted after cast, manual Phase Shift): Transmute not counted as hit", c3.get("hits_delta"), "0")
+
+
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "base_death_no_revive": check_base_death_no_revive, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "hook": check_hook, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "leaver_hero_pick": check_leaver_hero_pick, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "transmute_dust": check_transmute_dust, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire, "zeppelin": check_zeppelin}
 
 
