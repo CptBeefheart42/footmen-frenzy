@@ -53,6 +53,9 @@ The commands work once debug mode is on (`-debug`, in the first minutes of the g
 Settings (`project.json`, `winners`): `troops`, the size of the army; `no_turtle_for`, the player whose team is shown
 without turtles.
 
+The fonts are Alegreya Sans (`fftext.ttf`, `ffbold.ttf`) and Marcellus (`ffhead.ttf`), both under the SIL Open Font
+License.
+
 What the game's own interface demands of changes:
 
 - The game ignores `BlzFrameSetFont` here, so a new text size needs a template in `FFEnd.fdf`.
