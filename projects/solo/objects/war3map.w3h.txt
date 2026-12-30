@@ -291,36 +291,11 @@ ftat string = ""                        # Target
 feat string = ""                        # Effect
 fsat string = ""                        # Special
 
-[BGr1 : Bslo]
-end = new
-fnam string = "Frenzy Slow"             # Name (Editor Only)
-ftip string = "Frenzy Slow"             # Tooltip
-fube string = "Movement slowed by 25%." # Tooltip - Extended
-
 [BGr2 : BPSE]
 end = new
 fnam string = "Frenzy Stun"             # Name (Editor Only)
 ftip string = "Frenzy Stun"             # Tooltip
 fube string = "Stunned briefly."        # Tooltip - Extended
-
-[BOr4 : BOae]
-end = new
-fnam string = "Protect Arrival"         # Name (Editor Only)
-ftip string = "Protect Arrival"         # Tooltip
-fube string = "Movement speed increased by 10%. Protect target: 5 seconds on arrival. Other allies: 2 seconds." # Tooltip - Extended
-fart string = "ReplaceableTextures\\PassiveButtons\\PASQuickMobility.blp" # Icon
-ftat string = ""                        # Target
-fta0 string = "origin"                  # Target Attachment Point 1
-fta1 string = ""                        # Target Attachment Point 2
-ftac int = 1                            # Target Attachments
-
-[BOr5 : Bslo]
-end = new
-fnam string = "Orianna Slow"            # Name (Editor Only)
-ftip string = "Command: Slow"           # Tooltip
-fube string = "Movement speed reduced by 25%." # Tooltip - Extended
-ftat string = "Abilities\\Spells\\Human\\slow\\slowtarget.mdl" # Target
-fta0 string = "origin"                  # Target Attachment Point 1
 
 [BMuv : BOae]
 end = new
@@ -383,43 +358,3 @@ fsat string = ""                        # Special
 fmat string = ""                        # Missile Art
 flig string = ""                        # Lightning
 ftac int = 0                            # Target Attachments
-
-[BGs1 : BNsi]
-end = new
-fnam string = "Global Silence"          # Name (Editor Only)
-ftip string = "Global Silence"          # Tooltip
-fube string = "Global Silence is active. Enemy spellcasting is suppressed and reapplied after dispels until the 120-second field expires." # Tooltip - Extended
-fart string = "ReplaceableTextures\\CommandButtons\\BTNSilence.blp" # Icon
-ftat string = "Abilities\\Spells\\Other\\Silence\\SilenceTarget.mdl" # Target
-fta0 string = "overhead"                # Target Attachment Point 1
-ftac int = 1                            # Target Attachments
-feat string = ""                        # Effect
-fsat string = ""                        # Special
-
-[BGs2 : Basl]
-end = new
-fnam string = "Global Silence"          # Name (Editor Only)
-ftip string = "Global Silence"          # Tooltip
-fube string = "Global Silence is active. Enemy spellcasting is suppressed and reapplied after dispels until the 120-second field expires." # Tooltip - Extended
-fart string = "ReplaceableTextures\\CommandButtons\\BTNSilence.blp" # Icon
-ftat string = "Abilities\\Spells\\Other\\Silence\\SilenceTarget.mdl" # Target
-fta0 string = "overhead"                # Target Attachment Point 1
-ftac int = 1                            # Target Attachments
-feat string = ""                        # Effect
-fsat string = ""                        # Special
-[B02C : BEim]
-
-[B02D : BEsh]
-
-[BZd1 : Basl]
-fart string = "ReplaceableTextures\\CommandButtons\\BTNDivineIntervention.blp"  # Icon
-fnam string = "Guardian Dome"             # Name (Editor Only)
-ftat string = ""                          # Target
-ftip string = "Guardian Dome"             # Tooltip
-fube string = "Movement speed reduced by 60% while inside an enemy Guardian dome."  # Tooltip - Extended
-
-[BkSv : BNsi]
-fnam string = "Veil of Silence"           # Name (Editor Only)
-ftat string = ""                          # Target
-ftip string = "Silenced"                  # Tooltip
-fube string = "Cannot cast spells and moves 25% slower."  # Tooltip - Extended

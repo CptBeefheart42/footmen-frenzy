@@ -16,7 +16,9 @@ ranges. Prints one PASS/FAIL line per check and exits 1 if any failed.
 """
 import argparse
 import json
+import itertools
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -339,11 +341,15 @@ def check_observer_commands(run, bot, slots):
 def check_host_dialog(run, bot):
     """The host's game-type dialog: a hosting bot never gets it (the map picks Pub mode), anyone else clicks it.
 
-    The bot client is on the hosting bots' list (stage.py), so the map skips the dialog and the runner never clicks
-    it (no `click-0.png`); a client off the list answers the dialog like a human host.
+    The bot client is on the hosting bots' list (stage.py), so the map skips the dialog. 799X asks every human
+    "Allow Pooling?" instead, which the runner answers (`click-0.png`); Solo asks nothing, so the runner never clicks.
+    A client off the list answers the dialog like a human host.
     """
-    if bot:
-        run.check("bot-hosted game: no host dialog to click (the map picked Pub mode itself)",
+    if bot and run.map == "799x":
+        run.check("bot-hosted game: the runner answered the pooling vote (no game-type dialog)",
+                  (run.out / "click-0.png").is_file())
+    elif bot:
+        run.check("bot-hosted game: no host dialog to click (the map picked its mode itself)",
                   not (run.out / "click-0.png").is_file())
     else:
         run.check("a screenshot after the host's dialog click", (run.out / "click-0.png").is_file())
@@ -489,10 +495,8 @@ def check_trade(run, bot):
           f"slot 2 {t0['gold2']} -> {t1['gold2']}; {run.rec('frames')}")
     run.eq("Allies menu: the menu opened (its button is off in single player, clicked by script)",
            run.one("frames", when="clicked").get("dvisible"), "1")
-    if run.one("allies").get("locked") == "1":
-        # 799X locks the Allies menu's resource trading for the whole game: gold moves only by -pool, F3, autopool
-        run.eq("Allies menu: trading is locked, three clicks on slot 2's gold icon gave nothing", (given, recv), (0, 0))
-    else:
+    run.eq("Allies menu: its gold trading opened with pooling", run.one("allies").get("locked"), "0")
+    if run.one("allies").get("locked") == "0":
         run.eq("Allies menu: three clicks on slot 2's gold icon gave 300 (score screen's gold given)", given, 300)
         run.eq("Allies menu: slot 2 received what slot 1 gave (no trading tax)", recv, given)
         # both slots earn income meanwhile; in the 0.05s poll where the trade landed, gold moved by the trade alone
@@ -842,16 +846,13 @@ def check_kill_credit(run, bot):
 def check_afk(run, bot):
     """The AFK kick: the client (slot 1) never picks a hero and does nothing, and is removed by the map's own kick 15 s
     after the mass began, or when the gold pool opens if that is later (799X Pub: the trading timer; Solo has no pool);
-    the result file drops it (an `afk` record, no roster entry, stats or usage rows). On 799X the map's auto-pick has
-    given it a hero at the mass, so there the kick is for doing nothing."""
+    the result file drops it (an `afk` record, no roster entry, stats or usage rows). Neither map forces a random hero
+    on an unpicked player at the mass."""
     res = check_files(run, bot, need_end=False)
     run.eq("client seated in slot 1 (Player 0)", run.one("e2e").get("local"), "0")
     mass = run.one("mass")
     run.check("the mass began", "t" in mass, f"{mass}")
-    if run.map == "799x":
-        run.eq("799X: the map's auto-pick gave the client a hero at the mass", mass.get("hero"), "1")
-    else:
-        run.eq("Solo: the client has no hero at the mass", mass.get("hero"), "0")
+    run.eq("the client has no hero at the mass", mass.get("hero"), "0")
     warned = run.one("warned")
     run.eq("after the warning: AFK, still in the game (afk, dropped, active)",
            [warned.get(k) for k in ("afk", "dropped", "active")], ["1", "0", "1"])
@@ -1070,9 +1071,6 @@ def check_nopool(run, bot):
     st = steps.get("stack", {})
     run.eq("charge-stacking consumable (hslv): bound to slot 1, ally charges unchanged and item rejected",
            (st.get("ud"), st.get("ch1") == st.get("ch0") and st.get("ch0") is not None, st.get("h2")), ("1", True, "0"))
-    bt = steps.get("boots", {})
-    run.eq("random boots overflow: ground bspd bound to slot 1, ally blocked",
-           (bt.get("ud"), bt.get("h2")), ("1", "0"))
 
 
 def check_pool_items(run, bot):
@@ -1091,8 +1089,582 @@ def check_pool_items(run, bot):
            (tg.get("pbi"), tg.get("pool"), tg.get("ud"), tg.get("h2")), ("1", "0", "1", "0"))
 
 
-SCENARIOS = {"afk": check_afk, "observer": check_observer, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
-             "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire}
+def check_own_hero_pick(run):
+    """Slot 1's own pick before the mass, the first step of the hero picks for a teammate."""
+    slot1 = run.one("slot1")
+    run.eq("before mass: ally-pick is not open yet", slot1.get("open"), "0")
+    run.eq("before mass: slot 1 picked its own hero at 5/10 food", [slot1.get("h1"), slot1.get("food1")], ["1", "5/10"])
+
+
+def check_ally_hero_pick(run, bot):
+    """Mass-start ally hero pick on 799X: the mass starts without forcing random heroes on teammates without one, and
+    slot 1 buys a hero in the team's Hero Tavern and gives it to slot 2 in the dialog."""
+    check_files(run, bot, need_end=False)
+    check_own_hero_pick(run)
+    mass = run.one("mass")
+    run.check("the mass began", "t" in mass, f"{mass}")
+    run.eq("at mass: ally-pick opened", mass.get("open"), "1")
+    run.eq("at mass: no forced random hero for slot 2 or slot 3", [mass.get("h2"), mass.get("h3")], ["0", "0"])
+    run.eq("at mass: Team 1 Draft Tavern is open", mass.get("shop1"), "1")
+    final = run.one("final")
+    run.eq("after ally pick: slot 1 kept 1 hero at 5/10 food", [final.get("h1"), final.get("food1")], ["1", "5/10"])
+    run.eq("after ally pick: slot 2 received a hero at 5/10 food", [final.get("h2"), final.get("food2")], ["1", "5/10"])
+    run.eq("after ally pick: unpicked slot 3 still has no forced random hero", final.get("h3"), "0")
+
+
+def check_leaver_hero_pick(run, bot):
+    """A teammate leaves without a hero before the mass on 799X: slot 1 buys one for them at once, without a dialog."""
+    check_files(run, bot, need_end=False)
+    check_own_hero_pick(run)
+    left = run.one("left")
+    run.eq("slot 3 left before the mass, without a hero, the base stands",
+           [left.get(k) for k in ("state", "mass", "h3", "base")], ["left", "0", "0", "1"])
+    final = run.one("final")
+    run.eq("the pick came before the mass", final.get("mass"), "0")
+    run.eq("the leaver, slot 3, received the hero", [final.get("h3"), final.get("h3owner")], ["1", "3"])
+    run.eq("slot 1 kept 1 hero at 5/10 food", [final.get("h1"), final.get("food1")], ["1", "5/10"])
+    run.eq("slot 2, still playing, has no hero", final.get("h2"), "0")
+
+
+def check_hero_taverns(run, bot):
+    """Every seat of a full game buys in both of its team's taverns and gets a hero, each team's second player a Carry."""
+    check_files(run, bot, need_end=False)
+    for seat in range(1, 13):
+        wisp, buy, pick = run.one(f"wisp{seat}"), run.one(f"buy{seat}"), run.one(f"pick{seat}")
+        reach = f"wisp {wisp.get('hero')} from the Hero Tavern, {wisp.get('carry')} from the Carry Tavern"
+        run.eq(f"seat {seat} buys in its Hero and its Carry Tavern ({reach})", [buy.get("hero"), buy.get("carry")],
+               ["1", "1"])
+        order = run.one(f"order{seat}")
+        run.eq(f"seat {seat} gets the hero it ordered", [order.get("taken"), pick.get("has"), pick.get("hero")],
+               ["1", "1", order.get("id")])
+        run.eq(f"seat {seat} has a Carry" if seat % 3 == 2 else f"seat {seat} has no Carry", pick.get("carry"),
+               "1" if seat % 3 == 2 else "0")
+    control = run.one("control")
+    run.eq("control: another team's taverns are out of reach", [control.get("hero"), control.get("carry")], ["0", "0"])
+
+
+def check_leaver_bar(run, bot):
+    """The Leaver Gold bar on the real client: hidden until pooling opens, then shown for the client's team, and Split
+    clicked on screen pays out."""
+    early = run.one("early")
+    run.eq("no bar while pooling is still locked", [early.get("pool"), early.get("show")], ["0", "0"])
+    bar = run.one("bar")
+    run.eq("the client is on team 1", bar.get("team"), "1")
+    run.eq("team 1 has the bar once a teammate counts as a leaver", bar.get("show"), "1")
+    run.eq("the bar is created and visible on the client", [bar.get("created"), bar.get("visible")], ["1", "1"])
+    shots = sorted(p.name for p in run.out.glob("seq-*.png"))
+    run.check("screenshots before and after the Split click", len(shots) >= 2, ", ".join(shots))
+    gold = run.one("gold")
+    shares = [int(gold.get(k, "0")) for k in ("g1", "g3")]
+    run.check("Split clicked on screen moved the leaver's gold: 500 each to slots 1 and 3",
+              all(g >= 500 for g in shares) and int(gold.get("g2", "1000")) < 500, str(gold))
+
+
+def check_endscreen(run, bot):
+    """The end screen on the real client: clicks on its pages, the way back to the game, several rounds without a crash,
+    and a won game that stays open."""
+    for step, page in (("stats", "4"), ("player", "4"), ("match", "2"), ("teams", "3"), ("awards", "5")):
+        row = run.one("page", step=step)
+        run.eq(f"{step}: a click on screen turned to page {page}", [row.get("page"), row.get("drawn")], [page, page])
+    run.eq("a click on a player in the table shows that player", run.one("page", step="player").get("who"), "5")
+    run.eq("clicking stops the show from turning the pages", run.one("page", step="match").get("auto"), "0")
+    run.eq("'Back to the game' ends the show and takes the scenes away", [run.one("back").get("on"), run.one("back").get("cast")],
+           ["0", "0"])
+    rounds = run.rec("round")
+    run.eq("the show opens and closes five times", [(r.get("n"), r.get("on"), r.get("cast")) for r in rounds],
+           [(str(n), "0", "0") for n in range(1, 6)])
+    won = run.one("won")
+    run.eq("the won game stays open, and nobody is sent out", [won.get("on"), won.get("stays"), won.get("playing")], ["1", "1", "1"])
+    run.eq("the winner is on it", won.get("winner"), "Team 1")
+    shots = sorted(p.name for p in run.out.glob("seq-*.png"))
+    run.check("pictures of all pages", len(shots) >= 8, ", ".join(shots))
+
+
+def check_zeppelin(run, bot):
+    """An ally's hero in the client's zeppelin: rides along while control is shared, and gets out within a second
+    when it ends (Share Units unticked in the menu, or taken away where the engine refuses to unload)."""
+    check_files(run, bot, need_end=False)
+    run.eq("teammates share control from the start", run.one("sharing").get("start"), "1")
+    steps = {s: run.one("zeppelin", step=s) for s in ("ride", "untick", "board", "edge", "own")}
+    ride = steps["ride"]
+    run.eq("ride: aboard for as long as control is shared", [ride.get("shared"), ride.get("aboard")], ["1", "1"])
+    run.eq("own: the client's own hero rides on without shared control", steps["own"].get("aboard"), "1")
+    for name in ("untick", "board", "edge"):
+        step = steps[name]
+        ticks = as_int(step.get("ticks"))
+        run.eq(f"{name}: control is no longer shared, the hero is out and alive",
+               [step.get("shared"), step.get("aboard"), step.get("alive")], ["0", "0", "1"])
+        run.check(f"{name}: out within a second", ticks is not None and ticks <= 10, f"{ticks} tenths")
+        walked = as_int(run.one("walk", step=name).get("dx"))
+        run.check(f"{name}: the hero walks on order", walked is not None and walked >= 100, f"walked {walked}")
+    run.eq("board: the engine lets no ally's hero aboard without shared control", run.rec("boarded", step="board"), [])
+    edge = run.one("edge")
+    run.eq("edge: aboard over the black area, where the engine refuses to unload",
+           [edge.get("aboard"), edge.get("order")], ["1", "0"])
+    load = run.one("zeppelin", step="untick")
+    out = steps["edge"]
+    run.check("edge: the hero got out where they boarded",
+              load and out and all(abs(int(out[k]) - int(load[k])) <= 200 for k in ("x", "y")), f"{out}, boarded {load}")
+
+
+class Shot:
+    """The pixels of a screenshot, read with ImageMagick (which also takes the screenshots)."""
+
+    def __init__(self, path):
+        size = subprocess.run(["identify", "-format", "%w %h", str(path)], capture_output=True, text=True, check=True)
+        self.width, self.height = map(int, size.stdout.split())
+        self.data = subprocess.run(["convert", str(path), "-depth", "8", "rgb:-"], capture_output=True,
+                                   check=True).stdout
+
+    def at(self, x, y):
+        """The (r, g, b) colour of a pixel."""
+        i = 3 * (y * self.width + x)
+        return tuple(self.data[i:i + 3])
+
+    def patch(self, x, y, reach=2):
+        """The colours of the pixels up to `reach` around a pixel (inside the picture)."""
+        return [self.at(c, r) for r in range(max(y - reach, 0), min(y + reach + 1, self.height))
+                for c in range(max(x - reach, 0), min(x + reach + 1, self.width))]
+
+    def spots(self, is_colour, apart=12):
+        """The centres of the separate spots of a colour, at least `apart` pixels from each other."""
+        groups = []
+        for y in range(self.height):
+            for x in range(self.width):
+                if is_colour(self.at(x, y)):
+                    near = next((g for g in groups if abs(g[-1][0] - x) < apart and abs(g[-1][1] - y) < apart), None)
+                    near.append((x, y)) if near else groups.append([(x, y)])
+        return [(sum(p[0] for p in g) / len(g), sum(p[1] for p in g) / len(g)) for g in groups]
+
+
+def is_mark(colour):
+    """Whether a pixel is one of the scenario's magenta minimap marks."""
+    return colour[0] > 200 and colour[1] < 60 and colour[2] > 200
+
+
+def is_dot(colour):
+    """Whether a pixel belongs to a mark, a building's dot (red), a shop's icon (yellow) or the camera frame (white)."""
+    return colour[0] > 200 and (colour[1] < 60 or colour[2] < 60 or min(colour) > 200)
+
+
+def minimap_scale(marks, spots):
+    """Where the minimap draws the map's coordinates.
+
+    Args:
+        marks: The (x, y) map coordinates of the four corner marks.
+        spots: The pixels the marks were found at.
+
+    Returns:
+        A function from map coordinates to the pixel that shows them.
+    """
+    xs, ys = sorted({m[0] for m in marks}), sorted({m[1] for m in marks})
+    left, right = min(s[0] for s in spots), max(s[0] for s in spots)
+    top, bottom = min(s[1] for s in spots), max(s[1] for s in spots)
+    return lambda x, y: (round(left + (x - xs[0]) / (xs[-1] - xs[0]) * (right - left)),
+                         round(bottom - (y - ys[0]) / (ys[-1] - ys[0]) * (bottom - top)))
+
+
+BLACK_MAX = 20  # the brightest a black area is on the minimap (mean of r, g, b); the darkest ground, grass, is at 30+
+MINIMAP_CENTRE = (0, -256)  # the middle of the playable area, which every watcher's minimap shows at the same place
+
+
+def misfit(shot, pixel, places, size):
+    """The share of places where the minimap's picture, taken as drawn at `size` times its true size, does not show the
+    terrain (solid ground or black). Places under a dot or mark do not count."""
+    cx, cy = MINIMAP_CENTRE
+    seen = wrong = 0
+    for x, y, solid in places:
+        patch = shot.patch(*pixel(cx + (x - cx) * size, cy + (y - cy) * size), reach=1)
+        if not any(is_dot(c) for c in patch):
+            seen += 1
+            wrong += (sorted(sum(c) / 3 for c in patch)[len(patch) // 2] > BLACK_MAX) != solid
+    return wrong / seen
+
+
+def check_observer_minimap(run, bot):
+    """The observer's minimap: the terrain picture has the size of the area the game places the building dots in,
+    measured against marks the game itself places like such dots."""
+    check_files(run, bot, need_end=False)
+    marks = [(int(m["x"]), int(m["y"])) for m in run.rec("mark")]
+    shots = sorted(run.out.glob("seq-*.png"))
+    run.check("a screenshot of the minimap", shots)
+    if not shots:
+        return
+    shot = Shot(shots[-1])
+    spots = shot.spots(is_mark)
+    run.eq("the four marks are on the minimap", len(spots), len(marks))
+    # The outer places stay on the minimap at every size tried.
+    places = [(x, y, digit == "1") for row in run.rec("ground") for y in [int(row["y"])]
+              for x, digit in zip(itertools.count(int(row["x0"]), int(row["step"])), row["row"])
+              if max(abs(x - MINIMAP_CENTRE[0]), abs(y - MINIMAP_CENTRE[1])) <= 2750]
+    run.check("the terrain was recorded", len(places) >= 1500, f"{len(places)} places")
+    if len(spots) != len(marks) or not places:
+        return
+    pixel = minimap_scale(marks, spots)
+    fits = {percent: misfit(shot, pixel, places, percent / 100) for percent in range(86, 119, 2)}
+    best = min(fits, key=fits.get)
+    run.check("the picture is as large as the area of the dots (96 to 104 %)", 96 <= best <= 104,
+              f"it fits the terrain best at {best} % ({fits[best]:.1%} of the places wrong)")
+
+
+def check_blink_zones(run, bot):
+    """Real-client Blink & Blink Dagger tests: corner shop deathzones kill enemies (stripping Ankh), own corner
+    allows allies, and forbidden/outside regions cannot be blinked into alive."""
+    check_files(run, bot, need_end=False)
+    sanity = run.one("sanity", name="open_mid")
+    dist = as_int(sanity.get("dist"))
+    run.check("sanity: Blink moves hero on open playable ground",
+              sanity.get("alive") == "1" and dist is not None and dist <= 150, str(sanity))
+
+    own = run.one("own", name="t1_own")
+    run.eq("own team can blink into own corner shop safely and keep Ankh",
+           [own.get("alive"), own.get("in_rect"), own.get("ankh")], ["1", "1", "1"])
+
+    for name in ("t1_enemy", "t2_enemy", "t3_enemy", "t4_enemy", "t2_dagger"):
+        row = run.one("deathzone", name=name)
+        run.eq(f"corner deathzone {name} kills enemy and strips Ankh",
+               [row.get("alive"), row.get("ankh")], ["0", "0"])
+
+    reinc = run.one("reinc")
+    run.eq("enemy killed in corner deathzone does not reincarnate with Ankh",
+           [reinc.get("alive"), reinc.get("ankh")], ["0", "0"])
+
+    forbidden_names = (
+        "tavern_center", "tavern_edge", "showroom_center", "showroom_edge",
+        "exile", "showcase", "exile_new", "tournament",
+        "outside1", "outside2", "outside3", "outside4",
+        "outside5", "outside6", "outside7", "outside8",
+    )
+    for name in forbidden_names:
+        row = run.one("forbidden", name=name)
+        run.check(f"forbidden area {name} cannot be blinked into alive",
+                  bool(row) and (row.get("in_rect") == "0" or row.get("alive") == "0"), str(row))
+
+
+def check_shops(run, bot):
+    """Every placed gameplay shop: page arrows switch live WC3 selection and every offered creep/item is bought."""
+    check_files(run, bot, need_end=False)
+    expect_path = run.out / "shops_expect.json"
+    if not expect_path.is_file():
+        expect_path = run.out.parent / "stage" / f"{run.map}-shops" / "shops_expect.json"
+    if not expect_path.is_file():
+        run.check("shops_expect.json from the build", False, str(expect_path))
+        return
+    expect = json.loads(expect_path.read_text(encoding="utf-8"))
+
+    sold_units = {}
+    sold_items = {}
+    for r in run.rec("sell"):
+        shop = r.get("shop", "")
+        code = r.get("id", "")
+        if r.get("kind") == "u":
+            sold_units.setdefault(shop, set()).add(code)
+        elif r.get("kind") == "i":
+            sold_items.setdefault(shop, set()).add(code)
+
+    pages = {(r.get("from"), r.get("arrow")): r for r in run.rec("page")}
+    for p in expect["pages"]:
+        rec = pages.get((p["from"], p["arrow"]), {})
+        run.eq(f"page arrow {p['from']} --{p['arrow']}--> {p['to']} switches selection cleanly",
+               [rec.get("sel_to"), rec.get("sel_from"), rec.get("stray")],
+               ["1", "0", "0"])
+
+    shop_rows = {r.get("id"): r for r in run.rec("shop")}
+    for s in expect["shops"]:
+        sid = s["id"]
+        row = shop_rows.get(sid, {})
+        run.eq(f"shop {sid} placed and selected", [row.get("found"), row.get("sel")], ["1", "1"])
+        miss_u = [u for u in s["units"] if u not in sold_units.get(sid, set())]
+        miss_i = [it for it in s["items"] if it not in sold_items.get(sid, set())]
+        run.eq(f"shop {sid} all {len(s['units'])} offered unit(s) bought", miss_u, [])
+        run.eq(f"shop {sid} all {len(s['items'])} offered item(s) bought", miss_i, [])
+
+
+def check_items_recipes(run, bot):
+    """Real-client checks for all 19 item recipes, ITEM_limits (caps + hero bans), ITEM_combo_limits, and Pack Horse."""
+    check_files(run, bot, need_end=False)
+    recipes = (
+        "miRaculix_Amulett", "Druids_Amulet", "Amulet_of_Clarity", "Amulet_of_Vigor", "Guardian_Shield",
+        "Fist_of_the_Titans", "Natures_Blessing", "Ice_Claws", "Holy_Maiden", "LightSpeed_Shoes",
+        "Night_Terror", "Ninja_Cloak", "Ring_of_Superiority", "Scepter_of_the_Archmage",
+        "Staff_of_Sanctuary", "Demogorgons_Scepter", "Chaos_Cloak", "Amulet_of_the_Wind", "Forked_Fury",
+    )
+    for name in recipes:
+        row = run.one("recipe", name=name)
+        run.eq(f"recipe {name} combines cleanly and consumes ingredients",
+               [row.get("res"), row.get("consumed")], ["1", "1"])
+
+    caps = {r.get("id"): r for r in run.rec("cap")}
+    for code, cap in (
+        ("rat9", "1"), ("stwa", "1"), ("mcou", "1"), ("I02J", "1"), ("rwiz", "1"), ("ofro", "1"),
+        ("I042", "1"), ("ratf", "1"), ("ckng", "1"), ("I03C", "1"), ("belv", "1"), ("tmmt", "1"),
+        ("rde3", "1"), ("bgst", "1"), ("cnob", "1"), ("ciri", "1"), ("rlif", "1"), ("nspi", "1"),
+        ("I006", "2"),
+    ):
+        row = caps.get(code, {})
+        run.eq(f"ITEM_limits cap {code} <= {cap}", [row.get("before"), row.get("after")], [cap, cap])
+    stack = run.one("stack", id="I009")
+    run.eq("I009 Shockwave stacks charges cleanly into 1 slot", [stack.get("slots"), stack.get("charges")], ["1", "2"])
+
+    for name, want in (
+        ("edge_desc", "0"), ("edge_scepter", "0"), ("bm_katana", "0"), ("bm_tusk", "0"),
+        ("bm_nspi", "0"), ("dh_evtl", "0"), ("ranger_modt", "0"), ("mk_tret", "0"),
+        ("sk_wind", "0"), ("pala_desc", "1"), ("pala_scepter", "1"),
+    ):
+        row = run.one("ban", name=name)
+        run.eq(f"ITEM_limits hero ban {name}", row.get("got"), want)
+
+    combos = {(r.get("a"), r.get("b")): r for r in run.rec("combo")}
+    for a, b in (("rag1", "hval"), ("rag1", "evtl"), ("hval", "rag1"), ("hval", "evtl"), ("evtl", "rag1"), ("evtl", "hval")):
+        row = combos.get((a, b), {})
+        run.eq(f"ITEM_combo_limits {a} excludes {b}", [row.get("ca"), row.get("cb")], ["1", "0"])
+
+    horse = run.one("horse", item="stel")
+    run.eq("Pack Horse buying Staff of Teleportation spends 250g and drops item",
+           [horse.get("spent"), horse.get("carried")], ["250", "0"])
+
+
+def check_koth_colossals(run, bot):
+    """Real WC3 3.0 verification of KOTH (ownership, AKOH/BKOH aura, anti-TK, income, reset, tier 2, depletion) & Colossals."""
+    check_files(run, bot, need_end=False)
+
+    kn = run.one("koth_neutral")
+    run.eq("KOTH spawns neutral with AKOH level 1",
+           [kn.get("exists"), kn.get("owner"), kn.get("akoh")], ["1", "27", "1"])
+
+    kc = run.one("koth_cap")
+    run.eq("KOTH capture assigns owner=Player(0), team=1, AKOH=2, blocks dmg while invul",
+           [kc.get("owner"), kc.get("team"), kc.get("akoh"), kc.get("invul_dmg")],
+           ["0", "1", "2", "0"])
+
+    ka = run.one("koth_aura")
+    run.eq("KOTH AKOH/BKOH debuffs Team 1 owner & ally armor (2 -> 1) and spares Team 2 enemy (2)",
+           [ka.get("p0_bkoh"), ka.get("p0_arm"), ka.get("p1_bkoh"), ka.get("p1_arm"), ka.get("p3_bkoh"), ka.get("p3_arm")],
+           ["1", "100", "1", "100", "0", "200"])
+
+    ki = run.one("koth_income")
+    run.eq("KOTH 3s tick pays +2g each to Team 1 and hill takes damage after invul expires",
+           [ki.get("dg0"), ki.get("dg1"), ki.get("reset_g"), ki.get("post_invul_dmg")],
+           ["2", "2", "6", "10"])
+
+    ktk = run.one("koth_tk")
+    run.eq("KOTH anti-TK stops owner & ally from attacking own hill while enemy can attack",
+           [ktk.get("p0_stop"), ktk.get("p1_stop"), ktk.get("p3_atk")],
+           ["1", "1", "1"])
+
+    kr = run.one("koth_reset")
+    run.eq("KOTH 300g reset returns hill to Neutral Passive, AKOH=1, clears BKOH, stops income",
+           [kr.get("owner"), kr.get("akoh"), kr.get("reset_g"), kr.get("p0_bkoh"), kr.get("p0_arm"), kr.get("idle_dg")],
+           ["27", "1", "0", "0", "200", "0"])
+
+    kt2 = run.one("koth_t2")
+    run.eq("KOTH Second Hill escalates to Lv3 (900 HP, 9g/3s, 28 bounty)",
+           [kt2.get("lvl"), kt2.get("hp"), kt2.get("rew"), kt2.get("bounty")],
+           ["3", "900", "9", "28"])
+
+    kt2c = run.one("koth_t2_cap")
+    run.eq("KOTH Tier 2 capture sets AKOH=3 (-2 armor on Team 1 only)",
+           [kt2c.get("owner"), kt2c.get("akoh"), kt2c.get("p0_arm"), kt2c.get("p3_arm")],
+           ["0", "3", "0", "200"])
+
+    kt3n = run.one("koth_t3_neutral")
+    run.eq("KOTH Third Hill neutral transition while held resets to Neutral, AKOH=1, and pauses income",
+           [kt3n.get("lvl"), kt3n.get("owner"), kt3n.get("akoh"), kt3n.get("idle_dg")],
+           ["4", "27", "1", "0"])
+
+    kd = run.one("koth_deplete")
+    run.eq("KOTH total gold depletion zeroes remaining gold and removes hill",
+           [kd.get("rem"), kd.get("hill_type")], ["0", "0"])
+
+    ci = run.one("colo_init")
+    run.eq("Pub Colossals start endless at wave 1 with title 'Colossal #1'",
+           [ci.get("on"), ci.get("max"), ci.get("wave"), ci.get("title")],
+           ["1", "0", "1", "Colossal #1"])
+
+    cw1 = run.one("colo_w1")
+    run.eq("Colossal wave 1 spawns boss (3180 HP) + corner creeps and updates title to 'Colossal #2'",
+           [cw1.get("boss"), cw1.get("boss_hp"), cw1.get("hydra"), cw1.get("demo"), cw1.get("wave"), cw1.get("title")],
+           ["1", "3180", "1", "1", "2", "Colossal #2"])
+
+    cd = run.one("colo_drops")
+    run.eq("Colossal wave 1 deaths drop rres (1 charge), rhe3, and rma2",
+           [cd.get("rres"), cd.get("rres_chg"), cd.get("rhe3"), cd.get("rma2")],
+           ["1", "1", "1", "1"])
+
+    cw2 = run.one("colo_w2")
+    run.eq("Colossal wave 2 spawns Gron (3360 HP) and Ogron, advances to wave 3",
+           [cw2.get("gron"), cw2.get("gron_hp"), cw2.get("ogron"), cw2.get("wave")],
+           ["1", "3360", "1", "3"])
+
+    cct = run.one("colo_cap_title")
+    run.eq("Fixed-wave colossal title shows 'Colossal #5 / 5'", cct.get("title"), "Colossal #5 / 5")
+
+    cc = run.one("colo_cap")
+    run.eq("Fixed-wave colossal stops cleanly after final wave 5",
+           [cc.get("wave"), cc.get("rem")], ["5", "0"])
+
+
+def check_bases_tech(run, bot):
+    """Real WC3 3.0 verification of tech delays, T1-T3 base upgrades, race-switching, troop spawns, and Overdrive."""
+    check_files(run, bot, need_end=False)
+
+    lk = run.one("locked")
+    run.eq("T1 upgrade and Overdrive research blocked by WC3 engine before tech delays",
+           [lk.get("shop"), lk.get("t1_blocked"), lk.get("od_blocked")], ["1", "1", "1"])
+
+    t1u = run.one("t1_unlock")
+    run.eq("T1 delay grants R00D and allows Human T1 upgrade (800g)",
+           [t1u.get("r00d"), t1u.get("ok"), t1u.get("spent")], ["1", "1", "800"])
+    t1s = run.one("t1_spawn")
+    run.eq("Human T1 base h00W spawns hrif and T2 remains locked before T2 delay",
+           [t1s.get("base"), int(t1s.get("hrif") or 0) >= 1, t1s.get("t2_blocked")], ["h00W", True, "1"])
+
+    t2u = run.one("t2_unlock")
+    run.eq("T2 delay grants R00G and allows Human T2 upgrade (1500g)",
+           [t2u.get("r00g"), t2u.get("ok"), t2u.get("spent")], ["1", "1", "1500"])
+    t2s = run.one("t2_spawn")
+    run.eq("Human T2 base h00G spawns hmil and T3 remains locked before T3 delay",
+           [t2s.get("base"), int(t2s.get("hmil") or 0) >= 1, t2s.get("t3_blocked")], ["h00G", True, "1"])
+
+    t3u = run.one("t3_unlock")
+    run.eq("T3 delay grants R00E and allows Human T3 upgrade (2500g)",
+           [t3u.get("r00e"), t3u.get("ok"), t3u.get("spent")], ["1", "1", "2500"])
+    t3s = run.one("t3_spawn")
+    run.eq("Human T3 base h00V spawns hspt",
+           [t3s.get("base"), int(t3s.get("hspt") or 0) >= 1], ["h00V", True])
+
+    swo = run.one("switch_order")
+    run.eq("Race-switch to NE T3 (h028) succeeds and costs 400g",
+           [swo.get("ok"), swo.get("spent")], ["1", "400"])
+    sws = run.one("switch_spawn")
+    run.eq("Switched NE T3 base h028 spawns e00H",
+           [sws.get("base"), int(sws.get("e00H") or 0) >= 1], ["h028", True])
+
+    odr = run.one("od_research")
+    run.eq("Overdrive R009 research costs 500g and grants A082 to Team 1 bases only",
+           [odr.get("ok"), odr.get("spent"), odr.get("p1_a082"), odr.get("p2_a082"), odr.get("p4_a082")],
+           ["1", "500", "1", "1", "0"])
+    odo = run.one("od_order")
+    run.eq("Overdrive A082 stomp order succeeds on base", odo.get("ok"), "1")
+    odc = run.one("od_cast")
+    run.eq("Overdrive doubles spawns for owner only (2 vs 1) and spawns >=2 troops in one cycle",
+           [odc.get("n1"), odc.get("n2"), odc.get("n4"), int(odc.get("spawned") or 0) >= 2],
+           ["2", "1", "1", True])
+
+    t4o = run.one("t4_order")
+    run.eq("T4 upgrade h00L ordered cleanly", t4o.get("ok"), "1")
+    odu = run.one("od_upgrade")
+    run.eq("Upgraded T4 base h00L retains Overdrive ability A082",
+           [odu.get("base"), odu.get("has_a082")], ["h00L", "1"])
+
+
+def check_hero_lifecycle(run, bot):
+    """Real WC3 3.0 verification of -zoom, -repick, -swap, hero bounty scaling, revive timers/autorevive, and creep caps."""
+    check_files(run, bot, need_end=False)
+
+    z1 = run.one("zoom_2500")
+    run.eq("-z 2500 sets camera distance 2500, FARZ 10000, and creates zoom slider",
+           [z1.get("dist"), z1.get("farz"), z1.get("slider")], ["2500", "10000", "1"])
+    z2 = run.one("zoom_low")
+    run.eq("-z 500 clamps to 1400", z2.get("dist"), "1400")
+    z3 = run.one("zoom_high")
+    run.eq("-zoom 9999 clamps to 4500 with FARZ 10000", [z3.get("dist"), z3.get("farz")], ["4500", "10000"])
+
+    rp = run.one("repick")
+    run.eq("AR repick requires all start items, rolls a different hero, and sets repicked flag",
+           [rp.get("no_item_denied"), rp.get("has_items"), rp.get("diff_hero"), rp.get("flag")],
+           ["1", "1", "1", "1"])
+
+    sw = run.one("swap")
+    run.eq("-swap transfers heroes & ownership between allies and disables second swap",
+           [sw.get("ready_before"), sw.get("swapped_h"), sw.get("owners"), sw.get("ready_after")],
+           ["1", "1", "1", "0"])
+
+    bn = run.one("bounty")
+    run.eq("Hero bounty scales cleanly on SetHeroLevel (250/500 std, 375 for 1.5x H00T, 0 dice)",
+           [bn.get("std10"), bn.get("std18"), bn.get("hi10"), bn.get("dice")],
+           ["250", "500", "375", "0"])
+
+    r1s = run.one("revive_lv1_start")
+    run.eq("Lv1 hero death sets 10% revive handicap", r1s.get("h1"), "10")
+    r1 = run.one("revive_lv1")
+    run.eq("Trig_autorevive starts and completes real WC3 Lv1 revival cleanly within 18s",
+           [r1.get("auto_started"), r1.get("done"), r1.get("alive"), 9000 <= int(r1.get("ms") or 0) <= 18000],
+           ["1", "1", "1", True])
+    rb = run.one("revive_brackets")
+    run.eq("Lv10 and Lv18 deaths set 50% and 110% revive handicaps",
+           [rb.get("h10"), rb.get("h18")], ["50", "110"])
+
+    cc = run.one("creep_cap")
+    run.eq("Creep Shop n00Q cap=2 removes 3rd team buy, refunds 400g (net 0), spares enemy team",
+           [cc.get("t1_cnt"), cc.get("net_spent"), cc.get("t2_cnt")], ["2", "0", "1"])
+    cr = run.one("creep_replace")
+    run.eq("Killing a capped creep frees a slot for Team 1 replacement", cr.get("team1_cnt"), "2")
+
+
+def check_solo_taverns(run, bot):
+    """Real WC3 3.0 verification of Solo Draft Tavern (nTDP/hTNP) and Hero Altar (hhou/h02U/h02V) paging & buy cap."""
+    check_files(run, bot, need_end=False)
+
+    di = run.one("draft_init")
+    run.eq("Solo Draft Tavern (nTDP) spawns on page 0 with stocked heroes",
+           [di.get("page"), di.get("has_hero")], ["0", "1"])
+    dn = run.one("draft_next")
+    run.eq("Real X11 click on hTNP advances DraftPage 0 -> 1, updates stock, keeps selection, zero stray",
+           [dn.get("page"), dn.get("changed"), dn.get("sel"), dn.get("stray")],
+           ["1", "1", "1", "0"])
+
+    ai = run.one("altar_init")
+    run.eq("Solo Hero Altar (hhou) auto-populates starting on page 1", ai.get("page"), "1")
+    an = run.one("altar_next")
+    run.eq("Real X11 click on h02U flips Altar page 1 -> 2 without shop-page hijack or stray dummy",
+           [an.get("page"), an.get("sel"), an.get("stray")], ["2", "1", "0"])
+    ap = run.one("altar_prev")
+    run.eq("Real X11 click on h02V flips Altar page 2 -> 1 cleanly",
+           [ap.get("page"), ap.get("sel"), ap.get("stray")], ["1", "1", "0"])
+    ab = run.one("altar_buy")
+    run.eq("Solo Hero Altar allows 2 hero purchases before 30:00 and blocks 3rd",
+           [ab.get("after2"), ab.get("after3")], ["2", "2"])
+
+
+def check_base_death_no_revive(run, bot):
+    """Heroes must not revive via Ankh or Reincarnation skills after their base is destroyed."""
+    check_files(run, bot, need_end=False)
+    s = run.one("setup")
+    run.eq("setup: ankh hero alive and both reincarnation skills learned",
+           [s.get("ankh"), s.get("skill1"), s.get("skill2")], ["1", "1", "1"])
+    by_case = {r.get("case"): r for r in run.rec("no_revive")}
+    for case, label in [
+        ("ankh", "Ankh of Reincarnation does not revive hero after base death"),
+        ("reincarn_A0TN", "Reincarnation skill (A0TN) does not revive hero after base death"),
+        ("reincarn_A0NM", "Reincarnation skill (A0NM) does not revive hero after base death"),
+    ]:
+        row = by_case.get(case, {})
+        run.eq(label, row.get("alive"), "0")
+
+
+def check_hook(run, bot):
+    """Both Hook abilities (Justice Hook A0GU and Fetch A0L3) pull enemies, deal return damage, ignore allies, and cancel on TP."""
+    check_files(run, bot, need_end=False)
+    pulls = {r.get("abil"): r for r in run.rec("hook_pull")}
+    for abil, label in [("A0GU", "Justice Hook (A0GU)"), ("A0L3", "Fetch (A0L3)")]:
+        row = pulls.get(abil, {})
+        dist = int(row.get("dist", 9999))
+        dmg = int(row.get("dmg", 0))
+        run.check(f"{label} pulls enemy within 160 units", dist <= 160, f"dist={dist}")
+        run.check(f"{label} deals Firebolt return damage >= 100", dmg >= 100, f"dmg={dmg}")
+    allies = {r.get("abil"): r for r in run.rec("hook_ally")}
+    for abil, label in [("A0GU", "Justice Hook (A0GU)"), ("A0L3", "Fetch (A0L3)")]:
+        row = allies.get(abil, {})
+        moved = int(row.get("moved", 9999))
+        run.check(f"{label} ignores allied units", moved <= 25, f"moved={moved}")
+    tp = run.one("hook_tp")
+    tp_dist = int(tp.get("dist", 0))
+    run.check("Justice Hook (A0GU) TP cancels pull before return", tp_dist > 200, f"dist={tp_dist}")
+
+
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "base_death_no_revive": check_base_death_no_revive, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "endscreen": check_endscreen, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "hook": check_hook, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "leaver_hero_pick": check_leaver_hero_pick, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+             "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire, "zeppelin": check_zeppelin}
 
 
 def main(argv=None):

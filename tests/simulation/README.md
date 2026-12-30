@@ -16,7 +16,7 @@ FF_SIM_VERBOSE=1 tests/simulation/run.sh bin/simulation tests/simulation/scenari
 ```
 
 Both maps start in well under a second, and the whole suite takes a few seconds. CI
-(`.gitea/workflows/test.yml`) runs it on every push.
+(`.github/workflows/check.yml`) runs it on every pull request and on `main` and `dev`.
 
 ## Words used here
 
@@ -91,7 +91,11 @@ end)
 **Playing**
 - `T.unit` / `T.illusion` / `T.unitsOf` (the living units of a slot) / `T.shop`
 - `T.kill`, `T.buyItem`, `T.buyUnit`, `T.research`, `T.upgrade`, `T.learn`, `T.cast`, `T.damage`
-- `T.chat`, `T.click` / `T.buttons` (dialog buttons), `T.leave`, `T.gold`
+- `T.chat`, `T.click` / `T.buttons` (dialog buttons), `T.clickFrame` / `T.frameVisible` (custom UI frames, as the
+  local player sees them), `T.key` (a key press, e.g. `OSKEY_F3`), `T.sees` (what a player has in sight through the
+  map's fog modifiers), `T.leave`, `T.gold`
+- `T.board` (a unit boards a transport), `T.cliff` (a spot where a transport cannot unload), `T.shareUnits` (the
+  Allies menu's "Share Units")
 - `T.tribute(from, to, gold)`: gold through the Allies menu, as the engine counts it (gold given / received)
 - `T.advance`, `T.flush`
 
@@ -103,8 +107,9 @@ Every helper has a one-line description in `engine/api.lua`.
   local client is a bot); `T.killlog()`: the kill log's owner rows by player name (bot clients only)
 - `T.winner` (`"team1,1:Alpha#1111;..."`), `T.placements` (`"1:team1 2:team3 ..."`)
 - `T.result(slot)`: the map's own victory / defeat verdict
+- `T.cameraBounds()` and `T.minimapPicture()`: the local player's camera limits and minimap picture
 - `T.mapFlag(flag)`: a map flag the script set (`MAP_LOCK_RESOURCE_TRADING`, ...); `T.stock(shop)`: the codes a
-  shop has in stock
+  shop has for sale now (`T.buyUnit` takes one off the stock; nothing comes back by itself)
 - plus any map global (`udg_unit_kills[1]`)
 
 **Checking**

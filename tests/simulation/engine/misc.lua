@@ -8,7 +8,16 @@ function MultiboardGetItem() return H("multiboarditem") end
 function CreateLeaderboard() return H("leaderboard") end
 function CreateQuest() return H("quest") end
 function QuestCreateItem() return H("questitem") end
-function CreateFogModifierRect() return H("fogmodifier") end
+-- Fog modifiers over a rect, kept so a scenario can ask what a player sees (T.sees); radius ones see nothing.
+W.fogs = {}
+function CreateFogModifierRect(p, state, r)
+    local f = H("fogmodifier", { player = p, state = state, rect = r, on = false })
+    table.insert(W.fogs, f)
+    return f
+end
+function FogModifierStart(f) if f then f.on = true end end
+function FogModifierStop(f) if f then f.on = false end end
+function DestroyFogModifier(f) if f then f.on = false end end
 function CreateFogModifierRadius() return H("fogmodifier") end
 function CreateTextTag() return H("texttag") end
 function AddSpecialEffect() return H("effect") end
@@ -25,8 +34,21 @@ function GetFloatGameState(s) if s == GAME_STATE_TIME_OF_DAY then return 12.0 en
 function GetIntegerGameState() return 0 end
 function ReloadGameCachesFromDisk() return false end
 function InitGameCache() return H("gamecache") end
+-- the local player's minimap picture (nil: the map's own)
+function BlzChangeMinimapTerrainTex(file) W.minimapPicture = file return true end
 function GetSoundDuration() return 0 end
 function GetSoundFileDuration() return 0 end
+
+-- Camera fields: track values written by SetCameraField (default target distance = 1650 as in WC3).
+W.cameraFields = {}
+function SetCameraField(which, value, duration)
+    if which ~= nil then W.cameraFields[which] = value end
+end
+function GetCameraField(which)
+    if which ~= nil and W.cameraFields[which] ~= nil then return W.cameraFields[which] end
+    if which == CAMERA_FIELD_TARGET_DISTANCE then return 1650.0 end
+    return 0.0
+end
 
 -- On-screen text, kept per receiving player in order (T.texts). Blizzard.j's force variants call these only for the
 -- local player, as the game shows them only there.

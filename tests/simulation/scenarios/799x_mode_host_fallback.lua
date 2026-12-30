@@ -10,9 +10,8 @@ T.check("Teal (slot 3) is chosen as host and sees the 3-button dialog", function
 end)
 
 M.pick("inhouse")
-T.check("Teal picks Private colossals (3 waves) and starts SD", function()
-    T.ok(M.pickPrivateColos(3), "Teal picked 3 waves")
+T.check("Teal picks Private and starts SD immediately with no colossals", function()
     T.eq(M.starts(), 1, "game started")
-    T.eq(udg_colossal_on, true, "colossals on")
-    T.eq(udg_colossal_max_wave, 3, "3 colossal waves")
+    T.eq(udg_colossal_on, false, "colossals off")
+    T.eq(udg_colossal_max_wave, 0, "0 colossal waves")
 end)

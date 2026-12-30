@@ -28,7 +28,7 @@ is not yours. Never push to `main` or `dev`, never create tags or releases, neve
 | `projects/<map>/src/` | the map's other text files (string table `war3map.wts`, text configs) |
 | `projects/<map>/objects/*.txt` | the map's object data (units, abilities, items, upgrades, buffs, ...) as text, one line per field |
 | `projects/<map>/base.w3x` | the starting map: terrain, placed objects, imports as the World Editor last saved them (the only binary files in git) |
-| `projects/<map>/project.json` | where the starting map came from, its **settings** (pooling, modes, -sub ...), functions the build switches off |
+| `projects/<map>/project.json` | where the starting map came from, its **settings** (pooling, modes, taverns ...), functions the build switches off |
 | `projects/<map>/hotkeys.csv` | every hotkey and button position the map's object data stores; `ff check` fails when one changes |
 | `projects/<map>/binaries.json` | binary files newer than the starting map (models, textures), by checksum, in the release store |
 | `projects/<map>/addons/` | league code for this map only, and `anchors.txt` (lines the build inserts into the map's functions) |
@@ -62,12 +62,30 @@ On Linux `./ff`, on Windows `ff`. `ff docker check` runs the same checks in a co
 - **Target branch: `main` vs `dev`.** Pick the base branch before creating your work branch:
   - **`main` (productive / release-ready):** focused bug fixes, agreed single-value balance tweaks (e.g. tuning one spell's damage), dead-object / wiki / doc cleanups, and small tooling or test fixes that keep existing game modes, defaults, and pooling rules intact.
   - **`dev` (experimental / playtest-first):** new heroes or reworked hero kits, new scripted spell systems, new gameplay mechanics (e.g. troop switching, mode or pooling/economy rule changes), broad multi-ability balance overhauls, or anything requiring live Warcraft III lobby playtesting or new binary/art imports before release.
-  - **No mega-rollups or generated review dumps in git.** Never stack competing mode/pooling/default rewrites underneath unrelated hero or balance PRs, never drop already-merged `main` behavior without explicit maintainer agreement, and keep generated comparison TSVs or Discord draft texts in the PR description/comments rather than committing them under `docs/`.
+- **Issue first for non-trivial changes.** Before coding a new feature, balance change, tooling change, or
+  architectural proposal, confirm there is an agreed GitHub Issue (or maintainer sign-off in Discord). Small, clear bug
+  fixes may go straight to a pull request.
+- **Open PR limit (max 3 per contributor).** Before opening a new pull request, check how many open PRs (draft or ready)
+  the contributor already has on `CptBeefheart42/footmen-frenzy`. Never exceed 3 open PRs at once: finish, consolidate,
+  or close superseded drafts first. Never generate bulk PR drops, multi-PR dependency chains, single-stat test-only PR
+  floods, or generated "integration guides".
+- **Release freeze on `-rc` builds.** While a release candidate (`-rc*`) is active, `main` accepts only critical
+  regression fixes for that release. New features, balance proposals, and non-urgent cleanups target `dev` or wait for
+  the next cycle.
+- **One canonical map — no overlay patches or hash locks.** Each project (`799x`, `solo`) builds one canonical map.
+  Configurable choices belong in `project.json` (`"settings"` → `FF_CFG_*`). Never check `.patch` overlay trees,
+  secondary variant builders, or hardcoded function-hash release locks into the repository.
+- **No mega-rollups or generated review dumps in git.** Never stack competing mode/pooling/default rewrites underneath unrelated hero or balance PRs, never drop already-merged `main` behavior without explicit maintainer agreement, and keep generated comparison TSVs or Discord draft texts in the PR description/comments rather than committing them under `docs/`.
 - **One change, one branch, one pull request.** Before starting, look at the open pull requests (`gh pr list --repo CptBeefheart42/footmen-frenzy`); if one
   is about the same thing, continue there instead of starting another. If a change grows into several topics, stop and
   ask which one to do first.
 - **Every new feature and every bug fix comes with a test**: a simulation scenario (`tests/simulation/scenarios/`), a
-  unit test (`tests/`), or an e2e check. If something really cannot be tested, say so and why in the pull request.
+  unit test (`tests/`), or an e2e check. Keep tests in the same PR as the change they verify; if something really cannot
+  be tested, say so and why in the pull request.
+- **Changelog lines in pull requests.** The release notes are made from the `## Changelog` section of every merged pull
+  request: one line per change players notice, `- <map>: <area>: <what>: <change>`, e.g.
+  `- 799X: Hero: Tauren Chieftain: Shockwave damage 300 -> 250`. Maps: 799X, Solo, Both. Areas: Hero, Troop, Item,
+  Building, Gold, Mode, UI. Full names and old -> new numbers, no jargon; `- none` when players notice nothing.
 - **Short proof of test runs in pull requests.** When opening or updating a pull request, include short proof of every
   test run you actually executed (the command and its short summary line, e.g. pass/fail/skip counts from `ff check`,
   `ff test sim`, or `ff e2e` — not full logs). Not every contributor has every test setup running (for example the
@@ -106,9 +124,9 @@ release store), `GITEA_TOKEN`/`GH_TOKEN` (the forges). Never in a file of the re
 local settings (the Warcraft III maps folder, the release store's address, an efl-bot checkout) go into `ff.local.json`
 in the repository's folder, which git ignores. Any `FF_*` environment variable of the same name wins over the file.
 
-Commits are public with every name and address they carry. Commit as your GitHub no-reply identity
-(`<id>+<name>@users.noreply.github.com`): the pre-commit check refuses another address, and the pre-push check refuses
-commits whose author or committer names one of your `private_words` (`ff.local.json`).
+Commit as your GitHub no-reply identity (`<id>+<name>@users.noreply.github.com`). The commit lint in the pre-commit and
+pre-push hooks flags other addresses, local home-folder paths and any `lint_words` set in `ff.local.json`. Pull
+requests run the address check too.
 
 ## Other people's text
 

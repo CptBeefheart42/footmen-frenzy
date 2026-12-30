@@ -2,7 +2,7 @@
 
     ff doctor                     what is installed, what is missing
     ff setup                      install pjass and Lua into .tools/
-    ff build <map> [--name F]     build a map into build/<map>/ (default name: <map>-dev.w3x)
+    ff build <map> [--name F]     build a map into build/<map>/ (default: TEST_Footmen_Frenzy_<x.y.z>_<hash>.w3x)
     ff install <map> [--name F]   build, then put it into the Warcraft III Tests folder
     ff test sim [scenario ...]    build both maps and play the simulation scenarios against them
     ff blobs add <map> <entry> <file>   list a new binary file (model, texture) of a map
@@ -18,10 +18,11 @@
     ff hotkeys <map>              rewrite the map's hotkey list (projects/<map>/hotkeys.csv) after an intended change
     ff check                      every check a change passes before it is committed
     ff docker check               the same in a container (Linux or WSL with Docker; built locally from Dockerfile)
-    ff release <version> [--releases F] [--tag T]   build every map with its release name (project.json `release`)
+    ff release <version> [--releases F] [--pulls F ...]   build every map with its release name (project.json `release`)
                                   into build/release/ and zip them, with the release notes (notes.md) and the maps' wiki
                                   bundles when the stock pack is available (Footmen_Frenzy_<v>-wiki.zip); --releases: the
-                                  forge's release list, which numbers the maps that carry their own version
+                                  forge's release list, which numbers the maps that carry their own version; --pulls:
+                                  its closed pull requests, whose descriptions make the changelog in the notes
     ff wiki <map>|all             build the map(s) and write their wiki bundles for the league website into build/wiki/
     ff wiki stock-pack <game>     list a new stock pack (the game's data the wiki needs) from a local WC3 2.0.4 install
 """
@@ -35,19 +36,22 @@ import shutil
 import subprocess
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import blobs  # noqa: E402
+import changelog  # noqa: E402
+import docs  # noqa: E402
 import e2e  # noqa: E402
 import hotkeys  # noqa: E402
-import leaks  # noqa: E402
+import commit_lint  # noqa: E402
 import objecttypes  # noqa: E402
 import pr  # noqa: E402
 import releases  # noqa: E402
 import toolchain  # noqa: E402
-from build import Branding, BuildError, build  # noqa: E402
+from build import Branding, BuildError, build, variant_script  # noqa: E402
 from install import install, maps_folder  # noqa: E402
 from repo import BUILD, ROOT, project, projects, setting  # noqa: E402
 from wiki import export as wiki  # noqa: E402
@@ -106,9 +110,25 @@ def link_skills() -> str:
 
 # Map variants the simulation plays too: a map built with some settings changed. Their scenarios are named
 # <variant>_*.lua (tests/simulation/run.py).
-SIM_VARIANTS = {'799x-sub': ('799x', {'sub': {'enabled': True}}),
-                '799x-pertav': ('799x', {'taverns': {'per_player': True}}),
-                '799x-nopool': ('799x', {'pooling': {'pub_open_s': -1}})}
+SIM_VARIANTS = {'799x-pertav': ('799x', {'taverns': {'per_player': True}}),
+                '799x-nopool': ('799x', {'pooling': {'pub_open_s': -1}}),
+                '799x-guardian': ('799x', {'heroes': {'guardian': True}})}
+
+
+def _build_projects_parallel(items: list[tuple[str, object, str]]) -> dict[str, Exception | None]:
+    """Builds multiple map projects in parallel after pre-building tools/runner once."""
+    toolchain.dotnet_tool_dll('tools/runner')
+
+    def _one(item):
+        name, proj, filename = item
+        try:
+            build(proj, filename)
+            return name, None
+        except (BuildError, toolchain.MissingTool, RuntimeError) as error:
+            return name, error
+
+    with ThreadPoolExecutor(max_workers=max(1, len(items))) as pool:
+        return dict(pool.map(_one, items))
 
 
 def simulate(scenarios: list[str] | None = None, build_maps: bool = True) -> int:
@@ -119,13 +139,18 @@ def simulate(scenarios: list[str] | None = None, build_maps: bool = True) -> int
     shutil.rmtree(sim, ignore_errors=True)
     lua_dir.mkdir(parents=True)
     pairs = [str(ROOT / 'data' / 'common.j'), str(lua_dir / 'common.lua'), str(ROOT / 'data' / 'Blizzard.j'), str(lua_dir / 'Blizzard.lua')]
-    for name, proj in projects().items():
-        if build_maps:
-            build(proj, f'{name}-sim.w3x')
+    all_projects = projects()
+    if build_maps:
+        errors = _build_projects_parallel([(name, proj, f'{name}-sim.w3x') for name, proj in all_projects.items()])
+        for name, error in errors.items():
+            if error is not None:
+                print(error)
+                return 1
+    for name in all_projects:
         pairs += [str(BUILD / name / 'war3map.j'), str(lua_dir / f'{name}.lua')]
     for variant, (base, settings) in SIM_VARIANTS.items():
-        build(project(base), f'{variant}-sim.w3x', BUILD / variant, settings)
-        pairs += [str(BUILD / variant / 'war3map.j'), str(lua_dir / f'{variant}.lua')]
+        script = variant_script(project(base), BUILD / base / 'war3map.j', BUILD / variant, settings)
+        pairs += [str(script), str(lua_dir / f'{variant}.lua')]
     if toolchain.run_dotnet_tool('tools/runner', ['jass-to-lua', *pairs]) != 0:
         print('could not turn the map scripts into Lua')
         return 1
@@ -138,14 +163,14 @@ def simulate(scenarios: list[str] | None = None, build_maps: bool = True) -> int
 
 
 def check() -> int:
-    """Runs every check: private details, shared code, tool tests, a full build of every map, the wiki export and the
+    """Runs every check: commit lint, shared code, tool tests, a full build of every map, the wiki export and the
     simulation."""
     failed = []
-    print('== private details')
-    found = leaks.scan(leaks.tracked_and_staged())
+    print('== commit lint')
+    found = commit_lint.scan(commit_lint.tracked_and_staged())
     print('\n'.join(found) if found else 'none found')
     if found:
-        failed.append('private details')
+        failed.append('commit lint')
     print('== object data types')
     for name, proj in projects().items():
         wrong = objecttypes.mismatches(proj.objects)
@@ -165,17 +190,28 @@ def check() -> int:
             failed.append(f'hotkeys {name}')
         else:
             print(f'{name}: as listed')
+    print('== requirements docs')
+    reqs, doc_errors = docs.check()
+    if doc_errors:
+        print('\n'.join(doc_errors))
+        failed.append('requirements docs')
+    else:
+        print(docs.summary(reqs))
     for label, command in [('shared code', [sys.executable, str(ROOT / 'tools' / 'shared_code.py'), 'check']),
                            ('tool tests', [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-t', '.'])]:
         print(f'== {label}')
         if subprocess.run(command, cwd=ROOT, env=test_environment()).returncode != 0:
             failed.append(label)
-    for name, proj in projects().items():
-        print(f'== build {name}')
-        try:
-            build(proj, f'{name}-check.w3x')
-        except (BuildError, toolchain.MissingTool) as error:
-            print(error)
+    all_projects = projects()
+    print('== build ' + ', '.join(all_projects))
+    try:
+        build_errors = _build_projects_parallel([(name, proj, f'{name}-check.w3x') for name, proj in all_projects.items()])
+    except (toolchain.MissingTool, RuntimeError) as error:
+        print(error)
+        build_errors = {name: error for name in all_projects}
+    for name, error in build_errors.items():
+        if error is not None:
+            print(f'{name}: {error}')
             failed.append(f'build {name}')
     if not any(f.startswith('build') for f in failed):
         print('== wiki')
@@ -231,21 +267,22 @@ def docker(command: list[str]) -> int:
 RELEASE_NOTES = ROOT / 'docs' / 'release-notes'
 
 
-def release(version: str, releases_file: Path | None = None, tag: str = '') -> Path:
+def release(version: str, releases_file: Path | None = None, pull_files: list[Path] | None = None) -> Path:
     """Builds every map with its release name for `version` and zips them into build/release/, with the release
     notes (build/release/notes.md) and, when the stock pack is available, the wiki bundles; returns the zip.
 
     Args:
-        version: The release's version (the tag without its `v`); the version of every map not numbered on its own.
+        version: The release's version, which is also its tag; the version of every map not numbered on its own.
         releases_file: The forge's release list (GET /releases) as JSON, for the previous release's manifest; without
             it, maps numbered on their own start at rebuild 1.
-        tag: The release's tag (default v<version>).
+        pull_files: The forge's closed pull requests (GET /pulls) as JSON, a file per page, for the changelog; without
+            them or the release list, the notes have none.
     """
     if not re.fullmatch(r'[0-9A-Za-z][0-9A-Za-z._-]*', version):
         raise RuntimeError(f'not a version: "{version}" (letters, digits, . _ -)')
-    tag = tag or f'v{version}'
-    previous = releases.previous_manifest(json.loads(releases_file.read_text(encoding='utf-8')), tag) \
-        if releases_file else {}
+    published = json.loads(releases_file.read_text(encoding='utf-8')) if releases_file else []
+    previous = releases.previous_manifest(published, version)
+    changes = release_changes(version, published, pull_files or [])
     folder = BUILD / 'release'
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
@@ -253,16 +290,20 @@ def release(version: str, releases_file: Path | None = None, tag: str = '') -> P
     for name, proj in projects().items():
         released[name] = release_map(proj, version, previous.get('maps', {}).get(name, {}))
         built.append(build(proj, released[name].file, title=released[name].title, branding=Branding(
-            proj.release.names(released[name].version, name)[2], proj.release.credits, proj.release.author)))
+            proj.release.names(released[name].version, name)[2], proj.release.credits_line(), proj.release.author)))
         shutil.copy2(built[-1], folder / built[-1].name)
     archive = folder / f'Footmen_Frenzy_{version}.zip'
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
         for path in built:
             z.write(folder / path.name, path.name)
     print(f'release {version}: ' + ', '.join(p.name for p in built) + f' -> {archive}')
-    text_file = RELEASE_NOTES / f'{tag}.md'
-    text = text_file.read_text(encoding='utf-8') if text_file.is_file() else ''
-    (folder / 'notes.md').write_text(releases.notes(tag, archive.name, released, text), encoding='utf-8')
+    text_file = RELEASE_NOTES / f'{version}.md'
+    curated = text_file.read_text(encoding='utf-8').strip() if text_file.is_file() else ''
+    if re.search(r'^###\s+Changes\s+since\b', curated, re.M | re.I):
+        text = curated
+    else:
+        text = '\n\n'.join(part for part in (curated, changes) if part)
+    (folder / 'notes.md').write_text(releases.notes(version, archive.name, released, text), encoding='utf-8')
     pack = wiki.stock_pack()
     if pack is None:
         print('no wiki bundles: the stock pack is in the release store only (blob_url in ff.local.json)')
@@ -273,6 +314,15 @@ def release(version: str, releases_file: Path | None = None, tag: str = '') -> P
     return archive
 
 
+def release_changes(version: str, published: list[dict], pull_files: list[Path]) -> str:
+    """The changelog of a release from its pull requests; prints the lines it leaves out."""
+    pulls = [pull for path in pull_files for pull in json.loads(path.read_text(encoding='utf-8'))]
+    text, left_out = changelog.changelog(pulls, published, version)
+    for line in left_out:
+        print(f'not in the changelog (no "{changelog.PATTERN}"): {line}')
+    return text
+
+
 def release_map(proj, version: str, previous: dict) -> releases.ReleasedMap:
     """The version, names and fingerprint of one map in a release; a map numbered on its own is built once with the
     placeholder version first, to see whether it changed since the previous release."""
@@ -281,12 +331,12 @@ def release_map(proj, version: str, previous: dict) -> releases.ReleasedMap:
     if proj.release.own_version:
         file, title, loading = proj.release.names(releases.PLACEHOLDER, proj.name)
         placeholder = build(proj, file, out=BUILD / 'release-fingerprint' / proj.name, title=title,
-                            branding=Branding(loading, proj.release.credits, proj.release.author))
+                            branding=Branding(loading, proj.release.credits_line(), proj.release.author))
         fingerprint = releases.fingerprint(placeholder)
         map_version = releases.own_version(proj.release.own_version, previous.get('version', ''),
                                              fingerprint != previous.get('fingerprint'))
     file, title, _ = proj.release.names(map_version, proj.name)
-    return releases.ReleasedMap(map_version, file, title, proj.release.author, fingerprint)
+    return releases.ReleasedMap(map_version, file, title, proj.release.author, fingerprint, proj.release.contributors)
 
 
 def wiki_command(args) -> int:
@@ -357,7 +407,7 @@ def main(argv: list[str] | None = None) -> int:
     for name, text in (('build', 'build a map'), ('install', 'build a map and put it into the Warcraft III Tests folder')):
         p = commands.add_parser(name, help=text)
         p.add_argument('map', choices=list(projects()))
-        p.add_argument('--name', help='file name of the map, ending in .w3x (default: <map>-dev.w3x)')
+        p.add_argument('--name', help='file name of the map, ending in .w3x (default: TEST_Footmen_Frenzy_<x.y.z>_<hash>.w3x)')
     p = commands.add_parser('blobs', help='binary files of a map (models, textures, sounds)')
     p.add_argument('action', choices=['add', 'upload'])
     p.add_argument('map', nargs='?', choices=list(projects()))
@@ -367,7 +417,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('version')
     p.add_argument('--releases', type=Path, help="the forge's release list (GET /releases) as JSON, for the previous "
                                                  "release's map versions")
-    p.add_argument('--tag', default='', help='the release tag (default: v<version>)')
+    p.add_argument('--pulls', type=Path, nargs='+', help="the forge's closed pull requests (GET /pulls) as JSON, for the "
+                                                         "changelog")
     p = commands.add_parser('docker', help='run an ff command in a container built from Dockerfile')
     p.add_argument('rest', nargs=argparse.REMAINDER, help='the ff command, e.g. check')
     p = commands.add_parser('test', help='run a test suite')
@@ -391,6 +442,8 @@ def main(argv: list[str] | None = None) -> int:
     p = commands.add_parser('wiki', help='the wiki bundles of the maps, for the league website')
     p.add_argument('target', choices=[*projects(), 'all', 'stock-pack'])
     p.add_argument('game', nargs='?', type=Path, help='stock-pack: the Warcraft III 2.0.4 install folder')
+    p = commands.add_parser('docs', help='Sphinx requirements documentation (check traceability or build HTML)')
+    p.add_argument('action', choices=['check', 'build'])
     commands.add_parser('check', help='every check a change passes before it is committed')
     args = parser.parse_args(argv)
     try:
@@ -435,11 +488,24 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == 'wiki':
             return wiki_command(args)
+        if args.command == 'docs':
+            reqs, doc_errors = docs.check()
+            if doc_errors:
+                print('\n'.join(doc_errors), file=sys.stderr)
+                return 1
+            print(docs.summary(reqs))
+            if args.action == 'build':
+                return docs.build_html()
+            return 0
         if args.command == 'release':
-            release(args.version, args.releases, args.tag)
+            release(args.version, args.releases, args.pulls)
             return 0
         proj = project(args.map)
-        built = build(proj, args.name or f'{proj.name}-dev.w3x')
+        if args.name:
+            built = build(proj, args.name)
+        else:
+            file, title = releases.playtest_names(proj, releases.base_version_from_git(ROOT), releases.short_git_hash(ROOT))
+            built = build(proj, file, title=title)
         print(f'built {built}')
         if args.command == 'install':
             print(f'installed {install(built, proj.family, maps_folder())}')

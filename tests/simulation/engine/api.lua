@@ -52,6 +52,9 @@ end
 --- The local player's camera bounds: { minx=, miny=, maxx=, maxy= } (nil until the map sets them).
 function T.cameraBounds() return W.cameraBounds end
 
+--- The minimap picture the map gave the local player (nil: the map's own).
+function T.minimapPicture() return W.minimapPicture end
+
 --- Player of roster slot `slot`.
 function T.player(slot) return P(slot - 1) end
 
@@ -76,6 +79,15 @@ function T.unitsOf(slot, code)
     local id = code and s2id(code)
     for _, u in ipairs(W.allUnits) do
         if u.owner == P(slot - 1) and u.alive and (not id or u.typeId == id) then out[#out + 1] = u end
+    end
+    return out
+end
+
+--- The living units in `group` that wear the colour of `slot`, or all of them.
+function T.wearing(group, slot)
+    local out = {}
+    for _, u in ipairs(group.list) do
+        if u.alive and (not slot or u.color == GetPlayerColor(P(slot - 1))) then out[#out + 1] = u end
     end
     return out
 end
@@ -106,6 +118,18 @@ function T.chat(slot, msg)
             local hit
             if r.exact then hit = (msg == r.text) else hit = (r.text == "" or msg:find(r.text, 1, true) ~= nil) end
             if hit then W.fireReg(r, { player = p, chat = msg, chatMatched = r.text }) end
+        end
+    end
+end
+
+--- Player `slot` presses and lets go of `key` (an OSKEY_ constant) with no modifier keys.
+function T.key(slot, key)
+    local p = P(slot - 1)
+    for _, down in ipairs({ true, false }) do
+        for _, r in ipairs(W.regsOf("PLAYER_KEY")) do
+            if r.player == p and r.key == key and (r.meta or 0) == 0 and r.down == down then
+                W.fireReg(r, { player = p, key = key, meta = 0, down = down })
+            end
         end
     end
 end
@@ -143,28 +167,48 @@ function T.orderTargetItem(unit, it, order)
     return unit.orders and #unit.orders > before and unit.orders[#unit.orders] or nil
 end
 
--- Every hero of both maps costs 5 food (the debug addon relies on it too: 50-debug.j).
+-- Every hero of both maps costs 5 food.
 local HERO_FOOD = 5
 
 -- Whether the game sells player `p` one more hero: under its hero limit, with the food for it (the food of
--- anything else is not counted: with a food cap of 5, a hero is all the food a player has).
+-- anything else is not counted: only heroes cost food on these maps). A hero set to use no food (SetUnitUseFood)
+-- still counts for the hero limit.
 local function heroAllowed(p)
-    local heroes = 0
+    local heroes, food = 0, 0
     for _, u in ipairs(W.allUnits) do
         -- a dead hero still counts until it is removed: it can be revived
-        if u.owner == p and u.hero and not u.removed and not u.illusion then heroes = heroes + 1 end
+        if u.owner == p and u.hero and not u.removed and not u.illusion then
+            heroes = heroes + 1
+            if not u.noFood then food = food + HERO_FOOD end
+        end
     end
     local max = GetPlayerTechMaxAllowed(p, s2id("HERO"))
     local cap = GetPlayerState(p, PLAYER_STATE_RESOURCE_FOOD_CAP)
-    return (max < 0 or heroes < max) and (heroes + 1) * HERO_FOOD <= cap
+    return (max < 0 or heroes < max) and food + HERO_FOOD <= cap
 end
 
 --- `buyer` buys a unit of type `code` at `shop` (a hero at a tavern, a creep, a mercenary). A hero the game would
 --- refuse (hero limit or food, as the client checks) is not sold: nil.
-function T.buyUnit(buyer, shop, code)
+---
+--- `place` sets the sold unit down elsewhere, as the game does with a hero whose spot at the shop is taken:
+--- `{ dx = , dy = }` from the shop, and `late = true` to report the sale before the unit stands there (it waits at
+--- the map's corner until after the sale event).
+--- The sale takes one off the shop's stock once the event is over, as the game may: a script that restocks inside the
+--- event is undone. Nothing comes back by itself (a hero's stock takes an hour in the object data).
+function T.buyUnit(buyer, shop, code, place)
     if IsHeroUnitId(s2id(code)) and not heroAllowed(buyer.owner) then return nil end
-    local u = W.newUnit(buyer.owner, s2id(code), shop.x, shop.y, 0)
+    place = place or {}
+    local x, y = shop.x + (place.dx or 0), shop.y + (place.dy or 0)
+    local u
+    if place.late then
+        u = W.newUnit(buyer.owner, s2id(code), -10000, -10000, 0)
+    else
+        u = W.newUnit(buyer.owner, s2id(code), x, y, 0)
+    end
     W.fireUnit("EVENT_PLAYER_UNIT_SELL", shop, { seller = shop, buyer = buyer, soldUnit = u })
+    if place.late and not u.removed then SetUnitPosition(u, x, y) end
+    local stocked = shop.stock and shop.stock[s2id(code)]
+    if stocked then stocked.current = math.max(stocked.current - 1, 0) end
     return u
 end
 
@@ -178,11 +222,44 @@ function T.select(slot, unit)
     end)
 end
 
---- Slot `slot` picks hero `code` (default H005) the way a player does: bought at the tavern (main: the shared one,
---- Solo: the slot's own), so the map's TP_hero makes it the slot's hero (udg_herO). Returns the hero, or nil.
+--- The 799X taverns that sell to slot `slot` now (its team's or own Hero and Carry Tavern, or All Pick's nine).
+local function tavernsOf(slot)
+    if udg_selected_mode == 2 then
+        local out = {}
+        for i = 13, 21 do out[#out + 1] = udg_real_shop[i] end
+        return out
+    end
+    local index = Tavern_Index(slot)
+    return { Tavern_HeroShop[index], Tavern_CarryShop[index] }
+end
+
+--- 799X: slot `slot` buys hero `code` (any hero for sale when nil) in its taverns with its wisp or All Pick buyer, the
+--- way a player does. Returns the hero the picking core gave, or nil when nothing could be bought.
+local function buyHero799x(slot, code)
+    local buyer = T.unitsOf(slot, "eTWP")[1] or T.unitsOf(slot, "h01G")[1]
+    if not buyer then return nil end
+    for _, shop in ipairs(tavernsOf(slot)) do
+        for _, have in ipairs(shop and T.stock(shop) or {}) do
+            local id = s2id(have)
+            if IsHeroUnitId(id) and (code == nil or have == code) and HeroPick_Available(HeroPick_TeamOf(slot), id) then
+                T.buyUnit(buyer, shop, have)
+                return udg_herO[slot]
+            end
+        end
+    end
+    return nil
+end
+
+--- Slot `slot` picks hero `code`, for a scenario that needs a hero but does not test the pick. 799X: bought in the
+--- slot's taverns the way a player does (any hero for sale when `code` is nil), so the purchase counts as the player's
+--- activity; when the taverns do not offer it (no game mode yet, another pool) the picking core gives `code` (default
+--- H005) without the rules (HeroPick_Grant). Solo: bought at the slot's own tavern, so the map's TP_hero makes it the
+--- slot's hero (udg_herO). Returns the hero, or nil.
 function T.pickHero(slot, code)
-    local tavern = T.map == "799x" and T.shop("n02I") or T.unitsOf(slot, "n02I")[1]
-    return T.buyUnit(T.unitsOf(slot)[1], tavern, code or "H005")
+    if T.map == "799x" then
+        return buyHero799x(slot, code) or HeroPick_Grant(slot, FourCC(code or "H005"))
+    end
+    return T.buyUnit(T.unitsOf(slot)[1], T.unitsOf(slot, "n02I")[1], code or "H005")
 end
 
 --- Every human player of the lobby picks a hero (T.pickHero): a game that goes on after the mass needs them, or the
@@ -192,6 +269,20 @@ function T.pickHeroes()
         if slot <= 12 and not d.computer and not d.observer then T.pickHero(slot) end
     end
     T.advance(2)
+end
+
+--- `passenger` boards `transport`.
+function T.board(passenger, transport)
+    passenger.transport, passenger.hidden = transport, true
+    W.fireUnit("EVENT_PLAYER_UNIT_LOADED", passenger, { transport = transport })
+end
+
+--- Nobody can stand at x, y: a transport above it cannot unload.
+function T.cliff(x, y) W.cliffs[#W.cliffs + 1] = { x = x, y = y } end
+
+--- Slot `from` ticks or unticks "Share Units" for slot `to` in the Allies menu.
+function T.shareUnits(from, to, on)
+    SetPlayerAlliance(P(from - 1), P(to - 1), ALLIANCE_SHARED_CONTROL, on)
 end
 
 --- `unit` finishes one level of research `code` for its owner.
@@ -206,6 +297,13 @@ end
 function T.upgrade(unit, code)
     unit.typeId = s2id(code)
     W.fireUnit("EVENT_PLAYER_UNIT_UPGRADE_FINISH", unit, {})
+end
+
+--- `summoner` calls a unit of type `code`. Returns it.
+function T.summon(summoner, code)
+    local u = W.newUnit(summoner.owner, s2id(code), summoner.x, summoner.y, 0)
+    W.fireUnit("EVENT_PLAYER_UNIT_SUMMON", summoner, { summoned = u })
+    return u
 end
 
 --- `hero` learns one more level of ability `code`.
@@ -280,6 +378,57 @@ local function shownDialog(p)
 end
 
 --- `slot` clicks a dialog button: `which` is the button handle or a part of its text.
+--- Player `slot` clicks the custom UI frame `frame` (a button the map made with BlzCreateFrame).
+function T.clickFrame(slot, frame)
+    if not frame then error("T.clickFrame: no frame", 2) end
+    W.fire("FRAME_EVENT", { player = P(slot - 1), frame = frame, frameEvent = FRAMEEVENT_CONTROL_CLICK }, function(r)
+        return r.frame == frame and r.frameEvent == FRAMEEVENT_CONTROL_CLICK
+    end)
+end
+
+--- All custom UI frames in the order the map made them, with kind, template, texture, text, visible, at, width and height.
+function T.frames() return W.frames end
+
+--- Returns all non-removed items of `code` (or every non-removed item when omitted).
+function T.items(code)
+    local out = {}
+    local raw = code and s2id(code) or nil
+    for _, it in ipairs(W.allItems or {}) do
+        if not it.removed and (not raw or it.typeId == raw) then
+            out[#out + 1] = it
+        end
+    end
+    return out
+end
+
+--- How many UI frames were created under `name` (e.g. "MiniFootsZoomSlider").
+function T.frameCount(name)
+    return (W.frameCounts and W.frameCounts[name]) or 0
+end
+
+--- Whether player `slot` has the point x, y in sight through a running fog modifier of state VISIBLE.
+function T.sees(slot, x, y)
+    local p = P(slot - 1)
+    for _, f in ipairs(W.fogs) do
+        local r = f.rect
+        if f.on and f.player == p and f.state == FOG_OF_WAR_VISIBLE and r
+            and x >= r.minx and x <= r.maxx and y >= r.miny and y <= r.maxy then
+            return true
+        end
+    end
+    return false
+end
+
+--- Whether the local player sees `frame`: neither it nor a parent frame is hidden.
+function T.frameVisible(frame)
+    local f = frame
+    while f do
+        if f.visible == false then return false end
+        f = f.parent
+    end
+    return frame ~= nil
+end
+
 function T.click(slot, which)
     local p = P(slot - 1)
     local b = type(which) == "table" and which or nil

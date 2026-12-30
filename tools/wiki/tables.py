@@ -89,12 +89,25 @@ def assignments(script: str, report: dict, arrays: set[str]) -> dict[int, dict[s
     return slots
 
 
+def shared_entries(slots: dict[int, dict[str, Value]], same_as: str | None) -> dict[int, dict[str, Value]]:
+    """The slots with those that only point to another one (`same_as[index]`) filled from it.
+
+    Two base buildings can send the same troop: the second has its own building and shares the troop's entry.
+    """
+    out = {}
+    for index, values in slots.items():
+        shared = slots.get(values[same_as].value, {}) if same_as in values else {}
+        out[index] = {field: value for field, value in {**shared, **values}.items() if field != same_as}
+    return out
+
+
 def script_table(key: str, script: str, names: dict[str, Value]) -> dict:
     """One table (`heroes` or `spawns`): key, title, note, columns and rows of {value, source} cells."""
     report = PRESETS[key]
-    identity, selected = report['identity'], list(report['fields'])
+    identity, selected, same_as = report['identity'], list(report['fields']), report.get('same_as')
     rows = []
-    for index, values in sorted(assignments(script, report, {identity, *selected}).items()):
+    slots = assignments(script, report, {identity, same_as, *selected})
+    for index, values in sorted(shared_entries(slots, same_as).items()):
         if identity in values:
             uid = values[identity]
             row = {'id': uid, 'name': names.get(uid.value, Value(uid.value, 'Object ID')),

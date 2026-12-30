@@ -142,5 +142,15 @@ class ScriptIndex:
 
     def recipes(self) -> list[dict]:
         """Functions that take items away and give others: {fn, consumes, grants}."""
-        return [{'fn': name, 'consumes': fn['consumes'], 'grants': fn['grants']}
-                for name, fn in self.functions.items() if fn['consumes'] and fn['grants']]
+        found = [{'fn': name, 'consumes': fn['consumes'], 'grants': fn['grants']}
+                 for name, fn in self.functions.items() if fn['consumes'] and fn['grants']]
+        for name, fn in self.functions.items():
+            code = STRINGS_AND_COMMENTS.sub(' ', fn['body'].partition('\n')[2])
+            for m in re.finditer(r'\bItemRecipe_Add\s*\(([^)\n]+)\)', code):
+                args = [a.strip() for a in m[1].split(',')]
+                ids = [self.literal(a) for a in args]
+                res = ids[0] if ids else None
+                ing = [uid for uid in ids[1:] if uid]
+                if res and ing:
+                    found.append({'fn': name, 'consumes': ing, 'grants': [res]})
+        return found

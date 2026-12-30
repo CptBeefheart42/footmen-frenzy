@@ -1,0 +1,4 @@
+sphinx>=7.4,<9
+myst-parser>=3.0,<5
+sphinx-needs>=4.0,<6
+furo>=2024.8

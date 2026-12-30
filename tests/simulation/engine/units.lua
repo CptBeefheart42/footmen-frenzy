@@ -76,10 +76,14 @@ function BlzCreateUnitWithSkin(p, id, x, y, face, skin) return newUnit(p, id, x,
 function CreateUnitAtLoc(p, id, loc, face) return newUnit(p, id, loc and loc.x, loc and loc.y, face) end
 function CreateUnitAtLocByName() return nil end
 function RemoveUnit(u) if u then u.removed = true; u.alive = false end end
+-- a unit that uses no food (SetUnitUseFood false): the hero sale check (api.lua) leaves its food out
+function SetUnitUseFood(u, flag) if u then u.noFood = not flag end end
 function ShowUnit(u, show) if u then u.hidden = not show end end
 function IsUnitHidden(u) return u and u.hidden or false end
 function GetUnitTypeId(u) return u and u.typeId or 0 end
 function GetOwningPlayer(u) return u and u.owner or nil end
+-- the player colour a unit wears instead of its owner's, as `u.color`
+function SetUnitColor(u, color) if u then u.color = color end end
 -- immediate orders are recorded, in order, as `u.orders`
 function IssueImmediateOrder(u, order)
     if not u then return false end
@@ -87,6 +91,33 @@ function IssueImmediateOrder(u, order)
     u.orders[#u.orders + 1] = order
     return true
 end
+function IssueTargetOrder(u, order, target)
+    if not u then return false end
+    if order == "unload" then return W.unload(u, target) end
+    u.orders = u.orders or {}
+    u.orders[#u.orders + 1] = order
+    return true
+end
+-- A transport and its passengers (T.board), as the 3.0 client behaves: a passenger's position stays where it boarded,
+-- moving the passenger by script does not free it, and "unload" lets it out below the transport a moment later. The
+-- order is refused where nobody can stand (W.cliffs: { x=, y= } spots, T.cliff).
+local UNLOAD_S = 0.10
+W.cliffs = {}
+local function overCliff(u)
+    for _, c in ipairs(W.cliffs) do if math.abs(u.x - c.x) < 64 and math.abs(u.y - c.y) < 64 then return true end end
+    return false
+end
+function W.unload(transport, passenger)
+    if not passenger or passenger.transport ~= transport or overCliff(transport) then return false end
+    TimerStart(CreateTimer(), UNLOAD_S, false, function()
+        if passenger.transport ~= transport then return end
+        passenger.transport, passenger.hidden = nil, false
+        SetUnitPosition(passenger, transport.x, transport.y)
+    end)
+    return true
+end
+function IsUnitLoaded(u) return u ~= nil and u.transport ~= nil end
+function IsUnitInTransport(u, transport) return u ~= nil and transport ~= nil and u.transport == transport end
 function SetUnitOwner(u, p, color) if u then u.owner = p end end
 function GetUnitX(u) return u and u.x or 0.0 end
 function GetUnitY(u) return u and u.y or 0.0 end
@@ -104,7 +135,14 @@ function GetUnitName(u) return u and (typeInfo(u.typeId).name or id2s(u.typeId))
 function GetObjectName(id) return typeInfo(id).name or id2s(id) end
 function GetUnitLevel(u) return u and u.level or 0 end
 function GetHeroLevel(u) return u and u.level or 0 end
-function SetHeroLevel(u, l, fx) if u then u.level = l end end
+function SetHeroLevel(u, l, fx)
+    if not u then return end
+    local old = u.level or 1
+    u.level = l
+    if u.hero and l > old then
+        W.fireUnit("EVENT_PLAYER_HERO_LEVEL", u, { leveling = u })
+    end
+end
 function GetHeroXP(u) return u and u.xp or 0 end
 function GetUnitUserData(u) return u and u.userData or 0 end
 function SetUnitUserData(u, v) if u then u.userData = v end end
@@ -115,7 +153,6 @@ function UnitAlive(u) return u and u.alive or false end
 function IsUnitAliveBJ(u) return u and u.alive or false end
 function GetWidgetLife(u) return u and (u.alive and u.life or 0.0) or 0.0 end
 function SetWidgetLife(u, v) if u then u.life = v end end
-function BlzGetUnitMaxHP(u) return u and math.floor(u.maxLife or 0) or 0 end
 function GetUnitState(u, s)
     if not u then return 0.0 end
     if s == UNIT_STATE_LIFE then return u.alive and u.life or 0.0 end
@@ -127,6 +164,7 @@ function SetUnitState(u, s, v)
     if not u then return end
     if s == UNIT_STATE_LIFE then u.life = v elseif s == UNIT_STATE_MANA then u.mana = v end
 end
+function BlzSetUnitMaxHP(u, v) if u then u.maxLife = v end end
 function IsUnitType(u, t)
     if not u then return false end
     local ti = typeInfo(u.typeId)
@@ -216,7 +254,12 @@ function GetUnitFoodUsed() return 0 end
 local INVENTORY = 6
 
 --- A new item of type `id` lying at x, y.
-function W.newItem(id, x, y) return H("item", { typeId = id, x = x or 0, y = y or 0, removed = false, userData = 0 }) end
+W.allItems = {}
+function W.newItem(id, x, y)
+    local it = H("item", { typeId = id, x = x or 0, y = y or 0, removed = false, userData = 0, charges = 1 })
+    W.allItems[#W.allItems + 1] = it
+    return it
+end
 
 local function drop(i)
     local u = i.holder
@@ -334,6 +377,11 @@ function GroupEnumUnitsInRect(g, rect, filter)
     end)
 end
 function GroupEnumUnitsSelected() end
+-- what the local player has selected
+W.selected = {}
+function SelectUnit(u, on) if u then W.selected[u] = on or nil end end
+function ClearSelection() W.selected = {} end
+function IsUnitSelected(u, p) return p == GetLocalPlayer() and W.selected[u] == true end
 function GetEnumUnit() return W.ctx().enumUnit end
 function GetFilterUnit() return W.ctx().filterUnit end
 

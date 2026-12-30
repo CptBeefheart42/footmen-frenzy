@@ -1,0 +1,24 @@
+# Commit lint on a pull request: its commits use a GitHub no-reply address. Runs in the image of Dockerfile, like
+# check.yml.
+name: committers
+on:
+  pull_request:
+
+jobs:
+  committers:
+    if: vars.REGISTRY != ''
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ vars.REGISTRY }}/${{ vars.REGISTRY_USER }}/footmen-frenzy-check:latest
+      credentials:
+        username: ${{ vars.REGISTRY_USER }}
+        password: ${{ secrets.REGISTRY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Committers
+        env:
+          BASE: ${{ github.base_ref }}
+        run: python3 tools/ff/commit_lint.py "origin/$BASE..HEAD"

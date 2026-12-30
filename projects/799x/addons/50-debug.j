@@ -1,42 +1,37 @@
 // FF addons, main (9v3) map only (FF_JASS_MAP_ADDONS) — a debug switch for testing heroes quickly.
 //
-//   -debug     anyone, except in a game a hosting bot is in (FF_hostBotGame: the games the EFL bots score). Switches
-//              debug mode on for EVERYONE in this game, announced to all, and marks the game in the result file's
-//              modes row (ffdebug=1, 45-modes.j):
+//   -debug     a vote, never in a game a hosting bot is in (FF_hostBotGame: the games the EFL bots score). Each
+//              player in slots 1-12 votes once, during the first FF_CFG_DEBUG_VOTE_WINDOW_S seconds of the game.
+//              FF_CFG_DEBUG_VOTE_PLAYERS votes switch debug mode on; with fewer active human players than that, one
+//              vote is enough (test lobbies). Votes are announced without names. Debug mode is on for EVERYONE in
+//              this game and marks the game in the result file's modes row (ffdebug=1, 45-modes.j):
 //   -lvl N     sets your selected heroes (or, with none selected, your picked hero) to level N (1-100);
 //              plain "-lvl" adds one level.
 //   -gold N    adds N gold (1-1000000) to you; plain "-gold" adds 10000.
-//   heroes     unlimited hero picks: hero limit 12 and food cap 60 per player (a hero costs 5 food; the map's
-//              init gives each player exactly 5), and the tavern's "already picked" flag (udg_tp_kill, set by the
-//              map's TP hero trigger) is cleared every 0.25s, so every hero you buy is teleported out and becomes
-//              your hero.
+//   -leaver N  marks the player in slot N (1-12) as a leaver for the Leaver Gold bar (49-leavergold.j), or unmarks
+//              them; plain "-leaver" does it for your first teammate. Works with computer players, who never leave.
+//   -endscreen N  shows the end screen (49e-endshow.j) with a made-up match that team N (1-4) won, or your own team with
+//              plain "-endscreen"; the game goes on after a click on "Back to the game", or ends in the real end screen
+//              when it is won meanwhile.
+//   -endgame N ends the game with team N (1-4) as the winner: every player of the other teams gives up, as after
+//              "Yep, kill me!" in the map's own -killme, so their bases fall 7 to 20 seconds later. Everything that
+//              follows is the real end of a game.
+//   unlocked   all techs are open and all shops are full (48-unlock.j).
+//   heroes     unlimited hero picks: the picking core's debug rule (HeroPick_ExtraHeroes, docs/hero-picking.md):
+//              a player with a hero who buys picks for a teammate who needs one, otherwise gets an extra hero.
 // Until someone types -debug nothing changes; the map's own -lvl (admin level 105, unit level) and -debug stay as they are.
 
 globals
     boolean FF_DBG_on = false
     integer FF_DBG_want = 0
     integer FF_DBG_count = 0
+    boolean array FF_DBG_voted
+    integer FF_DBG_votes = 0
 endglobals
 
 // Debug mode is for test lobbies: never in a game a hosting bot is in.
 function FF_DBG_Allowed takes nothing returns boolean
     return not FF_hostBotGame
-endfunction
-
-function FF_DBG_Keep takes nothing returns nothing
-    local integer i = 0
-    loop
-        exitwhen i >= 12
-        set udg_tp_kill[i + 1] = false
-        call SetPlayerMaxHeroesAllowed(12, Player(i))
-        if GetPlayerState(Player(i), PLAYER_STATE_FOOD_CAP_CEILING) < 60 then
-            call SetPlayerState(Player(i), PLAYER_STATE_FOOD_CAP_CEILING, 60)
-        endif
-        if GetPlayerState(Player(i), PLAYER_STATE_RESOURCE_FOOD_CAP) < 60 then
-            call SetPlayerState(Player(i), PLAYER_STATE_RESOURCE_FOOD_CAP, 60)
-        endif
-        set i = i + 1
-    endloop
 endfunction
 
 function FF_DBG_SetLevel takes unit u returns nothing
@@ -106,6 +101,133 @@ function FF_DBG_Gold takes nothing returns nothing
     call SetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(p, PLAYER_STATE_RESOURCE_GOLD) + amount)
 endfunction
 
+// The slot `-leaver` acts on: the number typed after it, or the first other active slot of `pn`'s team; 0 if none.
+function FF_DBG_LeaverSlot takes integer pn, string msg returns integer
+    local integer i = 1
+    if StringLength(msg) > 8 then
+        return S2I(SubString(msg, 8, StringLength(msg)))
+    endif
+    loop
+        exitwhen i > 12
+        if i != pn and udg_player_active[i] and udg_teamnumber[i] == udg_teamnumber[pn] then
+            return i
+        endif
+        set i = i + 1
+    endloop
+    return 0
+endfunction
+
+function FF_DBG_Leaver takes nothing returns nothing
+    local player p = GetTriggerPlayer()
+    local string msg = GetEventPlayerChatString()
+    local integer slot
+    if not FF_DBG_on or SubString(msg, 0, 7) != "-leaver" then
+        return
+    endif
+    set slot = FF_DBG_LeaverSlot(GetPlayerId(p) + 1, msg)
+    if slot < 1 or slot > 12 or not udg_player_active[slot] then
+        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-leaver: use the slot of an active player (1-12), e.g. -leaver 2")
+        return
+    endif
+    set FF_LG_testLeaver[slot] = not FF_LG_testLeaver[slot]
+    if FF_LG_testLeaver[slot] then
+        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-leaver: slot " + I2S(slot) + " counts as a leaver for the Leaver Gold bar.")
+    else
+        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-leaver: slot " + I2S(slot) + " no longer counts as a leaver.")
+    endif
+endfunction
+
+// Shows the end screen for the team in the message, or for the player's own.
+function FF_DBG_EndScreen takes nothing returns nothing
+    local integer team = S2I(SubString(GetEventPlayerChatString(), 11, 12))
+    if not FF_DBG_on then
+        return
+    endif
+    if team < 1 or team > 4 then
+        set team = GetPlayerId(GetTriggerPlayer()) / 3 + 1
+    endif
+    call FF_ES_Try(team)
+endfunction
+
+// Whether a player of `team` is still in the game.
+function FF_DBG_TeamPlays takes integer team returns boolean
+    return not END_TeamAllInactive(team)
+endfunction
+
+// Makes every player who is not in `team` give up, like the "yes" button of the map's -killme (Trig_suicide_pressed).
+// Returns whether there was anybody.
+function FF_DBG_KillOthers takes integer team returns boolean
+    local integer slot = 1
+    local boolean any = false
+    loop
+        exitwhen slot > 12
+        if udg_player_active[slot] and (slot - 1) / 3 + 1 != team then
+            set any = true
+            if not udg_Suicide_Has_Started[slot] then
+                set udg_Suicide_Has_Started[slot] = true
+                set udg_temp_playernumber = slot
+                call TriggerExecute(gg_trg_suicide_after_10_seconds)
+            endif
+        endif
+        set slot = slot + 1
+    endloop
+    return any
+endfunction
+
+// Ends the game with the team in the message as the winner. A tester alone in the game has nobody to beat: then the map
+// checks for a winner at once.
+function FF_DBG_EndGame takes nothing returns nothing
+    local integer team = S2I(SubString(GetEventPlayerChatString(), 9, 10))
+    if not FF_DBG_on then
+        return
+    endif
+    if team < 1 or team > 4 or not FF_DBG_TeamPlays(team) then
+        call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 5.0, "-endgame: use a team that is still in the game (1-4), e.g. -endgame 1")
+        return
+    endif
+    if not FF_DBG_KillOthers(team) then
+        call ConditionalTriggerExecute(gg_trg_END)
+    endif
+endfunction
+
+// Votes needed: FF_CFG_DEBUG_VOTE_PLAYERS, or one when fewer active human players are in the game.
+function FF_DBG_VotesNeeded takes nothing returns integer
+    local integer humans = 0
+    local integer i = 1
+    loop
+        exitwhen i > 12
+        if FFMode_IsActiveHuman(ConvertedPlayer(i)) then
+            set humans = humans + 1
+        endif
+        set i = i + 1
+    endloop
+    if humans < FF_CFG_DEBUG_VOTE_PLAYERS then
+        return 1
+    endif
+    return FF_CFG_DEBUG_VOTE_PLAYERS
+endfunction
+
+// Counts the vote of `p` and tells everyone the tally without names. Returns true once enough players voted.
+function FF_DBG_Vote takes player p returns boolean
+    local integer slot = GetPlayerId(p) + 1
+    local integer needed = FF_DBG_VotesNeeded()
+    if TimerGetElapsed(FF_gameTimer) > FF_CFG_DEBUG_VOTE_WINDOW_S then
+        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-debug: voting is only open during the first " + I2S(FF_CFG_DEBUG_VOTE_WINDOW_S) + " seconds of the game.")
+        return false
+    endif
+    if FF_DBG_voted[slot] then
+        call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "-debug: you already voted.")
+        return false
+    endif
+    set FF_DBG_voted[slot] = true
+    set FF_DBG_votes = FF_DBG_votes + 1
+    if FF_DBG_votes >= needed then
+        return true
+    endif
+    call DisplayTimedTextToForce(GetPlayersAll(), 10.0, "|cffffcc00Debug mode vote:|r " + I2S(FF_DBG_votes) + "/" + I2S(needed) + " (type |cffffcc00-debug|r within the first " + I2S(FF_CFG_DEBUG_VOTE_WINDOW_S) + " seconds to vote).")
+    return false
+endfunction
+
 function FF_DBG_Cmd takes nothing returns nothing
     local player p = GetTriggerPlayer()
     if not FF_DBG_Allowed() then
@@ -116,10 +238,14 @@ function FF_DBG_Cmd takes nothing returns nothing
         call DisplayTimedTextToPlayer(p, 0, 0, 5.0, "Debug mode is already on.")
         return
     endif
+    if not FF_DBG_Vote(p) then
+        return
+    endif
     set FF_DBG_on = true
-    call FF_DBG_Keep()
-    call TimerStart(CreateTimer(), 0.25, true, function FF_DBG_Keep)
-    call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r enabled by " + udg_orig_player_name[GetPlayerId(p) + 1] + ": everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes.")
+    set HeroPick_ExtraHeroes = true
+    call FF_UL_All()
+    call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r enabled by vote: everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes. All techs are open and all shops are full.")
+    call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00-endscreen <team>|r shows the end screen with a made-up match, |cffffcc00-endgame <team>|r makes that team win.")
     // a modes row already written (the modes are final) is rebuilt with ffdebug=1
     if FF_us_modes != null then
         call FF_us_OnModesFinal()
@@ -131,20 +257,35 @@ function FF_MapInit takes nothing returns nothing
     local trigger cmd = CreateTrigger()
     local trigger lvl = CreateTrigger()
     local trigger gold = CreateTrigger()
+    local trigger leaver = CreateTrigger()
+    local trigger endscreen = CreateTrigger()
+    local trigger endgame = CreateTrigger()
     local integer i = 0
     call FF_MM_Init()
     call FF_MA_Init()
+    call FF_LG_Init()
+    call FF_OM_Init()
+    call FF_ES_Init()
     loop
         exitwhen i >= 12
         call TriggerRegisterPlayerChatEvent(cmd, Player(i), "-debug", true)
         call TriggerRegisterPlayerChatEvent(lvl, Player(i), "-lvl", false)
         call TriggerRegisterPlayerChatEvent(gold, Player(i), "-gold", false)
+        call TriggerRegisterPlayerChatEvent(leaver, Player(i), "-leaver", false)
+        call TriggerRegisterPlayerChatEvent(endscreen, Player(i), "-endscreen", false)
+        call TriggerRegisterPlayerChatEvent(endgame, Player(i), "-endgame", false)
         set i = i + 1
     endloop
     call TriggerAddAction(cmd, function FF_DBG_Cmd)
     call TriggerAddAction(lvl, function FF_DBG_Lvl)
     call TriggerAddAction(gold, function FF_DBG_Gold)
+    call TriggerAddAction(leaver, function FF_DBG_Leaver)
+    call TriggerAddAction(endscreen, function FF_DBG_EndScreen)
+    call TriggerAddAction(endgame, function FF_DBG_EndGame)
     set cmd = null
     set lvl = null
     set gold = null
+    set leaver = null
+    set endscreen = null
+    set endgame = null
 endfunction

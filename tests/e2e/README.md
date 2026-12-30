@@ -3,7 +3,7 @@
 What only the engine and the bot's own code can show: the numbers the score screen fills in, damage, deaths,
 true-sight detection, chat commands typed into the game, the files the bot reads (names, row lengths, the kill log),
 and what the bot's parser and the league make of them. Manual, before a release, on the machine with the test client
-(`~/wc3-test`). The simulation tests (`tests/simulation`) cover what the map *script* decides, on every push.
+(`~/wc3-test`). The simulation tests (`tests/simulation`) cover what the map *script* decides, on every pull request.
 
 ```
 ff e2e suite                    # everything (~100 min): the probe + every scenario (tools/ff/e2e.py SUITE), each
@@ -91,6 +91,12 @@ screen count it like in a real game. The addon only records (`ff_e2e.txt`); `che
 | `kd` | 799X | slot 1 (participant) | the map's -kd counters case by case before Mass START: an enemy footman (a kill and a death), own and allied footmen, an illusion (Wand of Illusion), a killer already dead (counted for its owner), a neutral-aggressive killer, slot 4's cannon tower killing a footman by its own attack (kill for the tower's owner), enemy and allied heroes; then kill log = stats `ukills`/`hkills` = the counters of all 12 slots at one snapshot, and `-kd` |
 | `kill_credit` | 799X | slot 1 (participant) | enemy heroes killed by a killer that is dead, or a spell dummy, when the damage lands — a moneybag's Kaboom (coin factory), Objection's Soul Burn and Parasite ticks after the dummies' old 0.10 s life, a Hellfire Flame Strike tick, a Rain of Fire burn after Jaina's orbs vanished, Thor's hammer Firebolt — by real casts: each counts for slot 1 (hero kill, hero death, the engine names a slot-1 killer, slot 1's hero earns XP); then stats `ukills`/`hkills` = the counters of all 12 slots |
 | `towerfire` | 799X | slot 1 (participant) | a tower's attack on friendly units before Mass START: a cannon's splash kills an enemy next to its target (control) but spares allied and own footmen, also the Arcane Tower of Terror's; a tower accepts an attack order on an allied or own footman (order event `attack` + that target) and kills only that one; the deny counters per case; from Mass START on, every order event counted (~250/s, almost all the map's own) and the map never orders a building to attack a friendly unit |
+| `hero_taverns` | 799X | all 12 (computers in slots 2-12) | every seat buys in its team's Hero and Carry Tavern by the game's own shop rules and gets a hero, each team's second player a Carry; where each wisp stands; another team's tavern refuses the buyer |
+| `ally_hero_pick`, `leaver_hero_pick` | 799X | slot 1 (participant) | a hero picked for a teammate by real clicks in the team's Hero Tavern: from the mass on for one of two teammates without a hero (the dialog "Who is this hero for?"), and before the mass for a teammate the map's own kick removed (no question asked); nobody gets a random hero, nobody's food changes for another's hero. One shared script (`hero_pick_for/`) |
+| `leaver_bar` | 799X | slot 1 (participant) | the Leaver Gold bar on screen: a computer teammate counts as a leaver; no bar while pooling is locked, then the bar above the minimap (screenshots), a real click on Split moves the leaver's gold to slots 1 and 3 |
+| `endscreen` | 799X | slot 1 (participant) | the end screen: debug mode's `-endscreen` typed in the chat, a picture of each page, real clicks on "Skip to stats", a player and the tabs, "Back to the game"; five more rounds of opening and closing it (no crash); then the enemy bases fall and the won game is still open after 30 seconds |
+| `zeppelin` | 799X | slot 1 (participant, the zeppelin's owner) | a teammate's hero in the client's zeppelin: rides along while control is shared; "Share Units" unticked in the Allies menu by real clicks, or shared control taken away over a black area, where the engine refuses to unload: out within a second, alive and able to walk; without shared control the engine lets no ally's hero aboard; the client's own hero rides on |
+| `observer_minimap` | 799X | slot 13 (first observer slot) | the terrain picture on an observer's minimap lies under the building dots: the minimap enlarged, four marks placed by the game at known places, and from a screenshot the size at which the picture fits the map's flying paths (solid ground or black area) best |
 | `trade` | 799X | slot 1 (participant) | gold between allies once the map allows it (~240 s): `-pool` to slot 2 and 400 back (`pool_out`/`pool_in`, the score screen untouched); the Allies menu by real input (single player disables its button, so the script clicks it open; the runner clicks slot 2's gold icon three times and Accept): the score screen's gold given = received = 300, the gold of both slots moves by exactly that in the tick it lands, no pool counter moves; the stats rows carry both routes |
 | `transmute_creeps` | 799X + Solo | slot 1 (participant, the Alchemist) | which Transmutes count as `tm_creeps`: two enemy sides hire four creeps (`n00A`, level 3: Transmute takes creeps up to level 6-8, the level-10 Turtle never) through real sales at the creep shops, each marked as hired; one Transmute per case at the empty map centre: on a hired creep (a hit and a `tm_creeps`), on the same creep type nobody hired (a hit only), on a footman (a hit only), on a hired creep its own side kills first (denied, a save for that side), on a hired creep removed in flight (a cast only); a hired creep killed without a Transmute leaves the hired group; then the stats rows, the kill log and the counters at one snapshot, the game paused so no later flush adds to them |
 | probe | probe map | — | `ff e2e probe`: the WC3 3.0 ability data the client loaded + Blizzard's damage by level (`check_probe.py`, `probe_expect.csv`) |
@@ -113,8 +119,9 @@ object.
 `verify-map` rejects any `E2xx` ability.
 
 Dialogs pause a single-player game, so the runner answers them with real clicks (`WAIT <n> click <x> <y>`): the
-host's game-type dialog when the client is Player 0 ("Pub Game Default") and the autopool dialog after `-pool` (the
-first ally); the addon asks for the click from inside the event that opens the dialog.
+host's game-type dialog when the client is Player 0 ("Pub Game Default"), 799X's pooling vote in a bot-hosted game
+(asked of every player, whichever slot the client sits in) and the autopool dialog after `-pool` (the first ally); the
+addon asks for the click from inside the event that opens the dialog.
 
 ## The ladder check (`ladder_check.py`)
 

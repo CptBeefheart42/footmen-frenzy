@@ -1,4 +1,4 @@
-"""Shere-Khan uses the same Tiger Swipe hit and cap in both maps."""
+"""Shere-Khan's Tiger Swipe hit, cap and tooltips match each map's balance values."""
 from pathlib import Path
 import re
 import sys
@@ -11,8 +11,16 @@ from objectdata import read
 
 class TigerSwipeTest(unittest.TestCase):
     def test_damage_and_tooltips(self):
-        damage = [95, 150, 215, 275, 375, 575]
+        expected_damage = {
+            '799x': [80, 130, 190, 275, 375, 575],
+            'solo': [95, 150, 215, 275, 375, 575],
+        }
+        expected_aoe = {
+            '799x': [250, 275, 300, 350, 375, 400],
+            'solo': [300, 300, 350, 350, 375, 400],
+        }
         for family in ('799x', 'solo'):
+            damage = expected_damage[family]
             project = ROOT / 'projects' / family
             cells = {}
             for stem in ('war3map', 'war3mapSkin'):
@@ -25,6 +33,7 @@ class TigerSwipeTest(unittest.TestCase):
                 self.assertEqual(cells['alev', 0, 0], 6)
                 ranks = range(1, 7)
                 self.assertEqual([cells['Efk1', i, 1] for i in ranks], damage)
+                self.assertEqual([cells['aare', i, 0] for i in ranks], expected_aoe[family])
                 self.assertEqual([cells['Efk2', i, 2] for i in ranks],
                                  [1000, 1600, 2500, 3200, 4400, 7500])
                 for rank in range(7):

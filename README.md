@@ -25,14 +25,29 @@ set `maps_folder` in `ff.local.json` (a local settings file Git ignores).
 
 ## Releases
 
-A tag `v<version>` (e.g. `v7.9.9X-rc1`) releases both maps on the forge (`.github/workflows/release.yml`): one zip
-`Footmen_Frenzy_<version>.zip` with `Reforged_Footmen_Frenzy_v<version>.w3x` and `Footmen_Frenzy_Solo_v<solo>.w3x`, the
-wiki zip, and notes with a table of the maps. A tag with `-rc` is a prerelease. How each map is named and stamped (lobby
-name, loading title, the line added to the Credits quest, the author the release gate checks) is the `release` block of
-its `project.json`. Solo is numbered on its own, `<base>-<rebuild>` (`own_version`, e.g. 1.8-3): the rebuild counts up
-only when the Solo map changed since the previous release, which the manifest in that release's notes says. The text in
-`docs/release-notes/<tag>.md`, when it exists, goes into the notes. Running the workflow by hand is a dry run: it builds
-and prints the notes and publishes nothing. `ff release <version>` builds the same into `build/release/` locally.
+Publishing a release with the tag `<version>` (e.g. `7.10.0-rc1`, no leading `v`) on the forge, or pushing that tag,
+releases both maps (`.github/workflows/release.yml`): one zip `Footmen_Frenzy_<version>.zip` with
+`Reforged_Footmen_Frenzy_v<version>.w3x` and `Footmen_Frenzy_Solo_v<solo>.w3x`, the wiki zip, and notes with a table of
+the maps below the text typed into the release. A tag with `-rc` is a prerelease (without any `TEST_` prefix). Every
+map's in-game title carries an invisible colour-code sort prefix (`|c<8-hex>|r`) so Warcraft III's Create Game map list
+always shows the newest version on top (releases and `-rc` builds above untagged playtest builds). Untagged playtest
+builds (`ff build <map>` / `ff install <map>` without `--name`) are named `TEST_Footmen_Frenzy_<x.y.z>_<short_git_hash>.w3x`
+(and `TEST_Footmen_Frenzy_Solo_<solo>_<short_git_hash>.w3x` for Solo). How each map is named and stamped
+(lobby name, loading title, the authors the release gate checks, the contributors, the line added to the Credits quest)
+is the `release` block of its `project.json`. Solo is numbered on its own, `<base>-<rebuild>` (`own_version`, e.g. 1.8-3): the rebuild
+counts up only when the Solo map changed since the previous release, which the manifest in that release's notes says.
+The text in `docs/release-notes/<tag>.md`, when it exists, goes into the notes.
+
+The notes' changelog comes from the pull requests merged since the previous full release: the lines under `## Changelog` in
+their descriptions (`- <map>: <area>: <what>: <change>`, see `AGENTS.md`), or the title when that section is missing and
+the title starts with a map. Both candidates (`-rc`) and full releases list everything since the previous full release
+(or the oldest release when none exists yet). If `docs/release-notes/<tag>.md` already includes a `### Changes since`
+section, it replaces the generated list. The build's log names any PR lines it left out.
+
+The public GitHub mirror gets a release with the same zips and notes, without the title and text typed on the forge, and
+with each map as a single `.w3x` file too. The forge keeps to the zips: the bots read the one zip of maps there.
+Running the workflow by hand is a dry run: it builds and prints the notes and publishes nothing. `ff release <version>`
+builds the same into `build/release/` locally.
 
 ## Wiki
 

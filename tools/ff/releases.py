@@ -11,12 +11,75 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 MANIFEST = re.compile(r'<!-- ff-release-manifest v1 (\{.*?\}) -->')
 PLACEHOLDER = 'FPSTAMP'
 COLOUR = re.compile(r'\|c[0-9a-fA-F]{8}|\|r')
+_VERSION_PARTS = re.compile(r'^v?(\d+)\.(\d+)(?:\.(\d+))?[A-Za-z]*(?:-(?:rc)?(\d+))?')
+
+
+def sort_prefix(version: str, *, category: int = 0) -> str:
+    """Invisible WC3 colour-code prefix `|c<8-hex>|r` so the Create Game map list sorts newest versions on top.
+
+    WC3 sorts maps lexicographically ascending by the raw map title string (including colour codes), while
+    Reforged's `getColorFormattedString` and Classic WC3 render an empty `|cXXXXXXXX|r` span as zero width.
+    Encoding `(major, minor, patch, stage)` into an inverted 28-bit integer (`0x0FFFFFFF - rank`) makes newer
+    versions sort first within each category:
+      - 0x0: 799X releases & release candidates (`|c0...|r`)
+      - 0x1: Solo releases (`|c1...|r`)
+      - 0xe: 799X playtest / untagged `TEST_` builds (`|ce...|r`)
+      - 0xf: Solo playtest / untagged `TEST_` builds (`|cf...|r`)
+    All categories sort above legacy `|cffffcc00` maps. Within a version, a full release (stage 255) sorts above
+    its `-rcN` candidates (stage N), and higher N sorts above lower N.
+    """
+    match = _VERSION_PARTS.match(version)
+    if match:
+        major = min(int(match.group(1)), 63)
+        minor = min(int(match.group(2)), 255)
+        patch = min(int(match.group(3) or 0), 63)
+        if match.group(4) is not None:
+            stage = min(int(match.group(4)), 254)
+        elif '-' in version:
+            stage = 0
+        else:
+            stage = 255
+        rank = (major << 22) | (minor << 14) | (patch << 8) | stage
+    else:
+        rank = 0
+    return f'|c{category & 0xF:x}{0x0FFFFFFF - rank:07x}|r'
+
+
+def base_version_from_git(folder: Path) -> str:
+    """Base `x.y.z` version from the nearest numeric git tag (e.g. `7.10.0-rc4` -> `7.10.0`), or `0.0.0`."""
+    out = subprocess.run(['git', 'describe', '--tags', '--abbrev=0', '--match', '[0-9]*'],
+                         cwd=folder, capture_output=True, text=True)
+    if out.returncode != 0:
+        return '0.0.0'
+    tag = out.stdout.strip().lstrip('v')
+    base = tag.split('-', 1)[0]
+    return base if re.fullmatch(r'\d+\.\d+(?:\.\d+)?', base) else '0.0.0'
+
+
+def short_git_hash(folder: Path) -> str:
+    """Short git commit hash of HEAD (e.g. `4b59fec`), or `dev` outside a git checkout."""
+    out = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=folder, capture_output=True, text=True)
+    return out.stdout.strip() if out.returncode == 0 and out.stdout.strip() else 'dev'
+
+
+def playtest_names(proj, base_version: str, git_hash: str) -> tuple[str, str]:
+    """File name and in-game title for a playtest / untagged build: `TEST_Footmen_Frenzy_<x.y.z>_<hash>.w3x`."""
+    is_solo = bool(proj.release.own_version) or '_solo_' in proj.release.file.lower()
+    version = proj.release.own_version or base_version
+    if is_solo:
+        file = f'TEST_Footmen_Frenzy_Solo_{version}_{git_hash}.w3x'
+        title = f'{sort_prefix(version, category=0xf)}|cffff4444[TEST]|r Footmen Frenzy Solo {version}_{git_hash}'
+    else:
+        file = f'TEST_Footmen_Frenzy_{version}_{git_hash}.w3x'
+        title = f'{sort_prefix(version, category=0xe)}|cffff4444[TEST]|r Reforged Footmen {version}_{git_hash}'
+    return file, title
 
 
 @dataclass(frozen=True)
@@ -27,14 +90,16 @@ class ReleasedMap:
         version: The map's version, e.g. 7.9.9X-rc1 or 1.8-2.
         file: The map's file name.
         title: The map name in the lobby (colour codes included).
-        author: The map's author.
+        author: The map's authors.
         fingerprint: The SHA-256 of its placeholder build, for maps numbered on their own; empty otherwise.
+        contributors: Who else worked on the map; empty = nobody named.
     """
     version: str
     file: str
     title: str
     author: str = ''
     fingerprint: str = ''
+    contributors: str = ''
 
 
 def previous_manifest(releases: list[dict], tag: str) -> dict:
@@ -86,7 +151,7 @@ def fingerprint(path: Path) -> str:
 
 
 def notes(tag: str, archive: str, maps: dict[str, ReleasedMap], text: str = '') -> str:
-    """The release notes: what to download, a table of the maps, optional text and the manifest.
+    """The release notes: what to download, a table of the maps, their contributors, optional text and the manifest.
 
     Args:
         tag: The release's tag.
@@ -97,7 +162,8 @@ def notes(tag: str, archive: str, maps: dict[str, ReleasedMap], text: str = '') 
     rows = [f'| {COLOUR.sub("", m.title)} | {m.version} | {m.file} | {m.author} |' for m in maps.values()]
     manifest = json.dumps({'maps': {name: asdict(m) for name, m in maps.items()}}, separators=(',', ':'))
     parts = [f'## Footmen Frenzy {tag}', f'Download **{archive}** and put the maps in `Documents/Warcraft III/Maps`.',
-             '| Map | Version | File | Author |\n|---|---|---|---|\n' + '\n'.join(rows)]
+             '| Map | Version | File | Authors |\n|---|---|---|---|\n' + '\n'.join(rows)]
+    parts += [f'Contributors to {COLOUR.sub("", m.title)}: {m.contributors}' for m in maps.values() if m.contributors]
     if text.strip():
         parts.append(text.strip())
     parts.append(f'<!-- ff-release-manifest v1 {manifest} -->')

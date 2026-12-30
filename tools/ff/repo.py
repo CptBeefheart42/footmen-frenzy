@@ -6,6 +6,8 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from releases import sort_prefix
+
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / 'build'
 TOOLS = ROOT / '.tools'
@@ -20,7 +22,9 @@ class Release:
         title: The map name in the lobby and the map list; empty = the file name without `.w3x`.
         loading_title: The loading-screen title; empty = the map's own.
         author: The author the map must name (checked, never rewritten); empty = not checked.
-        credits: A line appended to the map's in-game Credits quest; empty = none.
+        contributors: Who else worked on the map, for the release notes and the credits line; empty = nobody named.
+        credits: A line appended to the map's in-game Credits quest, with {author} and {contributors} filled in;
+            empty = none.
         own_version: The base version of a map numbered on its own (`<base>-<rebuild>`, e.g. 1.8-3) instead of with
             the release's tag; empty = the tag's version.
     """
@@ -28,14 +32,21 @@ class Release:
     title: str = ''
     loading_title: str = ''
     author: str = ''
+    contributors: str = ''
     credits: str = ''
     own_version: str = ''
 
     def names(self, version: str, map_name: str) -> tuple[str, str, str]:
-        """The file name, title and loading title for one version."""
+        """The file name, title (with invisible descending sort prefix) and loading title for one version."""
         file = self.file.format(version=version, map=map_name)
-        title = self.title.format(version=version) if self.title else file.removesuffix('.w3x')
+        raw_title = self.title.format(version=version) if self.title else file.removesuffix('.w3x')
+        category = 1 if self.own_version else 0
+        title = f'{sort_prefix(version, category=category)}{raw_title}'
         return file, title, self.loading_title.format(version=version)
+
+    def credits_line(self) -> str:
+        """The line for the Credits quest, with the names filled in."""
+        return self.credits.format(author=self.author, contributors=self.contributors)
 
 
 @dataclass(frozen=True)

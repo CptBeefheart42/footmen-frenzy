@@ -45,7 +45,9 @@ T.check("leavers are state=left with the time, the winners alive", function()
     T.eq(T.stats(2).state, "alive", "stats,2 state")
 end)
 T.check("the map's own END declares the same winner", function()
-    T.advance(25)                                    -- END waits ~18 s before victory / defeat
+    T.advance(25)                                    -- the end screen is up until they leave
+    T.clickFrame(1, FF_EP_leave)
+    T.clickFrame(2, FF_EP_leave)
     T.eq(T.result(1), "victory", "the map's verdict for slot 1")
     T.eq(T.result(2), "victory", "the map's verdict for slot 2")
 end)

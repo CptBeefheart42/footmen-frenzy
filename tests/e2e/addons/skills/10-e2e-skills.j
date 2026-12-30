@@ -84,9 +84,9 @@ function FF_SK_OnEffect takes nothing returns nothing
     loop
         exitwhen k >= SK_SLOTS
         if u == FF_SK_caster[k] and GetSpellAbilityId() == FF_SK_abil[k] and FF_SK_eff[k] == 0 then
-            // the engine takes the mana and starts the cooldown after this event (measured: both read 0 here)
+            // the engine starts the cooldown after this event (measured: it reads 0 here); the mana may already be
+            // gone, so the spend is measured from the mana the caster got before its order (FF_SK_Cast)
             set FF_SK_eff[k] = 1
-            set FF_SK_manaBefore[k] = GetUnitState(u, UNIT_STATE_MANA)
             call TimerStart(FF_SK_measTimer[k], 0.0, false, function FF_SK_Measure)
         endif
         set k = k + 1
@@ -152,6 +152,8 @@ function FF_SK_Cast takes integer k, real dy returns nothing
     call SetUnitInvulnerable(c, true)
     call BlzSetUnitMaxMana(c, 100000)
     call SetUnitState(c, UNIT_STATE_MANA, 100000.0)
+    // no level-up (SuspendHeroXP) can add mana before the measurement, so this is the mana before the cast
+    set FF_SK_manaBefore[k] = GetUnitState(c, UNIT_STATE_MANA)
     if GetUnitAbilityLevel(c, id) == 0 then
         call UnitAddAbility(c, id)
     endif

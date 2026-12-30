@@ -17,7 +17,7 @@ Explain briefly, then ask if anything is unclear:
   copying a change into four maps by hand.
 - **The sources are text:** the script (`src/war3map.j`) and the object data (`objects/*.txt`, a readable line per
   value). The map file is built from them; the World Editor is only for terrain and placement.
-- **Settings** (`project.json`) switch features on and off (pooling, 4K, -sub) without editing code.
+- **Settings** (`project.json`) switch features on and off (pooling, 4K, per-player taverns) without editing code.
 - **The league code** (`league/`) is what the EFL bot scores; it is shared by both maps and has its own rules.
 - **Every change is a small pull request** from their fork on GitHub, which a maintainer reads, tests in the
   project's CI and merges.

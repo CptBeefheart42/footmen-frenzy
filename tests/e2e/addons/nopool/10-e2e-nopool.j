@@ -1,6 +1,6 @@
 // e2e scenario "nopool": verifies in the real WC3 3.0 engine that Pub no-pool (pooling.pub_open_s = -1) blocks
 // pooling and all item-sharing bypasses (hero drop, packhorse recipe combine, packhorse buying stel/tkno/tgxp,
-// ground powerup manh, full-inventory shop purchase, charge-stacking consumable, and overflow random boots).
+// ground powerup manh, full-inventory shop purchase, and charge-stacking consumable).
 
 globals
     unit FF_E2E_npH1 = null
@@ -99,31 +99,6 @@ function FF_E2E_NpBuyTap takes unit buyer, unit shop, string tap, code next retu
     call FF_E2E_After(1.0, function FF_E2E_NpBuyPress)
 endfunction
 
-// --- Step 8: overflow random boots -----------------------------------------------------------------------------
-
-function FF_E2E_NpBootsCheck takes nothing returns nothing
-    local boolean h2Has = UnitHasItem(FF_E2E_npH2, FF_E2E_npItem)
-    call FF_E2E_Row("np,step=boots,ud=" + I2S(GetItemUserData(FF_E2E_npItem)) + ",h2=" + FF_E2E_Bool(h2Has))
-    call RemoveItem(FF_E2E_npItem)
-    call FF_E2E_NpClearInv(FF_E2E_npH1)
-    call FF_E2E_Done()
-endfunction
-
-function FF_E2E_NpBoots takes nothing returns nothing
-    call FF_E2E_NpFillInv(FF_E2E_npH1)
-    call SetUnitPosition(FF_E2E_npH1, -2600.0, -300.0)
-    call SetUnitPosition(FF_E2E_npH2, -2520.0, -300.0)
-    call FF_GiveRandomBoots(FF_E2E_npH1)
-    set FF_E2E_npItem = FF_E2E_NpFindGround(-2600.0, -300.0, 'bspd')
-    if FF_E2E_npItem == null then
-        call FF_E2E_Row("np,step=boots,missing=1")
-        call FF_E2E_Done()
-        return
-    endif
-    call IssueTargetOrder(FF_E2E_npH2, "smart", FF_E2E_npItem)
-    call FF_E2E_After(1.5, function FF_E2E_NpBootsCheck)
-endfunction
-
 // --- Step 7: charge-stacking consumable (hslv) -----------------------------------------------------------------
 
 function FF_E2E_NpStackCheck takes nothing returns nothing
@@ -132,7 +107,7 @@ function FF_E2E_NpStackCheck takes nothing returns nothing
     call FF_E2E_Row("np,step=stack,ud=" + I2S(GetItemUserData(FF_E2E_npItem)) + ",ch0=" + I2S(FF_E2E_npStat0) + ",ch1=" + I2S(ch) + ",h2=" + FF_E2E_Bool(h2Has))
     call RemoveItem(FF_E2E_npItem)
     call RemoveItem(FF_E2E_npItem2)
-    call FF_E2E_After(0.5, function FF_E2E_NpBoots)
+    call FF_E2E_Done()
 endfunction
 
 function FF_E2E_NpStack takes nothing returns nothing

@@ -437,8 +437,8 @@ static int BuildJassAddons(string baseMapPath, string addonsDir, string outputFo
 
     // Split each addon into its top-level globals block(s) and everything else, preserving
     // filename order so shared helpers precede their callers.
-    // Common addons go at the start of the script's functions, so the map's own code can call them (its DPS meter,
-    // -sub and KOTH code use the stats and camera addons); map addons go right before main(), so they can call the
+    // Common addons go at the start of the script's functions, so the map's own code can call them (its DPS meter
+    // and KOTH code use the stats and camera addons); map addons go right before main(), so they can call the
     // map's functions (Solo's zoom slider).
     var globalsSb = new StringBuilder();
     var fnSb = new StringBuilder();

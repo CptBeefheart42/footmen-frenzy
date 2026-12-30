@@ -90,6 +90,9 @@ class LandHelpersTest(unittest.TestCase):
             finally:
                 del os.environ['FF_GITHUB_REPO']
             clone = pr.folder(9998)
+            # CI machines have no global git identity, and the rebase commits in the clone.
+            git('config', 'user.name', 't', cwd=clone)
+            git('config', 'user.email', 't@example.org', cwd=clone)
             try:
                 new_sha = pr.rebase_onto_main(9998, head)
                 self.assertNotEqual(new_sha, old_sha)

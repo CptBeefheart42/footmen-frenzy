@@ -1,10 +1,10 @@
 // FF addons — AFK kick: a player who still has no hero, or has done nothing at all since the game started, once
 // FF_AFK_KICK seconds have passed since the mass began AND the gold pool is open is removed from the game, like the
-// map's own kick. When the mass begins, a map addon may first give every player without a hero a random one
-// (FF_afk_autoHeroHook; 799X does), so there a player who is not there is recognised by having done nothing.
+// map's own kick.
 // "Done something" counts only what players do themselves: selecting one of their own units (not the selections the
-// map makes: a player's mode selector at the start, a freshly picked hero, a shop such as 799X's draft tavern), chatting, buying an item or unit, starting research,
-// an upgrade or training, the arrow keys, Esc and the F keys. Orders don't count: the map orders units itself
+// map makes: a player's mode selector at the start, a freshly picked hero, a shop such as 799X's draft tavern), chatting,
+// buying an item or unit (a hero bought in a tavern too, also one picked for a teammate: it counts for the buyer),
+// starting research, an upgrade or training, the arrow keys, Esc and the F keys. Orders don't count: the map orders units itself
 // (autosend). Removing a player hands their base
 // and gold to the allies, a pool in all but name, so the kick waits until pooling is allowed: in a main-map Pub game
 // that is the trading timer (230 s after the game started); in Pro, In-house and debug the pool is open from the
@@ -23,11 +23,10 @@ globals
     real FF_AFK_WARN_AGAIN = 10.0
     // the map addon's kick of slot FF_afk_slot
     trigger FF_afk_kickHook = null
-    // the map addon's auto hero: a random hero for every player without one, when the mass begins
-    trigger FF_afk_autoHeroHook = null
     integer FF_afk_slot = 0
     // whole seconds since the mass began
     integer FF_afk_t = 0
+    boolean FF_afk_mass = false
     // the slot did something itself since the game started
     boolean array FF_afk_present
     // what first counted the slot as present (e.g. `select:hfoo`, `event:17`, `sell`), for tests and complaints
@@ -79,6 +78,8 @@ function FF_afk_OnSelect takes nothing returns nothing
     set u = null
 endfunction
 
+// A purchase counts for the player whose unit bought: a hero pick in a tavern is the buyer's own activity, also when it
+// picks for a teammate (the teammate gets no activity from it).
 function FF_afk_OnSell takes nothing returns nothing
     call FF_afk_PresentBy(GetOwningPlayer(GetBuyingUnit()), "sell")
 endfunction
@@ -147,9 +148,7 @@ endfunction
 // The mass began (the map's pre-mass countdown ran out).
 function FF_afk_OnMass takes nothing returns nothing
     call DestroyTrigger(GetTriggeringTrigger())
-    if FF_afk_autoHeroHook != null then
-        call TriggerExecute(FF_afk_autoHeroHook)
-    endif
+    set FF_afk_mass = true
     set FF_afk_t = 0
     call TimerStart(CreateTimer(), 1.0, true, function FF_afk_Tick)
 endfunction

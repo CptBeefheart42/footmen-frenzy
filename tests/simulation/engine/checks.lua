@@ -115,10 +115,12 @@ function T.saw(slot, needle)
     return n
 end
 
---- The codes a shop has in stock (units and items), sorted.
+--- The codes a shop has for sale now (units and items; a sold-out one is left out), sorted.
 function T.stock(shop)
     local out = {}
-    for id in pairs(shop and shop.stock or {}) do out[#out + 1] = W.id2s(id) end
+    for id, stocked in pairs(shop and shop.stock or {}) do
+        if stocked.current > 0 then out[#out + 1] = W.id2s(id) end
+    end
     table.sort(out)
     return out
 end

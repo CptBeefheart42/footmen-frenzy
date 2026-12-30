@@ -32,6 +32,8 @@ function TimerGetTimeout(t) return t and t.timeout or 0.0 end
 function PauseTimer(t) if t then t.remaining = TimerGetRemaining(t); t.running = false; t.gen = t.gen + 1 end end
 function ResumeTimer(t) if t and t.remaining then arm(t, t.remaining) end end
 function CreateTimerDialog() return H("timerdialog") end
+function TimerDialogDisplay(d, on) if d then d.shown = on end end
+function IsTimerDialogDisplayed(d) return d and d.shown or false end
 
 -- ---------------------------------------------------------------------------------------------
 -- hashtables: one store per value kind (integer, real, boolean, string, handle)
@@ -71,7 +73,11 @@ for _, name in ipairs({ "Unit", "Item", "Timer", "Trigger", "Group", "Player", "
     _G["Save" .. name .. "Handle"] = function(ht, p, c, v) hset(ht, "h", p, c, v); return true end
     _G["Load" .. name .. "Handle"] = function(ht, p, c) return hget(ht, "h", p, c) end
 end
-function GetHandleId(h) return h and h.__id or 0 end
+-- A common.j constant (a player colour, an event) has its own number as the handle's.
+function GetHandleId(h)
+    if not h then return 0 end
+    return h.const and math.type(h.cid) == "integer" and h.cid or h.__id or 0
+end
 
 -- ---------------------------------------------------------------------------------------------
 -- strings + math
@@ -117,6 +123,7 @@ function Rad2Deg(r) return r * 180 / math.pi end
 -- deterministic random numbers: every scenario starts from the same seed
 local rng = 12345
 local function rnd() rng = (rng * 1103515245 + 12345) & 0x7fffffff; return rng end
-function GetRandomInt(a, b) if b < a then a, b = b, a end return a + rnd() % (b - a + 1) end
+-- scaled from the high bits: the low bits of this generator repeat with a short period (the lowest one alternates)
+function GetRandomInt(a, b) if b < a then a, b = b, a end return a + (rnd() * (b - a + 1)) // 0x80000000 end
 function GetRandomReal(a, b) return a + (rnd() / 0x7fffffff) * (b - a) end
 function SetRandomSeed(s) rng = s & 0x7fffffff end

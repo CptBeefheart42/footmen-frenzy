@@ -107,10 +107,28 @@ def store(data: bytes, blob: Blob) -> None:
 
 
 def lfs_url() -> str:
-    """The LFS API address of the `origin` remote (an SSH address is turned into its HTTPS form)."""
+    """The LFS API address of the `origin` remote (see `lfs_url_for`)."""
     remote = subprocess.run(['git', 'config', '--get', 'remote.origin.url'], cwd=ROOT, capture_output=True,
                             text=True, check=True).stdout.strip()
-    if remote.startswith('git@'):
+    return lfs_url_for(remote)
+
+
+def lfs_url_for(remote: str) -> str:
+    """The LFS API address of a git remote address.
+
+    An SSH address (`git@host:path` or `ssh://user@host:port/path`) becomes `https://host/path`, as git-lfs derives
+    it: the SSH user and port are dropped.
+
+    Args:
+        remote: The remote's address as `git config remote.<name>.url` gives it.
+
+    Returns:
+        The address of the remote's LFS batch API.
+    """
+    if remote.startswith('ssh://'):
+        host, _, path = remote[len('ssh://'):].partition('/')
+        remote = f'https://{host.rpartition("@")[2].split(":")[0]}/{path}'
+    elif remote.startswith('git@'):
         host, path = remote[4:].split(':', 1)
         remote = f'https://{host}/{path}'
     if not remote.endswith('.git'):

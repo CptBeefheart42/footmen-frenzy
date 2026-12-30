@@ -49,6 +49,7 @@ class TestParts:
         slots: Which participant slots are computers (`computer:1-11`, the runner's FF_SLOT_CONTROLLERS).
         stub_functions: Functions switched off instead of the project's own (the probe switches off the map's triggers).
         anchors: Whether the project's anchor hooks go in.
+        objects: Replacement objects/ folder for the test build (e.g. zeroed stock delays for the shops scenario).
     """
     league: Path
     map_addons: Path
@@ -56,6 +57,7 @@ class TestParts:
     slots: str = ''
     stub_functions: tuple[str, ...] | None = None
     anchors: bool = True
+    objects: Path | None = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -80,7 +82,7 @@ def build(project: Project, name: str, out: Path | None = None, settings: dict |
         project: The map project.
         name: The map's file name, ending in .w3x; without the extension it is also the in-game map name.
         out: Another build folder (a variant of the map, e.g. for tests).
-        settings: Settings that replace the project's own, key by key (e.g. {"sub": {"enabled": True}}).
+        settings: Settings that replace the project's own, key by key (e.g. {"taverns": {"per_player": True}}).
         test: The parts of a test build. Such a map is never released: the release gate (`verify-map`, which rejects
             test code) is left out.
         title: The in-game map name, when it is not the file name without its extension.
@@ -106,7 +108,7 @@ def build(project: Project, name: str, out: Path | None = None, settings: dict |
     script = out / 'assembled.j'
     script.write_bytes(assemble((project.src / 'war3map.j').read_bytes()))
 
-    sources = stage_sources(project, out / 'sources')
+    sources = stage_sources(project, out / 'sources', test.objects if test else None)
     packed = out / 'packed.w3x'
     pack(project, sources, start, script, packed, out / 'missing.txt')
 
@@ -179,13 +181,14 @@ def merged(base: dict, changes: dict) -> dict:
     return result
 
 
-def stage_sources(project: Project, folder: Path) -> Path:
+def stage_sources(project: Project, folder: Path, objects: Path | None = None) -> Path:
     """Copies src/ into `folder` and adds the object-data files made from objects/; returns `folder`."""
     shutil.rmtree(folder, ignore_errors=True)
     shutil.copytree(project.src, folder)
-    if project.objects.is_dir():
+    obj_dir = objects or project.objects
+    if obj_dir.is_dir():
         step('turn the object data into the map\'s files', toolchain.run_dotnet_tool(
-            'tools/runner', ['objects', 'to-binary', str(project.objects), str(folder)]))
+            'tools/runner', ['objects', 'to-binary', str(obj_dir), str(folder)]))
     return folder
 
 
@@ -207,27 +210,55 @@ def add_settings(project: Project, folder: Path) -> None:
         (folder / '05-settings.j').write_text(settings_addon(project), encoding='utf-8', newline='\n')
 
 
-def settings_addon(project: Project) -> str:
-    """The map's settings as JASS constants: {"pooling": {"pub_open_s": 230}} -> FF_CFG_POOLING_PUB_OPEN_S = 230."""
-    lines = []
+def settings_lines(settings: dict) -> dict[str, str]:
+    """Maps each setting's JASS constant name to its full declaration line."""
+    lines: dict[str, str] = {}
 
     def walk(prefix: str, value) -> None:
         if isinstance(value, dict):
             for key, inner in value.items():
                 walk(f'{prefix}_{key}'.upper(), inner)
         elif isinstance(value, bool):
-            lines.append(f'    constant boolean {prefix} = {"true" if value else "false"}')
+            lines[prefix] = f'    constant boolean {prefix} = {"true" if value else "false"}'
         elif isinstance(value, int):
-            lines.append(f'    constant integer {prefix} = {value}')
+            lines[prefix] = f'    constant integer {prefix} = {value}'
         elif isinstance(value, float):
-            lines.append(f'    constant real {prefix} = {value}')
+            lines[prefix] = f'    constant real {prefix} = {value}'
         else:
             text = str(value).replace('\\', '\\\\').replace('"', '\\"')
-            lines.append(f'    constant string {prefix} = "{text}"')
+            lines[prefix] = f'    constant string {prefix} = "{text}"'
 
-    walk('FF_CFG', project.settings)
+    walk('FF_CFG', settings)
+    return lines
+
+
+def settings_addon(project: Project) -> str:
+    """The map's settings as JASS constants: {"pooling": {"pub_open_s": 230}} -> FF_CFG_POOLING_PUB_OPEN_S = 230."""
     return (f'// The settings of projects/{project.name}/project.json, written by ff build.\n'
-            'globals\n' + '\n'.join(lines) + '\nendglobals\n')
+            'globals\n' + '\n'.join(settings_lines(project.settings).values()) + '\nendglobals\n')
+
+
+def variant_script(project: Project, base_script: Path, out: Path, settings: dict) -> Path:
+    """Derives a settings-only variant's war3map.j from a built base map's war3map.j and checks it with pjass.
+
+    Simulation variants only differ by FF_CFG_* constants, so substituting them avoids repacking a full .w3x archive.
+    """
+    base_lines = settings_lines(project.settings)
+    new_lines = settings_lines(merged(project.settings, settings))
+    changed = {name: new_lines[name] for name in new_lines if base_lines.get(name) != new_lines[name]}
+    text = base_script.read_text(encoding='utf-8')
+    for name, replacement in changed.items():
+        if name not in base_lines:
+            raise BuildError(f'variant setting {name} is not defined in {project.name} base settings')
+        pattern = re.compile(rf'^[ \t]*{re.escape(base_lines[name].strip())}(?=\r?$)', re.M)
+        text, count = pattern.subn(replacement, text)
+        if count != 1:
+            raise BuildError(f'expected 1 declaration of {name} in {base_script}, found {count}')
+    out.mkdir(parents=True, exist_ok=True)
+    target = out / 'war3map.j'
+    target.write_text(text, encoding='utf-8')
+    check_script(target)
+    return target
 
 
 def pack(project: Project, sources: Path, start: Path, script: Path, packed: Path, missing: Path) -> None:

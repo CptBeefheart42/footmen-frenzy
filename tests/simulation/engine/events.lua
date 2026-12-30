@@ -184,6 +184,8 @@ GetExpiredTimer = field("timer")
 GetLevelingUnit = field("unit")
 GetTrainedUnit = field("trained")
 GetConstructedStructure = field("unit")
+GetLoadedUnit = field("unit")
+GetTransportUnit = field("transport")
 GetEnteringUnit = field("unit")
 GetLeavingUnit = field("unit")
 GetAttacker = field("attacker")
@@ -253,3 +255,47 @@ function TriggerRegisterDialogEvent(t, d) return addReg({ name = "DIALOG_CLICK" 
 function TriggerRegisterDialogButtonEvent(t, b) return addReg({ name = "DIALOG_CLICK" }, { trig = t, button = b }) end
 function GetClickedButton() return W.ctx().button end
 function GetClickedDialog() return W.ctx().dialog end
+
+-- Custom UI frames: each keeps its parent, visibility, value, text, place and size, as the local player's client shows them
+-- (the map sets them under GetLocalPlayer). A click event carries the clicking player and the frame (T.clickFrame).
+-- W.frames lists them in the order they were made, which is the order the game draws them in.
+W.frameCounts = {}
+W.frames = {}
+local function newFrame(parent, name, kind, template)
+    if name then W.frameCounts[name] = (W.frameCounts[name] or 0) + 1 end
+    local f = H("framehandle", { parent = parent, name = name, kind = kind, template = template, visible = true, text = "",
+        enabled = true, value = 0.0, width = 0.0, height = 0.0, scale = 1.0 })
+    W.frames[#W.frames + 1] = f
+    return f
+end
+function BlzCreateFrame(name, owner, priority, createContext) return newFrame(owner, name) end
+function BlzCreateSimpleFrame(name, owner, createContext) return newFrame(owner, name) end
+function BlzCreateFrameByType(typeName, name, owner, inherits, createContext) return newFrame(owner, name, typeName, inherits) end
+function BlzFrameClearAllPoints(f) if f then f.at = nil end end
+function BlzFrameSetAbsPoint(f, point, x, y) if f then f.at = { point = point, x = x, y = y } end end
+function BlzFrameSetPoint(f, point, other, otherPoint, x, y)
+    if f then f.at = { point = point, other = other, otherPoint = otherPoint, x = x, y = y } end
+end
+function BlzFrameSetSize(f, width, height) if f then f.width, f.height = width, height end end
+function BlzFrameGetWidth(f) return f and f.width or 0.0 end
+function BlzFrameGetHeight(f) return f and f.height or 0.0 end
+function BlzFrameSetScale(f, scale) if f then f.scale = scale end end
+function BlzFrameSetTextAlignment(f, vertical, horizontal) if f then f.align = horizontal end end
+function BlzFrameSetValue(f, v) if f then f.value = v end end
+function BlzFrameGetValue(f) return f and f.value or 0.0 end
+function BlzFrameSetVisible(f, flag) if f then f.visible = flag end end
+function BlzFrameIsVisible(f) return f ~= nil and f.visible end
+function BlzFrameSetText(f, text) if f then f.text = text end end
+function BlzFrameGetText(f) return f and f.text or "" end
+function BlzFrameSetTexture(f, texture, flag, blend) if f then f.texture = texture end end
+function BlzFrameSetEnable(f, flag) if f then f.enabled = flag end end
+function BlzFrameGetEnable(f) return f ~= nil and f.enabled end
+function BlzTriggerRegisterPlayerKeyEvent(t, p, key, meta, down)
+    return addReg({ name = "PLAYER_KEY" }, { trig = t, player = p, key = key, meta = meta, down = down })
+end
+function BlzGetTriggerPlayerKey() return W.ctx().key end
+function BlzGetTriggerPlayerMetaKey() return W.ctx().meta or 0 end
+function BlzGetTriggerPlayerIsKeyDown() return W.ctx().down or false end
+function BlzTriggerRegisterFrameEvent(t, f, ev) return addReg({ name = "FRAME_EVENT" }, { trig = t, frame = f, frameEvent = ev }) end
+function BlzGetTriggerFrame() return W.ctx().frame end
+function BlzGetTriggerFrameEvent() return W.ctx().frameEvent end

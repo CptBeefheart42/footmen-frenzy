@@ -138,36 +138,98 @@ function M.heroesIn(shop)
     return out
 end
 
---- Check: hero mode `kind` sells heroes and slot 1 can buy one.
+--- Whether `shop` has unit `code` (a hero, Random Hero) in stock.
+function M.stocks(shop, code)
+    for _, have in ipairs(T.stock(shop)) do if have == code then return true end end
+    return false
+end
+
+--- Check: no tavern sells two heroes of one Single Draft category (each category has its own button) and nothing
+--- pages: no "Next page" unit anywhere.
+function M.checkNoClash(taverns)
+    for _, t in ipairs(taverns) do
+        local cats = {}
+        for _, h in ipairs(M.heroesIn(t)) do
+            local cell = Tavern_Cell(HeroPick_Category(FourCC(h)))
+            T.ok(not cats[cell], "one hero per button: " .. h)
+            cats[cell] = true
+        end
+        T.ok(not M.stocks(t, "hTNP"), "no Next page button")
+        T.ok(#T.stock(t) <= 12, "at most 12 buttons")
+    end
+end
+
+--- Check: hero mode `kind` sells heroes and slot 1 can buy one. Single Draft: each team a Hero Tavern (nTDP) and a
+--- Carry Tavern (nTDC); All Pick ("AP"): every hero in play at once in the nine taverns of the tavern area. Random
+--- Hero is for sale in Public games only.
 function M.checkTaverns(kind, check)
     local run = check or T.check
     run(kind .. " taverns stand and sell heroes", function()
         T.advance(0.5)
-        local taverns = M.neutral("nTDP")
-        T.ok(#taverns > 0, "a team draft tavern stands")
+        local taverns = kind == "AP" and M.neutral("n01A") or M.neutral("nTDP")
+        if kind == "AP" then
+            T.eq(#taverns, 9, "nine All Pick taverns")
+            T.eq(#M.neutral("nTDP"), 0, "no team tavern")
+            local heroes = 0
+            for _, t in ipairs(taverns) do heroes = heroes + #M.heroesIn(t) end
+            local inPlay = 0
+            for i = 1, udg_total_hero_count do
+                if HeroPick_InPlay(udg_hero_type[i]) then inPlay = inPlay + 1 end
+            end
+            T.eq(heroes, inPlay, "every hero in play for sale at once")
+            T.eq(M.stocks(udg_real_shop[21], "hTRZ"), FF_IsPublicGame(), "Random Hero on the last tavern in Public games")
+        else
+            T.ok(#taverns > 0, "a Hero Tavern stands")
+            T.eq(#M.neutral("nTDC"), #taverns, "a Carry Tavern next to each")
+            taverns = { table.unpack(taverns) }
+            for _, c in ipairs(M.neutral("nTDC")) do taverns[#taverns + 1] = c end
+        end
+        M.checkNoClash(taverns)
         local tavern, heroes = nil, {}
         for _, t in ipairs(taverns) do
             if #M.heroesIn(t) > 0 then tavern, heroes = t, M.heroesIn(t) break end
         end
-        T.ok(tavern, "a draft tavern has heroes in stock")
-        local buyer = T.unitsOf(1, "eTWP")[1] or T.unitsOf(1)[1]
+        T.ok(tavern, "a tavern has heroes in stock")
+        local buyer = T.unitsOf(1, "eTWP")[1] or T.unitsOf(1, "h01G")[1] or T.unitsOf(1)[1]
         T.ok(tavern and T.buyUnit(buyer, tavern, heroes[1]) ~= nil, "slot 1 buys a hero")
     end)
 end
 
---- Check (per-player taverns, the 799x-pertav variant): each of `slots` has an own draft tavern (DraftShop[4 + slot])
+--- Check (Pro and Private games): no tavern offers Random Hero, and one bought anyway gives slot 1 nothing and says why.
+function M.checkNoRandomHero()
+    T.check("Random Hero is not part of this game", function()
+        T.ok(not FF_IsPublicGame(), "not a Public game")
+        for _, code in ipairs({ "nTDP", "nTDC", "n01A" }) do
+            for _, t in ipairs(M.neutral(code)) do T.ok(not M.stocks(t, "hTRZ"), "no Random Hero in " .. code) end
+        end
+        local carry = Tavern_CarryShop[udg_teamnumber[1]]
+        local buyer = T.unitsOf(1, "eTWP")[1] or T.unitsOf(1, "h01G")[1]
+        if carry and buyer then
+            local hero = udg_herO[1]
+            T.buyUnit(buyer, carry, "hTRZ")
+            T.advance(0.5)
+            T.eq(udg_herO[1], hero, "slot 1 got no hero")
+            T.eq(T.saw(1, "Random Hero is only part of Public games"), 1, "slot 1 is told why")
+        end
+    end)
+end
+
+--- Check (per-player taverns, the 799x-pertav variant): each of `slots` has an own draft tavern (Tavern_HeroShop[4 + slot])
 --- with heroes for sale and their wisp, and no team tavern stands.
 function M.checkPlayerTaverns(kind, slots)
     T.check(kind .. ": every player has an own draft tavern with heroes", function()
         T.advance(0.5)
-        T.eq(#M.neutral("nTDP"), #slots, "draft taverns")
+        T.eq(#M.neutral("nTDP"), #slots, "Hero Taverns")
+        T.eq(#M.neutral("nTDC"), #slots, "Carry Taverns")
         for _, slot in ipairs(slots) do
-            local tavern = DraftShop[4 + slot]
+            local tavern = Tavern_HeroShop[4 + slot]
             T.ok(tavern, "slot " .. slot .. "'s tavern")
             T.ok(tavern and #M.heroesIn(tavern) > 0, "slot " .. slot .. "'s tavern has heroes")
+            local carry = Tavern_CarryShop[4 + slot]
+            T.ok(carry and M.stocks(carry, "hTRZ") == FF_IsPublicGame(), "slot " .. slot .. "'s Carry Tavern (Random Hero in Public games)")
             T.ok(T.unitsOf(slot, "eTWP")[1], "slot " .. slot .. "'s wisp")
         end
-        for team = 1, 4 do T.ok(DraftShop[team] == nil, "no tavern of team " .. team) end
+        for team = 1, 4 do T.ok(Tavern_HeroShop[team] == nil, "no tavern of team " .. team) end
     end)
 end
 
@@ -207,6 +269,16 @@ function M.checkModes(want, check)
         T.ok(m, "modes row written")
         for _, k in ipairs(keys) do T.eq(m and m[k], want[k], k) end
     end)
+end
+
+--- Plays on until pooling is open (FFR4_PoolingAllowed: -pool, F3 and the Leaver Gold bar), at most 300 s; errors
+--- when it never opens.
+function M.untilPoolOpen()
+    for _ = 1, 300 do
+        if FFR4_PoolingAllowed() then return end
+        T.advance(1)
+    end
+    error("pooling never opened", 2)
 end
 
 --- `slot` types -pool; returns the buttons of the pool dialog it opened (empty when the map refused).
@@ -267,11 +339,11 @@ function M.checkAutopool(when, check)
     end)
 end
 
---- Check: gold trading through the Allies menu is open (or locked) right now. 799X keeps the Allies menu locked in
---- every mode (gold moves only through -pool, the autopool and F3), so there it is always locked.
+--- Check: gold trading through the Allies menu is open (or locked) right now. It opens with pooling (799X: when no
+--- per-teammate pooling limit is set, the default).
 function M.checkTradingOpen(open, when, check)
     local run = check or T.check
-    local menuOpen = open and T.map ~= "799x"
+    local menuOpen = open
     run(when .. ": the Allies menu's gold trading " .. (menuOpen and "open" or "locked"), function()
         T.eq(T.mapFlag(M.TRADING_LOCKED), not menuOpen, "trading locked")
     end)
@@ -295,8 +367,9 @@ function M.checkStart(gold, startGold, check)
 end
 
 --- Checks of pooling-enabled Pub/Pro gold rules: -pool and the autopool stay locked for 230 s, then open between
---- allies, and PBI is inactive.
+--- allies, and PBI is inactive. The players pick heroes first: without one they are removed before pooling opens.
 function M.checkPoolAfter230()
+    T.pickHeroes()
     T.check("pooling-enabled: PBI is inactive", function()
         T.eq(PBI_Active(), false, "PBI_Active")
     end)

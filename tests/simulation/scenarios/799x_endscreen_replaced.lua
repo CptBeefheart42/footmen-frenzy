@@ -1,0 +1,37 @@
+-- A game won for real while debug mode's made-up end screen is open: that one makes way for the real one, and the map's
+-- own timer windows stay hidden behind both.
+T.lobby({ [1] = { name = "Tester#30001" }, [4] = { name = "Rival#30002" } })
+T.boot()
+T.advance(30)
+T.chat(1, "-debug")
+T.advance(40)
+T.pickHeroes()
+T.advance(5)
+T.chat(1, "-endscreen 4")
+T.advance(10)
+T.check("the made-up match is shown", function()
+    T.eq(FF_EV_winner, "Team 4", "winner on the screen")
+    T.ok(FF_ES_goesOn and not FF_ES_stays, "the game goes on behind it")
+end)
+
+local window = CreateTimerDialog(udg_timer_mass)
+TimerDialogDisplay(window, true)
+udg_timer_window_mass = window
+T.advance(1.5)
+T.check("a timer window the map opens meanwhile is hidden", function() T.ok(not IsTimerDialogDisplayed(window), "hidden") end)
+
+T.chat(1, "-endgame 1")
+T.advance(35)
+T.check("the real end screen has taken its place and stays", function()
+    T.ok(T.winner():find("^team1,"), "winner of the game")
+    T.eq(FF_EV_winner, "Team 1", "winner on the screen")
+    T.ok(FF_ES_on and FF_ES_stays and not FF_ES_goesOn, "it stays open")
+    T.eq(T.result(1), nil, "nobody was sent out")
+end)
+T.check("the made-up heroes are not on it", function()
+    T.eq(FF_WN_count, 1, "winners")
+    T.eq(#T.wearing(FF_WN_fallen), 1, "beaten heroes")
+end)
+
+T.clickFrame(1, FF_EP_leave)
+T.check("the winner leaves with a victory", function() T.eq(T.result(1), "victory", "verdict of slot 1") end)

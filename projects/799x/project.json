@@ -3,32 +3,33 @@
   "release": {
     "file": "Reforged_Footmen_Frenzy_v{version}.w3x",
     "title": "|cffffcc00Reforged|r Footmen {version}",
-    "author": "RJE",
-    "credits": "Co-Authored by |cffffff00CptnBeefheart|r"
+    "author": "RJE, OH.Noes, CptnBeefheart",
+    "contributors": "kookslam, georgious, GGG, NANA, Pho, chieftainlust, Hazard, Clone",
+    "credits": "Authors: |cffffff00{author}|r|nContributors: |cffffff00{contributors}|r"
   },
   "start_map": {
-    "name": "Reforged_Footmen_Frenzy_v7.9.9X-T19.w3x"
+    "name": "Reforged_Footmen_Frenzy_v7.9.9W-rc6.w3x"
   },
-  "drop_entries": [
-    "FF_SOURCE_MANIFEST.json",
-    "source_roundtrip/FF_Runtime.j",
-    "source_roundtrip/globals.j"
-  ],
   "settings": {
     "pooling": {
       "pub_open_s": 230,
       "pub_voted_open_s": 230,
-      "pro_open_s": 230,
+      "pro_open_s": 0,
       "pair_limit": 0
     },
-    "modes": {
-      "4k": false
+    "heroes": {
+      "guardian": false
     },
-    "sub": {
-      "enabled": false
+    "debug": {
+      "vote_players": 4,
+      "vote_window_s": 60
     },
     "taverns": {
       "per_player": false
+    },
+    "winners": {
+      "troops": 36,
+      "no_turtle_for": "chieftanlust"
     }
   }
 }

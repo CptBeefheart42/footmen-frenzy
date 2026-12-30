@@ -1,13 +1,18 @@
-# ff check on every push, inside the image of Dockerfile (image.yml keeps it in the CI's registry). The contract with
-# the bot's parser runs against an efl-bot checkout when the CI names one (vars.EFL_BOT_REPO at vars.EFL_BOT_REF, read
-# with secrets.EFL_BOT_TOKEN); without one it is skipped and says so. Binary files come from this repository's
-# release `blobs` on the CI's forge, read with secrets.BLOB_TOKEN (the job's own token can't read release files).
+# ff check on every pull request and on main and dev, inside the image of Dockerfile (image.yml keeps it in the CI's
+# registry). The contract with the bot's parser runs against an efl-bot checkout when the CI names one
+# (vars.EFL_BOT_REPO at vars.EFL_BOT_REF, read with secrets.EFL_BOT_TOKEN); without one it is skipped and says so.
+# Binary files come from this repository's release `blobs` on the CI's forge, read with secrets.BLOB_TOKEN (the job's
+# own token can't read release files).
 name: check
 on:
   push:
-    branches: ["**"]
+    branches: [main, dev]  # a work branch is checked by its pull request, or by hand
   pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -33,6 +38,9 @@ jobs:
           path: .tools/efl-bot
       - name: A change to the maps or tools comes with a test
         run: python3 tools/ff/scope.py origin/main
+      - name: The pull request has its changelog lines
+        if: github.event_name == 'pull_request'
+        run: python3 tools/ff/changelog.py "$GITHUB_EVENT_PATH"
       - name: ff check
         env:
           FF_EFL_BOT: ${{ vars.EFL_BOT_REPO != '' && format('{0}/.tools/efl-bot', github.workspace) || '' }}

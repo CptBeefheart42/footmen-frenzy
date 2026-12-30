@@ -12,7 +12,9 @@ import platform
 import shutil
 import subprocess
 import tarfile
+import threading
 import urllib.request
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -53,10 +55,52 @@ def dotnet() -> tuple[str, dict]:
     raise MissingTool('.NET SDK not found: install the .NET 6 (or newer) SDK from https://dotnet.microsoft.com/download')
 
 
+_BUILT_TOOLS: dict[str, Path] = {}
+_BUILD_LOCK = threading.Lock()
+
+
+def _project_dll(project_dir: Path) -> Path:
+    """Returns the Release .dll path for a .NET project directory, from its .csproj."""
+    csproj = next(project_dir.glob('*.csproj'), None)
+    if csproj is None:
+        raise MissingTool(f'no .csproj file found in {project_dir}')
+    root = ET.parse(csproj).getroot()
+    tfm = next((el.text.strip() for el in root.iter('TargetFramework') if el.text and el.text.strip()), 'net6.0')
+    assembly = next((el.text.strip() for el in root.iter('AssemblyName') if el.text and el.text.strip()), csproj.stem)
+    return project_dir / 'bin' / 'Release' / tfm / f'{assembly}.dll'
+
+
+def dotnet_tool_dll(project: str) -> Path:
+    """Builds a repository .NET tool once per process (Release) and returns its compiled .dll path."""
+    key = str(Path(project))
+    cached = _BUILT_TOOLS.get(key)
+    if cached is not None and cached.is_file():
+        return cached
+    with _BUILD_LOCK:
+        cached = _BUILT_TOOLS.get(key)
+        if cached is not None and cached.is_file():
+            return cached
+        exe, base_env = dotnet()
+        project_dir = ROOT / project
+        result = subprocess.run([exe, 'build', str(project_dir), '-c', 'Release', '-v', 'q', '-nologo'],
+                                env={**base_env, 'FF_REPO': str(ROOT)})
+        if result.returncode != 0:
+            raise RuntimeError(f'dotnet build {project} failed (exit code {result.returncode})')
+        dll = _project_dll(project_dir)
+        if not dll.is_file():
+            raise RuntimeError(f'built {project}, but {dll} was not produced')
+        _BUILT_TOOLS[key] = dll
+        return dll
+
+
 def run_dotnet_tool(project: str, args: list[str], env: dict | None = None) -> int:
     """Runs one of the repository's .NET tools (`tools/runner`, `tools/BalanceTool`) and returns its exit code."""
     exe, base_env = dotnet()
-    return subprocess.run([exe, 'run', '--project', str(ROOT / project), '-c', 'Release', '-v', 'q', '--', *args],
+    try:
+        dll = dotnet_tool_dll(project)
+    except RuntimeError:
+        return 1
+    return subprocess.run([exe, str(dll), *args],
                           env={**base_env, **(env or {}), 'FF_REPO': str(ROOT)}).returncode
 
 
