@@ -1160,6 +1160,26 @@ def check_leaver_bar(run, bot):
               all(g >= 500 for g in shares) and int(gold.get("g2", "1000")) < 500, str(gold))
 
 
+def check_endscreen(run, bot):
+    """The end screen on the real client: clicks on its pages, the way back to the game, several rounds without a crash,
+    and a won game that stays open."""
+    for step, page in (("stats", "4"), ("player", "4"), ("match", "2"), ("teams", "3"), ("awards", "5")):
+        row = run.one("page", step=step)
+        run.eq(f"{step}: a click on screen turned to page {page}", [row.get("page"), row.get("drawn")], [page, page])
+    run.eq("a click on a player in the table shows that player", run.one("page", step="player").get("who"), "5")
+    run.eq("clicking stops the show from turning the pages", run.one("page", step="match").get("auto"), "0")
+    run.eq("'Back to the game' ends the show and takes the scenes away", [run.one("back").get("on"), run.one("back").get("cast")],
+           ["0", "0"])
+    rounds = run.rec("round")
+    run.eq("the show opens and closes five times", [(r.get("n"), r.get("on"), r.get("cast")) for r in rounds],
+           [(str(n), "0", "0") for n in range(1, 6)])
+    won = run.one("won")
+    run.eq("the won game stays open, and nobody is sent out", [won.get("on"), won.get("stays"), won.get("playing")], ["1", "1", "1"])
+    run.eq("the winner is on it", won.get("winner"), "Team 1")
+    shots = sorted(p.name for p in run.out.glob("seq-*.png"))
+    run.check("pictures of all pages", len(shots) >= 8, ", ".join(shots))
+
+
 def check_zeppelin(run, bot):
     """An ally's hero in the client's zeppelin: rides along while control is shared, and gets out within a second
     when it ends (Share Units unticked in the menu, or taken away where the engine refuses to unload)."""
@@ -1643,7 +1663,7 @@ def check_hook(run, bot):
     run.check("Justice Hook (A0GU) TP cancels pull before return", tp_dist > 200, f"dist={tp_dist}")
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "base_death_no_revive": check_base_death_no_revive, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "hook": check_hook, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "leaver_hero_pick": check_leaver_hero_pick, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "base_death_no_revive": check_base_death_no_revive, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "endscreen": check_endscreen, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "hook": check_hook, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "leaver_hero_pick": check_leaver_hero_pick, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire, "zeppelin": check_zeppelin}
 
 

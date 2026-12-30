@@ -32,7 +32,7 @@ TIMEOUT = 1200
 # map:scenario, in the order the suite plays them (the observers play to the end: their file is the one the fleet reports)
 SUITE = ('799x:observer', '799x:ffa', 'solo:solo', 'solo:solo-observer', '799x:afk', 'solo:afk', '799x:skills',
          'solo:skills', '799x:kd', '799x:kill_credit', '799x:trade', '799x:nopool', '799x:pool_items',
-         '799x:towerfire', '799x:leaver_bar', '799x:hero_taverns', '799x:ally_hero_pick', '799x:leaver_hero_pick',
+         '799x:towerfire', '799x:leaver_bar', '799x:endscreen', '799x:hero_taverns', '799x:ally_hero_pick', '799x:leaver_hero_pick',
          '799x:shops', 'solo:shops',
          '799x:blink_zones', 'solo:blink_zones', '799x:items_recipes', '799x:base_death_no_revive', '799x:hook', '799x:koth_colossals', '799x:bases_tech',
          '799x:hero_lifecycle', '799x:zeppelin', '799x:observer_minimap', '799x:transmute_creeps',
