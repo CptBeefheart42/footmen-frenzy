@@ -77,6 +77,8 @@ end
 local function resetEndState(mode6v6, activeSlots)
     verdicts, mmdFlags, gameResults = {}, {}, {}
     udg_mode_6v6 = mode6v6
+    -- the end screen (799x_endscreen.lua) stays away: here the map's own end windows give the verdicts
+    FF_ES_on, FF_ES_stays = true, false
     for s = 1, 12 do
         udg_player_active[s] = false
     end

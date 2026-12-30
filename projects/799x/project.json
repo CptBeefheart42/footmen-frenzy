@@ -26,6 +26,10 @@
     },
     "taverns": {
       "per_player": false
+    },
+    "winners": {
+      "troops": 36,
+      "no_turtle_for": "chieftanlust"
     }
   }
 }

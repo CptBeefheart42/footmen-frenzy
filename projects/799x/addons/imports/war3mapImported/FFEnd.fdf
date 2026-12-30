@@ -1,0 +1,156 @@
+// FFEnd.fdf: the text templates of the end screen (49a-frames.j).
+//
+// The game ignores BlzFrameSetFont, so every font and size the pages use is a template here: "FFEnd", the font (Head for
+// headings, Body and Bold for the rest) and the size in points of a 1080 points high screen (one point is 1/1800).
+// The two sizes that stand on a scene instead of a panel have a shadow.
+
+Frame "TEXT" "FFEndHead24" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.013333, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndHead26" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.014444, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndHead30" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.016667, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndHead32" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.017778, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndHead36" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.020000, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndHead42" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.023333, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndHead46" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.025556, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndHead52" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.028889, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndHead54" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.030000, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndHead60" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.033333, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndHead92" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.051111, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+    FontShadowColor 0.0 0.0 0.0 0.8,
+    FontShadowOffset 0.0008 -0.0008,
+}
+
+Frame "TEXT" "FFEndHead132" {
+    FrameFont "war3mapImported\ffhead.ttf", 0.073333, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+    FontShadowColor 0.0 0.0 0.0 0.8,
+    FontShadowOffset 0.0008 -0.0008,
+}
+
+Frame "TEXT" "FFEndBody18" {
+    FrameFont "war3mapImported\fftext.ttf", 0.010000, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndBody20" {
+    FrameFont "war3mapImported\fftext.ttf", 0.011111, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndBody22" {
+    FrameFont "war3mapImported\fftext.ttf", 0.012222, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndBody24" {
+    FrameFont "war3mapImported\fftext.ttf", 0.013333, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndBold18" {
+    FrameFont "war3mapImported\ffbold.ttf", 0.010000, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndBold20" {
+    FrameFont "war3mapImported\ffbold.ttf", 0.011111, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndBold22" {
+    FrameFont "war3mapImported\ffbold.ttf", 0.012222, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndBold24" {
+    FrameFont "war3mapImported\ffbold.ttf", 0.013333, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+
+Frame "TEXT" "FFEndBold30" {
+    FrameFont "war3mapImported\ffbold.ttf", 0.016667, "",
+    FontFlags "FIXEDSIZE",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
