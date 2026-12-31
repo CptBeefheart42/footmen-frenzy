@@ -1,13 +1,25 @@
--- Private / Tournament (in-house), the host's third button: starts immediately in Single Draft with no colossals,
--- start gold 275, no towers, no autosend, pooling open from the start, no starting beast scroll / invis potion / brews,
--- and tech available from start.
+-- Private / Tournament (in-house), the host's third button: asks the host for 0-10 colossal waves ("Colossals Off"
+-- or 1..10), starts in Single Draft with start gold 275, no towers, no autosend, pooling open from the start,
+-- no starting beast scroll / invis potion / brews, and T1/T2/T3 tech delays at 4:50 / 9:00 / 12:00 (290 / 540 / 720 s).
 local M = require("modes")
 M.boot()
 M.pick("inhouse")
+
+T.check("Private asks the host for 0-10 colossal waves", function()
+    T.eq(M.starts(), 0, "waits for colossal selection")
+    local buttons = T.buttons(M.hostSlot())
+    T.eq(#buttons, 11, "11 buttons: Colossals Off + 1..10")
+    T.eq(buttons[1], "Colossals Off", "first button is Colossals Off")
+    for i = 1, 10 do
+        T.eq(buttons[i + 1], tostring(i), "button " .. (i + 1) .. " is " .. i)
+    end
+end)
+
+T.ok(M.pickPrivateColos("off"), "host selects Colossals Off")
 local gold = T.gold(1)
 
-T.check("Private starts immediately in SD with no colossals", function()
-    T.eq(M.starts(), 1, "game started immediately")
+T.check("Private starts in SD with selected colossal setting", function()
+    T.eq(M.starts(), 1, "game started")
     T.eq(udg_colossal_on, false, "colossals off")
     T.eq(udg_colossal_max_wave, 0, "0 colossal waves")
 end)
@@ -35,15 +47,35 @@ T.check("starting items: no beast scroll, no invis potion, no brews (keeps TP + 
 end)
 
 T.advance(1)
-T.check("tech available from start", function()
-    T.eq(GetPlayerTechCount(T.player(1), T.id("R00D"), true), 1, "R00D unlocked from start")
-    T.ok(IsTriggerEnabled(gg_trg_five), "five-second spawn loop enabled")
-    T.ok(IsTriggerEnabled(gg_trg_ten), "ten-second spawn loop enabled")
+T.check("tech delays match Pub/Pro: T1/T2/T3 locked at start", function()
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00D"), true), 0, "R00D (T1) locked at start")
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00G"), true), 0, "R00G (T2) locked at start")
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00E"), true), 0, "R00E (T3) locked at start")
 end)
 M.checkTradingOpen(true, "right after the start")
 M.checkAlliesOnly(true, "right after the start")
 M.checkPoolDialog(true, "right after the start")
 M.checkAutopool("right after the start")
-T.advance(20)
+T.advance(245)
+T.check("T1 still locked at 246 s (unlocks at 290 s in Private)", function()
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00D"), true), 0, "R00D (T1) still locked before 290 s")
+end)
+T.advance(50)
+T.check("T1 unlocks at 290 s while T2 and T3 remain locked", function()
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00D"), true), 1, "R00D (T1) unlocked after 290 s")
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00G"), true), 0, "R00G (T2) still locked before 540 s")
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00E"), true), 0, "R00E (T3) still locked before 720 s")
+    T.ok(IsTriggerEnabled(gg_trg_five), "five-second spawn loop enabled")
+    T.ok(IsTriggerEnabled(gg_trg_ten), "ten-second spawn loop enabled")
+end)
+T.advance(250)
+T.check("T2 unlocks at 540 s while T3 remains locked", function()
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00G"), true), 1, "R00G (T2) unlocked after 540 s")
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00E"), true), 0, "R00E (T3) still locked before 720 s")
+end)
+T.advance(180)
+T.check("T3 unlocks at 720 s", function()
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00E"), true), 1, "R00E (T3) unlocked after 720 s")
+end)
 T.flush()
 M.checkModes({ pub = 0, inhouse = 1, sel = 3, colossal = 0 })

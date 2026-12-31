@@ -17401,12 +17401,9 @@ function Trig_MODE_set_inhouse_Actions takes nothing returns nothing
     // Hero selection now uses the host dialog.
     call DisplayTextToForce(udg_all_players,"|cff32cd32Private Mode selected.|r")
 
-    set udg_colossal_on=false
-    set udg_colossal_max_wave=0
-    set udg_wmd[2]="|cff00ffffColossals:|r |cffff0000Off|r"
-    call EnableTrigger(gg_trg_Start_SD)
-    call ConditionalTriggerExecute(gg_trg_Start_SD)
-    call ConditionalTriggerExecute(gg_trg_Start_game)
+    set udg_colossal_on=true
+    set udg_Host_Picked_A_Game_Mode=false
+    call TimerStart(FFModeMenuTimer, 0.01, false, function FFMode_ShowPrivateColoAmount)
 endfunction
 
 //===========================================================================
@@ -23823,13 +23820,6 @@ endfunction
 //===========================================================================
 // Trigger: start timers
 //===========================================================================
-function Trig_start_timers_Func008C takes nothing returns boolean
-    if ( not ( udg_mode_inhouse == true ) ) then
-        return false
-    endif
-    return true
-endfunction
-
 function Trig_start_timers_Func009C takes nothing returns boolean
     if ( not ( udg_mode_debugmode == true ) ) then
         return false
@@ -23845,17 +23835,15 @@ function Trig_start_timers_Actions takes nothing returns nothing
     call StartTimerBJ(udg_timer_tech_delay_t1, false, 240.00)
     call StartTimerBJ(udg_timer_tech_delay_t2, false, 540.00)
     call StartTimerBJ(udg_timer_tech_delay_t3, false, 720.00)
-    if ( Trig_start_timers_Func008C() ) then
-        call StartTimerBJ(udg_timer_tech_delay_t1, false, 0.00)
-    else
-        if ( Trig_start_timers_Func009C() ) then
-            call StartTimerBJ(udg_timer_tech_delay_t1, false, 10.00)
-        else
-        endif
-        call CreateTimerDialogBJ(udg_timer_tech_delay_t1, "TRIGSTR_10041")
-        set udg_timer_window_tech_delay=GetLastCreatedTimerDialogBJ()
-        call TimerDialogDisplayBJ(true, udg_timer_window_tech_delay)
+    if udg_mode_inhouse then
+        call StartTimerBJ(udg_timer_tech_delay_t1, false, 290.00)
     endif
+    if ( Trig_start_timers_Func009C() ) then
+        call StartTimerBJ(udg_timer_tech_delay_t1, false, 10.00)
+    endif
+    call CreateTimerDialogBJ(udg_timer_tech_delay_t1, "TRIGSTR_10041")
+    set udg_timer_window_tech_delay=GetLastCreatedTimerDialogBJ()
+    call TimerDialogDisplayBJ(true, udg_timer_window_tech_delay)
     call EnableTrigger(gg_trg_MASS_timer)
     call ConditionalTriggerExecute(gg_trg_MASS_timer)
     call DestroyTrigger(GetTriggeringTrigger())

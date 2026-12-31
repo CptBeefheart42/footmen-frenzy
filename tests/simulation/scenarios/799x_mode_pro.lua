@@ -70,5 +70,22 @@ T.check("at mass: no auto beast dummy/roar and footmen autosend", function()
     end
 end)
 
+-- Verify Pro tech delays match Pub: T1 at 4:00 (240 s), T2 at 9:00 (540 s), T3 at 12:00 (720 s).
+T.advance(160)
+T.check("Pro T1 unlocks at 240 s while T2 and T3 remain locked", function()
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00D"), true), 1, "R00D (T1) unlocked after 240 s")
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00G"), true), 0, "R00G (T2) still locked before 540 s")
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00E"), true), 0, "R00E (T3) still locked before 720 s")
+end)
+T.advance(300)
+T.check("Pro T2 unlocks at 540 s while T3 remains locked", function()
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00G"), true), 1, "R00G (T2) unlocked after 540 s")
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00E"), true), 0, "R00E (T3) still locked before 720 s")
+end)
+T.advance(180)
+T.check("Pro T3 unlocks at 720 s", function()
+    T.eq(GetPlayerTechCount(T.player(1), T.id("R00E"), true), 1, "R00E (T3) unlocked after 720 s")
+end)
+
 T.flush()
 M.checkModes({ sel = 3, pub = 1, inhouse = 0, pro = 1, colossal = 10 })
