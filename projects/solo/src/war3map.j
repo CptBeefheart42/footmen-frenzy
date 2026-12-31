@@ -18424,38 +18424,44 @@ function InitTrig_Set_Exp_Bonus_Rate_Variables takes nothing returns nothing
 endfunction
 
 function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002Func002C takes nothing returns boolean
-    if ( not ( GetHeroLevel(udg_herO[udg_Exp_PN]) < udg_Exp_Level ) ) then
-        return false
-    endif
-    return true
+    return GetHeroLevel(udg_herO[udg_Exp_PN]) < 4
 endfunction
 
 function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A takes nothing returns nothing
-    set udg_Exp_PN=GetConvertedPlayerId(GetEnumPlayer())
-    if ( Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002Func002C() ) then
-        call SetPlayerHandicapXPBJ(GetEnumPlayer(), udg_Exp_Rate[udg_Exp_Level])
+    local player p=GetEnumPlayer()
+    local integer pn=GetConvertedPlayerId(p)
+    local unit hero=udg_herO[pn]
+    if udg_maphack[pn] then
+        call SetPlayerHandicapXPBJ(p, 25.00)
+    elseif udg_Exp_Level_Was_Reached[4] and (hero == null or GetHeroLevel(hero) < 4) then
+        call SetPlayerHandicapXPBJ(p, udg_Exp_Rate[4])
     else
-        call SetPlayerHandicapXPBJ(GetEnumPlayer(), 100.00)
+        call SetPlayerHandicapXPBJ(p, 100.00)
     endif
+    set hero=null
+    set p=null
 endfunction
 
 function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002C takes nothing returns boolean
     if ( not ( udg_Exp_Level >= 4 ) ) then
         return false
     endif
-    if ( not ( udg_Exp_Level_Was_Reached[udg_Exp_Level] == false ) ) then
+    if ( not ( udg_Exp_Level_Was_Reached[4] == false ) ) then
         return false
     endif
     return true
 endfunction
 
 function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Actions takes nothing returns nothing
-    set udg_Exp_Level=GetUnitLevel(GetTriggerUnit())
-    if ( Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002C() ) then
-        set udg_Exp_Level_Was_Reached[udg_Exp_Level]=true
+    local unit hero=GetTriggerUnit()
+    local integer pn=GetConvertedPlayerId(GetOwningPlayer(hero))
+    if hero == udg_herO[pn] and not IsUnitIllusion(hero) then
+        if GetHeroLevel(hero) >= 4 then
+            set udg_Exp_Level_Was_Reached[4]=true
+        endif
         call ForForce(GetPlayersAll(), function Trig_Set_Exp_Bonus_Rate_Upon_Leveling_Func002Func002A)
-    else
     endif
+    set hero=null
 endfunction
 
 function InitTrig_Set_Exp_Bonus_Rate_Upon_Leveling takes nothing returns nothing

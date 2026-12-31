@@ -79,6 +79,8 @@ function SetPlayers(n) end
 function SetTeams(n) end
 function IsPlayerObserver(p) return p and p.observer or false end
 function GetPlayerHandicap() return 1.0 end
+function SetPlayerHandicapXP(p, v) if p then p.xpHandicap = v end end
+function GetPlayerHandicapXP(p) return p and p.xpHandicap or 1.0 end
 function SetPlayerHandicapReviveTime(p, v) if p then p.reviveHandicap = v end end
 function GetPlayerHandicapReviveTime(p) return p and p.reviveHandicap or 1.0 end
 function GetPlayerColor(p) return W.const("playercolor", p and p.id or 0) end
