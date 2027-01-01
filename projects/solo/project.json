@@ -4,7 +4,7 @@
     "file": "Footmen_Frenzy_Solo_v{version}.w3x",
     "title": "Footmen Frenzy Solo v{version}",
     "loading_title": "Footmen Frenzy Solo v{version}",
-    "upkeep_label": "|cff00ff00Solo Foots {version}",
+    "upkeep_label": "|cff00ff00{version}",
     "author": "RJE",
     "credits": "Co-Authored by |cffffff00CptnBeefheart|r",
     "own_version": "1.8"

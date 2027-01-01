@@ -262,17 +262,20 @@ class ReleaseTest(unittest.TestCase):
 
     def test_upkeep_label_formats_version_and_commit_hash(self):
         found = projects()
-        self.assertEqual(found['799x'].release.upkeep('7.10.0'), '|cff00ff00Footmen Frenzy 7.10.0')
-        self.assertEqual(found['799x'].release.upkeep('4b59fec'), '|cff00ff00Footmen Frenzy 4b59fec')
-        self.assertEqual(found['solo'].release.upkeep('1.8-2'), '|cff00ff00Solo Foots 1.8-2')
-        self.assertEqual(found['solo'].release.upkeep('4b59fec'), '|cff00ff00Solo Foots 4b59fec')
+        self.assertEqual(found['799x'].release.upkeep('7.10.0'), '|cff00ff007.10.0')
+        self.assertEqual(found['799x'].release.upkeep('7.10.0-rc1'), '|cff00ff007.10.0-rc1')
+        self.assertEqual(found['799x'].release.upkeep('4b59fec'), '|cff00ff004b59fec')
+        self.assertEqual(found['solo'].release.upkeep('1.8-2'), '|cff00ff001.8-2')
+        self.assertEqual(found['solo'].release.upkeep('4b59fec'), '|cff00ff004b59fec')
 
     def test_build_stamps_upkeep_label_from_version_or_commit_hash(self):
         proj = projects()['799x']
         for label, branding, expected in (
-            ('unreleased defaults to commit hash', None, '|cff00ff00Footmen Frenzy abc1234'),
+            ('unreleased defaults to commit hash', None, '|cff00ff00abc1234'),
             ('release uses explicit version', build.Branding(upkeep_label=proj.release.upkeep('7.10.0')),
-             '|cff00ff00Footmen Frenzy 7.10.0'),
+             '|cff00ff007.10.0'),
+            ('release candidate uses rc version', build.Branding(upkeep_label=proj.release.upkeep('7.10.0-rc1')),
+             '|cff00ff007.10.0-rc1'),
         ):
             with self.subTest(case=label), tempfile.TemporaryDirectory() as tmp:
                 calls = []
