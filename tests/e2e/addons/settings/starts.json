@@ -1,0 +1,19 @@
+[
+  {
+    "name": "new",
+    "slots": "computer:1-11",
+    "bot": false,
+    "files": {"ff-config.txt": "after-7.10.0/ff-config.txt"}
+  },
+  {
+    "name": "again",
+    "slots": "computer:1-11",
+    "bot": false,
+    "change": {"ff-settings.txt": {"pool.keep=150": "pool.keep=15x;later.option=7"}}
+  },
+  {
+    "name": "observer",
+    "slots": "computer:0-11",
+    "files": {"ff-settings.txt": "settings-1/ff-settings.txt", "ff-config.txt": "settings-1/ff-config.txt"}
+  }
+]

@@ -11,7 +11,7 @@ function FF_E2E_MapVotePending takes nothing returns boolean
     return FF_HostBotInGame() and (FFVoteKind != 0 or not udg_Host_Picked_A_Game_Mode)
 endfunction
 
-// Default host game-type dialog click (Public Game) for dual-map scenarios.
+// Where the runner clicks the first of three buttons: "Public" in the host's game-type question.
 function FF_E2E_DefaultHostClick takes nothing returns string
-    return "0.5 0.478"
+    return "0.5 0.511"
 endfunction

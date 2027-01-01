@@ -30,6 +30,7 @@ from tests.common.ffresult import (STATES, STATS_KEYS, USE_CATS, FFResultFile, F
 from tests.common.kv import as_int, parse_kv  # noqa: E402
 from tests.common.paths import E2E_DIR  # noqa: E402
 from tests.common.preload import read_rows  # noqa: E402
+from tests.e2e.check_settings import check_settings  # noqa: E402
 
 FFA_PLACEMENTS = ["team1", "team4", "team3", "team2"]
 
@@ -182,11 +183,14 @@ def check_killlog(run, name):
 
 
 def check_finished(run):
-    """Checks that the game did not crash (run.py's crash.txt) and the scenario's addon reached its last step (its
-    END record)."""
+    """Checks that the game did not crash (run.py's crash.txt), found no mistake in the map's layout files, and that the
+    scenario's addon reached its last step (its END record)."""
     crash = run.out / "crash.txt"
     run.check("the client did not crash", not crash.is_file(),
               crash.read_text().replace("\n", " ").strip() if crash.is_file() else "")
+    layout = run.out / "layout-errors.txt"
+    run.check("the game read the map's layout files without a mistake", not layout.is_file(),
+              layout.read_text().splitlines()[0] if layout.is_file() else "")
     run.check("scenario finished (END)", run.e2e and run.e2e[-1] == "END", f"last record {run.e2e[-1:]}")
 
 
@@ -1672,7 +1676,7 @@ def check_transmute_dust(run, bot):
     run.eq("case 3 (dusted after cast, manual Phase Shift): Transmute not counted as hit", c3.get("hits_delta"), "0")
 
 
-SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "base_death_no_revive": check_base_death_no_revive, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "hook": check_hook, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "leaver_hero_pick": check_leaver_hero_pick, "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "transmute_dust": check_transmute_dust, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
+SCENARIOS = {"afk": check_afk, "ally_hero_pick": check_ally_hero_pick, "base_death_no_revive": check_base_death_no_revive, "bases_tech": check_bases_tech, "blink_zones": check_blink_zones, "hero_lifecycle": check_hero_lifecycle, "hero_taverns": check_hero_taverns, "hook": check_hook, "items_recipes": check_items_recipes, "koth_colossals": check_koth_colossals, "observer": check_observer, "observer_minimap": check_observer_minimap, "ffa": check_ffa, "kd": check_kd, "kill_credit": check_kill_credit, "leaver_bar": check_leaver_bar, "leaver_hero_pick": check_leaver_hero_pick, "settings": lambda run, bot: check_settings(run, Run), "shops": check_shops, "solo_taverns": check_solo_taverns, "transmute_creeps": check_transmute_creeps, "transmute_dust": check_transmute_dust, "trade": check_trade, "nopool": check_nopool, "pool_items": check_pool_items, "solo": check_solo, "solo-observer": check_solo_observer,
              "skills": check_skills, "transmute_destroyed": check_transmute, "transmute_left": check_transmute, "towerfire": check_towerfire, "zeppelin": check_zeppelin}
 
 
@@ -1694,7 +1698,7 @@ def main(argv=None):
     g.add_argument("--no-bot", dest="bot", action="store_false")
     a = ap.parse_args(argv)
     run = Run(a.out, a.map)
-    if not run.e2e:
+    if not run.e2e and not any(run.out.glob("*/ff_e2e.txt")):  # a scenario with several starts has a folder for each
         print(f"FAIL no ff_e2e.txt records in {a.out}")
         return 1
     SCENARIOS[a.scenario](run, a.bot)

@@ -3,6 +3,7 @@
 WC3 and Battle.net run under Wine, which ignores input sent to a window directly (xdotool's --window keys), so
 every key and click goes to the focused window, like real keyboard and mouse input.
 """
+import fcntl
 import glob
 import json
 import os
@@ -25,6 +26,9 @@ CRASH_PROC = re.compile(r"BlizzardError\.exe")
 BNET_PROC = re.compile(r"Battle\.net\.exe")
 BNET_MAIN_PROC = re.compile(r"Battle\.net\.exe --in-process")
 AUTO_LOGIN_WAIT_S = 25
+LOCK_FILE = "client.lock"
+# `import` waits for a mouse click when its window is gone
+SCREENSHOT_TIMEOUT_S = 20
 # The memory cap of every program started in the prefix (a systemd user scope): a map WC3 misreads makes it allocate
 # without end, and the cap makes the kernel stop WC3 there instead of the rest of the PC. "0" turns it off.
 MEMORY_MAX = os.environ.get("FF_WC3_MEMORY_MAX", "9G")
@@ -111,6 +115,22 @@ class Client:
                         STEAM_COMPAT_CLIENT_INSTALL_PATH=str(self.root / "steam-stub"),
                         STEAM_COMPAT_DATA_PATH=str(self.root / "compat"),
                         WINEDLLOVERRIDES="locationapi=d", WINEDEBUG="-all")
+
+    def reserve(self):
+        """Takes the client for this run: one game at a time, also when several runners are started on the same PC.
+
+        Waits until another runner that holds `client.lock` is done. The lock ends with the returned file.
+
+        Returns:
+            The open lock file; keep it until the game is closed.
+        """
+        lock = open(self.root / LOCK_FILE, "w")
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            log("another run uses the test client: waiting for it")
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        return lock
 
     def build_version(self):
         """WC3's build number (e.g. `3.0.0.12345`) from the install's .build.info, or `?`."""
@@ -200,9 +220,22 @@ class Client:
         r = subprocess.run(["xwininfo", "-id", str(win)], env=self.env, capture_output=True, text=True)
         return "IsViewable" in r.stdout
 
+    def exists(self, win):
+        """Whether a window still exists."""
+        return subprocess.run(["xwininfo", "-id", str(win)], env=self.env, capture_output=True).returncode == 0
+
+    def capture(self, win, *args):
+        """Reads a window's picture with ImageMagick's `import`; "" when the window is gone."""
+        try:
+            return subprocess.run(["import", "-window", str(win), *args], env=self.env, capture_output=True, text=True,
+                                  timeout=SCREENSHOT_TIMEOUT_S).stdout
+        except subprocess.TimeoutExpired:
+            log("no picture: the window is gone")
+            return ""
+
     def screenshot(self, win, path):
-        """Saves a screenshot of a window."""
-        subprocess.run(["import", "-window", str(win), str(path)], env=self.env, capture_output=True)
+        """Saves a screenshot of a window; none when the window is gone."""
+        self.capture(win, str(path))
 
     def pixel(self, win, x, y):
         """The colour of a window pixel, as a screenshot of the window shows it.
@@ -210,9 +243,7 @@ class Client:
         Returns:
             (r, g, b) with 8 bits each, or None when the window can't be read.
         """
-        r = subprocess.run(["import", "-window", str(win), "-crop", f"1x1+{x}+{y}", "-depth", "8", "txt:-"],
-                           env=self.env, capture_output=True, text=True)
-        m = re.search(r"\((\d+),(\d+),(\d+)", r.stdout)
+        m = re.search(r"\((\d+),(\d+),(\d+)", self.capture(win, "-crop", f"1x1+{x}+{y}", "-depth", "8", "txt:-"))
         return tuple(int(v) for v in m.groups()) if m else None
 
     def press(self, win, *keys):
@@ -232,12 +263,39 @@ class Client:
     def click_px(self, win, x, y):
         """A left click at a window pixel, as a screenshot of the window shows it."""
         self.xdo("windowactivate", "--sync", str(win))
-        self.xdo("mousemove", "--window", str(win), str(x), str(y))
-        # a click right after the move is sometimes lost: let the game see the pointer there first
-        time.sleep(0.4)
+        # a click right after the move is sometimes lost or hits what was under the pointer before: let the game see the
+        # pointer there first, with a second small move
+        for near in (1, 0):
+            self.xdo("mousemove", "--window", str(win), str(x + near), str(y))
+            time.sleep(0.3)
         self.xdo("mousedown", "1")
         time.sleep(0.1)
         self.xdo("mouseup", "1")
+
+    def point_px(self, win, fx, fy):
+        """Moves the mouse pointer to (fx, fy), as fractions of the game's UI area, and lets the game see it there."""
+        g = self.geometry(win)
+        x, y = ui_point(int(g["WIDTH"]), int(g["HEIGHT"]), fx, fy)
+        self.xdo("mousemove", "--window", str(win), str(x), str(y))
+        time.sleep(0.4)
+
+    def drag(self, win, fx, fy, tx, ty):
+        """Drags with the left button from (fx, fy) to (tx, ty), as fractions of the game's UI area."""
+        self.xdo("windowactivate", "--sync", str(win))
+        self.point_px(win, fx, fy)
+        self.xdo("mousedown", "1")
+        time.sleep(0.2)
+        for step in (0.25, 0.5, 0.75, 1.0):
+            self.point_px(win, fx + (tx - fx) * step, fy + (ty - fy) * step)
+        self.xdo("mouseup", "1")
+
+    def wheel(self, win, fx, fy, notches):
+        """Turns the mouse wheel over (fx, fy): `notches` up (away from the player), or down when negative."""
+        self.xdo("windowactivate", "--sync", str(win))
+        self.point_px(win, fx, fy)
+        for _ in range(abs(notches)):
+            self.xdo("click", "4" if notches > 0 else "5")
+            time.sleep(0.15)
 
     def chat(self, win, text):
         """Sends a chat line in the game: Return, the text, Return."""

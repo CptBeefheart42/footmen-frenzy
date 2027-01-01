@@ -2,6 +2,7 @@
 """Plays one map in the real WC3 client (the ~/wc3-test Proton prefix) and collects what it wrote.
 
     tests/e2e/run.py <map.w3x> <out dir> [--lobby <name>] --done <file>[:<marker>] [--timeout s] [--collect glob ...]
+                     [--player-files <folder>]
 
 How a map is started: the map is copied to Maps/Test, Battle.net (auto-login) is started and asked to launch WC3
 (`-nowfpause -windowmode windowed` in Battle.net.config's launch arguments, removed again in every case), and the
@@ -18,11 +19,19 @@ While the game runs, the map's test addon asks for input through CustomMapData/f
   * `WAIT <n> click <x> <y>`: click at (x, y), fractions of the game's 4:3 UI area (a dialog; client.ui_point); repeated every 6 s while the
     row is there;
   * `WAIT <n> seq <step>;<step>...`: a series of inputs, once per <n>, for a game paused by its own menu (the
-    Allies menu): `key <key>`, `tap <x> <y>` (one click, never repeated), `wait <seconds>`, `shot` (a screenshot).
+    Allies menu): `key <key>`, `tap <x> <y>` (one click, never repeated), `drag <x> <y> <x> <y>`, `wheel <x> <y> <n>`
+    (n notches up, or down when negative), `chat <text>`, `wait <seconds>`, `files <name>` (copies the player's files
+    of this moment into the folder <name>), `shot` (a screenshot; `shot <name>` saves it as <name>.png).
 
 A screenshot follows each. The run ends when <file> holds <marker> (default END) as its last record. It fails on
 the timeout (screenshot kept), or as soon as the game crashes: its process is gone or its crash reporter is up. A
 crash leaves crash.txt (when, and the done file's last record) and WC3's new crash reports (Errors/) in the out dir.
+Mistakes the game found in the map's own layout files (.fdf, .toc) are only in its log; the run keeps them in
+layout-errors.txt.
+
+A player's own files (player_files.py) are set aside during the run, so every game starts like on a fresh computer;
+`--player-files` brings some along and keeps what the game made of them. Only one run uses the client at a time: a
+second one waits (client.lock).
 
 Only a test client is used: a prefix under ~/wc3-test (or FF_WC3_PREFIX), never ~/wc3-stage. The client normally
 logs in by itself (Battle.net auto-login); when its saved session is gone, bnet_login.py types the test account's
@@ -51,12 +60,14 @@ from tests.common.paths import default_client  # noqa: E402
 from tests.common.preload import read_rows  # noqa: E402
 from tests.e2e import bnet_login  # noqa: E402
 from tests.e2e.client import BNET, WC3_PROC, Client, log  # noqa: E402
+from tests.e2e.player_files import PlayerFiles, copy_files  # noqa: E402
 
 PHASE_FILE = "ff_e2e_phase.txt"
 LOAD_POLLS, LOAD_POLL_S = 60, 5
 CLICK_AFTER_S, CLICK_REPEAT_S = 4, 6
 LAUNCH_ATTEMPTS = 2
 CRASH_FILE = "crash.txt"
+LAYOUT_FILE = "layout-errors.txt"
 MENU_WAIT_S = 150
 # The menu route, in window pixels of the client's windowed game (1402x824, frame included, as a screenshot shows
 # it); `menu_px` scales them to another window size.
@@ -74,8 +85,14 @@ MAIN_MENU_POINTS = ((1030, 338), (1030, 408), (1030, 548), (1030, 618))
 LOGIN_POINTS = ((1030, 338), (700, 200), (640, 470))
 EXIT_LOAD_CRASH = 3
 LOAD_RSS_MAX_KB = int(float(os.environ.get("FF_WC3_LOAD_RSS_MAX_GB", "7")) * 1024 * 1024)
+# a log line about a layout file of the map, not one of the game's own (UI\\...)
+_LAYOUT_ERROR = re.compile(r"\((?!UI\\)[^()]+\.(?:fdf|toc)//\d+\) Error.*", re.IGNORECASE)
 _WAIT = re.compile(r"WAIT (\d+) (chat|key|click|seq) (.*)$")
-_STEP = re.compile(r"(key \S+|tap [\d.]+ [\d.]+|wait [\d.]+|shot)$")
+_STEP = re.compile(r"(key \S+|tap [\d.]+ [\d.]+|drag [\d.]+ [\d.]+ [\d.]+ [\d.]+|wheel [\d.]+ [\d.]+ -?\d+|chat [^;]+|wait [\d.]+|files [\w-]+|shot(?: [\w-]+)?)$")
+
+
+class WindowGone(Exception):
+    """The game closed its window while the runner still waited for it."""
 
 
 @dataclass(frozen=True)
@@ -177,12 +194,22 @@ class Session:
             if what == "wait":
                 time.sleep(float(args[0]))
                 continue
+            if what == "files":
+                copy_files(self.c.data, self.out / args[0])
+                continue
             if what == "key":
                 self.c.press(self.win, args[0])
             elif what == "tap":
                 self.c.click(self.win, float(args[0]), float(args[1]))
+            elif what == "drag":
+                self.c.drag(self.win, *map(float, args))
+            elif what == "wheel":
+                self.c.wheel(self.win, float(args[0]), float(args[1]), int(args[2]))
+            elif what == "chat":
+                self.c.chat(self.win, " ".join(args))
             time.sleep(1)
-            self.c.screenshot(self.win, self.out / f"seq-{w.phase}-{i}.png")
+            name = args[0] if what == "shot" and args else f"seq-{w.phase}-{i}"
+            self.c.screenshot(self.win, self.out / f"{name}.png")
 
     def play(self, done_file, marker, timeout):
         """Answers requests until `done_file` ends with `marker`.
@@ -231,6 +258,20 @@ def data_files(c, patterns):
     return sorted(f for f in c.data.iterdir() if matches(f.name, patterns)) if c.data.is_dir() else []
 
 
+def layout_errors(log_text):
+    """The lines of WC3's log that name a mistake in a layout file of the map, without their time."""
+    return [m.group(0) for m in _LAYOUT_ERROR.finditer(log_text)]
+
+
+def keep_layout_errors(c, out):
+    """Writes LAYOUT_FILE with the mistakes in WC3's log of this game; no file without any."""
+    path = c.docs / "Logs" / "War3Log.txt"
+    found = layout_errors(path.read_text(errors="replace")) if path.is_file() else []
+    if found:
+        (out / LAYOUT_FILE).write_text("\n".join(found) + "\n")
+        log(f"{len(found)} mistakes in the map's layout files, the first: {found[0]}")
+
+
 def game_started(c, patterns):
     """Whether game-time code wrote a file (the phase file does not count: the map writes it while loading)."""
     return any(f.name != PHASE_FILE for f in data_files(c, patterns))
@@ -275,9 +316,12 @@ def wait_main_menu(c, win, out):
 
     Raises:
         SystemExit: EXIT_MANUAL when WC3 shows its own login instead, 1 when the menu doesn't show up.
+        WindowGone: WC3 closed the window.
     """
     end = time.time() + MENU_WAIT_S
     while time.time() < end:
+        if not c.exists(win):
+            raise WindowGone
         if is_main_menu([c.pixel(win, *menu_px(c, win, p)) for p in MAIN_MENU_POINTS]):
             return
         if is_login([c.pixel(win, *menu_px(c, win, p)) for p in LOGIN_POINTS]):
@@ -291,7 +335,11 @@ def wait_main_menu(c, win, out):
 
 
 def start_from_menu(c, win, lobby, out):
-    """Clicks from the main menu into a single-player game of the map named `lobby` in Maps/Test."""
+    """Clicks from the main menu into a single-player game of the map named `lobby` in Maps/Test.
+
+    Raises:
+        WindowGone: WC3 closed the window before the main menu showed.
+    """
     def click(name, wait):
         c.click_px(win, *menu_px(c, win, MENU[name]))
         time.sleep(wait)
@@ -363,7 +411,12 @@ def launch(c, src, out, patterns, lobby):
         c.start_bnet()
         win = open_game_window(c)
         c.set_args(None)
-        start_from_menu(c, win, lobby, out)
+        try:
+            start_from_menu(c, win, lobby, out)
+        except WindowGone:
+            log(f"WC3 closed its window before the main menu (attempt {attempt})")
+            c.close_wc3()
+            continue
         # "Press any key to continue": a key sent while the map still loads is lost, and space in the game only
         # moves the camera, so space is pressed until the map writes a file
         for _ in range(LOAD_POLLS):
@@ -414,6 +467,8 @@ def main(argv=None):
     ap.add_argument("--done", required=True, help="CustomMapData file[:marker] that ends the run")
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--collect", nargs="*", default=[], help="CustomMapData globs to copy out")
+    ap.add_argument("--player-files", type=Path, help="folder with the player's own files (ff-settings.txt, ff-config.txt): on "
+                    "the computer during the game, and as the game left them afterwards; without it the player has none")
     ap.add_argument("--client", type=Path, default=default_client())
     a = ap.parse_args(argv)
 
@@ -423,20 +478,22 @@ def main(argv=None):
     marker = marker or "END"
     patterns = [done_file, PHASE_FILE, *a.collect]
     log(f"client {c.root} (WC3 {c.build_version()}), map {src.name}")
-    prepare(c, src, a.out, patterns)
-    outcome, win, t0 = "timeout", None, time.time()
-    try:
-        win = launch(c, src, a.out, patterns, a.lobby)
-        c.screenshot(win, a.out / "start.png")
-        outcome = Session(c, win, a.out).play(done_file, marker, a.timeout)
-        c.screenshot(win, a.out / ("end.png" if outcome == "done" else f"{outcome}.png"))
-    finally:
-        c.set_args(None)
-        if win or c.pids(WC3_PROC):
-            c.close_wc3()
-        for f in data_files(c, patterns):
-            shutil.copy2(f, a.out / f.name)
-        log(f"{outcome.upper() if outcome != 'done' else 'done'} after {int(time.time() - t0)}s -> {a.out}")
+    with c.reserve(), PlayerFiles(c.data, c.root, a.player_files):
+        prepare(c, src, a.out, patterns)
+        outcome, win, t0 = "timeout", None, time.time()
+        try:
+            win = launch(c, src, a.out, patterns, a.lobby)
+            c.screenshot(win, a.out / "start.png")
+            outcome = Session(c, win, a.out).play(done_file, marker, a.timeout)
+            c.screenshot(win, a.out / ("end.png" if outcome == "done" else f"{outcome}.png"))
+        finally:
+            c.set_args(None)
+            if win or c.pids(WC3_PROC):
+                c.close_wc3()
+                keep_layout_errors(c, a.out)
+            for f in data_files(c, patterns):
+                shutil.copy2(f, a.out / f.name)
+            log(f"{outcome.upper() if outcome != 'done' else 'done'} after {int(time.time() - t0)}s -> {a.out}")
     return 0 if outcome == "done" else 1
 
 

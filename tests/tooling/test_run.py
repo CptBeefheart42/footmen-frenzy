@@ -17,8 +17,12 @@ class WaitTest(unittest.TestCase):
         self.assertEqual(Wait.parse("WAIT 4 seq key F11; wait 1.5; shot; tap 0.62 0.4; key Escape"),
                          Wait("4", "seq", "key F11; wait 1.5; shot; tap 0.62 0.4; key Escape"))
 
+    def test_every_step_of_a_series(self):
+        steps = "key shift+e; drag 0.1 0.2 0.3 0.2; wheel 0.5 0.5 -60; files changed; shot news-top; chat done 4"
+        self.assertEqual(Wait.parse(f"WAIT 4 seq {steps}"), Wait("4", "seq", steps))
+
     def test_invalid_rows(self):
-        for row in ("GO", "WAIT x chat hi", "WAIT 1 click here", "WAIT 1 key two keys", "WAIT 1 jump",
+        for row in ("WAIT 1 seq files ../away", "WAIT 1 seq files", "GO", "WAIT x chat hi", "WAIT 1 click here", "WAIT 1 key two keys", "WAIT 1 jump",
                     "WAIT 1 seq tap here", "WAIT 1 seq key F11; rm -rf /", "WAIT 1 seq "):
             with self.subTest(row=row):
                 self.assertIsNone(Wait.parse(row))
@@ -125,6 +129,21 @@ class ScreenTest(unittest.TestCase):
         self.assertEqual(run.menu_px(c, 1, (1125, 338)), (2250, 676))
         c.geometry.return_value = {"WIDTH": "1402", "HEIGHT": "824"}
         self.assertEqual(run.menu_px(c, 1, (1125, 338)), (1125, 338))
+
+
+class LayoutErrorsTest(unittest.TestCase):
+    """Mistakes in the map's own layout files, out of lines a real client logged."""
+
+    def test_only_the_maps_files(self):
+        text = ('1/1 20:44:42.322  (UI\\FrameDef\\UI\\escmenutemplates.fdf//437) Error, string /ReplayPanelStringTemplate '
+                'already exists!\n'
+                '1/1 20:44:42.326  Error, frame "EscMenuButtonTemplate" already encountered!\n'
+                '1/1 20:44:42.341  (war3mapImported\\FFSettings.fdf//55) Error, cannot find frame '
+                '"EscMenuTitleTextTemplate" for "FFTitle" to inherit from!\n'
+                '1/1 20:46:15.435  model creation failed - \n')
+        self.assertEqual(run.layout_errors(text), [
+            '(war3mapImported\\FFSettings.fdf//55) Error, cannot find frame "EscMenuTitleTextTemplate" for "FFTitle" to '
+            'inherit from!'])
 
 
 if __name__ == "__main__":
