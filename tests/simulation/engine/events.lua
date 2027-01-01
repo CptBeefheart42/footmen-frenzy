@@ -15,6 +15,7 @@ local function addReg(ev, r)
     regs[name][#regs[name] + 1] = r
     return H("event")
 end
+W.addReg = addReg
 
 --- A copy of the registrations for `evName`: a trigger may register more while one fires.
 function W.regsOf(evName)
@@ -124,27 +125,31 @@ function TriggerRegisterVariableEvent(t, name, op, v)
     return H("event")
 end
 
--- Sync events (BlzSendSyncData): in multiplayer every active user client sends on the same tick
--- and echoes back after its network RTT. W.playerRtt[slot] holds seconds (default 0.10; false or
--- negative simulates a client that does not echo).
+-- Sync events (BlzSendSyncData): what a client sends reaches every client after its network RTT. W.playerRtt[slot]
+-- holds seconds (default 0.10; false or negative simulates a client that does not echo). The simulation is the local
+-- player's computer, so a message comes from that player; only for the prefixes in W.everyoneSends does every client
+-- run the same send on the same tick. T.sync sends for another player.
 W.playerRtt = {}
+W.everyoneSends = { ffp = true }   -- the ping probe (league/18-ping.j)
+W.synced = {}                      -- what the local player sent: { prefix, data }
+function W.sync(slot, prefix, data)
+    local p = W.P(slot - 1)
+    local rtt = W.playerRtt[slot]
+    if rtt == nil then rtt = 0.10 end
+    if not rtt or rtt < 0 or p.slot ~= PLAYER_SLOT_STATE_PLAYING or p.controller ~= MAP_CONTROL_USER then return end
+    W.schedule(W.now + rtt, function()
+        W.fire("PLAYER_SYNC", { player = p, syncPrefix = prefix, syncData = data }, function(r)
+            return (not r.player or r.player == p) and (not r.prefix or r.prefix == prefix)
+        end)
+    end)
+end
 function BlzTriggerRegisterPlayerSyncEvent(t, p, prefix, fromServer)
     return addReg({ name = "PLAYER_SYNC" }, { trig = t, player = p, prefix = prefix, fromServer = fromServer })
 end
 function BlzSendSyncData(prefix, data)
+    W.synced[#W.synced + 1] = { prefix, data }
     for slot = 1, 24 do
-        local p = W.P(slot - 1)
-        if p.slot == PLAYER_SLOT_STATE_PLAYING and p.controller == MAP_CONTROL_USER then
-            local rtt = W.playerRtt[slot]
-            if rtt == nil then rtt = 0.10 end
-            if rtt and rtt >= 0 then
-                W.schedule(W.now + rtt, function()
-                    W.fire("PLAYER_SYNC", { player = p, syncPrefix = prefix, syncData = data }, function(r)
-                        return (not r.player or r.player == p) and (not r.prefix or r.prefix == prefix)
-                    end)
-                end)
-            end
-        end
+        if slot == (W.localPlayer or 0) + 1 or W.everyoneSends[prefix] then W.sync(slot, prefix, data) end
     end
     return true
 end
@@ -256,31 +261,15 @@ function TriggerRegisterDialogButtonEvent(t, b) return addReg({ name = "DIALOG_C
 function GetClickedButton() return W.ctx().button end
 function GetClickedDialog() return W.ctx().dialog end
 
--- Custom UI frames: each keeps its parent, visibility, value and text, as the local player's client shows them (the map sets
--- them under GetLocalPlayer). A click event carries the clicking player and the frame (T.clickFrame).
-W.frameCounts = {}
-local function newFrame(parent, name)
-    if name then W.frameCounts[name] = (W.frameCounts[name] or 0) + 1 end
-    return H("framehandle", { parent = parent, name = name, visible = true, text = "", enabled = true, value = 0.0 })
-end
-function BlzCreateFrame(name, owner, priority, createContext) return newFrame(owner, name) end
-function BlzCreateSimpleFrame(name, owner, createContext) return newFrame(owner, name) end
-function BlzCreateFrameByType(typeName, name, owner, inherits, createContext) return newFrame(owner, name) end
-function BlzFrameSetValue(f, v) if f then f.value = v end end
-function BlzFrameGetValue(f) return f and f.value or 0.0 end
-function BlzFrameSetVisible(f, flag) if f then f.visible = flag end end
-function BlzFrameIsVisible(f) return f ~= nil and f.visible end
-function BlzFrameSetText(f, text) if f then f.text = text end end
-function BlzFrameGetText(f) return f and f.text or "" end
-function BlzFrameSetTexture(f, texture, flag, blend) if f then f.texture = texture end end
-function BlzFrameSetEnable(f, flag) if f then f.enabled = flag end end
-function BlzFrameGetEnable(f) return f ~= nil and f.enabled end
 function BlzTriggerRegisterPlayerKeyEvent(t, p, key, meta, down)
     return addReg({ name = "PLAYER_KEY" }, { trig = t, player = p, key = key, meta = meta, down = down })
 end
 function BlzGetTriggerPlayerKey() return W.ctx().key end
 function BlzGetTriggerPlayerMetaKey() return W.ctx().meta or 0 end
 function BlzGetTriggerPlayerIsKeyDown() return W.ctx().down or false end
-function BlzTriggerRegisterFrameEvent(t, f, ev) return addReg({ name = "FRAME_EVENT" }, { trig = t, frame = f, frameEvent = ev }) end
-function BlzGetTriggerFrame() return W.ctx().frame end
-function BlzGetTriggerFrameEvent() return W.ctx().frameEvent end
+
+-- the mouse: T.mouse fires EVENT_PLAYER_MOUSE_DOWN; only the clicking player's computer knows the unit under it
+function BlzGetTriggerPlayerMouseButton() return W.ctx().button end
+function BlzGetTriggerPlayerMouseX() return W.ctx().x or 0.0 end
+function BlzGetTriggerPlayerMouseY() return W.ctx().y or 0.0 end
+function BlzGetMouseFocusUnit() return W.mouseUnit end

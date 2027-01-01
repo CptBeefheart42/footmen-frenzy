@@ -1,7 +1,8 @@
 """Runs the simulation scenarios against the maps' transpiled scripts.
 
 Every scenario (tests/simulation/scenarios/*.lua) runs in a fresh Lua state: `799x_*` scenarios on 799X, `solo_*` on
-Solo, `799x-pertav_*` on 799X built with per-player taverns on, the rest on both maps. Each check prints PASS or FAIL (XFAIL: a known bug of the map, T.knownBug). The files a run
+Solo, `799x-pertav_*` on 799X built with per-player taverns on, the rest on both maps; a variant also
+plays the scenarios it shares with its map (VARIANTS). Each check prints PASS or FAIL (XFAIL: a known bug of the map, T.knownBug). The files a run
 writes in the game's Preload format go to <out>/<map>/<scenario>/ for the contract check against the bot's parser.
 
     python -m tests.simulation.run <lua dir> <out dir> <lua interpreter> [scenario.lua ...]
@@ -20,8 +21,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 MAPS = ('799x', 'solo')
-# Variants of a map built with some settings changed (tools/ff SIM_VARIANTS): only their own scenarios run on them.
-VARIANTS = ('799x-pertav', '799x-nopool', '799x-guardian')
+# Variants of a map built with some settings changed (tools/ff SIM_VARIANTS): their own scenarios run on them, and those
+# of the map whose names start like this.
+VARIANTS = {'799x-pertav': (), '799x-nopool': (), '799x-guardian': (), '799x-nomenu': (), '799x-hotkeys': ('799x_settings_',)}
 
 
 @dataclass
@@ -34,10 +36,11 @@ class Summary:
 
 
 def maps_of(scenario: Path) -> tuple[str, ...]:
-    """The maps a scenario runs on, from its file name's prefix."""
-    for name in VARIANTS + MAPS:
+    """The maps and variants a scenario runs on, from its file name's prefix."""
+    sharing = tuple(name for name, shared in VARIANTS.items() if scenario.stem.startswith(shared))
+    for name in (*VARIANTS, *MAPS):
         if scenario.stem.startswith(name + '_'):
-            return (name,)
+            return (name, *sharing)
     return MAPS
 
 

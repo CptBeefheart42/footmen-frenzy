@@ -8,6 +8,8 @@ local W = ...
 -- handles
 -- ---------------------------------------------------------------------------------------------
 local nextHandle = 0x100000
+-- how many objects of each kind were made so far
+W.made = {}
 
 --- A new engine object of `kind` (unit, timer, ...) with a unique handle id.
 function W.H(kind, t)
@@ -15,6 +17,7 @@ function W.H(kind, t)
     t.__kind = kind
     t.__id = nextHandle
     nextHandle = nextHandle + 1
+    W.made[kind] = (W.made[kind] or 0) + 1
     return t
 end
 local H = W.H

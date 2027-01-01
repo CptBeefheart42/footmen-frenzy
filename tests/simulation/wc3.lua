@@ -17,9 +17,9 @@
 --
 -- Returns the engine state W; T (the scenario API) is a global the scenarios use.
 local here = (...) or "."
-local W = {}
+local W = { here = here }
 T = {}
-for _, m in ipairs({ "core", "players", "units", "events", "data", "preload", "misc", "api", "checks" }) do
+for _, m in ipairs({ "core", "players", "units", "events", "data", "preload", "frames", "misc", "api", "checks" }) do
     assert(loadfile(here .. "/engine/" .. m .. ".lua"))(W)
 end
 return W

@@ -7,6 +7,8 @@ function CreateMultiboard() return H("multiboard") end
 function MultiboardGetItem() return H("multiboarditem") end
 function CreateLeaderboard() return H("leaderboard") end
 function CreateQuest() return H("quest") end
+W.textClears = 0    -- how often the local player's on-screen texts were cleared
+function ClearTextMessages() W.textClears = W.textClears + 1 end
 function QuestCreateItem() return H("questitem") end
 -- Fog modifiers over a rect, kept so a scenario can ask what a player sees (T.sees); radius ones see nothing.
 W.fogs = {}
@@ -22,8 +24,6 @@ function CreateFogModifierRadius() return H("fogmodifier") end
 function CreateTextTag() return H("texttag") end
 function AddSpecialEffect() return H("effect") end
 function AddSpecialEffectTarget() return H("effect") end
-function BlzGetOriginFrame() return H("framehandle") end
-function BlzGetFrameByName() return H("framehandle") end
 function GetGameSpeed() return MAP_SPEED_FASTEST end
 function GetGameDifficulty() return MAP_DIFFICULTY_NORMAL end
 function GetResourceDensity() return MAP_DENSITY_MEDIUM end

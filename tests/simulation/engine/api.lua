@@ -39,6 +39,40 @@ local function applyLobby()
     end
 end
 
+-- The abilities whose tooltips the map's FileIO code borrows to read a file, in its order (s__File_AbilityList).
+local FILE_ABILITIES = { "Amls", "Aroc", "Amic", "Amil", "Aclf", "Acmg", "Adef", "Adis", "Afbt", "Afbk" }
+local FILE_PIECE = 200
+
+--- Puts a file with `text` on the local player's computer, as the map's FileIO code saves one (before T.boot).
+function T.putFile(name, text)
+    local strings = {}
+    for i = 1, math.max(1, math.ceil(#text / FILE_PIECE)) do
+        local piece = text:sub((i - 1) * FILE_PIECE + 1, i * FILE_PIECE)
+        local id = FILE_ABILITIES[i]
+        strings[i] = string.format('" )\ncall BlzSetAbilityTooltip(%d, "-%s", 0)\n//', id and s2id(id) or 0, piece)
+    end
+    W.files[name], W.firstRead[name] = strings, nil
+end
+
+--- Puts a file from tests/data, in the game's own format, on the local player's computer.
+function T.putRealFile(name, path)
+    local f = assert(io.open(W.here .. "/../data/" .. path))
+    W.files[name], W.firstRead[name] = { f:read("a") }, nil
+    f:close()
+end
+
+--- Deletes every file on the local player's computer.
+function T.removeFiles()
+    for name in pairs(W.files) do W.files[name] = nil end
+    T.restartClient()
+end
+
+--- The client reads each file afresh, as after a restart; within one game it keeps what it read first.
+function T.restartClient() W.firstRead = {} end
+
+--- From now on the client can't read its files (a locked or broken CustomMapData folder); `false` ends that.
+function T.filesUnreadable(flag) W.readsFail = flag ~= false end
+
 --- Starts the game: config() + main() as the game runs them. The lobby's names, slots and
 --- controllers win over the map's config, as in a real game where config only describes the slots.
 function T.boot()
@@ -60,6 +94,16 @@ function T.player(slot) return P(slot - 1) end
 
 --- Synthetic sync RTT in seconds for `slot` (default 0.10; false or negative suppresses echo).
 function T.setPlayerRtt(slot, seconds) W.playerRtt[slot] = seconds end
+
+--- Player `slot`'s computer sends `data` to every game (BlzSendSyncData there).
+function T.sync(slot, prefix, data) W.sync(slot, prefix, data) end
+
+--- What the local player's computer has sent under `prefix`, oldest first.
+function T.sent(prefix)
+    local out = {}
+    for _, m in ipairs(W.synced) do if m[1] == prefix then out[#out + 1] = m[2] end end
+    return out
+end
 
 --- A new unit of type `code` for `slot` at x, y (default 0, 0).
 function T.unit(slot, code, x, y) return W.newUnit(P(slot - 1), s2id(code), x or 0, y or 0, 0) end
@@ -113,17 +157,42 @@ function T.chat(slot, msg)
     end
 end
 
---- Player `slot` presses and lets go of `key` (an OSKEY_ constant) with no modifier keys.
-function T.key(slot, key)
+--- Player `slot` presses and lets go of `key` (an OSKEY_ constant), with Alt held when `with` is true. Like most people
+--- they let go of Alt first, so the game reports the key coming up without it. `with` = "shift": Shift stays down all the
+--- time. `held` keys report going down again and again.
+function T.key(slot, key, with, held)
+    local shift = with == "shift" and 1
     local p = P(slot - 1)
-    for _, down in ipairs({ true, false }) do
+    local function report(meta, down)
         for _, r in ipairs(W.regsOf("PLAYER_KEY")) do
-            if r.player == p and r.key == key and (r.meta or 0) == 0 and r.down == down then
-                W.fireReg(r, { player = p, key = key, meta = 0, down = down })
+            if r.player == p and r.key == key and (r.meta or 0) == meta and r.down == down then
+                W.fireReg(r, { player = p, key = key, meta = meta, down = down })
             end
         end
     end
+    for _ = 1, held or 1 do report(shift or with and 4 or 0, true) end
+    report(shift or 0, false)
 end
+
+--- Player `slot` presses a mouse button at x, y of the map: the left one, or the right one when `right`. On the local
+--- player's computer the mouse is over `unit` then (nil: over none), and a left click selects it, as in the game.
+function T.mouse(slot, x, y, unit, right)
+    local p = P(slot - 1)
+    W.mouseUnit = p == GetLocalPlayer() and unit or nil
+    W.fire("EVENT_PLAYER_MOUSE_DOWN", { player = p, x = x, y = y,
+                                        button = right and MOUSE_BUTTON_TYPE_RIGHT or MOUSE_BUTTON_TYPE_LEFT },
+           function(r) return r.player == p end)
+    if W.mouseUnit and not right then T.selectOnly(unit) end
+    W.mouseUnit = nil
+end
+
+--- Declares item types that need a target: T.aimedItems("stwp", ...).
+function T.aimedItems(...)
+    for _, code in ipairs({ ... }) do W.aimedItems[s2id(code)] = true end
+end
+
+--- An aimed item type that takes only units as its target, no place on the ground; `false` ends that.
+function T.itemNeedsUnit(code, flag) W.unitItems[s2id(code)] = flag ~= false or nil end
 
 --- `buyer` buys an item of type `code` at `shop`; the item goes into the buyer's inventory.
 function T.buyItem(buyer, shop, code)
@@ -361,14 +430,52 @@ local function shownDialog(p)
     end
 end
 
---- `slot` clicks a dialog button: `which` is the button handle or a part of its text.
 --- Player `slot` clicks the custom UI frame `frame` (a button the map made with BlzCreateFrame).
 function T.clickFrame(slot, frame)
     if not frame then error("T.clickFrame: no frame", 2) end
-    W.fire("FRAME_EVENT", { player = P(slot - 1), frame = frame, frameEvent = FRAMEEVENT_CONTROL_CLICK }, function(r)
-        return r.frame == frame and r.frameEvent == FRAMEEVENT_CONTROL_CLICK
-    end)
+    if not frame.enabled then return end
+    W.fireFrame(slot, frame, FRAMEEVENT_CONTROL_CLICK)
 end
+
+--- How many times the map listens to a key, over all players.
+function T.listens(key)
+    local n = 0
+    for _, r in ipairs(W.regsOf("PLAYER_KEY")) do if r.key == key then n = n + 1 end end
+    return n
+end
+
+--- The local player moves slider `frame` to `value`.
+function T.slide(frame, value)
+    if not T.frameVisible(frame) or not frame.enabled then error("T.slide: the player can't reach this slider", 2) end
+    frame.value = value
+    W.fireFrame((W.localPlayer or 0) + 1, frame, FRAMEEVENT_SLIDER_VALUE_CHANGED, value)
+end
+
+--- The frames the map made from template or name `name`, oldest first.
+function T.frames(name)
+    local out = {}
+    for _, f in ipairs(W.frames) do if f.name == name then out[#out + 1] = f end end
+    return out
+end
+
+--- The keys the script itself has pressed on the local player's computer (ForceUIKey), oldest first.
+function T.forcedKeys() return W.forcedKeys end
+
+--- How many objects of each kind (unit, timer, frame, ...) the game has made so far; must not depend on the local player.
+function T.made() return W.made end
+
+--- Declares the abilities of `unit` on its command card: { { code = "AHhb", x = 0, y = 2 }, ... } (x 0-3, y 0-2).
+function T.abilities(unit, list) W.setCard(unit, list) end
+
+--- The units the local player has selected, by the map or with T.select.
+function T.selected()
+    local out = {}
+    for u in pairs(W.selected) do out[#out + 1] = u end
+    return out
+end
+
+--- The local player selects `unit` and nothing else.
+function T.selectOnly(unit) W.selected = { [unit] = true } end
 
 --- Returns all non-removed items of `code` (or every non-removed item when omitted).
 function T.items(code)
@@ -410,6 +517,7 @@ function T.frameVisible(frame)
     return frame ~= nil
 end
 
+--- `slot` clicks a dialog button: `which` is the button handle or a part of its text.
 function T.click(slot, which)
     local p = P(slot - 1)
     local b = type(which) == "table" and which or nil

@@ -43,7 +43,8 @@ Not covered: gameplay the engine simulates, which includes:
 - what abilities actually do;
 - the score screen (`mined`, `tech`, `razed` and `food` stay 0).
 
-Those need the real client (`tests/e2e`). Desyncs need two clients.
+Those need the real client (`tests/e2e`). Desyncs need two clients; `799x_settings_desync` is the closest thing here:
+it plays one game several times, each time as another player's computer, and compares everything the game shares.
 
 ## Layout
 
@@ -58,6 +59,7 @@ Those need the real client (`tests/e2e`). Desyncs need two clients.
 | `engine/events.lua` | triggers and their events, regions, dialogs |
 | `engine/data.lua` | timers, hashtables, strings, math, random numbers |
 | `engine/preload.lua` | the files the map writes |
+| `engine/frames.lua` | the custom UI: frames, their texts, values and events, the local player's selection |
 | `engine/misc.lua` | UI, effects and game settings, which have no behaviour here |
 | `engine/api.lua` | the scenario API for setting up and playing a game |
 | `engine/checks.lua` | the scenario API for reading the map's files and checking them |
@@ -94,10 +96,22 @@ end)
 - `T.chat`, `T.click` / `T.buttons` (dialog buttons), `T.clickFrame` / `T.frameVisible` (custom UI frames, as the
   local player sees them), `T.key` (a key press, e.g. `OSKEY_F3`), `T.sees` (what a player has in sight through the
   map's fog modifiers), `T.leave`, `T.gold`
+- `T.slide` (the local player moves a slider), `T.sync` (a message another player's computer sends with
+  `BlzSendSyncData`), `T.selectOnly` / `T.selected` (the local player's selection), `T.abilities` (the buttons of a
+  unit's command card)
 - `T.board` (a unit boards a transport), `T.cliff` (a spot where a transport cannot unload), `T.shareUnits` (the
   Allies menu's "Share Units")
 - `T.tribute(from, to, gold)`: gold through the Allies menu, as the engine counts it (gold given / received)
 - `T.advance`, `T.flush`
+
+**The player's files**
+- `T.putFile(name, text)` puts a file the map saved earlier on the local player's computer, `T.putRealFile(name, path)`
+  one from `tests/data/` in the game's own format, `T.removeFiles()` deletes all, `T.filesUnreadable()` makes every
+  read fail. The client reads each file once and keeps its text; `T.restartClient()` makes it read them afresh.
+- `T.saved(name)` is the text the map saved last, `T.writes(name)` how often it wrote the file.
+- `T.mouse(slot, x, y, unit, right)` presses a mouse button over the map, `T.aimedItems(code, ...)` names the item types
+  that need a target, `T.itemNeedsUnit(code)` one that takes no place on the ground.
+- `T.sent(prefix)` is what the local player's computer sent, `T.forcedKeys()` the keys the map pressed there.
 
 Every helper has a one-line description in `engine/api.lua`.
 

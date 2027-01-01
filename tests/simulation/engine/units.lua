@@ -195,6 +195,22 @@ function IsUnitInRange(a, b, r) return a and b and IsUnitInRangeXY(a, b.x, b.y, 
 function UnitAddAbility(u, a) if u and not u.abilities[a] then u.abilities[a] = true; u.abilityLevel[a] = 1; return true end return false end
 function UnitRemoveAbility(u, a) if u and u.abilities[a] then u.abilities[a] = nil; return true end return false end
 function GetUnitAbilityLevel(u, a) return u and u.abilities[a] and (u.abilityLevel[a] or 1) or 0 end
+
+-- A unit's abilities with their places on the command card: only those a scenario declares (T.abilities); the map's
+-- object data is not read here.
+local buttons = {}
+function BlzGetUnitAbilityByIndex(u, n) return u and u.cardAbilities and u.cardAbilities[n + 1] or nil end
+function BlzGetAbilityId(a) return a and a.id or 0 end
+function BlzGetAbilityPosX(id) return buttons[id] and buttons[id].x or 0 end
+function BlzGetAbilityPosY(id) return buttons[id] and buttons[id].y or 0 end
+function W.setCard(u, list)
+    u.cardAbilities = {}
+    for i, a in ipairs(list) do
+        local id = s2id(a.code)
+        buttons[id] = { x = a.x, y = a.y }
+        u.cardAbilities[i] = H("ability", { id = id })
+    end
+end
 function SetUnitAbilityLevel(u, a, l) if u then u.abilities[a] = true; u.abilityLevel[a] = l end return l end
 function BlzGetUnitIntegerField(u, f) return u and (u.ifield[f] or 0) or 0 end
 function BlzSetUnitIntegerField(u, f, v) if u then u.ifield[f] = v end return true end
@@ -295,7 +311,20 @@ function UnitAddItemById(u, id)
     UnitAddItem(u, i)
     return i
 end
+function UnitHasItem(u, i) return u ~= nil and i ~= nil and i.holder == u end
 function UnitRemoveItem(u, i) if i and i.holder == u then drop(i) end end
+
+W.aimedItems = {}   -- item type id -> true: using one needs a target (T.aimedItems)
+W.unitItems = {}    -- item type id -> true: the target has to be a unit (T.itemNeedsUnit)
+-- A hero uses an item: refused when it has to be aimed and is not, or the other way round.
+local function use(u, i, aimed, target, x, y)
+    if not (u and i and u.alive and i.holder == u) or (W.aimedItems[i.typeId] or false) ~= aimed then return false end
+    W.fireUnit("EVENT_PLAYER_UNIT_USE_ITEM", u, { item = i, target = target, tx = x, ty = y })
+    return true
+end
+function UnitUseItem(u, i) return use(u, i, false) end
+function UnitUseItemPoint(u, i, x, y) return not (i and W.unitItems[i.typeId]) and use(u, i, true, nil, x, y) end
+function UnitUseItemTarget(u, i, target) return target ~= nil and use(u, i, true, target, target.x, target.y) end
 
 -- ---------------------------------------------------------------------------------------------
 -- shop stock: unit.stock = { [unit or item type] = { current =, max = } }
@@ -375,6 +404,8 @@ function GroupEnumUnitsInRect(g, rect, filter)
     end)
 end
 function GroupEnumUnitsSelected() end
+-- there is no fog of war: every unit that is not hidden is seen
+function IsUnitVisible(u) return u ~= nil and not u.hidden end
 function GetEnumUnit() return W.ctx().enumUnit end
 function GetFilterUnit() return W.ctx().filterUnit end
 

@@ -9,6 +9,17 @@ local W = ...
 --- The strings of the latest write of a CustomMapData file (ff_result.txt, ...), or nil.
 function T.file(name) return W.files[name] end
 
+--- The text the map's FileIO code saved in file `name` (its pieces joined, without their marks), or nil.
+function T.saved(name)
+    if not W.files[name] then return nil end
+    local out = {}
+    for _, call in ipairs(W.tooltipCalls(table.concat(W.files[name], "\n"))) do out[#out + 1] = call[2]:sub(2) end
+    return table.concat(out)
+end
+
+--- How often the map has written file `name`.
+function T.writes(name) return W.fileWrites[name] or 0 end
+
 --- The name of a data file the map wrote: `base`.txt, or `base`_<token>.txt when the local client is a bot
 --- (FF_DataFile); nil when the map wrote neither.
 function T.dataFile(base)
@@ -105,6 +116,9 @@ function T.mapFlag(flag) return W.mapFlags[flag] or false end
 
 --- The on-screen texts slot `slot` got, in order (a TRIGSTR_n string stays unresolved, as in the script).
 function T.texts(slot) return W.texts[slot - 1] or {} end
+
+--- How often the map cleared the local player's on-screen texts; T.texts keeps them all.
+function T.textClears() return W.textClears end
 
 --- How many of slot `slot`'s on-screen texts contain `needle` (plain text, no patterns).
 function T.saw(slot, needle)

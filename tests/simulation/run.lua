@@ -1,6 +1,7 @@
 -- Runs one simulation scenario against a transpiled map script.
 --   lua tests/simulation/run.lua <common.j> <lua dir> <map: 799x|solo> <scenario.lua>
 -- <lua dir> holds common.lua, Blizzard.lua and <map>.lua from the runner's `jass-to-lua`.
+-- A scenario that compares several runs of itself starts them with one more argument, arg[5] (799x_settings_desync).
 -- Prints one `PASS|FAIL <scenario> :: <check>` line per check, then any script errors and the
 -- natives the run called without a model; exits non-zero on any failure or script error.
 
@@ -83,7 +84,7 @@ end
 -- The files the map wrote, in the game's own Preload format (FF_SIM_OUT/<map>/<scenario>/),
 -- for the bot's parser (map <-> bot contract check).
 local outDir = os.getenv("FF_SIM_OUT")
-if outDir then
+if outDir and not arg[5] then
     local dir = outDir .. "/" .. map .. "/" .. name   -- made by the runner (tests/simulation/run.py)
     for fname, lines in pairs(W.files) do
         local f = assert(io.open(dir .. "/" .. fname, "w"))

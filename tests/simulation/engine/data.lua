@@ -71,7 +71,8 @@ for _, name in ipairs({ "Unit", "Item", "Timer", "Trigger", "Group", "Player", "
     _G["Save" .. name .. "Handle"] = function(ht, p, c, v) hset(ht, "h", p, c, v); return true end
     _G["Load" .. name .. "Handle"] = function(ht, p, c) return hget(ht, "h", p, c) end
 end
-function GetHandleId(h) return h and h.__id or 0 end
+-- a constant (OSKEY_F3, ...) has its own number as its handle id
+function GetHandleId(h) return h and (h.const and h.cid or h.__id) or 0 end
 
 -- ---------------------------------------------------------------------------------------------
 -- strings + math

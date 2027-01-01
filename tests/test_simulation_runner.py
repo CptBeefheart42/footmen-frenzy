@@ -12,6 +12,24 @@ from pathlib import Path
 from tests.simulation import run as sim_run
 
 
+class MapsOfTest(unittest.TestCase):
+    """A scenario's file name says on which maps and variants it runs."""
+
+    def maps(self, name: str) -> tuple[str, ...]:
+        """The maps of the scenario <name>.lua."""
+        return sim_run.maps_of(Path(f'{name}.lua'))
+
+    def test_prefixes(self):
+        self.assertEqual(self.maps('799x_mode_pub'), ('799x',))
+        self.assertEqual(self.maps('799x-nomenu_game'), ('799x-nomenu',))
+        self.assertEqual(self.maps('result_contract'), sim_run.MAPS)
+
+    def test_the_settings_run_with_own_keys_on_and_off(self):
+        self.assertEqual(self.maps('799x_settings_file'), ('799x', '799x-hotkeys'))
+        self.assertEqual(self.maps('799x-hotkeys_items'), ('799x-hotkeys',))
+        self.assertEqual(self.maps('799x_own_keys_off'), ('799x',))
+
+
 class ParallelSimulationRunnerTest(unittest.TestCase):
     """Parallel scenario execution keeps deterministic output order and accurate pass/fail counts."""
 
