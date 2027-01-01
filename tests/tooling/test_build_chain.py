@@ -23,6 +23,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'tools' / 'ff'))
 
 import blobs  # noqa: E402
+import releases  # noqa: E402
 import toolchain  # noqa: E402
 from repo import projects  # noqa: E402
 
@@ -288,6 +289,42 @@ class LeagueRulesTest(unittest.TestCase):
         own = (ADDONS['799x'].parent / 'src' / 'war3map.j').read_text(encoding='utf-8', errors='replace')
         self.assertRegex(own, r'(?s)// RC6BOT HOST BEGIN\s+if FF_hostBotGame then.*?FFVote_Start\(3\)',
                          '799X starts a bot-hosted game in Pub mode with the pooling vote')
+
+
+class UpkeepLabelTest(unittest.TestCase):
+    """The runner stamps the top-right upkeep version into war3map.wts and verify-map enforces it."""
+
+    def test_upkeep_label_stamps_and_verifies_on_real_maps(self):
+        commit = releases.short_git_hash(REPO)
+        cases = (
+            ('799x', '7.10.0', '|cff00ff00Footmen Frenzy 7.9.9W'),
+            ('solo', '1.8-2', '|cff00ff00Solo Foots 1.7'),
+        )
+        for name, release_version, stale_label in cases:
+            proj = projects()[name]
+            with self.subTest(map=name), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp)
+                addons = out / 'no-addons'
+                addons.mkdir()
+                for tag, version in (('dev', commit), ('rel', release_version)):
+                    expected = proj.release.upkeep(version)
+                    map_name = f'{name}-{tag}.w3x'
+                    res = dotnet('tools/runner', env={
+                        'FF_JASS_ADDONS': str(addons),
+                        'FF_BASEMAP': str(proj.base),
+                        'FF_OUTPUT': str(out),
+                        'FF_OUTPUT_MAP': map_name,
+                        'FF_UPKEEP_LABEL': expected,
+                    })
+                    self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+                    built = out / map_name
+                    ok = runner('verify-map', str(built), '--upkeep-label', expected)
+                    for key in ('UPKEEP_NONE', 'UPKEEP_LOW', 'UPKEEP_HIGH'):
+                        self.assertIn(f"VERIFY: PASS upkeep {key} '{expected}' == '{expected}'", ok.stdout)
+                    bad = runner('verify-map', str(built), '--upkeep-label', stale_label)
+                    self.assertNotEqual(bad.returncode, 0, f'{name} ({tag}) still matched stale label {stale_label}')
+                    for key in ('UPKEEP_NONE', 'UPKEEP_LOW', 'UPKEEP_HIGH'):
+                        self.assertIn(f"VERIFY: FAIL upkeep {key} '{expected}' == '{stale_label}'", bad.stdout)
 
 
 if __name__ == '__main__':

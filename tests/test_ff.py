@@ -260,6 +260,42 @@ class ReleaseTest(unittest.TestCase):
         self.assertIn('FF_Stats_Init', build.entry_points(solo))
         self.assertEqual(build.addon_imports(solo), ['war3mapImported\\FFZoom.fdf', 'war3mapImported\\FFZoom.toc'])
 
+    def test_upkeep_label_formats_version_and_commit_hash(self):
+        found = projects()
+        self.assertEqual(found['799x'].release.upkeep('7.10.0'), '|cff00ff00Footmen Frenzy 7.10.0')
+        self.assertEqual(found['799x'].release.upkeep('4b59fec'), '|cff00ff00Footmen Frenzy 4b59fec')
+        self.assertEqual(found['solo'].release.upkeep('1.8-2'), '|cff00ff00Solo Foots 1.8-2')
+        self.assertEqual(found['solo'].release.upkeep('4b59fec'), '|cff00ff00Solo Foots 4b59fec')
+
+    def test_build_stamps_upkeep_label_from_version_or_commit_hash(self):
+        proj = projects()['799x']
+        for label, branding, expected in (
+            ('unreleased defaults to commit hash', None, '|cff00ff00Footmen Frenzy abc1234'),
+            ('release uses explicit version', build.Branding(upkeep_label=proj.release.upkeep('7.10.0')),
+             '|cff00ff00Footmen Frenzy 7.10.0'),
+        ):
+            with self.subTest(case=label), tempfile.TemporaryDirectory() as tmp:
+                calls = []
+
+                def fake_runner(tool, args=(), env=None):
+                    calls.append((list(args), dict(env or {})))
+                    return 0
+
+                with unittest.mock.patch.object(build, 'stage_sources', return_value=Path(tmp)), \
+                     unittest.mock.patch.object(build, 'pack'), \
+                     unittest.mock.patch.object(build, 'stage_map_addons', return_value=Path(tmp)), \
+                     unittest.mock.patch.object(build, 'check_reachable'), \
+                     unittest.mock.patch.object(build, 'check_script'), \
+                     unittest.mock.patch.object(releases, 'short_git_hash', return_value='abc1234'), \
+                     unittest.mock.patch.object(toolchain, 'run_dotnet_tool', side_effect=fake_runner):
+                    build.build(proj, 'test.w3x', out=Path(tmp), branding=branding)
+
+                self.assertEqual(len(calls), 2)
+                self.assertEqual(calls[0][1].get('FF_UPKEEP_LABEL'), expected)
+                verify_args = calls[1][0]
+                self.assertIn('--upkeep-label', verify_args)
+                self.assertEqual(verify_args[verify_args.index('--upkeep-label') + 1], expected)
+
 
 class CommitLintTest(unittest.TestCase):
     """Addresses, home-folder paths and listed words are flagged before they are committed; generic test values are not."""

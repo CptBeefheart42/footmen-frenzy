@@ -21,6 +21,7 @@ class Release:
         file: The map's file name, e.g. `Reforged_Footmen_Frenzy_v{version}.w3x`.
         title: The map name in the lobby and the map list; empty = the file name without `.w3x`.
         loading_title: The loading-screen title; empty = the map's own.
+        upkeep_label: The top-right HUD upkeep label (war3mapSkin.txt UPKEEP_*), with {version} filled in; empty = left as-is.
         author: The author the map must name (checked, never rewritten); empty = not checked.
         contributors: Who else worked on the map, for the release notes and the credits line; empty = nobody named.
         credits: A line appended to the map's in-game Credits quest, with {author} and {contributors} filled in;
@@ -31,6 +32,7 @@ class Release:
     file: str = '{map}-{version}.w3x'
     title: str = ''
     loading_title: str = ''
+    upkeep_label: str = ''
     author: str = ''
     contributors: str = ''
     credits: str = ''
@@ -47,6 +49,10 @@ class Release:
     def credits_line(self) -> str:
         """The line for the Credits quest, with the names filled in."""
         return self.credits.format(author=self.author, contributors=self.contributors)
+
+    def upkeep(self, version: str) -> str:
+        """The top-right HUD upkeep label for one version, or empty when the project sets none."""
+        return self.upkeep_label.format(version=version) if self.upkeep_label else ''
 
 
 @dataclass(frozen=True)

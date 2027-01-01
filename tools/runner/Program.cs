@@ -721,7 +721,17 @@ static int BuildJassAddons(string baseMapPath, string addonsDir, string outputFo
         }
         if (branding.Requested)
         {
-            wtsBytes = ApplyBranding(wtsBytes, mapInfo, injected, branding);
+            string skinText = null;
+            if (!string.IsNullOrEmpty(branding.UpkeepLabel) && archive.TryOpenFile("war3mapSkin.txt", out var skinStream))
+            {
+                using (skinStream)
+                using (var ms = new MemoryStream())
+                {
+                    skinStream.CopyTo(ms);
+                    skinText = Wts.Decode(ms.ToArray()).text;
+                }
+            }
+            wtsBytes = ApplyBranding(wtsBytes, mapInfo, injected, skinText, branding);
             if (wtsBytes == null)
                 return 1;
             branded = true;
@@ -1557,7 +1567,11 @@ static void OverlayOriginalFiles(string builtMapPath, string baseMapFolder, MpqA
     if (branding.Requested && overlays.TryGetValue("war3map.wts", out var wtsToBrand))
     {
         var script = File.Exists(scriptPath) ? File.ReadAllText(scriptPath) : "";
-        overlays["war3map.wts"] = ApplyBranding(wtsToBrand, info, script, branding)
+        var skinPath = Path.Combine(baseMapFolder, "war3mapSkin.txt");
+        string skinText = overlays.TryGetValue("war3mapSkin.txt", out var skinOverlay)
+            ? Wts.Decode(skinOverlay).text
+            : File.Exists(skinPath) ? Wts.Decode(File.ReadAllBytes(skinPath)).text : null;
+        overlays["war3map.wts"] = ApplyBranding(wtsToBrand, info, script, skinText, branding)
             ?? throw new InvalidDataException("branding failed (see BRAND: above)");
     }
 
@@ -1620,10 +1634,11 @@ static byte[] StampMapVersion(byte[] bytes, string newVersion, string pattern)
 }
 
 // Stamps the release branding into war3map.wts: the lobby map name and loading-screen title (the STRING
-// blocks the w3i references) and a credits line appended to the in-game Credits quest (the quest whose
-// title string reads "Credits", found in the map script). Nothing else in the file is touched. Returns
-// null (after printing why) when a requested part can't be applied.
-static byte[] ApplyBranding(byte[] wtsBytes, MapInfo info, string script, Branding b)
+// blocks the w3i references), a credits line appended to the in-game Credits quest (the quest whose
+// title string reads "Credits", found in the map script), and the top-right upkeep label (the STRING
+// blocks war3mapSkin.txt references for UPKEEP_NONE/LOW/HIGH). Nothing else in the file is touched.
+// Returns null (after printing why) when a requested part can't be applied.
+static byte[] ApplyBranding(byte[] wtsBytes, MapInfo info, string script, string skinText, Branding b)
 {
     var (text, bom) = Wts.Decode(wtsBytes);
     try
@@ -1660,6 +1675,23 @@ static byte[] ApplyBranding(byte[] wtsBytes, MapInfo info, string script, Brandi
                 Console.WriteLine($"BRAND: Credits quest (STRING {descId}) += {b.CreditsLine}");
             }
         }
+        if (!string.IsNullOrEmpty(b.UpkeepLabel))
+        {
+            if (skinText == null) throw new InvalidDataException("war3mapSkin.txt is missing from the map");
+            var refs = Wts.UpkeepRefs(skinText);
+            var updated = new HashSet<int>();
+            foreach (var key in Wts.UpkeepKeys)
+            {
+                if (!refs.TryGetValue(key, out var rawRef))
+                    throw new InvalidDataException($"war3mapSkin.txt [FrameDef] lacks {key}");
+                int id = Wts.TrigStrId(rawRef);
+                if (id < 0)
+                    throw new InvalidDataException($"war3mapSkin.txt {key} is a literal ('{rawRef}'), not a TRIGSTR reference");
+                if (updated.Add(id))
+                    text = Wts.SetString(text, id, b.UpkeepLabel);
+                Console.WriteLine($"BRAND: upkeep {key} (STRING {id}) -> {b.UpkeepLabel}");
+            }
+        }
     }
     catch (InvalidDataException e)
     {
@@ -1689,7 +1721,7 @@ static int VerifyMap(string[] a)
 {
     if (a.Length == 0 || a[0].StartsWith("--", StringComparison.Ordinal))
     {
-        Console.WriteLine("usage: verify-map <map.w3x> [--name S] [--author S] [--loading-title S] [--credits S] [--funcs a,b] [--stubs a,b] [--imports a,b] [--overrides csv[;csv]] [--anchors txt]");
+        Console.WriteLine("usage: verify-map <map.w3x> [--name S] [--author S] [--loading-title S] [--credits S] [--upkeep-label S] [--funcs a,b] [--stubs a,b] [--imports a,b] [--overrides csv[;csv]] [--anchors txt]");
         return 2;
     }
     var opt = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -1756,6 +1788,21 @@ static int VerifyMap(string[] a)
         var quests = Wts.CreditsQuests(script, strings);
         bool has = quests.Count == 1 && strings.TryGetValue(quests[0], out var desc) && desc.Contains(credits, StringComparison.Ordinal);
         Check(has, $"Credits quest contains '{credits}'");
+    }
+    if (opt.TryGetValue("--upkeep-label", out var upkeepLabel))
+    {
+        var skinBytes = Read("war3mapSkin.txt");
+        if (skinBytes == null)
+            Check(false, "war3mapSkin.txt exists for --upkeep-label");
+        else
+        {
+            var refs = Wts.UpkeepRefs(Wts.Decode(skinBytes).text);
+            foreach (var key in Wts.UpkeepKeys)
+            {
+                string actual = refs.TryGetValue(key, out var rawRef) ? Resolve(rawRef) : "<missing>";
+                Check(actual == upkeepLabel, $"upkeep {key} '{actual}' == '{upkeepLabel}'");
+            }
+        }
     }
     if (opt.TryGetValue("--funcs", out var funcs) && jassBytes == null)
         Console.WriteLine("VERIFY: SKIP addon hooks — Lua flavor (its bot features are C#, not the JASS addons)");
@@ -2194,15 +2241,17 @@ static class MpqTables
 // One FF_JASS_ANCHORS hook (see ApplyJassAnchors).
 sealed record AnchorHook(string Function, string Anchor, List<string> Inserts, string After = null, string Replace = null);
 
-// Release branding stamped into war3map.wts (Makefile MAIN_MAP_NAME / SOLO_MAP_NAME / CREDITS_LINE).
-sealed record Branding(string MapName, string LoadingTitle, string CreditsLine)
+// Release branding stamped into war3map.wts (Makefile MAIN_MAP_NAME / SOLO_MAP_NAME / CREDITS_LINE / UPKEEP_LABEL).
+sealed record Branding(string MapName, string LoadingTitle, string CreditsLine, string UpkeepLabel)
 {
-    public bool Requested => !string.IsNullOrEmpty(MapName) || !string.IsNullOrEmpty(LoadingTitle) || !string.IsNullOrEmpty(CreditsLine);
+    public bool Requested => !string.IsNullOrEmpty(MapName) || !string.IsNullOrEmpty(LoadingTitle)
+        || !string.IsNullOrEmpty(CreditsLine) || !string.IsNullOrEmpty(UpkeepLabel);
 
     public static Branding FromEnvironment() => new(
         Environment.GetEnvironmentVariable("FF_MAP_NAME"),
         Environment.GetEnvironmentVariable("FF_LOADING_TITLE"),
-        Environment.GetEnvironmentVariable("FF_CREDITS_LINE"));
+        Environment.GetEnvironmentVariable("FF_CREDITS_LINE"),
+        Environment.GetEnvironmentVariable("FF_UPKEEP_LABEL"));
 }
 
 // ---- war3map.wts string table (TRIGSTR_n -> "STRING n { ... }") ------------------------------------
@@ -2211,6 +2260,31 @@ static class Wts
     static readonly Regex Block = new(@"^STRING (\d+)[ \t]*\r?\n(?:[ \t]*//[^\r\n]*\r?\n)*\{\r?\n(.*?)\r?\n\}[ \t]*(?=\r?\n|\z)",
         RegexOptions.Multiline | RegexOptions.Singleline | RegexOptions.CultureInvariant);
     static readonly Regex Quest = new(@"CreateQuestBJ\s*\([^,()]*,\s*""TRIGSTR_0*(\d+)""\s*,\s*""TRIGSTR_0*(\d+)""", RegexOptions.CultureInvariant);
+
+    public static readonly string[] UpkeepKeys = { "UPKEEP_NONE", "UPKEEP_LOW", "UPKEEP_HIGH" };
+
+    public static Dictionary<string, string> UpkeepRefs(string skinText)
+    {
+        var refs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        bool inFrameDef = false;
+        foreach (var raw in skinText.Split('\n'))
+        {
+            var line = raw.Trim();
+            if (line.Length == 0 || line.StartsWith("//", StringComparison.Ordinal)) continue;
+            if (line.StartsWith("[", StringComparison.Ordinal) && line.EndsWith("]", StringComparison.Ordinal))
+            {
+                inFrameDef = line.Equals("[FrameDef]", StringComparison.OrdinalIgnoreCase);
+                continue;
+            }
+            if (!inFrameDef) continue;
+            int eq = line.IndexOf('=');
+            if (eq <= 0) continue;
+            var key = line[..eq].Trim();
+            if (UpkeepKeys.Contains(key, StringComparer.OrdinalIgnoreCase))
+                refs[key.ToUpperInvariant()] = line[(eq + 1)..].Trim();
+        }
+        return refs;
+    }
 
     public static (string text, bool bom) Decode(byte[] bytes)
     {

@@ -24,6 +24,7 @@ from pathlib import Path
 import blobs
 import json
 import lookup
+import releases
 import toolchain
 from repo import BUILD, ROOT, Project
 
@@ -68,10 +69,12 @@ class Branding:
         loading_title: The loading-screen title; empty = the map's own.
         credits: A line appended to the in-game Credits quest; empty = none.
         author: The author the map must name (checked only); empty = not checked.
+        upkeep_label: The top-right HUD upkeep label; empty = stamped with the short git commit hash.
     """
     loading_title: str = ''
     credits: str = ''
     author: str = ''
+    upkeep_label: str = ''
 
 
 def build(project: Project, name: str, out: Path | None = None, settings: dict | None = None,
@@ -129,10 +132,13 @@ def build(project: Project, name: str, out: Path | None = None, settings: dict |
         'FF_BASEMAP': str(packed), 'FF_OUTPUT': str(out), 'FF_OUTPUT_MAP': name,
         'FF_OBJECT_OVERRIDES': overrides, 'FF_MAP_NAME': title}
     branding = branding or Branding()
+    upkeep_label = branding.upkeep_label or project.release.upkeep(releases.short_git_hash(ROOT))
     if branding.loading_title:
         environment['FF_LOADING_TITLE'] = branding.loading_title
     if branding.credits:
         environment['FF_CREDITS_LINE'] = branding.credits
+    if upkeep_label:
+        environment['FF_UPKEEP_LABEL'] = upkeep_label
     if test and test.slots:
         environment['FF_SLOT_CONTROLLERS'] = test.slots
     step('add the league addons and the 3.0 fixes', toolchain.run_dotnet_tool('tools/runner', [], environment))
@@ -143,7 +149,8 @@ def build(project: Project, name: str, out: Path | None = None, settings: dict |
     verify = ['verify-map', str(finished), '--name', title, '--overrides', str(OVERRIDES),
               '--funcs', ','.join(entry_points(project))]
     for option, value in (('--author', branding.author), ('--loading-title', branding.loading_title),
-                          ('--credits', branding.credits), ('--imports', ','.join(addon_imports(project)))):
+                          ('--credits', branding.credits), ('--upkeep-label', upkeep_label),
+                          ('--imports', ','.join(addon_imports(project)))):
         if value:
             verify += [option, value]
     if anchors.is_file():
