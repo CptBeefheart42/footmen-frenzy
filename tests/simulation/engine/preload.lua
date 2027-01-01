@@ -3,6 +3,8 @@
 -- A map writes a file by collecting strings (Preload) and saving them (PreloadGenEnd). The real
 -- client keeps at most 259 characters of each string and silently drops the rest; a longer string
 -- is a script error here, stored cut like the game does.
+--
+-- The client ignores a file whose name has no ending (`.txt`, `.pld`) and says nothing: it writes none and reads none.
 local W = ...
 
 local PRELOAD_MAX = 259
@@ -20,7 +22,7 @@ function Preload(s)
     if buffer then buffer[#buffer + 1] = s end
 end
 function PreloadGenEnd(name)
-    W.files[name] = buffer or {}
+    if name:match("%.%w+$") then W.files[name] = buffer or {} end
     buffer = nil
 end
 function Preloader(name) end

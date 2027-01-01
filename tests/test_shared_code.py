@@ -84,10 +84,10 @@ class ExtractTest(unittest.TestCase):
 class ModulesTest(unittest.TestCase):
     """Agents can see which maps a shared change reaches."""
 
-    def test_ff_config_is_used_by_every_map(self):
+    def test_users_of_ff_config(self):
         users = shared_code.modules()
         self.assertEqual(users['ff-config/functions.j'], list(PROJECTS))
-        self.assertEqual(users['ff-config/globals.j'], list(PROJECTS))
+        self.assertEqual(users['ff-config/globals.j'], ['solo'])
 
 
 class DuplicatesTest(unittest.TestCase):

@@ -2875,7 +2875,8 @@ integer f__arg_this
     constant real Tavern_PLAYER_FRONT = 320.
     integer T66_ViewCount = 0
     fogmodifier array T66_Views
-//! shared ff-config/globals.j
+// the zoom and the hero keys on the player's computer; Warcraft III ignores a file name without an ending
+constant string FF_ConfigFile = "ff-config.txt"
     framehandle zoom__slider = null
     framehandle zoom__sliderLabel = null
     framehandle zoom__lockButton = null
