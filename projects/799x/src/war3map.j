@@ -2877,6 +2877,8 @@ integer f__arg_this
     fogmodifier array T66_Views
 // the zoom and the hero keys on the player's computer; Warcraft III ignores a file name without an ending
 constant string FF_ConfigFile = "ff-config.txt"
+    // the zoom the player at this computer chose, 0 for none yet
+    integer zoom__chosen = 0
     framehandle zoom__slider = null
     framehandle zoom__sliderLabel = null
     framehandle zoom__lockButton = null
@@ -3585,6 +3587,7 @@ function zoom__handleLockButton takes nothing returns nothing
 endfunction
 
 function zoom__Save takes integer cameraDistance returns nothing
+    set zoom__chosen=cameraDistance
     call FF_ConfigSave(false,I2S(cameraDistance))
 endfunction
 
@@ -3654,13 +3657,15 @@ function zoom__CreateSlider takes nothing returns nothing
     set lockTrigger=null
 endfunction
 
-function zoom__RestoreFromFile takes nothing returns nothing
-    local string input=FF_ConfigRead(false)
-    local integer cameraDistance= S2I(SubString(input, 0, 4))
-    // No saved file yet (S2I of an empty read is 0) means "leave the default camera alone".
-    // Passing 0 through clamped a first-time player all the way in to zoom__gMinDistance.
-    if ( cameraDistance > 0 ) then
-        call zoom__Zoom(cameraDistance , false)
+// Gives the camera the zoom the player chose: in this game, or in an earlier one (the file is read once; the game
+// answers a second reading with the same text, whatever has been saved since).
+function zoom__Restore takes nothing returns nothing
+    if ( zoom__chosen == 0 ) then
+        set zoom__chosen=S2I(SubString(FF_ConfigRead(false), 0, 4))
+    endif
+    // no saved zoom (0) leaves the camera alone
+    if ( zoom__chosen > 0 ) then
+        set zoom__chosen=zoom__Zoom(zoom__chosen , false)
     endif
 endfunction
 
@@ -3696,7 +3701,7 @@ endfunction
 
 function zoom_RestoreFromCacheForPlayer takes player p returns nothing
     if ( GetLocalPlayer() == p ) then
-        call zoom__RestoreFromFile()
+        call zoom__Restore()
     endif
 endfunction
 
@@ -3706,7 +3711,7 @@ function zoom_RestoreForAllPlayersFromCache takes nothing returns nothing
     exitwhen i >= 24
         if ( GetPlayerSlotState(Player(i)) == PLAYER_SLOT_STATE_PLAYING ) then
             if ( GetLocalPlayer() == Player(i) ) then
-                call zoom__RestoreFromFile()
+                call zoom__Restore()
             endif
         endif
         set i=i + 1
@@ -19036,6 +19041,7 @@ endfunction
 
 function Trig_Start_game_Func034A takes nothing returns nothing
     call ResetToGameCameraForPlayer(GetEnumPlayer(), 0)
+    call zoom_RestoreFromCacheForPlayer(GetEnumPlayer())
 endfunction
 
 function Trig_Start_game_Func035Func001A takes nothing returns nothing

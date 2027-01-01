@@ -49,6 +49,8 @@ function GetCameraField(which)
     if which == CAMERA_FIELD_TARGET_DISTANCE then return 1650.0 end
     return 0.0
 end
+-- the game's own camera: every field back at its default
+function ResetToGameCamera() W.cameraFields = {} end
 
 -- On-screen text, kept per receiving player in order (T.texts). Blizzard.j's force variants call these only for the
 -- local player, as the game shows them only there.
