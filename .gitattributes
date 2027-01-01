@@ -12,3 +12,5 @@ projects/**/addons/** -text
 projects/**/objects/** text eol=lf
 shared/** -text
 projects/*/base.w3x binary
+# the players' files as the game writes them, byte for byte
+tests/data/player-files/** -text

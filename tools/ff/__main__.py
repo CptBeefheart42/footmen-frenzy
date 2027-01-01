@@ -46,10 +46,12 @@ import changelog  # noqa: E402
 import docs  # noqa: E402
 import e2e  # noqa: E402
 import hotkeys  # noqa: E402
+import item_targets  # noqa: E402
 import commit_lint  # noqa: E402
 import objecttypes  # noqa: E402
 import pr  # noqa: E402
 import releases  # noqa: E402
+import skill_keys  # noqa: E402
 import toolchain  # noqa: E402
 from build import Branding, BuildError, build, variant_script  # noqa: E402
 from install import install, maps_folder  # noqa: E402
@@ -109,10 +111,12 @@ def link_skills() -> str:
 
 
 # Map variants the simulation plays too: a map built with some settings changed. Their scenarios are named
-# <variant>_*.lua (tests/simulation/run.py).
+# <variant>_*.lua; 799x-hotkeys also plays every 799x_settings_*.lua (tests/simulation/run.py).
 SIM_VARIANTS = {'799x-pertav': ('799x', {'taverns': {'per_player': True}}),
                 '799x-nopool': ('799x', {'pooling': {'pub_open_s': -1}}),
-                '799x-guardian': ('799x', {'heroes': {'guardian': True}})}
+                '799x-guardian': ('799x', {'heroes': {'guardian': True}}),
+                '799x-nomenu': ('799x', {'menu': {'settings': False}}),
+                '799x-hotkeys': ('799x', {'menu': {'pages': {'hotkeys': True}}})}
 
 
 def _build_projects_parallel(items: list[tuple[str, object, str]]) -> dict[str, Exception | None]:
@@ -226,7 +230,8 @@ def check() -> int:
 
 def check_wiki() -> bool:
     """Exports the wiki bundles of the maps `ff check` built (into build/wiki-check/); skipped without the stock
-    pack or Pillow. Returns False when an export fails."""
+    pack or Pillow. The export also knows every hero's skill keys and the items that need a target, so the map's two
+    lists of them are compared with it. Returns False when an export fails or a list is wrong."""
     if not wiki.has_pillow():
         print('skipped: needs Pillow')
         return True
@@ -235,12 +240,19 @@ def check_wiki() -> bool:
         if pack is None:
             print('skipped: needs the stock pack (release store, maintainers)')
             return True
+        wrong = []
         for name, proj in projects().items():
             wiki.export(proj, BUILD / name / f'{name}-check.w3x', pack, BUILD / 'wiki-check')
+            others = skill_keys.listed(proj.addons)
+            if others:
+                catalog = json.loads((BUILD / 'wiki-check' / f'{name}.json').read_text(encoding='utf-8'))
+                wrong += skill_keys.mismatches(skill_keys.heroes(catalog), others)
+                wrong += item_targets.mismatches(item_targets.aimed(catalog), item_targets.listed(proj.addons))
     except (ValueError, RuntimeError, OSError) as error:
         print(error)
         return False
-    return True
+    print('\n'.join(wrong) if wrong else "hero skill keys and items with a target: as in the map's data")
+    return not wrong
 
 
 DOCKER_IMAGE = 'footmen-frenzy-check'

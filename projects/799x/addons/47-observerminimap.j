@@ -17,7 +17,7 @@ function FF_OM_ShowPicture takes nothing returns nothing
     endif
 endfunction
 
-// Called from FF_MapInit (50-debug.j): the picture comes with the observers' camera limits (30-observercamera.j).
+// Called from FF_MapInit (90-start.j): the picture comes with the observers' camera limits (30-observercamera.j).
 function FF_OM_Init takes nothing returns nothing
     call TimerStart(CreateTimer(), 1.5, false, function FF_OM_ShowPicture)
 endfunction

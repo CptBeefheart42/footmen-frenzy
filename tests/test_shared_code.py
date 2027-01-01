@@ -86,7 +86,7 @@ class ModulesTest(unittest.TestCase):
 
     def test_users_of_ff_config(self):
         users = shared_code.modules()
-        self.assertEqual(users['ff-config/functions.j'], list(PROJECTS))
+        self.assertEqual(users['ff-config/functions.j'], ['solo'])
         self.assertEqual(users['ff-config/globals.j'], ['solo'])
 
 
@@ -99,7 +99,7 @@ class DuplicatesTest(unittest.TestCase):
 
     def test_shared_code_is_not_counted_as_a_copy(self):
         for project in PROJECTS:
-            self.assertNotIn(b'FF_ConfigRead', functions_of(script_path(project).read_bytes()))
+            self.assertNotIn(b'FF_HeroRosterCount', functions_of(script_path(project).read_bytes()))
 
 
 if __name__ == '__main__':

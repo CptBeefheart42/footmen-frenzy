@@ -2,6 +2,7 @@
 AllianceLumber=war3mapImported\hk_pool.tga
 AllianceLumberDisabled=war3mapImported\hk_pool.tga
 LumberIcon=war3mapImported\hk_test.tga
+SupplyIcon=UI\Widgets\EscMenu\Human\blank-background.blp
 MinimapHeroTexture=UI\Minimap\MinimapIconCreepLoc2.blp
 ToolTipLumberIcon=ReplaceableTextures\WorldEditUI\Editor-Force.blp
 

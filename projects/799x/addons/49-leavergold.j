@@ -264,7 +264,7 @@ function FF_LG_OnSpell takes nothing returns nothing
     endif
 endfunction
 
-// Called from FF_MapInit (50-debug.j).
+// Called from FF_MapInit (90-start.j).
 function FF_LG_Init takes nothing returns nothing
     local trigger spells = CreateTrigger()
     // the "#" keeps chat from matching these counters; the result file shows them without it

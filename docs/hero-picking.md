@@ -16,7 +16,7 @@ wherever the game set it down, and asks the core. Then either the core has given
 core's reason. Nothing waits for the sold hero to walk into a region, and nothing depends on the order in which the
 game reports the sale and the unit's arrival.
 
-A third, small part (`PickRecord_*`) writes every team's pool and picks into the Quests (F9) and answers `-draft`.
+A third, small part (`PickRecord_*`) answers `-draft` with every team's pool and picks.
 
 ## The picking rules
 

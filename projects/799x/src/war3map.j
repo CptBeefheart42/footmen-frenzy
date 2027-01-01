@@ -2862,7 +2862,6 @@ integer f__arg_this
     boolean Tavern_Started = false
     boolean array Tavern_TeamWaiting
     timer Tavern_SaleTimer = CreateTimer()
-    quest array PickRecord_Quest
     constant integer Tavern_HERO_TAVERN = 'nTDP'
     constant integer Tavern_CARRY_TAVERN = 'nTDC'
     constant integer Tavern_ALL_PICK_TAVERN = 'n01A'
@@ -2877,9 +2876,15 @@ integer f__arg_this
     fogmodifier array T66_Views
 // the zoom and the hero keys on the player's computer; Warcraft III ignores a file name without an ending
 constant string FF_ConfigFile = "ff-config.txt"
-    // the zoom the player at this computer chose, 0 for none yet
-    integer zoom__chosen = 0
+// what each half of the file last held, for a save while the file can't be read
+string FF_ConfigZoomSeen = ""
+string FF_ConfigKeysSeen = ""
     framehandle zoom__slider = null
+    // the zoom the player chose, 0 for none yet; quarter seconds until it is saved, 0 when nothing waits
+    integer zoom__chosen = 0
+    integer zoom__wait = 0
+    // runs on the player's computer once their zoom has settled
+    trigger zoom_settled = null
     framehandle zoom__sliderLabel = null
     framehandle zoom__lockButton = null
     framehandle zoom__lockLabel = null
@@ -2907,6 +2912,13 @@ constant string FF_ConfigFile = "ff-config.txt"
     integer array FFVotePoolChoice
     integer array FFVoteHeroChoice
     integer array FFVoteColoChoice
+    // answers the player saved (0: ask every time), counted like FFVotePoolChoice and FFVoteHeroChoice
+    integer array FFVotePoolSaved
+    integer array FFVoteHeroSaved
+    // the keys as the map's texts name them, empty for none: each player's for sending gold (null: F3), and the one that
+    // clears the messages at this computer
+    string array FFKeyPool
+    string FFKeyClear = "F2"
     button udg_dlg_btn_colossal_off = null
     dialog FFStartDialog = null
     button FFStartSD = null
@@ -3520,7 +3532,55 @@ function FileIO_Read takes string filename returns string
         return s__File_readEx(s__File_open(filename) , true)
     endfunction
 
-//! shared ff-config/functions.j
+// ff-config.txt: <zoom>|<hero keys>. Maps before 7.10.0 had a file for each half; those are read while there is no
+// ff-config.txt.
+
+// One half of the file: the hero keys or the zoom; empty when there is none.
+function FF_ConfigRead takes boolean keys returns string
+    local string data = FileIO_Read(FF_ConfigFile)
+    local integer i = 0
+    loop
+        exitwhen i >= StringLength(data) or SubString(data,i,i+1) == "|"
+        set i = i + 1
+    endloop
+    if i < StringLength(data) then
+        if keys then
+            set data = SubString(data,i+1,StringLength(data))
+        else
+            set data = SubString(data,0,i)
+        endif
+    elseif keys then
+        set data = FileIO_Read("FF799X_Hotkeys.pld")
+    else
+        set data = FileIO_Read("FFR_Zoom.txt")
+    endif
+    if data == null or data == "" then
+        return ""
+    endif
+    if keys then
+        set FF_ConfigKeysSeen = data
+    else
+        set FF_ConfigZoomSeen = data
+    endif
+    return data
+endfunction
+
+// Saves one half and keeps the other as this game has it. The file is only read for a half the game does not have yet:
+// the client answers every later reading with the text of the first one, whatever has been saved since.
+function FF_ConfigSave takes boolean keys, string value returns nothing
+    if keys then
+        set FF_ConfigKeysSeen = value
+        if FF_ConfigZoomSeen == "" then
+            call FF_ConfigRead(false)
+        endif
+    else
+        set FF_ConfigZoomSeen = value
+        if FF_ConfigKeysSeen == "" then
+            call FF_ConfigRead(true)
+        endif
+    endif
+    call FileIO_Write(FF_ConfigFile, FF_ConfigZoomSeen+"|"+FF_ConfigKeysSeen)
+endfunction
 
 function zoom__ApplyFog takes integer cameraDistance returns nothing
     call SetCameraField(CAMERA_FIELD_FARZ, 10000.00, 0.00)
@@ -3586,20 +3646,44 @@ function zoom__handleLockButton takes nothing returns nothing
     set p=null
 endfunction
 
-function zoom__Save takes integer cameraDistance returns nothing
-    set zoom__chosen=cameraDistance
-    call FF_ConfigSave(false,I2S(cameraDistance))
+// Uses the zoom the player at this computer chose: 1400 to 4500. zoom__Tick saves it once they leave it alone.
+function zoom__Choose takes integer cameraDistance,boolean withMessaging returns nothing
+    set zoom__chosen=zoom__Zoom(cameraDistance , withMessaging)
+    call zoom__UpdateSliderLabel(zoom__chosen)
+    set zoom__wait=4
+endfunction
+
+// The zoom the player at this computer chose, or what their camera has.
+function zoom_Get takes nothing returns integer
+    if ( zoom__chosen > 0 ) then
+        return zoom__chosen
+    endif
+    return R2I(GetCameraField(CAMERA_FIELD_TARGET_DISTANCE) + 0.5)
+endfunction
+
+// A zoom chosen with a slider; local to this computer. A slider also reports the value the map itself gives it: the zoom
+// there is already, which is no choice.
+function zoom_Set takes integer cameraDistance returns nothing
+    if ( cameraDistance != zoom_Get() ) then
+        call zoom__Choose(cameraDistance , false)
+    endif
+endfunction
+
+function zoom__Tick takes nothing returns nothing
+    if ( zoom__wait > 0 ) then
+        set zoom__wait=zoom__wait - 1
+        if ( zoom__wait == 0 ) then
+            call BlzFrameSetValue(zoom__slider, I2R(zoom__chosen))
+            call FF_ConfigSave(false,I2S(zoom__chosen))
+            call TriggerExecute(zoom_settled)
+        endif
+    endif
 endfunction
 
 function zoom__handleSegment takes nothing returns nothing
     local player p= GetTriggerPlayer()
-    local integer playerId= GetPlayerId(p)
-    local integer cameraDistance
-    if ( GetLocalPlayer() == p and not zoom__sliderLocked[playerId] ) then
-        set cameraDistance=R2I(BlzGetTriggerFrameValue())
-        set cameraDistance=zoom__Zoom(cameraDistance , false)
-        call zoom__UpdateSliderLabel(cameraDistance)
-        call zoom__Save(cameraDistance)
+    if ( GetLocalPlayer() == p and not zoom__sliderLocked[GetPlayerId(p)] ) then
+        call zoom_Set(R2I(BlzGetTriggerFrameValue() + 0.5))
     endif
     set p=null
 endfunction
@@ -3649,8 +3733,8 @@ function zoom__CreateSlider takes nothing returns nothing
     endif
     call BlzTriggerRegisterFrameEvent(lockTrigger, zoom__lockButton, FRAMEEVENT_CONTROL_CLICK)
     call TriggerAddAction(lockTrigger, function zoom__handleLockButton)
-    call BlzFrameSetValue(zoom__slider, GetCameraField(CAMERA_FIELD_TARGET_DISTANCE))
-    call zoom__UpdateSliderLabel(R2I(GetCameraField(CAMERA_FIELD_TARGET_DISTANCE)))
+    call BlzFrameSetValue(zoom__slider, I2R(zoom_Get()))
+    call zoom__UpdateSliderLabel(zoom_Get())
     set minimap=null
     set gameUI=null
     set sliderTrigger=null
@@ -3685,10 +3769,7 @@ function zoom__handleChatCommand takes nothing returns nothing
         if ( cameraDistance == 0 ) then
             call DisplayTextToPlayer(GetLocalPlayer(), 0, 0, "Invalid zoom command usage. Example: \"-z 2500\" or \"-zoom 2500\"")
         else
-            set cameraDistance=zoom__Zoom(cameraDistance , true)
-            call BlzFrameSetValue(zoom__slider, I2R(cameraDistance))
-            call zoom__UpdateSliderLabel(cameraDistance)
-            call zoom__Save(cameraDistance)
+            call zoom__Choose(cameraDistance , true)
         endif
     endif
 endfunction
@@ -3735,6 +3816,8 @@ function zoom_Init takes nothing returns nothing
     call zoom__ApplyFog(R2I(GetCameraField(CAMERA_FIELD_TARGET_DISTANCE)))
     call zoom_RestoreForAllPlayersFromCache()
     call TimerStart(CreateTimer(), 0.50, false, function zoom__CreateSlider)
+    set zoom_settled=CreateTrigger()
+    call TimerStart(CreateTimer(), 0.25, true, function zoom__Tick)
 endfunction
 
 
@@ -11909,7 +11992,6 @@ function Uncle_ClearTextCommands takes nothing returns nothing
 
     loop
         exitwhen i > 24
-            call BlzTriggerRegisterPlayerKeyEvent(t, Player(i), OSKEY_F2, 0, false)
             call TriggerRegisterPlayerChatEvent(t, Player(i), "-clear", true)
             call TriggerRegisterPlayerChatEvent(t, Player(i), "-c", true)
         set i=i + 1
@@ -16090,15 +16172,18 @@ endfunction
 // CHECK #2 - OK
 //===========================================================================
 function Trig_Quests_MAP_INFO_Actions takes nothing returns nothing
-    // -------------- General Information:
-    // Community info:
-    call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED, "TRIGSTR_716", "TRIGSTR_806", "ReplaceableTextures\\CommandButtons\\BTNLaptop.blp")
-    call QuestSetEnabledBJ(true, GetLastCreatedQuestBJ())
-    // Commands:
-    call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED, "TRIGSTR_710", "TRIGSTR_711", "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp")
-    call QuestSetEnabledBJ(true, GetLastCreatedQuestBJ())
-    call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED, "TRIGSTR_1059", "TRIGSTR_1060", "ReplaceableTextures\\CommandButtons\\BTNAcorn.blp")
-    call QuestSetEnabledBJ(true, GetLastCreatedQuestBJ())
+    // the Settings window (F9) has the commands, the changes and the credits; without it they are in the quest log
+    if not FF_CFG_MENU_SETTINGS then
+        // -------------- General Information:
+        // Community info:
+        call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED, "TRIGSTR_716", "TRIGSTR_806", "ReplaceableTextures\\CommandButtons\\BTNLaptop.blp")
+        call QuestSetEnabledBJ(true, GetLastCreatedQuestBJ())
+        // Commands:
+        call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED, "TRIGSTR_710", "TRIGSTR_711", "ReplaceableTextures\\CommandButtons\\BTNSelectHeroOn.blp")
+        call QuestSetEnabledBJ(true, GetLastCreatedQuestBJ())
+        call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED, "TRIGSTR_1059", "TRIGSTR_1060", "ReplaceableTextures\\CommandButtons\\BTNAcorn.blp")
+        call QuestSetEnabledBJ(true, GetLastCreatedQuestBJ())
+    endif
     call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
@@ -16744,81 +16829,87 @@ function FFVote_Finish takes nothing returns nothing
     endif
 endfunction
 
+// Takes the player's answer to the question they are at: shows the next one, or ends the vote after the last answer.
+function FFVote_Answer takes integer pn, integer answer returns nothing
+    if FFVoteKind == 2 then
+        set FFVoteColoChoice[pn]=answer
+        set FFVoteStep[pn]=2
+    elseif FFVoteStep[pn] == 2 then
+        set FFVoteHeroChoice[pn]=answer
+        set FFVoteStep[pn]=3
+    else
+        set FFVotePoolChoice[pn]=answer
+        set FFVoteStep[pn]=2
+        if FFVoteKind == 1 then
+            call FFVote_ShowPubHero(pn)
+            return
+        endif
+    endif
+    call DialogDisplay(ConvertedPlayer(pn), FFVoteDlg[pn], false)
+    if FFVote_AllDone() then
+        call FFVote_Finish()
+    endif
+endfunction
+
+// Answers the questions the player has a saved answer for, and tells them.
+function FFVote_UseSaved takes integer pn returns nothing
+    if FFVoteKind == 1 or FFVoteKind == 3 then
+        if FFVoteStep[pn] == 1 and FFVotePoolSaved[pn] > 0 then
+            if FFVotePoolSaved[pn] == 2 then
+                call DisplayTextToPlayer(ConvertedPlayer(pn), 0, 0, "Your saved vote: |cffffcc00Allow Pooling|r")
+            else
+                call DisplayTextToPlayer(ConvertedPlayer(pn), 0, 0, "Your saved vote: |cffffcc00No Pool|r")
+            endif
+            call FFVote_Answer(pn, FFVotePoolSaved[pn])
+        endif
+    endif
+    if FFVoteKind == 1 and FFVoteStep[pn] == 2 and FFVoteHeroSaved[pn] > 0 then
+        if FFVoteHeroSaved[pn] == 1 then
+            call DisplayTextToPlayer(ConvertedPlayer(pn), 0, 0, "Your saved vote: |cffffcc00Single Draft|r")
+        elseif FFVoteHeroSaved[pn] == 2 then
+            call DisplayTextToPlayer(ConvertedPlayer(pn), 0, 0, "Your saved vote: |cffffcc00All Pick|r")
+        else
+            call DisplayTextToPlayer(ConvertedPlayer(pn), 0, 0, "Your saved vote: |cffffcc00All Random|r")
+        endif
+        call FFVote_Answer(pn, FFVoteHeroSaved[pn])
+    endif
+endfunction
+
+// The answer that belongs to a button of the question the player is at, 0 for any other button.
+function FFVote_ButtonAnswer takes integer pn, button b returns integer
+    if b == FFVoteBtnA[pn] then
+        if FFVoteKind == 2 then
+            return 10
+        elseif FFVoteStep[pn] == 1 and FF_CFG_POOLING_PUB_OPEN_S >= 0 then
+            return 2
+        endif
+        return 1
+    elseif b == FFVoteBtnB[pn] then
+        if FFVoteKind == 2 then
+            return 5
+        elseif FFVoteStep[pn] == 1 and FF_CFG_POOLING_PUB_OPEN_S >= 0 then
+            return 1
+        endif
+        return 2
+    elseif b == FFVoteBtnC[pn] and FFVoteStep[pn] == 2 then
+        return 3
+    endif
+    return 0
+endfunction
+
 function FFVote_OnClick takes nothing returns nothing
-    local player p=GetTriggerPlayer()
-    local integer pn=GetConvertedPlayerId(p)
-    local button b=GetClickedButton()
+    local integer pn=GetConvertedPlayerId(GetTriggerPlayer())
+    local integer answer
     if FFVoteKind == 0 or pn < 1 or pn > 12 then
-        set p=null
-        set b=null
         return
     endif
-    if FFVoteKind == 1 or FFVoteKind == 3 then
-        if FFVoteStep[pn] == 1 then
-            if b == FFVoteBtnA[pn] then
-                if FF_CFG_POOLING_PUB_OPEN_S < 0 then
-                    set FFVotePoolChoice[pn]=1
-                else
-                    set FFVotePoolChoice[pn]=2
-                endif
-            elseif b == FFVoteBtnB[pn] then
-                if FF_CFG_POOLING_PUB_OPEN_S < 0 then
-                    set FFVotePoolChoice[pn]=2
-                else
-                    set FFVotePoolChoice[pn]=1
-                endif
-            else
-                set p=null
-                set b=null
-                return
-            endif
-            set FFVoteStep[pn]=2
-            if FFVoteKind == 1 then
-                call FFVote_ShowPubHero(pn)
-            else
-                call DialogDisplay(p, FFVoteDlg[pn], false)
-                if FFVote_AllDone() then
-                    call FFVote_Finish()
-                endif
-            endif
-        elseif FFVoteKind == 1 and FFVoteStep[pn] == 2 then
-            if b == FFVoteBtnA[pn] then
-                set FFVoteHeroChoice[pn]=1
-            elseif b == FFVoteBtnB[pn] then
-                set FFVoteHeroChoice[pn]=2
-            elseif b == FFVoteBtnC[pn] then
-                set FFVoteHeroChoice[pn]=3
-            else
-                set p=null
-                set b=null
-                return
-            endif
-            set FFVoteStep[pn]=3
-            call DialogDisplay(p, FFVoteDlg[pn], false)
-            if FFVote_AllDone() then
-                call FFVote_Finish()
-            endif
-        endif
-    elseif FFVoteKind == 2 then
-        if FFVoteStep[pn] == 1 then
-            if b == FFVoteBtnA[pn] then
-                set FFVoteColoChoice[pn]=10
-            elseif b == FFVoteBtnB[pn] then
-                set FFVoteColoChoice[pn]=5
-            else
-                set p=null
-                set b=null
-                return
-            endif
-            set FFVoteStep[pn]=2
-            call DialogDisplay(p, FFVoteDlg[pn], false)
-            if FFVote_AllDone() then
-                call FFVote_Finish()
-            endif
+    if FFVoteStep[pn] == 1 or ( FFVoteKind == 1 and FFVoteStep[pn] == 2 ) then
+        set answer=FFVote_ButtonAnswer(pn, GetClickedButton())
+        if answer > 0 then
+            call FFVote_Answer(pn, answer)
+            call FFVote_UseSaved(pn)
         endif
     endif
-    set p=null
-    set b=null
 endfunction
 
 function FFVote_EnsureInit takes nothing returns nothing
@@ -16881,10 +16972,15 @@ function FFVote_Start takes integer kind returns nothing
         endif
         set i=i + 1
     endloop
+    call TimerStart(FFVoteTimer, 10.00, false, function FFVote_Finish)
+    set i=1
+    loop
+        exitwhen i > 12
+        call FFVote_UseSaved(i)
+        set i=i + 1
+    endloop
     if FFVote_AllDone() then
         call FFVote_Finish()
-    else
-        call TimerStart(FFVoteTimer, 10.00, false, function FFVote_Finish)
     endif
 endfunction
 
@@ -20649,15 +20745,6 @@ function PickRecord_Text takes integer team returns string
     return text
 endfunction
 
-function PickRecord_Update takes nothing returns nothing
-    local integer team = 1
-    loop
-        exitwhen team > 4
-        call QuestSetDescription(PickRecord_Quest[team], PickRecord_Text(team))
-        set team = team + 1
-    endloop
-endfunction
-
 function PickRecord_Show takes nothing returns nothing
     local integer team = 1
     loop
@@ -20669,26 +20756,14 @@ endfunction
 
 function PickRecord_Start takes nothing returns nothing
     local trigger chat = CreateTrigger()
-    local integer team = 1
     local integer pn = 0
-    loop
-        exitwhen team > 4
-        set PickRecord_Quest[team] = CreateQuest()
-        call QuestSetTitle(PickRecord_Quest[team], "Team " + I2S(team) + " - Draft Record")
-        call QuestSetIconPath(PickRecord_Quest[team], "ReplaceableTextures\\CommandButtons\\BTNAltarOfKings.blp")
-        call QuestSetRequired(PickRecord_Quest[team], false)
-        call QuestSetDiscovered(PickRecord_Quest[team], true)
-        set team = team + 1
-    endloop
     loop
         exitwhen pn > 23
         call TriggerRegisterPlayerChatEvent(chat, Player(pn), "-draft", true)
         set pn = pn + 1
     endloop
     call TriggerAddAction(chat, function PickRecord_Show)
-    call PickRecord_Update()
-    call TimerStart(CreateTimer(), 1.00, true, function PickRecord_Update)
-    call DisplayTextToForce(GetPlayersAll(), "Every team's hero pool and picks are in the Quests (F9), or type -draft.")
+    call DisplayTextToForce(GetPlayersAll(), "Type -draft to see every team's hero pool and picks.")
     set chat = null
 endfunction
 
@@ -22739,7 +22814,7 @@ function Trig_GM_set_messages_Actions takes nothing returns nothing
 
 set udg_total_tips=32
 
-set udg_guided_tip[1]="To disable or enable tips, type |cffffff00-help|r. All of these tips are also available in the F9 menu."
+set udg_guided_tip[1]="To disable or enable tips, type |cffffff00-help|r. The commands are in the F9 menu."
 set udg_guided_tip[2]="The speed and beast scroll are the two most important items in the early-mid game. These items ensure you have a good mass by greatly increasing the efficiency of your footmen. Use them as soon as mass starts!"
 set udg_guided_tip[3]="Remember to share control. Sharing control helps if players go AFK, get blocked by friendly units, etc."
 set udg_guided_tip[4]="Consider consolidating your scrolls. It could be helpful to have one player manage the beast and speed scrolls. This ensures that two of the same scrolls are not used at the same time. Remember scrolls do not stack."
@@ -24055,6 +24130,18 @@ function Trig_turn_trading_ON_Func002C takes nothing returns boolean
     return true
 endfunction
 
+// The player's key for sending gold, as a text names it after `before`; empty when they have none.
+function FFKey_Pool takes integer pn, string before returns string
+    local string key = FFKeyPool[pn]
+    if key == null then
+        set key = "F3"
+    endif
+    if key == "" then
+        return ""
+    endif
+    return before + key
+endfunction
+
 function Trig_turn_trading_ON_Actions takes nothing returns nothing
     if FFPool_PubClosed() or FFR4NoPool then
         call FFR4_LockPooling()
@@ -24071,10 +24158,10 @@ function Trig_turn_trading_ON_Actions takes nothing returns nothing
         if FFR4Pro or FF_CFG_POOLING_PAIR_LIMIT <= 0 then
             // no per-teammate limit to keep: the Allies menu trades gold too (teammates only)
             call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, false)
-            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool, F3 or the Allies menu.")
+            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool" + FFKey_Pool(GetConvertedPlayerId(GetLocalPlayer()), ", ") + " or the Allies menu.")
         else
             call SetMapFlag(MAP_LOCK_RESOURCE_TRADING, true)
-            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool or F3. Limit: " + I2S(FF_CFG_POOLING_PAIR_LIMIT) + " gold per teammate.")
+            call DisplayTextToForce(udg_all_players, "Pooling is available: use -pool" + FFKey_Pool(GetConvertedPlayerId(GetLocalPlayer()), " or ") + ". Limit: " + I2S(FF_CFG_POOLING_PAIR_LIMIT) + " gold per teammate.")
         endif
     endif
     call DestroyTrigger(GetTriggeringTrigger())
@@ -26014,14 +26101,20 @@ endfunction
 
 function Trig_show_commands_Actions takes nothing returns nothing
     local player p = GetTriggerPlayer()
+    local string clear = "-clear / -c"
     call DisplayTimedTextToPlayer(p, 0, 0, 15.00, "|cff00ff00Commands and keys|r")
     call Commands_Line(p, "-draft", "every team's heroes.  |cffffff00-pick|r: show the taverns you pick in.")
     call Commands_Line(p, "-swap", "trade heroes with a teammate.  |cffffff00-repick|r: another hero (All Pick, All Random). Both until the mass.")
     if FFPool_Opens() then
-        call Commands_Line(p, "F3", "send your gold to a teammate; it asks to whom the first time.")
+        if FFKey_Pool(GetConvertedPlayerId(p), "") != "" then
+            call Commands_Line(p, FFKey_Pool(GetConvertedPlayerId(p), ""), "send your gold to a teammate; it asks to whom the first time.")
+        endif
         call Commands_Line(p, "-pool / -p", "send gold automatically, set the reserve you keep, or turn it off.  |cffffff00Allies menu|r: send any amount.")
     endif
-    call Commands_Line(p, "-zoom 2500", "camera height (or the slider next to the minimap).  |cffffff00-clear / -c / F2|r: clear the text.")
+    if FFKeyClear != "" then
+        set clear = clear + " / " + FFKeyClear
+    endif
+    call Commands_Line(p, "-zoom 2500", "camera height (or the slider next to the minimap).  |cffffff00" + clear + "|r: clear the text.")
     call Commands_Line(p, "-players / -kd / -time", "names, kills and deaths, game time.  |cffffff00-guided|r: tips while you play.")
     if FF_hostBotGame or FF_IsPublicGame() then
         call Commands_Line(p, "-killme / -forfeit", "give up your base.")
@@ -26623,7 +26716,7 @@ function FFP_SendNow takes player sender returns nothing
     local integer requested = GetPlayerState(sender, PLAYER_STATE_RESOURCE_GOLD) - udg_pool_threshold[senderId]
     local integer amount
     if requested <= 0 then
-        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffffcc00F3: no gold above your reserve to send.|r")
+        call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, "|cffffcc00No gold above your reserve to send.|r")
         return
     endif
     set amount = FFP_Transfer(senderId, targetId, requested)
@@ -26639,9 +26732,9 @@ endfunction
 
 function FFP_AutopoolOff takes integer pn returns nothing
     local player p = ConvertedPlayer(pn)
-    if FFP_TargetOk(pn, udg_autopoolto[pn]) then
+    if FFP_TargetOk(pn, udg_autopoolto[pn]) and FFKey_Pool(pn, "") != "" then
         set FFP_f3Only[pn] = true
-        call DisplayTextToPlayer(p, 0, 0, "|cffff0000Autopool off.|r |cffffcc00F3|r still sends your gold to " + GetPlayerName(ConvertedPlayer(udg_autopoolto[pn])) + ".")
+        call DisplayTextToPlayer(p, 0, 0, "|cffff0000Autopool off.|r |cffffcc00" + FFKey_Pool(pn, "") + "|r still sends your gold to " + GetPlayerName(ConvertedPlayer(udg_autopoolto[pn])) + ".")
     else
         set udg_autopoolto[pn] = 0
         call DisplayTextToPlayer(p, 0, 0, "|cffff0000Autopool off.|r")
@@ -26658,7 +26751,7 @@ function FFP_ChooseTarget takes integer pn, player ally returns nothing
     elseif FFP_dialogFromF3[pn] then
         set udg_autopoolto[pn] = allyId
         set FFP_f3Only[pn] = true
-        call DisplayTextToPlayer(p, 0, 0, "Press |cffffcc00F3|r to send your gold to " + GetPlayerName(ally) + " (autopool stays off; -pool switches it on).")
+        call DisplayTextToPlayer(p, 0, 0, "Press |cffffcc00" + FFKey_Pool(pn, "") + "|r to send your gold to " + GetPlayerName(ally) + " (autopool stays off; -pool switches it on).")
     else
         set udg_autopoolto[pn] = allyId
         set FFP_f3Only[pn] = false
@@ -27061,8 +27154,8 @@ endfunction
 //===========================================================================
 // Trigger: Clear Text Setup
 //===========================================================================
-function F3_SendAllGold_Callback takes nothing returns nothing
-    local player sender = GetTriggerPlayer()
+// The player's key for sending gold (F3): sends what is above their reserve, or asks for a teammate first.
+function F3_SendAllGold takes player sender returns nothing
     local integer senderId = GetConvertedPlayerId(sender)
     if not FFR4_PoolingAllowed() then
         call DisplayTimedTextToPlayer(sender, 0, 0, 3.00, FFPool_ClosedText())
@@ -27071,25 +27164,11 @@ function F3_SendAllGold_Callback takes nothing returns nothing
     else
         call FFP_OpenPoolDialog(sender, true)
     endif
-    set sender = null
-endfunction
-
-function F3_SendAllGold_Init takes nothing returns nothing
-    local integer i= 0
-    local trigger t= CreateTrigger()
-    loop
-        exitwhen i > 11
-        call BlzTriggerRegisterPlayerKeyEvent(t, Player(i), OSKEY_F3, 0, false)
-        set i=i + 1
-    endloop
-    call TriggerAddAction(t, function F3_SendAllGold_Callback)
-    set t=null
 endfunction
 
 function Trig_Clear_Text_Setup_Actions takes nothing returns nothing
-    // The code above this trigger contains the chat commands and hotkeys for clearing text (Clear Text Commands)
+    // The code above this trigger contains the chat commands for clearing text (Clear Text Commands)
     call Uncle_ClearTextCommands()
-    call F3_SendAllGold_Init()
 endfunction
 
 //===========================================================================

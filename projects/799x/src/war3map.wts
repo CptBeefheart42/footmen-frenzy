@@ -4360,19 +4360,20 @@ STRING 710
 
 STRING 711
 {
-|cffffff00-commands|r » show list of commands
-|cffffff00-help|r » turn guided mode ON / OFF
-|cffffff00-zoom XXXX|r » set camera height to entered value [1400 -> 4000]
-|cffffff00-players|r » show player names (with Battletag)
-|cffffff00-swap|r » SD / AR only and during the countdown timer
-|cffffff00-repick|r » only for AR and during the countdown timer
-|cffffff00-pool XX|r » autopool to player 1-12 OR |cffff00000 / blank to de-activate|r]
-|cffffff00-kd|r » show your KD
-|cffffff00-time|r » show current game time
-|cffffff00-killme / -forfeit|r » kill your base
+|cffffff00F2|r » clear the messages
+|cffffff00F3|r » send gold to a teammate
+|cffffff00F9|r » open this window
 
-|cffffff00-kick|r » kick a player from the game -|cffff0000 Admin
- only!|r
+|cffffff00-draft|r » every team's heroes
+|cffffff00-swap|r » trade heroes with a teammate
+|cffffff00-repick|r » get another hero
+|cffffff00-pool|r » send gold by itself
+|cffffff00-zoom 2500|r » camera height, 1400 to 4500
+|cffffff00-players|r » names of all players
+|cffffff00-kd|r » your kills and deaths
+|cffffff00-time|r » game time
+|cffffff00-help|r » tips on or off
+|cffffff00-forfeit|r » give up your base
 }
 
 STRING 712

@@ -1,0 +1,311 @@
+// The templates of the Settings window and the top bar buttons (projects/799x/addons/51*-settings-*.j), with the
+// pictures and the font of the game's own menus (EscMenuTemplates.fdf, UpperButtonBar.fdf). Loaded by FFSettings.toc.
+
+// ---- buttons of the top bar
+
+Texture "FFTopNormal" {
+    File "UpperMenuButtonTexture",
+    TexCoord 0.0, 0.6640625, 0.0, 0.171875,
+}
+Texture "FFTopPushed" {
+    File "UpperMenuButtonTexture",
+    TexCoord 0.0, 0.6640625, 0.25, 0.421875,
+}
+Texture "FFTopOff" {
+    File "UpperMenuButtonTexture",
+    TexCoord 0.0, 0.6640625, 0.5, 0.671875,
+}
+Texture "FFTopLight" {
+    File "UpperMenuButtonTexture",
+    TexCoord 0.0, 0.6640625, 0.75, 0.921875,
+    AlphaMode "ADD",
+}
+String "FFTopText" {
+    Font "MasterFont", 0.01,
+    FontColor 1.0 1.0 1.0,
+}
+String "FFTopTextOff" INHERITS "FFTopText" {
+    FontColor 0.4 0.4 0.4,
+}
+String "FFTopTextLight" INHERITS "FFTopText" {
+    FontColor 1.0 0.83 0.07,
+}
+Frame "SIMPLEBUTTON" "FFTopButton" {
+    DecorateFileNames,
+    Width 0.085,
+    Height 0.022,
+    ButtonPushedTextOffset 0.001 -0.001,
+    NormalTexture "FFTopNormal",
+    PushedTexture "FFTopPushed",
+    DisabledTexture "FFTopOff",
+    UseHighlight "FFTopLight",
+}
+Frame "SIMPLEBUTTON" "FFTopSettings" INHERITS "FFTopButton" {
+    NormalText "FFTopText" "Settings (|cfffcd312F9|r)",
+    DisabledText "FFTopTextOff" "Settings",
+    HighlightText "FFTopTextLight" "Settings (F9)",
+}
+Frame "SIMPLEBUTTON" "FFTopSkins" INHERITS "FFTopButton" {
+    NormalText "FFTopText" "Skins (|cfffcd312F8|r)",
+    DisabledText "FFTopTextOff" "Skins",
+    HighlightText "FFTopTextLight" "Skins (F8)",
+}
+
+// ---- the basic parts, as in the game's EscMenuTemplates.fdf
+//
+// Everything below builds on these. A template can only inherit from one of its own file: the game does not find its
+// own ones here, and then drops the rest of the file (War3Log.txt says so).
+
+Frame "BACKDROP" "FFBaseButtonBack" {
+    DecorateFileNames,
+    BackdropTileBackground,
+    BackdropBackground "EscMenuButtonBackground",
+    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
+    BackdropCornerSize 0.0125,
+    BackdropBackgroundSize 0.256,
+    BackdropBackgroundInsets 0.005 0.005 0.005 0.005,
+    BackdropEdgeFile "EscMenuButtonBorder",
+}
+Frame "BACKDROP" "FFBaseButtonDown" {
+    DecorateFileNames,
+    BackdropTileBackground,
+    BackdropBackground "EscMenuButtonPushedBackground",
+    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
+    BackdropCornerSize 0.0125,
+    BackdropBackgroundSize 0.256,
+    BackdropBackgroundInsets 0.005 0.005 0.005 0.005,
+    BackdropEdgeFile "EscMenuButtonPushedBorder",
+}
+Frame "BACKDROP" "FFBaseButtonOff" {
+    DecorateFileNames,
+    BackdropTileBackground,
+    BackdropBackground "EscMenuButtonDisabledBackground",
+    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
+    BackdropCornerSize 0.0125,
+    BackdropBackgroundSize 0.256,
+    BackdropBackgroundInsets 0.005 0.005 0.005 0.005,
+    BackdropEdgeFile "EscMenuButtonDisabledBorder",
+}
+Frame "BACKDROP" "FFBaseButtonOffDown" {
+    DecorateFileNames,
+    BackdropTileBackground,
+    BackdropBackground "EscMenuButtonDisabledPushedBackground",
+    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
+    BackdropCornerSize 0.0125,
+    BackdropBackgroundSize 0.256,
+    BackdropBackgroundInsets 0.005 0.005 0.005 0.005,
+    BackdropEdgeFile "EscMenuButtonDisabledPushedBorder",
+}
+Frame "BACKDROP" "FFBaseBox" {
+    DecorateFileNames,
+    BackdropTileBackground,
+    BackdropBackground "EscMenuEditBoxBackground",
+    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
+    BackdropCornerSize 0.0125,
+    BackdropBackgroundSize 0.256,
+    BackdropBackgroundInsets 0.005 0.005 0.005 0.005,
+    BackdropEdgeFile "EscMenuEditBoxBorder",
+    BackdropBlendAll,
+}
+Frame "BACKDROP" "FFBaseTrack" {
+    DecorateFileNames,
+    BackdropTileBackground,
+    BackdropBackground "EscMenuSliderBackground",
+    BackdropCornerFlags "UL|UR|BL|BR|T|L|B|R",
+    BackdropCornerSize 0.006,
+    BackdropBackgroundSize 0.006,
+    BackdropBackgroundInsets 0.0025 0.0025 0.0025 0.0025,
+    BackdropEdgeFile "EscMenuSliderBorder",
+    BackdropBlendAll,
+}
+Frame "HIGHLIGHT" "FFBaseLight" {
+    DecorateFileNames,
+    HighlightType "FILETEXTURE",
+    HighlightAlphaFile "EscMenuButtonMouseOverHighlight",
+    HighlightAlphaMode "ADD",
+}
+Frame "BUTTON" "FFBaseThumb" {
+    Width 0.016,
+    Height 0.016,
+    ControlBackdrop "FFBaseThumbBack",
+    Frame "BACKDROP" "FFBaseThumbBack" {
+        DecorateFileNames,
+        BackdropBlendAll,
+        BackdropBackground "EscMenuSliderThumbButton",
+    }
+}
+Frame "GLUETEXTBUTTON" "FFBaseButton" {
+    ControlStyle "AUTOTRACK|HIGHLIGHTONMOUSEOVER",
+    ButtonPushedTextOffset 0.002f -0.002f,
+    ControlBackdrop "FFBaseButtonA",
+    Frame "BACKDROP" "FFBaseButtonA" INHERITS "FFBaseButtonBack" {
+    }
+    ControlPushedBackdrop "FFBaseButtonB",
+    Frame "BACKDROP" "FFBaseButtonB" INHERITS "FFBaseButtonDown" {
+    }
+    ControlDisabledBackdrop "FFBaseButtonC",
+    Frame "BACKDROP" "FFBaseButtonC" INHERITS "FFBaseButtonOff" {
+    }
+    ControlDisabledPushedBackdrop "FFBaseButtonD",
+    Frame "BACKDROP" "FFBaseButtonD" INHERITS "FFBaseButtonOffDown" {
+    }
+    ControlMouseOverHighlight "FFBaseButtonE",
+    Frame "HIGHLIGHT" "FFBaseButtonE" INHERITS "FFBaseLight" {
+    }
+}
+Frame "TEXT" "FFBaseText" {
+    DecorateFileNames,
+    FrameFont "EscMenuTextFont", 0.011, "",
+    FontJustificationH JUSTIFYLEFT,
+    FontJustificationV JUSTIFYMIDDLE,
+    FontFlags "FIXEDSIZE",
+    FontColor 0.99 0.827 0.0705 1.0,
+    FontHighlightColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 0.99 0.827 0.0705 1.0,
+    FontShadowColor 0.0 0.0 0.0 0.9,
+    FontShadowOffset 0.002 -0.002,
+}
+Frame "TEXT" "FFBaseButtonText" INHERITS "FFBaseText" {
+    FontJustificationH JUSTIFYCENTER,
+    FontJustificationOffset 0.0 -0.002,
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 0.5 0.5 0.5 1.0,
+}
+
+// ---- texts
+
+Frame "TEXT" "FFTitle" INHERITS "FFBaseText" {
+    DecorateFileNames,
+    FrameFont "EscMenuTextFont", 0.018, "",
+}
+Frame "TEXT" "FFHead" INHERITS "FFBaseText" {
+    DecorateFileNames,
+    FrameFont "EscMenuTextFont", 0.012, "",
+}
+Frame "TEXT" "FFText" INHERITS "FFBaseText" {
+    DecorateFileNames,
+    FrameFont "EscMenuTextFont", 0.0105, "",
+    FontColor 1.0 1.0 1.0 1.0,
+    FontDisabledColor 1.0 1.0 1.0 1.0,
+}
+Frame "TEXT" "FFNote" INHERITS "FFText" {
+    FontJustificationH JUSTIFYRIGHT,
+    FontColor 0.80 0.83 0.81 1.0,
+    FontDisabledColor 0.80 0.83 0.81 1.0,
+}
+Frame "TEXTAREA" "FFTextBox" {
+    DecorateFileNames,
+    FrameFont "EscMenuTextFont", 0.0105, "",
+    TextAreaLineHeight 0.015,
+    TextAreaLineGap 0.0,
+    TextAreaInset 0.01,
+    TextAreaScrollBar "FFTextBoxBar",
+    Frame "SCROLLBAR" "FFTextBoxBar" {
+        Width 0.012,
+        SliderLayoutVertical,
+        ControlBackdrop "FFTextBoxTrack",
+        Frame "BACKDROP" "FFTextBoxTrack" INHERITS "FFBaseTrack" {
+        }
+        SliderThumbButtonFrame "FFTextBoxThumb",
+        Frame "BUTTON" "FFTextBoxThumb" INHERITS WITHCHILDREN "FFBaseThumb" {
+        }
+    }
+    ControlBackdrop "FFTextBoxBack",
+    Frame "BACKDROP" "FFTextBoxBack" INHERITS "FFBaseBox" {
+    }
+}
+
+// ---- the zoom
+
+Frame "SLIDER" "FFSlider" {
+    SliderLayoutHorizontal,
+    ControlBackdrop "FFSliderTrack",
+    Frame "BACKDROP" "FFSliderTrack" INHERITS "FFBaseTrack" {
+    }
+    SliderThumbButtonFrame "FFSliderThumb",
+    Frame "BUTTON" "FFSliderThumb" INHERITS WITHCHILDREN "FFBaseThumb" {
+    }
+}
+
+// ---- buttons
+
+Frame "GLUETEXTBUTTON" "FFButton" INHERITS WITHCHILDREN "FFBaseButton" {
+    ButtonText "FFButtonText",
+    Frame "TEXT" "FFButtonText" INHERITS "FFBaseButtonText" {
+        DecorateFileNames,
+        FrameFont "EscMenuTextFont", 0.0115, "",
+    }
+}
+Frame "GLUETEXTBUTTON" "FFPageButton" INHERITS WITHCHILDREN "FFBaseButton" {
+    ButtonText "FFPageButtonText",
+    Frame "TEXT" "FFPageButtonText" INHERITS "FFBaseButtonText" {
+        DecorateFileNames,
+        FrameFont "EscMenuTextFont", 0.011, "",
+        FontJustificationH JUSTIFYLEFT,
+        FontJustificationOffset 0.01 -0.001,
+    }
+}
+Frame "GLUETEXTBUTTON" "FFKeyButton" INHERITS WITHCHILDREN "FFBaseButton" {
+    ButtonText "FFKeyButtonText",
+    Frame "TEXT" "FFKeyButtonText" INHERITS "FFBaseButtonText" {
+        DecorateFileNames,
+        FrameFont "EscMenuTextFont", 0.0105, "",
+    }
+}
+
+// ---- drop-downs and check boxes, made of plain buttons
+
+Frame "GLUETEXTBUTTON" "FFListButton" INHERITS WITHCHILDREN "FFBaseButton" {
+    ButtonText "FFListButtonText",
+    Frame "TEXT" "FFListButtonText" INHERITS "FFBaseButtonText" {
+        DecorateFileNames,
+        FrameFont "EscMenuTextFont", 0.0105, "",
+        FontJustificationH JUSTIFYLEFT,
+        FontJustificationOffset 0.01 -0.001,
+    }
+}
+Frame "BACKDROP" "FFArrow" {
+    DecorateFileNames,
+    BackdropBlendAll,
+    BackdropBackground "EscMenuPopupMenuArrow",
+}
+Frame "BACKDROP" "FFListPanel" INHERITS "FFBaseBox" {
+}
+Frame "GLUETEXTBUTTON" "FFListEntry" {
+    ControlStyle "AUTOTRACK|HIGHLIGHTONMOUSEOVER",
+    ButtonText "FFListEntryText",
+    Frame "TEXT" "FFListEntryText" INHERITS "FFBaseButtonText" {
+        DecorateFileNames,
+        FrameFont "EscMenuTextFont", 0.0105, "",
+        FontJustificationH JUSTIFYLEFT,
+        FontJustificationOffset 0.007 0.0,
+    }
+    ControlMouseOverHighlight "FFListEntryLight",
+    Frame "HIGHLIGHT" "FFListEntryLight" INHERITS "FFBaseLight" {
+    }
+}
+Frame "GLUETEXTBUTTON" "FFCheckBox" {
+    ControlBackdrop "FFCheckBoxBack",
+    Frame "BACKDROP" "FFCheckBoxBack" {
+        DecorateFileNames,
+        BackdropBlendAll,
+        BackdropBackground "EscMenuCheckBoxBackground",
+    }
+    ControlPushedBackdrop "FFCheckBoxDown",
+    Frame "BACKDROP" "FFCheckBoxDown" {
+        DecorateFileNames,
+        BackdropBlendAll,
+        BackdropBackground "EscMenuCheckBoxPushedBackground",
+    }
+    ControlDisabledBackdrop "FFCheckBoxOff",
+    Frame "BACKDROP" "FFCheckBoxOff" {
+        DecorateFileNames,
+        BackdropBlendAll,
+        BackdropBackground "EscMenuDisabledCheckBoxBackground",
+    }
+}
+Frame "BACKDROP" "FFCheckMark" {
+    DecorateFileNames,
+    BackdropBlendAll,
+    BackdropBackground "EscMenuCheckBoxCheckHighlight",
+}

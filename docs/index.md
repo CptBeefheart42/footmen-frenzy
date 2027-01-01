@@ -27,4 +27,5 @@ requirements/matrix
 
 hero-picking
 result-contract
+settings-format
 ```

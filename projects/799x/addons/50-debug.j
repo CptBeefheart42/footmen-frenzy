@@ -190,17 +190,13 @@ function FF_DBG_Cmd takes nothing returns nothing
     endif
 endfunction
 
-// Injected by the build runner right after `call FF_Init()` (FF_JASS_MAP_ADDONS).
-function FF_MapInit takes nothing returns nothing
+// Listens for the debug commands.
+function FF_DBG_Init takes nothing returns nothing
     local trigger cmd = CreateTrigger()
     local trigger lvl = CreateTrigger()
     local trigger gold = CreateTrigger()
     local trigger leaver = CreateTrigger()
     local integer i = 0
-    call FF_MM_Init()
-    call FF_MA_Init()
-    call FF_LG_Init()
-    call FF_OM_Init()
     loop
         exitwhen i >= 12
         call TriggerRegisterPlayerChatEvent(cmd, Player(i), "-debug", true)

@@ -26,6 +26,7 @@ import json
 import lookup
 import releases
 import toolchain
+import whats_new
 from repo import BUILD, ROOT, Project
 
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -33,6 +34,7 @@ from shared_code import assemble  # noqa: E402
 
 OVERRIDES = ROOT / 'data' / 'object_overrides.csv'
 LEAGUE = ROOT / 'league'
+RELEASE_NOTES = ROOT / 'docs' / 'release-notes'
 
 
 class BuildError(RuntimeError):
@@ -212,9 +214,25 @@ def stage_map_addons(project: Project, folder: Path) -> Path | None:
 
 
 def add_settings(project: Project, folder: Path) -> None:
-    """Writes the settings addon (05-settings.j) into a map-addon folder, when the project has settings."""
-    if project.settings:
-        (folder / '05-settings.j').write_text(settings_addon(project), encoding='utf-8', newline='\n')
+    """Writes the addons the build makes itself (`generated_addons`) into a map-addon folder."""
+    for name, text in generated_addons(project).items():
+        (folder / name).write_text(text, encoding='utf-8', newline='\n')
+
+
+def generated_addons(project: Project) -> dict[str, str]:
+    """File name -> text of the addons the build makes: the project's settings as constants (05-settings.j), and the
+    texts of the "What's new" page (06-whats-new.j) for a map with the Settings window.
+
+    Raises:
+        BuildError: The newest release notes have no changes for this map.
+    """
+    addons = {'05-settings.j': settings_addon(project)} if project.settings else {}
+    if 'menu' in project.settings:
+        try:
+            addons['06-whats-new.j'] = whats_new.addon(whats_new.newest_notes(RELEASE_NOTES), project.family)
+        except ValueError as error:
+            raise BuildError(str(error)) from error
+    return addons
 
 
 def settings_lines(settings: dict) -> dict[str, str]:

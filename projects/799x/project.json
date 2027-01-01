@@ -27,6 +27,19 @@
     },
     "taverns": {
       "per_player": false
+    },
+    "menu": {
+      "settings": true,
+      "usage": true,
+      "pages": {
+        "game": true,
+        "hotkeys": false,
+        "end_screen": false,
+        "library": false,
+        "commands": true,
+        "whats_new": true,
+        "credits": true
+      }
     }
   }
 }
