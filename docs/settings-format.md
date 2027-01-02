@@ -28,11 +28,11 @@ FFS1;pool.keep=150;vote.heroes=ap;key.clear=Alt-Q
 | name | standard | values | what it does | who knows it |
 |---|---|---|---|---|
 | `camera.observer` | `manual` | `manual\|auto` | `auto`: an observer starts with the automatic camera (`-cam`) | every game |
-| `pool.keep` | `0` | `0\|50\|150\|250\|500` | the gold F3 and `-pool` leave the player | every game |
+| `pool.keep` | `0` | `0\|50\|150\|250\|500` | the gold F3 and `-pool` leave the player; also set by the reserve in the pool menu | every game |
 | `pool.menu` | `off` | `off\|on` | the pool menu opens by itself once pooling is open | every game |
 | `vote.pool` | `ask` | `ask\|allow\|none` | the vote on pooling in Public games | every game |
 | `vote.heroes` | `ask` | `ask\|sd\|ap\|ar` | the vote on heroes in Public games: Single Draft, All Pick, All Random | every game |
-| `endscreen.show` | `scene` | `scene\|off` | `scene`: shows the new end screen starting on the winners scene; `off`: skips it and ends earlier | every game |
+| `endscreen.show` | `scene` | `scene\|off` | `scene`: the end screen stays until the player ends the game; `off`: the game ends by itself ten seconds after the end screen opened | every game |
 | `skin.veil` | `0` | `0..99` | the veil of all heroes without their own skins; 0 is none ([skins](skins.md)) | every game |
 | `skin.others` | `on` | `off\|on` | shows the other players' skins | every game |
 | `key.clear` | `F2` | a key | clears the messages | this computer |
@@ -43,7 +43,7 @@ FFS1;pool.keep=150;vote.heroes=ap;key.clear=Alt-Q
 
 While `project.json` has the page `"hotkeys"` switched off (`"menu"`, `"pages"`), the options that take a key are values
 this map does not know (rule 2): F2 and F3 keep their standard jobs, no other key does anything, and what a file holds for
-them stays in it.
+them stays in it. Debug mode (`-debug`) switches the page on for the running game.
 
 A key is `A` to `Z` or `Num0` to `Num9`, each also with `Alt-` in front, or `F2`, `F3`, `F4`, or `none`.
 
@@ -105,7 +105,8 @@ option,<name>,<value>,<n>      n people play with this value, which is not the s
 did,<name>,<n>                 n people did this at least once in the game
 ```
 
-`did` names are `page.<page>` (opened it), `key.<option>` (has an own key; never which one), `zoom` (has an own zoom)
+`did` names are `page.<page>` (opened it: `game`, `end_screen`, `hotkeys`, `commands`, `whats_new`, `credits`, and `skins`,
+`skins_heroes`, `skins_help` of the Skins window), `key.<option>` (has an own key; never which one), `zoom` (has an own zoom)
 and `use.skill`, `use.item`, `use.pool`, `use.summons`, `use.clear`, `use.reset`.
 
 The file holds only how many: no name, no slot, no key. Bots are not counted, and no other computer writes it. The

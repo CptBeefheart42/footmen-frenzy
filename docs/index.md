@@ -28,6 +28,7 @@ requirements/matrix
 hero-picking
 skins
 veils
+end-screen
 result-contract
 settings-format
 ```

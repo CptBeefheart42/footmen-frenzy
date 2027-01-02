@@ -12,8 +12,12 @@ When a game is won, a show of five pages opens for everybody instead of the map'
 
 Nothing turns by itself: every player turns their own pages with the strip at the top (tabs, two arrows, the mouse wheel
 over them) or the left and right arrow keys and Tab, and stays until they click "End game", which works from six seconds
-after the start on, because people still click units when the show opens. Nobody is sent out after a time limit. Only the league's bots still get the map's own end
-window, because they leave by themselves.
+after the start on, because people still click units when the show opens. Nobody is sent out after a time limit, except who
+chose "Leave after 10 seconds" in the settings (F9, page "End screen"): their game ends by itself, with their result, and the
+others stay. Only the league's bots still get the map's own end window, because they leave by themselves.
+
+`"on": false` under `"end_screen"` in `project.json` switches the show off: every game then ends with the map's own windows,
+20 seconds after the win.
 
 While the show is on, nothing in the game behind it can be selected or commanded, neither with the mouse nor with the hero
 and group keys.
@@ -33,14 +37,17 @@ The commands work once debug mode is on (`-debug`, in the first minutes of the g
 
 - The match log (`46-matchlog.j`) notes the gold value of every player each 30 seconds, every hero's items, and the
   events: base tiers, hero level 16, fallen bases, who left, key items (as in the result file), the first hero kill,
-  sprees of three hero kills and more, three minutes on the hill, the first and the tenth transmute. The last numbers are taken when the winner is declared; what happens behind the end screen does not count.
+  sprees of three hero kills and more, three minutes on the hill, the first and the tenth transmute. The last numbers are
+  taken when the winner is declared; what happens behind the end screen does not count. A list with too many events leaves out
+  low base tiers first, then hero levels, the hill, sprees and key items; fallen bases, leavers and the end are always on it.
 - **Gold value** is what the website draws a match with: gold sent to allies less gold taken from them, gold spent on
   upgrades and bases, and the worth of the kills. The prices are written down in `46-matchlog.j`;
   `tests/test_endscreen_data.py` compares them with the object data.
 - The units of the scenes belong to the neutral player and are taken away, not killed: they count in no score.
-- **Awards:** most own units denied, most transmutes landed, fewest heroes lost (of those who played at least half the
-  match), most gold sent, most hill gold, most hero kills. Of equals the one with more hero kills wins. An award nobody
-  earned is left out.
+- **Awards:** most own units denied, most transmutes landed, fewest heroes lost (of those who were there for nine tenths of
+  the match), most gold sent, most hill gold, most hero kills. Of equals the one with more hero kills wins, then the one with
+  fewer heroes lost. The hill pays everybody in a team the same, so that award names the team. An award nobody earned is left
+  out.
 
 ## The files
 

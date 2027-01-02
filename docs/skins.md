@@ -27,14 +27,17 @@ window and files it uses.
 - **General:** a click on a skin puts it on all their heroes. All players see it, and it is saved for the next games.
 - **Custom heroes:** a table of all heroes. A click on a hero, then on a skin, gives this hero its own skins, and the
   choice under "General" does not count for it any more, for no kind of skin. Heroes with their own skins have a tick.
-  "Reset this hero" gives it the general ones back.
+  "Reset this hero" gives it the general ones back. "My hero" opens the hero they play.
 - **A dim skin** is locked. A click on it says who it is for, and "Try it on" shows it on the player's own heroes for 30
-  seconds. Only they see it.
+  seconds. Only they see it. It needs a hero in the game.
 - **Show other players' skins** hides those of everybody else on their screen; their own stays.
 - **Debug mode** (`-debug`) opens every skin of the shop to everybody in that game. What they wear then is not saved.
 
 The table takes new heroes from the roster by itself. When there are more than 98, it gets a scroll bar, and the mouse wheel
 turns it too.
+
+The winners on the hill of the end screen wear the veils they have in the game. Heroes that change hands with `-swap` wear
+what their new owner chose.
 
 ## Adding a skin
 
