@@ -3,21 +3,14 @@
 // Settings takes the place of the game's quest log button, Skins that of the food number. Food means nothing here; its
 // picture is empty (SupplyIcon in war3mapSkin.txt).
 //
-// Skins is grey until the skin shop (52z-skins.j) calls FF_TB_EnableSkins and gives FF_TB_skins (a trigger) its action;
-// that action runs for every player after a click on the button or the key F8, with GetTriggerPlayer() as in any other event.
+// The skin shop (52z-skins.j) gives FF_TB_skins (a trigger) its action, which runs for every player after a click on the
+// button Skins or the key F8, with GetTriggerPlayer() as in any other event. Without the shop the button is grey.
 
 globals
     framehandle FF_TB_settingsButton = null
     framehandle FF_TB_skinsButton = null
     trigger FF_TB_skins = null
-    boolean FF_TB_skinsReady = false
 endglobals
-
-// Lets every player use the Skins button and F8.
-function FF_TB_EnableSkins takes nothing returns nothing
-    set FF_TB_skinsReady = true
-    call BlzFrameSetEnable(FF_TB_skinsButton, true)
-endfunction
 
 // Opens or closes the Settings window of a player, on their own screen.
 function FF_TB_Settings takes player p returns nothing
@@ -50,7 +43,10 @@ function FF_TB_Init takes nothing returns nothing
     set FF_TB_skins = CreateTrigger()
     set FF_TB_skinsButton = FF_TB_Button("FFTopSkins", BlzGetFrameByName("ResourceBarFrame", 0), 0.1683)
     call BlzTriggerRegisterFrameEvent(FF_TB_skins, FF_TB_skinsButton, FRAMEEVENT_CONTROL_CLICK)
-    call BlzFrameSetEnable(FF_TB_skinsButton, FF_TB_skinsReady)
+    // decided once: a button that is switched on again later can keep its grey picture
+    if not FF_CFG_MENU_SKINS then
+        call BlzFrameSetEnable(FF_TB_skinsButton, false)
+    endif
     set quests = null
     set click = null
 endfunction

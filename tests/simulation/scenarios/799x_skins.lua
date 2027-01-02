@@ -5,7 +5,13 @@ local OWNER, GUEST, WINNER = 1, 2, 4
 local lobby = T.defaultLobby()
 lobby[OWNER].name = "(EFL)RJE#11113"
 lobby[WINNER].name = "grynox#11992" -- the list of owners says GrynoX
+local switchedOff, setEnable = {}, BlzFrameSetEnable
+function BlzFrameSetEnable(frame, on) switchedOff[frame] = switchedOff[frame] or not on; return setEnable(frame, on) end
 M.boot(lobby)
+T.check("the button in the top bar is on from the start: one that is switched on later can stay grey", function()
+    T.ok(FF_TB_skinsButton.enabled ~= false, "on"); T.ok(not switchedOff[FF_TB_skinsButton], "never off")
+end)
+BlzFrameSetEnable = setEnable
 T.sync(GUEST, "ffset", "skin.veil=2")
 T.sync(WINNER, "ffset", "skin.veil=3")
 T.key(OWNER, OSKEY_F8); T.advance(0.3)

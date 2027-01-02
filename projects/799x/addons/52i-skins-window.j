@@ -135,6 +135,5 @@ function FF_SW_Build takes nothing returns nothing
     call TriggerAddAction(FF_UI_turned, function FF_SW_OnTurn)
     call TriggerAddAction(FF_SK_changed, function FF_SW_Show)
     call TriggerAddAction(FF_TB_skins, function FF_SW_OnOpen)
-    call FF_TB_EnableSkins()
     set window = null
 endfunction

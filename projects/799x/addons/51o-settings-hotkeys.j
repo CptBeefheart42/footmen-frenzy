@@ -216,7 +216,7 @@ function FF_HK_Jobs takes player p, integer number returns nothing
         return
     elseif number == FF_HK_F9 and FF_CFG_MENU_SETTINGS then
         call FF_TB_Settings(p)
-    elseif number == FF_HK_F8 and FF_TB_skinsReady then
+    elseif number == FF_HK_F8 and FF_TB_skins != null then
         call TriggerExecute(FF_TB_skins)
     elseif slot > 12 or FF_SC_choosing[slot] or not FF_KN_Known(number) then
         return
