@@ -29,7 +29,7 @@ function FF_SF_Valid takes string numbers returns boolean
     local integer i = 0
     local string part
     loop
-        set part = FF_SC_Part(numbers, i)
+        set part = FF_Text_Part(numbers, i)
         exitwhen part == ""
         if not FF_SO_InRange(part, 0, FF_SK_NUMBERS - 1) then
             return false
@@ -41,7 +41,7 @@ endfunction
 
 // One row of the file. A choice the player made in this game stays.
 function FF_SF_TakeRow takes string row returns nothing
-    local integer equals = FF_SO_Where(row, "=", 0)
+    local integer equals = FF_Text_Find(row, "=", 0)
     local string numbers = SubString(row, equals + 1, StringLength(row))
     local integer hero = 0
     if equals < 1 or not FF_SS_Plain(row) then
@@ -69,10 +69,7 @@ function FF_SF_Load takes nothing returns nothing
     endif
     loop
         exitwhen from >= StringLength(data)
-        set till = FF_SO_Where(data, ";", from)
-        if till < 0 then
-            set till = StringLength(data)
-        endif
+        set till = FF_Text_End(data, ";", from)
         call FF_SF_TakeRow(SubString(data, from, till))
         set from = till + 1
     endloop
@@ -132,7 +129,7 @@ endfunction
 
 // One hero's row has reached every game.
 function FF_SF_ReceiveRow takes integer slot, string row returns nothing
-    local integer equals = FF_SO_Where(row, "=", 0)
+    local integer equals = FF_Text_Find(row, "=", 0)
     local string numbers = SubString(row, equals + 1, StringLength(row))
     local integer hero = 0
     if equals > 0 then
@@ -146,15 +143,15 @@ function FF_SF_ReceiveRow takes integer slot, string row returns nothing
 endfunction
 
 function FF_SF_OnReceive takes nothing returns nothing
-    local string data = BlzGetTriggerSyncData() + ";"
+    local string data = BlzGetTriggerSyncData()
     local integer slot = GetPlayerId(GetTriggerPlayer()) + 1
     local integer from = 0
-    local integer till = FF_SO_Where(data, ";", 0)
+    local integer till
     loop
-        exitwhen till < 0
+        exitwhen from >= StringLength(data)
+        set till = FF_Text_End(data, ";", from)
         call FF_SF_ReceiveRow(slot, SubString(data, from, till))
         set from = till + 1
-        set till = FF_SO_Where(data, ";", from)
     endloop
     call FF_SK_Tell(slot)
 endfunction
@@ -167,7 +164,7 @@ function FF_SF_With takes integer hero, integer skin returns string
     local string part
     local integer kind = 1
     loop
-        set part = FF_SC_Part(before, kind - 1)
+        set part = FF_Text_Part(before, kind - 1)
         if kind == FF_SK_kind[skin] then
             set part = I2S(FF_SK_number[skin])
         elseif before == "" and kind <= FF_SK_kinds then
@@ -217,7 +214,7 @@ function FF_SF_Init takes nothing returns nothing
         set FF_SF_kept[hero] = ""
         set hero = hero + 1
     endloop
-    call FF_SK_Receive(FF_SF_PREFIX, function FF_SF_OnReceive)
+    call FF_OnMessage(FF_SF_PREFIX, function FF_SF_OnReceive)
     call ForForce(bj_FORCE_PLAYER[0], function FF_SF_Load)
     set FF_SF_saved = FF_SF_Text()
     call TriggerAddAction(FF_SS_saving, function FF_SF_Save)

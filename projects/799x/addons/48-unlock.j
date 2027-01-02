@@ -17,30 +17,17 @@ globals
     timer FF_UL_timer = null
 endglobals
 
-// The place of `char` in `chars`, or -1.
-function FF_UL_Find takes string char, string chars returns integer
-    local integer i = 0
-    loop
-        exitwhen i >= StringLength(chars)
-        if SubString(chars, i, i + 1) == char then
-            return i
-        endif
-        set i = i + 1
-    endloop
-    return -1
-endfunction
-
 // The character code (ASCII) of a digit or letter.
 function FF_UL_Code takes string char returns integer
-    local integer i = FF_UL_Find(char, FF_UL_DIGITS)
+    local integer i = FF_Text_Find(FF_UL_DIGITS, char, 0)
     if i >= 0 then
         return 48 + i
     endif
-    set i = FF_UL_Find(char, FF_UL_UPPER)
+    set i = FF_Text_Find(FF_UL_UPPER, char, 0)
     if i >= 0 then
         return 65 + i
     endif
-    return 97 + FF_UL_Find(char, FF_UL_LOWER)
+    return 97 + FF_Text_Find(FF_UL_LOWER, char, 0)
 endfunction
 
 // The object id that starts at character `at` of `ids`: "n00Q" gives 'n00Q'.

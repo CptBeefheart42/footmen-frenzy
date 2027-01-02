@@ -119,7 +119,7 @@ function FF_SK_TakeOwn takes integer slot, integer hero, string numbers returns 
     set FF_SK_ownSets[slot] = FF_SK_ownSets[slot] + 1
     loop
         exitwhen kind > FF_SK_kinds
-        call SaveInteger(FF_SK_own, FF_SK_Key(slot, hero), kind, S2I(FF_SC_Part(numbers, kind - 1)))
+        call SaveInteger(FF_SK_own, FF_SK_Key(slot, hero), kind, S2I(FF_Text_Part(numbers, kind - 1)))
         set kind = kind + 1
     endloop
 endfunction
@@ -182,22 +182,9 @@ function FF_SK_OnTry takes nothing returns nothing
     endif
 endfunction
 
-// Runs `action` when a message with this prefix comes from any slot.
-function FF_SK_Receive takes string prefix, code action returns nothing
-    local trigger t = CreateTrigger()
-    local integer i = 0
-    loop
-        exitwhen i >= bj_MAX_PLAYER_SLOTS
-        call BlzTriggerRegisterPlayerSyncEvent(t, Player(i), prefix, false)
-        set i = i + 1
-    endloop
-    call TriggerAddAction(t, action)
-    set t = null
-endfunction
-
 function FF_SK_InitChoice takes nothing returns nothing
     set FF_SK_own = InitHashtable()
     set FF_SK_changed = CreateTrigger()
-    call FF_SK_Receive(FF_SK_TRY_PREFIX, function FF_SK_OnTry)
+    call FF_OnMessage(FF_SK_TRY_PREFIX, function FF_SK_OnTry)
     call TimerStart(CreateTimer(), FF_SK_TICK, true, function FF_SK_Tick)
 endfunction

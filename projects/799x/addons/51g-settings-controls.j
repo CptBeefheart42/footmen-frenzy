@@ -26,24 +26,8 @@ globals
     framehandle FF_SC_keyNote = null
 endglobals
 
-// Part `n` (0 first) of a text "a|b|c"; empty past the end.
-function FF_SC_Part takes string text, integer n returns string
-    local string all = text + "|"
-    local integer from = 0
-    local integer stop = FF_SO_Where(all, "|", 0)
-    loop
-        exitwhen stop < 0 or n == 0
-        set from = stop + 1
-        set stop = FF_SO_Where(all, "|", from)
-        set n = n - 1
-    endloop
-    if stop < 0 then
-        return ""
-    endif
-    return SubString(all, from, stop)
-endfunction
-
-// What a key button says: the new key's name, or whose key works without one.
+// What a key button says: the key's name. Without one the hero's skills and items have the game's own keys; any other job
+// has no key at all.
 function FF_SC_KeyText takes integer option returns string
     local string label = FF_KN_Label(FF_KN_Code(FF_SO_mine[option]))
     if option == FF_SC_waiting then
@@ -64,7 +48,7 @@ function FF_SC_Show takes integer option returns nothing
     elseif FF_SC_mark[option] != null then
         call BlzFrameSetVisible(FF_SC_mark[option], place == 1)
     else
-        call BlzFrameSetText(FF_SC_control[option], FF_SC_Part(FF_SC_labels[option], place))
+        call BlzFrameSetText(FF_SC_control[option], FF_Text_Part(FF_SC_labels[option], place))
     endif
 endfunction
 
@@ -79,7 +63,7 @@ function FF_SC_OpenList takes integer option returns nothing
     endif
     loop
         exitwhen i == FF_SC_ENTRIES
-        set label = FF_SC_Part(FF_SC_labels[option], i)
+        set label = FF_Text_Part(FF_SC_labels[option], i)
         call BlzFrameSetVisible(FF_SC_entry[i], label != "")
         call BlzFrameSetText(FF_SC_entry[i], label)
         if label != "" then
@@ -167,7 +151,7 @@ function FF_SC_Clicked takes framehandle f returns nothing
         loop
             exitwhen i == FF_SC_ENTRIES
             if f == FF_SC_entry[i] then
-                call FF_SH_Set(listed, FF_SC_Part(FF_SO_values[listed], i))
+                call FF_SH_Set(listed, FF_Text_Part(FF_SO_values[listed], i))
             endif
             set i = i + 1
         endloop
@@ -175,7 +159,7 @@ function FF_SC_Clicked takes framehandle f returns nothing
     elseif FF_SO_values[option] == FF_SO_ANY_KEY then
         call FF_SC_WaitForKey(option)
     elseif FF_SC_mark[option] != null then
-        call FF_SH_Set(option, FF_SC_Part(FF_SO_values[option], 1 - FF_SE_Choice(option, FF_SO_mine[option])))
+        call FF_SH_Set(option, FF_Text_Part(FF_SO_values[option], 1 - FF_SE_Choice(option, FF_SO_mine[option])))
         call FF_SC_Show(option)
     elseif listed != option then
         call FF_SC_OpenList(option)
@@ -243,6 +227,8 @@ function FF_SC_GameUse takes integer number returns string
         return "Stop"
     elseif number == 'Z' or number == 'X' or number == 'C' or number == 'V' then
         return "one of the hero's skills"
+    elseif number >= FF_KN_NUM0 and FF_Text_Find("124578", I2S(number - FF_KN_NUM0), 0) >= 0 then
+        return "one of the hero's items"
     endif
     return ""
 endfunction
@@ -290,9 +276,7 @@ endfunction
 // Makes the list all drop-downs share, above every window.
 function FF_SC_Init takes nothing returns nothing
     local integer i = 0
-    if FF_CFG_MENU_PAGES_HOTKEYS then
-        call FF_SC_Listen()
-    endif
+    call FF_OnMessage(FF_SC_CHOOSES, function FF_SC_OnChooses)
     set FF_SC_clicks = CreateTrigger()
     call TriggerAddAction(FF_SC_clicks, function FF_SC_OnClick)
     call TriggerAddAction(FF_UI_turned, function FF_SC_ShowAll)

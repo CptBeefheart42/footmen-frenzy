@@ -114,16 +114,7 @@ endfunction
 
 // A player's name without the number of their account, cut to the length every page has room for.
 function FF_ML_Name takes integer slot returns string
-    local string name = udg_orig_player_name[slot]
-    local integer i = 0
-    loop
-        exitwhen i >= StringLength(name) or SubString(name, i, i + 1) == "#"
-        set i = i + 1
-    endloop
-    if i > FF_ML_NAME_ROOM then
-        return SubString(name, 0, FF_ML_NAME_ROOM - 2) + ".."
-    endif
-    return SubString(name, 0, i)
+    return SubString(udg_orig_player_name[slot], 0, FF_Text_End(udg_orig_player_name[slot], "#", 0))
 endfunction
 
 //===========================================================================

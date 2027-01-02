@@ -47,14 +47,6 @@ function FF_SU_Add takes string name returns integer
     return FF_SU_count
 endfunction
 
-// Whether slot `slot` (1-24) is a person, not a bot and not a computer.
-function FF_SU_IsPerson takes integer slot returns boolean
-    local player p = Player(slot - 1)
-    local boolean person = GetPlayerController(p) == MAP_CONTROL_USER and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and not FF_IsBotName(GetPlayerName(p))
-    set p = null
-    return person
-endfunction
-
 // Notes what this computer's player has: own keys and an own zoom.
 function FF_SU_Look takes nothing returns nothing
     local integer option = 1
@@ -206,7 +198,7 @@ function FF_SU_Init takes nothing returns nothing
     call FF_SU_List()
     loop
         exitwhen slot > bj_MAX_PLAYER_SLOTS
-        set FF_SU_person[slot] = FF_SU_IsPerson(slot)
+        set FF_SU_person[slot] = FF_IsPerson(Player(slot - 1))
         if FF_SU_person[slot] then
             if slot > 12 then
                 set FF_SU_observers = FF_SU_observers + 1
@@ -217,7 +209,7 @@ function FF_SU_Init takes nothing returns nothing
         call BlzTriggerRegisterPlayerSyncEvent(receive, Player(slot - 1), FF_SU_PREFIX, false)
         set slot = slot + 1
     endloop
-    call TriggerAddAction(receive, function FF_SU_OnReceive)
+    call FF_OnMessage(FF_SU_PREFIX, function FF_SU_OnReceive)
     call TriggerAddAction(FF_UI_turned, function FF_SU_OnTurn)
     call TimerStart(CreateTimer(), 10.00, true, function FF_SU_Tick)
     set receive = null

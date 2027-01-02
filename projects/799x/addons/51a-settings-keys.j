@@ -16,19 +16,6 @@ globals
     constant string FF_KN_NONE = "none"
 endglobals
 
-// Where the one character `c` stands in `text` (0 first), -1 when it is not there.
-function FF_KN_Place takes string text, string c returns integer
-    local integer i = 0
-    loop
-        exitwhen i >= StringLength(text)
-        if SubString(text, i, i + 1) == c then
-            return i
-        endif
-        set i = i + 1
-    endloop
-    return -1
-endfunction
-
 // Whether a player can choose the key with this number.
 function FF_KN_Known takes integer number returns boolean
     local integer key = number
@@ -52,17 +39,17 @@ function FF_KN_Code takes string name returns integer
         set alt = FF_KN_ALT
     endif
     if StringLength(key) == 1 then
-        set n = FF_KN_Place(FF_KN_LETTERS, key)
+        set n = FF_Text_Find(FF_KN_LETTERS, key, 0)
         if n >= 0 then
             return FF_KN_A + n + alt
         endif
     elseif StringLength(key) == 4 and SubString(key, 0, 3) == "Num" then
-        set n = FF_KN_Place(FF_KN_DIGITS, SubString(key, 3, 4))
+        set n = FF_Text_Find(FF_KN_DIGITS, SubString(key, 3, 4), 0)
         if n >= 0 then
             return FF_KN_NUM0 + n + alt
         endif
     elseif StringLength(key) == 2 and SubString(key, 0, 1) == "F" and alt == 0 then
-        set n = FF_KN_Place("234", SubString(key, 1, 2))
+        set n = FF_Text_Find("234", SubString(key, 1, 2), 0)
         if n >= 0 then
             return FF_KN_F2 + n
         endif

@@ -17,7 +17,7 @@ endfunction
 function FF_SH_OnReceive takes nothing returns nothing
     local string data = BlzGetTriggerSyncData()
     local integer slot = GetPlayerId(GetTriggerPlayer()) + 1
-    local integer equals = FF_SO_Where(data, "=", 0)
+    local integer equals = FF_Text_Find(data, "=", 0)
     local string value = SubString(data, equals + 1, StringLength(data))
     local integer option = 0
     if equals > 0 then

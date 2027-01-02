@@ -60,29 +60,15 @@ function FF_SO_Find takes string name returns integer
     return 0
 endfunction
 
-// Whether an option belongs to the Skins window and not to the Settings window.
-function FF_SO_IsSkin takes integer option returns boolean
-    return SubString(FF_SO_name[option], 0, 5) == "skin."
-endfunction
-
-// Where `part` starts in `text`, looking from `start` on; -1 when it is not there.
-function FF_SO_Where takes string text, string part, integer start returns integer
-    local integer size = StringLength(part)
-    local integer i = start
-    loop
-        exitwhen i + size > StringLength(text)
-        if SubString(text, i, i + size) == part then
-            return i
-        endif
-        set i = i + 1
-    endloop
-    return -1
-endfunction
-
 // Whether `value` is a whole number from `low` to `high`, written the normal way.
 function FF_SO_InRange takes string value, integer low, integer high returns boolean
     local integer n = S2I(value)
     return I2S(n) == value and n >= low and n <= high
+endfunction
+
+// Whether an option belongs to the Skins window and not to the Settings window.
+function FF_SO_IsSkin takes integer option returns boolean
+    return SubString(FF_SO_name[option], 0, 5) == "skin."
 endfunction
 
 // Whether the player's own hotkeys are active (by project.json or in -debug mode).
@@ -99,11 +85,11 @@ function FF_SO_Valid takes integer option, string value returns boolean
     elseif values == FF_SO_ANY_KEY then
         return FF_SO_HotkeysOn() and FF_KN_Code(value) >= 0
     endif
-    set dots = FF_SO_Where(values, "..", 0)
+    set dots = FF_Text_Find(values, "..", 0)
     if dots >= 0 then
         return FF_SO_InRange(value, S2I(SubString(values, 0, dots)), S2I(SubString(values, dots + 2, StringLength(values))))
     endif
-    return FF_SO_Where(value, "|", 0) < 0 and FF_SO_Where("|" + values + "|", "|" + value + "|", 0) >= 0
+    return FF_Text_Find(value, "|", 0) < 0 and FF_Text_Find("|" + values + "|", "|" + value + "|", 0) >= 0
 endfunction
 
 // The value a shared option has for the player of slot `slot` (1-24): the same on every computer.

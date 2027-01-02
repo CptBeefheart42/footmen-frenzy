@@ -47,7 +47,7 @@ function FF_SL_Init takes nothing returns nothing
     local integer i = 0
     loop
         exitwhen i == 12
-        if GetPlayerController(Player(i)) == MAP_CONTROL_USER and GetPlayerSlotState(Player(i)) == PLAYER_SLOT_STATE_PLAYING then
+        if FF_IsConnected(Player(i)) then
             call TriggerRegisterPlayerUnitEvent(t, Player(i), EVENT_PLAYER_UNIT_SELECTED, null)
             call TriggerRegisterPlayerUnitEvent(t, Player(i), EVENT_PLAYER_UNIT_DESELECTED, null)
         endif

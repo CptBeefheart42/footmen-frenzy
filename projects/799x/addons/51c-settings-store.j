@@ -46,7 +46,7 @@ endfunction
 
 // One row of the file. A choice the player made in this game stays; a value that is not allowed counts for nothing.
 function FF_SS_TakeRow takes string row returns nothing
-    local integer equals = FF_SO_Where(row, "=", 0)
+    local integer equals = FF_Text_Find(row, "=", 0)
     local string name = SubString(row, 0, equals)
     local string value = SubString(row, equals + 1, StringLength(row))
     local integer option
@@ -77,10 +77,7 @@ function FF_SS_Load takes nothing returns nothing
     endif
     loop
         exitwhen from >= StringLength(data)
-        set till = FF_SO_Where(data, ";", from)
-        if till < 0 then
-            set till = StringLength(data)
-        endif
+        set till = FF_Text_End(data, ";", from)
         call FF_SS_TakeRow(SubString(data, from, till))
         set from = till + 1
     endloop
@@ -115,10 +112,7 @@ function FF_SS_WithOthers takes string text returns string
     local integer till
     loop
         exitwhen from >= StringLength(FF_SS_others)
-        set till = FF_SO_Where(FF_SS_others, ";", from + 1)
-        if till < 0 then
-            set till = StringLength(FF_SS_others)
-        endif
+        set till = FF_Text_End(FF_SS_others, ";", from + 1)
         exitwhen StringLength(text) + till - from > FF_SS_ROOM
         set text = text + SubString(FF_SS_others, from, till)
         set from = till

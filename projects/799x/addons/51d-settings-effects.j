@@ -16,7 +16,7 @@ endglobals
 // The vote that stands for a value: its place in `values` ("ask|allow|none": ask 0, allow 1, none 2).
 function FF_SE_Choice takes integer option, string value returns integer
     local string values = "|" + FF_SO_values[option] + "|"
-    local integer stop = FF_SO_Where(values, "|" + value + "|", 0)
+    local integer stop = FF_Text_Find(values, "|" + value + "|", 0)
     local integer n = 0
     local integer i = 0
     loop
