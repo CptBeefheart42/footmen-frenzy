@@ -4,6 +4,7 @@
 -- numbers) has to be the same on all of them. In the real game any difference throws a player out.
 -- A scenario calls it with whether the players switch debug mode on, which turns on their own keys in the running game.
 local M = require("modes")
+local again = require("again")
 return function(debug)
 local KEYS = FF_CFG_MENU_PAGES_HOTKEYS or debug   -- own keys are on
 local OWN = "H04T=3"   -- the first player's hero with its own skins, in ff-skins.txt
@@ -151,14 +152,10 @@ local function play(view)
     state("end")
 end
 
-if arg[5] then return play(tonumber(arg[5])) end
+if again.words[1] then return play(tonumber(again.words[1])) end
 
 local runs = {}
-for _, view in ipairs({ 1, 2, 14 }) do
-    local command = {}
-    for _, word in ipairs({ arg[-1], arg[0], arg[1], arg[2], arg[3], arg[4], tostring(view) }) do command[#command + 1] = '"' .. word .. '"' end
-    runs[#runs + 1] = { view = view, pipe = assert(io.popen(table.concat(command, " ") .. " 2>&1")) }
-end
+for _, view in ipairs({ 1, 2, 14 }) do runs[#runs + 1] = { view = view, pipe = again.start(tostring(view)) } end
 for _, run in ipairs(runs) do
     run.states, run.trouble = {}, {}
     for line in run.pipe:lines() do

@@ -64,6 +64,8 @@ it plays one game several times, each time as another player's computer, and com
 | `engine/api.lua` | the scenario API for setting up and playing a game |
 | `engine/checks.lua` | the scenario API for reading the map's files and checking them |
 | `modes.lua` | shared steps and checks of the game-mode scenarios (`*_mode_*`): dialog, vote, taverns, gold pool |
+| `again.lua` | starts more games from one scenario: the same match on several computers, or the next match with the files of the last |
+| `settings_game.lua` | one match on the computers of three players with different settings, compared step by step |
 | `unit_types.lua` | unit facts the script cannot read from the map: bases, towers, shops, spawns, creep prices |
 | `contract.py` | the bot-parser contract check (below) |
 
