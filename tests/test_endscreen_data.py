@@ -62,6 +62,9 @@ class MatchLogTest(unittest.TestCase):
         asked = {code: items[code]['igol'] for code in sold | set(listed) if items.get(code, {}).get('igol')}
         self.assertGreater(len(asked), 90)
         self.assertEqual({code: listed.get(code) for code in asked}, asked)
+        free = {code for code in sold if items.get(code, {}).get('igol') == 0}
+        # the shop's data names I032, but there is no such item
+        self.assertEqual(sold - set(listed) - free, {'I032'}, 'sold without a price in the list')
 
     @staticmethod
     def prices(kind: str) -> dict[str, int]:
