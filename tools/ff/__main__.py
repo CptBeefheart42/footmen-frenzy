@@ -118,6 +118,7 @@ SIM_VARIANTS = {'799x-pertav': ('799x', {'taverns': {'per_player': True}}),
                 '799x-nopool': ('799x', {'pooling': {'pub_open_s': -1}}),
                 '799x-guardian': ('799x', {'heroes': {'guardian': True}}),
                 '799x-nomenu': ('799x', {'menu': {'settings': False}}),
+                '799x-oldend': ('799x', {'end_screen': {'on': False}}),
                 '799x-hotkeys': ('799x', {'menu': {'pages': {'hotkeys': True}}})}
 
 

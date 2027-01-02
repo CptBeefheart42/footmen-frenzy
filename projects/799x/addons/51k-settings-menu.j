@@ -52,7 +52,8 @@ endfunction
 function FF_SM_BuildEndScreen takes framehandle page returns nothing
     call FF_UI_Text("FFHead", page, "End screen", 0, 0, 400, 34)
     call FF_UI_Text("FFText", page, "When the game ends", 0, 34, 440, 42)
-    call FF_SC_List(FF_SO_END_SCREEN, "New (winners scene)|Old (skip, end earlier)", page, 464, 36)
+    call FF_SC_List(FF_SO_END_SCREEN, "Show the end screen|Leave after 10 seconds", page, 464, 36)
+    call FF_UI_Text("FFText", page, FF_UI_GREY + "Only for you|r", 0, 76, 440, 42)
 endfunction
 
 // Builds and shows the Hotkeys page when enabled mid-game (e.g. in -debug mode).

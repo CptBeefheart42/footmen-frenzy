@@ -42,6 +42,9 @@
         "credits": true
       }
     },
+    "end_screen": {
+      "on": true
+    },
     "winners": {
       "troops": 36,
       "scene": "city",

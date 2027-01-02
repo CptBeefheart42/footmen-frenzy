@@ -3,8 +3,10 @@
 // When the winner is declared (END_DeclareWinner, hooked in anchors.txt) the war stops and a show of five pages begins:
 // the winners on their hill of gold (49c-winners.j), then the match, the teams, the stats and the awards (49d-endpages.j).
 // Everybody turns their own pages, with the tabs, the arrows or the mouse wheel on the strip at the top, or with the left
-// and right arrow keys and Tab, and the show stays until the player ends the game. The map's victory and defeat windows, which end the game 20 seconds after the win, come
-// up only for the league's bots, which leave by themselves (anchors.txt).
+// and right arrow keys and Tab, and the show stays until the player ends the game. The game of a player who chose "Leave
+// after 10 seconds" in the settings ends by itself. The map's victory and defeat windows, which end the game 20 seconds
+// after the win, come up only for the league's bots, which leave by themselves (anchors.txt). project.json switches the
+// show off ("end_screen", "on"); then everybody gets those windows.
 //
 // Two more scenes belong to the pages: on "Teams" every player sees their own base rise from the ground again with their
 // hero in front of it (a watcher sees any player's), and on "Awards" the heroes stand on their cards in a black sky, high
@@ -33,12 +35,14 @@ globals
     constant real FF_ES_SKY_WIDE = 1.7
     // "End game" works from this step on (6 seconds): people still click units when the show begins
     constant integer FF_ES_LOCK = 200
+    // and from this one on (10 seconds) the game ends for those who do not want to stay
+    constant integer FF_ES_ENOUGH = 333
     boolean FF_ES_on = false
     // whether the running game goes on afterwards (debug mode), or the game is won and stays open (read by anchors.txt)
     boolean FF_ES_goesOn = false
     boolean FF_ES_stays = false
-    // whether each slot (1-24) wants the new end screen; true by default, updated by 51d-settings-effects.j
-    boolean array FF_ES_wants
+    // who does not want to stay, by slot (1-24): the option "When the game ends" (51d-settings-effects.j)
+    boolean array FF_ES_leaves
     // the game was won behind a show of debug mode: that show makes way for the real one
     boolean FF_ES_won = false
     // who destroyed the last base (set by anchors.txt: the map declares the winner before the match log hears of it)
@@ -287,6 +291,60 @@ function FF_ES_FreeCameras takes nothing returns nothing
     endloop
 endfunction
 
+// A player is done: their game ends with the result they have, and the score screen comes up.
+function FF_ES_Leave takes player p returns nothing
+    local integer slot = GetPlayerId(p) + 1
+    local boolean won = slot <= 12 and FF_EV_here[slot] and FF_EV_place[(slot - 1) / 3 + 1] == 1
+    set FF_ES_page[slot - 1] = 0
+    if won then
+        call RemovePlayer(p, PLAYER_GAME_RESULT_VICTORY)
+    else
+        call RemovePlayer(p, PLAYER_GAME_RESULT_DEFEAT)
+    endif
+    if GetLocalPlayer() == p then
+        call EndGame(true)
+    endif
+endfunction
+
+// Ends the game of everybody who does not want to stay.
+function FF_ES_SendOut takes nothing returns nothing
+    local integer i = 0
+    loop
+        exitwhen i >= FF_ES_WATCHERS
+        if FF_ES_leaves[i + 1] and FF_ES_page[i] > 0 and FF_IsPerson(Player(i)) then
+            call FF_ES_Leave(Player(i))
+        endif
+        set i = i + 1
+    endloop
+endfunction
+
+function FF_ES_CloseQuestion takes integer slot, dialog question returns nothing
+    if question != null then
+        call DialogDisplay(Player(slot - 1), question, false)
+    endif
+endfunction
+
+// Takes the map's questions off everybody's screen; they would stand in front of the pages.
+function FF_ES_CloseQuestions takes nothing returns nothing
+    local integer slot = 1
+    loop
+        exitwhen slot > 12
+        call FF_ES_CloseQuestion(slot, FFStartDialog)
+        call FF_ES_CloseQuestion(slot, FFVoteDlg[slot])
+        call FF_ES_CloseQuestion(slot, Tavern_AllyDialog[slot])
+        call FF_ES_CloseQuestion(slot, udg_dlg_mode[slot])
+        call FF_ES_CloseQuestion(slot, udg_dlg_pool[slot])
+        call FF_ES_CloseQuestion(slot, udg_dlg_pool_th[slot])
+        call FF_ES_CloseQuestion(slot, udg_dlg_swap[slot])
+        call FF_ES_CloseQuestion(slot, udg_dlg_downgrade[slot])
+        call FF_ES_CloseQuestion(slot, udg_dlg_forfeit[slot])
+        call FF_ES_CloseQuestion(slot, udg_dlg_votekick[slot])
+        call FF_ES_CloseQuestion(slot, udg_Votekick_Dialog_Initiate)
+        call FF_ES_CloseQuestion(slot, udg_Votekick_Dialog_YesNo)
+        set slot = slot + 1
+    endloop
+endfunction
+
 // Runs the show: makes the pages while the winners' scene is on, and draws.
 function FF_ES_Tick takes nothing returns nothing
     local integer i = 0
@@ -316,6 +374,10 @@ function FF_ES_Tick takes nothing returns nothing
         call FF_WN_Interface(true)
         call FF_WN_ClearMap()
         call FF_ES_FreeCameras()
+        call FF_ES_CloseQuestions()
+    endif
+    if FF_ES_ticks == FF_ES_ENOUGH and not FF_ES_goesOn then
+        call FF_ES_SendOut()
     endif
     loop
         exitwhen i >= FF_ES_WATCHERS
@@ -332,42 +394,9 @@ function FF_ES_Tick takes nothing returns nothing
     endif
 endfunction
 
-// A player is done: their game ends with the result they have, and the score screen comes up.
-function FF_ES_Leave takes player p returns nothing
-    local integer slot = GetPlayerId(p) + 1
-    local boolean won = slot <= 12 and FF_EV_here[slot] and FF_EV_place[(slot - 1) / 3 + 1] == 1
-    set FF_ES_page[slot - 1] = 0
-    if won then
-        call RemovePlayer(p, PLAYER_GAME_RESULT_VICTORY)
-    else
-        call RemovePlayer(p, PLAYER_GAME_RESULT_DEFEAT)
-    endif
-    if GetLocalPlayer() == p then
-        call EndGame(true)
-    endif
-endfunction
-
-// Whether at least one active non-bot human player wants the new end screen.
-function FF_ES_AnyoneWants takes nothing returns boolean
-    local integer i = 0
-    local player p
-    loop
-        exitwhen i >= FF_ES_WATCHERS
-        set p = Player(i)
-        if FF_ES_wants[i + 1] and GetPlayerController(p) == MAP_CONTROL_USER and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and not FF_IsBotName(GetPlayerName(p)) then
-            set p = null
-            return true
-        endif
-        set i = i + 1
-    endloop
-    set p = null
-    return false
-endfunction
-
 // Behind the black screen: builds the scenes and starts the show. A game nobody had a hero in begins with the match.
 function FF_ES_Open takes nothing returns nothing
-    local integer i = 0
-    local player p
+    local integer i = 1
     set FF_EP_first = 1
     if FF_WN_count > 0 then
         call FF_WN_Open()
@@ -376,7 +405,6 @@ function FF_ES_Open takes nothing returns nothing
     endif
     call FF_EP_GiveAwards()
     call FF_ES_MakeStars()
-    set i = 1
     loop
         exitwhen i > 12
         call FF_ES_MakeHome(i)
@@ -386,11 +414,7 @@ function FF_ES_Open takes nothing returns nothing
     set i = 0
     loop
         exitwhen i >= FF_ES_WATCHERS
-        if FF_ES_goesOn or FF_ES_wants[i + 1] then
-            set FF_ES_page[i] = FF_EP_first
-        else
-            set FF_ES_page[i] = 0
-        endif
+        set FF_ES_page[i] = FF_EP_first
         set FF_ES_shown[i] = FF_ES_SlotOf(i)
         set FF_ES_clock[i] = 0.0
         set i = i + 1
@@ -401,23 +425,12 @@ function FF_ES_Open takes nothing returns nothing
     set FF_ES_drawn = 0
     call FF_ES_Black(false, 0.6)
     call TimerStart(FF_ES_timer, FF_ES_STEP, true, function FF_ES_Tick)
-    if not FF_ES_goesOn then
-        set i = 0
-        loop
-            exitwhen i >= FF_ES_WATCHERS
-            set p = Player(i)
-            if not FF_ES_wants[i + 1] and GetPlayerController(p) == MAP_CONTROL_USER and GetPlayerSlotState(p) == PLAYER_SLOT_STATE_PLAYING and not FF_IsBotName(GetPlayerName(p)) then
-                call FF_ES_Leave(p)
-            endif
-            set i = i + 1
-        endloop
-        set p = null
-    endif
 endfunction
 
 // The screen is black: takes the game's own interface away and lets the beaten heroes fall.
 function FF_ES_Set takes nothing returns nothing
     call FF_ES_FreeCameras()
+    call FF_ES_CloseQuestions()
     call FF_WN_Enter()
     set FF_WN_watching = FF_WN_count > 0
     if FF_WN_count > 0 then
@@ -593,14 +606,14 @@ function FF_ES_OnKey takes nothing returns nothing
     endif
 endfunction
 
-// The game is won: called by name from END_DeclareWinner (anchors.txt). In 6v6, teams 1 and 4 play teams 2 and 3.
+// The game is won: called by name from END_DeclareWinner (anchors.txt).
 function FF_ES_OnGameEnd takes nothing returns nothing
     local integer team = 1
     local integer winner = 0
     if FF_ES_on then
         if FF_ES_goesOn then
             set FF_ES_won = true
-            set FF_ES_stays = true
+            set FF_ES_stays = FF_CFG_END_SCREEN_ON
         endif
         return
     endif
@@ -622,7 +635,7 @@ function FF_ES_OnGameEnd takes nothing returns nothing
     endif
     call FF_ML_Freeze(winner)
     call FF_EV_FromLog(winner)
-    if FF_ES_AnyoneWants() then
+    if FF_CFG_END_SCREEN_ON then
         call FF_ES_Start(false)
     endif
 endfunction
@@ -657,7 +670,6 @@ function FF_ES_Init takes nothing returns nothing
     call TriggerAddAction(FF_FR_wheels, function FF_ES_OnWheel)
     loop
         exitwhen i >= FF_ES_WATCHERS
-        set FF_ES_wants[i + 1] = true
         call BlzTriggerRegisterPlayerKeyEvent(keys, Player(i), OSKEY_LEFT, 0, true)
         call BlzTriggerRegisterPlayerKeyEvent(keys, Player(i), OSKEY_RIGHT, 0, true)
         call BlzTriggerRegisterPlayerKeyEvent(keys, Player(i), OSKEY_TAB, 0, true)

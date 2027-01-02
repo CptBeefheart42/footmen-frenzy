@@ -1,7 +1,6 @@
 -- End screen + Settings integration:
 --   1. Opening the End Screen closes any open Settings/Skins window, hides top-bar buttons, and blocks F9/F8.
---   2. Settings -> End screen lets a player opt out ("off") to skip the new end screen and end earlier,
---      while default ("scene") starts on the Winners scene (page 1).
+--   2. The option "When the game ends" can be chosen and reset; what it does is in 799x_endscreen_leave.
 local M = require("modes")
 M.boot(); M.pick("pub")
 for _, slot in ipairs({ 1, 2, 4 }) do M.votePool(slot, true); M.voteHero(slot, "AP") end
@@ -9,7 +8,7 @@ T.advance(5); T.pickHeroes(); T.advance(5)
 
 T.check("Settings -> End screen defaults to scene and closes/blocks menus during -endscreen", function()
     T.eq(FF_SO_Of(1, FF_SO_END_SCREEN), "scene", "default is scene")
-    T.eq(FF_ES_wants[1], true, "slot 1 wants new end screen by default")
+    T.ok(not FF_ES_leaves[1], "slot 1 stays by default")
 
     -- Open Settings window, then trigger debug -endscreen
     T.key(1, OSKEY_F9); T.advance(0.2)
@@ -33,22 +32,26 @@ T.check("Settings -> End screen defaults to scene and closes/blocks menus during
     T.ok(FF_TB_skinsButton.visible, "Skins top-bar button restored")
 end)
 
-T.check("choosing Old end screen in Settings -> End screen skips the new end screen and ends earlier for that player", function()
-    -- Slot 1 opens Settings -> End screen and picks "off"; slot 2 keeps default "scene"
-    T.key(1, OSKEY_F9); T.advance(0.2)
-    T.clickFrame(1, FF_UI_pageButton[FF_SM_endScreen]); T.advance(0.2)
-    T.ok(T.frameVisible(FF_UI_pageFrame[FF_SM_endScreen]), "End screen settings page opens")
-    T.clickFrame(1, FF_SC_control[FF_SO_END_SCREEN]); T.advance(0.2)
-    T.clickFrame(1, FF_SC_entry[1]); T.advance(0.5)
-    T.key(1, OSKEY_ESCAPE); T.advance(0.2)
-
-    T.eq(FF_SO_Of(1, FF_SO_END_SCREEN), "off", "slot 1 synced off")
-    T.eq(FF_ES_wants[1], false, "slot 1 opted out")
-    T.eq(FF_ES_wants[2], true, "slot 2 still wants new end screen")
-
-    -- Trigger real game end (-endgame 1); -killme takes up to 20s + 3s for FF_ES_Open
-    T.chat(1, "-endgame 1"); T.advance(25)
-    T.ok(FF_ES_stays, "end screen stays open for slot 2")
-    T.eq(FF_ES_page[0], 0, "slot 1 skipped the new end screen and ended early")
-    T.eq(FF_ES_page[1], 1, "slot 2 starts on Winners scene (page 1)")
+-- a question of the map and the Skins window are open when the game is won
+T.key(1, OSKEY_F9); T.advance(0.2)
+T.clickFrame(1, FF_UI_pageButton[FF_SM_endScreen]); T.advance(0.2)
+T.clickFrame(1, FF_SC_control[FF_SO_END_SCREEN]); T.clickFrame(1, FF_SC_entry[1]); T.advance(0.5)
+T.check("the option on the page reaches the game, and Reset takes it back", function()
+    T.eq(FF_SC_control[FF_SO_END_SCREEN].text, "Leave after 10 seconds", "what the button says")
+    T.eq(FF_SO_Of(1, FF_SO_END_SCREEN), "off", "slot 1")
+    T.clickFrame(1, FF_SM_reset); T.advance(0.5)
+    T.eq(FF_SO_Of(1, FF_SO_END_SCREEN), "scene", "slot 1 after Reset")
+end)
+T.key(1, OSKEY_F8); T.advance(0.2)
+M.untilPoolOpen(); M.openPool(2)
+T.gold(1, 1000)
+T.chat(1, "-endgame 1"); T.advance(25)
+T.check("nothing of the game stands in front of the real end screen or works behind it", function()
+    T.ok(FF_ES_on and FF_ES_stays, "it is on, and stays")
+    T.eq(#T.buttons(2), 0, "the pool menu of slot 2")
+    T.ok(not T.frameVisible(FF_UI_window[FF_SW_window]), "the Skins window")
+    local gold = T.gold(1)
+    T.key(1, OSKEY_F8); T.key(1, OSKEY_F3); T.advance(1)
+    T.ok(not T.frameVisible(FF_UI_window[FF_SW_window]), "F8 does not open it again")
+    T.eq(#T.buttons(1), 0, "F3 asks nothing"); T.eq(T.gold(1), gold, "and sends nothing")
 end)

@@ -23,7 +23,7 @@ REPO = HERE.parents[1]
 MAPS = ('799x', 'solo')
 # Variants of a map built with some settings changed (tools/ff SIM_VARIANTS): their own scenarios run on them, and those
 # of the map whose names start like this.
-VARIANTS = {'799x-pertav': (), '799x-nopool': (), '799x-guardian': (), '799x-nomenu': (), '799x-hotkeys': ('799x_settings_',)}
+VARIANTS = {'799x-pertav': (), '799x-nopool': (), '799x-guardian': (), '799x-nomenu': (), '799x-oldend': (), '799x-hotkeys': ('799x_settings_',)}
 
 
 @dataclass

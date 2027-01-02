@@ -5,6 +5,11 @@
 
 function FF_MA_AfkKick takes nothing returns nothing
     local player p = Player(FF_afk_slot - 1)
+    // the game is won: whoever still looks at the end screen may stay
+    if FF_gr_ended then
+        set p = null
+        return
+    endif
     call CustomDefeatBJ(p, "Removed from the game (AFK).")
     set udg_Votekick_Target_Player = p
     set udg_Votekick_Defeat_Kicked_Player = true
