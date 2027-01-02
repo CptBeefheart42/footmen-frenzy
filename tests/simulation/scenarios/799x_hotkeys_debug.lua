@@ -1,4 +1,4 @@
--- With project.json hotkeys=false: the Hotkeys page is hidden (not greyed out) in normal games, and becomes
+-- With project.json hotkeys=false: the Hotkeys page is hidden in normal games, and becomes
 -- available and fully functional once -debug is enabled.
 local M = require("modes")
 T.putFile("ff-settings.txt", "FFS1;key.clear=J")
@@ -12,10 +12,9 @@ T.abilities(hero, { { code = "AHhb", x = 0, y = 2 } })
 T.advance(2)
 T.selectOnly(hero)
 
-T.check("before -debug: Hotkeys button is hidden (no greyed-out label) and saved keys do nothing", function()
+T.check("before -debug: Hotkeys button is hidden and saved keys do nothing", function()
     local btn = FF_UI_pageButton[FF_SM_hotkeys]
     T.ok(not T.frameVisible(btn), "button hidden")
-    T.eq(btn.enabled, false, "button disabled while hidden")
     T.eq(btn.text, "Hotkeys", "no (later) suffix")
     local forced = #T.forcedKeys()
     local clears = T.textClears()
@@ -24,7 +23,11 @@ T.check("before -debug: Hotkeys button is hidden (no greyed-out label) and saved
     T.eq(T.textClears(), clears, "saved clear key inactive before -debug")
 end)
 
+FF_SH_Set(FF_SO_POOL_KEEP, "150"); T.advance(0.2)
 T.chat(1, "-debug"); T.advance(2)
+T.check("a choice made just before -debug is saved, and the keys stay", function()
+    T.eq(T.saved("ff-settings.txt"), "FFS1;pool.keep=150;key.clear=J", "file")
+end)
 
 T.check("after -debug: Hotkeys page appears, saved keys work, and rebinding works", function()
     local btn = FF_UI_pageButton[FF_SM_hotkeys]

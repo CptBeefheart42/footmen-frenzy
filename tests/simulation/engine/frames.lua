@@ -56,7 +56,9 @@ function W.fireFrame(slot, frame, event, value)
         function(r) return r.frame == frame and r.frameEvent == event end)
 end
 
+-- A slider keeps within its range, a scroll bar goes as far as it can.
 function BlzFrameSetValue(f, v)
+    if f and f.low then v = math.max(f.low, math.min(f.high, v)) end
     if not f or f.value == v or (f.scrolls and not T.frameVisible(f)) then return end
     f.value = v
     W.schedule(W.now, function() W.fireFrame((W.localPlayer or 0) + 1, f, FRAMEEVENT_SLIDER_VALUE_CHANGED, v) end)

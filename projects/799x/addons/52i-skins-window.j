@@ -120,14 +120,14 @@ function FF_SW_Build takes nothing returns nothing
     set window = FF_UI_window[FF_SW_window]
     set FF_SW_clicks = CreateTrigger()
     call TriggerAddAction(FF_SW_clicks, function FF_SW_OnClick)
-    set FF_SW_general = FF_UI_Page(FF_SW_window, "General", true)
+    set FF_SW_general = FF_UI_Page(FF_SW_window, "skins", "General", true)
     call FF_UI_Text("FFText", FF_UI_pageFrame[FF_SW_general], FF_UI_GREY + "What all your heroes wear, except those with their own skins|r", 0, 2, 794, 44)
-    set FF_SW_heroes = FF_UI_Page(FF_SW_window, "Custom heroes", true)
+    set FF_SW_heroes = FF_UI_Page(FF_SW_window, "skins_heroes", "Custom heroes", true)
     set FF_SW_count = FF_UI_Text("FFNote", FF_UI_pageButton[FF_SW_heroes], "", 110, 0, 76, 40)
     call FF_HT_Build(FF_UI_pageFrame[FF_SW_heroes], FF_SW_clicks)
     call FF_SW_BuildHead(FF_UI_pageFrame[FF_SW_heroes])
     set FF_UI_navY[FF_SW_window] = 526
-    set page = FF_UI_Page(FF_SW_window, "How it works", true)
+    set page = FF_UI_Page(FF_SW_window, "skins_help", "How it works", true)
     call FF_SI_Build(FF_UI_pageFrame[page])
     call FF_SR_Build(window, FF_SW_clicks)
     call FF_SC_Check(FF_SO_SKIN_OTHERS, window, 42, 588)

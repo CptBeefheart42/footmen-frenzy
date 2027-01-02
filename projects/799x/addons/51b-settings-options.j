@@ -33,6 +33,8 @@ globals
     integer FF_SO_HERO_KEYS = 0
     constant integer FF_SO_HERO_KEY_COUNT = 10
     constant string FF_SO_ANY_KEY = "<key>"
+    // whether players can choose their own keys: with the page "Hotkeys" in project.json, or in debug mode
+    boolean FF_SO_ownKeys = false
 endglobals
 
 // Adds an option; returns its number. `values` is "a|b|c" for a choice of words, "0..99" for a whole number in a range,
@@ -66,24 +68,14 @@ function FF_SO_InRange takes string value, integer low, integer high returns boo
     return I2S(n) == value and n >= low and n <= high
 endfunction
 
-// Whether an option belongs to the Skins window and not to the Settings window.
-function FF_SO_IsSkin takes integer option returns boolean
-    return SubString(FF_SO_name[option], 0, 5) == "skin."
-endfunction
-
-// Whether the player's own hotkeys are active (by project.json or in -debug mode).
-function FF_SO_HotkeysOn takes nothing returns boolean
-    return FF_CFG_MENU_PAGES_HOTKEYS or FF_DBG_on
-endfunction
-
-// Whether an option can have this value. Without the page "Hotkeys" no key can be chosen: every key is the standard one.
+// Whether an option can have this value. While own keys are off (FF_SO_ownKeys) every key is the standard one.
 function FF_SO_Valid takes integer option, string value returns boolean
     local string values = FF_SO_values[option]
     local integer dots
     if value == null or value == "" then
         return false
     elseif values == FF_SO_ANY_KEY then
-        return FF_SO_HotkeysOn() and FF_KN_Code(value) >= 0
+        return FF_SO_ownKeys and FF_KN_Code(value) >= 0
     endif
     set dots = FF_Text_Find(values, "..", 0)
     if dots >= 0 then

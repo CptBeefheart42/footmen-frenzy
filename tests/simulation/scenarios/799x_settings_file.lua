@@ -83,11 +83,11 @@ T.check("a file that can't be read for a moment loses nothing", function()
 end)
 T.filesUnreadable(false)
 
-FF_SH_Reset()
+for page = 1, FF_UI_pages do FF_SM_ResetPage(page) end
 T.advance(2)
 T.check("reset takes back every option the map knows, and keeps what other map versions wrote", function()
     T.eq(T.saved("ff-settings.txt"), KEYS and "FFS1;skin.hero=7" or "FFS1;key.clear=Alt-Q;key.summons=F9;skin.hero=7", "ff-settings.txt")
-    T.eq(T.saved("ff-config.txt"), KEYS and "1800|K1000000000000000000000000000000" or "1800|K1081000000000000000000000000000", "ff-config.txt: the hero keys")
+    T.eq(T.saved("ff-config.txt"), KEYS and "1650|K1000000000000000000000000000000" or "1650|K1081000000000000000000000000000", "ff-config.txt: the zoom and the hero keys")
     T.eq(udg_pool_threshold[1], 0, "the reserve counts as well")
 end)
 

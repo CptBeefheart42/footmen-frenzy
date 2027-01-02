@@ -7,6 +7,8 @@
 
 globals
     framehandle array FF_SC_control
+    // the page a control stands on
+    framehandle array FF_SC_page
     // a drop-down's words "a|b|c", one for each value of its option
     string array FF_SC_labels
     // the check mark of a check box
@@ -21,7 +23,6 @@ globals
     integer FF_SC_waiting = 0
     // for each slot, in every game alike: whether that player is choosing a key
     boolean array FF_SC_choosing
-    boolean FF_SC_listening = false
     constant string FF_SC_CHOOSES = "ffkey"
     framehandle FF_SC_keyNote = null
 endglobals
@@ -32,8 +33,10 @@ function FF_SC_KeyText takes integer option returns string
     local string label = FF_KN_Label(FF_KN_Code(FF_SO_mine[option]))
     if option == FF_SC_waiting then
         return FF_UI_GOLD + "Press a key|r"
-    elseif label == "" then
+    elseif label == "" and FF_SO_standard[option] == FF_KN_NONE then
         return FF_UI_GREY + "Standard|r"
+    elseif label == "" then
+        return FF_UI_GREY + "No key|r"
     endif
     return label
 endfunction
@@ -183,18 +186,21 @@ endfunction
 // A drop-down for an option; `labels` are the words for its values "a|b|c", in the same order.
 function FF_SC_List takes integer option, string labels, framehandle parent, integer x, integer y returns nothing
     set FF_SC_labels[option] = labels
+    set FF_SC_page[option] = parent
     set FF_SC_control[option] = FF_UI_Button("FFListButton", parent, "", x, y, 330, 38, FF_SC_clicks)
     call FF_SC_Picture("FFArrow", FF_SC_control[option], 296, 10, 18)
 endfunction
 
 // A check box for an option with the values "off|on".
 function FF_SC_Check takes integer option, framehandle parent, integer x, integer y returns nothing
+    set FF_SC_page[option] = parent
     set FF_SC_control[option] = FF_UI_Button("FFCheckBox", parent, "", x, y, 36, 36, FF_SC_clicks)
     set FF_SC_mark[option] = FF_SC_Picture("FFCheckMark", FF_SC_control[option], 0, 0, 36)
 endfunction
 
 // A button that shows an option's key and takes a new one.
 function FF_SC_Key takes integer option, framehandle parent, integer x, integer y, integer w returns nothing
+    set FF_SC_page[option] = parent
     set FF_SC_control[option] = FF_UI_Button("FFKeyButton", parent, "", x, y, w, 38, FF_SC_clicks)
 endfunction
 
@@ -253,24 +259,6 @@ function FF_SC_TakeKey takes string key returns nothing
     call FF_SH_Set(option, key)
     call BlzFrameSetText(FF_SC_keyNote, note)
     call FF_SC_Show(option)
-endfunction
-
-// Hears of every player who chooses a key.
-function FF_SC_Listen takes nothing returns nothing
-    local trigger t
-    local integer i = 0
-    if FF_SC_listening then
-        return
-    endif
-    set FF_SC_listening = true
-    set t = CreateTrigger()
-    loop
-        exitwhen i >= bj_MAX_PLAYER_SLOTS
-        call BlzTriggerRegisterPlayerSyncEvent(t, Player(i), FF_SC_CHOOSES, false)
-        set i = i + 1
-    endloop
-    call TriggerAddAction(t, function FF_SC_OnChooses)
-    set t = null
 endfunction
 
 // Makes the list all drop-downs share, above every window.

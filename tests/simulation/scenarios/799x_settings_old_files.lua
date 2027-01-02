@@ -19,6 +19,7 @@ local RELEASES = {
     { folder = "skins-1", files = { "ff-settings.txt", "ff-skins.txt" }, zoom = "", own = { H005 = "2", E00F = "0" }, options = {
         ["camera.observer"] = "auto", ["pool.keep"] = "150", ["pool.menu"] = "on", ["vote.pool"] = "allow", ["vote.heroes"] = "ap",
         ["skin.veil"] = "3", ["skin.others"] = "off", ["key.clear"] = "Alt-Q", ["key.pool"] = "G", ["key.summons"] = "Num7" } },
+    { folder = "endscreen-1", files = { "ff-settings.txt" }, zoom = "", options = { ["endscreen.show"] = "off" } },
 }
 for _, release in ipairs(RELEASES) do
     T.removeFiles()

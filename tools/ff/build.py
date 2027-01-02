@@ -25,6 +25,7 @@ import blobs
 import json
 import lookup
 import releases
+import info_texts
 import skin_owners
 import toolchain
 import whats_new
@@ -222,8 +223,8 @@ def add_settings(project: Project, folder: Path) -> None:
 
 def generated_addons(project: Project) -> dict[str, str]:
     """File name -> text of the addons the build makes: the project's settings as constants (05-settings.j), and the
-    texts of the "What's new" page (06-whats-new.j) for a map with the Settings window, and who owns the skins of the
-    shop (07-skin-owners.j) for a map with a list of owners.
+    texts of the info pages (06-whats-new.j, 08-info-pages.j) for a map with the Settings window, and who owns the
+    skins of the shop (07-skin-owners.j) for a map with a list of owners.
 
     Raises:
         BuildError: The newest release notes have no changes for this map, or the list of skin owners can't be used.
@@ -234,6 +235,7 @@ def generated_addons(project: Project) -> dict[str, str]:
             addons['06-whats-new.j'] = whats_new.addon(whats_new.newest_notes(RELEASE_NOTES), project.family)
         except ValueError as error:
             raise BuildError(str(error)) from error
+        addons[info_texts.ADDON] = info_texts.addon(project)
     if project.skin_owners.is_file():
         try:
             owners = skin_owners.read(project.skin_owners, skin_owners.groups(project.addons))

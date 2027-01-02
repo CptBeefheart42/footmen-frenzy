@@ -49,34 +49,47 @@ function FF_SH_Set takes integer option, string value returns nothing
     endif
 endfunction
 
-// Sets every option this map knows back to its standard value.
-function FF_SH_Reset takes nothing returns nothing
+// A player chose the gold they keep in the pool menu (anchors.txt): the option follows.
+function FF_SH_KeepFromMenu takes nothing returns nothing
+    if FF_CFG_MENU_SETTINGS and GetLocalPlayer() == ConvertedPlayer(udg_temp_playernumber) then
+        call FF_SH_Set(FF_SO_POOL_KEEP, I2S(udg_pool_threshold[udg_temp_playernumber]))
+    endif
+endfunction
+
+// Sends the choices that came out of the file.
+function FF_SH_SendAll takes nothing returns nothing
     local integer option = 1
     loop
         exitwhen option > FF_SO_count
-        call FF_SH_Set(option, FF_SO_standard[option])
+        if FF_SO_shared[option] and FF_SO_mine[option] != FF_SO_standard[option] then
+            call FF_SH_Send(option, FF_SO_mine[option])
+        endif
         set option = option + 1
     endloop
 endfunction
 
-// Receives from every slot, and sends the choices that came out of the file.
-function FF_SH_Init takes nothing returns nothing
-    local trigger receive = CreateTrigger()
-    local integer i = 0
+// Own keys count from now on: takes the ones out of the player's files, which were only kept until now.
+function FF_SH_EnableKeys takes nothing returns nothing
+    local integer option = 1
+    set FF_SO_ownKeys = true
     loop
-        exitwhen i >= bj_MAX_PLAYER_SLOTS
-        call BlzTriggerRegisterPlayerSyncEvent(receive, Player(i), FF_SH_PREFIX, false)
-        set i = i + 1
-    endloop
-    call TriggerAddAction(receive, function FF_SH_OnReceive)
-    call FF_SH_NameClearKey()
-    set i = 1
-    loop
-        exitwhen i > FF_SO_count
-        if FF_SO_shared[i] and FF_SO_mine[i] != FF_SO_standard[i] then
-            call FF_SH_Send(i, FF_SO_mine[i])
+        exitwhen option > FF_SO_count
+        if FF_SS_kept[option] != null and FF_SO_Valid(option, FF_SS_kept[option]) then
+            set FF_SO_mine[option] = FF_SS_kept[option]
+            set FF_SS_kept[option] = null
+            if FF_SO_shared[option] then
+                call FF_SH_Send(option, FF_SO_mine[option])
+            endif
         endif
-        set i = i + 1
+        set option = option + 1
     endloop
-    set receive = null
+    call ForForce(bj_FORCE_PLAYER[0], function FF_SS_LoadKeys)
+    call FF_SH_NameClearKey()
+endfunction
+
+// Receives from every slot. The choices are sent in the moment the game begins.
+function FF_SH_Init takes nothing returns nothing
+    call FF_OnMessage(FF_SH_PREFIX, function FF_SH_OnReceive)
+    call FF_SH_NameClearKey()
+    call TimerStart(CreateTimer(), 0.00, false, function FF_SH_SendAll)
 endfunction

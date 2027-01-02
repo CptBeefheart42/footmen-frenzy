@@ -26,6 +26,8 @@ globals
     // pages, numbered over all windows
     integer FF_UI_pages = 0
     integer array FF_UI_pageWindow
+    // the short name the counting uses (51n-settings-usage.j), which outlives other words on the button
+    string array FF_UI_pageKey
     string array FF_UI_pageLabel
     framehandle array FF_UI_pageButton
     framehandle array FF_UI_pageFrame
@@ -166,11 +168,12 @@ endfunction
 
 // A page of window `window`, with its button below the last one; returns its number. The page's parts go into
 // FF_UI_pageFrame. A page that is not ready has a grey button and can't be opened.
-function FF_UI_Page takes integer window, string label, boolean ready returns integer
+function FF_UI_Page takes integer window, string name, string label, boolean ready returns integer
     local integer page = FF_UI_pages + 1
     local framehandle f
     set FF_UI_pages = page
     set FF_UI_pageWindow[page] = window
+    set FF_UI_pageKey[page] = name
     set FF_UI_pageLabel[page] = label
     if not ready then
         set label = label + " (later)"

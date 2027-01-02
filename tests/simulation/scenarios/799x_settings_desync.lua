@@ -76,9 +76,17 @@ local function play(view)
     T.lobby(lobby, view)
     T.boot()
     local function send(slot, prefix, data) if slot ~= view then T.sync(slot, prefix, data) end end
-    for _, slot in ipairs({ 1, 2, 14 }) do for _, row in ipairs(SHARED[slot]) do send(slot, "ffset", row) end end
-    send(1, "ffskin", OWN .. ";")
-    T.advance(2)
+    -- a game sends its player's choices in its first moment, and their keys once every game has turned own keys on
+    local function sendSaved(keys)
+        for _, slot in ipairs({ 1, 2, 14 }) do
+            for _, row in ipairs(SHARED[slot]) do if (row:find("key.", 1, true) == 1) == keys then send(slot, "ffset", row) end end
+        end
+    end
+    T.advance(0)
+    sendSaved(false); send(1, "ffskin", OWN .. ";")
+    T.advance(0.6)
+    sendSaved(true)
+    T.advance(1.4)
     state("votes")
     M.pick("pub")
     M.votePool(4, true); M.voteHero(4, "AP")

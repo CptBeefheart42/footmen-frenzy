@@ -64,6 +64,11 @@ anchor call AdjustPlayerStateBJ(udg_leaving_gold[udg_temp_playernumber], Convert
 insert set FF_st_inhOut[udg_temp_playernumber] = FF_st_inhOut[udg_temp_playernumber] + udg_leaving_gold[udg_temp_playernumber]
 insert set FF_st_inhIn[udg_temp_playernumber_ally_2] = FF_st_inhIn[udg_temp_playernumber_ally_2] + udg_leaving_gold[udg_temp_playernumber]
 
+# The reserve chosen in the pool menu is the option "Gold I keep" (51e-settings-share.j).
+function Trig_autopool_th_execute_Actions
+anchor call DestroyForce(udg_temp_playergroup)
+insert call ExecuteFunc("FF_SH_KeepFromMenu")
+
 # King of the Hill income (every 3s, ForForce over the hill team): each player's actual payout.
 function Trig_KOTH_Income_Func014A
 anchor call AdjustPlayerStateBJ(( udg_KOTH_Gold_To_Add + udg_KOTH_Gold_Division_To_Add ), GetEnumPlayer(), PLAYER_STATE_RESOURCE_GOLD)

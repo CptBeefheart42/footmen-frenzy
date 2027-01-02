@@ -99,8 +99,8 @@ def news(path: Path, map_type: str) -> list[News]:
     return result
 
 
-def _string(text: str) -> str:
-    """A JASS string."""
+def jass_string(text: str) -> str:
+    """The text as a string of the map's script."""
     return '"' + text.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 
@@ -109,10 +109,10 @@ def addon(path: Path, map_type: str) -> str:
     lists = news(path, map_type)
     sets, count = [], 0
     for number, entry in enumerate(lists, 1):
-        sets += [f'set FF_NEWS_title[{number}] = {_string(entry.title)}', f'set FF_NEWS_from[{number}] = {_string(entry.since)}']
+        sets += [f'set FF_NEWS_title[{number}] = {jass_string(entry.title)}', f'set FF_NEWS_from[{number}] = {jass_string(entry.since)}']
         for line in entry.lines:
             count += 1
-            sets += [f'set FF_NEWS_list[{count}] = {number}', f'set FF_NEWS_line[{count}] = {_string(line)}']
+            sets += [f'set FF_NEWS_list[{count}] = {number}', f'set FF_NEWS_line[{count}] = {jass_string(line)}']
     return (f'// The texts of the page "What\'s new", made by ff build from docs/release-notes/{path.name}.\n'
             'globals\n'
             f'    constant integer FF_NEWS_LISTS = {len(lists)}\n'

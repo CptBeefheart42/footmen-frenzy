@@ -4,7 +4,7 @@
 //   format,1
 //   people,<players>,<observers>        who could have used the menu
 //   option,<name>,<value>,<n>           n people have this value, which is not the standard one
-//   did,<name>,<n>                      n people did this at least once: page.<label>, key.<option>, use.<what>, zoom
+//   did,<name>,<n>                      n people did this at least once: page.<page>, key.<option>, use.<what>, zoom
 //
 // The file is anonymous: it holds only how many, never a name, a slot or the key somebody chose. Only the bots' clients
 // write it. project.json switches the counting off ("menu", "usage").
@@ -57,7 +57,7 @@ function FF_SU_Look takes nothing returns nothing
         endif
         set option = option + 1
     endloop
-    if zoom_Get() != FF_SM_ZOOM then
+    if zoom__chosen > 0 and zoom__chosen != FF_SM_ZOOM then
         set FF_SU_did[FF_SU_ZOOM] = true
     endif
 endfunction
@@ -186,14 +186,13 @@ function FF_SU_List takes nothing returns nothing
     set i = 1
     loop
         exitwhen i > FF_UI_pages
-        set FF_SU_ofPage[i] = FF_SU_Add("page." + StringCase(FF_UI_pageLabel[i], false))
+        set FF_SU_ofPage[i] = FF_SU_Add("page." + FF_UI_pageKey[i])
         set i = i + 1
     endloop
 endfunction
 
 // Starts counting; the windows and their pages must be there.
 function FF_SU_Init takes nothing returns nothing
-    local trigger receive = CreateTrigger()
     local integer slot = 1
     call FF_SU_List()
     loop
@@ -206,11 +205,9 @@ function FF_SU_Init takes nothing returns nothing
                 set FF_SU_players = FF_SU_players + 1
             endif
         endif
-        call BlzTriggerRegisterPlayerSyncEvent(receive, Player(slot - 1), FF_SU_PREFIX, false)
         set slot = slot + 1
     endloop
     call FF_OnMessage(FF_SU_PREFIX, function FF_SU_OnReceive)
     call TriggerAddAction(FF_UI_turned, function FF_SU_OnTurn)
     call TimerStart(CreateTimer(), 10.00, true, function FF_SU_Tick)
-    set receive = null
 endfunction

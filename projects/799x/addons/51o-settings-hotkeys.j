@@ -18,7 +18,6 @@ globals
     // the keys that are down, [slot * 256 + the game's number of the key]: the key's number with Alt, 0 when it is up
     integer array FF_HK_down
     trigger array FF_HK_trigger
-    boolean FF_HK_ownKeysOn = false
     group FF_HK_units = null
     // the game's key for skill 1-4 of each player's hero, [slot * 4 + 0..3]
     string array FF_HK_skillKey
@@ -137,7 +136,7 @@ function FF_HK_OnSecond takes nothing returns nothing
     loop
         exitwhen slot > 12
         set hero = FF_SL_Hero(slot)
-        if hero != null and GetPlayerController(Player(slot - 1)) == MAP_CONTROL_USER then
+        if hero != null and FF_IsConnected(Player(slot - 1)) then
             call FF_HK_ReadSkills(slot, hero)
         endif
         set slot = slot + 1
@@ -290,7 +289,7 @@ endfunction
 function FF_HK_Listen takes nothing returns nothing
     local player p = GetEnumPlayer()
     local trigger t
-    if GetPlayerController(p) != MAP_CONTROL_USER or GetPlayerSlotState(p) != PLAYER_SLOT_STATE_PLAYING then
+    if not FF_IsConnected(p) then
         set p = null
         return
     endif
@@ -316,12 +315,8 @@ function FF_HK_EnableOwnKeysFor takes nothing returns nothing
     set p = null
 endfunction
 
-// Turns on the player's own hotkeys (at map start when enabled, or mid-game in -debug mode).
+// Listens to the players' own keys from now on.
 function FF_HK_EnableOwnKeys takes nothing returns nothing
-    if FF_HK_ownKeysOn then
-        return
-    endif
-    set FF_HK_ownKeysOn = true
     call ForForce(GetPlayersAll(), function FF_HK_EnableOwnKeysFor)
     set FF_HK_units = CreateGroup()
     call FF_SL_Init()
@@ -333,7 +328,4 @@ endfunction
 // Listens to the keys of every person in the game. ForForce gives each player's turn a script budget of its own.
 function FF_HK_Init takes nothing returns nothing
     call ForForce(GetPlayersAll(), function FF_HK_Listen)
-    if FF_CFG_MENU_PAGES_HOTKEYS then
-        call FF_HK_EnableOwnKeys()
-    endif
 endfunction

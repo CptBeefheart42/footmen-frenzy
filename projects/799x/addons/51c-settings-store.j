@@ -83,14 +83,15 @@ function FF_SS_Load takes nothing returns nothing
     endloop
 endfunction
 
-// Reads the ten hero keys out of ff-config.txt; without the page "Hotkeys" they stay in the file and do nothing.
+// Reads the ten hero keys out of ff-config.txt; while own keys are off they stay in the file and do nothing.
 function FF_SS_LoadKeys takes nothing returns nothing
     local string data = FF_ConfigRead(true)
     local integer i = 0
     local integer number
-    if not FF_SO_HotkeysOn() or StringLength(data) != 2 + 3 * FF_SO_HERO_KEY_COUNT or SubString(data, 0, 2) != FF_SS_KEYS_MARK then
+    if not FF_SO_ownKeys or StringLength(data) != 2 + 3 * FF_SO_HERO_KEY_COUNT or SubString(data, 0, 2) != FF_SS_KEYS_MARK then
         return
     endif
+    set FF_SS_savedKeys = data
     loop
         exitwhen i == FF_SO_HERO_KEY_COUNT
         set number = S2I(SubString(data, 2 + 3 * i, 5 + 3 * i))
@@ -157,6 +158,7 @@ function FF_SS_Save takes nothing returns nothing
     if FF_SS_lookAgain then
         call FF_SS_Load()
         set FF_SS_lookAgain = false
+        call ExecuteFunc("FF_SH_SendAll")
     endif
     set text = FF_SS_Text()
     if text != FF_SS_saved then
@@ -188,27 +190,10 @@ function FF_SS_Tick takes nothing returns nothing
     endif
 endfunction
 
-// Loads saved keys when hotkeys are switched on mid-game (e.g. in -debug mode).
-function FF_SS_EnableKeys takes nothing returns nothing
-    local integer option = 1
-    loop
-        exitwhen option > FF_SO_count
-        if FF_SO_values[option] == FF_SO_ANY_KEY and FF_SS_kept[option] != null and FF_SO_Valid(option, FF_SS_kept[option]) then
-            set FF_SO_mine[option] = FF_SS_kept[option]
-            set FF_SS_kept[option] = null
-        endif
-        set option = option + 1
-    endloop
-    call ForForce(bj_FORCE_PLAYER[0], function FF_SS_LoadKeys)
-    set FF_SS_saved = FF_SS_Text()
-    set FF_SS_savedKeys = FF_SS_KeysText()
-endfunction
-
-// ForForce gives each file a script budget of its own: they are read letter by letter.
+// ForForce gives the file a script budget of its own: it is read letter by letter.
 function FF_SS_Init takes nothing returns nothing
     set FF_SS_saving = CreateTrigger()
     call ForForce(bj_FORCE_PLAYER[0], function FF_SS_Load)
-    call ForForce(bj_FORCE_PLAYER[0], function FF_SS_LoadKeys)
     set FF_SS_saved = FF_SS_Text()
     set FF_SS_savedKeys = FF_SS_KeysText()
     call TimerStart(CreateTimer(), 0.50, true, function FF_SS_Tick)

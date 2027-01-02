@@ -45,6 +45,11 @@ def open_pages(own_keys):
     return ("Game", *(("Hotkeys",) if own_keys else ()), "End screen", *INFO_PAGES)
 
 
+def page_key(label):
+    """The name the counting has for a page: "What's new" is `page.whats_new`."""
+    return "page." + label.lower().replace("'", "").replace(" ", "_")
+
+
 def is_key(name):
     """Whether an option of CHOSEN is a key."""
     return name.startswith(("key.", "hero."))
@@ -198,7 +203,7 @@ def check_no_keys(run, stages):
 def check_usage(run, start, own_keys):
     """The anonymous counting saw what this one player did, each thing once."""
     used = {row["name"]: row["n"] for row in start.rec("used")}
-    expected = {"zoom", "use.pool", "use.clear", *(f"page.{page.lower()}" for page in open_pages(own_keys))}
+    expected = {"zoom", "use.pool", "use.clear", *map(page_key, open_pages(own_keys))}
     if own_keys:
         expected |= {"use.skill", "use.item", "use.summons", *(f"key.{name}" for name in CHOSEN if is_key(name))}
     run.eq("usage: everything the player used, and nothing else", sorted(used), sorted(expected))

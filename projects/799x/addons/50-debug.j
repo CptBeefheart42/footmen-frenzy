@@ -249,7 +249,7 @@ function FF_DBG_Cmd takes nothing returns nothing
     set FF_DBG_on = true
     set HeroPick_ExtraHeroes = true
     call FF_UL_All()
-    call ExecuteFunc("FF_Settings_OnDebug")
+    call ExecuteFunc("FF_Settings_OpenKeys")
     call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r enabled by vote: everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes. All techs are open and all shops are full.")
     call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00-endscreen <team>|r shows the end screen with a made-up match (add |cffffcc00city|r or |cffffcc00forest|r for its surroundings), |cffffcc00-endgame <team>|r makes that team win.")
     // a modes row already written (the modes are final) is rebuilt with ffdebug=1

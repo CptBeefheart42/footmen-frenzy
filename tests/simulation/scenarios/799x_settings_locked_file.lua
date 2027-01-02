@@ -25,4 +25,5 @@ end
 FF_SH_Set(FF_SO_Find("pool.menu"), "on"); T.advance(2)
 T.check("and an option keeps the other options", function()
     T.eq(T.saved("ff-settings.txt"), "FFS1;pool.keep=150;pool.menu=on", "ff-settings.txt")
+    T.eq(udg_pool_threshold[1], 150, "what was read late counts in the game, too")
 end)

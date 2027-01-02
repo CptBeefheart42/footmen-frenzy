@@ -34,24 +34,13 @@ function FF_Settings_ShowAfterEndScreen takes nothing returns nothing
     endif
 endfunction
 
-// Enables the Hotkeys page and own-key listeners when -debug is turned on while hotkeys are off by default.
-function FF_Settings_OnDebug takes nothing returns nothing
-    local integer i = 1
-    if not FF_CFG_MENU_SETTINGS or FF_CFG_MENU_PAGES_HOTKEYS then
-        return
+// Lets every player choose and use their own keys; once, when there is a Settings window.
+function FF_Settings_OpenKeys takes nothing returns nothing
+    if FF_SM_window > 0 and not FF_SO_ownKeys then
+        call FF_SH_EnableKeys()
+        call FF_HK_EnableOwnKeys()
+        call FF_SM_OpenHotkeys()
     endif
-    call FF_SC_Listen()
-    call FF_SS_EnableKeys()
-    call FF_SH_NameClearKey()
-    loop
-        exitwhen i > FF_SO_count
-        if FF_SO_values[i] == FF_SO_ANY_KEY and FF_SO_shared[i] and FF_SO_mine[i] != FF_SO_standard[i] then
-            call FF_SH_Send(i, FF_SO_mine[i])
-        endif
-        set i = i + 1
-    endloop
-    call FF_HK_EnableOwnKeys()
-    call FF_SM_EnableHotkeys()
 endfunction
 
 // The frames are made once the game's own interface stands.
@@ -59,11 +48,8 @@ function FF_Settings_Build takes nothing returns nothing
     call DestroyTimer(GetExpiredTimer())
     call FF_SM_Build()
     call FF_TB_Init()
-    if FF_CFG_MENU_USAGE then
-        call FF_SU_Init()
-    endif
-    if FF_DBG_on then
-        call FF_Settings_OnDebug()
+    if FF_CFG_MENU_PAGES_HOTKEYS or FF_DBG_on then
+        call FF_Settings_OpenKeys()
     endif
 endfunction
 
@@ -74,6 +60,10 @@ function FF_SettingsInit takes nothing returns nothing
         call FF_SH_Init()
         call FF_SE_Init()
         call TimerStart(CreateTimer(), 0.60, false, function FF_Settings_Build)
+        if FF_CFG_MENU_USAGE then
+            // after every window: the pages are counted too
+            call TimerStart(CreateTimer(), 1.00, false, function FF_SU_Init)
+        endif
     endif
     call FF_HK_Init()
 endfunction

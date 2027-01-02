@@ -4362,13 +4362,16 @@ STRING 711
 {
 |cffffff00F2|r » clear the messages
 |cffffff00F3|r » send gold to a teammate
+|cffffff00F8|r » open the skins
 |cffffff00F9|r » open this window
 
 |cffffff00-draft|r » every team's heroes
-|cffffff00-swap|r » trade heroes with a teammate
-|cffffff00-repick|r » get another hero
-|cffffff00-pool|r » send gold by itself
-|cffffff00-zoom 2500|r » camera height, 1400 to 4500
+|cffffff00-pick|r » pick a hero for a teammate
+|cffffff00-swap|r » trade heroes, until the mass
+|cffffff00-repick|r » other hero, until the mass
+|cffffff00-pool|r » send gold automatically
+|cffffff00-zoom 2500|r » zoom, 1400 to 4500
+|cffffff00-cam|r » camera when you watch
 |cffffff00-players|r » names of all players
 |cffffff00-kd|r » your kills and deaths
 |cffffff00-time|r » game time

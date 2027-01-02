@@ -11,10 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools' / 'ff'), str(ROOT)]
 
 import hotkeys  # noqa: E402
+import info_texts  # noqa: E402
 import item_targets  # noqa: E402
 import skill_keys  # noqa: E402
 from repo import projects  # noqa: E402
-from tests.e2e.check_settings import CHOSEN, GREY_PAGES, open_pages  # noqa: E402
+from tests.e2e.check_settings import CHOSEN, GREY_PAGES, open_pages, page_key  # noqa: E402
 
 PROJECT = projects()['799x']
 SOURCES = {path.name.split('-')[0]: path.read_text(encoding='utf-8') for path in sorted(PROJECT.addons.glob('51*-settings*.j'))}
@@ -82,10 +83,16 @@ class OptionsTest(unittest.TestCase):
         """A drop-down has one label for each value, and there are entries enough."""
         names = dict(re.findall(r'set (FF_SO_[A-Z_]+) = FF_SO_Add\("([\w.]+)"', SOURCES['51b']))
         entries = int(re.search(r'FF_SC_ENTRIES = (\d+)', SOURCES['51g'])[1])
-        for constant, labels in re.findall(r'FF_SC_List\((\w+), "([^"]+)"', SOURCES['51h']):
+        for constant, labels in re.findall(r'FF_SC_List\((\w+), "([^"]+)"', SOURCES['51h'] + SOURCES['51k']):
             values = options()[names[constant]][1].split('|')
             self.assertEqual(len(labels.split('|')), len(values), constant)
             self.assertLessEqual(len(values), entries, constant)
+
+    def test_every_release_has_its_files_played_back(self):
+        """tests/data/player-files/<release>/ is worth nothing while the scenario does not load it."""
+        scenario = (ROOT / 'tests' / 'simulation' / 'scenarios' / '799x_settings_old_files.lua').read_text(encoding='utf-8')
+        folders = [folder.name for folder in (ROOT / 'tests' / 'data' / 'player-files').iterdir()]
+        self.assertEqual(sorted(folders), sorted(re.findall(r'folder = "([^"]+)"', scenario)))
 
     def test_the_real_client_tries_every_option(self):
         known = options()
@@ -101,7 +108,7 @@ class WordsTest(unittest.TestCase):
     def test_labels_are_short(self):
         pages = code(SOURCES['51f'] + SOURCES['51h'] + SOURCES['51k'])
         labels = re.findall(r'FF_UI_(?:Text|Button)\("\w+", [^"\n]*(?:FF_UI_GREY \+ )?"([^"]+)"', pages)
-        labels += re.findall(r'FF_UI_(?:Page|NavHead|Window)\([^"\n]*"([^"]+)"', pages)
+        labels += re.findall(r'FF_UI_(?:Page\(\w+, "\w+", |NavHead\([^"\n]*|Window\()"([^"]+)"', pages)
         labels += [word for row in re.findall(r'FF_SC_List\(\w+, "([^"]+)"', pages) for word in row.split('|')]
         self.assertGreater(len(labels), 25)
         for label in labels:
@@ -109,6 +116,7 @@ class WordsTest(unittest.TestCase):
 
     def test_the_commands_exist_and_take_one_short_line_each(self):
         script = (PROJECT.src / 'war3map.j').read_text(encoding='utf-8')
+        script += (ROOT / 'league' / '30-observercamera.j').read_text(encoding='utf-8')
         text = self.COLOUR.sub('', hotkeys.read_strings(PROJECT.src / 'war3map.wts')[711])
         rows = [row.split(' » ') for row in text.splitlines() if row]
         self.assertGreater(len(rows), 10)
@@ -117,19 +125,42 @@ class WordsTest(unittest.TestCase):
             if name.startswith('-'):
                 self.assertIn(f'"{name.split()[0]}', script, name)
             else:
-                self.assertIn(name, ('F2', 'F3', 'F9'))
+                self.assertIn(name, ('F2', 'F3', 'F8', 'F9'))
 
 
 class PagesTest(unittest.TestCase):
     """Every page has its switch in project.json and is opened in the real game."""
 
     def test_switches(self):
-        pages = re.findall(r'FF_UI_Page\(FF_SM_window, "([^"]+)", FF_CFG_MENU_PAGES_(\w+)\)', SOURCES['51k'])
+        pages = re.findall(r'FF_UI_Page\(FF_SM_window, "\w+", "([^"]+)", FF_CFG_MENU_PAGES_(\w+)\)', SOURCES['51k'])
+        pages.append(('Hotkeys', 'HOTKEYS'))
         switches = json.loads((PROJECT.folder / 'project.json').read_text(encoding='utf-8'))['settings']['menu']['pages']
         self.assertEqual(sorted(name.lower() for _, name in pages), sorted(switches))
         ready = {name for name, on in switches.items() if on}
         self.assertEqual({label for label, name in pages if name.lower() in ready}, set(open_pages('hotkeys' in ready)), 'pages in the e2e check')
-        self.assertEqual({label for label, _ in pages}, {'Hotkeys', *open_pages(False), *GREY_PAGES})
+        self.assertEqual({label for label, _ in pages}, {*open_pages(True), *GREY_PAGES})
+
+    def test_the_counting_names_a_page_after_its_label(self):
+        pages = re.findall(r'FF_UI_Page\(FF_SM_window, "(\w+)", "([^"]+)"', SOURCES['51k'])
+        self.assertEqual([f'page.{name}' for name, _ in pages], [page_key(label) for _, label in pages])
+
+    def test_no_page_shows_the_name_of_a_text(self):
+        """The game does not look up TRIGSTR_ texts for frames: players would read "TRIGSTR_711"."""
+        addons = ''.join(code(path.read_text(encoding='utf-8')) for path in PROJECT.addons.glob('*.j'))
+        self.assertNotIn('TRIGSTR_', addons)
+        texts = info_texts.pages(PROJECT)
+        self.assertIn('|cffffff00F8|r » open the skins', texts['Commands'])
+        self.assertIn(PROJECT.release.author, ''.join(texts['Credits']))
+        strings = re.findall(r'"((?:[^"\\]|\\.)*)"', info_texts.addon(PROJECT).split('function', 1)[1])
+        self.assertEqual(len(strings), sum(map(len, texts.values())))
+        self.assertLessEqual(max(len(text.encode()) for text in strings), 1023)
+
+    def test_functions_called_by_name_exist(self):
+        """ExecuteFunc with a name nobody has stops the map without a word."""
+        sources = ''.join(code(path.read_text(encoding='utf-8')) for path in [*PROJECT.addons.glob('*.j'), *(ROOT / 'league').glob('*.j')])
+        called = re.findall(r'ExecuteFunc\("(\w+)"\)', sources + (PROJECT.addons / 'anchors.txt').read_text(encoding='utf-8'))
+        self.assertGreater(len(called), 5)
+        self.assertEqual(set(called) - set(re.findall(r'(?m)^function (\w+) ', sources)), set())
 
 
 class StructureTest(unittest.TestCase):
