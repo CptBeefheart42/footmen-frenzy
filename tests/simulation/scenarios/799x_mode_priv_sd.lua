@@ -18,6 +18,7 @@ end)
 T.ok(M.pickPrivateColos("off"), "host selects Colossals Off")
 local gold = T.gold(1)
 
+T.check("the end screen names the mode", function() T.eq(FF_EV_ModeName(), "Private game", "mode") end)
 T.check("Private starts in SD with selected colossal setting", function()
     T.eq(M.starts(), 1, "game started")
     T.eq(udg_colossal_on, false, "colossals off")

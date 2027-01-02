@@ -12,6 +12,7 @@ local gold = T.gold(1)
 
 T.check("Pro vote resolves on timer", function() T.ok(started, "game started") end)
 M.checkStart(gold, 275)
+T.check("the end screen names the mode", function() T.eq(FF_EV_ModeName(), "Pro game", "mode") end)
 T.check("tied colossal vote defaults to 10 waves", function()
     T.eq(udg_colossal_on, true, "colossals on")
     T.eq(udg_colossal_max_wave, 10, "10 colossal waves")
