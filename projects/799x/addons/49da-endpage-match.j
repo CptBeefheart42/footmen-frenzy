@@ -223,7 +223,7 @@ function FF_EP_EventText takes integer i returns string
         set who = FF_EV_name[FF_EV_eventSlot[i]]
     endif
     if kind == FF_ML_TIERED then
-        return who + " T" + I2S(n) + " " + FF_ML_race[FF_ML_TroopOfBase(FF_EV_eventId[i])]
+        return who + ": T" + I2S(n) + " " + FF_ML_race[FF_ML_TroopOfBase(FF_EV_eventId[i])]
     elseif kind == FF_ML_LEVELED then
         return who + ": hero level " + I2S(n)
     elseif kind == FF_ML_FELL then
