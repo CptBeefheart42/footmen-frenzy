@@ -91,13 +91,39 @@ end
 -- clock, threads, scheduler
 -- ---------------------------------------------------------------------------------------------
 W.now = 0.0
-local queue = {}      -- { at, seq, fn }
+local queue = {}      -- { at, seq, fn }, a binary heap: entry i runs before the entries 2i and 2i + 1
 local seq = 0
+
+local function before(a, b)
+    if math.abs(a.at - b.at) <= 1e-9 then return a.seq < b.seq end
+    return a.at < b.at
+end
 
 --- Runs `fn` when game time reaches `at` (ties in the order they were scheduled).
 function W.schedule(at, fn)
     seq = seq + 1
-    queue[#queue + 1] = { at = at, seq = seq, fn = fn }
+    local entry, i = { at = at, seq = seq, fn = fn }, #queue + 1
+    while i > 1 and before(entry, queue[i // 2]) do
+        queue[i] = queue[i // 2]
+        i = i // 2
+    end
+    queue[i] = entry
+end
+
+--- Takes the entry that runs next out of the queue.
+local function takeNext()
+    local first, last = queue[1], table.remove(queue)
+    local size, i = #queue, 1
+    if size == 0 then return first end
+    while 2 * i <= size do
+        local child = 2 * i
+        if child < size and before(queue[child + 1], queue[child]) then child = child + 1 end
+        if not before(queue[child], last) then break end
+        queue[i] = queue[child]
+        i = child
+    end
+    queue[i] = last
+    return first
 end
 
 -- Event context (GetTriggerUnit, GetEnumPlayer, ...): a thread's own context, overlaid by the
@@ -192,17 +218,10 @@ end
 --- Advances game time by `sec`, running due timers and waking sleeping threads in time order.
 function T.advance(sec)
     local target = W.now + (sec or 0)
-    while true do
-        local best, bi = nil, nil
-        for i, e in ipairs(queue) do
-            if e.at <= target + 1e-9 and (not best or e.at < best.at - 1e-9 or (math.abs(e.at - best.at) <= 1e-9 and e.seq < best.seq)) then
-                best, bi = e, i
-            end
-        end
-        if not best then break end
-        table.remove(queue, bi)
-        if best.at > W.now then W.now = best.at end
-        best.fn()
+    while queue[1] and queue[1].at <= target + 1e-9 do
+        local due = takeNext()
+        if due.at > W.now then W.now = due.at end
+        due.fn()
     end
     W.now = target
 end

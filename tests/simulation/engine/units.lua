@@ -2,11 +2,16 @@
 local W = ...
 local H = W.H
 
+local ids = {}        -- every code asked for so far: the scripts ask for the same ones all the time
 --- The integer object id of a four-letter code ("hfoo"); numbers pass through.
 function W.s2id(s)
     if type(s) == "number" then return s end
-    local n = 0
-    for i = 1, 4 do n = n * 256 + s:byte(i) end
+    local n = ids[s]
+    if not n then
+        n = 0
+        for i = 1, 4 do n = n * 256 + s:byte(i) end
+        ids[s] = n
+    end
     return n
 end
 --- The four-letter code of an object id.
