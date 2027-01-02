@@ -14,6 +14,7 @@
   {
     "name": "observer",
     "slots": "computer:0-11",
-    "files": {"ff-settings.txt": "settings-1/ff-settings.txt", "ff-config.txt": "settings-1/ff-config.txt"}
+    "files": {"ff-settings.txt": "settings-1/ff-settings.txt", "ff-config.txt": "settings-1/ff-config.txt"},
+    "change": {"ff-settings.txt": {"camera.observer=auto": "camera.observer=auto;endscreen.show=off"}}
   }
 ]

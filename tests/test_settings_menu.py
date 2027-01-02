@@ -20,6 +20,7 @@ from tests.e2e.check_settings import CHOSEN, GREY_PAGES, open_pages, page_key  #
 PROJECT = projects()['799x']
 SOURCES = {path.name.split('-')[0]: path.read_text(encoding='utf-8') for path in sorted(PROJECT.addons.glob('51*-settings*.j'))}
 SHOP = {path.name[:3]: path.read_text(encoding='utf-8') for path in sorted(PROJECT.addons.glob('52*-skins*.j'))}
+CLICKS = (ROOT / 'tests' / 'e2e' / 'addons' / 'settings' / '60-e2e-settings.j').read_text(encoding='utf-8')
 DOC = (ROOT / 'docs' / 'settings-format.md').read_text(encoding='utf-8')
 ANY_KEY = 'a key'
 
@@ -142,13 +143,19 @@ class PagesTest(unittest.TestCase):
 
     def test_the_real_client_clicks_where_the_pages_stand(self):
         """The client test clicks at fixed heights; a page more or another order moves the buttons."""
-        clicks = (ROOT / 'tests' / 'e2e' / 'addons' / 'settings' / '60-e2e-settings.j').read_text(encoding='utf-8')
-        clicked = dict(re.findall(r'label == "([^"]+)" then\s+set y = (\d+)', clicks))
+        clicked = dict(re.findall(r'label == "([^"]+)" then\s+set y = (\d+)', CLICKS))
         top = int(re.search(r'FF_UI_navY\[window\] = (\d+)', SOURCES['51f']).group(1))
         for head, label in re.findall(r'FF_UI_(?:NavHead\(FF_SM_window, "([^"]+)|Page\(FF_SM_window, "\w+", "([^"]+))', SOURCES['51k']):
             if label:
                 self.assertEqual(int(clicked.get(label, 140)), top + 20, label)
             top += 26 if head else 42
+
+    def test_the_real_client_clicks_where_the_options_stand(self):
+        """The same for the lists and the check box of the pages: a row more or less moves the ones below."""
+        rows = re.findall(r'FF_SC_List\(FF_SO_\w+, "[^"]+", page, 464, (\d+)\)', SOURCES['51h'] + SOURCES['51k'])
+        self.assertEqual(set(re.findall(r'FF_E2E_SePick\((\d+), ', CLICKS)), set(rows))
+        box = re.search(r'FF_SC_Check\(FF_SO_POOL_MENU, page, 464, (\d+)\)', SOURCES['51h']).group(1)
+        self.assertIn(f'FF_E2E_SeTapPage(482, {int(box) + 18})', CLICKS)
 
     def test_the_counting_names_a_page_after_its_label(self):
         pages = re.findall(r'FF_UI_Page\(FF_SM_window, "(\w+)", "([^"]+)"', SOURCES['51k'])

@@ -23,6 +23,8 @@ CHOSEN = {
 OWN_SKINS = "FFK1;H005=0"
 INFO_PAGES = ("Commands", "What's new", "Credits")
 GREY_PAGES = ("Library",)
+# the pages of the Skins window as the counting names them
+SKIN_PAGES = ("page.skins", "page.skins_heroes", "page.skins_help")
 # the skills the player's keys cast, in order: the Paladin's first one with Shift and without, his other one, then those
 # with a key of their own in the game
 CASTS = ("AHds", "AHds", "AHhb", "A0KE", "A044", "A00P", "A006", "A0OE", "A0B6", "A0M2")
@@ -93,7 +95,9 @@ class Stages:
 
 def check_every_start(run, name, start):
     """What holds in each start: it was played to the end, and the game's quest log never came up."""
-    run.check(f"{name}: played to the end", start.e2e[-1:] == ["END"], f"last record {start.e2e[-1:]}")
+    # the observer's match ends on the client before the map can say so
+    run.check(f"{name}: played to the end", start.e2e and start.e2e[-1].split(",")[0] == ("playing" if name == "observer" else "END"),
+              f"last record {start.e2e[-1:]}")
     run.check(f"{name}: no crash", not (start.out / "crash.txt").exists(), "crash.txt")
     layout = start.out / "layout-errors.txt"
     run.check(f"{name}: the game read the map's layout files without a mistake", not layout.exists(),
@@ -204,7 +208,7 @@ def check_no_keys(run, stages):
 def check_usage(run, start, own_keys):
     """The anonymous counting saw what this one player did, each thing once."""
     used = {row["name"]: row["n"] for row in start.rec("used")}
-    expected = {"zoom", "use.pool", "use.clear", *map(page_key, open_pages(own_keys))}
+    expected = {"zoom", "use.pool", "use.clear", *map(page_key, open_pages(own_keys)), *SKIN_PAGES}
     if own_keys:
         expected |= {"use.skill", "use.item", "use.summons", *(f"key.{name}" for name in CHOSEN if is_key(name))}
     run.eq("usage: everything the player used, and nothing else", sorted(used), sorted(expected))
@@ -295,6 +299,9 @@ def check_observer(run, stages, folder):
            [row["mode"] for row in stages.run.rec("camera")], ["2", "0", "2", "2"])
     free = dict(part.split("=") for part in (stages.of("camera off", "zoom") or ["is=0"])[0].split(","))
     run.eq("the free camera has the saved zoom", [free.get("is"), free.get("camera")], ["4000", "4000"])
+    playing = [int(row["after"]) for row in stages.run.rec("playing")]
+    run.eq("\"Leave after 10 seconds\": the winners come first", stages.run.one("winners").get("page"), "1")
+    run.check("and the observer is out by themselves", playing and 9 <= playing[-1] <= 16, f"last in the match after {playing[-1:]} s")
     run.eq("an observer's window opens and closes", stages.pages("observer"), ["Game", "Commands", "-", "Commands", "-"])
     token = stages.run.one("e2e").get("token")
     run.eq("the bot's client writes the anonymous count, and does not count itself",

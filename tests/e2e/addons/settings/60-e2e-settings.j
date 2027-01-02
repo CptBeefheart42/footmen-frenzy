@@ -26,6 +26,8 @@ globals
     string array FF_E2E_seSeen
     boolean FF_E2E_seQuests = false
     string FF_E2E_seSkin = "skin,wears=0,hero=0,own=0,tries=0"
+    // when the enemies' bases fell, in game seconds
+    integer FF_E2E_seFell = 0
     integer FF_E2E_seSkip = 0
     unit FF_E2E_seHero = null
     unit FF_E2E_seFriend = null
@@ -295,10 +297,33 @@ function FF_E2E_SeCamera takes nothing returns nothing
     call FF_E2E_Row("camera,mode=" + I2S(FF_oc_mode[GetPlayerId(GetLocalPlayer())]))
 endfunction
 
+// The match still runs on the client. The last of these records says when it was out: the map writes nothing after that.
+function FF_E2E_SePlaying takes nothing returns nothing
+    call FF_E2E_Row("playing,after=" + I2S(FF_E2E_Now() - FF_E2E_seFell))
+endfunction
+
+function FF_E2E_SeWinners takes nothing returns nothing
+    call FF_E2E_Row("winners,page=" + I2S(FF_ES_page[GetPlayerId(GetLocalPlayer())]))
+    call TimerStart(CreateTimer(), 1.0, true, function FF_E2E_SePlaying)
+    set FF_E2E_phase = FF_E2E_phase + 1
+    call FF_E2E_PhaseFile("WAIT " + I2S(FF_E2E_phase) + " seq wait 16; shot left; end")
+endfunction
+
+// "Leave after 10 seconds" from the saved file: team 1 wins, and the client sees the winners and is out by itself.
 function FF_E2E_SeObserverEnd takes nothing returns nothing
+    local integer slot = 4
     call FF_E2E_SeCamera()
     call FF_E2E_SeZoom()
-    call FF_E2E_Done()
+    // the client is on the list of the league's bots, whom the map sends out in its own way
+    call SetPlayerName(GetLocalPlayer(), "Tester")
+    call HeroPick_Register(CreateUnit(Player(0), 'H005', -2600.0, -300.0, 0.0), 1)
+    set FF_E2E_seFell = FF_E2E_Now()
+    loop
+        exitwhen slot > 12
+        call KillUnit(udg_base[slot])
+        set slot = slot + 1
+    endloop
+    call FF_E2E_After(6.0, function FF_E2E_SeWinners)
 endfunction
 
 function FF_E2E_SeObserverWindow takes nothing returns nothing
@@ -315,7 +340,7 @@ endfunction
 // Takes an entry of "Camera when I watch".
 function FF_E2E_SePickCamera takes string stage, integer entry, code next returns nothing
     call FF_E2E_SeKey("F9")
-    call FF_E2E_SePick(120, entry)
+    call FF_E2E_SePick(78, entry)
     call FF_E2E_SeKey("F9")
     call FF_E2E_SePlay(stage, next)
 endfunction
@@ -344,7 +369,8 @@ function FF_E2E_SeAgainTable takes nothing returns nothing
     call FF_E2E_SeTapSkins()
     call FF_E2E_SeTapNav("Custom heroes")
     call FF_E2E_SeStep("shot table-top")
-    call FF_E2E_SeStep("wheel " + FF_E2E_SeAt(600, 300) + " -9")
+    // over the middle of a picture: between two of them the wheel turns nothing
+    call FF_E2E_SeStep("wheel " + FF_E2E_SeAt(575, 285) + " -9")
     call FF_E2E_SeStep("shot table-end")
     call FF_E2E_SeStep("drag " + FF_E2E_SeAt(FF_UI_PAGE_LEFT + 784, FF_UI_PAGE_TOP + 415) + " " + FF_E2E_SeAt(FF_UI_PAGE_LEFT + 784, FF_UI_PAGE_TOP + 60))
     call FF_E2E_SeStep("shot table-back")
@@ -371,7 +397,7 @@ endfunction
 function FF_E2E_SeAgainChange takes nothing returns nothing
     call FF_E2E_Row("menu,asked=" + FF_E2E_Bool(FF_SE_poolAsked[1]) + ",to=" + I2S(udg_autopoolto[1]) + ",sent=" + I2S(FF_st_poolOut[1]) + ",got=" + I2S(FF_st_poolIn[udg_autopoolto[1]]))
     call FF_E2E_SeTapSettings()
-    call FF_E2E_SePick(250, 1)
+    call FF_E2E_SePick(208, 1)
     call FF_E2E_SeKey("F9")
     call FF_E2E_SeStep("wait 2")
     call FF_E2E_SeStep("files changed")
@@ -487,6 +513,8 @@ function FF_E2E_SeNewNoKeys takes nothing returns nothing
         call UnitAddItemById(FF_E2E_seHero, 'pghe')
         set i = i + 1
     endloop
+    // Num 5 is the saved key of item 5, and the game's own key of item 4
+    call RemoveItem(UnitItemInSlot(FF_E2E_seHero, 3))
     call SetUnitState(FF_E2E_seHero, UNIT_STATE_LIFE, 100.0)
     call SetUnitInvulnerable(FF_E2E_seHero, true)
     call FF_E2E_SeStep("wait 2")
@@ -665,11 +693,11 @@ function FF_E2E_SeNewOptions takes nothing returns nothing
     call FF_E2E_SeTapSettings()
     call FF_E2E_SeTapNav("Game")
     call FF_E2E_SeStep("drag " + FF_E2E_SeAt(840, 149) + " " + FF_E2E_SeAt(960, 149))
-    call FF_E2E_SePick(120, 1)
-    call FF_E2E_SeTapPage(482, 227)
-    call FF_E2E_SePick(250, 2)
-    call FF_E2E_SePick(338, 1)
-    call FF_E2E_SePick(380, 2)
+    call FF_E2E_SePick(78, 1)
+    call FF_E2E_SeTapPage(482, 185)
+    call FF_E2E_SePick(208, 2)
+    call FF_E2E_SePick(296, 1)
+    call FF_E2E_SePick(338, 2)
     call FF_E2E_SeTapNav("End screen")
     call FF_E2E_SePick(36, 1)
     call FF_E2E_SeTap(988, 606)

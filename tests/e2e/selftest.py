@@ -200,15 +200,17 @@ SETTINGS = [
     Mutation("a grey page that opens", with_row("new", "name=window", "page,label=Library"), "open nothing"),
     Mutation("an option that changes by itself", with_row("new", "name=pages", "option,pool.keep=50"), "changes by itself"),
     Mutation("the zoom lost when the match starts", rewritten("new", "camera=2600", "camera=1650"), "zoom of the saved file"),
-    Mutation("a list of news that opens at its end", opens_at_its_end, "news-stable: the wheel shows"),
     Mutation("an older version's save that drops a later option", saved_as("again", "ff-settings.txt", ";later.option=7", "", "changed"),
              "keeps the option of a later version"),
     Mutation("an automatic camera that can't be stopped", rewritten("observer", "camera,mode=0", "camera,mode=2"), "the window stops it"),
     Mutation("a bot that counts itself", lambda d: rewrite_rows(next(Path(d).glob("observer/ff_menu_*.txt")),
                                                                  lambda r: r.replace("people,0,0", "people,0,1")),
              "does not count itself"),
+    Mutation("an observer who stays although they chose to leave", rewritten("observer", "playing,after=1", "playing,after=3"), "out by themselves"),
     Mutation("the second start crashed", lambda d: crashed(Path(d) / "again"), "again: no crash"),
 ]
+# what only a map with two lists of news can get wrong: a version that follows a stable release directly has one
+TWO_LISTS = [Mutation("a list of news that opens at its end", opens_at_its_end, "news-stable: the wheel shows")]
 # what only a map with the page "Hotkeys" can get wrong, and only one without it
 OWN_KEYS = [
     Mutation("a key that casts nothing", without_row("new", "spell,id=A0KE"), "cast each skill"),
@@ -306,9 +308,9 @@ def main(argv=None):
     if a.trade:
         control(checks, "trade", a.trade, lambda d: [py, checker, "trade", str(d)], TRADE)
     if a.settings:
-        own_keys = "scope,hotkeys=1" in (a.settings / "new" / "ff_e2e.txt").read_text()
+        scope = (a.settings / "new" / "ff_e2e.txt").read_text()
         control(checks, "settings", a.settings, lambda d: [py, checker, "settings", str(d)],
-                SETTINGS + (OWN_KEYS if own_keys else NO_OWN_KEYS))
+                SETTINGS + (OWN_KEYS if "scope,hotkeys=1" in scope else NO_OWN_KEYS) + ([] if "news=1" in scope else TWO_LISTS))
     return checks.report()
 
 

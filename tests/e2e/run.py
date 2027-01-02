@@ -21,7 +21,8 @@ While the game runs, the map's test addon asks for input through CustomMapData/f
   * `WAIT <n> seq <step>;<step>...`: a series of inputs, once per <n>, for a game paused by its own menu (the
     Allies menu): `key <key>`, `tap <x> <y>` (one click, never repeated), `move <x> <y>`, `drag <x> <y> <x> <y>`, `wheel <x> <y> <n>`
     (n notches up, or down when negative), `chat <text>`, `wait <seconds>`, `files <name>` (copies the player's files
-    of this moment into the folder <name>), `shot` (a screenshot; `shot <name>` saves it as <name>.png).
+    of this moment into the folder <name>), `shot` (a screenshot; `shot <name>` saves it as <name>.png),
+    `end` (the run is over, for a match that has ended on this client, where the map can't write <marker> any more).
 
 A screenshot follows each. The run ends when <file> holds <marker> (default END) as its last record. It fails on
 the timeout (screenshot kept), or as soon as the game crashes: its process is gone or its crash reporter is up. A
@@ -88,7 +89,7 @@ LOAD_RSS_MAX_KB = int(float(os.environ.get("FF_WC3_LOAD_RSS_MAX_GB", "7")) * 102
 # a log line about a layout file of the map, not one of the game's own (UI\\...)
 _LAYOUT_ERROR = re.compile(r"\((?!UI\\)[^()]+\.(?:fdf|toc)//\d+\) Error.*", re.IGNORECASE)
 _WAIT = re.compile(r"WAIT (\d+) (chat|key|click|seq) (.*)$")
-_STEP = re.compile(r"(key \S+|tap [\d.]+ [\d.]+|move [\d.]+ [\d.]+|drag [\d.]+ [\d.]+ [\d.]+ [\d.]+|wheel [\d.]+ [\d.]+ -?\d+|chat [^;]+|wait [\d.]+|files [\w-]+|shot(?: [\w-]+)?)$")
+_STEP = re.compile(r"(key \S+|tap [\d.]+ [\d.]+|move [\d.]+ [\d.]+|drag [\d.]+ [\d.]+ [\d.]+ [\d.]+|wheel [\d.]+ [\d.]+ -?\d+|chat [^;]+|wait [\d.]+|files [\w-]+|shot(?: [\w-]+)?|end)$")
 
 
 class WindowGone(Exception):
@@ -139,12 +140,14 @@ class Session:
         handled: Phases whose chat / key request was answered.
         clicked: Phase to the time of its last click.
         start: When the game started.
+        ended: Whether a sequence said that the match is over on this client, where the map can't write its marker any more.
     """
 
     def __init__(self, c, win, out):
         self.c, self.win, self.out = c, win, out
         self.handled, self.clicked = set(), {}
         self.start = time.time()
+        self.ended = False
 
     def answer(self, w):
         """Answers one input request (a no-op when it is not due)."""
@@ -197,6 +200,9 @@ class Session:
             if what == "files":
                 copy_files(self.c.data, self.out / args[0])
                 continue
+            if what == "end":
+                self.ended = True
+                continue
             if what == "key":
                 self.c.press(self.win, args[0])
             elif what == "tap":
@@ -214,7 +220,7 @@ class Session:
             self.c.screenshot(self.win, self.out / f"{name}.png")
 
     def play(self, done_file, marker, timeout):
-        """Answers requests until `done_file` ends with `marker`.
+        """Answers requests until `done_file` ends with `marker`, or a sequence has the step `end`.
 
         Returns:
             `done` when the marker appeared, `crash` when the game crashed, `timeout` otherwise.
@@ -226,7 +232,7 @@ class Session:
                 if w:
                     self.answer(w)
             rows = read_rows(self.c.data / done_file)
-            if rows and rows[-1] == marker:
+            if self.ended or rows and rows[-1] == marker:
                 return "done"
             if self.c.wc3_crashed():
                 self.record_crash(rows)
