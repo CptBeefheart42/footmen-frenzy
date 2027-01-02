@@ -1,7 +1,7 @@
 -- Runs one simulation scenario against a transpiled map script.
 --   lua tests/simulation/run.lua <common.j> <lua dir> <map: 799x|solo> <scenario.lua>
 -- <lua dir> holds common.lua, Blizzard.lua and <map>.lua from the runner's `jass-to-lua`.
--- A scenario that compares several runs of itself starts them with one more argument, arg[5] (799x_settings_desync).
+-- A scenario that compares several runs of itself starts them with one more argument, arg[5] (settings_game.lua).
 -- Prints one `PASS|FAIL <scenario> :: <check>` line per check, then any script errors and the
 -- natives the run called without a model; exits non-zero on any failure or script error.
 

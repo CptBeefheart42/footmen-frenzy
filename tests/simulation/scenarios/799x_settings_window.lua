@@ -132,3 +132,5 @@ T.check("opening the window leaves a camera outside the slider's range alone", f
     T.eq(GetCameraField(CAMERA_FIELD_TARGET_DISTANCE), 1000.0, "the camera")
     T.eq(zoom__chosen, 0, "no zoom was chosen"); T.eq(T.saved("ff-config.txt"), saved, "nothing was saved")
 end)
+T.advance(15)
+T.check("a player's computer writes no count of who uses what", function() T.eq(T.dataFile("ff_menu"), nil, "the file") end)

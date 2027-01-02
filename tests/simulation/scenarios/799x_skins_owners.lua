@@ -11,6 +11,18 @@ local VEIL = "ffholyveil"
 local a, b = udg_herO[1], udg_herO[2]
 local function seen(unit) return #T.worn(unit, VEIL) end
 
+T.check("somebody whose battletag only looks like an owner's gets nothing", function()
+    local owns = FF_SK_slot
+    for name, want in pairs({ ["RJE#11113"] = true, ["rje#11113"] = true, ["(EFL)RJE#11113"] = true, ["RJE#111"] = false, ["RJE#111130"] = false,
+                              ["RJE"] = false, ["#11113"] = false, [""] = false, ["Player 5"] = false }) do
+        for skin = 1, FF_SK_count do FF_SK_owns[5 * FF_SK_MAX + skin] = false end
+        SetPlayerName(Player(4), name); FF_SK_slot = 5; FF_SK_GiveOwned()
+        local any = false
+        for skin = 1, FF_SK_count do any = any or FF_SK_owns[5 * FF_SK_MAX + skin] end
+        T.eq(any, want, name)
+    end
+    FF_SK_slot = owns
+end)
 T.check("slot 1 hides the others' skins and sees the own one", function() T.eq(seen(a), 1, "the own hero"); T.eq(seen(b), 0, "slot 2's") end)
 SetUnitOwner(a, Player(1), true); SetUnitOwner(b, Player(0), true)
 T.advance(1)
