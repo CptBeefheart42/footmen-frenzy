@@ -1,6 +1,6 @@
 // FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS): the table of all heroes in the Skins window.
 //
-// A hero with its own skins has a tick. The table shows FF_HT_ROWS rows; with more heroes than that it scrolls, by its bar
+// The heroes stand in the order of their names. A hero with its own skins has a tick. The table shows FF_HT_ROWS rows; with more heroes than that it scrolls, by its bar
 // and by the mouse wheel. What is shown is this player's own and differs from computer to computer.
 
 globals
@@ -19,7 +19,85 @@ globals
     framehandle FF_HT_bar = null
     // on this player's screen: how many rows are above the shown ones
     integer FF_HT_skip = 0
+    // the heroes by name, and the first and the next six letters of a hero's name as numbers that sort like them; a name
+    // is in the language of this player's game
+    integer array FF_HT_order
+    integer array FF_HT_letters
+    integer array FF_HT_moreLetters
 endglobals
+
+// ---- the order
+
+// Six letters of a name as a number that sorts like them, without the first `skip` ones. Only letters count.
+function FF_HT_Number takes hashtable alphabet, string name, integer skip returns integer
+    local integer number = 0
+    local integer i = 0
+    local integer n = 0
+    local integer letter
+    loop
+        exitwhen i >= StringLength(name) or n == skip + 6
+        set letter = LoadInteger(alphabet, 0, StringHash(SubString(name, i, i + 1)))
+        if letter > 0 then
+            set n = n + 1
+            if n > skip then
+                set number = number * 27 + letter
+            endif
+        endif
+        set i = i + 1
+    endloop
+    set n = IMaxBJ(n, skip)
+    loop
+        exitwhen n == skip + 6
+        set number = number * 27
+        set n = n + 1
+    endloop
+    return number
+endfunction
+
+// Whether a hero's name stands before another one's.
+function FF_HT_Before takes integer hero, integer other returns boolean
+    if FF_HT_letters[hero] == FF_HT_letters[other] then
+        return FF_HT_moreLetters[hero] < FF_HT_moreLetters[other]
+    endif
+    return FF_HT_letters[hero] < FF_HT_letters[other]
+endfunction
+
+function FF_HT_ReadNames takes nothing returns nothing
+    local hashtable alphabet = InitHashtable()
+    local integer i = 1
+    loop
+        exitwhen i > 26
+        call SaveInteger(alphabet, 0, StringHash(SubString("ABCDEFGHIJKLMNOPQRSTUVWXYZ", i - 1, i)), i)
+        set i = i + 1
+    endloop
+    set i = 1
+    loop
+        exitwhen i > FF_SK_heroes
+        set FF_HT_letters[i] = FF_HT_Number(alphabet, GetObjectName(FF_SK_heroType[i]), 0)
+        set FF_HT_moreLetters[i] = FF_HT_Number(alphabet, GetObjectName(FF_SK_heroType[i]), 6)
+        set i = i + 1
+    endloop
+    call FlushParentHashtable(alphabet)
+    set alphabet = null
+endfunction
+
+function FF_HT_Sort takes nothing returns nothing
+    local integer hero = 1
+    local integer place
+    loop
+        exitwhen hero > FF_SK_heroes
+        set place = hero
+        loop
+            exitwhen place == 1 or not FF_HT_Before(hero, FF_HT_order[place - 1])
+            set FF_HT_order[place] = FF_HT_order[place - 1]
+            set place = place - 1
+        endloop
+        set FF_HT_order[place] = hero
+        set hero = hero + 1
+    endloop
+endfunction
+
+// ---- the tiles
 
 // How many rows of heroes don't fit.
 function FF_HT_Most takes nothing returns integer
@@ -28,11 +106,11 @@ endfunction
 
 // The hero on a tile (0 first), 0 for none.
 function FF_HT_HeroAt takes integer tile returns integer
-    local integer hero = FF_HT_skip * FF_HT_COLUMNS + tile + 1
-    if hero > FF_SK_heroes then
+    local integer place = FF_HT_skip * FF_HT_COLUMNS + tile + 1
+    if place > FF_SK_heroes then
         return 0
     endif
-    return hero
+    return FF_HT_order[place]
 endfunction
 
 // The hero the player at this computer has, 0 for none.
@@ -156,6 +234,9 @@ function FF_HT_Build takes framehandle page, trigger clicks returns nothing
     local integer tile = 0
     set FF_HT_page = BlzCreateFrameByType("FRAME", "FFHeroes", page, "", 0)
     call FF_FR_Into(FF_HT_page, page, 0, 0, FF_UI_PAGE_WIDTH, FF_UI_PAGE_HEIGHT)
+    // on their own, so that many heroes don't use up the steps the game allows one piece of code
+    call ExecuteFunc("FF_HT_ReadNames")
+    call ExecuteFunc("FF_HT_Sort")
     loop
         exitwhen tile == FF_HT_COLUMNS * FF_HT_ROWS
         call FF_HT_BuildTile(tile, clicks)

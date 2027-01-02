@@ -25,6 +25,10 @@ local function choose()
         for i = 0, FF_SR_TILES - 1 do local place = FF_SR_Place(1, i); if FF_SR_name[place].text:find(name, 1, true) then return click(FF_SR_tile[place]) end end
         error("no skin " .. name)
     end
+    local function heroTile(code)
+        for i = 0, FF_HT_COLUMNS * FF_HT_ROWS - 1 do if FF_HT_HeroAt(i) == FF_SK_HeroNamed(code) then return FF_HT_tile[i] end end
+        error("no hero " .. code)
+    end
     T.key(1, OSKEY_F9); T.advance(0.5)
     pick("camera.observer", "Automatic"); click(control("pool.menu")); pick("pool.keep", "150"); pick("vote.pool", "Allow Pooling"); pick("vote.heroes", "All Pick")
     T.slide(FF_GP_zoom, 2600)
@@ -35,7 +39,7 @@ local function choose()
     end
     T.key(1, OSKEY_F8); T.advance(0.5)
     wear("Halo"); click(control("skin.others"))
-    click(FF_UI_pageButton[FF_SW_heroes]); click(FF_HT_tile[FF_SK_HeroNamed("H04T") - 1 - FF_HT_skip * FF_HT_COLUMNS]); wear("Laurel Wreath")
+    click(FF_UI_pageButton[FF_SW_heroes]); click(heroTile("H04T")); wear("Laurel Wreath")
     T.key(1, OSKEY_ESCAPE); T.advance(3)
     T.check("every setting was changed with the mouse", function()
         for option = 1, FF_SO_count do

@@ -64,7 +64,8 @@ end
 local function has(text, part) T.ok(text:find(part, 1, true), text .. " says " .. part) end
 local function hero(code) return FF_SK_HeroNamed(code) end
 local function heroTile(code)
-    local i = hero(code) - 1 - FF_HT_skip * FF_HT_COLUMNS
+    local i = 0
+    while FF_HT_HeroAt(i) ~= hero(code) do i = i + 1 end
     return FF_HT_tile[i], T.frameVisible(FF_HT_tick[i]), FF_HT_tip[i].text
 end
 local mine = udg_herO[OWNER]
