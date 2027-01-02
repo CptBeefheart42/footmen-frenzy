@@ -23,6 +23,8 @@ globals
     integer FF_SO_POOL_MENU = 0
     integer FF_SO_VOTE_POOL = 0
     integer FF_SO_VOTE_HEROES = 0
+    integer FF_SO_SKIN_VEIL = 0
+    integer FF_SO_SKIN_OTHERS = 0
     integer FF_SO_KEY_CLEAR = 0
     integer FF_SO_KEY_POOL = 0
     integer FF_SO_KEY_SUMMONS = 0
@@ -55,6 +57,11 @@ function FF_SO_Find takes string name returns integer
         set option = option + 1
     endloop
     return 0
+endfunction
+
+// Whether an option belongs to the Skins window and not to the Settings window.
+function FF_SO_IsSkin takes integer option returns boolean
+    return SubString(FF_SO_name[option], 0, 5) == "skin."
 endfunction
 
 // Where `part` starts in `text`, looking from `start` on; -1 when it is not there.
@@ -114,6 +121,8 @@ function FF_SO_Init takes nothing returns nothing
     set FF_SO_POOL_MENU = FF_SO_Add("pool.menu", "off", "off|on", true)
     set FF_SO_VOTE_POOL = FF_SO_Add("vote.pool", "ask", "ask|allow|none", true)
     set FF_SO_VOTE_HEROES = FF_SO_Add("vote.heroes", "ask", "ask|sd|ap|ar", true)
+    set FF_SO_SKIN_VEIL = FF_SO_Add("skin.veil", "0", "0..99", true)
+    set FF_SO_SKIN_OTHERS = FF_SO_Add("skin.others", "on", "off|on", true)
     set FF_SO_KEY_CLEAR = FF_SO_Add("key.clear", "F2", FF_SO_ANY_KEY, false)
     set FF_SO_KEY_POOL = FF_SO_Add("key.pool", "F3", FF_SO_ANY_KEY, true)
     set FF_SO_KEY_SUMMONS = FF_SO_Add("key.summons", "F4", FF_SO_ANY_KEY, true)

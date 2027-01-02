@@ -26,6 +26,8 @@ requirements/matrix
 :caption: Existing Design & Contracts
 
 hero-picking
+skins
+veils
 result-contract
 settings-format
 ```

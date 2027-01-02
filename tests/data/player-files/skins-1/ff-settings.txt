@@ -1,0 +1,15 @@
+function PreloadFiles takes nothing returns nothing
+
+	call PreloadStart()
+	call Preload( "" )
+call BlzSetAbilityTooltip(1097690227, "-FFS1;camera.observer=auto;pool.keep=150;pool.menu=on;vote.pool=allow;vote.heroes=ap;skin.veil=3;skin.others=off;key.clear=Alt-Q;key.pool=G;key.summons=Num7", 0)
+//" )
+	call Preload( "" )
+endfunction
+function a takes nothing returns nothing
+ //" )
+	call PreloadEnd( 0.0 )
+
+endfunction
+
+

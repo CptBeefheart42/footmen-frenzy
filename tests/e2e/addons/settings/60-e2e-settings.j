@@ -9,6 +9,9 @@
 //   page,label=..      the window shows this page; label=- once it is closed
 //   option,<name>=..   an option of the player has a new value
 //   quests,open=1      the game's quest log came up (it never should)
+//   skin,wears=..      the veil the client's heroes wear for everybody, the one of the hero H005 (hero=..), how many heroes
+//                      have their own skins (own=..) and the skin of the shop that is tried on (tries=..)
+//   table,skip=..      how many rows of the table of heroes are above the shown ones
 //   spell / item       the client's hero cast a skill / used an item
 //   aimed,at=..        and hit the enemy (enemy) or the own base (home)
 //   kept,hero=..       what is selected after choosing keys, and after aiming items
@@ -22,6 +25,8 @@ globals
     string FF_E2E_sePage = "-"
     string array FF_E2E_seSeen
     boolean FF_E2E_seQuests = false
+    string FF_E2E_seSkin = "skin,wears=0,hero=0,own=0,tries=0"
+    integer FF_E2E_seSkip = 0
     unit FF_E2E_seHero = null
     unit FF_E2E_seFriend = null
     unit FF_E2E_seEnemy = null
@@ -105,6 +110,12 @@ function FF_E2E_SeTapNav takes string label returns nothing
         set y = 376 - shift
     elseif label == "Credits" then
         set y = 418 - shift
+    elseif label == "General" then
+        set y = 114
+    elseif label == "Custom heroes" then
+        set y = 156
+    elseif label == "How it works" then
+        set y = 546
     endif
     call FF_E2E_SeTap(142, y)
 endfunction
@@ -143,6 +154,18 @@ endfunction
 
 // --- what happens ----------------------------------------------------------------------------------------------
 
+function FF_E2E_SeWatchSkin takes nothing returns nothing
+    local string row = "skin,wears=" + I2S(FF_SK_Worn(1, 0, FF_SK_VEILS)) + ",hero=" + I2S(FF_SK_Worn(1, FF_SK_HeroOf('H005'), FF_SK_VEILS)) + ",own=" + I2S(FF_SK_ownSets[1]) + ",tries=" + I2S(FF_SK_trying[1])
+    if row != FF_E2E_seSkin then
+        set FF_E2E_seSkin = row
+        call FF_E2E_Row(row)
+    endif
+    if FF_HT_skip != FF_E2E_seSkip then
+        set FF_E2E_seSkip = FF_HT_skip
+        call FF_E2E_Row("table,skip=" + I2S(FF_HT_skip))
+    endif
+endfunction
+
 function FF_E2E_SeWatch takes nothing returns nothing
     local framehandle quests = BlzGetFrameByName("QuestDialog", 0)
     local string page = "-"
@@ -162,6 +185,7 @@ function FF_E2E_SeWatch takes nothing returns nothing
         endif
         set i = i + 1
     endloop
+    call FF_E2E_SeWatchSkin()
     if quests != null and BlzFrameIsVisible(quests) and not FF_E2E_seQuests then
         set FF_E2E_seQuests = true
         call FF_E2E_Row("quests,open=1")
@@ -260,6 +284,8 @@ function FF_E2E_SeSetUp takes nothing returns nothing
     set t = CreateTrigger()
     call TriggerRegisterPlayerUnitEvent(t, Player(0), EVENT_PLAYER_UNIT_USE_ITEM, null)
     call TriggerAddAction(t, function FF_E2E_SeOnItem)
+    // the client's player is one of the map team here, so that the shop has something for them
+    call FF_SK_Give(1, "map_team")
     // the values the game starts with belong to no stage
     call FF_E2E_SeWatch()
     call TimerStart(CreateTimer(), 0.10, true, function FF_E2E_SeWatch)
@@ -321,6 +347,19 @@ function FF_E2E_SeAgainEnd takes nothing returns nothing
     call FF_E2E_Done()
 endfunction
 
+// The table of heroes with more of them than fit: down by the wheel, up by the bar.
+function FF_E2E_SeAgainTable takes nothing returns nothing
+    call FF_E2E_SeTapSkins()
+    call FF_E2E_SeTapNav("Custom heroes")
+    call FF_E2E_SeStep("shot table-top")
+    call FF_E2E_SeStep("wheel " + FF_E2E_SeAt(600, 300) + " -9")
+    call FF_E2E_SeStep("shot table-end")
+    call FF_E2E_SeStep("drag " + FF_E2E_SeAt(FF_UI_PAGE_LEFT + 784, FF_UI_PAGE_TOP + 415) + " " + FF_E2E_SeAt(FF_UI_PAGE_LEFT + 784, FF_UI_PAGE_TOP + 60))
+    call FF_E2E_SeStep("shot table-back")
+    call FF_E2E_SeTap(988, 606)
+    call FF_E2E_SePlay("table", function FF_E2E_SeAgainEnd)
+endfunction
+
 // "Reset this page" on each page with options.
 function FF_E2E_SeAgainReset takes nothing returns nothing
     call FF_E2E_SeTapSettings()
@@ -331,7 +370,7 @@ function FF_E2E_SeAgainReset takes nothing returns nothing
     endif
     call FF_E2E_SeTap(988, 606)
     call FF_E2E_SeStep("wait 12")
-    call FF_E2E_SePlay("reset", function FF_E2E_SeAgainEnd)
+    call FF_E2E_SePlay("reset", function FF_E2E_SeAgainTable)
 endfunction
 
 // Changes one option of a file with a row this version does not know; the runner keeps a copy of what was saved.
@@ -444,8 +483,8 @@ function FF_E2E_SeNewSummons takes nothing returns nothing
     call FF_E2E_SePlay("summons", function FF_E2E_SeNewSelected)
 endfunction
 
-// The keys of the saved file ("Q", "W" and "E" for skills, "Num5" and "Alt-Q" for items), with a skill learned and two
-// items in those places.
+// The keys of the saved file ("Q", "W" and "E" for skills, "Num5" for an item), with a skill learned and items in every
+// place. Its "Alt-Q" is left out: without the page "Hotkeys" it is the game's own key for leaving.
 function FF_E2E_SeNewNoKeys takes nothing returns nothing
     local integer i = 1
     call FF_E2E_SeNewHero('H005', 'AHds')
@@ -455,12 +494,12 @@ function FF_E2E_SeNewNoKeys takes nothing returns nothing
         set i = i + 1
     endloop
     call SetUnitState(FF_E2E_seHero, UNIT_STATE_LIFE, 100.0)
+    call SetUnitInvulnerable(FF_E2E_seHero, true)
     call FF_E2E_SeStep("wait 2")
     call FF_E2E_SeKey("q")
     call FF_E2E_SeKey("w")
     call FF_E2E_SeKey("e")
     call FF_E2E_SeKey("KP_5")
-    call FF_E2E_SeKey("alt+q")
     call FF_E2E_SeStep("wait 2")
     call FF_E2E_SePlay("no keys", function FF_E2E_SeNewSummons)
 endfunction
@@ -584,6 +623,47 @@ function FF_E2E_SeNewKeys takes nothing returns nothing
     call FF_E2E_SePlay("keys", function FF_E2E_SeNewCasts)
 endfunction
 
+// The Skins window, one hero ("Custom heroes"): gives the client's hero its own skins, no veil; resets it, and does it again.
+function FF_E2E_SeNewHeroSkins takes nothing returns nothing
+    call FF_E2E_SeTapSkins()
+    call FF_E2E_SeTapNav("Custom heroes")
+    call FF_E2E_SeStep("move " + FF_E2E_SeAt(FF_UI_PAGE_LEFT + 245, FF_UI_PAGE_TOP + 134))
+    call FF_E2E_SeStep("shot skins-heroes")
+    call FF_E2E_SeTapPage(664, 23)
+    call FF_E2E_SeTapPage(209, 93)
+    call FF_E2E_SeTapPage(699, 24)
+    call FF_E2E_SeTapPage(209, 93)
+    call FF_E2E_SeStep("shot skins-one")
+    call FF_E2E_SeTapPage(50, 24)
+    call FF_E2E_SeStep("shot skins-ticks")
+    call FF_E2E_SeTap(988, 606)
+    if FF_CFG_MENU_PAGES_HOTKEYS then
+        call FF_E2E_SePlay("hero skins", function FF_E2E_SeNewKeys)
+    else
+        call FF_E2E_SePlay("hero skins", function FF_E2E_SeNewNoKeys)
+    endif
+endfunction
+
+// The Skins window, all heroes ("General"): puts the veil of the map team on ("skin.veil"), tries the locked wreath on and
+// takes it off, hides the others' skins ("skin.others").
+function FF_E2E_SeNewSkins takes nothing returns nothing
+    call FF_E2E_SeNewHero('H005', 'AHds')
+    call FF_E2E_SeTapSkins()
+    call FF_E2E_SeStep("shot skins-general")
+    call FF_E2E_SeTapPage(453, 93)
+    call FF_E2E_SeTapPage(575, 93)
+    call FF_E2E_SeStep("shot skins-locked")
+    call FF_E2E_SeTapPage(704, 467)
+    call FF_E2E_SeStep("shot skins-try")
+    call FF_E2E_SeTapPage(704, 467)
+    call FF_E2E_SeTap(60, 606)
+    call FF_E2E_SeTapNav("How it works")
+    call FF_E2E_SeStep("shot skins-help")
+    call FF_E2E_SeTap(988, 606)
+    call FF_E2E_SeStep("shot skins-worn")
+    call FF_E2E_SePlay("skins", function FF_E2E_SeNewHeroSkins)
+endfunction
+
 // Changes every option of the page "Game": the zoom, then "camera.observer", "pool.menu", "pool.keep", "vote.pool" and
 // "vote.heroes".
 function FF_E2E_SeNewOptions takes nothing returns nothing
@@ -597,11 +677,7 @@ function FF_E2E_SeNewOptions takes nothing returns nothing
     call FF_E2E_SePick(338, 1)
     call FF_E2E_SePick(380, 2)
     call FF_E2E_SeTap(988, 606)
-    if FF_CFG_MENU_PAGES_HOTKEYS then
-        call FF_E2E_SePlay("options", function FF_E2E_SeNewKeys)
-    else
-        call FF_E2E_SePlay("options", function FF_E2E_SeNewNoKeys)
-    endif
+    call FF_E2E_SePlay("options", function FF_E2E_SeNewSkins)
 endfunction
 
 function FF_E2E_SeNewWait takes nothing returns nothing
@@ -640,10 +716,12 @@ function FF_E2E_SeNewPages takes nothing returns nothing
     call FF_E2E_SePlay("pages", function FF_E2E_SeNewWait)
 endfunction
 
-// Opens and closes the window in every way, and tries what is not ready: the grey pages, Skins.
+// Opens and closes the window in every way, the Skins window by its button and F8, and tries what is not ready: the
+// grey pages.
 function FF_E2E_SeNewWindow takes nothing returns nothing
     call FF_E2E_Row("vote,pool=" + I2S(FFVotePoolChoice[1]) + ",heroes=" + I2S(FFVoteHeroChoice[1]) + ",step=" + I2S(FFVoteStep[1]))
     call FF_E2E_SeShared(1)
+    call FF_E2E_SeZoom()
     call FF_E2E_SeNewHero('H005', 'AHds')
     call FF_E2E_SeStep("shot")
     call FF_E2E_SeTapSettings()
@@ -666,6 +744,36 @@ endfunction
 
 // --- start -----------------------------------------------------------------------------------------------------
 
+function FF_E2E_SeAdd takes integer a, integer b, integer c, integer d returns nothing
+    call FF_SK_AddHero(a)
+    call FF_SK_AddHero(b)
+    call FF_SK_AddHero(c)
+    call FF_SK_AddHero(d)
+endfunction
+
+// As if the map had 32 heroes more, for a player with own skins (the start "again"); before the Skins window is made.
+function FF_E2E_SeMoreHeroes takes nothing returns nothing
+    local integer hero = FF_SK_heroes
+    call DestroyTimer(GetExpiredTimer())
+    if FF_SF_Text() == FF_SF_MARK then
+        return
+    endif
+    call FF_E2E_SeAdd('hfoo', 'hkni', 'hrif', 'hmtm')
+    call FF_E2E_SeAdd('hgyr', 'hgry', 'hmpr', 'hsor')
+    call FF_E2E_SeAdd('hmtt', 'hspt', 'hdhw', 'hpea')
+    call FF_E2E_SeAdd('opeo', 'ogru', 'ohun', 'ocat')
+    call FF_E2E_SeAdd('okod', 'owyv', 'orai', 'otau')
+    call FF_E2E_SeAdd('oshm', 'odoc', 'ospw', 'otbr')
+    call FF_E2E_SeAdd('ugho', 'uabo', 'umtw', 'ucry')
+    call FF_E2E_SeAdd('ugar', 'uban', 'unec', 'uobs')
+    loop
+        exitwhen hero == FF_SK_heroes
+        set hero = hero + 1
+        set FF_SF_now[hero] = ""
+        set FF_SF_kept[hero] = ""
+    endloop
+endfunction
+
 // The vote's questions pause the game: each one asks the runner for the click that answers it ("Allow Pooling", then
 // "All Pick").
 function FF_E2E_SeOnVote takes nothing returns nothing
@@ -682,6 +790,7 @@ endfunction
 function FF_E2E_HostClick takes nothing returns string
     local trigger t = CreateTrigger()
     set FF_E2E_phase = 2
+    call TimerStart(CreateTimer(), 0.20, false, function FF_E2E_SeMoreHeroes)
     call FFVote_EnsureInit()
     call TriggerRegisterDialogEvent(t, udg_dlg_mode[1])
     call TriggerRegisterDialogEvent(t, FFVoteDlg[1])

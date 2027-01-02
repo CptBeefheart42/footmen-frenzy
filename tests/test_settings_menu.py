@@ -18,6 +18,7 @@ from tests.e2e.check_settings import CHOSEN, GREY_PAGES, open_pages  # noqa: E40
 
 PROJECT = projects()['799x']
 SOURCES = {path.name.split('-')[0]: path.read_text(encoding='utf-8') for path in sorted(PROJECT.addons.glob('51*-settings*.j'))}
+SHOP = {path.name[:3]: path.read_text(encoding='utf-8') for path in sorted(PROJECT.addons.glob('52*-skins*.j'))}
 DOC = (ROOT / 'docs' / 'settings-format.md').read_text(encoding='utf-8')
 ANY_KEY = 'a key'
 
@@ -58,20 +59,23 @@ class OptionsTest(unittest.TestCase):
     """The list of options is the documented one, and every option can be reached and is tried in the real game."""
 
     def test_the_document_lists_exactly_the_options(self):
-        self.assertEqual(len(options()), 18)
+        self.assertEqual(len(options()), 20)
         self.assertEqual(documented(), options())
 
     def test_names_and_values_fit_into_the_file(self):
         for name, (standard, values, _) in options().items():
             self.assertRegex(name, r'^[a-z]+\.[a-z]+\d?$')
-            if values != ANY_KEY:
+            if '..' in values:
+                low, high = map(int, values.split('..'))
+                self.assertTrue(low <= int(standard) <= high, name)
+            elif values != ANY_KEY:
                 self.assertRegex(values, r'^[a-z0-9]+(\|[a-z0-9]+)+$')
                 self.assertIn(standard, values.split('|'))
 
     def test_every_option_has_a_control(self):
-        pages = code(SOURCES['51h'] + SOURCES['51i'])
+        pages = code(SOURCES['51h'] + SOURCES['51i'] + ''.join(SHOP.values()))
         for constant in re.findall(r'set (FF_SO_[A-Z_]+) = FF_SO_Add', SOURCES['51b']):
-            self.assertRegex(pages, rf'call (FF_SC_List|FF_SC_Check|FF_HP_Row)\((page, )?{constant}\b', constant)
+            self.assertRegex(pages, rf'(FF_SC_List|FF_SC_Check|FF_HP_Row)\((page, )?{constant}\b|FF_SK_Kind\("[^"]+", {constant}\)', constant)
         self.assertEqual(pages.count('FF_HP_Row(page, FF_SO_HERO_KEYS'), 2, 'skills and items')
 
     def test_each_choice_has_a_word(self):
@@ -206,10 +210,10 @@ class LayoutFileTest(unittest.TestCase):
         self.assertEqual(self.TEXT.count('{'), self.TEXT.count('}'))
 
     def test_every_template_the_menu_uses_is_there(self):
-        source = code(''.join(SOURCES.values()))
+        source = code(''.join((SOURCES | SHOP).values()))
         inner = set(re.findall(r'BlzGetFrameByName\("(FF\w+)"', source))
         self.assertEqual(inner - set(re.findall(r'(?m)^\s+Frame "[A-Z]+" "(\w+)"', self.TEXT)), set(), 'frames inside a template')
-        used = set(re.findall(r'"(FF[A-Z][A-Za-z]+)"', source)) - {'FFPage'} - inner
+        used = set(re.findall(r'"(FF[A-Z][A-Za-z]+)"', source)) - set(re.findall(r'BlzCreateFrameByType\("FRAME", "(\w+)"', source)) - inner
         top = set(re.findall(r'(?m)^Frame "[A-Z]+" "(\w+)"', self.TEXT))
         self.assertGreater(len(used), 10)
         self.assertEqual(used - top, set())

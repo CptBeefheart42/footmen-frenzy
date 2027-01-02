@@ -1,16 +1,17 @@
 -- The desync guard of the settings: one game, played on the computers of two players and an observer who all saved
--- something else, pressed other keys and looked at other pages. Everything the game shares (units, gold, votes, the
+-- something else, pressed other keys, looked at other pages and wear, try on and hide skins. Everything the game shares (units, gold, votes, the
 -- reserves, the number of objects made, the random numbers) has to be the same on all of them. In the real game any
 -- difference throws a player out.
 local M = require("modes")
 local KEYS = FF_CFG_MENU_PAGES_HOTKEYS   -- own keys are on (the variant 799x-hotkeys)
+local OWN = "H04T=3"   -- the first player's hero with its own skins, in ff-skins.txt
 local FILES = {
-    [1] = { "FFS1;pool.keep=150;pool.menu=on;vote.pool=allow;vote.heroes=ap;key.pool=G", "2600|K1081000000000087068000000000000" },
-    [2] = { "FFS1;pool.keep=500;vote.pool=allow;vote.heroes=ap;key.summons=H;key.clear=Alt-Q" },
+    [1] = { "FFS1;pool.keep=150;pool.menu=on;vote.pool=allow;vote.heroes=ap;skin.veil=2;key.pool=G", "2600|K1081000000000087068000000000000" },
+    [2] = { "FFS1;pool.keep=500;vote.pool=allow;vote.heroes=ap;skin.others=off;key.summons=H;key.clear=Alt-Q" },
     [14] = { "FFS1;camera.observer=auto", "4000|" },
 }
-local SHARED = { [1] = { "pool.keep=150", "pool.menu=on", "vote.pool=allow", "vote.heroes=ap", "key.pool=G" },
-                 [2] = { "pool.keep=500", "vote.pool=allow", "vote.heroes=ap", "key.summons=H" },
+local SHARED = { [1] = { "pool.keep=150", "pool.menu=on", "vote.pool=allow", "vote.heroes=ap", "skin.veil=2", "key.pool=G" },
+                 [2] = { "pool.keep=500", "vote.pool=allow", "vote.heroes=ap", "skin.others=off", "key.summons=H" },
                  [14] = { "camera.observer=auto" } }
 if not KEYS then table.remove(SHARED[1]); table.remove(SHARED[2]) end   -- the keys of the files do nothing
 
@@ -31,7 +32,7 @@ local function state(moment)
         for option = 1, FF_SO_count do
             if FF_SO_shared[option] and FF_SO_Of(slot, option) ~= FF_SO_standard[option] then add(slot .. FF_SO_name[option], FF_SO_Of(slot, option)) end
         end
-        add("camera", FF_oc_mode[slot - 1])
+        add("camera", FF_oc_mode[slot - 1]); add("skin", FF_SK_Worn(slot, 0, FF_SK_VEILS) .. "/" .. FF_SK_Worn(slot, FF_SK_HeroNamed("H04T"), FF_SK_VEILS) .. "/" .. tostring(FF_SK_trying[slot]))
     end
     add("mode", udg_selected_mode)
     -- each computer reports its use at its own moment, which this test does not imitate: compared at the end only
@@ -67,13 +68,16 @@ end
 -- The game as the computer of slot `view` sees it.
 local function play(view)
     local lobby = T.defaultLobby()
+    lobby[1].name = "RJE#11113"
     lobby[14] = { name = "Oscar#1414", observer = true }
     if FILES[view][1] then T.putFile("ff-settings.txt", FILES[view][1]) end
     if FILES[view][2] then T.putFile("ff-config.txt", FILES[view][2]) end
+    if view == 1 then T.putFile("ff-skins.txt", "FFK1;" .. OWN) end
     T.lobby(lobby, view)
     T.boot()
     local function send(slot, prefix, data) if slot ~= view then T.sync(slot, prefix, data) end end
     for _, slot in ipairs({ 1, 2, 14 }) do for _, row in ipairs(SHARED[slot]) do send(slot, "ffset", row) end end
+    send(1, "ffskin", OWN .. ";")
     T.advance(2)
     state("votes")
     M.pick("pub")
@@ -93,6 +97,10 @@ local function play(view)
         T.key(1, OSKEY_K); send(1, "ffkey", "0"); send(1, "ffset", "key.summons=K")
         T.advance(1)
     end
+    -- skins: both heroes are dressed differently on each computer, by what is worn, hidden and tried on
+    for _, slot in ipairs({ 1, 2, 14, 14 }) do T.key(slot, OSKEY_F8) end
+    T.unit(1, "H04T"); T.sync(1, "fftry", "4"); T.sync(2, "fftry", "3")
+    T.advance(1)
     if udg_herO[view] then T.selectOnly(udg_herO[view]) end
     T.key(1, OSKEY_K); T.key(2, OSKEY_H); T.key(2, OSKEY_Q, true); T.key(1, OSKEY_Q); T.key(1, OSKEY_F4); T.key(2, OSKEY_F2)
     state("keys")

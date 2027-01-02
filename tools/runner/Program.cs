@@ -489,10 +489,11 @@ static int BuildJassAddons(string baseMapPath, string addonsDir, string outputFo
         declared.Add(m.Groups[1].Value);
     foreach (Match m in Regex.Matches(fnSb.ToString(), @"^function (FF_\w+)", RegexOptions.Multiline))
         declared.Add(m.Groups[1].Value);
+    var taken = Regex.Matches(jass, @"^[ \t]*(?:function[ \t]+(?<name>FF_\w+)|(?:constant[ \t]+)?\w+[ \t]+(?:array[ \t]+)?(?<name>FF_\w+)[ \t\r]*(?:=|$))",
+        RegexOptions.Multiline).Select(m => m.Groups["name"].Value).ToHashSet();
     foreach (var name in declared)
     {
-        var escaped = Regex.Escape(name);
-        if (Regex.IsMatch(jass, $@"^\s*(?:function\s+{escaped}\b|(?:constant\s+)?\w+\s+(?:array\s+)?{escaped}\s*(?:=|$))", RegexOptions.Multiline))
+        if (taken.Contains(name))
         {
             Console.WriteLine($"JASS: identifier collision — {name} already exists in war3map.j; rename the addon symbol.");
             return 1;

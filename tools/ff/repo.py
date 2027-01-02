@@ -68,6 +68,7 @@ class Project:
         drop_entries: Files of the starting map the built map leaves out.
         settings: The map's game settings; the build hands them to the map script as FF_CFG_* constants.
         release: How the released map is named and stamped (project.json `release`).
+        league_owners: The league's list of skin owners, which a release uses instead of the project's own.
     """
     name: str
     family: str
@@ -76,6 +77,7 @@ class Project:
     drop_entries: tuple[str, ...] = ()
     settings: dict = field(default_factory=dict, hash=False, compare=False)
     release: Release = field(default_factory=Release, hash=False, compare=False)
+    league_owners: Path | None = None
 
     @property
     def folder(self) -> Path:
@@ -101,6 +103,11 @@ class Project:
     def objects(self) -> Path:
         """The map's object data (units, items, abilities ...) as text, one file per object-data file."""
         return self.folder / 'objects'
+
+    @property
+    def skin_owners(self) -> Path:
+        """The list of who owns the skins of the map's shop; a map without a shop has none."""
+        return self.league_owners or self.folder / 'skin-owners.json'
 
     @property
     def binaries(self) -> Path:

@@ -110,6 +110,22 @@ function T.unit(slot, code, x, y) return W.newUnit(P(slot - 1), s2id(code), x or
 --- The map's footman, the tier-0 unit every base sends (udg_spawn_unit[0]: h060 on 799X, hfoo on Solo).
 function T.footman() return T.str(udg_spawn_unit[0]) end
 
+--- The effects on `u` whose model path contains `part` (all without it): path, point, scale.
+function T.worn(u, part)
+    local out = {}
+    for e in pairs(W.worn) do
+        if e.unit == u and (not part or e.path:find(part, 1, true)) then out[#out + 1] = e end
+    end
+    return out
+end
+
+--- An illusion appears as a spell makes it: `u` was there before, the game tells the map about the summon.
+function T.summonIllusion(slot, code, summoner)
+    local u = T.illusion(slot, code)
+    W.fireUnit("EVENT_PLAYER_UNIT_SUMMON", summoner, { summoned = u })
+    return u
+end
+
 --- A new illusion of type `code` for `slot` (what Wand of Illusion or Mirror Image creates).
 function T.illusion(slot, code, x, y)
     local u = T.unit(slot, code, x, y)
@@ -448,7 +464,16 @@ end
 function T.slide(frame, value)
     if not T.frameVisible(frame) or not frame.enabled then error("T.slide: the player can't reach this slider", 2) end
     frame.value = value
-    W.fireFrame((W.localPlayer or 0) + 1, frame, FRAMEEVENT_SLIDER_VALUE_CHANGED, value)
+    T.slideNews(frame, value)
+end
+
+--- The game tells the map that the local player moved slider `frame` to `value`, which may be a while ago.
+function T.slideNews(frame, value) W.fireFrame((W.localPlayer or 0) + 1, frame, FRAMEEVENT_SLIDER_VALUE_CHANGED, value) end
+
+--- The local player turns the mouse wheel over `frame`: 1 up, -1 down.
+function T.wheel(frame, way)
+    if not T.frameVisible(frame) then error("T.wheel: the mouse can't be on this frame", 2) end
+    W.fireFrame((W.localPlayer or 0) + 1, frame, FRAMEEVENT_MOUSE_WHEEL, 120.0 * way)
 end
 
 --- The frames the map made from template or name `name`, oldest first.

@@ -16,12 +16,16 @@ local RELEASES = {
     { folder = "settings-1", files = { "ff-settings.txt", "ff-config.txt" }, zoom = "4000", options = heroKeys({
         ["camera.observer"] = "auto", ["pool.keep"] = "150", ["pool.menu"] = "on", ["vote.pool"] = "allow", ["vote.heroes"] = "ap",
         ["key.clear"] = "Alt-Q", ["key.pool"] = "G", ["key.summons"] = "Num7" }) },
+    { folder = "skins-1", files = { "ff-settings.txt", "ff-skins.txt" }, zoom = "", own = { H005 = "2", E00F = "0" }, options = {
+        ["camera.observer"] = "auto", ["pool.keep"] = "150", ["pool.menu"] = "on", ["vote.pool"] = "allow", ["vote.heroes"] = "ap",
+        ["skin.veil"] = "3", ["skin.others"] = "off", ["key.clear"] = "Alt-Q", ["key.pool"] = "G", ["key.summons"] = "Num7" } },
 }
 for _, release in ipairs(RELEASES) do
     T.removeFiles()
     for _, name in ipairs(release.files) do T.putRealFile(name, "player-files/" .. release.folder .. "/" .. name) end
     for i = 1, FF_SO_count do FF_SO_mine[i] = FF_SO_standard[i] end
-    FF_SS_Load(); FF_SS_LoadKeys()
+    for hero = 1, FF_SK_heroes do FF_SF_kept[hero] = "" end
+    FF_SS_Load(); FF_SS_LoadKeys(); FF_SF_Load()
     T.check("the files of " .. release.folder .. " give back every choice", function()
         for i = 1, FF_SO_count do
             local off = FF_SO_values[i] == FF_SO_ANY_KEY and not FF_CFG_MENU_PAGES_HOTKEYS
@@ -29,5 +33,6 @@ for _, release in ipairs(RELEASES) do
         end
         for name in pairs(release.options) do T.ok(FF_SO_Find(name) > 0, "the map still has the option " .. name) end
         T.eq(FF_ConfigRead(false), release.zoom, "zoom")
+        for hero = 1, FF_SK_heroes do T.eq(FF_SF_kept[hero], (release.own or {})[FF_SK_heroCode[hero]] or "", FF_SK_heroCode[hero]) end
     end)
 end

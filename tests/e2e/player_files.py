@@ -8,7 +8,7 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
-NAMES = ("ff-settings.txt", "ff-config.txt", "FFR_Zoom.txt", "FF799X_Hotkeys.pld")
+NAMES = ("ff-settings.txt", "ff-skins.txt", "ff-config.txt", "FFR_Zoom.txt", "FF799X_Hotkeys.pld")
 ASIDE = "player-files-aside"
 
 

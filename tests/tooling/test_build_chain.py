@@ -291,6 +291,22 @@ class LeagueRulesTest(unittest.TestCase):
                          '799X starts a bot-hosted game in Pub mode with the pooling vote')
 
 
+class NameCollisionTest(unittest.TestCase):
+    """The runner refuses an addon whose function or variable the map's script already has."""
+
+    ADDON = ('globals\n    integer {variable} = 0\nendglobals\n\n'
+             'function {function} takes nothing returns nothing\n    set {variable} = 1\nendfunction\n')
+
+    def test_a_second_declaration_stops_the_build(self):
+        for variable, function, taken in (('FF_ZZ_new', 'FF_Init', 'FF_Init'), ('FF_gameToken', 'FF_ZZ_Start', 'FF_gameToken')):
+            with self.subTest(name=taken), tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / '00-addon.j').write_text(self.ADDON.format(variable=variable, function=function), encoding='utf-8')
+                # the starting map of Solo holds the league code of its last release
+                res = dotnet('tools/runner', env={'FF_JASS_ADDONS': tmp, 'FF_BASEMAP': str(projects()['solo'].base), 'FF_OUTPUT': tmp})
+                self.assertNotEqual(res.returncode, 0)
+                self.assertIn(f'identifier collision — {taken} already exists', res.stdout)
+
+
 class UpkeepLabelTest(unittest.TestCase):
     """The runner stamps the top-right upkeep version into war3map.wts and verify-map enforces it."""
 

@@ -186,6 +186,11 @@ SKILLS = [Mutation("one cast free of mana (unset level cells)", skills_mana_zero
 TRADE = [Mutation("the Allies-menu trade not counted as gold given", trade_not_given, "gave 300")]
 SETTINGS = [
     Mutation("a choice that is not saved", saved_as("new", "ff-settings.txt", ";vote.heroes=ap", ""), "holds every choice"),
+    Mutation("a skin that is not put on", without_row("new", "skin,wears=2,hero=2,own=0,tries=0"), "the veil is worn"),
+    Mutation("a locked skin that can be used", with_row("new", "name=skins", "option,skin.veil=3"), "the wreath is not"),
+    Mutation("a hero that still wears the general skins", rewritten("new", "hero=0,own=1", "hero=2,own=1"), "one hero takes its veil off"),
+    Mutation("a hero's own skins that are not saved", saved_as("new", "ff-skins.txt", ";H005=0", ""), "holds the hero's own skins"),
+    Mutation("a table that does not scroll", without_row("again", "table,skip="), "the wheel scrolls"),
     Mutation("a zoom that is lost", saved_as("new", "ff-config.txt", "|K1", "K1"), "ff-config.txt holds the zoom"),
     Mutation("the unknown option of a later version lost", saved_as("again", "ff-settings.txt", ";later.option=7", ""),
              "leaves only what this version does not know"),

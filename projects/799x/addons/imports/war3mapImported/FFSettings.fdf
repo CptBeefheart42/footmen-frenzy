@@ -188,6 +188,16 @@ Frame "TEXT" "FFText" INHERITS "FFBaseText" {
     FontColor 1.0 1.0 1.0 1.0,
     FontDisabledColor 1.0 1.0 1.0 1.0,
 }
+Frame "TEXT" "FFCentre" INHERITS "FFText" {
+    FontJustificationH JUSTIFYCENTER,
+}
+Frame "TEXT" "FFSmall" INHERITS "FFText" {
+    DecorateFileNames,
+    FrameFont "EscMenuTextFont", 0.009, "",
+}
+Frame "TEXT" "FFSmallCentre" INHERITS "FFSmall" {
+    FontJustificationH JUSTIFYCENTER,
+}
 Frame "TEXT" "FFNote" INHERITS "FFText" {
     FontJustificationH JUSTIFYRIGHT,
     FontColor 0.80 0.83 0.81 1.0,
@@ -308,4 +318,39 @@ Frame "BACKDROP" "FFCheckMark" {
     DecorateFileNames,
     BackdropBlendAll,
     BackdropBackground "EscMenuCheckBoxCheckHighlight",
+}
+
+// ---- the Skins window: cards, pictures to click, ticks and the scroll bar of the heroes
+
+Frame "GLUETEXTBUTTON" "FFCard" {
+    ControlStyle "AUTOTRACK|HIGHLIGHTONMOUSEOVER",
+    ControlBackdrop "FFCardBack",
+    Frame "BACKDROP" "FFCardBack" INHERITS "FFBaseBox" {
+    }
+    ControlMouseOverHighlight "FFCardLight",
+    Frame "HIGHLIGHT" "FFCardLight" INHERITS "FFBaseLight" {
+    }
+}
+Frame "GLUETEXTBUTTON" "FFPictureButton" {
+    ControlStyle "AUTOTRACK|HIGHLIGHTONMOUSEOVER",
+    ControlMouseOverHighlight "FFPictureButtonLight",
+    Frame "HIGHLIGHT" "FFPictureButtonLight" INHERITS "FFBaseLight" {
+    }
+}
+Frame "BACKDROP" "FFPicture" {
+    BackdropBlendAll,
+}
+Frame "BACKDROP" "FFTickBox" {
+    DecorateFileNames,
+    BackdropBlendAll,
+    BackdropBackground "EscMenuCheckBoxBackground",
+}
+Frame "SLIDER" "FFScrollBar" {
+    SliderLayoutVertical,
+    ControlBackdrop "FFScrollBarTrack",
+    Frame "BACKDROP" "FFScrollBarTrack" INHERITS "FFBaseTrack" {
+    }
+    SliderThumbButtonFrame "FFScrollBarThumb",
+    Frame "BUTTON" "FFScrollBarThumb" INHERITS WITHCHILDREN "FFBaseThumb" {
+    }
 }

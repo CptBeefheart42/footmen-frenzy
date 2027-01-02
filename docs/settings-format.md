@@ -1,12 +1,13 @@
 # The player's settings: files, names, rules
 
-The Settings window (F9) of 799X keeps a player's choices in files on their own computer, in Warcraft III's
+The Settings window (F9) and the Skins window (F8) of 799X keep a player's choices in files on their own computer, in Warcraft III's
 `CustomMapData` folder. Updating the map leaves that folder alone, so the choices stay from release to release, as long
 as every release keeps the rules below.
 
 | file | holds | read and written by |
 |---|---|---|
 | `ff-settings.txt` | every option of the table below except the ten hero keys | 799X |
+| `ff-skins.txt` | the skins of heroes that have their own ([skins](skins.md)) | 799X |
 | `ff-config.txt` | the zoom and the ten hero keys | 799X |
 | `FFR_Zoom.txt`, `FF799X_Hotkeys.pld` | the same two halves as maps before 7.10.0 wrote them | read while there is no `ff-config.txt`; never written |
 
@@ -31,6 +32,8 @@ FFS1;pool.keep=150;vote.heroes=ap;key.clear=Alt-Q
 | `pool.menu` | `off` | `off\|on` | the pool menu opens by itself once pooling is open | every game |
 | `vote.pool` | `ask` | `ask\|allow\|none` | the vote on pooling in Public games | every game |
 | `vote.heroes` | `ask` | `ask\|sd\|ap\|ar` | the vote on heroes in Public games: Single Draft, All Pick, All Random | every game |
+| `skin.veil` | `0` | `0..99` | the veil of all heroes without their own skins; 0 is none ([skins](skins.md)) | every game |
+| `skin.others` | `on` | `off\|on` | shows the other players' skins | every game |
 | `key.clear` | `F2` | a key | clears the messages | this computer |
 | `key.pool` | `F3` | a key | sends gold to a teammate | every game |
 | `key.summons` | `F4` | a key | selects the player's summoned units | every game |
@@ -45,6 +48,20 @@ A key is `A` to `Z` or `Num0` to `Num9`, each also with `Alt-` in front, or `F2`
 
 "Every game" means the choice is sent to the computers of all players, because it changes the game for everybody.
 "This computer" means it never leaves the player's computer.
+
+## `ff-skins.txt`
+
+```
+FFK1;H005=2;E00F=0
+```
+
+`FFK1` is the layout. Then one row for each hero with its own skins: the unit code of the hero, `=`, and the number of its
+skin of each kind, in the order of `FF_SK_Kinds`, with `|` between them. `0` is none, and a kind without a number is none
+too. A hero without a row wears the choice for all heroes. Only `skin.` options have a place here.
+
+The rules below count for this file as well. A hero or a kind of skin the map does not know goes back into the file; when the
+file would get too long, the rows of unknown heroes are dropped first. Every game is told these rows, and checks for each
+skin whether the player may wear it.
 
 ## `ff-config.txt`
 
@@ -63,12 +80,13 @@ key, plus 256 with Alt; `000` is none. One half may be empty. Whoever saves one 
    a value it does not know, until the player changes that option.
 3. **What is not allowed does not count.** A wrong value is the standard value, for that option only. Every game also
    checks the values other players send.
-4. **The layout `FFS1` stays.** A layout old maps could not read gets a new file name, and the map reads `ff-settings.txt`
-   as long as there is no new file.
+4. **The layouts `FFS1` and `FFK1` stay.** A layout old maps could not read gets a new file name, and the map reads the old
+   file as long as there is no new one.
 5. **The file has room for 2,000 characters.** All options together, each with its longest value, stay below 1,500.
 6. **A file is written only after the player changed something**, about a second later. A file that could not be read when
    the game started is read once more before that.
-7. **Nothing is unlocked by these files.** Players can write anything into them.
+7. **Nothing is unlocked by these files.** Players can write anything into them; who may wear a skin is checked by every
+   game.
 
 To add an option: one line in `FF_SO_Init` (`projects/799x/addons/51b-settings-options.j`), one row above, its control on
 a page, a step in the e2e scenario `settings` with its value in `tests/e2e/check_settings.py`, and a new folder in

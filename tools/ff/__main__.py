@@ -18,17 +18,19 @@
     ff hotkeys <map>              rewrite the map's hotkey list (projects/<map>/hotkeys.csv) after an intended change
     ff check                      every check a change passes before it is committed
     ff docker check               the same in a container (Linux or WSL with Docker; built locally from Dockerfile)
-    ff release <version> [--releases F] [--pulls F ...]   build every map with its release name (project.json `release`)
+    ff release <version> [--releases F] [--pulls F ...] [--skin-owners F]   build every map with its release name (project.json `release`)
                                   into build/release/ and zip them, with the release notes (notes.md) and the maps' wiki
                                   bundles when the stock pack is available (Footmen_Frenzy_<v>-wiki.zip); --releases: the
                                   forge's release list, which numbers the maps that carry their own version; --pulls:
-                                  its closed pull requests, whose descriptions make the changelog in the notes
+                                  its closed pull requests, whose descriptions make the changelog in the notes;
+                                  --skin-owners: the league's list of who owns the shop's skins
     ff wiki <map>|all             build the map(s) and write their wiki bundles for the league website into build/wiki/
     ff wiki stock-pack <game>     list a new stock pack (the game's data the wiki needs) from a local WC3 2.0.4 install
 """
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import os
 import re
@@ -279,7 +281,8 @@ def docker(command: list[str]) -> int:
 RELEASE_NOTES = ROOT / 'docs' / 'release-notes'
 
 
-def release(version: str, releases_file: Path | None = None, pull_files: list[Path] | None = None) -> Path:
+def release(version: str, releases_file: Path | None = None, pull_files: list[Path] | None = None,
+            skin_owners: Path | None = None) -> Path:
     """Builds every map with its release name for `version` and zips them into build/release/, with the release
     notes (build/release/notes.md) and, when the stock pack is available, the wiki bundles; returns the zip.
 
@@ -289,6 +292,8 @@ def release(version: str, releases_file: Path | None = None, pull_files: list[Pa
             it, maps numbered on their own start at rebuild 1.
         pull_files: The forge's closed pull requests (GET /pulls) as JSON, a file per page, for the changelog; without
             them or the release list, the notes have none.
+        skin_owners: The league's list of skin owners (GET /skin_owners) as JSON, for the maps with a skin shop;
+            without it, they get the project's own list, which is for test maps.
     """
     if not re.fullmatch(r'[0-9A-Za-z][0-9A-Za-z._-]*', version):
         raise RuntimeError(f'not a version: "{version}" (letters, digits, . _ -)')
@@ -300,6 +305,9 @@ def release(version: str, releases_file: Path | None = None, pull_files: list[Pa
     folder.mkdir(parents=True)
     released, built = {}, []
     for name, proj in projects().items():
+        if proj.skin_owners.is_file():
+            proj = dataclasses.replace(proj, league_owners=skin_owners)
+            print(f'{name}: skin owners from ' + ("the league's list" if skin_owners else 'the repository (a test list)'))
         released[name] = release_map(proj, version, previous.get('maps', {}).get(name, {}))
         built.append(build(proj, released[name].file, title=released[name].title, branding=Branding(
             proj.release.names(released[name].version, name)[2], proj.release.credits_line(), proj.release.author,
@@ -433,6 +441,7 @@ def main(argv: list[str] | None = None) -> int:
                                                  "release's map versions")
     p.add_argument('--pulls', type=Path, nargs='+', help="the forge's closed pull requests (GET /pulls) as JSON, for the "
                                                          "changelog")
+    p.add_argument('--skin-owners', type=Path, help="the league's list of skin owners (GET /skin_owners) as JSON")
     p = commands.add_parser('docker', help='run an ff command in a container built from Dockerfile')
     p.add_argument('rest', nargs=argparse.REMAINDER, help='the ff command, e.g. check')
     p = commands.add_parser('test', help='run a test suite')
@@ -512,7 +521,7 @@ def main(argv: list[str] | None = None) -> int:
                 return docs.build_html()
             return 0
         if args.command == 'release':
-            release(args.version, args.releases, args.pulls)
+            release(args.version, args.releases, args.pulls, args.skin_owners)
             return 0
         proj = project(args.map)
         if args.name:

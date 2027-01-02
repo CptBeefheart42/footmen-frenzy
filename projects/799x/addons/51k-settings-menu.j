@@ -19,7 +19,7 @@ function FF_SM_OnTurn takes nothing returns nothing
     call BlzFrameSetVisible(FF_SM_reset, page == FF_SM_game or page == FF_SM_hotkeys)
 endfunction
 
-// Resets the options of the open page on this player's computer.
+// Resets the options of the open page on this player's computer. Skins are no settings: they stay on.
 function FF_SM_OnReset takes nothing returns nothing
     local integer option = 1
     local boolean keys
@@ -29,7 +29,7 @@ function FF_SM_OnReset takes nothing returns nothing
         set keys = FF_UI_page[FF_SM_window] == FF_SM_hotkeys
         loop
             exitwhen option > FF_SO_count
-            if (FF_SO_values[option] == FF_SO_ANY_KEY) == keys then
+            if (FF_SO_values[option] == FF_SO_ANY_KEY) == keys and not FF_SO_IsSkin(option) then
                 call FF_SH_Set(option, FF_SO_standard[option])
             endif
             set option = option + 1

@@ -13,7 +13,7 @@ W.forcedKeys = {}    -- the keys the script pressed itself (ForceUIKey) on the l
 
 local function newFrame(parent, name)
     if name then W.frameCounts[name] = (W.frameCounts[name] or 0) + 1 end
-    local f = H("framehandle", { parent = parent, name = name, visible = true, text = "", enabled = true, value = 0.0 })
+    local f = H("framehandle", { parent = parent, name = name, visible = true, text = "", enabled = true, value = 0.0, alpha = 255 })
     W.frames[#W.frames + 1] = f
     return f
 end
@@ -57,6 +57,10 @@ function BlzFrameSetText(f, text) if f then f.text = text end end
 function BlzFrameAddText(f, text) if f then f.text = f.text == "" and text or f.text .. "\n" .. text end end
 function BlzFrameGetText(f) return f and f.text or "" end
 function BlzFrameSetTexture(f, texture, flag, blend) if f then f.texture = texture end end
+function BlzFrameSetAlpha(f, alpha) if f then f.alpha = alpha end end
+function BlzFrameSetTooltip(f, tip) if f and tip then f.tip = tip; tip.visible = false end end
+function BlzFrameSetMinMaxValue(f, low, high) if f then f.low, f.high = low, high end end
+function BlzGetAbilityIcon(id) return "icon of " .. W.id2s(id) end
 function BlzFrameSetEnable(f, flag) if f then f.enabled = flag end end
 function BlzFrameGetEnable(f) return f ~= nil and f.enabled end
 function ForceUIKey(key) W.forcedKeys[#W.forcedKeys + 1] = key end

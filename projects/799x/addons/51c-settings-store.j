@@ -6,7 +6,7 @@
 //
 // Maps of different releases share the files. So a name or a value this map does not know changes nothing else, and goes
 // back into the file when it saves. Nothing is written until the player changes something.
-// This is the only place that touches files; everything here happens on the player's own computer alone.
+// Everything here happens on the player's own computer alone. Only 52d-skins-store.j has a file of its own.
 
 globals
     constant string FF_SS_FILE = "ff-settings.txt"
@@ -25,6 +25,8 @@ globals
     string FF_SS_savedKeys = ""
     // half seconds until the next save; 0 when nothing waits
     integer FF_SS_wait = 0
+    // runs with every save, for files of other parts of the map
+    trigger FF_SS_saving = null
 endglobals
 
 // Whether `text` has no quote and no backslash, which would break the file.
@@ -175,6 +177,7 @@ function FF_SS_Save takes nothing returns nothing
         call FF_ConfigSave(true, text)
         set FF_SS_savedKeys = text
     endif
+    call TriggerExecute(FF_SS_saving)
 endfunction
 
 // Saves about a second after the last change, so a player trying things out writes one file, not many.
@@ -209,6 +212,7 @@ endfunction
 
 // ForForce gives each file a script budget of its own: they are read letter by letter.
 function FF_SS_Init takes nothing returns nothing
+    set FF_SS_saving = CreateTrigger()
     call ForForce(bj_FORCE_PLAYER[0], function FF_SS_Load)
     call ForForce(bj_FORCE_PLAYER[0], function FF_SS_LoadKeys)
     set FF_SS_saved = FF_SS_Text()

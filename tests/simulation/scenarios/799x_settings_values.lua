@@ -16,8 +16,14 @@ local function keys()
     for i = 0, 9 do out[#out + 1] = "Num" .. i; out[#out + 1] = "Alt-Num" .. i end
     return out
 end
+local function range(option)
+    local low, high = FF_SO_values[option]:match("^(%d+)%.%.(%d+)$")
+    return math.tointeger(tonumber(low or "x")), math.tointeger(tonumber(high or "x"))
+end
 local function values(option)
     if FF_SO_values[option] == FF_SO_ANY_KEY then return keys() end
+    local low, high = range(option)
+    if low then return { tostring(low), tostring((low + high) // 2), tostring(high) } end
     local out = {}
     for value in FF_SO_values[option]:gmatch("[^|]+") do out[#out + 1] = value end
     return out
@@ -36,7 +42,13 @@ T.check("every value of every option comes back from the file", function()
     end
 end)
 T.check("a value that is not in the list is refused", function()
-    for _, bad in ipairs({ "", "0|50", "|", "51", "-50", "050", "AUTO?", "Alt-F4", "F9", "Num10", "q1", "Esc" }) do
+    for option = 1, FF_SO_count do
+        local _, high = range(option)
+        for _, bad in ipairs({ high and tostring(high + 1) or "51", "7.5" }) do
+            T.ok(not FF_SO_Valid(option, bad), FF_SO_name[option] .. " = " .. bad)
+        end
+    end
+    for _, bad in ipairs({ "", "0|50", "|", "-50", "050", "AUTO?", "Alt-F4", "F9", "Num10", "q1", "Esc" }) do
         for option = 1, FF_SO_count do T.ok(not FF_SO_Valid(option, bad), FF_SO_name[option] .. " = " .. bad) end
     end
 end)

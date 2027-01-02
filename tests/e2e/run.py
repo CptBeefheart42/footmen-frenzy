@@ -19,7 +19,7 @@ While the game runs, the map's test addon asks for input through CustomMapData/f
   * `WAIT <n> click <x> <y>`: click at (x, y), fractions of the game's 4:3 UI area (a dialog; client.ui_point); repeated every 6 s while the
     row is there;
   * `WAIT <n> seq <step>;<step>...`: a series of inputs, once per <n>, for a game paused by its own menu (the
-    Allies menu): `key <key>`, `tap <x> <y>` (one click, never repeated), `drag <x> <y> <x> <y>`, `wheel <x> <y> <n>`
+    Allies menu): `key <key>`, `tap <x> <y>` (one click, never repeated), `move <x> <y>`, `drag <x> <y> <x> <y>`, `wheel <x> <y> <n>`
     (n notches up, or down when negative), `chat <text>`, `wait <seconds>`, `files <name>` (copies the player's files
     of this moment into the folder <name>), `shot` (a screenshot; `shot <name>` saves it as <name>.png).
 
@@ -88,7 +88,7 @@ LOAD_RSS_MAX_KB = int(float(os.environ.get("FF_WC3_LOAD_RSS_MAX_GB", "7")) * 102
 # a log line about a layout file of the map, not one of the game's own (UI\\...)
 _LAYOUT_ERROR = re.compile(r"\((?!UI\\)[^()]+\.(?:fdf|toc)//\d+\) Error.*", re.IGNORECASE)
 _WAIT = re.compile(r"WAIT (\d+) (chat|key|click|seq) (.*)$")
-_STEP = re.compile(r"(key \S+|tap [\d.]+ [\d.]+|drag [\d.]+ [\d.]+ [\d.]+ [\d.]+|wheel [\d.]+ [\d.]+ -?\d+|chat [^;]+|wait [\d.]+|files [\w-]+|shot(?: [\w-]+)?)$")
+_STEP = re.compile(r"(key \S+|tap [\d.]+ [\d.]+|move [\d.]+ [\d.]+|drag [\d.]+ [\d.]+ [\d.]+ [\d.]+|wheel [\d.]+ [\d.]+ -?\d+|chat [^;]+|wait [\d.]+|files [\w-]+|shot(?: [\w-]+)?)$")
 
 
 class WindowGone(Exception):
@@ -201,6 +201,8 @@ class Session:
                 self.c.press(self.win, args[0])
             elif what == "tap":
                 self.c.click(self.win, float(args[0]), float(args[1]))
+            elif what == "move":
+                self.c.point_px(self.win, float(args[0]), float(args[1]))
             elif what == "drag":
                 self.c.drag(self.win, *map(float, args))
             elif what == "wheel":

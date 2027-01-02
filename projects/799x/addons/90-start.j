@@ -8,4 +8,5 @@ function FF_MapInit takes nothing returns nothing
     call FF_OM_Init()
     call FF_DBG_Init()
     call FF_SettingsInit()
+    call FF_SkinsInit()
 endfunction

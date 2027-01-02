@@ -13,10 +13,13 @@ from tests.e2e.client import ui_point
 # what the player chooses in the first start; every option of the map is here (tests/test_settings_menu.py)
 CHOSEN = {
     "camera.observer": "auto", "pool.keep": "150", "pool.menu": "on", "vote.pool": "allow", "vote.heroes": "ap",
+    "skin.veil": "2", "skin.others": "off",
     "key.clear": "L", "key.pool": "B", "key.summons": "Alt-N",
     "hero.skill1": "G", "hero.skill2": "E", "hero.skill3": "R", "hero.skill4": "T",
     "hero.item1": "W", "hero.item2": "Q", "hero.item3": "D", "hero.item4": "F", "hero.item5": "J", "hero.item6": "K",
 }
+# what ff-skins.txt holds then: one hero without a veil
+OWN_SKINS = "FFK1;H005=0"
 INFO_PAGES = ("Commands", "What's new", "Credits")
 GREY_PAGES = ("End screen", "Library")
 # the skills the player's keys cast, in order: the Paladin's first one with Shift and without, his other one, then those
@@ -95,9 +98,9 @@ def check_every_start(run, name, start):
 
 
 def check_window(run, stages):
-    """The window opens and closes by the button, F9, Esc and Close; what is not ready does nothing."""
-    run.eq("button twice, F9 three times, Esc, then the button and Close; grey pages, Skins and F8 open nothing",
-           stages.pages("window"), ["Game", "-"] * 4)
+    """The windows open and close by button, key, Esc and Close; what is not ready does nothing."""
+    run.eq("button twice, F9 three times, Esc; Skins by its button and F8; the button and Close; grey pages open nothing",
+           stages.pages("window"), ["Game", "-"] * 3 + ["General", "-"] + ["Game", "-"])
     run.eq("no option changes by itself", stages.changes("window") + stages.changes("pages"), [])
     run.eq("every page comes up on a click", stages.pages("pages"),
            ["Game", *(["Hotkeys"] if stages.own_keys else []), "Commands", "Credits", "What's new", "Game", "-"])
@@ -105,7 +108,7 @@ def check_window(run, stages):
 
 def check_options(run, stages):
     """Every option of the page "Game" changes by mouse, and nothing else does."""
-    game = [name for name in CHOSEN if not is_key(name)]
+    game = [name for name in CHOSEN if not is_key(name) and not name.startswith("skin.")]
     run.eq("page Game: each click changes its one option", stages.changes("options"),
            [(name, CHOSEN[name]) for name in ("camera.observer", "pool.menu", "pool.keep", "vote.pool", "vote.heroes")])
     run.eq("page Game: all its options were tried", sorted(game), sorted(name for name, _ in stages.changes("options")))
@@ -123,11 +126,34 @@ def check_keys(run, stages):
     run.eq("every key option has its new key", dict(changes), {k: v for k, v in CHOSEN.items() if is_key(k)})
 
 
+def check_skins(run, stages):
+    """The Skins window: a skin of the player's own is worn by everybody's eyes and saved, a locked one only tried on; a
+    hero with its own skins does not wear the general ones."""
+    run.eq("the Skins window opens by its button, turns to its help and closes", stages.pages("skins"), ["General", "How it works", "-"])
+    run.eq("the veil is worn; the locked wreath can't be used, only tried on", stages.of("skins", "skin"),
+           [f"wears=2,hero=2,own=0,tries={tries}" for tries in (0, 4, 0)])
+    run.eq("the choice and hiding the others' skins are saved, the wreath is not", stages.changes("skins"),
+           [("skin.veil", CHOSEN["skin.veil"]), ("skin.others", CHOSEN["skin.others"])])
+    run.eq("the window opens where it was left, and turns to the heroes", stages.pages("hero skins"), ["How it works", "Custom heroes", "-"])
+    run.eq("one hero takes its veil off, gets the general one back by its reset, and takes it off again",
+           stages.of("hero skins", "skin"),
+           ["wears=2,hero=0,own=1,tries=0", "wears=2,hero=2,own=0,tries=0", "wears=2,hero=0,own=1,tries=0"])
+    run.eq("the general choice stays as it is", stages.changes("hero skins"), [])
+
+
+def check_table(run, stages):
+    """The table of heroes with more of them than fit."""
+    rows = stages.of("table", "table")
+    run.check("the wheel scrolls to the last row, a row at a time", rows[:2] == ["skip=1", "skip=2"], str(rows))
+    run.eq("the bar scrolls back to the first", rows[-1:], ["skip=0"])
+
+
 def check_zoom(run, stages, again):
     """The zoom of the old file counts from the start, and the window's slider moves the camera."""
     def read(row):
         return dict(part.split("=") for part in row.split(","))
-    before = read((stages.of("pages", "zoom") or ["is=0"])[0])
+    before = read((stages.of("start", "zoom") or ["is=0"])[0])
+    before["page"] = read((stages.of("pages", "zoom") or ["page=0"])[0]).get("page")  # the page's slider follows when it opens
     run.eq("zoom of the saved file: map, camera and both sliders", before,
            dict.fromkeys(("is", "camera", "beside", "page"), OLD_ZOOM))
     after = read((again.of("start", "zoom") or ["is=0"])[0])
@@ -214,6 +240,7 @@ def check_new(run, stages, folder):
            [row for row in stages.rows.get("options", []) if row.startswith("menu")], [])
     check_window(run, stages)
     check_options(run, stages)
+    check_skins(run, stages)
     if stages.own_keys:
         check_keys(run, stages)
         check_use(run, stages)
@@ -223,6 +250,7 @@ def check_new(run, stages, folder):
     check_news(run, folder)
     shared = {k: v for k, v in CHOSEN.items() if not k.startswith("hero.") and (stages.own_keys or not is_key(k))}
     run.eq("ff-settings.txt holds every choice", options(saved(folder, "ff-settings.txt")), shared)
+    run.eq("ff-skins.txt holds the hero's own skins", saved(folder, "ff-skins.txt"), OWN_SKINS)
     keys = "".join(f"{ord(CHOSEN[name]):03d}" for name in CHOSEN if name[:5] == "hero.") if stages.own_keys else OLD_KEYS
     run.check("ff-config.txt holds the zoom and the ten hero keys", re.fullmatch(r"\d{4}\|K1" + keys, saved(folder, "ff-config.txt")),
               saved(folder, "ff-config.txt"))
@@ -238,6 +266,7 @@ def check_again(run, stages, folder):
                 and (stages.own_keys or not is_key(k))}
     run.eq("every game knows the saved choices; the broken value is the standard",
            dict(row.split("=", 1) for row in stages.of("start", "shared")), expected)
+    run.eq("the saved skins are on from the start", stages.of("start", "skin")[-1:], ["wears=2,hero=0,own=1,tries=0"])
     run.eq("a saved key casts, with the page \"Hotkeys\" only", stages.of("saved keys", "spell"), ["id=AHds"] if stages.own_keys else [])
     menu = stages.run.one("menu")
     run.check("the pool menu opened by itself, and the clicked teammate got the gold",
@@ -246,8 +275,9 @@ def check_again(run, stages, folder):
     run.eq("a changed option", stages.changes("change"), [("pool.keep", "50")])
     first = options(saved(folder, "ff-settings.txt", "changed"))
     run.eq("saving keeps the option of a later version", [first.get("pool.keep"), first.get("later.option")], ["50", "7"])
-    run.eq("the reset leaves only what this version does not know",
-           saved(folder, "ff-settings.txt"), "FFS1;later.option=7")
+    run.eq("the reset leaves only what this version does not know, and the skins",
+           saved(folder, "ff-settings.txt"), "FFS1;skin.veil=2;skin.others=off;later.option=7")
+    run.eq("the reset leaves the heroes' own skins", saved(folder, "ff-skins.txt"), OWN_SKINS)
     run.eq("the reset gives the game's zoom back, and with the page \"Hotkeys\" the keys", saved(folder, "ff-config.txt"),
            "1650|K1" + ("000" * 10 if stages.own_keys else OLD_KEYS))
 
@@ -280,4 +310,5 @@ def check_settings(run, make_run):
     check_new(run, stages["new"], starts["new"].out)
     check_zoom(run, stages["new"], stages["again"])
     check_again(run, stages["again"], starts["again"].out)
+    check_table(run, stages["again"])
     check_observer(run, stages["observer"], starts["observer"].out)

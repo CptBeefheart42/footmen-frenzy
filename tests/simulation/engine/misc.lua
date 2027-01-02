@@ -23,7 +23,15 @@ function DestroyFogModifier(f) if f then f.on = false end end
 function CreateFogModifierRadius() return H("fogmodifier") end
 function CreateTextTag() return H("texttag") end
 function AddSpecialEffect() return H("effect") end
-function AddSpecialEffectTarget() return H("effect") end
+-- Effects on units, kept until they are destroyed, so a scenario can ask what a unit wears (T.worn).
+W.worn = {}
+function AddSpecialEffectTarget(path, u, point)
+    local e = H("effect", { path = path, unit = u, point = point, scale = 1.0 })
+    W.worn[e] = true
+    return e
+end
+function DestroyEffect(e) if e then W.worn[e] = nil end end
+function BlzSetSpecialEffectScale(e, scale) if e then e.scale = scale end end
 function GetGameSpeed() return MAP_SPEED_FASTEST end
 function GetGameDifficulty() return MAP_DIFFICULTY_NORMAL end
 function GetResourceDensity() return MAP_DENSITY_MEDIUM end

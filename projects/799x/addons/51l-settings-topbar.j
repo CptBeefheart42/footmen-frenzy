@@ -3,8 +3,8 @@
 // Settings takes the place of the game's quest log button, Skins that of the food number. Food means nothing here; its
 // picture is empty (SupplyIcon in war3mapSkin.txt).
 //
-// Skins is grey until another addon calls FF_TB_EnableSkins and gives FF_TB_skins (a trigger) its action; that action
-// runs for every player after a click on the button or the key F8, with GetTriggerPlayer() as in any other event.
+// Skins is grey until the skin shop (52z-skins.j) calls FF_TB_EnableSkins and gives FF_TB_skins (a trigger) its action;
+// that action runs for every player after a click on the button or the key F8, with GetTriggerPlayer() as in any other event.
 
 globals
     framehandle FF_TB_settingsButton = null
