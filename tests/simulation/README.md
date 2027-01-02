@@ -169,6 +169,8 @@ It fails when any of these holds:
 - a value is lost;
 - a finished game is not complete enough to score.
 
+The files about the menu's use (`ff_menu_<token>.txt`) go through `efl_league.menu_report` in the same way.
+
 It is skipped when there is no bot checkout or no Python.
 
 ## How a game ends

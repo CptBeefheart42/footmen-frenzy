@@ -8,7 +8,8 @@ Two groups of checks, each file on its own line:
 
   * contract-doc: every stats / modes key a file holds is documented in docs/result-contract.md, and every
     documented stats key is written. Needs nothing else, so it runs in CI too.
-  * contract: the bot's parser reads the file and keeps every stats, usage, skills, event and modes value. The
+  * contract: the bot's parser reads the file and keeps every stats, usage, skills, event and modes value, and its
+    parser for the menu's use (ff_menu_<token>.txt) knows every row, when the checkout has one. The
     checkout defaults to $FF_EFL_BOT (ff sets it from the local setting `efl_bot`) or ../efl-bot-2.0 next to this
     repo; without one this group is skipped (said
     so, not a failure): the map repo's CI has no bot checkout.
@@ -16,10 +17,11 @@ Two groups of checks, each file on its own line:
 Exits 1 if any check failed.
 """
 import argparse
-import importlib.util
+import importlib
 import os
 import re
 import sys
+import types
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -111,23 +113,23 @@ def check_doc_keys(out, doc=CONTRACT_DOC):
     return checks
 
 
-def load_parser(bot):
-    """Loads the bot's result parser module on its own (the package's __init__ needs the database layer).
+def load_parser(bot, name="ff_result"):
+    """Loads one of the bot's parser modules without the package's __init__, which needs the database layer.
 
     Args:
         bot: The efl-bot-2.0 checkout.
+        name: The module in its package `efl_league`.
 
     Returns:
-        The `ff_result` module, or None when the checkout has none.
+        The module, or None when the checkout has none.
     """
-    src = Path(bot) / "libs" / "efl-league" / "efl_league" / "ff_result.py"
-    if not src.is_file():
+    folder = Path(bot) / "libs" / "efl-league" / "efl_league"
+    if not (folder / f"{name}.py").is_file():
         return None
-    spec = importlib.util.spec_from_file_location("ff_result", src)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules["ff_result"] = module
-    spec.loader.exec_module(module)
-    return module
+    package = types.ModuleType("efl_league")
+    package.__path__ = [str(folder)]
+    sys.modules["efl_league"] = package
+    return importlib.import_module(f"efl_league.{name}")
 
 
 # Records the map writes before efl-bot's parser learns them, with where that happens; reported, never a failure.
@@ -213,6 +215,29 @@ def check_parser(out, ff_result):
     return checks
 
 
+def check_menu_files(out, menu_report):
+    """Puts every file about the menu's use under `out` through the bot's parser.
+
+    Args:
+        out: The simulation's out dir.
+        menu_report: The bot's parser module (load_parser).
+
+    Returns:
+        The checks, one per file (`contract-menu <map>/<scenario>`).
+    """
+    checks = Checks("contract-menu")
+    for path in sorted(Path(out).glob("*/*/ff_menu_*.txt")):
+        text = path.read_text()
+        parsed = menu_report.parse_menu_file(text)
+        rows = [row.split(",") for row in parse_rows(text)]
+        counted = {"=".join(row[1:-1]): int(row[-1]) for row in rows if row[0] in ("option", "did")}
+        people = next(row for row in rows if row[0] == "people")
+        counted.update(players=int(people[1]), observers=int(people[2]))
+        checks.check(f"contract-menu {file_tag(path)}", parsed.counts == counted and not parsed.unknown_records,
+                     f"map {counted}, parser {parsed.counts}, unknown {parsed.unknown_records}")
+    return checks
+
+
 def main(argv=None):
     """Runs both groups of checks.
 
@@ -237,7 +262,9 @@ def main(argv=None):
         print(f"contract: FAIL — the parser at {bot} has no {', '.join(missing)}: it cannot read the map's stats / "
               "usage rows; point FF_EFL_BOT at a checkout that has them")
         return 1
-    return check_parser(a.out, ff_result).report() or code
+    code = check_parser(a.out, ff_result).report() or code
+    menu_report = load_parser(bot, "menu_report")
+    return (check_menu_files(a.out, menu_report).report() if menu_report else 0) or code
 
 
 if __name__ == "__main__":

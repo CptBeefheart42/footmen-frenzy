@@ -74,5 +74,27 @@ class BotParserTest(unittest.TestCase):
         self.assertTrue(any("stats,1 food" in p for p in contract.lost_values(mine, parser.parse(SAMPLE.read_text()))))
 
 
+@unittest.skipUnless(contract.load_parser(BOT, "menu_report"), f"no efl-bot checkout with menu_report.py at {BOT}")
+class MenuParserTest(unittest.TestCase):
+    """A file about the menu's use through the bot's real parser."""
+
+    def checked(self, *rows):
+        """The checks for one file with these rows."""
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "799x" / "sample"
+            folder.mkdir(parents=True)
+            (folder / "ff_menu_7.txt").write_text("".join(f'\tcall Preload( "{row}" )\n' for row in rows))
+            return contract.check_menu_files(tmp, contract.load_parser(BOT, "menu_report"))
+
+    def test_every_count_arrives(self):
+        checks = self.checked("format,1", "people,3,1", "option,pool.keep,150,2", "did,page.game,3")
+        self.assertEqual([r.name for r in checks.results], ["contract-menu 799x/sample"])
+        self.assertEqual(checks.failed, [])
+
+    def test_a_row_the_league_does_not_know_fails(self):
+        checks = self.checked("format,1", "people,3,1", "did,Page Game,3")
+        self.assertIn("Page Game", checks.failed[0].detail)
+
+
 if __name__ == "__main__":
     unittest.main()
