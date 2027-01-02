@@ -36,11 +36,11 @@ function FF_SI_Build takes framehandle page returns nothing
     call FF_SI_Card(page, FF_SI_Example(), "Only for looks", "A skin does not make your hero stronger or weaker.")
     call FF_SI_Card(page, BlzGetAbilityIcon('H008'), "For all heroes", "Open \"General\" and click a skin. All your heroes wear it.")
     call FF_SI_Card(page, BlzGetAbilityIcon('H00A'), "For one hero", "Open \"Custom heroes\", click the hero, then a skin. Only this hero wears it.")
-    set f = FF_SI_Card(page, BlzGetAbilityIcon('H00A'), "The tick", "This hero has its own skins. \"General\" does not count for it.")
+    set f = FF_SI_Card(page, BlzGetAbilityIcon('H00A'), "The tick", "This hero has its own skins. It does not use \"General\".")
     call FF_SC_Picture("FFCheckMark", FF_SC_Picture("FFTickBox", f, 52, 52, 28), 0, 0, 28)
     call FF_SI_Card(page, "ReplaceableTextures\\CommandButtons\\BTNCancel.blp", "Changed your mind?", "Open the hero and click \"Reset this hero\". \"General\" counts for it again.")
-    call FF_SI_Card(page, FF_SI_Example(), "Dim means locked", "Click it to see whom it is for. You can try it on. Only you see that.")
+    call FF_SI_Card(page, FF_SI_Example(), "Dim means locked", "Click it to see who it is for. You can try it on. Only you see that.")
     call BlzFrameSetAlpha(FF_SI_picture, 110)
-    call FF_UI_Text("FFCentre", page, "Everything is saved by itself, also for your next games.", 0, 448, 794, 38)
+    call FF_UI_Text("FFCentre", page, "Everything is saved automatically, also for your next games.", 0, 448, 794, 38)
     set f = null
 endfunction

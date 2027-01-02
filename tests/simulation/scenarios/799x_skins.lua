@@ -130,7 +130,7 @@ T.check("Custom heroes: every hero players can get, with a name under the mouse"
     local _, tick, tip = heroTile("H04T")
     T.ok(not tick, "no tick")
     has(tip, GetObjectName(T.id("H04T"))); has(tip, "wears the general skins")
-    has(FF_HT_mine.text, GetObjectName(mine.typeId))
+    T.eq(FF_HT_mine.text, "My hero", "the button")
     T.eq(FF_HT_bar, nil, "no scroll bar while all fit")
 end)
 

@@ -67,9 +67,6 @@ function FF_HT_Show takes nothing returns nothing
         set tile = tile + 1
     endloop
     call BlzFrameSetVisible(FF_HT_mine, FF_HT_Mine() > 0)
-    if FF_HT_Mine() > 0 then
-        call BlzFrameSetText(FF_HT_mine, "You play " + GetObjectName(FF_SK_heroType[FF_HT_Mine()]))
-    endif
 endfunction
 
 // The hero a click was on, 0 when it was not on the table.
@@ -164,7 +161,7 @@ function FF_HT_Build takes framehandle page, trigger clicks returns nothing
         call FF_HT_BuildTile(tile, clicks)
         set tile = tile + 1
     endloop
-    set FF_HT_mine = FF_UI_Button("FFButton", FF_HT_page, "", 534, 2, 260, 42, clicks)
+    set FF_HT_mine = FF_UI_Button("FFButton", FF_HT_page, "My hero", 534, 2, 260, 42, clicks)
     call FF_UI_Text("FFText", FF_HT_page, FF_UI_GREY + "Click a hero to give it its own skins. A tick marks those that have them.|r", 0, 448, 794, 38)
     if FF_HT_Most() > 0 then
         call FF_HT_BuildBar()

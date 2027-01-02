@@ -862,7 +862,7 @@ endfunction
 function FF_EP_Names takes nothing returns nothing
     call FF_EP_AwardWords(FF_ML_DENIED, "Nothing", "for you", "own units denied")
     call FF_EP_AwardWords(FF_ML_TRANSMUTES, "Golden", "touch", "transmutes landed")
-    call FF_EP_AwardWords(FF_ML_HLOST, "Hard", "to kill", "heroes lost, the fewest")
+    call FF_EP_AwardWords(FF_ML_HLOST, "Hard", "to kill", "heroes lost (the fewest)")
     call FF_EP_AwardWords(FF_ML_SENT, "Team", "bank", "gold sent to allies")
     call FF_EP_AwardWords(FF_ML_HILL, "King of", "the Hill", "gold for each player")
     call FF_EP_AwardWords(FF_ML_HKILLS, "Hero", "slayer", "heroes killed")
@@ -978,9 +978,9 @@ function FF_EP_PartOf takes integer slot, integer key returns string
         return ""
     elseif key == FF_ML_NET then
         if FF_EV_Stat(slot, key) < 0 then
-            return "After gold sent back"
+            return "Minus gold sent"
         endif
-        return "After gold got back"
+        return "Minus gold received"
     endif
     return I2S((200 * FF_EV_Stat(slot, key) + all) / (2 * all)) + "% of the team"
 endfunction
@@ -1070,7 +1070,7 @@ function FF_EP_MakeYou takes nothing returns nothing
     set FF_EP_after = FF_EP_MakeBrowser(636.0, "war3mapImported\\ffright.blp")
     call FF_EP_Box(3, 724.0, 472.0, 956.0, 52.0, FF_FR_MINE)
     set FF_EP_youWho = FF_EP_Text(3, 744.0, 472.0, 340.0, 52.0, "Head30", FF_FR_WHITE, "")
-    call FF_EP_TextTo(3, 1080.0, 472.0, 580.0, 52.0, "Body20", FF_FR_WHITE, "Place among all " + I2S(FF_EV_players) + " players, and part of the team", TEXT_JUSTIFY_RIGHT)
+    call FF_EP_TextTo(3, 1080.0, 472.0, 580.0, 52.0, "Body20", FF_FR_WHITE, "Place among all " + I2S(FF_EV_players) + " players, and share of the team", TEXT_JUSTIFY_RIGHT)
     loop
         exitwhen i > 9
         set x = 724.0 + 192.8 * ModuloInteger(i, 5)
@@ -1102,7 +1102,7 @@ function FF_EP_MakeStats takes nothing returns nothing
     local string ink
     set FF_EP_rows = 0
     call FF_EP_Text(4, 240.0, 114.0, 760.0, 66.0, "Head54", FF_FR_WHITE, FF_EV_winner + " wins")
-    call FF_EP_TextTo(4, 1100.0, 132.0, 400.0, 32.0, "Body20", FF_FR_WHITE, "Click a player to see their match", TEXT_JUSTIFY_RIGHT)
+    call FF_EP_TextTo(4, 1100.0, 132.0, 400.0, 32.0, "Body20", FF_FR_WHITE, "Click a player for their best numbers", TEXT_JUSTIFY_RIGHT)
     call FF_EP_Box(4, 1524.0, 134.0, 156.0, 30.0, FF_FR_BEST)
     call FF_EP_TextTo(4, 1524.0, 134.0, 156.0, 30.0, "Bold20", FF_FR_DARK, "Best of all " + I2S(FF_EV_players), TEXT_JUSTIFY_CENTER)
     call FF_EP_Text(4, 418.0, 186.0, 160.0, 42.0, "Body18", FF_FR_SOFT, "Player")
