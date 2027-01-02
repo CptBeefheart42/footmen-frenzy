@@ -93,9 +93,9 @@ function FF_UI_Show takes integer window returns nothing
     endif
 endfunction
 
-// Opens window `window` on this player's screen, or closes it when it is open.
+// Opens window `window` on this player's screen, or closes it when it is open. None opens over the end screen.
 function FF_UI_Toggle takes integer window returns nothing
-    if FF_UI_shown == window then
+    if FF_UI_shown == window or FF_ES_on then
         call FF_UI_Show(0)
     else
         call FF_UI_Show(window)

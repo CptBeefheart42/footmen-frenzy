@@ -21,9 +21,6 @@ endfunction
 
 // Opens or closes the Settings window of a player, on their own screen.
 function FF_TB_Settings takes player p returns nothing
-    if FF_ES_on then
-        return
-    endif
     if GetLocalPlayer() == p then
         call FF_UI_Toggle(FF_SM_window)
     endif
