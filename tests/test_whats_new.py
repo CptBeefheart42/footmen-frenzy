@@ -56,7 +56,7 @@ class NewsTest(unittest.TestCase):
 
     def test_one_list(self):
         found = whats_new.news(self.write(TWO_LISTS.split('### Changes since 7')[0]), '799X')
-        self.assertEqual([entry.title for entry in found], ['All since 8.0.0'])
+        self.assertEqual([(entry.title, entry.since) for entry in found], [('New in 8.0.0', '8.0.0-rc1')])
         self.assertIn('FF_NEWS_LISTS = 1\n', whats_new.addon(self.write(TWO_LISTS.split('### Changes since 7')[0]), '799X'))
 
     def test_notes_without_a_list_are_an_error(self):
@@ -72,6 +72,13 @@ class NewsTest(unittest.TestCase):
         self.assertEqual(whats_new.newest_notes(folder).name, '7.10.0.md')
         (folder / '7.11.0-rc1.md').write_text('x', encoding='utf-8')
         self.assertEqual(whats_new.newest_notes(folder).name, '7.11.0-rc1.md')
+
+    def test_a_release_needs_its_own_notes(self):
+        """Without them the page "What's new" of the new map would show the last version's changes."""
+        folder = self.write('x', '7.10.0.md').parent
+        whats_new.check_version(folder, '7.10.0')
+        with self.assertRaisesRegex(ValueError, r'7\.10\.0\.md.*7\.10\.1\.md'):
+            whats_new.check_version(folder, '7.10.1')
 
     def test_every_release_notes_file_since_two_lists_exist(self):
         """Real notes: no text is too long for the game, and no markdown or object code is left."""

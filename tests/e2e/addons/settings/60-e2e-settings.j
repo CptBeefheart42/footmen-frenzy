@@ -270,7 +270,7 @@ endfunction
 function FF_E2E_SeSetUp takes nothing returns nothing
     local trigger t = CreateTrigger()
     call FF_E2E_Begin("settings")
-    call FF_E2E_Row("scope,hotkeys=" + FF_E2E_Bool(FF_CFG_MENU_PAGES_HOTKEYS))
+    call FF_E2E_Row("scope,hotkeys=" + FF_E2E_Bool(FF_CFG_MENU_PAGES_HOTKEYS) + ",news=" + I2S(FF_NEWS_LISTS))
     call TriggerRegisterPlayerUnitEvent(t, Player(0), EVENT_PLAYER_UNIT_SPELL_EFFECT, null)
     call TriggerAddAction(t, function FF_E2E_SeOnSpell)
     set t = CreateTrigger()
@@ -694,7 +694,7 @@ function FF_E2E_SeScroll takes string name returns nothing
     call FF_E2E_SeStep("shot " + name + "-still")
 endfunction
 
-// Every page, and both lists of "What's new" down to the last line.
+// Every page, and the lists of "What's new" down to the last line.
 function FF_E2E_SeNewPages takes nothing returns nothing
     call FF_E2E_SeTapSettings()
     call FF_E2E_SeTapNav("End screen")
@@ -707,8 +707,10 @@ function FF_E2E_SeNewPages takes nothing returns nothing
     call FF_E2E_SeTapNav("Credits")
     call FF_E2E_SeTapNav("What's new")
     call FF_E2E_SeScroll("news-newest")
-    call FF_E2E_SeTap(614, 114)
-    call FF_E2E_SeScroll("news-stable")
+    if FF_NEWS_LISTS > 1 then
+        call FF_E2E_SeTap(614, 114)
+        call FF_E2E_SeScroll("news-stable")
+    endif
     call FF_E2E_SeTapNav("Game")
     call FF_E2E_SeTap(988, 606)
     call FF_E2E_SePlay("pages", function FF_E2E_SeNewWait)

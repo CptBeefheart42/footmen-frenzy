@@ -55,6 +55,7 @@ import pr  # noqa: E402
 import releases  # noqa: E402
 import skill_keys  # noqa: E402
 import toolchain  # noqa: E402
+import whats_new  # noqa: E402
 from build import Branding, BuildError, build, variant_script  # noqa: E402
 from install import install, maps_folder  # noqa: E402
 from repo import BUILD, ROOT, project, projects, setting  # noqa: E402
@@ -298,6 +299,10 @@ def release(version: str, releases_file: Path | None = None, pull_files: list[Pa
     """
     if not re.fullmatch(r'[0-9A-Za-z][0-9A-Za-z._-]*', version):
         raise RuntimeError(f'not a version: "{version}" (letters, digits, . _ -)')
+    try:
+        whats_new.check_version(RELEASE_NOTES, version)
+    except ValueError as error:
+        raise RuntimeError(str(error)) from error
     published = json.loads(releases_file.read_text(encoding='utf-8')) if releases_file else []
     previous = releases.previous_manifest(published, version)
     changes = release_changes(version, published, pull_files or [])

@@ -225,10 +225,10 @@ def changed(before, after):
     return sum(abs(a - b) > 40 for a, b in zip(first, second)) / max(len(first), 1)
 
 
-def check_news(run, folder):
-    """Both lists of "What's new" come to an end: more turns of the wheel change nothing. The long one, all changes since
-    the last stable release, scrolls to get there; the newest changes may fit without."""
-    for name, scrolls in (("news-newest", False), ("news-stable", True)):
+def check_news(run, folder, lists):
+    """The lists of "What's new", one or two, come to an end: more turns of the wheel change nothing. The long one, all
+    changes since the last stable release, scrolls to get there; the newest changes may fit without."""
+    for name, scrolls in (("news-newest", False), ("news-stable", True))[:lists]:
         top, end, still = (folder / f"{name}-{part}.png" for part in ("top", "end", "still"))
         taken = all(p.is_file() for p in (top, end, still))
         run.check(f"{name}: screenshots", taken, str(folder))
@@ -254,7 +254,7 @@ def check_new(run, stages, folder):
     else:
         check_no_keys(run, stages)
     check_usage(run, stages.run, stages.own_keys)
-    check_news(run, folder)
+    check_news(run, folder, int(stages.run.one("scope").get("news", 2)))
     shared = {k: v for k, v in CHOSEN.items() if not k.startswith("hero.") and (stages.own_keys or not is_key(k))}
     run.eq("ff-settings.txt holds every choice", options(saved(folder, "ff-settings.txt")), shared)
     run.eq("ff-skins.txt holds the hero's own skins", saved(folder, "ff-skins.txt"), OWN_SKINS)

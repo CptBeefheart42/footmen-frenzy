@@ -47,7 +47,9 @@ function FF_IP_ShowNews takes integer list returns nothing
     call BlzFrameSetVisible(FF_IP_box[FF_IP_newsBox[3 - list]], false)
     call BlzFrameSetText(FF_IP_newsFrom, "Changes since " + FF_NEWS_from[list])
     call BlzFrameSetText(FF_IP_newsButton[list], FF_UI_GOLD + FF_NEWS_title[list] + "|r")
-    call BlzFrameSetText(FF_IP_newsButton[3 - list], FF_NEWS_title[3 - list])
+    if FF_NEWS_LISTS > 1 then
+        call BlzFrameSetText(FF_IP_newsButton[3 - list], FF_NEWS_title[3 - list])
+    endif
 endfunction
 
 function FF_IP_OnNews takes nothing returns nothing

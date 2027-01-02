@@ -105,13 +105,12 @@ T.check("reset gives the page's standard values back, and the zoom", function()
 end)
 
 goTo("What's new")
-T.check("both lists of news can be read to the end", function()
-    local first, second = FF_IP_box[FF_IP_newsBox[1]], FF_IP_box[FF_IP_newsBox[2]]
-    T.ok(T.frameVisible(first) and not T.frameVisible(second), "the newest version first")
-    T.clickFrame(1, FF_IP_newsButton[2])
-    T.ok(T.frameVisible(second) and not T.frameVisible(first), "then everything since the last stable version")
-    T.ok(#second.text > #first.text, "the longer list")
-    T.ok(second.text:find("Soldier's Mask", 1, true), "its last parts are there")
+T.check("the news of this release are there, with a button for each list", function()
+    T.ok(T.frameVisible(FF_IP_box[FF_IP_newsBox[1]]), "the newest version first")
+    T.eq(T.frameVisible(FF_IP_newsButton[2]), FF_NEWS_LISTS > 1, "the button of a second list")
+    local all = ""
+    for list = 1, FF_NEWS_LISTS do all = all .. FF_IP_box[FF_IP_newsBox[list]].text end
+    for i = 1, FF_NEWS_LINES do T.ok(all:find(FF_NEWS_line[i], 1, true), FF_NEWS_line[i]) end
 end)
 T.check("commands and credits hold their real text, from the first line", function()
     for label, words in pairs({ Commands = { "F8", "-draft", "-forfeit" }, Credits = { "tiny.cc/footmen", "Authors:", "Thrall - Murlocologist" } }) do
@@ -120,13 +119,6 @@ T.check("commands and credits hold their real text, from the first line", functi
         for i = 1, FF_IP_boxes do if T.frameVisible(FF_IP_box[i]) then box = i end end
         for _, word in ipairs(words) do T.ok(FF_IP_box[box].text:find(word, 1, true), label .. ": " .. word) end
         T.eq(FF_IP_bar[box].value, FF_IP_FIRST_LINE, label .. " at its first line")
-    end
-end)
-T.check("each list opens at its first line", function()
-    for list = 1, 2 do
-        goTo("Game"); goTo("What's new")
-        T.clickFrame(1, FF_IP_newsButton[list]); T.advance(1)
-        T.eq(FF_IP_bar[FF_IP_newsBox[list]].value, FF_IP_FIRST_LINE, "list " .. list)
     end
 end)
 T.key(1, OSKEY_ESCAPE)

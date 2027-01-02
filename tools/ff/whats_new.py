@@ -1,7 +1,7 @@
 """Turns the newest release notes into the texts of the map's "What's new" page (Settings window, F9).
 
 docs/release-notes/<tag>.md has one section per comparison: `### Changes since <tag>`, the newest version's own changes
-first, then everything since the last stable version. Each becomes one list of the page. Inside a section, `#### <map>`
+first, then everything since the last stable version, when that is another one. Each becomes one list of the page. Inside a section, `#### <map>`
 starts a part for one map only.
 """
 from __future__ import annotations
@@ -42,6 +42,18 @@ def version_key(tag: str) -> tuple:
 def newest_notes(folder: Path) -> Path:
     """The release notes file with the highest version in `folder`."""
     return max(folder.glob('*.md'), key=lambda p: version_key(p.stem))
+
+
+def check_version(folder: Path, version: str) -> None:
+    """Makes sure that a release's own notes are the newest: its page "What's new" shows them.
+
+    Raises:
+        ValueError: The newest notes are for another version.
+    """
+    newest = newest_notes(folder)
+    if newest.stem != version:
+        raise ValueError(f'the newest release notes are {newest.name}, and the page "What\'s new" of {version} would show them: '
+                         f'write docs/release-notes/{version}.md')
 
 
 def plain(text: str) -> str:
@@ -94,9 +106,7 @@ def news(path: Path, map_type: str) -> list[News]:
     if not found or not all(lines for _, lines in found):
         raise ValueError(f'{path.name}: no changes for {map_type} under "### Changes since <tag>"')
     result = [News('All since ' + since.partition('-')[0], since, lines) for since, lines in found]
-    if len(found) == LISTS:
-        result[0] = dataclasses.replace(result[0], title='New in ' + path.stem)
-    return result
+    return [dataclasses.replace(result[0], title='New in ' + path.stem), *result[1:]]
 
 
 def jass_string(text: str) -> str:
