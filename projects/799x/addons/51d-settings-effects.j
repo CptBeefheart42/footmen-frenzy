@@ -104,7 +104,7 @@ endfunction
 // player who switches the option on later gets the menu in the next game.
 function FF_SE_Tick takes nothing returns nothing
     local integer slot = 1
-    if not FFR4_PoolingAllowed() then
+    if FF_ES_on or not FFR4_PoolingAllowed() then
         return
     endif
     loop
