@@ -78,13 +78,13 @@ function FF_SK_Give takes integer slot, string key returns nothing
     endloop
 endfunction
 
-// Gives the player of slot FF_SK_slot what the list of owners says.
+// Gives the player of slot FF_SK_slot what the list of owners says. Battletags are the same in upper and lower case.
 function FF_SK_GiveOwned takes nothing returns nothing
-    local string name = GetPlayerName(Player(FF_SK_slot - 1))
+    local string name = StringCase(GetPlayerName(Player(FF_SK_slot - 1)), false)
     local integer i = 1
     loop
         exitwhen i > FF_OW_COUNT
-        if FF_EndsWith(name, FF_OW_battletag[i]) then
+        if FF_EndsWith(name, StringCase(FF_OW_battletag[i], false)) then
             call FF_SK_Give(FF_SK_slot, FF_OW_group[i])
         endif
         set i = i + 1

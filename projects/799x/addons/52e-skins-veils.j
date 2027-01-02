@@ -229,7 +229,8 @@ function FF_VL_PutOnEnum takes nothing returns nothing
     call FF_VL_PutOn(GetEnumUnit())
 endfunction
 
-// Takes off the veils of units that are gone or have another shape, owner or look, and dresses every hero without one.
+// Takes off the veils of units that are gone or have another shape, owner or look, and dresses every hero without one, also
+// those on the winners' hill.
 function FF_VL_Refresh takes nothing returns nothing
     local integer i = FF_VL_count - 1
     loop
@@ -246,6 +247,12 @@ function FF_VL_Refresh takes nothing returns nothing
             call GroupEnumUnitsOfPlayer(FF_VL_found, Player(i), Filter(function FF_VL_IsHero))
             call ForGroup(FF_VL_found, function FF_VL_PutOnEnum)
         endif
+        set i = i + 1
+    endloop
+    set i = 0
+    loop
+        exitwhen i >= FF_WN_count
+        call FF_VL_PutOn(FF_WN_hero[i])
         set i = i + 1
     endloop
 endfunction

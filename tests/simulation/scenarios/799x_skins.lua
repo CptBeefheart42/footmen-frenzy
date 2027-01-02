@@ -4,10 +4,20 @@ local M = require("modes")
 local OWNER, GUEST, WINNER = 1, 2, 4
 local lobby = T.defaultLobby()
 lobby[OWNER].name = "(EFL)RJE#11113"
-lobby[WINNER].name = "GrynoX#11992"
+lobby[WINNER].name = "grynox#11992" -- the list of owners says GrynoX
 M.boot(lobby)
 T.sync(GUEST, "ffset", "skin.veil=2")
 T.sync(WINNER, "ffset", "skin.veil=3")
+T.key(OWNER, OSKEY_F8); T.advance(0.3)
+T.check("before there is a hero, a locked skin says whom it is for, and there is nothing to try it on", function()
+    for i = 0, FF_SR_TILES - 1 do
+        local place = FF_SR_Place(1, i)
+        if FF_SR_name[place].text:find("Laurel", 1, true) then T.clickFrame(OWNER, FF_SR_tile[place]) end
+    end
+    T.advance(0.5)
+    T.ok(FF_SR_note.text:find("For: Season winner", 1, true), FF_SR_note.text); T.ok(not T.frameVisible(FF_SR_try), "no button")
+end)
+T.key(OWNER, OSKEY_F8)
 M.startPub(false, "AR")
 T.advance(3)
 

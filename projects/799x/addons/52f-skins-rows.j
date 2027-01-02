@@ -100,7 +100,7 @@ function FF_SR_ShowTile takes integer row, integer tile returns nothing
     endif
 endfunction
 
-// The line below the rows.
+// The line below the rows. Trying on needs a hero to put the skin on.
 function FF_SR_ShowPicked takes nothing returns nothing
     local boolean trying = FF_SK_trying[FF_SR_Me()] > 0
     local string note = FF_UI_GREY + FF_SR_HINT + "|r"
@@ -117,7 +117,7 @@ function FF_SR_ShowPicked takes nothing returns nothing
         call BlzFrameSetText(FF_SR_try, "Try it on")
     endif
     call BlzFrameSetText(FF_SR_note, note)
-    call BlzFrameSetVisible(FF_SR_try, trying or FF_SR_picked > 0)
+    call BlzFrameSetVisible(FF_SR_try, trying or (FF_SR_picked > 0 and udg_herO[FF_SR_Me()] != null))
 endfunction
 
 // Fills the rows for a hero, or for all heroes (0).

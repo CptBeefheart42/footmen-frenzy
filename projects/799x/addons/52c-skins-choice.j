@@ -73,21 +73,34 @@ function FF_SK_Wears takes integer slot, integer kind returns boolean
     return FF_SK_ownSets[slot] > 0 or FF_SK_Tried(slot, kind) > 0 or FF_SK_Worn(slot, 0, kind) > 0
 endfunction
 
-// A number for what a unit has on of this kind, 0 for nothing. Another number means: dress it anew.
+// The slot of the player whose skins a unit wears: its owner, or who it stands for on the winners' hill (49c-winners.j).
+function FF_SK_SlotOf takes unit u returns integer
+    local integer i = 0
+    loop
+        exitwhen i >= FF_WN_count
+        if FF_WN_hero[i] == u then
+            return FF_WN_slot[i]
+        endif
+        set i = i + 1
+    endloop
+    return GetPlayerId(GetOwningPlayer(u)) + 1
+endfunction
+
+// A number for what a unit has on of this kind, 0 for nothing. Another number means: dress it anew, also for a new owner.
 function FF_SK_LookOf takes unit u, integer kind returns integer
-    local integer slot = GetPlayerId(GetOwningPlayer(u)) + 1
+    local integer slot = FF_SK_SlotOf(u)
     local integer look = FF_SK_Tried(slot, kind) * FF_SK_NUMBERS + FF_SK_Worn(slot, FF_SK_HeroOf(GetUnitTypeId(u)), kind)
     if look == 0 then
         return 0
     endif
-    return look + FF_SK_turns * FF_SK_NUMBERS * FF_SK_NUMBERS
+    return look + (FF_SK_turns * 13 + slot) * FF_SK_NUMBERS * FF_SK_NUMBERS
 endfunction
 
 // The number of the skin to draw on a unit ON THIS COMPUTER, 0 for none: what its owner tries on is for the owner's eyes,
 // and a player may have hidden the others' skins.
 function FF_SK_Seen takes unit u, integer kind returns integer
-    local integer slot = GetPlayerId(GetOwningPlayer(u)) + 1
-    local boolean mine = GetLocalPlayer() == GetOwningPlayer(u)
+    local integer slot = FF_SK_SlotOf(u)
+    local boolean mine = GetLocalPlayer() == Player(slot - 1)
     if mine and FF_SK_Tried(slot, kind) > 0 then
         return FF_SK_Tried(slot, kind)
     elseif not mine and FF_SK_hides[GetPlayerId(GetLocalPlayer()) + 1] then
