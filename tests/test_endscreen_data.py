@@ -46,10 +46,26 @@ class MatchLogTest(unittest.TestCase):
                 self.assertEqual(int(step), data.get('gglm', int(step)))
 
     def test_bases_cost_what_the_map_asks(self):
-        listed = dict(re.findall(r"FF_ML_BASES, '(\w{4})', (\d+)\)", source('46-matchlog.j')))
+        """Every base a player can turn theirs into, also the ones of another race."""
+        script = (PROJECT / 'src' / 'war3map.j').read_text(encoding='utf-8')
+        first, *others = re.findall(r"set udg_base_type\[\d+\]\s*=\s*'(\w{4})'", script)
         units = objects('u')
-        self.assertGreater(len(listed), 20)
-        self.assertEqual({code: int(gold) for code, gold in listed.items()}, {code: units[code]['ugol'] for code in listed})
+        self.assertEqual(first, 'hbar', 'the base everybody starts with')
+        self.assertGreater(len(others), 40)
+        self.assertEqual(self.prices('FF_ML_BASES'), {code: units[code]['ugol'] for code in others})
+
+    def test_items_cost_what_the_shops_ask(self):
+        """Every item of the shops; an item without a price in the map's data has the one of Warcraft III."""
+        listed, items = self.prices('FF_ML_BUYS'), objects('t')
+        sold = {code for goods in re.findall(r"FF_UL_Sells\('\w{4}', \"([^\"]*)\"", source('48-unlock.j')) for code in goods.split(',') if code}
+        asked = {code: items[code]['igol'] for code in sold | set(listed) if items.get(code, {}).get('igol')}
+        self.assertGreater(len(asked), 90)
+        self.assertEqual({code: listed.get(code) for code in asked}, asked)
+
+    @staticmethod
+    def prices(kind: str) -> dict[str, int]:
+        """Code -> gold of one list of prices (FF_ML_BASES, FF_ML_BUYS)."""
+        return {code: int(gold) for code, gold in re.findall(rf"{kind}, '(\w{{4}})', (\d+)\)", source('46-matchlog.j'))}
 
     def test_every_troop_has_a_base_with_its_model(self):
         looks = re.findall(r'FF_ML_Look\((\d+), "([\w ]+)", (\d), "([^"]+)"', source('46-matchlog.j'))
