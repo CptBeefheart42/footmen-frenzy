@@ -57,7 +57,9 @@ The commands work once debug mode is on (`-debug`, in the first minutes of the g
 | `49a-frames.j`, `imports/war3mapImported/FFEnd.fdf` | panels, texts, buttons; the fonts and sizes |
 | `49b-endview.j` | the match as the pages read it, from the log or made up |
 | `49c-winners.j` | the scene on the hill of gold |
-| `49d-endpages.j` | the pages |
+| `49d-endpages.j` | what the pages share |
+| `49da-endpage-match.j`, `49db-endpage-teams.j`, `49dc-endpage-stats.j`, `49dd-endpage-awards.j` | one page each |
+| `49de-endpages-build.j` | makes the pages and the strip that turns them, and shows one |
 | `49e-endshow.j` | the show: who is on which page, the own base, the awards' stage, leaving |
 
 Settings (`project.json`, `winners`): `troops`, the size of the army; `scene`, what surrounds the winners: `city` (a paved

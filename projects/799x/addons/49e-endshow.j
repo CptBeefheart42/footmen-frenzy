@@ -1,7 +1,7 @@
 // FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS): the end screen.
 //
 // When the winner is declared (END_DeclareWinner, hooked in anchors.txt) the war stops and a show of five pages begins:
-// the winners on their hill of gold (49c-winners.j), then the match, the teams, the stats and the awards (49d-endpages.j).
+// the winners on their hill of gold (49c-winners.j), then the match, the teams, the stats and the awards (49d*.j).
 // Everybody turns their own pages, with the tabs, the arrows or the mouse wheel on the strip at the top, or with the left
 // and right arrow keys and Tab, and the show stays until the player ends the game. The game of a player who chose "Leave
 // after 10 seconds" in the settings ends by itself. The map's victory and defeat windows, which end the game 20 seconds
@@ -218,17 +218,17 @@ endfunction
 function FF_ES_Draw takes integer page, real clock returns nothing
     if page != FF_ES_drawn then
         set FF_ES_drawn = page
-        set FF_WN_watching = page == 1
+        set FF_WN_watching = page == FF_EP_WINNERS
         call FF_EP_Show(page)
     endif
-    if page == 2 then
+    if page == FF_EP_MATCH then
         call FF_EP_DrawMatch()
         call FF_ES_LookSky(true)
-    elseif page == 3 then
+    elseif page == FF_EP_TEAMS then
         call FF_ES_LookHome(FF_EP_me, clock)
-    elseif page == 4 then
+    elseif page == FF_EP_STATS then
         call FF_ES_LookSky(true)
-    elseif page == 5 then
+    elseif page == FF_EP_AWARDS then
         call FF_ES_LookSky(false)
     endif
 endfunction
@@ -257,7 +257,7 @@ function FF_ES_Turn takes integer watcher, integer page returns nothing
     endif
     set FF_ES_page[watcher] = page
     set FF_ES_clock[watcher] = 0.0
-    if page == 3 then
+    if page == FF_EP_TEAMS then
         call FF_ES_Rise(FF_ES_shown[watcher])
     endif
 endfunction
@@ -348,8 +348,8 @@ function FF_ES_Tick takes nothing returns nothing
         set FF_ES_ready = FF_EP_Build(FF_ES_built)
         set FF_ES_built = FF_ES_built + 1
         if FF_ES_built == 1 then
-            call FF_WN_MakeWords(FF_EP_page[1], FF_EV_winner + " wins")
-            call BlzFrameSetVisible(FF_EP_page[1], true)
+            call FF_WN_MakeWords(FF_EP_page[FF_EP_WINNERS], FF_EV_winner + " wins")
+            call BlzFrameSetVisible(FF_EP_page[FF_EP_WINNERS], true)
         endif
         if FF_ES_ready then
             call FF_ES_NameLeave()
@@ -391,11 +391,11 @@ endfunction
 // Behind the black screen: builds the scenes and starts the show. A game nobody had a hero in begins with the match.
 function FF_ES_Open takes nothing returns nothing
     local integer i = 1
-    set FF_EP_first = 1
+    set FF_EP_first = FF_EP_WINNERS
     if FF_WN_count > 0 then
         call FF_WN_Open()
     else
-        set FF_EP_first = 2
+        set FF_EP_first = FF_EP_MATCH
     endif
     call FF_EP_GiveAwards()
     call FF_ES_MakeStars()

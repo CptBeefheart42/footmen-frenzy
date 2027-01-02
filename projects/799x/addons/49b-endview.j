@@ -1,6 +1,6 @@
 // FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS): the match as the end screen shows it.
 //
-// The pages (49d-endpages.j) read only what is here: who played, the order of the teams, every player's numbers, each
+// The pages (49d*.j) read only what is here: who played, the order of the teams, every player's numbers, each
 // player's share of the gold value over the match, the events, and the heroes' last items. FF_EV_FromLog fills it from the
 // match log (46-matchlog.j) of a won game. In debug mode "-endscreen" fills it with a made-up match instead (FF_EV_Sample), in
 // which the players of the running game keep their names, heroes and troops.

@@ -16,6 +16,7 @@ from observer_minimap import to_blp
 PROJECT = ROOT / 'projects' / '799x'
 ADDONS = PROJECT / 'addons'
 IMPORTED = ADDONS / 'imports' / 'war3mapImported'
+PAGES = sorted(path.name for path in ADDONS.glob('49d*.j'))
 
 
 def source(name: str) -> str:
@@ -96,7 +97,7 @@ class FramesTest(unittest.TestCase):
 
     def test_every_text_has_its_template(self):
         used = set()
-        for name in ('49c-winners.j', '49d-endpages.j'):
+        for name in ('49c-winners.j', *PAGES):
             used |= set(re.findall(r'"((?:Head|Body|Bold)\d+)"', source(name)))
         there = set(re.findall(r'^Frame "TEXT" "FFEnd(\w+)"', (IMPORTED / 'FFEnd.fdf').read_text(encoding='utf-8'), re.M))
         self.assertGreater(len(used), 15)
@@ -106,7 +107,7 @@ class FramesTest(unittest.TestCase):
         self.assertRegex((IMPORTED / 'FFEnd.toc').read_bytes(), rb'\Awar3mapImported\\FFEnd\.fdf\r?\n\r?\n')
 
     def test_every_font_and_colour_is_in_the_map(self):
-        text = ''.join(source(name) for name in ('49a-frames.j', '49c-winners.j', '49d-endpages.j'))
+        text = ''.join(source(name) for name in ('49a-frames.j', '49c-winners.j', *PAGES))
         text += (IMPORTED / 'FFEnd.fdf').read_text(encoding='utf-8')
         used = {name.lower() for name in re.findall(r'war3mapImported\\{1,2}(ff\w+\.(?:blp|ttf))', text)}
         used |= {f'{edge}{colour}.blp' for edge in ('ffup', 'ffdn') for colour in ['ink'] + [f'{i:02}' for i in range(12)]}

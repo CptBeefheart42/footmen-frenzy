@@ -1,4 +1,4 @@
-// FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS): panels, texts and buttons for the end screen's pages (49d-endpages.j).
+// FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS): panels, texts and buttons for the end screen's pages (49d*.j).
 //
 // Everything is placed in the points of a 1920 x 1080 screen. The game lets panels stand only in the middle 4:3 part of
 // the screen, which is 240 to 1680 of these points from the left; there one point is 1/1800 of the game's own unit.

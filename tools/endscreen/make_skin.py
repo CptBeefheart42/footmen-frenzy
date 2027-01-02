@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the small pictures the end screen is made of (projects/799x/addons/49a-frames.j, 49d-endpages.j).
+"""Draws the small pictures the end screen is made of (projects/799x/addons/49a-frames.j, 49d*.j).
 
 The game paints a panel only with a texture, so every colour is one small picture. It also knows only upright rectangles:
 a sloping edge is a half-filled picture (`ffup..`, `ffdn..`) that the page stretches to the slope it needs.

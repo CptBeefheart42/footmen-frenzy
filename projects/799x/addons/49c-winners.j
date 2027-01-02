@@ -311,7 +311,7 @@ function FF_WN_EnlistLiving takes nothing returns nothing
     set u = null
 endfunction
 
-// The match's key items, 0 to 6 (their names: FF_EP_ItemName in 49d-endpages.j).
+// The match's key items, 0 to 6 (their names: FF_EP_ItemName in 49da-endpage-match.j).
 function FF_WN_KeyItem takes integer n returns integer
     if n == 0 then
         return 'I002'
