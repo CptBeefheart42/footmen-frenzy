@@ -67,18 +67,25 @@ function FF_EP_MakeBars takes nothing returns nothing
     endif
 endfunction
 
-// Whose numbers this computer shows as "you": the player's own, for a watcher the first winner's.
-function FF_EP_FindMe takes nothing returns nothing
-    local integer slot = GetPlayerId(GetLocalPlayer()) + 1
-    set FF_EP_watcher = slot > 12 or not FF_EV_here[slot]
-    if FF_EP_watcher then
-        set slot = FF_EV_team[0] * 3 - 2
-        loop
-            exitwhen FF_EV_here[slot] or slot >= FF_EV_team[0] * 3
-            set slot = slot + 1
-        endloop
+// The slot a player sees as "you" at first: their own, or for a watcher the first winner's.
+function FF_EP_SlotOf takes integer watcher returns integer
+    local integer slot = watcher + 1
+    if slot <= 12 and FF_EV_here[slot] then
+        return slot
     endif
-    set FF_EP_me = slot
+    set slot = FF_EV_team[0] * 3 - 2
+    loop
+        exitwhen FF_EV_here[slot] or slot >= FF_EV_team[0] * 3
+        set slot = slot + 1
+    endloop
+    return slot
+endfunction
+
+// Whose numbers this computer shows as "you".
+function FF_EP_FindMe takes nothing returns nothing
+    local integer me = GetPlayerId(GetLocalPlayer())
+    set FF_EP_watcher = me >= 12 or not FF_EV_here[me + 1]
+    set FF_EP_me = FF_EP_SlotOf(me)
 endfunction
 
 function FF_EP_MakePages takes nothing returns nothing

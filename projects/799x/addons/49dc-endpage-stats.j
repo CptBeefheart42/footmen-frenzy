@@ -22,13 +22,8 @@ function FF_EP_TableHead takes integer i, string top, string low returns nothing
     call FF_EP_TextTo(FF_EP_STATS, FF_EP_tableRight[i] - 120.0, 206.0, 120.0, 22.0, "Body18", FF_FR_SOFT, low, TEXT_JUSTIFY_RIGHT)
 endfunction
 
-function FF_EP_MakeStats takes nothing returns nothing
-    local integer k = 0
-    local integer team
-    local real y
-    local string panel
-    local string ink
-    set FF_EP_rows = 0
+// The table's title, what its colour for the best means, and the names of its columns.
+function FF_EP_MakeTableHead takes nothing returns nothing
     call FF_EP_Text(FF_EP_STATS, 240.0, 114.0, 760.0, 66.0, "Head54", FF_FR_WHITE, FF_EV_winner + " wins")
     call FF_EP_TextTo(FF_EP_STATS, 1100.0, 132.0, 400.0, 32.0, "Body20", FF_FR_WHITE, "Click a player for their best numbers", TEXT_JUSTIFY_RIGHT)
     call FF_EP_Box(FF_EP_STATS, 1524.0, 134.0, 156.0, 30.0, FF_FR_BEST)
@@ -47,31 +42,33 @@ function FF_EP_MakeStats takes nothing returns nothing
     call FF_EP_TableHead(9, "Trans-", "mutes")
     call FF_EP_TableHead(10, "Hill", "gold")
     call FF_EP_TableHead(11, "Units", "denied")
-    loop
-        exitwhen k >= FF_EV_teams
-        set team = FF_EV_team[k]
-        set y = 230.0 + 140.0 * k
-        set panel = FF_FR_RAISED
-        set ink = FF_FR_WHITE
-        if FF_EV_place[team] == 1 then
-            set panel = FF_FR_BEST
-            set ink = FF_FR_DARK
-        elseif team == FF_EP_MyTeam() then
-            set panel = FF_FR_MINE
-        endif
-        call FF_EP_Box(FF_EP_STATS, 240.0, y, 122.0, 132.0, panel)
-        call FF_EP_Text(FF_EP_STATS, 250.0, y + 8.0, 112.0, 62.0, "Head60", ink, FF_FR_Nth(FF_EV_place[team]))
-        call FF_EP_Text(FF_EP_STATS, 250.0, y + 74.0, 112.0, 26.0, "Bold20", ink, "Team " + I2S(team))
-        call FF_EP_Text(FF_EP_STATS, 250.0, y + 100.0, 112.0, 24.0, "Body18", ink, FF_EP_TeamNote(team))
-        set k = k + 1
-    endloop
+endfunction
+
+// The panel left of a team's rows: its place, and when it was out.
+function FF_EP_MakeTeamPanel takes integer team, real y returns nothing
+    local string panel = FF_FR_RAISED
+    local string ink = FF_FR_WHITE
+    if FF_EV_place[team] == 1 then
+        set panel = FF_FR_BEST
+        set ink = FF_FR_DARK
+    elseif team == FF_EP_MyTeam() then
+        set panel = FF_FR_MINE
+    endif
+    call FF_EP_Box(FF_EP_STATS, 240.0, y, 122.0, 132.0, panel)
+    call FF_EP_Text(FF_EP_STATS, 250.0, y + 8.0, 112.0, 62.0, "Head60", ink, FF_FR_Nth(FF_EV_place[team]))
+    call FF_EP_Text(FF_EP_STATS, 250.0, y + 74.0, 112.0, 26.0, "Bold20", ink, "Team " + I2S(team))
+    call FF_EP_Text(FF_EP_STATS, 250.0, y + 100.0, 112.0, 24.0, "Body18", ink, FF_EP_TeamNote(team))
+endfunction
+
+// Below the table: the clicked player's best numbers and last items, filled by FF_EP_ShowWho.
+function FF_EP_MakeWho takes nothing returns nothing
+    local integer k = 0
     call FF_EP_Box(FF_EP_STATS, 240.0, 796.0, 1440.0, 88.0, FF_FR_PANEL)
     call FF_EP_Box(FF_EP_STATS, 240.0, 892.0, 1440.0, 72.0, FF_FR_PANEL)
     call FF_EP_Text(FF_EP_STATS, 256.0, 892.0, 130.0, 72.0, "Bold20", FF_FR_WHITE, "Last items")
     set FF_EP_whoFace = FF_EP_Box(FF_EP_STATS, 240.0, 796.0, 88.0, 88.0, FF_FR_PANEL)
     set FF_EP_whoName = FF_EP_Text(FF_EP_STATS, 346.0, 804.0, 280.0, 34.0, "Bold24", FF_FR_WHITE, "")
     set FF_EP_whoLine = FF_EP_Text(FF_EP_STATS, 346.0, 842.0, 280.0, 28.0, "Body18", FF_FR_SOFT, "")
-    set k = 0
     loop
         exitwhen k > 5
         set FF_EP_whoTop[k] = FF_EP_Text(FF_EP_STATS, 640.0 + 173.0 * k, 802.0, 170.0, 26.0, "Body18", FF_FR_WHITE, "")
@@ -82,6 +79,18 @@ function FF_EP_MakeStats takes nothing returns nothing
         set FF_EP_whoItemName[k] = FF_EP_Text(FF_EP_STATS, 456.0 + 216.0 * k, 900.0, 152.0, 56.0, "Body18", FF_FR_WHITE, "")
         set k = k + 1
     endloop
+endfunction
+
+function FF_EP_MakeStats takes nothing returns nothing
+    local integer k = 0
+    set FF_EP_rows = 0
+    call FF_EP_MakeTableHead()
+    loop
+        exitwhen k >= FF_EV_teams
+        call FF_EP_MakeTeamPanel(FF_EV_team[k], 230.0 + 140.0 * k)
+        set k = k + 1
+    endloop
+    call FF_EP_MakeWho()
 endfunction
 
 // What a field of the table says.

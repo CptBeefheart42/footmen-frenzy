@@ -236,20 +236,6 @@ endfunction
 //===========================================================================
 // The show
 //===========================================================================
-// The slot whose base a player sees at first: their own, or the first winner's like FF_EP_FindMe.
-function FF_ES_SlotOf takes integer watcher returns integer
-    local integer slot = watcher + 1
-    if slot <= 12 and FF_EV_here[slot] then
-        return slot
-    endif
-    set slot = FF_EV_team[0] * 3 - 2
-    loop
-        exitwhen FF_EV_here[slot] or slot >= FF_EV_team[0] * 3
-        set slot = slot + 1
-    endloop
-    return slot
-endfunction
-
 // Turns a player to a page, if there is one.
 function FF_ES_Turn takes integer watcher, integer page returns nothing
     if page < FF_EP_first or page > FF_EP_PAGES or page == FF_ES_page[watcher] then
@@ -409,7 +395,7 @@ function FF_ES_Open takes nothing returns nothing
     loop
         exitwhen i >= FF_ES_WATCHERS
         set FF_ES_page[i] = FF_EP_first
-        set FF_ES_shown[i] = FF_ES_SlotOf(i)
+        set FF_ES_shown[i] = FF_EP_SlotOf(i)
         set FF_ES_clock[i] = 0.0
         set i = i + 1
     endloop
