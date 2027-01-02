@@ -51,6 +51,10 @@ local function used()
     for _, t in ipairs(tiles()) do if t.text:sub(1, #FF_SR_GREEN) == FF_SR_GREEN then n[#n + 1] = t.name end end
     return table.concat(n, ", ")
 end
+--- The name of the skin an edge is drawn around, nil without one.
+local function around(edge)
+    for _, t in ipairs(tiles()) do if T.frameVisible(edge) and edge.at.other == t.frame then return t.name end end
+end
 local function has(text, part) T.ok(text:find(part, 1, true), text .. " says " .. part) end
 local function hero(code) return FF_SK_HeroNamed(code) end
 local function heroTile(code)
@@ -88,7 +92,7 @@ end)
 
 T.check("one click puts a skin on, with every hero, and saves it", function()
     click(tile("Holy Veil").frame)
-    T.eq(used(), "Holy Veil", "in use")
+    T.eq(used(), "Holy Veil", "in use"); T.eq(around(FF_SR_used[ROW]), "Holy Veil", "the edge of what is worn")
     for _, u in ipairs({ mine, zeus, archmage }) do T.eq(wears(u, VEIL), 1, T.str(u.typeId)) end
     T.advance(2)
     T.eq(T.saved("ff-settings.txt"), "FFS1;skin.veil=2", "the settings' file")
@@ -101,6 +105,7 @@ T.check("a locked skin says whom it is for and can be tried on: only the player 
     has(FF_SR_note.text, "Halo"); has(FF_SR_note.text, "For: Champion rank 3")
     click(tile("Laurel Wreath").frame)
     T.eq(used(), "Holy Veil", "it is not put on")
+    T.eq(around(FF_SR_edge), "Laurel Wreath", "the edge of what was clicked"); T.eq(around(FF_SR_used[ROW]), "Holy Veil", "the edge of what is worn")
     has(FF_SR_note.text, "Laurel Wreath"); has(FF_SR_note.text, "For: Season winner")
     click(FF_SR_try)
     T.eq(wears(zeus, LAUREL) * 10 + wears(zeus, VEIL), 10, "the wreath on the own screen")
@@ -116,7 +121,7 @@ T.check("a locked skin says whom it is for and can be tried on: only the player 
     click(FF_SR_try); click(tile("No veil").frame)
     T.eq(wears(zeus), 0, "putting something on ends it, too")
     click(tile("Holy Veil").frame)
-    T.ok(not T.frameVisible(FF_SR_try), "nothing is picked any more")
+    T.ok(not T.frameVisible(FF_SR_try) and not around(FF_SR_edge), "nothing is picked any more")
 end)
 
 T.check("Custom heroes: every hero players can get, with a name under the mouse", function()
