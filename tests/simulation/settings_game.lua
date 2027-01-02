@@ -118,6 +118,7 @@ local function play(view)
     state("keys")
     if KEYS then useItems(view, send) end
     state("items")
+    T.key(1, OSKEY_F9)   -- from Skins back to Settings
     if KEYS then T.clickFrame(1, FF_SM_reset); send(1, "ffset", "key.summons=F4"); send(1, "ffset", "key.pool=F3") end
     T.key(14, OSKEY_ESCAPE)
     M.untilPoolOpen()

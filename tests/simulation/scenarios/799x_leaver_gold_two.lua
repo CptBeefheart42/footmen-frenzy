@@ -20,7 +20,7 @@ T.check("one bar for the team, never for another team's player", function()
     T.ok(not T.frameVisible(FF_LG_bar), "slot 4 (team 2) does not see it")
 end)
 
-T.clickFrame(4, FF_LG_splitBtn)
+T.clickFrame(4, FF_LG_splitBtn, true)
 T.advance(1)
 T.check("another team's click moves nothing", function()
     T.eq(T.gold(1), 0, "slot 1"); T.eq(T.gold(2), 700, "slot 2"); T.eq(T.gold(4) >= 0, true, "slot 4")

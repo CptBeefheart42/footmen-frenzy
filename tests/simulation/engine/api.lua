@@ -464,11 +464,15 @@ end
 
 --- Player `slot` clicks the custom UI frame `frame` (a button the map made with BlzCreateFrame). In the game the button
 --- keeps the player's keyboard until it is switched off (a simple frame's never takes it), so a map that does not do
---- that fails here.
-function T.clickFrame(slot, frame)
+--- that fails here. The player at this computer can only click what is on the screen; `forged` is a click that somebody
+--- with a manipulated game sends.
+function T.clickFrame(slot, frame, forged)
     if not frame then error("T.clickFrame: no frame", 2) end
     if not frame.enabled then return end
-    if GetLocalPlayer() == T.player(slot) and not frame.simple then W.keyboard = frame end
+    if GetLocalPlayer() == T.player(slot) then
+        if not forged and not T.frameVisible(frame) then error("the button is not on the screen", 2) end
+        if not frame.simple then W.keyboard = frame end
+    end
     W.fireFrame(slot, frame, FRAMEEVENT_CONTROL_CLICK)
     if W.keyboard then W.keyboard = nil; error("the clicked button keeps the keyboard: the player's hotkeys are dead", 2) end
 end
