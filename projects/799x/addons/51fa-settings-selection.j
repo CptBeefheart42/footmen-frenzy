@@ -11,7 +11,51 @@ globals
     unit array FF_SL_unit
     boolean array FF_SL_had
     integer array FF_SL_units
+    // the owned hero each player selected last (1-12), null when none; synced by WC3's selection events
+    unit array FF_SL_selectedHero
 endglobals
+
+// The hero hotkeys act on for slot `slot` (1-12): their selected owned hero, or their primary hero.
+function FF_SL_Hero takes integer slot returns unit
+    local unit u = FF_SL_selectedHero[slot]
+    if u != null and GetOwningPlayer(u) == Player(slot - 1) then
+        return u
+    endif
+    return udg_herO[slot]
+endfunction
+
+function FF_SL_OnSelect takes nothing returns nothing
+    local player p = GetTriggerPlayer()
+    local unit u = GetTriggerUnit()
+    local integer slot = GetPlayerId(p) + 1
+    if slot >= 1 and slot <= 12 then
+        if GetTriggerEventId() == EVENT_PLAYER_UNIT_SELECTED then
+            if GetOwningPlayer(u) == p and IsUnitType(u, UNIT_TYPE_HERO) then
+                set FF_SL_selectedHero[slot] = u
+            endif
+        elseif FF_SL_selectedHero[slot] == u then
+            set FF_SL_selectedHero[slot] = null
+        endif
+    endif
+    set u = null
+    set p = null
+endfunction
+
+// Tracks which owned hero each person has selected (for multi-hero hotkey support).
+function FF_SL_Init takes nothing returns nothing
+    local trigger t = CreateTrigger()
+    local integer i = 0
+    loop
+        exitwhen i == 12
+        if GetPlayerController(Player(i)) == MAP_CONTROL_USER and GetPlayerSlotState(Player(i)) == PLAYER_SLOT_STATE_PLAYING then
+            call TriggerRegisterPlayerUnitEvent(t, Player(i), EVENT_PLAYER_UNIT_SELECTED, null)
+            call TriggerRegisterPlayerUnitEvent(t, Player(i), EVENT_PLAYER_UNIT_DESELECTED, null)
+        endif
+        set i = i + 1
+    endloop
+    call TriggerAddAction(t, function FF_SL_OnSelect)
+    set t = null
+endfunction
 
 // Notes what the player has selected of their own units.
 function FF_SL_Remember takes integer slot returns nothing

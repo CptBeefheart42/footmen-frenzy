@@ -21,6 +21,7 @@ globals
     integer FF_SC_waiting = 0
     // for each slot, in every game alike: whether that player is choosing a key
     boolean array FF_SC_choosing
+    boolean FF_SC_listening = false
     constant string FF_SC_CHOOSES = "ffkey"
     framehandle FF_SC_keyNote = null
 endglobals
@@ -270,8 +271,13 @@ endfunction
 
 // Hears of every player who chooses a key.
 function FF_SC_Listen takes nothing returns nothing
-    local trigger t = CreateTrigger()
+    local trigger t
     local integer i = 0
+    if FF_SC_listening then
+        return
+    endif
+    set FF_SC_listening = true
+    set t = CreateTrigger()
     loop
         exitwhen i >= bj_MAX_PLAYER_SLOTS
         call BlzTriggerRegisterPlayerSyncEvent(t, Player(i), FF_SC_CHOOSES, false)

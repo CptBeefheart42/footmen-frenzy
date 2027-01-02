@@ -7,6 +7,7 @@ globals
     integer FF_SM_window = 0
     integer FF_SM_game = 0
     integer FF_SM_hotkeys = 0
+    boolean FF_SM_hotkeysBuilt = false
     framehandle FF_SM_reset = null
     // the zoom of a player who never chose one: the camera of the game
     constant integer FF_SM_ZOOM = 1650
@@ -40,6 +41,18 @@ function FF_SM_OnReset takes nothing returns nothing
     endif
 endfunction
 
+// Builds and shows the Hotkeys page when enabled mid-game (e.g. in -debug mode).
+function FF_SM_EnableHotkeys takes nothing returns nothing
+    if FF_SM_hotkeys == 0 or FF_SM_hotkeysBuilt then
+        return
+    endif
+    set FF_SM_hotkeysBuilt = true
+    call FF_HP_Build(FF_UI_pageFrame[FF_SM_hotkeys])
+    call BlzFrameSetVisible(FF_UI_pageButton[FF_SM_hotkeys], true)
+    call BlzFrameSetEnable(FF_UI_pageButton[FF_SM_hotkeys], true)
+    call FF_SC_ShowAll()
+endfunction
+
 function FF_SM_Build takes nothing returns nothing
     local trigger reset = CreateTrigger()
     local integer page
@@ -55,7 +68,12 @@ function FF_SM_Build takes nothing returns nothing
     call FF_GP_Build(FF_UI_pageFrame[FF_SM_game])
     set FF_SM_hotkeys = FF_UI_Page(FF_SM_window, "Hotkeys", FF_CFG_MENU_PAGES_HOTKEYS)
     if FF_CFG_MENU_PAGES_HOTKEYS then
+        set FF_SM_hotkeysBuilt = true
         call FF_HP_Build(FF_UI_pageFrame[FF_SM_hotkeys])
+    else
+        set FF_UI_navY[FF_SM_window] = FF_UI_navY[FF_SM_window] - 42
+        call BlzFrameSetText(FF_UI_pageButton[FF_SM_hotkeys], "Hotkeys")
+        call BlzFrameSetVisible(FF_UI_pageButton[FF_SM_hotkeys], false)
     endif
     call FF_UI_Page(FF_SM_window, "End screen", FF_CFG_MENU_PAGES_END_SCREEN)
     call FF_UI_NavHead(FF_SM_window, "Info")
@@ -66,5 +84,8 @@ function FF_SM_Build takes nothing returns nothing
     call FF_IP_News(page)
     set page = FF_UI_Page(FF_SM_window, "Credits", FF_CFG_MENU_PAGES_CREDITS)
     call FF_IP_Credits(FF_UI_pageFrame[page])
+    if not FF_CFG_MENU_PAGES_HOTKEYS then
+        call FF_UI_Put(FF_UI_pageButton[FF_SM_hotkeys], FF_UI_window[FF_SM_window], 42, FF_UI_navY[FF_SM_window], 200, 40)
+    endif
     set reset = null
 endfunction

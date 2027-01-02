@@ -18,8 +18,9 @@ globals
     constant integer FF_IT_TRIES = 5
     // item types that need a target: saved as true under their code
     hashtable FF_IT_aimed = null
-    // for each slot: the item that waits for a target, its mouse events (made on first need), and the click
+    // for each slot: the item that waits for a target, the hero holding it, its mouse events (made on first need), and the click
     item array FF_IT_item
+    unit array FF_IT_caster
     trigger array FF_IT_mouse
     boolean array FF_IT_clicked
     // whether the player's selection has to come back
@@ -91,6 +92,7 @@ endfunction
 // Gives up the item that waits for a target.
 function FF_IT_Stop takes integer slot returns nothing
     set FF_IT_item[slot] = null
+    set FF_IT_caster[slot] = null
     set FF_IT_clicked[slot] = false
     if FF_IT_mouse[slot] != null then
         call DisableTrigger(FF_IT_mouse[slot])
@@ -166,7 +168,7 @@ function FF_IT_OnLate takes nothing returns nothing
 endfunction
 
 // The item of a player waits for the next click.
-function FF_IT_Wait takes integer slot, item it returns nothing
+function FF_IT_Wait takes integer slot, unit hero, item it returns nothing
     local string text = "Click the target. Right-click to cancel."
     if FF_IT_mouse[slot] == null then
         set FF_IT_time[slot] = CreateTimer()
@@ -177,6 +179,7 @@ function FF_IT_Wait takes integer slot, item it returns nothing
     call EnableTrigger(FF_IT_mouse[slot])
     call TimerStart(FF_IT_time[slot], FF_IT_PATIENCE, false, function FF_IT_OnLate)
     set FF_IT_item[slot] = it
+    set FF_IT_caster[slot] = hero
     call FF_SL_Remember(slot)
     if GetItemTypeId(it) == 'stwp' then
         set text = "Click where to go, or press the key again to go home."
@@ -188,7 +191,7 @@ endfunction
 function FF_IT_OnKey takes nothing returns nothing
     local integer slot = GetPlayerId(GetTriggerPlayer()) + 1
     local integer place = S2I(BlzGetTriggerSyncData())
-    local unit hero = udg_herO[slot]
+    local unit hero = FF_SL_Hero(slot)
     local item before = FF_IT_item[slot]
     local item it = null
     call FF_IT_Stop(slot)
@@ -198,7 +201,7 @@ function FF_IT_OnKey takes nothing returns nothing
     if it == null then
         set before = null
     elseif it != before and FF_IT_NeedsTarget(it) then
-        call FF_IT_Wait(slot, it)
+        call FF_IT_Wait(slot, hero, it)
     elseif it != before then
         call UnitUseItem(hero, it)
     elseif GetItemTypeId(it) == 'stwp' and udg_base[slot] != null then
@@ -256,9 +259,12 @@ endfunction
 function FF_IT_OnTarget takes nothing returns nothing
     local integer slot = GetPlayerId(GetTriggerPlayer()) + 1
     local integer n = S2I(BlzGetTriggerSyncData())
-    local unit hero = udg_herO[slot]
+    local unit hero = FF_IT_caster[slot]
     local item it = FF_IT_item[slot]
     local boolean used = false
+    if hero == null then
+        set hero = FF_SL_Hero(slot)
+    endif
     if FF_IT_clicked[slot] and it != null and hero != null and UnitHasItem(hero, it) then
         if n >= 0 and n < FF_IT_units[slot] then
             set used = UnitUseItemTarget(hero, it, FF_IT_unit[slot * FF_IT_MOST + n])

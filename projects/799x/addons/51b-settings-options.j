@@ -77,6 +77,11 @@ function FF_SO_InRange takes string value, integer low, integer high returns boo
     return I2S(n) == value and n >= low and n <= high
 endfunction
 
+// Whether the player's own hotkeys are active (by project.json or in -debug mode).
+function FF_SO_HotkeysOn takes nothing returns boolean
+    return FF_CFG_MENU_PAGES_HOTKEYS or FF_DBG_on
+endfunction
+
 // Whether an option can have this value. Without the page "Hotkeys" no key can be chosen: every key is the standard one.
 function FF_SO_Valid takes integer option, string value returns boolean
     local string values = FF_SO_values[option]
@@ -84,7 +89,7 @@ function FF_SO_Valid takes integer option, string value returns boolean
     if value == null or value == "" then
         return false
     elseif values == FF_SO_ANY_KEY then
-        return FF_CFG_MENU_PAGES_HOTKEYS and FF_KN_Code(value) >= 0
+        return FF_SO_HotkeysOn() and FF_KN_Code(value) >= 0
     endif
     set dots = FF_SO_Where(values, "..", 0)
     if dots >= 0 then

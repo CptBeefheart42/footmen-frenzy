@@ -183,6 +183,7 @@ function FF_DBG_Cmd takes nothing returns nothing
     endif
     set FF_DBG_on = true
     set HeroPick_ExtraHeroes = true
+    call ExecuteFunc("FF_Settings_OnDebug")
     call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r enabled by vote: everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes.")
     // a modes row already written (the modes are final) is rebuilt with ffdebug=1
     if FF_us_modes != null then

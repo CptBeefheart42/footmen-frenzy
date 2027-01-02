@@ -89,7 +89,7 @@ function FF_SS_LoadKeys takes nothing returns nothing
     local string data = FF_ConfigRead(true)
     local integer i = 0
     local integer number
-    if not FF_CFG_MENU_PAGES_HOTKEYS or StringLength(data) != 2 + 3 * FF_SO_HERO_KEY_COUNT or SubString(data, 0, 2) != FF_SS_KEYS_MARK then
+    if not FF_SO_HotkeysOn() or StringLength(data) != 2 + 3 * FF_SO_HERO_KEY_COUNT or SubString(data, 0, 2) != FF_SS_KEYS_MARK then
         return
     endif
     loop
@@ -189,6 +189,22 @@ function FF_SS_Tick takes nothing returns nothing
             call FF_SS_Save()
         endif
     endif
+endfunction
+
+// Loads saved keys when hotkeys are switched on mid-game (e.g. in -debug mode).
+function FF_SS_EnableKeys takes nothing returns nothing
+    local integer option = 1
+    loop
+        exitwhen option > FF_SO_count
+        if FF_SO_values[option] == FF_SO_ANY_KEY and FF_SS_kept[option] != null and FF_SO_Valid(option, FF_SS_kept[option]) then
+            set FF_SO_mine[option] = FF_SS_kept[option]
+            set FF_SS_kept[option] = null
+        endif
+        set option = option + 1
+    endloop
+    call ForForce(bj_FORCE_PLAYER[0], function FF_SS_LoadKeys)
+    set FF_SS_saved = FF_SS_Text()
+    set FF_SS_savedKeys = FF_SS_KeysText()
 endfunction
 
 // ForForce gives each file a script budget of its own: they are read letter by letter.

@@ -17,6 +17,8 @@
 globals
     // the keys that are down, [slot * 256 + the game's number of the key]: the key's number with Alt, 0 when it is up
     integer array FF_HK_down
+    trigger array FF_HK_trigger
+    boolean FF_HK_ownKeysOn = false
     group FF_HK_units = null
     // the game's key for skill 1-4 of each player's hero, [slot * 4 + 0..3]
     string array FF_HK_skillKey
@@ -107,6 +109,12 @@ function FF_HK_ReadSkills takes integer slot, unit hero returns nothing
     local integer place
     local ability a
     loop
+        exitwhen n == 4
+        set FF_HK_skillKey[slot * 4 + n] = null
+        set n = n + 1
+    endloop
+    set n = 0
+    loop
         set a = BlzGetUnitAbilityByIndex(hero, n)
         exitwhen a == null
         set id = BlzGetAbilityId(a)
@@ -125,13 +133,16 @@ endfunction
 // Every second and in every game alike: a hero learns, loses and changes skills.
 function FF_HK_OnSecond takes nothing returns nothing
     local integer slot = 1
+    local unit hero
     loop
         exitwhen slot > 12
-        if udg_herO[slot] != null and GetPlayerController(Player(slot - 1)) == MAP_CONTROL_USER then
-            call FF_HK_ReadSkills(slot, udg_herO[slot])
+        set hero = FF_SL_Hero(slot)
+        if hero != null and GetPlayerController(Player(slot - 1)) == MAP_CONTROL_USER then
+            call FF_HK_ReadSkills(slot, hero)
         endif
         set slot = slot + 1
     endloop
+    set hero = null
 endfunction
 
 // Uses skill 1-4 or item 1-6 (`place` 0-9) of the selected hero of the player at this computer.
@@ -153,9 +164,12 @@ endfunction
 function FF_HK_Press takes integer number returns nothing
     local string key = FF_KN_Name(number)
     local integer place = 0
-    if FF_SC_waiting > 0 or not FF_KN_Known(number) or not IsUnitSelected(udg_herO[GetPlayerId(GetLocalPlayer()) + 1], GetLocalPlayer()) then
+    local unit hero = FF_SL_Hero(GetPlayerId(GetLocalPlayer()) + 1)
+    if FF_SC_waiting > 0 or not FF_KN_Known(number) or hero == null or not IsUnitSelected(hero, GetLocalPlayer()) then
+        set hero = null
         return
     endif
+    set hero = null
     loop
         exitwhen place == FF_SO_HERO_KEY_COUNT
         if FF_SO_mine[FF_SO_HERO_KEYS + place] == key then
@@ -267,26 +281,45 @@ function FF_HK_Listen takes nothing returns nothing
         return
     endif
     set t = CreateTrigger()
+    set FF_HK_trigger[GetPlayerId(p)] = t
     call TriggerAddAction(t, function FF_HK_OnKey)
     call FF_HK_Key(t, p, FF_KN_F2, false)
     call FF_HK_Key(t, p, FF_KN_F2 + 1, false)
     call FF_HK_Key(t, p, FF_HK_F8, false)
     call FF_HK_Key(t, p, FF_HK_F9, false)
     call FF_HK_Key(t, p, FF_HK_ESCAPE, false)
-    if FF_CFG_MENU_PAGES_HOTKEYS then
+    set t = null
+    set p = null
+endfunction
+
+function FF_HK_EnableOwnKeysFor takes nothing returns nothing
+    local player p = GetEnumPlayer()
+    local trigger t = FF_HK_trigger[GetPlayerId(p)]
+    if t != null then
         call FF_HK_OwnKeys(t, p)
     endif
     set t = null
     set p = null
 endfunction
 
+// Turns on the player's own hotkeys (at map start when enabled, or mid-game in -debug mode).
+function FF_HK_EnableOwnKeys takes nothing returns nothing
+    if FF_HK_ownKeysOn then
+        return
+    endif
+    set FF_HK_ownKeysOn = true
+    call ForForce(GetPlayersAll(), function FF_HK_EnableOwnKeysFor)
+    set FF_HK_units = CreateGroup()
+    call FF_SL_Init()
+    call FF_HK_LoadKeys()
+    call FF_IT_Init()
+    call TimerStart(CreateTimer(), 1.00, true, function FF_HK_OnSecond)
+endfunction
+
 // Listens to the keys of every person in the game. ForForce gives each player's turn a script budget of its own.
 function FF_HK_Init takes nothing returns nothing
     call ForForce(GetPlayersAll(), function FF_HK_Listen)
     if FF_CFG_MENU_PAGES_HOTKEYS then
-        set FF_HK_units = CreateGroup()
-        call FF_HK_LoadKeys()
-        call FF_IT_Init()
-        call TimerStart(CreateTimer(), 1.00, true, function FF_HK_OnSecond)
+        call FF_HK_EnableOwnKeys()
     endif
 endfunction

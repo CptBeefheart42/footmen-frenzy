@@ -16,7 +16,8 @@ local function goTo(label) local button = page(label); T.clickFrame(1, button); 
 local function control(name) return FF_SC_control[FF_SO_Find(name)] end
 local function mine(name) return FF_SO_mine[FF_SO_Find(name)] end
 local ALL = { "Game", "Hotkeys", "End screen", "Library", "Commands", "What's new", "Credits" }
-local LATER = { Hotkeys = not FF_CFG_MENU_PAGES_HOTKEYS, ["End screen"] = true, Library = true }
+local LATER = { ["End screen"] = true, Library = true }
+local HIDDEN = { Hotkeys = not FF_CFG_MENU_PAGES_HOTKEYS }
 
 T.check("the window is closed at the start", function() T.ok(not open(), "closed") end)
 T.clickFrame(1, FF_TB_settingsButton)
@@ -36,13 +37,19 @@ T.key(1, OSKEY_F9)
 T.check("every page opens alone; one that is not ready does not", function()
     for _, label in ipairs(ALL) do
         local button = page(label)
-        T.eq(button.enabled, not LATER[label], label .. " can be clicked")
-        T.eq(button.text:find("(later)", 1, true) ~= nil, LATER[label] == true, label .. " says that it comes later")
-        if button.enabled then
-            goTo(label)
-            for _, other in ipairs(ALL) do
-                local _, frame = page(other)
-                T.eq(T.frameVisible(frame), other == label, other .. " while " .. label .. " is open")
+        if HIDDEN[label] then
+            T.ok(not T.frameVisible(button), label .. " is hidden")
+            T.eq(button.enabled, false, label .. " cannot be clicked while hidden")
+            T.eq(button.text:find("(later)", 1, true), nil, label .. " is not greyed out as (later)")
+        else
+            T.eq(button.enabled, not LATER[label], label .. " can be clicked")
+            T.eq(button.text:find("(later)", 1, true) ~= nil, LATER[label] == true, label .. " says that it comes later")
+            if button.enabled then
+                goTo(label)
+                for _, other in ipairs(ALL) do
+                    local _, frame = page(other)
+                    T.eq(T.frameVisible(frame), other == label, other .. " while " .. label .. " is open")
+                end
             end
         end
     end

@@ -11,6 +11,26 @@
 // project.json switches the whole menu and each of its pages on or off ("menu"). Without the menu every option has its
 // standard value, no file is read, and the game's quest log is back; the keys F2 and F3 work all the same.
 
+// Enables the Hotkeys page and own-key listeners when -debug is turned on while hotkeys are off by default.
+function FF_Settings_OnDebug takes nothing returns nothing
+    local integer i = 1
+    if not FF_CFG_MENU_SETTINGS or FF_CFG_MENU_PAGES_HOTKEYS then
+        return
+    endif
+    call FF_SC_Listen()
+    call FF_SS_EnableKeys()
+    call FF_SH_NameClearKey()
+    loop
+        exitwhen i > FF_SO_count
+        if FF_SO_values[i] == FF_SO_ANY_KEY and FF_SO_shared[i] and FF_SO_mine[i] != FF_SO_standard[i] then
+            call FF_SH_Send(i, FF_SO_mine[i])
+        endif
+        set i = i + 1
+    endloop
+    call FF_HK_EnableOwnKeys()
+    call FF_SM_EnableHotkeys()
+endfunction
+
 // The frames are made once the game's own interface stands.
 function FF_Settings_Build takes nothing returns nothing
     call DestroyTimer(GetExpiredTimer())
@@ -18,6 +38,9 @@ function FF_Settings_Build takes nothing returns nothing
     call FF_TB_Init()
     if FF_CFG_MENU_USAGE then
         call FF_SU_Init()
+    endif
+    if FF_DBG_on then
+        call FF_Settings_OnDebug()
     endif
 endfunction
 

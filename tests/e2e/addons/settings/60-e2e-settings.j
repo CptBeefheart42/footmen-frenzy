@@ -84,19 +84,27 @@ endfunction
 
 // A click on a page's button in the list at the left.
 function FF_E2E_SeTapNav takes string label returns nothing
+    local integer shift = 0
     local integer y = 140
+    if not FF_CFG_MENU_PAGES_HOTKEYS then
+        set shift = 42
+    endif
     if label == "Hotkeys" then
-        set y = 182
+        if FF_CFG_MENU_PAGES_HOTKEYS then
+            set y = 182
+        else
+            set y = 418
+        endif
     elseif label == "End screen" then
-        set y = 224
+        set y = 224 - shift
     elseif label == "Library" then
-        set y = 292
+        set y = 292 - shift
     elseif label == "Commands" then
-        set y = 334
+        set y = 334 - shift
     elseif label == "What's new" then
-        set y = 376
+        set y = 376 - shift
     elseif label == "Credits" then
-        set y = 418
+        set y = 418 - shift
     endif
     call FF_E2E_SeTap(142, y)
 endfunction
