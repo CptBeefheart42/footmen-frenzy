@@ -37,9 +37,10 @@ The commands work once debug mode is on (`-debug`, in the first minutes of the g
 
 - The match log (`46-matchlog.j`) notes the gold value of every player each 30 seconds, every hero's items, and the
   events: base tiers, hero level 16, fallen bases, who left, key items (as in the result file), the first hero kill,
-  sprees of three hero kills and more, three minutes on the hill, the first and the tenth transmute. The last numbers are
-  taken when the winner is declared; what happens behind the end screen does not count. A list with too many events leaves out
-  low base tiers first, then hero levels, the hill, sprees and key items; fallen bases, leavers and the end are always on it.
+  sprees of three hero kills and more, three minutes on the hill (until another team takes it), the first and the tenth
+  transmute. The last numbers are taken when the winner is declared; what happens behind the end screen does not
+  count. A list with too many events leaves out low base tiers first, then hero levels, the hill, sprees and key
+  items; fallen bases, leavers and the end are always on it.
 - **Gold value** is what the website draws a match with: gold sent to allies less gold taken from them, gold spent on
   upgrades and bases, and the worth of the kills. The prices are written down in `46-matchlog.j`;
   `tests/test_endscreen_data.py` compares them with the object data.

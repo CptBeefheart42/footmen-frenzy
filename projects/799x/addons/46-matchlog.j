@@ -653,28 +653,27 @@ function FF_ML_OnUse takes nothing returns nothing
     endif
 endfunction
 
-// A team that holds the hill for three minutes without a break makes an event, which grows by the minute.
+// A team that holds the hill for three minutes makes an event, which grows by the minute until another team takes it.
+// The hill goes back to nobody after every 300 gold, long before that: this pauses the count.
 function FF_ML_PollHill takes nothing returns nothing
     local integer slot = 0
-    local integer team = 0
     if udg_KOTH_Player != null then
         set slot = FF_st_Slot(udg_KOTH_Player)
     endif
-    if slot > 0 then
-        set team = udg_teamnumber[slot]
+    if slot == 0 then
+        return
     endif
-    if team != FF_ML_hillTeam then
-        set FF_ML_hillTeam = team
+    if udg_teamnumber[slot] != FF_ML_hillTeam then
+        set FF_ML_hillTeam = udg_teamnumber[slot]
         set FF_ML_hillFor = 0
         set FF_ML_hillEvent = -1
-    elseif team > 0 then
-        set FF_ML_hillFor = FF_ML_hillFor + 1
-        if FF_ML_hillFor == FF_ML_HILL_HOLD then
-            set FF_ML_hillEvent = FF_ML_Event(FF_ML_KOTH, 0, team, 0, 0)
-        endif
-        if FF_ML_hillEvent >= 0 then
-            set FF_ML_eventN[FF_ML_hillEvent] = FF_ML_hillFor / 60
-        endif
+    endif
+    set FF_ML_hillFor = FF_ML_hillFor + 1
+    if FF_ML_hillFor == FF_ML_HILL_HOLD then
+        set FF_ML_hillEvent = FF_ML_Event(FF_ML_KOTH, 0, FF_ML_hillTeam, 0, 0)
+    endif
+    if FF_ML_hillEvent >= 0 then
+        set FF_ML_eventN[FF_ML_hillEvent] = FF_ML_hillFor / 60
     endif
 endfunction
 
