@@ -22735,6 +22735,7 @@ function InitTrig_GM_Command takes nothing returns nothing
     call TriggerRegisterPlayerChatEvent(gg_trg_GM_Command, Player(8), "-help", true)
     call TriggerRegisterPlayerChatEvent(gg_trg_GM_Command, Player(9), "-help", true)
     call TriggerRegisterPlayerChatEvent(gg_trg_GM_Command, Player(10), "-help", true)
+    call TriggerRegisterPlayerChatEvent(gg_trg_GM_Command, Player(11), "-help", true)
     call TriggerRegisterPlayerChatEvent(gg_trg_GM_Command, Player(0), "-guided", true)
     call TriggerRegisterPlayerChatEvent(gg_trg_GM_Command, Player(1), "-guided", true)
     call TriggerRegisterPlayerChatEvent(gg_trg_GM_Command, Player(2), "-guided", true)
