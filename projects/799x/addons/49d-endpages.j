@@ -650,9 +650,20 @@ function FF_EP_MakeTimeLine takes nothing returns nothing
     endloop
 endfunction
 
-// Whether an event is on the list below; when there are too many, the lowest base tiers go first.
+// Whether an event is on the list below. When there are too many, the lowest base tiers go first, then the hero levels,
+// the holds of the hill, the sprees and the key items. Fallen bases, leavers and the end always stay.
 function FF_EP_Listed takes integer i, integer above returns boolean
-    return not FF_EP_OnBand(i) or FF_EV_eventN[i] > above
+    local integer kind = FF_EV_eventKind[i]
+    if FF_EP_OnBand(i) then
+        return FF_EV_eventN[i] > above
+    elseif kind == FF_ML_KOTH then
+        return above <= FF_ML_HERO_MARK
+    elseif kind == FF_ML_SPREED then
+        return above <= FF_ML_HERO_MARK + 1
+    elseif kind == FF_ML_KEYITEM then
+        return above <= FF_ML_HERO_MARK + 2
+    endif
+    return true
 endfunction
 
 function FF_EP_CountListed takes integer above returns integer
@@ -678,7 +689,7 @@ function FF_EP_MakeList takes integer column returns nothing
     local real y
     local string rim
     loop
-        exitwhen above > FF_ML_HERO_MARK or FF_EP_CountListed(above) <= 4 * FF_EP_LIST_ROWS
+        exitwhen above > FF_ML_HERO_MARK + 2 or FF_EP_CountListed(above) <= 4 * FF_EP_LIST_ROWS
         set above = above + 1
     endloop
     set rows = IMinBJ(FF_EP_LIST_ROWS, IMaxBJ(6, (FF_EP_CountListed(above) + 3) / 4))
@@ -853,7 +864,7 @@ function FF_EP_Names takes nothing returns nothing
     call FF_EP_AwardWords(FF_ML_TRANSMUTES, "Golden", "touch", "transmutes landed")
     call FF_EP_AwardWords(FF_ML_HLOST, "Hard", "to kill", "heroes lost, the fewest")
     call FF_EP_AwardWords(FF_ML_SENT, "Team", "bank", "gold sent to allies")
-    call FF_EP_AwardWords(FF_ML_HILL, "King of", "the Hill", "gold from the hill")
+    call FF_EP_AwardWords(FF_ML_HILL, "King of", "the Hill", "gold for each player")
     call FF_EP_AwardWords(FF_ML_HKILLS, "Hero", "slayer", "heroes killed")
     set FF_EP_statName[FF_ML_KILLS] = "Units killed"
     set FF_EP_statName[FF_ML_LOST] = "Units lost"
@@ -974,9 +985,9 @@ function FF_EP_PartOf takes integer slot, integer key returns string
     return I2S((200 * FF_EV_Stat(slot, key) + all) / (2 * all)) + "% of the team"
 endfunction
 
-// Whether a player was there for at least half the match: only then few losses are a merit.
+// Whether a player was there until the match was nearly over: only then few losses are a merit.
 function FF_EP_Stayed takes integer slot returns boolean
-    return FF_EV_outAt[slot] == 0 or 2 * FF_EV_outAt[slot] > FF_EV_length
+    return FF_EV_outAt[slot] == 0 or 10 * FF_EV_outAt[slot] >= 9 * FF_EV_length
 endfunction
 
 // The medal a player gets for a number: 1 gold, 2 silver, 3 bronze, 0 none. The last of all never gets one.
@@ -1333,14 +1344,38 @@ endfunction
 //===========================================================================
 // Awards
 //===========================================================================
-// Who has the most of a number (0: nobody has any). Of equals the one with more hero kills.
-function FF_EP_MostOf takes integer key returns integer
+// How far a player is ahead of another in a number, above 0 when they are. Of equals it is the one with more hero kills,
+// then with fewer heroes lost.
+function FF_EP_Ahead takes integer slot, integer other, integer key returns integer
+    local integer ahead = FF_EV_Stat(slot, key) - FF_EV_Stat(other, key)
+    if FF_EV_FewIsGood(key) then
+        set ahead = -ahead
+    endif
+    if ahead == 0 then
+        set ahead = FF_EV_Stat(slot, FF_ML_HKILLS) - FF_EV_Stat(other, FF_ML_HKILLS)
+    endif
+    if ahead == 0 then
+        set ahead = FF_EV_Stat(other, FF_ML_HLOST) - FF_EV_Stat(slot, FF_ML_HLOST)
+    endif
+    return ahead
+endfunction
+
+// Whether a number of a player can win an award: some of it, or few losses of a hero who was there until the end.
+function FF_EP_Counts takes integer slot, integer key returns boolean
+    if FF_EV_FewIsGood(key) then
+        return FF_EV_here[slot] and FF_EV_heroId[slot] != 0 and FF_EP_Stayed(slot)
+    endif
+    return FF_EV_here[slot] and FF_EV_Stat(slot, key) > 0
+endfunction
+
+// Who is the best in a number, 0 for nobody.
+function FF_EP_BestAt takes integer key returns integer
     local integer slot = 1
     local integer best = 0
     loop
         exitwhen slot > 12
-        if FF_EV_here[slot] and FF_EV_Stat(slot, key) > 0 then
-            if best == 0 or FF_EV_Stat(slot, key) > FF_EV_Stat(best, key) or (FF_EV_Stat(slot, key) == FF_EV_Stat(best, key) and FF_EV_Stat(slot, FF_ML_HKILLS) > FF_EV_Stat(best, FF_ML_HKILLS)) then
+        if FF_EP_Counts(slot, key) then
+            if best == 0 or FF_EP_Ahead(slot, best, key) > 0 then
                 set best = slot
             endif
         endif
@@ -1349,23 +1384,8 @@ function FF_EP_MostOf takes integer key returns integer
     return best
 endfunction
 
-// Who lost the fewest heroes, of those who had a hero and played at least half the match.
-function FF_EP_Survivor takes nothing returns integer
-    local integer slot = 1
-    local integer best = 0
-    loop
-        exitwhen slot > 12
-        if FF_EV_here[slot] and FF_EV_heroId[slot] != 0 and FF_EP_Stayed(slot) then
-            if best == 0 or FF_EV_Stat(slot, FF_ML_HLOST) < FF_EV_Stat(best, FF_ML_HLOST) or (FF_EV_Stat(slot, FF_ML_HLOST) == FF_EV_Stat(best, FF_ML_HLOST) and FF_EV_Stat(slot, FF_ML_HKILLS) > FF_EV_Stat(best, FF_ML_HKILLS)) then
-                set best = slot
-            endif
-        endif
-        set slot = slot + 1
-    endloop
-    return best
-endfunction
-
-function FF_EP_Award takes integer key, integer slot returns nothing
+function FF_EP_Award takes integer key returns nothing
+    local integer slot = FF_EP_BestAt(key)
     if slot != 0 then
         set FF_EP_awardKey[FF_EP_awards] = key
         set FF_EP_awardSlot[FF_EP_awards] = slot
@@ -1398,12 +1418,12 @@ endfunction
 // Gives the awards; one that nobody earned is left out.
 function FF_EP_GiveAwards takes nothing returns nothing
     set FF_EP_awards = 0
-    call FF_EP_Award(FF_ML_DENIED, FF_EP_MostOf(FF_ML_DENIED))
-    call FF_EP_Award(FF_ML_TRANSMUTES, FF_EP_MostOf(FF_ML_TRANSMUTES))
-    call FF_EP_Award(FF_ML_HLOST, FF_EP_Survivor())
-    call FF_EP_Award(FF_ML_SENT, FF_EP_MostOf(FF_ML_SENT))
-    call FF_EP_Award(FF_ML_HILL, FF_EP_MostOf(FF_ML_HILL))
-    call FF_EP_Award(FF_ML_HKILLS, FF_EP_MostOf(FF_ML_HKILLS))
+    call FF_EP_Award(FF_ML_DENIED)
+    call FF_EP_Award(FF_ML_TRANSMUTES)
+    call FF_EP_Award(FF_ML_HLOST)
+    call FF_EP_Award(FF_ML_SENT)
+    call FF_EP_Award(FF_ML_HILL)
+    call FF_EP_Award(FF_ML_HKILLS)
     call FF_EP_PlaceCards()
 endfunction
 
@@ -1417,7 +1437,13 @@ function FF_EP_MakeCard takes integer i returns nothing
     local real w = FF_EP_CARD_W - FF_EP_CARD_HERO - 24.0
     local string panel = FF_FR_PANEL
     local string name = FF_EV_name[slot]
-    if FF_EP_IsMe(slot) then
+    local boolean mine = FF_EP_IsMe(slot)
+    // the hill pays everybody in the team the same
+    if key == FF_ML_HILL then
+        set name = "Team " + I2S((slot - 1) / 3 + 1)
+        set mine = (slot - 1) / 3 + 1 == FF_EP_MyTeam()
+    endif
+    if mine then
         set panel = FF_FR_MINE
         set name = name + " (you)"
         set FF_EP_mine = FF_EP_mine + 1

@@ -127,15 +127,11 @@ function FF_EV_TeamOutAt takes integer team returns integer
     return last
 endfunction
 
-// Lines the teams up: the winner (in 6v6 with the partner team), then whoever played longest.
+// Lines the teams up: the winner, then whoever played longest.
 function FF_EV_OrderTeams takes integer winner returns nothing
     local integer team = 1
     local integer i
-    local integer partner = 0
     set FF_EV_teams = 0
-    if udg_mode_6v6 then
-        set partner = 5 - winner
-    endif
     loop
         exitwhen team > 4
         set FF_EV_place[team] = 0
@@ -144,8 +140,7 @@ function FF_EV_OrderTeams takes integer winner returns nothing
             loop
                 exitwhen i == 0
                 exitwhen FF_EV_team[i - 1] == winner
-                exitwhen team != winner and FF_EV_team[i - 1] == partner
-                exitwhen team != winner and team != partner and FF_EV_TeamOutAt(FF_EV_team[i - 1]) >= FF_EV_TeamOutAt(team)
+                exitwhen team != winner and FF_EV_TeamOutAt(FF_EV_team[i - 1]) >= FF_EV_TeamOutAt(team)
                 set FF_EV_team[i] = FF_EV_team[i - 1]
                 set i = i - 1
             endloop
@@ -158,12 +153,6 @@ function FF_EV_OrderTeams takes integer winner returns nothing
     loop
         exitwhen i >= FF_EV_teams
         set FF_EV_place[FF_EV_team[i]] = i + 1
-        if partner != 0 then
-            set FF_EV_place[FF_EV_team[i]] = 2
-            if FF_EV_team[i] == winner or FF_EV_team[i] == partner then
-                set FF_EV_place[FF_EV_team[i]] = 1
-            endif
-        endif
         set i = i + 1
     endloop
 endfunction
@@ -275,12 +264,12 @@ endfunction
 
 // What the game was played as.
 function FF_EV_ModeName takes nothing returns string
-    if udg_mode_6v6 then
-        return "6v6"
-    elseif udg_mode_inhouse then
-        return "Inhouse mode"
+    if FFR4Pro or udg_mode_promode then
+        return "Pro game"
     elseif udg_mode_pub then
-        return "Public mode"
+        return "Public game"
+    elseif udg_mode_inhouse then
+        return "Private game"
     endif
     return "Match length"
 endfunction
@@ -366,9 +355,9 @@ function FF_EV_ReadEvents takes nothing returns nothing
 endfunction
 
 // Fills the view from the closed match log; `team` won the game.
-function FF_EV_FromLog takes integer team, string winner returns nothing
+function FF_EV_FromLog takes integer team returns nothing
     set FF_EV_length = FF_ML_length
-    set FF_EV_winner = winner
+    set FF_EV_winner = "Team " + I2S(team)
     set FF_EV_mode = FF_EV_ModeName()
     call FF_EV_ReadPlayers()
     call FF_EV_CountPlayers()
@@ -454,28 +443,28 @@ endfunction
 function FF_EV_SamplePlayers takes nothing returns nothing
     call FF_EV_Sample1(0, "Hopscotch", 1, 0, 22)
     call FF_EV_Sample2(0, 497, 361, 8, 5, 3, 18)
-    call FF_EV_Sample3(0, 7400, 14600, 9100, 0, 3100, 9800)
+    call FF_EV_Sample3(0, 7400, 14600, 9100, 0, 2650, 9800)
     call FF_EV_Sample1(1, "Pinkerton", 7, 0, 27)
     call FF_EV_Sample2(1, 703, 398, 23, 7, 5, 26)
-    call FF_EV_Sample3(1, -11700, 16900, 27500, 0, 2600, 1200)
+    call FF_EV_Sample3(1, -11700, 16900, 27500, 0, 2650, 1200)
     call FF_EV_Sample1(2, "Ashtray", 4, 0, 23)
     call FF_EV_Sample2(2, 455, 340, 15, 6, 2, 33)
-    call FF_EV_Sample3(2, 4300, 12300, 13800, 0, 2250, 7600)
+    call FF_EV_Sample3(2, 4300, 12300, 13800, 0, 2650, 7600)
     call FF_EV_Sample1(3, "Saltlick", 24, 2478, 21)
     call FF_EV_Sample2(3, 412, 455, 9, 11, 2, 14)
-    call FF_EV_Sample3(3, -2200, 11200, 8900, 0, 1150, 0)
+    call FF_EV_Sample3(3, -2200, 11200, 8900, 0, 1400, 0)
     call FF_EV_Sample1(4, "Moonpie", 7, 2360, 24)
     call FF_EV_Sample2(4, 538, 470, 14, 8, 3, 22)
     call FF_EV_Sample3(4, -5400, 13400, 21600, 0, 1400, 0)
     call FF_EV_Sample1(5, "Tealdeer", 15, 2478, 19)
     call FF_EV_Sample2(5, 366, 402, 11, 13, 1, 41)
-    call FF_EV_Sample3(5, 7600, 5250, 14300, 0, 1700, 7600)
+    call FF_EV_Sample3(5, 7600, 5250, 14300, 0, 1400, 7600)
     call FF_EV_Sample1(6, "Grimjaw", 19, 1985, 16)
     call FF_EV_Sample2(6, 288, 391, 7, 12, 0, 9)
-    call FF_EV_Sample3(6, -500, 6100, 7200, 0, 600, 0)
+    call FF_EV_Sample3(6, -500, 6100, 7200, 0, 450, 0)
     call FF_EV_Sample1(7, "Butterknife", 14, 1760, 17)
     call FF_EV_Sample2(7, 301, 377, 5, 9, 1, 12)
-    call FF_EV_Sample3(7, 4300, 5900, 4400, 19, 350, 4300)
+    call FF_EV_Sample3(7, 4300, 5900, 4400, 19, 450, 4300)
     call FF_EV_Sample1(8, "Old Gregor", 24, 1902, 18)
     call FF_EV_Sample2(8, 344, 398, 10, 14, 1, 7)
     call FF_EV_Sample3(8, -3800, 10800, 9700, 0, 450, 0)
@@ -484,10 +473,10 @@ function FF_EV_SamplePlayers takes nothing returns nothing
     call FF_EV_Sample3(9, 700, 2400, 3100, 0, 200, 700)
     call FF_EV_Sample1(10, "Mossbeard", 15, 1390, 14)
     call FF_EV_Sample2(10, 231, 305, 6, 9, 0, 11)
-    call FF_EV_Sample3(10, -1400, 5200, 4900, 0, 250, 0)
+    call FF_EV_Sample3(10, -1400, 5200, 4900, 0, 200, 0)
     call FF_EV_Sample1(11, "Brownie", 18, 1312, 11)
     call FF_EV_Sample2(11, 149, 276, 2, 9, 0, 3)
-    call FF_EV_Sample3(11, 700, 2200, 1800, 0, 100, 700)
+    call FF_EV_Sample3(11, 700, 2200, 1800, 0, 200, 700)
 endfunction
 
 // The gold values grow with the match, each player's in an own way and not evenly.

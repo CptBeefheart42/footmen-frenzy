@@ -38,6 +38,16 @@ T.check("the numbers are those of the game", function()
     T.eq(FF_EV_Stat(1, FF_ML_TECH), 4000, "gold slot 1 put into the base")
     T.ok(FF_EV_outAt[7] > 0 and FF_EV_outAt[7] < FF_EV_outAt[4], "slot 7 was out before slot 4")
 end)
+T.check("they are those of the result file, too", function()
+    local same = { ukills = FF_ML_KILLS, hkills = FF_ML_HKILLS, koth_gold = FF_ML_HILL, deny_own = FF_ML_DENIED, tm_hits = FF_ML_TRANSMUTES,
+                   razed = FF_ML_RAZED, hero_lvl = FF_ML_LEVEL }
+    for _, slot in ipairs({ 1, 2, 4, 7 }) do
+        for column, key in pairs(same) do T.eq(FF_EV_Stat(slot, key), tonumber(T.stats(slot)[column] or 0), column .. " of slot " .. slot) end
+    end
+end)
+T.check("what happened in the last seconds is in the picture", function()
+    T.eq(FF_ML_sampleAt[FF_ML_samples - 1], FF_ML_length, "the last sample is the end")
+end)
 T.check("the shares of everybody who still plays add up to one at every point", function()
     for point = 0, FF_EV_points - 1 do
         local sum = 0

@@ -597,7 +597,6 @@ endfunction
 function FF_ES_OnGameEnd takes nothing returns nothing
     local integer team = 1
     local integer winner = 0
-    local string name
     if FF_ES_on then
         if FF_ES_goesOn then
             set FF_ES_won = true
@@ -610,7 +609,7 @@ function FF_ES_OnGameEnd takes nothing returns nothing
     set FF_WN_count = 0
     loop
         exitwhen team > 4
-        if not END_TeamAllInactive(team) or (udg_mode_6v6 and not END_TeamAllInactive(5 - team)) then
+        if not END_TeamAllInactive(team) then
             call FF_WN_AddTeam(team)
             set winner = team
         endif
@@ -618,18 +617,11 @@ function FF_ES_OnGameEnd takes nothing returns nothing
     endloop
     // everybody is out: the map lets team 1 win
     set winner = IMaxBJ(1, winner)
-    set name = "Team " + I2S(winner)
-    if udg_mode_6v6 then
-        set name = "East Team"
-        if winner == 4 or winner == 1 then
-            set name = "West Team"
-        endif
-    endif
     if FF_ES_striker != null then
         call FF_ML_NoteRaze(FF_st_Slot(FF_ES_striker))
     endif
     call FF_ML_Freeze(winner)
-    call FF_EV_FromLog(winner, name)
+    call FF_EV_FromLog(winner)
     if FF_ES_AnyoneWants() then
         call FF_ES_Start(false)
     endif
@@ -651,7 +643,7 @@ function FF_ES_Try takes integer team returns nothing
     call FF_ES_Start(true)
 endfunction
 
-// Called from FF_MapInit (50-debug.j).
+// Called by name from FF_MapInit (90-start.j).
 function FF_ES_Init takes nothing returns nothing
     local trigger keys = CreateTrigger()
     local integer i = 0

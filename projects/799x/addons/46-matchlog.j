@@ -22,7 +22,6 @@ globals
     constant integer FF_ML_SPREE = 3
     constant integer FF_ML_HILL_HOLD = 180
     constant integer FF_ML_HERO_MARK = 16
-    constant integer FF_ML_NAME_ROOM = 14
     // the prices: parent keys of FF_ML_prices
     constant integer FF_ML_UPGRADES = 1
     constant integer FF_ML_STEPS = 2
@@ -112,7 +111,7 @@ function FF_ML_Now takes nothing returns integer
     return R2I(TimerGetElapsed(FF_gameTimer))
 endfunction
 
-// A player's name without the number of their account, cut to the length every page has room for.
+// A player's name without the number of their account; Battle.net names have at most 12 letters.
 function FF_ML_Name takes integer slot returns string
     return SubString(udg_orig_player_name[slot], 0, FF_Text_End(udg_orig_player_name[slot], "#", 0))
 endfunction
@@ -491,9 +490,9 @@ endfunction
 //===========================================================================
 // Events
 //===========================================================================
-// Notes an event of a player, or of a whole team (`slot` 0). Returns its number.
+// Notes an event of a player, or of a whole team (`slot` 0). Returns its number. A full log still takes the end.
 function FF_ML_Event takes integer kind, integer slot, integer team, integer id, integer n returns integer
-    if FF_ML_events >= FF_ML_EVENTS then
+    if FF_ML_events >= FF_ML_EVENTS and kind != FF_ML_END then
         return FF_ML_EVENTS
     endif
     set FF_ML_eventAt[FF_ML_events] = FF_ML_Now()
@@ -745,13 +744,14 @@ function FF_ML_CountAll takes nothing returns nothing
     set FF_ML_length = IMaxBJ(1, FF_ML_Now())
 endfunction
 
-// The game is won by `team`: the last poll, the final numbers and the last event. The log is closed afterwards.
+// The game is won by `team`: the last poll and sample, the final numbers and the last event. The log is closed afterwards.
 function FF_ML_Freeze takes integer team returns nothing
     local integer striker = 0
     if FF_ML_frozen then
         return
     endif
     call FF_ML_PollPlayers()
+    call FF_ML_Sample()
     call FF_ML_CountAll()
     if FF_ML_Now() - FF_ML_lastRazeAt <= 3 then
         set striker = FF_ML_lastRazer
@@ -760,7 +760,7 @@ function FF_ML_Freeze takes integer team returns nothing
     set FF_ML_frozen = true
 endfunction
 
-// Called from FF_MapInit (50-debug.j).
+// Called from FF_ES_Init (49e-endshow.j).
 function FF_ML_Init takes nothing returns nothing
     local trigger deaths = CreateTrigger()
     local trigger upgrades = CreateTrigger()
