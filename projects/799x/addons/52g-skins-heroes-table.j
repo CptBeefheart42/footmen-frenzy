@@ -135,7 +135,7 @@ function FF_HT_BuildBar takes nothing returns nothing
     local trigger wheel = CreateTrigger()
     local integer tile = 0
     set FF_HT_bar = BlzCreateFrame("FFScrollBar", FF_HT_page, 0, 0)
-    call FF_UI_Put(FF_HT_bar, FF_HT_page, 774, 54, 20, FF_HT_STEP * FF_HT_ROWS - 4)
+    call FF_FR_Into(FF_HT_bar, FF_HT_page, 774, 54, 20, FF_HT_STEP * FF_HT_ROWS - 4)
     call BlzFrameSetMinMaxValue(FF_HT_bar, 0.0, I2R(FF_HT_Most()))
     call BlzFrameSetStepSize(FF_HT_bar, 1.0)
     call BlzFrameSetValue(FF_HT_bar, I2R(FF_HT_Most()))
@@ -155,7 +155,7 @@ endfunction
 function FF_HT_Build takes framehandle page, trigger clicks returns nothing
     local integer tile = 0
     set FF_HT_page = BlzCreateFrameByType("FRAME", "FFHeroes", page, "", 0)
-    call FF_UI_Put(FF_HT_page, page, 0, 0, FF_UI_PAGE_WIDTH, FF_UI_PAGE_HEIGHT)
+    call FF_FR_Into(FF_HT_page, page, 0, 0, FF_UI_PAGE_WIDTH, FF_UI_PAGE_HEIGHT)
     loop
         exitwhen tile == FF_HT_COLUMNS * FF_HT_ROWS
         call FF_HT_BuildTile(tile, clicks)

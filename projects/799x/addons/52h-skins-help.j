@@ -20,7 +20,7 @@ endfunction
 function FF_SI_Card takes framehandle page, string picture, string title, string text returns framehandle
     local framehandle f = BlzCreateFrame("FFListPanel", page, 0, 0)
     local framehandle part
-    call FF_UI_Put(f, page, 268 * ModuloInteger(FF_SI_cards, 3), 222 * (FF_SI_cards / 3), 258, 212)
+    call FF_FR_Into(f, page, 268 * ModuloInteger(FF_SI_cards, 3), 222 * (FF_SI_cards / 3), 258, 212)
     set FF_SI_cards = FF_SI_cards + 1
     set FF_SI_picture = FF_SC_Picture("FFPicture", f, 18, 18, 60)
     call BlzFrameSetTexture(FF_SI_picture, picture, 0, true)

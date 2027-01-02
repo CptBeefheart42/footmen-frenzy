@@ -1,5 +1,5 @@
 // FF addon, main (9v3) map only (FF_JASS_MAP_ADDONS): small helpers for the map's own addons: finding parts of a text,
-// hearing messages between the players' games, and telling people from computers and bots.
+// hearing messages between the players' games, telling people from computers and bots, and giving the keyboard back.
 
 // Where `part` starts in `text`, looking from `start` on (0 is the first letter); -1 when it is not there.
 function FF_Text_Find takes string text, string part, integer start returns integer
@@ -59,4 +59,12 @@ endfunction
 // The same without the bots.
 function FF_IsPerson takes player p returns boolean
     return FF_IsConnected(p) and not FF_IsBotName(GetPlayerName(p))
+endfunction
+
+// A clicked button keeps the keyboard, and the game's hotkeys stop; switching it off and on gives the keyboard back.
+function FF_ReleaseKeys takes framehandle f returns nothing
+    if BlzFrameGetEnable(f) then
+        call BlzFrameSetEnable(f, false)
+        call BlzFrameSetEnable(f, true)
+    endif
 endfunction

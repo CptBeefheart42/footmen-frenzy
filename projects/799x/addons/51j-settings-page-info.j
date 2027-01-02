@@ -28,7 +28,7 @@ function FF_IP_Box takes integer page, integer y returns integer
     set FF_IP_box[FF_IP_boxes] = BlzCreateFrame("FFTextBox", FF_UI_pageFrame[page], 0, FF_IP_boxes)
     set FF_IP_bar[FF_IP_boxes] = BlzGetFrameByName("FFTextBoxBar", FF_IP_boxes)
     set FF_IP_page[FF_IP_boxes] = page
-    call FF_UI_Put(FF_IP_box[FF_IP_boxes], FF_UI_pageFrame[page], 0, y, FF_UI_PAGE_WIDTH, FF_UI_PAGE_HEIGHT - y)
+    call FF_FR_Into(FF_IP_box[FF_IP_boxes], FF_UI_pageFrame[page], 0, y, FF_UI_PAGE_WIDTH, FF_UI_PAGE_HEIGHT - y)
     return FF_IP_boxes
 endfunction
 
@@ -55,7 +55,7 @@ endfunction
 function FF_IP_OnNews takes nothing returns nothing
     local framehandle f = BlzGetTriggerFrame()
     if GetLocalPlayer() == GetTriggerPlayer() then
-        call FF_UI_Release(f)
+        call FF_ReleaseKeys(f)
         if f == FF_IP_newsButton[1] then
             call FF_IP_ShowNews(1)
         else

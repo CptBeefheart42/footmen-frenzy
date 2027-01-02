@@ -226,8 +226,7 @@ function FF_LG_Click takes nothing returns nothing
     local integer team
     local integer gold
     if GetLocalPlayer() == p then
-        call BlzFrameSetEnable(clicked, false)
-        call BlzFrameSetEnable(clicked, true)
+        call FF_ReleaseKeys(clicked)
     endif
     if pn >= 1 and pn <= 12 then
         set team = udg_teamnumber[pn]

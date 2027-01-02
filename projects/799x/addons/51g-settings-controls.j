@@ -148,7 +148,7 @@ function FF_SC_Clicked takes framehandle f returns nothing
     local integer option = FF_SC_OptionOf(f)
     local integer listed = FF_SC_listed
     local integer i = 0
-    call FF_UI_Release(f)
+    call FF_ReleaseKeys(f)
     call FF_SC_OpenList(0)
     if option == 0 then
         loop
@@ -178,7 +178,7 @@ endfunction
 // A picture that lets the mouse through, from a template.
 function FF_SC_Picture takes string template, framehandle parent, integer x, integer y, integer size returns framehandle
     local framehandle f = BlzCreateFrame(template, parent, 0, 0)
-    call FF_UI_Put(f, parent, x, y, size, size)
+    call FF_FR_Into(f, parent, x, y, size, size)
     call BlzFrameSetEnable(f, false)
     return f
 endfunction

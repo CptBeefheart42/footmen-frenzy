@@ -70,12 +70,6 @@ globals
     unit array FF_ES_star
 endglobals
 
-// 0 before the start, 1 after `length` seconds, and quick at first, slow at the end in between.
-function FF_ES_Ease takes real clock, real length returns real
-    local real t = RMaxBJ(0.0, RMinBJ(1.0, clock / length))
-    return 1.0 - (1.0 - t) * (1.0 - t) * (1.0 - t)
-endfunction
-
 function FF_ES_Black takes boolean black, real seconds returns nothing
     if black then
         call CinematicFadeBJ(bj_CINEFADETYPE_FADEOUT, seconds, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 0.0, 0.0, 0.0, 0.0)
@@ -138,7 +132,7 @@ function FF_ES_RunHomes takes nothing returns nothing
         set before = FF_ES_rising[slot]
         if FF_ES_home[slot] != null and before >= 0.0 and before < 4.0 then
             set FF_ES_rising[slot] = before + FF_ES_STEP
-            call BlzSetSpecialEffectZ(FF_ES_home[slot], (FF_ES_Ease(before - 0.3, 1.6) - 1.0) * FF_ES_DEPTH)
+            call BlzSetSpecialEffectZ(FF_ES_home[slot], (FF_FR_Ease(before - 0.3, 1.6) - 1.0) * FF_ES_DEPTH)
             if before < 1.8 and FF_ES_rising[slot] >= 1.8 and FF_ES_homeHero[slot] != null then
                 call SetUnitAnimation(FF_ES_homeHero[slot], "stand victory")
                 call QueueUnitAnimation(FF_ES_homeHero[slot], "stand")
@@ -204,7 +198,7 @@ endfunction
 function FF_ES_LookHome takes integer slot, real clock returns nothing
     local real a = FF_ES_HomeAngle(slot)
     local real look = a - 12.0 * bj_DEGTORAD
-    local real away = FF_ES_AWAY + 120.0 * (1.0 - FF_ES_Ease(clock, 3.0))
+    local real away = FF_ES_AWAY + 120.0 * (1.0 - FF_FR_Ease(clock, 3.0))
     local real x = FF_ES_homeX[slot] - FF_ES_BEFORE * Cos(a) - away * Cos(a) + away * Cos(look)
     local real y = FF_ES_homeY[slot] - FF_ES_BEFORE * Sin(a) - away * Sin(a) + away * Sin(look)
     call FF_ES_Look(x, y, 70.0, away, 352.0, look * bj_RADTODEG, 45.0, 9000.0)
@@ -555,10 +549,8 @@ function FF_ES_OnClick takes nothing returns nothing
     local player p = GetTriggerPlayer()
     local integer who = GetPlayerId(p)
     local integer page = FF_ES_PageOf(clicked, FF_ES_page[who])
-    // the click must not leave the keyboard with the button
     if GetLocalPlayer() == p then
-        call BlzFrameSetEnable(clicked, false)
-        call BlzFrameSetEnable(clicked, true)
+        call FF_ReleaseKeys(clicked)
     endif
     if FF_ES_Listens(who) then
         if page != 0 then

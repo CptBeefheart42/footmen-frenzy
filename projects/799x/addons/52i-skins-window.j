@@ -71,7 +71,7 @@ endfunction
 
 // A click on this player's screen.
 function FF_SW_Clicked takes framehandle f returns nothing
-    call FF_UI_Release(f)
+    call FF_ReleaseKeys(f)
     if f == FF_SW_back then
         set FF_SW_hero = 0
     elseif f == FF_SW_reset then
@@ -102,7 +102,7 @@ endfunction
 
 function FF_SW_BuildHead takes framehandle page returns nothing
     local framehandle f = BlzCreateFrameByType("FRAME", "FFHeroHead", page, "", 0)
-    call FF_UI_Put(f, page, 0, 0, FF_UI_PAGE_WIDTH, 50)
+    call FF_FR_Into(f, page, 0, 0, FF_UI_PAGE_WIDTH, 50)
     set FF_SW_head = f
     set FF_SW_back = FF_UI_Button("FFButton", f, "Back", 0, 3, 100, 42, FF_SW_clicks)
     set FF_SW_portrait = FF_SC_Picture("FFPicture", f, 114, 0, 48)

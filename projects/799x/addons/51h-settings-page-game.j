@@ -31,7 +31,7 @@ function FF_GP_Camera takes framehandle page returns nothing
     call FF_UI_Text("FFHead", page, "Camera", 0, 0, 400, 34)
     call FF_UI_Text("FFText", page, "Zoom", 0, 34, 440, 42)
     set FF_GP_zoom = BlzCreateFrame("FFSlider", page, 0, 0)
-    call FF_UI_Put(FF_GP_zoom, page, 464, 45, 260, 21)
+    call FF_FR_Into(FF_GP_zoom, page, 464, 45, 260, 21)
     call BlzFrameSetMinMaxValue(FF_GP_zoom, zoom__gMinDistance, zoom__gMaxDistance)
     call BlzFrameSetStepSize(FF_GP_zoom, 1.0)
     call BlzTriggerRegisterFrameEvent(slide, FF_GP_zoom, FRAMEEVENT_SLIDER_VALUE_CHANGED)

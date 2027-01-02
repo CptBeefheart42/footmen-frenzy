@@ -206,7 +206,7 @@ function FF_SR_BuildEdge takes string colour returns framehandle
     call BlzFrameSetTexture(f, "ReplaceableTextures\\TeamColor\\TeamColor" + colour + ".blp", 0, true)
     call BlzFrameSetSize(f, 122 * FF_UI_PX, 78 * FF_UI_PX)
     call BlzFrameSetTexture(inside, "Textures\\black32.blp", 0, true)
-    call FF_UI_Put(inside, f, 2, 2, 118, 74)
+    call FF_FR_Into(inside, f, 2, 2, 118, 74)
     set inside = null
     return f
 endfunction
@@ -225,7 +225,7 @@ function FF_SR_Build takes framehandle window, trigger clicks returns nothing
     local integer tile
     local integer y
     set FF_SR_box = BlzCreateFrameByType("FRAME", "FFRows", window, "", 0)
-    call FF_UI_Put(FF_SR_box, window, FF_UI_PAGE_LEFT, FF_UI_PAGE_TOP + FF_SR_TOP, FF_UI_PAGE_WIDTH, FF_UI_PAGE_HEIGHT - FF_SR_TOP)
+    call FF_FR_Into(FF_SR_box, window, FF_UI_PAGE_LEFT, FF_UI_PAGE_TOP + FF_SR_TOP, FF_UI_PAGE_WIDTH, FF_UI_PAGE_HEIGHT - FF_SR_TOP)
     loop
         exitwhen row > FF_SK_kinds
         set FF_SR_used[row] = FF_SR_BuildEdge("04")

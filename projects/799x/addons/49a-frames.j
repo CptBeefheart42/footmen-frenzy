@@ -33,6 +33,12 @@ globals
     trigger FF_FR_wheels = null
 endglobals
 
+// 0 before the start, 1 after `length` seconds, and quick at first, slow at the end in between.
+function FF_FR_Ease takes real clock, real length returns real
+    local real t = RMaxBJ(0.0, RMinBJ(1.0, clock / length))
+    return 1.0 - (1.0 - t) * (1.0 - t) * (1.0 - t)
+endfunction
+
 // Places a frame's upper left corner and its size.
 function FF_FR_Put takes framehandle f, real x, real y, real w, real h returns nothing
     call BlzFrameClearAllPoints(f)

@@ -103,13 +103,7 @@ endglobals
 
 // 0 before `start`, 1 after `start` + `length`, and quick at first, slow at the end in between.
 function FF_WN_Ease takes real start, real length returns real
-    local real t = (FF_WN_clock - start) / length
-    if t <= 0.0 then
-        return 0.0
-    elseif t >= 1.0 then
-        return 1.0
-    endif
-    return 1.0 - (1.0 - t) * (1.0 - t) * (1.0 - t)
+    return FF_FR_Ease(FF_WN_clock - start, length)
 endfunction
 
 // Whether the clock reaches `at` with this step.

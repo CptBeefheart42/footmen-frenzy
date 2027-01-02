@@ -39,17 +39,10 @@ globals
     integer array FF_UI_page
 endglobals
 
-// Puts a frame at x, y inside `parent`, w wide and h high.
-function FF_UI_Put takes framehandle f, framehandle parent, integer x, integer y, integer w, integer h returns nothing
-    call BlzFrameClearAllPoints(f)
-    call BlzFrameSetPoint(f, FRAMEPOINT_TOPLEFT, parent, FRAMEPOINT_TOPLEFT, x * FF_UI_PX, -y * FF_UI_PX)
-    call BlzFrameSetSize(f, w * FF_UI_PX, h * FF_UI_PX)
-endfunction
-
 // A text from a template of FFSettings.fdf (FFTitle, FFHead, FFText); the mouse goes through it.
 function FF_UI_Text takes string template, framehandle parent, string text, integer x, integer y, integer w, integer h returns framehandle
     local framehandle f = BlzCreateFrame(template, parent, 0, 0)
-    call FF_UI_Put(f, parent, x, y, w, h)
+    call FF_FR_Into(f, parent, x, y, w, h)
     call BlzFrameSetText(f, text)
     call BlzFrameSetEnable(f, false)
     return f
@@ -58,18 +51,10 @@ endfunction
 // A button that reports its clicks to trigger `clicks`.
 function FF_UI_Button takes string template, framehandle parent, string text, integer x, integer y, integer w, integer h, trigger clicks returns framehandle
     local framehandle f = BlzCreateFrame(template, parent, 0, 0)
-    call FF_UI_Put(f, parent, x, y, w, h)
+    call FF_FR_Into(f, parent, x, y, w, h)
     call BlzFrameSetText(f, text)
     call BlzTriggerRegisterFrameEvent(clicks, f, FRAMEEVENT_CONTROL_CLICK)
     return f
-endfunction
-
-// A clicked button keeps the keyboard, and the game's hotkeys stop; switching it off and on gives the keyboard back.
-function FF_UI_Release takes framehandle f returns nothing
-    if BlzFrameGetEnable(f) then
-        call BlzFrameSetEnable(f, false)
-        call BlzFrameSetEnable(f, true)
-    endif
 endfunction
 
 // Shows page `page` of its window on this player's screen.
@@ -121,7 +106,7 @@ function FF_UI_OnClick takes nothing returns nothing
     local framehandle f = BlzGetTriggerFrame()
     local integer i = 1
     if GetLocalPlayer() == GetTriggerPlayer() then
-        call FF_UI_Release(f)
+        call FF_ReleaseKeys(f)
         loop
             exitwhen i > FF_UI_windows
             if f == FF_UI_close[i] then
@@ -182,7 +167,7 @@ function FF_UI_Page takes integer window, string name, string label, boolean rea
     call BlzFrameSetEnable(FF_UI_pageButton[page], ready)
     set FF_UI_navY[window] = FF_UI_navY[window] + 42
     set f = BlzCreateFrameByType("FRAME", "FFPage", FF_UI_window[window], "", 0)
-    call FF_UI_Put(f, FF_UI_window[window], FF_UI_PAGE_LEFT, FF_UI_PAGE_TOP, FF_UI_PAGE_WIDTH, FF_UI_PAGE_HEIGHT)
+    call FF_FR_Into(f, FF_UI_window[window], FF_UI_PAGE_LEFT, FF_UI_PAGE_TOP, FF_UI_PAGE_WIDTH, FF_UI_PAGE_HEIGHT)
     call BlzFrameSetVisible(f, false)
     set FF_UI_pageFrame[page] = f
     if ready and FF_UI_page[window] == 0 then

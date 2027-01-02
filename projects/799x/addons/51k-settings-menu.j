@@ -30,7 +30,7 @@ endfunction
 
 function FF_SM_OnReset takes nothing returns nothing
     if GetLocalPlayer() == GetTriggerPlayer() then
-        call FF_UI_Release(FF_SM_reset)
+        call FF_ReleaseKeys(FF_SM_reset)
         set FF_SU_did[FF_SU_RESET] = true
         call FF_SM_ResetPage(FF_UI_page[FF_SM_window])
         call FF_UI_Turn(FF_UI_page[FF_SM_window])
