@@ -140,6 +140,16 @@ class PagesTest(unittest.TestCase):
         self.assertEqual({label for label, name in pages if name.lower() in ready}, set(open_pages('hotkeys' in ready)), 'pages in the e2e check')
         self.assertEqual({label for label, _ in pages}, {*open_pages(True), *GREY_PAGES})
 
+    def test_the_real_client_clicks_where_the_pages_stand(self):
+        """The client test clicks at fixed heights; a page more or another order moves the buttons."""
+        clicks = (ROOT / 'tests' / 'e2e' / 'addons' / 'settings' / '60-e2e-settings.j').read_text(encoding='utf-8')
+        clicked = dict(re.findall(r'label == "([^"]+)" then\s+set y = (\d+)', clicks))
+        top = int(re.search(r'FF_UI_navY\[window\] = (\d+)', SOURCES['51f']).group(1))
+        for head, label in re.findall(r'FF_UI_(?:NavHead\(FF_SM_window, "([^"]+)|Page\(FF_SM_window, "\w+", "([^"]+))', SOURCES['51k']):
+            if label:
+                self.assertEqual(int(clicked.get(label, 140)), top + 20, label)
+            top += 26 if head else 42
+
     def test_the_counting_names_a_page_after_its_label(self):
         pages = re.findall(r'FF_UI_Page\(FF_SM_window, "(\w+)", "([^"]+)"', SOURCES['51k'])
         self.assertEqual([f'page.{name}' for name, _ in pages], [page_key(label) for _, label in pages])

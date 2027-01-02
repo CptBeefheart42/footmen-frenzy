@@ -112,9 +112,9 @@ function FF_ESX_Start takes nothing returns nothing
     call FF_E2E_WaitChat("-endscreen 3", function FF_ESX_Shown)
 endfunction
 
-// The host's game-type dialog: "Pub Game Default", the first of the main map's four buttons.
+// The host's game-type dialog: "Public".
 function FF_E2E_HostClick takes nothing returns string
-    return "0.5 0.478"
+    return FF_E2E_DefaultHostClick()
 endfunction
 
 function FF_E2E_Scenario takes nothing returns nothing

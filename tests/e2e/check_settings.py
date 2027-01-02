@@ -42,7 +42,7 @@ def saved(folder, name, when="player"):
 
 def open_pages(own_keys):
     """The pages a click opens; "Hotkeys" only while the map lets players choose keys."""
-    return ("Game", *(("Hotkeys",) if own_keys else ()), "End screen", *INFO_PAGES)
+    return ("Game", "End screen", *(("Hotkeys",) if own_keys else ()), *INFO_PAGES)
 
 
 def page_key(label):
@@ -109,15 +109,16 @@ def check_window(run, stages):
            stages.pages("window"), ["Game", "-"] * 3 + ["General", "-"] + ["Game", "-"])
     run.eq("no option changes by itself", stages.changes("window") + stages.changes("pages"), [])
     run.eq("every page comes up on a click", stages.pages("pages"),
-           ["Game", *(["Hotkeys"] if stages.own_keys else []), "Commands", "Credits", "What's new", "Game", "-"])
+           ["Game", "End screen", *(["Hotkeys"] if stages.own_keys else []), "Commands", "Credits", "What's new", "Game", "-"])
 
 
 def check_options(run, stages):
-    """Every option of the page "Game" changes by mouse, and nothing else does."""
-    game = [name for name in CHOSEN if not is_key(name) and not name.startswith("skin.")]
-    run.eq("page Game: each click changes its one option", stages.changes("options"),
-           [(name, CHOSEN[name]) for name in ("camera.observer", "pool.menu", "pool.keep", "vote.pool", "vote.heroes")])
-    run.eq("page Game: all its options were tried", sorted(game), sorted(name for name, _ in stages.changes("options")))
+    """Every option of the pages "Game" and "End screen" changes by mouse, and nothing else does."""
+    clicked = ("camera.observer", "pool.menu", "pool.keep", "vote.pool", "vote.heroes", "endscreen.show")
+    run.eq("pages Game and End screen: each click changes its one option", stages.changes("options"),
+           [(name, CHOSEN[name]) for name in clicked])
+    run.eq("pages Game and End screen: all their options were tried", sorted(clicked),
+           sorted(name for name in CHOSEN if not is_key(name) and not name.startswith("skin.")))
 
 
 def check_keys(run, stages):

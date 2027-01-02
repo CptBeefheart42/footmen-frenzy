@@ -89,27 +89,19 @@ endfunction
 
 // A click on a page's button in the list at the left.
 function FF_E2E_SeTapNav takes string label returns nothing
-    local integer shift = 0
     local integer y = 140
-    if not FF_CFG_MENU_PAGES_HOTKEYS then
-        set shift = 42
-    endif
-    if label == "Hotkeys" then
-        if FF_CFG_MENU_PAGES_HOTKEYS then
-            set y = 182
-        else
-            set y = 418
-        endif
-    elseif label == "End screen" then
-        set y = 224 - shift
+    if label == "End screen" then
+        set y = 182
+    elseif label == "Hotkeys" then
+        set y = 224
     elseif label == "Library" then
-        set y = 292 - shift
+        set y = 292
     elseif label == "Commands" then
-        set y = 334 - shift
+        set y = 334
     elseif label == "What's new" then
-        set y = 376 - shift
+        set y = 376
     elseif label == "Credits" then
-        set y = 418 - shift
+        set y = 418
     elseif label == "General" then
         set y = 114
     elseif label == "Custom heroes" then
@@ -120,7 +112,7 @@ function FF_E2E_SeTapNav takes string label returns nothing
     call FF_E2E_SeTap(142, y)
 endfunction
 
-// Opens the drop-down at y of the page "Game" and takes its entry `entry` (0 first).
+// Opens the drop-down at y of the open page and takes its entry `entry` (0 first).
 function FF_E2E_SePick takes integer y, integer entry returns nothing
     call FF_E2E_SeTapPage(629, y + 19)
     call FF_E2E_SeTapPage(629, y + 61 + 34 * entry)
@@ -363,6 +355,8 @@ endfunction
 // "Reset this page" on each page with options.
 function FF_E2E_SeAgainReset takes nothing returns nothing
     call FF_E2E_SeTapSettings()
+    call FF_E2E_SeTap(152, 606)
+    call FF_E2E_SeTapNav("End screen")
     call FF_E2E_SeTap(152, 606)
     if FF_CFG_MENU_PAGES_HOTKEYS then
         call FF_E2E_SeTapNav("Hotkeys")
@@ -665,7 +659,7 @@ function FF_E2E_SeNewSkins takes nothing returns nothing
 endfunction
 
 // Changes every option of the page "Game": the zoom, then "camera.observer", "pool.menu", "pool.keep", "vote.pool" and
-// "vote.heroes".
+// "vote.heroes". Then "endscreen.show" on the page "End screen".
 function FF_E2E_SeNewOptions takes nothing returns nothing
     call FF_E2E_SeZoom()
     call FF_E2E_SeTapSettings()
@@ -676,6 +670,8 @@ function FF_E2E_SeNewOptions takes nothing returns nothing
     call FF_E2E_SePick(250, 2)
     call FF_E2E_SePick(338, 1)
     call FF_E2E_SePick(380, 2)
+    call FF_E2E_SeTapNav("End screen")
+    call FF_E2E_SePick(36, 1)
     call FF_E2E_SeTap(988, 606)
     call FF_E2E_SePlay("options", function FF_E2E_SeNewSkins)
 endfunction
@@ -701,6 +697,8 @@ endfunction
 // Every page, and both lists of "What's new" down to the last line.
 function FF_E2E_SeNewPages takes nothing returns nothing
     call FF_E2E_SeTapSettings()
+    call FF_E2E_SeTapNav("End screen")
+    call FF_E2E_SeStep("shot end-screen")
     if FF_CFG_MENU_PAGES_HOTKEYS then
         call FF_E2E_SeTapNav("Hotkeys")
     endif
@@ -717,7 +715,7 @@ function FF_E2E_SeNewPages takes nothing returns nothing
 endfunction
 
 // Opens and closes the window in every way, the Skins window by its button and F8, and tries what is not ready: the
-// grey pages.
+// grey page, and the place of a hidden one.
 function FF_E2E_SeNewWindow takes nothing returns nothing
     call FF_E2E_Row("vote,pool=" + I2S(FFVotePoolChoice[1]) + ",heroes=" + I2S(FFVoteHeroChoice[1]) + ",step=" + I2S(FFVoteStep[1]))
     call FF_E2E_SeShared(1)
@@ -736,7 +734,6 @@ function FF_E2E_SeNewWindow takes nothing returns nothing
     if not FF_CFG_MENU_PAGES_HOTKEYS then
         call FF_E2E_SeTapNav("Hotkeys")
     endif
-    call FF_E2E_SeTapNav("End screen")
     call FF_E2E_SeTapNav("Library")
     call FF_E2E_SeTap(988, 606)
     call FF_E2E_SePlay("window", function FF_E2E_SeNewPages)
