@@ -51,3 +51,10 @@ T.check("a full log still takes the end of the match", function()
     T.eq(FF_ML_Event(FF_ML_SPREED, 1, 1, 0, 3), FF_ML_EVENTS, "no room for a spree"); T.eq(FF_ML_events, FF_ML_EVENTS, "events")
     FF_ML_Event(FF_ML_END, 1, 1, 0, 0); T.eq(FF_ML_events, FF_ML_EVENTS + 1, "events with the end")
 end)
+T.check("events stand in the order of time, whatever order they come in", function()
+    FF_EV_events = 0
+    FF_EV_AddEvent(30, FF_ML_LEFT, 1, 1, 0, 0); FF_EV_AddEvent(10, FF_ML_KOTH, 0, 2, 0, 4); FF_EV_AddEvent(20, FF_ML_LEVELED, 4, 2, 0, 16)
+    local all = {}
+    for i = 0, 2 do all[i + 1] = FF_EV_eventAt[i] .. " " .. FF_EP_EventText(i):gsub("^" .. FF_EV_name[4], "P4"):gsub("^" .. FF_EV_name[1], "P1") end
+    T.eq(table.concat(all, ", "), "10 Team 2 holds the hill 4 min, 20 P4: hero level 16, 30 P1 left", "the list")
+end)
