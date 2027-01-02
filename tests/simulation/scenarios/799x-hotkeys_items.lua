@@ -72,9 +72,9 @@ press(OSKEY_D); T.mouse(1, 2000, 2000, nil); T.advance(0.5)
 T.check("without a unit the place counts", function() T.eq(#used, 1, "uses"); T.eq(used[1].x, 2000, "x") end)
 press(OSKEY_D); T.mouse(1, 1020, 1000, nil, true); T.mouse(1, 1020, 1000, foe); T.advance(0.5)
 T.check("a right click gives up", function() T.eq(#used, 0, "uses") end)
-for _, key in ipairs({ OSKEY_ESCAPE, OSKEY_P }) do
-    press(OSKEY_D); T.key(1, key); T.advance(0.5); T.mouse(1, 1020, 1000, foe); T.advance(0.5)
-    T.check("Esc and every other key the map hears give up, " .. tostring(key.value or key), function() T.eq(#used, 0, "uses") end)
+for _, key in ipairs({ "ESCAPE", "P" }) do
+    press(OSKEY_D); T.key(1, _G["OSKEY_" .. key]); T.advance(0.5); T.mouse(1, 1020, 1000, foe); T.advance(0.5)
+    T.check("Esc and every other key the map hears give up: " .. key, function() T.eq(#used, 0, "uses") end)
 end
 press(OSKEY_D); press(OSKEY_D); T.mouse(1, 1020, 1000, foe); T.advance(0.5)
 T.check("the same key again gives up", function() T.eq(#used, 0, "uses") end)
