@@ -65,7 +65,7 @@ function FF_SR_Choose takes integer row returns nothing
     endloop
     loop
         exitwhen skin > FF_SK_count
-        if FF_SK_kind[skin] == row and FF_SK_Listed(skin) then
+        if FF_SK_kind[skin] == row and FF_SK_Listed(FF_SR_Me(), skin) then
             if n >= FF_SR_skip[row] and n < FF_SR_skip[row] + FF_SR_TILES then
                 set FF_SR_shown[FF_SR_Place(row, n - FF_SR_skip[row])] = skin
             endif

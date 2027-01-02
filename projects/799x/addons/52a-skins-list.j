@@ -30,6 +30,8 @@ globals
     integer FF_SK_groups = 0
     string array FF_SK_groupKey
     string array FF_SK_groupName
+    // a group nobody can get into by playing: only its own people see its skins in the shop
+    boolean array FF_SK_closed
     integer FF_SK_slot = 0
     // whether the player of slot s (1-24) owns skin k, at s * FF_SK_MAX + k; the same on every computer
     boolean array FF_SK_owns
@@ -100,6 +102,7 @@ endfunction
 // The groups; the league's database knows them by the same keys.
 function FF_SK_Groups takes nothing returns nothing
     set FF_SK_MAP_TEAM = FF_SK_Group("map_team", "Map team")
+    set FF_SK_closed[FF_SK_MAP_TEAM] = true
     set FF_SK_SEASON_WINNER = FF_SK_Group("season_winner", "Season winner")
     set FF_SK_CHAMPION_3 = FF_SK_Group("champion_3", "Champion rank 3")
 endfunction
@@ -131,14 +134,14 @@ function FF_SK_Find takes integer kind, integer number returns integer
     return FF_SK_at[kind * FF_SK_NUMBERS + number]
 endfunction
 
-// Whether the shop shows a skin.
-function FF_SK_Listed takes integer skin returns boolean
-    return FF_SK_group[skin] != FF_SK_LATER
-endfunction
-
 // Whether the player of slot `slot` may wear a skin. In debug mode everybody may wear every one.
 function FF_SK_MayWear takes integer slot, integer skin returns boolean
     return skin > 0 and (FF_DBG_on or FF_SK_group[skin] == 0 or FF_SK_owns[slot * FF_SK_MAX + skin])
+endfunction
+
+// Whether the shop shows a skin to the player of slot `slot`: one they may wear, or can still earn.
+function FF_SK_Listed takes integer slot, integer skin returns boolean
+    return FF_SK_group[skin] != FF_SK_LATER and (not FF_SK_closed[FF_SK_group[skin]] or FF_SK_MayWear(slot, skin))
 endfunction
 
 // Fills the lists; early in the game, while every player still has the name they joined with.

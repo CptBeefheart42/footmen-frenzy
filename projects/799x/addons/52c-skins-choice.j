@@ -189,9 +189,10 @@ endfunction
 
 // Somebody tries a skin on, or takes it off.
 function FF_SK_OnTry takes nothing returns nothing
+    local integer slot = GetPlayerId(GetTriggerPlayer()) + 1
     local integer skin = S2I(BlzGetTriggerSyncData())
-    if skin == 0 or (skin > 0 and skin <= FF_SK_count and FF_SK_Listed(skin)) then
-        call FF_SK_Try(GetPlayerId(GetTriggerPlayer()) + 1, skin)
+    if skin == 0 or (skin > 0 and skin <= FF_SK_count and FF_SK_Listed(slot, skin)) then
+        call FF_SK_Try(slot, skin)
     endif
 endfunction
 

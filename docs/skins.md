@@ -1,7 +1,8 @@
 # The skin shop (799X)
 
 Skins are only for looks: they change nothing in the game's rules. The Skins window (the button "Skins" in the top bar,
-or F8) shows them to everybody. A skin somebody may not wear is dim and says who it is for.
+or F8) shows everybody the skins they can wear or earn. One they may not wear yet is dim and says who it is for. One nobody
+can earn shows only to those who own it.
 
 The code is in `projects/799x/addons/`:
 
@@ -59,7 +60,7 @@ https://footmen-frenzy.com/skin_owners and the build writes the list into the ma
 release of the map.
 
 - **Map team:** the list "Skins: Map team" on the admin page's Rosters tab. Somebody with several accounts has an entry for
-  each.
+  each. Nobody can get into this group by playing (`FF_SK_closed`), so the shop shows its skins to nobody else.
 - **Season winner:** number 1 of every paid-out season, on both ladders, without any work. The list "Skins: Season winner" is for
   more accounts.
 - **Champion rank 3:** everyone who has reached Champion rank 3 on either ladder, without any work. The list "Skins: Champion

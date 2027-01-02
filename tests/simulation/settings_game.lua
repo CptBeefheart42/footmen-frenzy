@@ -111,7 +111,7 @@ local function play(view)
     end
     -- skins: both heroes are dressed differently on each computer, by what is worn, hidden and tried on
     for _, slot in ipairs({ 1, 2, 14, 14 }) do T.key(slot, OSKEY_F8) end
-    T.unit(1, "H04T"); T.sync(1, "fftry", "4"); T.sync(2, "fftry", "3")
+    T.unit(1, "H04T"); T.sync(1, "fftry", "4"); T.sync(2, "fftry", "2")
     T.advance(1)
     if udg_herO[view] then T.selectOnly(udg_herO[view]) end
     T.key(1, OSKEY_K); T.key(2, OSKEY_H); T.key(2, OSKEY_Q, true); T.key(1, OSKEY_Q); T.key(1, OSKEY_F4); T.key(2, OSKEY_F2)
