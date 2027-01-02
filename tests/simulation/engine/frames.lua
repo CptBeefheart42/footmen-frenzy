@@ -18,7 +18,11 @@ local function newFrame(parent, name, kind, template)
     W.frames[#W.frames + 1] = f
     return f
 end
-function BlzCreateSimpleFrame(name, owner, createContext) return newFrame(owner, name) end
+function BlzCreateSimpleFrame(name, owner, createContext)
+    local f = newFrame(owner, name)
+    f.simple = true
+    return f
+end
 function BlzCreateFrameByType(typeName, name, owner, inherits, createContext) return newFrame(owner, name, typeName, inherits) end
 function BlzFrameClearAllPoints(f) if f then f.at = nil end end
 function BlzFrameSetAbsPoint(f, point, x, y) if f then f.at = { point = point, x = x, y = y } end end
@@ -74,7 +78,11 @@ function BlzFrameSetAlpha(f, alpha) if f then f.alpha = alpha end end
 function BlzFrameSetTooltip(f, tip) if f and tip then f.tip = tip; f.tooltip = tip; tip.visible = false end end
 function BlzFrameSetMinMaxValue(f, low, high) if f then f.low, f.high = low, high end end
 function BlzGetAbilityIcon(id) return "icon of " .. W.id2s(id) end
-function BlzFrameSetEnable(f, flag) if f then f.enabled = flag end end
+function BlzFrameSetEnable(f, flag)
+    if not f then return end
+    f.enabled = flag
+    if not flag and W.keyboard == f then W.keyboard = nil end
+end
 function BlzFrameGetEnable(f) return f ~= nil and f.enabled end
 function ForceUIKey(key) W.forcedKeys[#W.forcedKeys + 1] = key end
 
