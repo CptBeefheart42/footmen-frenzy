@@ -72,6 +72,8 @@ function FF_SE_Apply takes integer slot, integer option returns nothing
         else
             call FF_SE_FreeCamera(Player(slot - 1))
         endif
+    elseif option == FF_SO_END_SCREEN then
+        set FF_ES_wants[slot] = FF_SO_Of(slot, option) != "off"
     elseif slot > 12 then
         return
     elseif option == FF_SO_POOL_KEEP then

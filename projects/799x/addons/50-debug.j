@@ -10,6 +10,14 @@
 //   -gold N    adds N gold (1-1000000) to you; plain "-gold" adds 10000.
 //   -leaver N  marks the player in slot N (1-12) as a leaver for the Leaver Gold bar (49-leavergold.j), or unmarks
 //              them; plain "-leaver" does it for your first teammate. Works with computer players, who never leave.
+//   -endscreen N  shows the end screen (49e-endshow.j) with a made-up match that team N (1-4) won, or your own team with
+//              plain "-endscreen"; the game goes on after a click on "Back to the game", or ends in the real end screen
+//              when it is won meanwhile. "city" or "forest" at the end ("-endscreen 1 forest") chooses what surrounds
+//              the winners, for the rest of the game.
+//   -endgame N ends the game with team N (1-4) as the winner: every player of the other teams gives up, as after
+//              "Yep, kill me!" in the map's own -killme, so their bases fall 7 to 20 seconds later. Everything that
+//              follows is the real end of a game.
+//   unlocked   all techs are open and all shops are full (48-unlock.j).
 //   heroes     unlimited hero picks: the picking core's debug rule (HeroPick_ExtraHeroes, docs/hero-picking.md):
 //              a player with a hero who buys picks for a teammate who needs one, otherwise gets an extra hero.
 // Until someone types -debug nothing changes; the map's own -lvl (admin level 105, unit level) and -debug stay as they are.
@@ -130,6 +138,63 @@ function FF_DBG_Leaver takes nothing returns nothing
     endif
 endfunction
 
+// Shows the end screen for the team in the message, or for the player's own.
+function FF_DBG_EndScreen takes nothing returns nothing
+    local string said = GetEventPlayerChatString()
+    local integer team = S2I(SubString(said, 11, 12))
+    local integer scene = 13
+    if not FF_DBG_on then
+        return
+    endif
+    if team < 1 or team > 4 then
+        set team = GetPlayerId(GetTriggerPlayer()) / 3 + 1
+        set scene = 11
+    endif
+    call FF_WN_ChooseScene(SubString(said, scene, StringLength(said)))
+    call FF_ES_Try(team)
+endfunction
+
+// Whether a player of `team` is still in the game.
+function FF_DBG_TeamPlays takes integer team returns boolean
+    return not END_TeamAllInactive(team)
+endfunction
+
+// Makes every player who is not in `team` give up, like the "yes" button of the map's -killme (Trig_suicide_pressed).
+// Returns whether there was anybody.
+function FF_DBG_KillOthers takes integer team returns boolean
+    local integer slot = 1
+    local boolean any = false
+    loop
+        exitwhen slot > 12
+        if udg_player_active[slot] and (slot - 1) / 3 + 1 != team then
+            set any = true
+            if not udg_Suicide_Has_Started[slot] then
+                set udg_Suicide_Has_Started[slot] = true
+                set udg_temp_playernumber = slot
+                call TriggerExecute(gg_trg_suicide_after_10_seconds)
+            endif
+        endif
+        set slot = slot + 1
+    endloop
+    return any
+endfunction
+
+// Ends the game with the team in the message as the winner. A tester alone in the game has nobody to beat: then the map
+// checks for a winner at once.
+function FF_DBG_EndGame takes nothing returns nothing
+    local integer team = S2I(SubString(GetEventPlayerChatString(), 9, 10))
+    if not FF_DBG_on then
+        return
+    endif
+    if team < 1 or team > 4 or not FF_DBG_TeamPlays(team) then
+        call DisplayTimedTextToPlayer(GetTriggerPlayer(), 0, 0, 5.0, "-endgame: use a team that is still in the game (1-4), e.g. -endgame 1")
+        return
+    endif
+    if not FF_DBG_KillOthers(team) then
+        call ConditionalTriggerExecute(gg_trg_END)
+    endif
+endfunction
+
 // Votes needed: FF_CFG_DEBUG_VOTE_PLAYERS, or one when fewer active human players are in the game.
 function FF_DBG_VotesNeeded takes nothing returns integer
     local integer humans = 0
@@ -183,8 +248,10 @@ function FF_DBG_Cmd takes nothing returns nothing
     endif
     set FF_DBG_on = true
     set HeroPick_ExtraHeroes = true
+    call FF_UL_All()
     call ExecuteFunc("FF_Settings_OnDebug")
-    call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r enabled by vote: everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes.")
+    call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00DEBUG MODE|r enabled by vote: everyone can now use |cffffcc00-lvl <level>|r (selected hero), |cffffcc00-gold <amount>|r and pick unlimited heroes. All techs are open and all shops are full.")
+    call DisplayTimedTextToForce(GetPlayersAll(), 20.0, "|cffffcc00-endscreen <team>|r shows the end screen with a made-up match (add |cffffcc00city|r or |cffffcc00forest|r for its surroundings), |cffffcc00-endgame <team>|r makes that team win.")
     // a modes row already written (the modes are final) is rebuilt with ffdebug=1
     if FF_us_modes != null then
         call FF_us_OnModesFinal()
@@ -197,6 +264,8 @@ function FF_DBG_Init takes nothing returns nothing
     local trigger lvl = CreateTrigger()
     local trigger gold = CreateTrigger()
     local trigger leaver = CreateTrigger()
+    local trigger endscreen = CreateTrigger()
+    local trigger endgame = CreateTrigger()
     local integer i = 0
     loop
         exitwhen i >= 12
@@ -204,14 +273,20 @@ function FF_DBG_Init takes nothing returns nothing
         call TriggerRegisterPlayerChatEvent(lvl, Player(i), "-lvl", false)
         call TriggerRegisterPlayerChatEvent(gold, Player(i), "-gold", false)
         call TriggerRegisterPlayerChatEvent(leaver, Player(i), "-leaver", false)
+        call TriggerRegisterPlayerChatEvent(endscreen, Player(i), "-endscreen", false)
+        call TriggerRegisterPlayerChatEvent(endgame, Player(i), "-endgame", false)
         set i = i + 1
     endloop
     call TriggerAddAction(cmd, function FF_DBG_Cmd)
     call TriggerAddAction(lvl, function FF_DBG_Lvl)
     call TriggerAddAction(gold, function FF_DBG_Gold)
     call TriggerAddAction(leaver, function FF_DBG_Leaver)
+    call TriggerAddAction(endscreen, function FF_DBG_EndScreen)
+    call TriggerAddAction(endgame, function FF_DBG_EndGame)
     set cmd = null
     set lvl = null
     set gold = null
     set leaver = null
+    set endscreen = null
+    set endgame = null
 endfunction

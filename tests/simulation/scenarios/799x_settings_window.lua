@@ -16,7 +16,7 @@ local function goTo(label) local button = page(label); T.clickFrame(1, button); 
 local function control(name) return FF_SC_control[FF_SO_Find(name)] end
 local function mine(name) return FF_SO_mine[FF_SO_Find(name)] end
 local ALL = { "Game", "Hotkeys", "End screen", "Library", "Commands", "What's new", "Credits" }
-local LATER = { ["End screen"] = true, Library = true }
+local LATER = { Library = true }
 local HIDDEN = { Hotkeys = not FF_CFG_MENU_PAGES_HOTKEYS }
 
 T.check("the window is closed at the start", function() T.ok(not open(), "closed") end)

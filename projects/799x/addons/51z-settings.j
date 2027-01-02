@@ -11,6 +11,29 @@
 // project.json switches the whole menu and each of its pages on or off ("menu"). Without the menu every option has its
 // standard value, no file is read, and the game's quest log is back; the keys F2 and F3 work all the same.
 
+// Closes Settings/Skins windows and hides top-bar buttons while the End Screen is shown.
+function FF_Settings_HideForEndScreen takes nothing returns nothing
+    if FF_UI_shown > 0 then
+        call FF_UI_Show(0)
+    endif
+    if FF_TB_settingsButton != null then
+        call BlzFrameSetVisible(FF_TB_settingsButton, false)
+    endif
+    if FF_TB_skinsButton != null then
+        call BlzFrameSetVisible(FF_TB_skinsButton, false)
+    endif
+endfunction
+
+// Restores top-bar buttons when leaving the End Screen in debug mode.
+function FF_Settings_ShowAfterEndScreen takes nothing returns nothing
+    if FF_TB_settingsButton != null then
+        call BlzFrameSetVisible(FF_TB_settingsButton, true)
+    endif
+    if FF_TB_skinsButton != null then
+        call BlzFrameSetVisible(FF_TB_skinsButton, true)
+    endif
+endfunction
+
 // Enables the Hotkeys page and own-key listeners when -debug is turned on while hotkeys are off by default.
 function FF_Settings_OnDebug takes nothing returns nothing
     local integer i = 1

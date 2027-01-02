@@ -26,6 +26,8 @@ globals
     boolean array FF_LG_testLeaver
     trigger FF_LG_clicks = null
     framehandle FF_LG_bar = null
+    // set while something else has the whole screen (49c-winners.j)
+    boolean FF_LG_away = false
     framehandle FF_LG_autoBtn = null
     framehandle FF_LG_autoText = null
     framehandle FF_LG_splitBtn = null
@@ -123,7 +125,7 @@ function FF_LG_PayTeam takes integer team returns integer
     return total
 endfunction
 
-// Shows the bar to the local player when their team has it, with Auto green (on) or gray (off). Changes only what the
+// Shows the bar to the local player when their team has it and nothing covers the screen, with Auto green (on) or gray (off). Changes only what the
 // local player sees.
 function FF_LG_Refresh takes nothing returns nothing
     local integer team = FF_LG_LocalTeam()
@@ -131,7 +133,7 @@ function FF_LG_Refresh takes nothing returns nothing
     if FF_LG_bar == null then
         return
     endif
-    call BlzFrameSetVisible(FF_LG_bar, team > 0 and FF_LG_show[team])
+    call BlzFrameSetVisible(FF_LG_bar, team > 0 and FF_LG_show[team] and not FF_LG_away)
     if on then
         call BlzFrameSetText(FF_LG_autoText, "|cff00ff00Auto|r")
     else

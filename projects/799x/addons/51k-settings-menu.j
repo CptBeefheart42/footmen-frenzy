@@ -7,6 +7,7 @@ globals
     integer FF_SM_window = 0
     integer FF_SM_game = 0
     integer FF_SM_hotkeys = 0
+    integer FF_SM_endScreen = 0
     boolean FF_SM_hotkeysBuilt = false
     framehandle FF_SM_reset = null
     // the zoom of a player who never chose one: the camera of the game
@@ -16,29 +17,42 @@ endglobals
 // "Reset this page" stands only under the pages with options.
 function FF_SM_OnTurn takes nothing returns nothing
     local integer page = FF_UI_page[FF_SM_window]
-    call BlzFrameSetVisible(FF_SM_reset, page == FF_SM_game or page == FF_SM_hotkeys)
+    call BlzFrameSetVisible(FF_SM_reset, page == FF_SM_game or page == FF_SM_hotkeys or page == FF_SM_endScreen)
 endfunction
 
 // Resets the options of the open page on this player's computer. Skins are no settings: they stay on.
 function FF_SM_OnReset takes nothing returns nothing
     local integer option = 1
+    local integer page
     local boolean keys
     if GetLocalPlayer() == GetTriggerPlayer() then
         call FF_UI_Release(FF_SM_reset)
         set FF_SU_did[FF_SU_RESET] = true
-        set keys = FF_UI_page[FF_SM_window] == FF_SM_hotkeys
-        loop
-            exitwhen option > FF_SO_count
-            if (FF_SO_values[option] == FF_SO_ANY_KEY) == keys and not FF_SO_IsSkin(option) then
-                call FF_SH_Set(option, FF_SO_standard[option])
+        set page = FF_UI_page[FF_SM_window]
+        if page == FF_SM_endScreen then
+            call FF_SH_Set(FF_SO_END_SCREEN, FF_SO_standard[FF_SO_END_SCREEN])
+        else
+            set keys = page == FF_SM_hotkeys
+            loop
+                exitwhen option > FF_SO_count
+                if (FF_SO_values[option] == FF_SO_ANY_KEY) == keys and not FF_SO_IsSkin(option) and option != FF_SO_END_SCREEN then
+                    call FF_SH_Set(option, FF_SO_standard[option])
+                endif
+                set option = option + 1
+            endloop
+            if not keys then
+                call zoom_Set(FF_SM_ZOOM)
             endif
-            set option = option + 1
-        endloop
-        if not keys then
-            call zoom_Set(FF_SM_ZOOM)
         endif
         call FF_UI_Turn(FF_UI_page[FF_SM_window])
     endif
+endfunction
+
+// Fills the "End screen" page.
+function FF_SM_BuildEndScreen takes framehandle page returns nothing
+    call FF_UI_Text("FFHead", page, "End screen", 0, 0, 400, 34)
+    call FF_UI_Text("FFText", page, "When the game ends", 0, 34, 440, 42)
+    call FF_SC_List(FF_SO_END_SCREEN, "New (winners scene)|Old (skip, end earlier)", page, 464, 36)
 endfunction
 
 // Builds and shows the Hotkeys page when enabled mid-game (e.g. in -debug mode).
@@ -75,7 +89,10 @@ function FF_SM_Build takes nothing returns nothing
         call BlzFrameSetText(FF_UI_pageButton[FF_SM_hotkeys], "Hotkeys")
         call BlzFrameSetVisible(FF_UI_pageButton[FF_SM_hotkeys], false)
     endif
-    call FF_UI_Page(FF_SM_window, "End screen", FF_CFG_MENU_PAGES_END_SCREEN)
+    set FF_SM_endScreen = FF_UI_Page(FF_SM_window, "End screen", FF_CFG_MENU_PAGES_END_SCREEN)
+    if FF_CFG_MENU_PAGES_END_SCREEN then
+        call FF_SM_BuildEndScreen(FF_UI_pageFrame[FF_SM_endScreen])
+    endif
     call FF_UI_NavHead(FF_SM_window, "Info")
     call FF_UI_Page(FF_SM_window, "Library", FF_CFG_MENU_PAGES_LIBRARY)
     set page = FF_UI_Page(FF_SM_window, "Commands", FF_CFG_MENU_PAGES_COMMANDS)

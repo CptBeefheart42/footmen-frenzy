@@ -4699,6 +4699,110 @@
     "sha256": "7b2941b4e213a4669f7a46a90964517d365e5d64f509583d693bffd5ad888750",
     "size": 25429
   },
+  "war3mapImported/ffbest.blp": {
+    "sha256": "8736e9de7686e6d0efb0fb1afbbec511262dac240138efc851fabad25de908f5",
+    "size": 1265
+  },
+  "war3mapImported/ffbold.ttf": {
+    "sha256": "a3055a1893759bdbd7504bb22abc583769e7974c49353176eac0b03792c9fb8e",
+    "size": 266856
+  },
+  "war3mapImported/ffbutton.blp": {
+    "sha256": "78b2d13fdc0bce676941c33057940759f6ac719f960d8b57a4b1b115368d7acd",
+    "size": 1265
+  },
+  "war3mapImported/ffcity.mdx": {
+    "sha256": "7dbbc02988582722d4663cc89e0eaf894291dfefd24377eb62f846a60e067a5f",
+    "size": 164046
+  },
+  "war3mapImported/ffcitysky.blp": {
+    "sha256": "028c1783ef9a607b215a700af68fd71d219adf8a77bc7a0bc343de3fe27dff32",
+    "size": 350707
+  },
+  "war3mapImported/ffcoins.blp": {
+    "sha256": "6ba5e32ceb7b13757f4f8010a7a031c8a9df658daa384953d322ca110d12f437",
+    "size": 88561
+  },
+  "war3mapImported/ffdn00.blp": {
+    "sha256": "a240aa29f544bdf3b576bca13180e9b5c0fe6e37d384115a53b1e26fa82325d2",
+    "size": 12102
+  },
+  "war3mapImported/ffdn01.blp": {
+    "sha256": "a27cd7d37dda6b4c92a154bf2b7abaa06e4dd99d950358366f6174cd6954e289",
+    "size": 12102
+  },
+  "war3mapImported/ffdn02.blp": {
+    "sha256": "932658c2f98f2170775327b29a7e5a600c84077bbfc330cd2ffe1e2ab25539bf",
+    "size": 12102
+  },
+  "war3mapImported/ffdn03.blp": {
+    "sha256": "1238a0aedf792d830c3d0744a07b0602a4a74dc3e929a370c130047691aa0652",
+    "size": 12102
+  },
+  "war3mapImported/ffdn04.blp": {
+    "sha256": "464b86909cf75fdb316a2372c6aaaca6acce9dbaf033b9dfb0483cde3e3a8eb4",
+    "size": 12102
+  },
+  "war3mapImported/ffdn05.blp": {
+    "sha256": "8c7afa43640968bacdae5fe30d19eaa6ebdea509159647435aa4163940f03100",
+    "size": 12102
+  },
+  "war3mapImported/ffdn06.blp": {
+    "sha256": "49f6c3a29a1e7f94f5cf6cbd12313f9344cb881f6bc89972f9ef131524ae017a",
+    "size": 12102
+  },
+  "war3mapImported/ffdn07.blp": {
+    "sha256": "64054f133e75f88a1fa440b1b023013b20b3bd696fd70b77e9cf4ebb90cc74aa",
+    "size": 12102
+  },
+  "war3mapImported/ffdn08.blp": {
+    "sha256": "0e4dee0ec4826c3c2aa7e248bae288132a5fd4451499c83f231bb4afc53cf101",
+    "size": 12102
+  },
+  "war3mapImported/ffdn09.blp": {
+    "sha256": "848c9accc6d0c3d5a74656358ce3cd5e9018fc6dfff090b9a36838f195fd1cc6",
+    "size": 12102
+  },
+  "war3mapImported/ffdn10.blp": {
+    "sha256": "20ca998c18ba2d9868baf4cf10270c4e2f3609e3ea826f059b2a09145904a1c1",
+    "size": 12102
+  },
+  "war3mapImported/ffdn11.blp": {
+    "sha256": "52e95b2000f2a360326ff496336906e5597269ce846c16cef8218b394c43d7cc",
+    "size": 12102
+  },
+  "war3mapImported/ffdnink.blp": {
+    "sha256": "abd74ec073a6453152e8e4659ed29acd61910a70aefb5e474ba24af9a855abfe",
+    "size": 12102
+  },
+  "war3mapImported/ffdoor.blp": {
+    "sha256": "811bf023bddfd9c4deec5f61eca0fab5f48edb5c644ba01a4e9ccc0703a0fd6a",
+    "size": 6641
+  },
+  "war3mapImported/ffforest.mdx": {
+    "sha256": "749efd7fb30de099e0364a08c98ef01fd62ac076001a19864e017108f0f7f728",
+    "size": 485105
+  },
+  "war3mapImported/ffforestsky.blp": {
+    "sha256": "e72b2b02f503ce510c3bac85ff2face9eb4ac725b8e7656bb7ff15a73909a29c",
+    "size": 350707
+  },
+  "war3mapImported/ffgear.blp": {
+    "sha256": "9760f7ca19372b5d1732c1c1706cd3f7ea4434f053615f54c01f255c50bb2eaa",
+    "size": 23025
+  },
+  "war3mapImported/ffgrass.blp": {
+    "sha256": "23931fd0b015ab4bcac9c254a862ff76baecf0d6668ad41f121f0b343e6287c2",
+    "size": 88561
+  },
+  "war3mapImported/ffgreen.blp": {
+    "sha256": "9e1c91602df2cc04a3c2dac3f5d37b747b43543bb0b3adf162620d525a2da4ab",
+    "size": 1265
+  },
+  "war3mapImported/ffhalo.mdx": {
+    "sha256": "b5191b15c5083e9069e1238b9a54dea465a31cec7ea0f69487503a65aab6ca02",
+    "size": 41500
+  },
   "war3mapImported/ffhaloring0.mdx": {
     "sha256": "8e9e3eebf224524bef346647c47aadaadb5935816390d1a1281a5e6e30e5e601",
     "size": 21149
@@ -4758,6 +4862,18 @@
   "war3mapImported/ffhaloring9.mdx": {
     "sha256": "47652875db9830edb6c201893843d59bd8ce0c472a98da157a1f475d861a38c3",
     "size": 21149
+  },
+  "war3mapImported/ffhead.ttf": {
+    "sha256": "1cf0cd10b17d35e852729962cc1ffaffed94514895972458345e2df34abb2f81",
+    "size": 46004
+  },
+  "war3mapImported/ffhill.mdx": {
+    "sha256": "3127f1ea726b35e2cc04c2304a7f1fb1a583190b9496f3fccd994bf55a43a905",
+    "size": 1251230
+  },
+  "war3mapImported/ffhoard.mdx": {
+    "sha256": "71e712f99b3ac3f8c2220aadb30944cc5109d4f3e31745a27164b7f00449e92a",
+    "size": 377702
   },
   "war3mapImported/ffholyveil0.mdx": {
     "sha256": "686a20cc61d582bfefb421c3ee8f396929dcc025311f64e6e24f04fa27449d1e",
@@ -4819,6 +4935,10 @@
     "sha256": "67ce666617bc7ebf304f57e02f62783bd3066647292f006eb5adafd35d11048b",
     "size": 32603
   },
+  "war3mapImported/ffink.blp": {
+    "sha256": "8c7f03cbd0c0c66f07504f104677155298d728309b76f50be0cebac82918dbca",
+    "size": 1265
+  },
   "war3mapImported/fflaurel0.mdx": {
     "sha256": "73027b35e9d74157991b5aa0757d30b27d4c98f8b842a277539f06c842734975",
     "size": 34628
@@ -4879,6 +4999,54 @@
     "sha256": "5175ed55fa4b87cea457cc8174a10f2371837748c0cc48015f2747d84ed09fe9",
     "size": 34628
   },
+  "war3mapImported/ffleft.blp": {
+    "sha256": "83366c2a11fde9d94c5557c9192b69f25de841fd5288c37ba7d5f5ef447ab6f0",
+    "size": 12102
+  },
+  "war3mapImported/fflevel.blp": {
+    "sha256": "ee0032b1b1297e7910935033af613f20bb2eae4c83c24981b1feb2738d00a482",
+    "size": 1265
+  },
+  "war3mapImported/ffmedal1.blp": {
+    "sha256": "173142cfbbb8c25c891c503db52e827d0ef7b60d05b3801fee7e209758b4c6a3",
+    "size": 12102
+  },
+  "war3mapImported/ffmedal2.blp": {
+    "sha256": "037458b8fecf257281166fb2ba90d4774076c1e4e3c87d25be11b1d882960548",
+    "size": 12102
+  },
+  "war3mapImported/ffmedal3.blp": {
+    "sha256": "aaa6de69ee3eb7d54e1c6f067133775835ef60903fae0a9090a9ed239a98564b",
+    "size": 12102
+  },
+  "war3mapImported/ffmine.blp": {
+    "sha256": "03774f5c04a28cd0594419716f6dec01e2fe786cd825ba5ca7aa9f7ff91b1a8a",
+    "size": 1265
+  },
+  "war3mapImported/ffmine2.blp": {
+    "sha256": "997566d46ade7da9c8ac0e587520ca3f55edf0442f0a742d74415ff64bb5f867",
+    "size": 1265
+  },
+  "war3mapImported/ffpanel.blp": {
+    "sha256": "b8d12e093245d2ea6f3b396a953fb1e58c23a9c6806be0a97d2561472df9f8c9",
+    "size": 1265
+  },
+  "war3mapImported/ffraised.blp": {
+    "sha256": "af955ae024c402d5a7a769d68c819b6b1a285d534a0bd86b57bf463b0bf39f19",
+    "size": 1265
+  },
+  "war3mapImported/ffright.blp": {
+    "sha256": "4c3781c0eb7809e42b4ded6cf387dad125278f95d7ccd9e282811b99f3b37a15",
+    "size": 12102
+  },
+  "war3mapImported/ffrise.mdx": {
+    "sha256": "e879eb8387d67f0c29a06a19d4a7dc72504d98ebb73077caa1f154958ddd12e1",
+    "size": 550515
+  },
+  "war3mapImported/ffshade.blp": {
+    "sha256": "eb495e5f37816a262e3167f016a04022f55975ad591356e565213d6f49f37fa0",
+    "size": 1350
+  },
   "war3mapImported/ffskinhalo.blp": {
     "sha256": "1b1e8313674d9edc636d053388fcf458a5fb9d243328f557cc0b818c84193a42",
     "size": 23025
@@ -4891,9 +5059,77 @@
     "sha256": "77b2b9b2df45e7485acc4a617e55f48399f060d81f31386420e9b8c002bb7e74",
     "size": 23025
   },
+  "war3mapImported/ffskull.blp": {
+    "sha256": "770852a0926573e96bd4a08e73c19b9ef8c079a3474afa10776cd1854e43d492",
+    "size": 12102
+  },
+  "war3mapImported/fftext.ttf": {
+    "sha256": "4b89fe7804fd1485ec2757795a53ffdb66e1206dd56f844c2d72b3c944815b43",
+    "size": 264612
+  },
+  "war3mapImported/fftier.blp": {
+    "sha256": "a048991e3e5315aa2b0dffca6d937bf78b26fd6fea02e89ece99bc2220a23a63",
+    "size": 1265
+  },
+  "war3mapImported/fftrack.blp": {
+    "sha256": "17e4c7dc6695add2b84c9f750ae9621305dab49d347d63c794452e358e7b769f",
+    "size": 1265
+  },
+  "war3mapImported/ffup00.blp": {
+    "sha256": "02aba41b70fff8e76ec7c5ba22f13f0ac0a7c63a9c1cad0e57f38acde03a9ab9",
+    "size": 12102
+  },
+  "war3mapImported/ffup01.blp": {
+    "sha256": "e286ff46c4108d8c4bf1401c3bb8d5f100f8bce9d4c9e275ee97a478a6701ad8",
+    "size": 12102
+  },
+  "war3mapImported/ffup02.blp": {
+    "sha256": "121269a2acd67508e1acf68921016873d9e079135cfb050bc73e8c874c357741",
+    "size": 12102
+  },
+  "war3mapImported/ffup03.blp": {
+    "sha256": "bf7c9e3c040d7cae52b853809aad8614f529b8191fd1464afaef43637e781f0b",
+    "size": 12102
+  },
+  "war3mapImported/ffup04.blp": {
+    "sha256": "d18e42b6d0a421f8409bc9c75e338da45938965604cc1853da367c9dc4ed5b5f",
+    "size": 12102
+  },
+  "war3mapImported/ffup05.blp": {
+    "sha256": "75888e5f43d5229a0fbc9231c69a41d9a40000563e665ff3ea247f2061b85c26",
+    "size": 12102
+  },
+  "war3mapImported/ffup06.blp": {
+    "sha256": "a419d72181133939d9d595f90c25d905ac880ea6e3b7603a1a4a91d5a76db74d",
+    "size": 12102
+  },
+  "war3mapImported/ffup07.blp": {
+    "sha256": "3ee88fb263ef96bfb2fcad95791bad1a35b23dcd32c9d760b34abc6520226033",
+    "size": 12102
+  },
+  "war3mapImported/ffup08.blp": {
+    "sha256": "2c4e2338ffd4a0b3d960aa9ca709c77fcb588d5d569c31455247c24fa9961c3e",
+    "size": 12102
+  },
+  "war3mapImported/ffup09.blp": {
+    "sha256": "24555ba62a26b279373c945b6e12ede4c18c7f087fc3fec6b2e26740de212d44",
+    "size": 12102
+  },
+  "war3mapImported/ffup10.blp": {
+    "sha256": "878d798c9c3b3f8ca9ab73f807a3b8e7307b9bb0c62c071594c5af63fee18911",
+    "size": 12102
+  },
+  "war3mapImported/ffup11.blp": {
+    "sha256": "bce388ba10b4e0658aff334e1ad5db5cec9856d08b75e6e7ce9772b0125a9c94",
+    "size": 12102
+  },
+  "war3mapImported/ffupink.blp": {
+    "sha256": "8f2a68fa4ef9516888756cd2ef58294e2aebf1a2fa1bc64f04333b80335cde07",
+    "size": 12102
+  },
   "war3mapImported/ffveilglow.blp": {
-    "sha256": "a80b5b270f01b1428c280310bb5aa9c7a8fe82d7161ec5bd87bbda373e5e3f40",
-    "size": 2289
+    "sha256": "c48585c5d2d5e8c4c9530fd4eee25ef67c19909707a246947f3d7a9ec612d32d",
+    "size": 2547
   },
   "war3mapImported/ffveilgold.blp": {
     "sha256": "d7b98607272ffc14cb83a9df548aa888efe64f7e30d69440b9ef70bb6010defe",

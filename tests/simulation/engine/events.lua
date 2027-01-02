@@ -267,7 +267,6 @@ end
 function BlzGetTriggerPlayerKey() return W.ctx().key end
 function BlzGetTriggerPlayerMetaKey() return W.ctx().meta or 0 end
 function BlzGetTriggerPlayerIsKeyDown() return W.ctx().down or false end
-
 -- the mouse: T.mouse fires EVENT_PLAYER_MOUSE_DOWN; only the clicking player's computer knows the unit under it
 function BlzGetTriggerPlayerMouseButton() return W.ctx().button end
 function BlzGetTriggerPlayerMouseX() return W.ctx().x or 0.0 end

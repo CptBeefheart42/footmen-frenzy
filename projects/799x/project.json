@@ -35,12 +35,17 @@
       "pages": {
         "game": true,
         "hotkeys": false,
-        "end_screen": false,
+        "end_screen": true,
         "library": false,
         "commands": true,
         "whats_new": true,
         "credits": true
       }
+    },
+    "winners": {
+      "troops": 36,
+      "scene": "city",
+      "no_turtle_for": "chieftanlust"
     }
   }
 }

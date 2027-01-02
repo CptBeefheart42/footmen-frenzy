@@ -56,23 +56,26 @@ def draw(source, target: Area = OBSERVER_MINIMAP):
 
 
 def to_blp(picture) -> bytes:
-    """Encodes an RGB image as a BLP1 texture (256 colours, with all smaller sizes the game may use)."""
+    """Encodes an RGB or RGBA image as a BLP1 texture (256 colours, with all smaller sizes the game may use)."""
+    alpha = picture.getchannel('A') if picture.mode == 'RGBA' else None
+    picture = picture.convert('RGB')
     colours = picture.quantize(256)
     palette = (colours.getpalette() + [0] * 768)[:768]
-    levels, size = [], picture.width
+    levels, size = [], picture.size
     while True:
-        level = colours if size == picture.width else picture.resize((size, size)).quantize(palette=colours)
-        levels.append(level.tobytes())
-        if size == 1:
+        level = colours if size == picture.size else picture.resize(size).quantize(palette=colours)
+        opacity = alpha.resize(size).tobytes() if alpha else b''
+        levels.append(level.tobytes() + opacity)
+        if size == (1, 1):
             break
-        size //= 2
+        size = (max(1, size[0] // 2), max(1, size[1] // 2))
     start = 28 + 2 * 16 * 4 + 256 * 4
     offsets, sizes = [], []
     for data in levels:
         offsets.append(start + sum(sizes))
         sizes.append(len(data))
     padding = [0] * (16 - len(levels))
-    header = struct.pack('<4s6I', b'BLP1', 1, 0, picture.width, picture.height, 5, 1)
+    header = struct.pack('<4s6I', b'BLP1', 1, 8 if alpha else 0, picture.width, picture.height, 4 if alpha else 5, 1)
     entries = b''.join(struct.pack('4B', palette[3 * i + 2], palette[3 * i + 1], palette[3 * i], 0) for i in range(256))
     return header + struct.pack('<32I', *offsets, *padding, *sizes, *padding) + entries + b''.join(levels)
 

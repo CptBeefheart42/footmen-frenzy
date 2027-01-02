@@ -13,6 +13,7 @@ from tests.e2e.client import ui_point
 # what the player chooses in the first start; every option of the map is here (tests/test_settings_menu.py)
 CHOSEN = {
     "camera.observer": "auto", "pool.keep": "150", "pool.menu": "on", "vote.pool": "allow", "vote.heroes": "ap",
+    "endscreen.show": "off",
     "skin.veil": "2", "skin.others": "off",
     "key.clear": "L", "key.pool": "B", "key.summons": "Alt-N",
     "hero.skill1": "G", "hero.skill2": "E", "hero.skill3": "R", "hero.skill4": "T",
@@ -21,7 +22,7 @@ CHOSEN = {
 # what ff-skins.txt holds then: one hero without a veil
 OWN_SKINS = "FFK1;H005=0"
 INFO_PAGES = ("Commands", "What's new", "Credits")
-GREY_PAGES = ("End screen", "Library")
+GREY_PAGES = ("Library",)
 # the skills the player's keys cast, in order: the Paladin's first one with Shift and without, his other one, then those
 # with a key of their own in the game
 CASTS = ("AHds", "AHds", "AHhb", "A0KE", "A044", "A00P", "A006", "A0OE", "A0B6", "A0M2")
@@ -41,7 +42,7 @@ def saved(folder, name, when="player"):
 
 def open_pages(own_keys):
     """The pages a click opens; "Hotkeys" only while the map lets players choose keys."""
-    return ("Game", *(("Hotkeys",) if own_keys else ()), *INFO_PAGES)
+    return ("Game", *(("Hotkeys",) if own_keys else ()), "End screen", *INFO_PAGES)
 
 
 def is_key(name):

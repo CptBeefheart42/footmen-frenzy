@@ -6,6 +6,7 @@ function FF_MapInit takes nothing returns nothing
     call FF_MA_Init()
     call FF_LG_Init()
     call FF_OM_Init()
+    call ExecuteFunc("FF_ES_Init")
     call FF_DBG_Init()
     call FF_SettingsInit()
     call FF_SkinsInit()

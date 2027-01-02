@@ -143,6 +143,15 @@ function T.unitsOf(slot, code)
     return out
 end
 
+--- The living units in `group` that wear the colour of `slot`, or all of them.
+function T.wearing(group, slot)
+    local out = {}
+    for _, u in ipairs(group.list) do
+        if u.alive and (not slot or u.color == GetPlayerColor(P(slot - 1))) then out[#out + 1] = u end
+    end
+    return out
+end
+
 --- A neutral shop or building of type `code` (for purchases); fails the scenario if there is none.
 function T.shop(code)
     local id = s2id(code)
@@ -375,6 +384,13 @@ function T.upgrade(unit, code)
     W.fireUnit("EVENT_PLAYER_UNIT_UPGRADE_FINISH", unit, {})
 end
 
+--- `summoner` calls a unit of type `code`. Returns it.
+function T.summon(summoner, code)
+    local u = W.newUnit(summoner.owner, s2id(code), summoner.x, summoner.y, 0)
+    W.fireUnit("EVENT_PLAYER_UNIT_SUMMON", summoner, { summoned = u })
+    return u
+end
+
 --- `hero` learns one more level of ability `code`.
 function T.learn(hero, code)
     local id = s2id(code)
@@ -501,6 +517,23 @@ end
 
 --- The local player selects `unit` and nothing else.
 function T.selectOnly(unit) W.selected = { [unit] = true } end
+
+--- Player `slot` turns the mouse wheel over `frame`: `value` is above 0 for up, below 0 for down.
+function T.wheel(slot, frame, value)
+    W.fire("FRAME_EVENT", { player = P(slot - 1), frame = frame, frameEvent = FRAMEEVENT_MOUSE_WHEEL, frameValue = value }, function(r)
+        return r.frame == frame and r.frameEvent == FRAMEEVENT_MOUSE_WHEEL
+    end)
+end
+
+--- The local player's mouse moves over `frame` (nil: over nothing): the game shows that frame's tooltip and no other.
+function T.hover(frame)
+    for _, f in ipairs(W.frames) do
+        if f.tooltip then f.tooltip.visible = f == frame and T.frameVisible(f) end
+    end
+end
+
+--- All custom UI frames in the order the map made them, with kind, template, texture, text, visible, at, width and height.
+function T.frames() return W.frames end
 
 --- Returns all non-removed items of `code` (or every non-removed item when omitted).
 function T.items(code)

@@ -107,3 +107,39 @@ anchor call RemoveUnit(orb3)
 replace call IssueImmediateOrder(orb3, "stop")
 insert call ShowUnit(orb3, false)
 insert call UnitApplyTimedLife(orb3, 'BTLF', RMaxBJ(BlzGetAbilityRealLevelField(BlzGetUnitAbility(orb2, 'A064'), ABILITY_RLF_DURATION_NORMAL, lvl - 1), BlzGetAbilityRealLevelField(BlzGetUnitAbility(orb2, 'A064'), ABILITY_RLF_DURATION_HERO, lvl - 1)) + 1.00)
+
+# The end screen (49e-endshow.j) starts as soon as the winner is declared. It is a map addon, so it is called by name.
+# It stays open until every player leaves: the windows that end the game come up only for the league's bots, which leave
+# by themselves, and nobody is declared the winner a second time when the winners leave first.
+function END_DeclareWinner
+anchor call DisplayTextToForce(udg_all_players, "Game ends in 30 seconds.")
+replace set FF_ES_striker = GetOwningPlayer(GetKillingUnitBJ())
+insert call ExecuteFunc("FF_ES_OnGameEnd")
+insert if not FF_ES_stays then
+insert     call DisplayTextToForce(udg_all_players, "Game ends in 30 seconds.")
+insert endif
+
+function END_ShowVictory
+anchor call CustomVictoryBJ(GetEnumPlayer(), true, true)
+replace if not FF_ES_stays or FF_IsBotName(GetPlayerName(GetEnumPlayer())) then
+insert     call CustomVictoryBJ(GetEnumPlayer(), true, true)
+insert endif
+
+function END_ShowDefeat
+anchor call CustomDefeatBJ(GetEnumPlayer(), "You lost!")
+replace if not FF_ES_stays or FF_IsBotName(GetPlayerName(GetEnumPlayer())) then
+insert     call CustomDefeatBJ(GetEnumPlayer(), "You lost!")
+insert endif
+
+function END_ShowObserverEnd
+anchor call CustomDefeatBJ(GetEnumPlayer(), "Thank you for spectating!")
+replace if not FF_ES_stays or FF_IsBotName(GetPlayerName(GetEnumPlayer())) then
+insert     call CustomDefeatBJ(GetEnumPlayer(), "Thank you for spectating!")
+insert endif
+
+function Trig_END_Actions
+anchor if not udg_mode_6v6 then
+replace if FF_ES_stays then
+insert     return
+insert endif
+insert if not udg_mode_6v6 then

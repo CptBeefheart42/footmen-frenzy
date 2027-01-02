@@ -32,6 +32,7 @@ FFS1;pool.keep=150;vote.heroes=ap;key.clear=Alt-Q
 | `pool.menu` | `off` | `off\|on` | the pool menu opens by itself once pooling is open | every game |
 | `vote.pool` | `ask` | `ask\|allow\|none` | the vote on pooling in Public games | every game |
 | `vote.heroes` | `ask` | `ask\|sd\|ap\|ar` | the vote on heroes in Public games: Single Draft, All Pick, All Random | every game |
+| `endscreen.show` | `scene` | `scene\|off` | `scene`: shows the new end screen starting on the winners scene; `off`: skips it and ends earlier | every game |
 | `skin.veil` | `0` | `0..99` | the veil of all heroes without their own skins; 0 is none ([skins](skins.md)) | every game |
 | `skin.others` | `on` | `off\|on` | shows the other players' skins | every game |
 | `key.clear` | `F2` | a key | clears the messages | this computer |

@@ -82,6 +82,8 @@ function ShowUnit(u, show) if u then u.hidden = not show end end
 function IsUnitHidden(u) return u and u.hidden or false end
 function GetUnitTypeId(u) return u and not u.removed and u.typeId or 0 end
 function GetOwningPlayer(u) return u and u.owner or nil end
+-- the player colour a unit wears instead of its owner's, as `u.color`
+function SetUnitColor(u, color) if u then u.color = color end end
 -- immediate orders are recorded, in order, as `u.orders`
 function IssueImmediateOrder(u, order)
     if not u then return false end

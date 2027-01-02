@@ -165,7 +165,7 @@ function FF_HK_Press takes integer number returns nothing
     local string key = FF_KN_Name(number)
     local integer place = 0
     local unit hero = FF_SL_Hero(GetPlayerId(GetLocalPlayer()) + 1)
-    if FF_SC_waiting > 0 or not FF_KN_Known(number) or hero == null or not IsUnitSelected(hero, GetLocalPlayer()) then
+    if FF_ES_on or FF_SC_waiting > 0 or not FF_KN_Known(number) or hero == null or not IsUnitSelected(hero, GetLocalPlayer()) then
         set hero = null
         return
     endif
@@ -181,7 +181,9 @@ endfunction
 
 // A key came up on this computer: the new key of an option, Esc, or clearing the messages.
 function FF_HK_Release takes integer number returns nothing
-    if FF_SC_waiting > 0 then
+    if FF_ES_on then
+        return
+    elseif FF_SC_waiting > 0 then
         if number == FF_HK_BACKSPACE then
             call FF_SC_TakeKey(FF_SO_standard[FF_SC_waiting])
         elseif FF_KN_Known(number) then
@@ -201,7 +203,9 @@ endfunction
 function FF_HK_Jobs takes player p, integer number returns nothing
     local integer slot = GetPlayerId(p) + 1
     local string key = FF_KN_Name(number)
-    if number == FF_HK_F9 and FF_CFG_MENU_SETTINGS then
+    if FF_ES_on then
+        return
+    elseif number == FF_HK_F9 and FF_CFG_MENU_SETTINGS then
         call FF_TB_Settings(p)
     elseif number == FF_HK_F8 and FF_TB_skinsReady then
         call TriggerExecute(FF_TB_skins)

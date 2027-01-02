@@ -59,7 +59,7 @@ class OptionsTest(unittest.TestCase):
     """The list of options is the documented one, and every option can be reached and is tried in the real game."""
 
     def test_the_document_lists_exactly_the_options(self):
-        self.assertEqual(len(options()), 20)
+        self.assertEqual(len(options()), 21)
         self.assertEqual(documented(), options())
 
     def test_names_and_values_fit_into_the_file(self):
@@ -73,7 +73,7 @@ class OptionsTest(unittest.TestCase):
                 self.assertIn(standard, values.split('|'))
 
     def test_every_option_has_a_control(self):
-        pages = code(SOURCES['51h'] + SOURCES['51i'] + ''.join(SHOP.values()))
+        pages = code(SOURCES['51h'] + SOURCES['51i'] + SOURCES['51k'] + ''.join(SHOP.values()))
         for constant in re.findall(r'set (FF_SO_[A-Z_]+) = FF_SO_Add', SOURCES['51b']):
             self.assertRegex(pages, rf'(FF_SC_List|FF_SC_Check|FF_HP_Row)\((page, )?{constant}\b|FF_SK_Kind\("[^"]+", {constant}\)', constant)
         self.assertEqual(pages.count('FF_HP_Row(page, FF_SO_HERO_KEYS'), 2, 'skills and items')

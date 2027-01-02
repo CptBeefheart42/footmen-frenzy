@@ -156,6 +156,9 @@ function FF_SU_Write takes nothing returns nothing
 endfunction
 
 function FF_SU_Tick takes nothing returns nothing
+    if FF_ES_on then
+        return
+    endif
     call FF_SU_Look()
     call FF_SU_Report()
     if FF_SU_changed and FF_LocalClientIsBot() then
