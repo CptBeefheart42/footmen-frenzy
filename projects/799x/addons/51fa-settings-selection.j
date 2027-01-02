@@ -30,7 +30,7 @@ function FF_SL_OnSelect takes nothing returns nothing
     local integer slot = GetPlayerId(p) + 1
     if slot >= 1 and slot <= 12 then
         if GetTriggerEventId() == EVENT_PLAYER_UNIT_SELECTED then
-            if GetOwningPlayer(u) == p and IsUnitType(u, UNIT_TYPE_HERO) then
+            if GetOwningPlayer(u) == p and IsUnitType(u, UNIT_TYPE_HERO) and not IsUnitIllusion(u) then
                 set FF_SL_selectedHero[slot] = u
             endif
         elseif FF_SL_selectedHero[slot] == u then

@@ -2,8 +2,8 @@
 //
 // The game has no key a map could press for an item (ForceUIKey does nothing there), so the key's press goes to every
 // player's game (BlzSendSyncData) and the map lets the hero use the item. An item that needs a target waits for a left
-// click for six seconds; a right click or the same key again gives up, except that the key's second press takes a town
-// portal home.
+// click for six seconds; a right click, Esc or another of the player's keys gives up. The same key again gives up too,
+// except that it takes a town portal home.
 //
 // The clicked unit is sent as its place in a list every game makes alike for that click. Its handle number would not
 // do: it may differ from computer to computer, and then the games would go apart.
@@ -169,7 +169,7 @@ endfunction
 
 // The item of a player waits for the next click.
 function FF_IT_Wait takes integer slot, unit hero, item it returns nothing
-    local string text = "Click the target. Right-click to cancel."
+    local string text = "Click the target. Right-click or Esc to cancel."
     if FF_IT_mouse[slot] == null then
         set FF_IT_time[slot] = CreateTimer()
         set FF_IT_mouse[slot] = CreateTrigger()
@@ -262,10 +262,7 @@ function FF_IT_OnTarget takes nothing returns nothing
     local unit hero = FF_IT_caster[slot]
     local item it = FF_IT_item[slot]
     local boolean used = false
-    if hero == null then
-        set hero = FF_SL_Hero(slot)
-    endif
-    if FF_IT_clicked[slot] and it != null and hero != null and UnitHasItem(hero, it) then
+    if FF_IT_clicked[slot] and it != null and GetOwningPlayer(hero) == GetTriggerPlayer() and UnitHasItem(hero, it) then
         if n >= 0 and n < FF_IT_units[slot] then
             set used = UnitUseItemTarget(hero, it, FF_IT_unit[slot * FF_IT_MOST + n])
         endif
@@ -287,23 +284,17 @@ function FF_IT_Use takes integer place returns nothing
     call BlzSendSyncData(FF_IT_KEY, I2S(place))
 endfunction
 
+// The player at this computer does something else: the item that waits for its target is given up.
+function FF_IT_Cancel takes nothing returns nothing
+    if FF_IT_item[GetPlayerId(GetLocalPlayer()) + 1] != null then
+        call FF_IT_Use(-1)
+    endif
+endfunction
+
 // Receives the item keys and targets of every person in the game.
 function FF_IT_Init takes nothing returns nothing
-    local trigger key = CreateTrigger()
-    local trigger target = CreateTrigger()
-    local integer i = 0
     set FF_IT_group = CreateGroup()
     call FF_IT_LoadAimed()
-    loop
-        exitwhen i == 12
-        if GetPlayerController(Player(i)) == MAP_CONTROL_USER then
-            call BlzTriggerRegisterPlayerSyncEvent(key, Player(i), FF_IT_KEY, false)
-            call BlzTriggerRegisterPlayerSyncEvent(target, Player(i), FF_IT_TARGET, false)
-        endif
-        set i = i + 1
-    endloop
-    call TriggerAddAction(key, function FF_IT_OnKey)
-    call TriggerAddAction(target, function FF_IT_OnTarget)
-    set key = null
-    set target = null
+    call FF_OnMessage(FF_IT_KEY, function FF_IT_OnKey)
+    call FF_OnMessage(FF_IT_TARGET, function FF_IT_OnTarget)
 endfunction

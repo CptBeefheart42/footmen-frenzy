@@ -160,23 +160,33 @@ function FF_HK_Use takes integer place returns nothing
     endif
 endfunction
 
-// A key went down on this computer: a skill or an item of the player's selected hero.
-function FF_HK_Press takes integer number returns nothing
-    local string key = FF_KN_Name(number)
-    local integer place = 0
-    local unit hero = FF_SL_Hero(GetPlayerId(GetLocalPlayer()) + 1)
-    if FF_ES_on or FF_SC_waiting > 0 or not FF_KN_Known(number) or hero == null or not IsUnitSelected(hero, GetLocalPlayer()) then
-        set hero = null
-        return
+// The skill 0-3 or item 4-9 the player at this computer uses with a key, -1 for none.
+function FF_HK_HeroKey takes integer number returns integer
+    local integer place = FF_SO_HERO_KEY_COUNT - 1
+    if not FF_KN_Known(number) then
+        return -1
     endif
-    set hero = null
     loop
-        exitwhen place == FF_SO_HERO_KEY_COUNT
-        if FF_SO_mine[FF_SO_HERO_KEYS + place] == key then
+        exitwhen place < 0 or FF_SO_mine[FF_SO_HERO_KEYS + place] == FF_KN_Name(number)
+        set place = place - 1
+    endloop
+    return place
+endfunction
+
+// A key went down on this computer: a skill or an item of the player's selected hero. An item that waits for its target is
+// given up by every key but the items' own, which go to every game and decide there (FF_IT_OnKey).
+function FF_HK_Press takes integer number returns nothing
+    local integer place = FF_HK_HeroKey(number)
+    local unit hero = FF_SL_Hero(GetPlayerId(GetLocalPlayer()) + 1)
+    if not FF_ES_on and FF_SC_waiting == 0 then
+        if place < 4 then
+            call FF_IT_Cancel()
+        endif
+        if place >= 0 and hero != null and IsUnitSelected(hero, GetLocalPlayer()) then
             call FF_HK_Use(place)
         endif
-        set place = place + 1
-    endloop
+    endif
+    set hero = null
 endfunction
 
 // A key came up on this computer: the new key of an option, Esc, or clearing the messages.
