@@ -27,6 +27,8 @@ BNET_PROC = re.compile(r"Battle\.net\.exe")
 BNET_MAIN_PROC = re.compile(r"Battle\.net\.exe --in-process")
 AUTO_LOGIN_WAIT_S = 25
 LOCK_FILE = "client.lock"
+# how long a click holds the button: a press that is over within one slow frame (the mass starts) does not reach the game
+CLICK_HOLD_S = 0.3
 # `import` waits for a mouse click when its window is gone
 SCREENSHOT_TIMEOUT_S = 20
 # The memory cap of every program started in the prefix (a systemd user scope): a map WC3 misreads makes it allocate
@@ -269,7 +271,7 @@ class Client:
             self.xdo("mousemove", "--window", str(win), str(x + near), str(y))
             time.sleep(0.3)
         self.xdo("mousedown", "1")
-        time.sleep(0.1)
+        time.sleep(CLICK_HOLD_S)
         self.xdo("mouseup", "1")
 
     def point_px(self, win, fx, fy):
