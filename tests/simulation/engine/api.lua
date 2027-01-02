@@ -519,7 +519,9 @@ end
 function T.selectOnly(unit) W.selected = { [unit] = true } end
 
 --- Player `slot` turns the mouse wheel over `frame`: `value` is above 0 for up, below 0 for down.
+--- Also accepts the 2-argument form `T.wheel(frame, value)` for the local player.
 function T.wheel(slot, frame, value)
+    if type(slot) ~= "number" then slot, frame, value = GetPlayerId(GetLocalPlayer()) + 1, slot, frame end
     W.fire("FRAME_EVENT", { player = P(slot - 1), frame = frame, frameEvent = FRAMEEVENT_MOUSE_WHEEL, frameValue = value }, function(r)
         return r.frame == frame and r.frameEvent == FRAMEEVENT_MOUSE_WHEEL
     end)
