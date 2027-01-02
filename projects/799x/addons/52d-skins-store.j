@@ -75,7 +75,8 @@ function FF_SF_Load takes nothing returns nothing
     endloop
 endfunction
 
-// What the file has to hold: every hero with its own set, then the rows of other releases when they fit.
+// What the file has to hold: every hero with its own set, then the rows of other releases as far as they
+// fit.
 function FF_SF_Text takes nothing returns string
     local string text = FF_SF_MARK
     local integer hero = 1
@@ -86,25 +87,7 @@ function FF_SF_Text takes nothing returns string
         endif
         set hero = hero + 1
     endloop
-    if StringLength(text) + StringLength(FF_SF_others) > FF_SS_ROOM then
-        return text
-    endif
-    return text + FF_SF_others
-endfunction
-
-// Writes the file when it changed; runs together with the settings' files (FF_SS_saving).
-function FF_SF_Save takes nothing returns nothing
-    local string text = FF_SF_Text()
-    if text == FF_SF_saved then
-        return
-    endif
-    if FF_SF_lookAgain then
-        call FF_SF_Load()
-        set FF_SF_lookAgain = false
-        set text = FF_SF_Text()
-    endif
-    call FileIO_Write(FF_SF_FILE, text)
-    set FF_SF_saved = text
+    return FF_SS_WithOthers(text, FF_SF_others)
 endfunction
 
 // Sends the sets out of the file, as many in one message as it holds.
@@ -124,6 +107,21 @@ function FF_SF_SendAll takes nothing returns nothing
     endloop
     if message != "" then
         call BlzSendSyncData(FF_SF_PREFIX, message)
+    endif
+endfunction
+
+// Writes the file when it changed; runs together with the settings' files (FF_SS_saving).
+function FF_SF_Save takes nothing returns nothing
+    local string text
+    if FF_SF_lookAgain then
+        call FF_SF_Load()
+        call FF_SF_SendAll()
+    endif
+    set text = FF_SF_Text()
+    if text != FF_SF_saved then
+        set FF_SF_lookAgain = false
+        call FileIO_Write(FF_SF_FILE, text)
+        set FF_SF_saved = text
     endif
 endfunction
 

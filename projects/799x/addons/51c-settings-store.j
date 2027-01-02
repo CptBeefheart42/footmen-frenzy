@@ -107,15 +107,15 @@ function FF_SS_IsHeroKey takes integer option returns boolean
     return option >= FF_SO_HERO_KEYS and option < FF_SO_HERO_KEYS + FF_SO_HERO_KEY_COUNT
 endfunction
 
-// `text` with the rows of other releases that fit into the file, the first ones first.
-function FF_SS_WithOthers takes string text returns string
+// `text` with the rows of other releases (each with its leading ";") that fit into a file, the first ones first.
+function FF_SS_WithOthers takes string text, string others returns string
     local integer from = 0
     local integer till
     loop
-        exitwhen from >= StringLength(FF_SS_others)
-        set till = FF_Text_End(FF_SS_others, ";", from + 1)
+        exitwhen from >= StringLength(others)
+        set till = FF_Text_End(others, ";", from + 1)
         exitwhen StringLength(text) + till - from > FF_SS_ROOM
-        set text = text + SubString(FF_SS_others, from, till)
+        set text = text + SubString(others, from, till)
         set from = till
     endloop
     return text
@@ -137,7 +137,7 @@ function FF_SS_Text takes nothing returns string
         endif
         set option = option + 1
     endloop
-    return FF_SS_WithOthers(text)
+    return FF_SS_WithOthers(text, FF_SS_others)
 endfunction
 
 // What the hero key half of ff-config.txt has to hold.

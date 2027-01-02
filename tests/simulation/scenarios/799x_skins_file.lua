@@ -44,3 +44,9 @@ T.check("every hero with its own set of five kinds fits into the file and into m
     T.eq(rows, FF_SK_heroes, "every hero is sent")
     FF_SK_kinds = 1
 end)
+T.check("when the file is full, only the rows of other releases that do not fit are left out", function()
+    FF_SF_others = (";H9ZZ=1"):rep(400)
+    local text = FF_SF_Text()
+    T.ok(#text <= FF_SS_ROOM and #text > FF_SS_ROOM - #";H9ZZ=1", "characters: " .. #text)
+    T.eq(text:sub(-7), ";H9ZZ=1", "the last row is whole")
+end)
